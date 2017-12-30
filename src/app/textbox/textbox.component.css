@@ -1,0 +1,15 @@
+.example-container {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .example-container > * {
+    position: relative;
+    width: 75%;
+  }
+  .textbox-half-width {
+    position: relative;
+    width: 37%;
+    display: flex;
+    flex-direction: column;
+  }
