@@ -14,6 +14,7 @@
   </div>
     <i style="position:absolute; right: 100px; font-size: 90px; transform: rotate(270deg);" class="material-icons">accessibility</i>
   <!--<ul style="display:inline; list-style: none;">-->
+    
     <div class="textbox-half-width">  
       <fieldset>
         <legend>Required Equipment</legend>
@@ -27,6 +28,12 @@
           </table>
         </div>
       </fieldset>
+
+      <div class="droptarget" (drop)="drop($event)" (dragover)="$event.preventDefault();">
+          <p (dragstart)="dragStart($event)" draggable="true" id="dragtarget">Drag me!</p>
+      </div>
+        
+      <div class="droptarget"(drop)="drop($event)" (dragover)="$event.preventDefault()"></div>
 
       <fieldset>
         <legend>Required Instruments</legend>

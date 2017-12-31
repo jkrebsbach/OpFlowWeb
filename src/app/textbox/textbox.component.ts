@@ -19,6 +19,21 @@ export class TextboxComponent implements OnInit {
       }
     )
   }
+  dragStart(event) {
+    event.dataTransfer.setData("Text", event.target.id);
+  }
+
+allowDrop(event) {
+    event.preventDefault();
+  }
+
+drop(event) {
+    event.stopPropagation();
+    event.preventDefault();
+    var data = event.dataTransfer.getData("Text");
+    event.target.appendChild(document.getElementById(data));
+  }
+
 }
 
 export class getJson {

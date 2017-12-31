@@ -31,7 +31,7 @@ import { PatientInfoComponent } from './patient-info/patient-info.component';
     ToolbarComponent,
     TextboxComponent,
     ProgresschipComponent,
-    PatientInfoComponent,
+    PatientInfoComponent
   ],
   imports: [
     BrowserModule,
