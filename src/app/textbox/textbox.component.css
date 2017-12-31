@@ -13,3 +13,24 @@
     display: flex;
     flex-direction: column;
   }
+
+
+.well {
+    position: relative;
+    overflow: hidden;
+}
+.fieldset-horizontal {
+    display: block;
+    margin: 0 10px;
+    float: left;
+}
+
+fieldset {
+  vertical-align: top;
+  font-size: 11px;
+}
+.my-overflow {
+  overflow-y: auto;
+  height: 50px;
+  max-height: 50px;
+}
