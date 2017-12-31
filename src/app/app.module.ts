@@ -11,6 +11,7 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatInputModule } from '@angular/material/input';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { HttpModule } from '@angular/http';
+import {MatSelectModule} from '@angular/material/select';
 
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './/app-routing.module';
@@ -21,6 +22,7 @@ import { ToolbarComponent } from './toolbar/toolbar.component';
 import { TextboxComponent } from './textbox/textbox.component';
 import { ProgresschipComponent } from './progresschip/progresschip.component';
 import { PatientInfoComponent } from './patient-info/patient-info.component';
+import { CardDashboardComponent } from './card-dashboard/card-dashboard.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { UserloginComponent } from './userlogin/userlogin.component';
 
@@ -34,7 +36,8 @@ import { UserloginComponent } from './userlogin/userlogin.component';
     ProgresschipComponent,
     PatientInfoComponent,
     DashboardComponent,
-    UserloginComponent
+    UserloginComponent,
+    CardDashboardComponent
   ],
   imports: [
     BrowserModule,
@@ -48,7 +51,8 @@ import { UserloginComponent } from './userlogin/userlogin.component';
     MatChipsModule,
     MatInputModule,
     ReactiveFormsModule,
-    HttpModule
+    HttpModule,
+    MatSelectModule
   ],
   exports: [
     BrowserAnimationsModule,

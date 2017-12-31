@@ -6,6 +6,7 @@ import { ToolbarComponent } from './toolbar/toolbar.component';
 import { TextboxComponent } from './textbox/textbox.component';
 import { ProgresschipComponent } from './progresschip/progresschip.component';
 import { PatientInfoComponent } from './patient-info/patient-info.component';
+import { CardDashboardComponent } from './card-dashboard/card-dashboard.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { UserloginComponent } from './userlogin/userlogin.component';
 
@@ -18,7 +19,8 @@ const routes: Routes = [
   { path: 'progresschip', component: ProgresschipComponent},
   { path: 'patientinfo', component: PatientInfoComponent},
   { path: 'login/dashboard', component: DashboardComponent},
-  { path: 'login/userlogin', component: UserloginComponent}
+  { path: 'login/userlogin', component: UserloginComponent},
+  { path: 'carddashboard', component: CardDashboardComponent}
   
 ];
 

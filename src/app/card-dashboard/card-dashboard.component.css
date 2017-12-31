@@ -1,0 +1,22 @@
+.patient-id{
+    text-align: center;
+}
+.my-overflow {
+    overflow-y: auto;
+    height: 150px;
+    max-height: 150px;
+  }
+  .droptarget {
+    float: left; 
+    width: 85%; 
+    height: 85%;
+    margin: 15px;
+    padding: 10px;
+    border: 1px solid #aaaaaa;
+  }
+  .fieldset-first{
+      width: 45%;
+  }
+  .fieldset-second{
+    width: 45%;
+}
