@@ -7,6 +7,7 @@ import { TextboxComponent } from './textbox/textbox.component';
 import { ProgresschipComponent } from './progresschip/progresschip.component';
 import { PatientInfoComponent } from './patient-info/patient-info.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { UserloginComponent } from './userlogin/userlogin.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -16,7 +17,8 @@ const routes: Routes = [
   { path: 'textbox', component: TextboxComponent},
   { path: 'progresschip', component: ProgresschipComponent},
   { path: 'patientinfo', component: PatientInfoComponent},
-  { path: 'dashboard', component: DashboardComponent}
+  { path: 'login/dashboard', component: DashboardComponent},
+  { path: 'login/userlogin', component: UserloginComponent}
   
 ];
 

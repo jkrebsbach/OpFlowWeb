@@ -22,7 +22,7 @@ import { TextboxComponent } from './textbox/textbox.component';
 import { ProgresschipComponent } from './progresschip/progresschip.component';
 import { PatientInfoComponent } from './patient-info/patient-info.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
-
+import { UserloginComponent } from './userlogin/userlogin.component';
 
 @NgModule({
   declarations: [
@@ -33,7 +33,8 @@ import { DashboardComponent } from './dashboard/dashboard.component';
     TextboxComponent,
     ProgresschipComponent,
     PatientInfoComponent,
-    DashboardComponent
+    DashboardComponent,
+    UserloginComponent
   ],
   imports: [
     BrowserModule,
