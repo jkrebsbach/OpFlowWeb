@@ -25,6 +25,10 @@ import { PatientInfoComponent } from './patient-info/patient-info.component';
 import { CardDashboardComponent } from './card-dashboard/card-dashboard.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { UserloginComponent } from './userlogin/userlogin.component';
+import { SecureStuffComponent } from './secure-stuff/secure-stuff.component';
+import { AuthGuard } from './services/auth-guard.service';
+import { AuthHttp, AuthConfig, AUTH_PROVIDERS, provideAuth } from 'angular2-jwt';
+import { HttpClientModule, HttpClient } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -37,7 +41,8 @@ import { UserloginComponent } from './userlogin/userlogin.component';
     PatientInfoComponent,
     DashboardComponent,
     UserloginComponent,
-    CardDashboardComponent
+    CardDashboardComponent,
+    SecureStuffComponent
   ],
   imports: [
     BrowserModule,
@@ -49,8 +54,10 @@ import { UserloginComponent } from './userlogin/userlogin.component';
     MatButtonModule,
     MatFormFieldModule,
     MatChipsModule,
+    HttpClientModule,
     MatInputModule,
     ReactiveFormsModule,
+    FormsModule,
     HttpModule,
     MatSelectModule
   ],
@@ -64,9 +71,21 @@ import { UserloginComponent } from './userlogin/userlogin.component';
     MatFormFieldModule,
     MatChipsModule,
     MatInputModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    FormsModule
   ],
-  providers: [],
+  providers: [ 
+    HttpClientModule,       
+    AuthHttp,
+    provideAuth({
+        headerName: 'Authorization',
+        headerPrefix: 'bearer',
+        tokenName: 'token',
+        tokenGetter: (() => localStorage.getItem('accessToken')),
+        globalHeaders: [{ 'Content-Type':'application/x-www-form-urlencoded; charset=utf-8' }],
+        noJwtError: true
+    })
+],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

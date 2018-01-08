@@ -8,7 +8,10 @@ import { ProgresschipComponent } from './progresschip/progresschip.component';
 import { PatientInfoComponent } from './patient-info/patient-info.component';
 import { CardDashboardComponent } from './card-dashboard/card-dashboard.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { AuthGuard } from './services/auth-guard.service';
+import { AuthService } from './services/auth.service';
 import { UserloginComponent } from './userlogin/userlogin.component';
+import { SecureStuffComponent } from './secure-stuff/secure-stuff.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -18,15 +21,21 @@ const routes: Routes = [
   { path: 'textbox', component: TextboxComponent},
   { path: 'progresschip', component: ProgresschipComponent},
   { path: 'patientinfo', component: PatientInfoComponent},
-  { path: 'login/dashboard', component: DashboardComponent},
-  { path: 'login/userlogin', component: UserloginComponent},
-  { path: 'carddashboard', component: CardDashboardComponent}
+  { path: 'dashboard', component: DashboardComponent},
+  { path: 'carddashboard', component: CardDashboardComponent},
+  { path: 'userlogin',  component: DashboardComponent, canActivate: [AuthGuard]},
+  { path: 'secretstuff', component: SecureStuffComponent},
+  { path: 'loginscreen', component: UserloginComponent}
   
 ];
 
 @NgModule({
   exports: [ RouterModule ],
-  imports: [ RouterModule.forRoot(routes) ]
+  imports: [ RouterModule.forRoot(routes) ],
+  providers: [
+    AuthGuard,
+    AuthService
+  ]
 })
 
 export class AppRoutingModule { }
