@@ -13,3 +13,48 @@
     display: flex;
     flex-direction: column;
   }
+
+
+.well {
+    position: relative;
+    overflow: hidden;
+}
+.fieldset-horizontal {
+    display: block;
+    margin: 0 10px;
+   /** float: left; */
+}
+
+fieldset {
+  vertical-align: top;
+  font-size: 11px;
+  margin: 0;
+  width: 310px;
+}
+
+
+.my-overflow {
+  overflow-y: auto;
+  height: 50px;
+  max-height: 50px;
+}
+.droptarget {
+  float: left; 
+  width: 85%; 
+  height: 85%;
+  margin: 15px;
+  padding: 10px;
+  border: 1px solid #aaaaaa;
+}
+/**
+.dragdrop {
+  width: 100%;
+}
+
+#field1 {
+  width: 70%;
+}
+#field2 {
+  width: 30%;
+}
+**/
