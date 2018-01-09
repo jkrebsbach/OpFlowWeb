@@ -10,11 +10,13 @@ export class AuthService {
   constructor(private http: Http) {}
 
   login(credentials) {
-    const body = JSON.stringify({
-        grant_type: 'password',
-        username: 'info@opflowtech.com',
-        password: 'OpFlow1!'
-    });
+    //const body = JSON.stringify({
+       // grant_type: 'password',
+      //  username: 'info@opflowtech.com',
+     //   password: 'OpFlow1!'
+    //});
+    const body = "grant_type=password&username=info@opflowtech.com&password=OpFlow1!";
+
     //const headers = new HttpHeaders({
     //    'Content-Type': 'application/x-www-form-urlencoded; charset=utf-8'
     //  });
@@ -26,7 +28,12 @@ export class AuthService {
       .subscribe(
         // We're assuming the response will be an object
         // with the JWT on an id_token key
-        data => localStorage.setItem('accessToken', data.access_token),
+        data => {
+          console.log('hello world');
+          console.log(JSON.stringify(data));
+          localStorage.setItem('accessToken', data.access_token);
+        },
+
         error => console.log(error)
       );
   }
