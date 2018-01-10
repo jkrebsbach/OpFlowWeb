@@ -4,6 +4,19 @@
 }
 .header-formating {
   background-color: #03a9f4;
+  height: 100px;
+  background-size: 100%;
+  margin: 0%;
+  padding: 3px;
+}
+.title-attributes {
+  color: white;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  text-shadow: 4px 4px 0px rgba(0,0,0,.2);
+}
+.ul {
+  background-color: #03a9f4;
+  height: 100px;
   background-size: 100%;
 }
 #content img {

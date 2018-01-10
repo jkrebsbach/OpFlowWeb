@@ -7,6 +7,18 @@
     top: 0px;
     left: 0px;
 }
+.outline-border {
+  border-width: 2px;
+  border-style: ridge;
+}
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-style: ridge;
+  border-width: 2px;
+  vertical-align: bottom;
+  text-align: left;
+}
 /**List with avatar and controls **/
 .demo-list-two {
     width: 300px;
