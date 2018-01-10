@@ -12,6 +12,8 @@ import { AuthGuard } from './services/auth-guard.service';
 import { AuthService } from './services/auth.service';
 import { UserloginComponent } from './userlogin/userlogin.component';
 import { SecureStuffComponent } from './secure-stuff/secure-stuff.component';
+import { SchedulerComponent } from './scheduler/scheduler.component';
+import { FlowComponent } from './flow/flow.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -25,7 +27,9 @@ const routes: Routes = [
   { path: 'carddashboard', component: CardDashboardComponent},
   { path: 'userlogin',  component: DashboardComponent, canActivate: [AuthGuard]},
   { path: 'secretstuff', component: SecureStuffComponent},
-  { path: 'loginscreen', component: UserloginComponent}
+  { path: 'loginscreen', component: UserloginComponent},
+  { path: 'scheduler', component: SchedulerComponent},
+  { path: 'flow', component: FlowComponent}
   
 ];
 

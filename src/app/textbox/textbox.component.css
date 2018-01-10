@@ -1,6 +1,7 @@
 .example-container {
     display: flex;
     flex-direction: column;
+    font-family: Cambria, Cochin, Georgia, Times, Times New Roman, serif;
   }
   
   .example-container > * {
@@ -45,6 +46,10 @@ fieldset {
   margin: 15px;
   padding: 10px;
   border: 1px solid #aaaaaa;
+}
+
+.mat-form-field {
+  width: 100%;
 }
 /**
 .dragdrop {

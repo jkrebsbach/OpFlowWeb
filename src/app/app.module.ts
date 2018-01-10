@@ -26,6 +26,10 @@ import { CardDashboardComponent } from './card-dashboard/card-dashboard.componen
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { UserloginComponent } from './userlogin/userlogin.component';
 import { SecureStuffComponent } from './secure-stuff/secure-stuff.component';
+import { SchedulerComponent } from './scheduler/scheduler.component';
+import { FlowComponent } from './flow/flow.component';
+import { BasicDragDropComponent} from './basic-drag-drop/basic-drag-drop.component';
+import { CountdownComponent } from './countdown/countdown.component';
 import { AuthGuard } from './services/auth-guard.service';
 import { AuthHttp, AuthConfig, AUTH_PROVIDERS, provideAuth } from 'angular2-jwt';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
@@ -42,7 +46,11 @@ import { HttpClientModule, HttpClient } from '@angular/common/http';
     DashboardComponent,
     UserloginComponent,
     CardDashboardComponent,
-    SecureStuffComponent
+    SecureStuffComponent,
+    FlowComponent,
+    SchedulerComponent,
+    BasicDragDropComponent,
+    CountdownComponent
   ],
   imports: [
     BrowserModule,

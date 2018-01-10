@@ -1,11 +1,14 @@
+<div class="header-formating">
 <ul style="list-style: none;">
   <li style="position: absolute; top:18px; left: 0px"><img width="200px" src="assets\OpFlowLogo.png"/></li>
   <li style="position: relative; top: 0px; left: 30%"><h1>{{title}}</h1></li>
   <li style="position: absolute; top:18px; right:0px">
       <div class="menubar-align">
           <mat-menu #appMenu="matMenu">
-            <button mat-menu-item><a routerLink="/login/dashboard"> Surgical Dashboard </a></button>
+            <button mat-menu-item><a routerLink="/dashboard"> Surgical Dashboard </a></button>
             <button mat-menu-item> <a routerLink="/carddashboard">Card Dashboard </a></button>
+            <button mat-menu-item><a routerLink="/flow"> Flow </a></button>
+            <button mat-menu-item><a routerLink="/scheduler"> Scheduler </a></button>
             <button mat-menu-item><a routerLink="/login"> Home Page </a></button>
             <button mat-menu-item><a routerLink="/login/userlogin"> Login </a></button>
             <button mat-menu-item> Settings </button>
@@ -18,6 +21,7 @@
           </div>
   </li>
 </ul>
+</div>
 <hr>
 <router-outlet></router-outlet>
 
