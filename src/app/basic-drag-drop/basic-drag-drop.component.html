@@ -1,0 +1,86 @@
+<table>
+  <td>
+    <h4>Circulator</h4>
+    <fieldset class="dragdrop" id="field1">
+      <legend>Circulator</legend>
+        <div class="droptarget" (drop)="drop($event)" (dragover)="$event.preventDefault();">
+          <p (dragstart)="dragStart($event)" draggable="true" id="dragtarget">Drag me!</p>
+        </div>
+    </fieldset>
+  </td>
+  <td> 
+    <h4>Past Procedure Comments</h4> 
+    <fieldset class="dragdrop" id="field2">
+      <legend>Comments</legend>
+        <div class="droptarget"(drop)="drop($event)" (dragover)="$event.preventDefault()"></div>
+    </fieldset>
+  </td>
+</table>
+
+<table>
+    <td>
+      <fieldset class="dragdrop" id="field1">
+        <legend>Anesthesia</legend>
+          <div class="droptarget" (drop)="drop($event)" (dragover)="$event.preventDefault();">
+            <p (dragstart)="dragStart($event)" draggable="true" id="dragtarget">Drag me!</p>
+          </div>
+      </fieldset>
+    </td>
+    <td>  
+      <fieldset class="dragdrop" id="field2">
+        <legend>Comments</legend>
+          <div class="droptarget"(drop)="drop($event)" (dragover)="$event.preventDefault()"></div>
+      </fieldset>
+    </td>
+  </table>
+
+  <table>
+      <td>
+        <fieldset class="dragdrop" id="field1">
+          <legend>Tech</legend>
+            <div class="droptarget" (drop)="drop($event)" (dragover)="$event.preventDefault();">
+              <p (dragstart)="dragStart($event)" draggable="true" id="dragtarget">Drag me!</p>
+            </div>
+        </fieldset>
+      </td>
+      <td>  
+        <fieldset class="dragdrop" id="field2">
+          <legend>Comments</legend>
+            <div class="droptarget"(drop)="drop($event)" (dragover)="$event.preventDefault()"></div>
+        </fieldset>
+      </td>
+    </table>
+
+    <table>
+        <td>
+          <fieldset class="dragdrop" id="field1">
+            <legend>Product Rep</legend>
+              <div class="droptarget" (drop)="drop($event)" (dragover)="$event.preventDefault();">
+                <p (dragstart)="dragStart($event)" draggable="true" id="dragtarget">Drag me!</p>
+              </div>
+          </fieldset>
+        </td>
+        <td>  
+          <fieldset class="dragdrop" id="field2">
+            <legend>Comments</legend>
+              <div class="droptarget"(drop)="drop($event)" (dragover)="$event.preventDefault()"></div>
+          </fieldset>
+        </td>
+      </table>
+
+      <table>
+          <td>
+            <fieldset class="dragdrop" id="field1">
+              <legend>Start Automated Messages</legend>
+                <div class="droptarget" (drop)="drop($event)" (dragover)="$event.preventDefault();">
+                  <p (dragstart)="dragStart($event)" draggable="true" id="dragtarget">Drag me!</p>
+                </div>
+            </fieldset>
+          </td>
+          <td>  
+            <fieldset class="dragdrop" id="field2">
+              <legend>Comments</legend>
+                <div class="droptarget"(drop)="drop($event)" (dragover)="$event.preventDefault()"></div>
+            </fieldset>
+          </td>
+        </table>

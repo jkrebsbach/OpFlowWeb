@@ -1,0 +1,29 @@
+<b>Surgeon:</b> 
+
+<mat-form-field>
+  <mat-select [(value)]="selectedSurgeon">
+    <div *ngFor="let patient of data">
+      <mat-option value="{{patient.id}}">{{patient.id}}</mat-option>
+    </div>
+  </mat-select>
+</mat-form-field>
+
+<b>Procedure:</b> 
+
+<mat-form-field>
+  <mat-select [(value)]="selectedProcedure">
+    <div *ngFor="let patient of data">
+      <mat-option value="{{patient.userId}}">{{patient.userId}}</mat-option>
+    </div>
+  </mat-select>
+</mat-form-field>
+
+<b>Location:</b>
+
+<mat-form-field>
+<mat-select [(value)]="selectedLocation">
+  <div *ngFor="let patient of data">
+    <mat-option value="{{patient.id}}">{{patient.id}}</mat-option>
+  </div>
+</mat-select>
+</mat-form-field>

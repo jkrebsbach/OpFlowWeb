@@ -29,8 +29,7 @@ export class AuthService {
         // We're assuming the response will be an object
         // with the JWT on an id_token key
         data => {
-          console.log('hello world');
-          console.log(JSON.stringify(data));
+          console.log(data.access_token);
           localStorage.setItem('accessToken', data.access_token);
         },
 
