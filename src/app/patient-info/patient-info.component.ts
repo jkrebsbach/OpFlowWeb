@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import {HttpModule, Http} from "@angular/http";
+import {HttpModule} from "@angular/http";
+import { Http, Headers, RequestOptions, Response } from '@angular/http';
 import 'rxjs/Rx';
 
 @Component({
@@ -8,16 +9,25 @@ import 'rxjs/Rx';
   styleUrls: ['./patient-info.component.css']
 })
 export class PatientInfoComponent implements OnInit {
-  data: getJson;
+  data: any;
 
   constructor(private http: Http) { }
 
   ngOnInit() {
-    this.http.get("https://jsonplaceholder.typicode.com/posts").subscribe(
-      (result) =>{
-      this.data = result.json();
-      }
+    let headers = new Headers({ 'Authorization': 'Bearer ' + localStorage.getItem('accessToken') });
+    let options = new RequestOptions({ headers: headers });
+
+    // get users from api
+    this.http.get('https://opflowservice.azurewebsites.net/api/Patient?patientId=1', options).subscribe(
+      (result) =>{ this.data = result.json();
+        this.data = Array.of(this.data);
+      } 
     )
+    //this.http.get("https://jsonplaceholder.typicode.com/posts").subscribe(
+    //  (result) =>{
+    //  this.data = result.json();
+    //  }
+    //)
   }
 }
 
