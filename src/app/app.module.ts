@@ -12,6 +12,7 @@ import { MatInputModule } from '@angular/material/input';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { HttpModule } from '@angular/http';
 import {MatSelectModule} from '@angular/material/select';
+import {MatTabsModule} from '@angular/material/tabs';
 
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './/app-routing.module';
@@ -33,6 +34,8 @@ import { CountdownComponent } from './countdown/countdown.component';
 import { AuthGuard } from './services/auth-guard.service';
 import { AuthHttp, AuthConfig, AUTH_PROVIDERS, provideAuth } from 'angular2-jwt';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { TabNavComponent } from './tab-nav/tab-nav.component';
+
 
 @NgModule({
   declarations: [
@@ -50,7 +53,8 @@ import { HttpClientModule, HttpClient } from '@angular/common/http';
     FlowComponent,
     SchedulerComponent,
     BasicDragDropComponent,
-    CountdownComponent
+    CountdownComponent,
+    TabNavComponent
   ],
   imports: [
     BrowserModule,
@@ -67,7 +71,8 @@ import { HttpClientModule, HttpClient } from '@angular/common/http';
     ReactiveFormsModule,
     FormsModule,
     HttpModule,
-    MatSelectModule
+    MatSelectModule,
+    MatTabsModule
   ],
   exports: [
     BrowserAnimationsModule,
@@ -80,7 +85,8 @@ import { HttpClientModule, HttpClient } from '@angular/common/http';
     MatChipsModule,
     MatInputModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    MatTabsModule
   ],
   providers: [ 
     HttpClientModule,       
