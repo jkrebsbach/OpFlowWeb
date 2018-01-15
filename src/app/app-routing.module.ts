@@ -17,7 +17,7 @@ import { FlowComponent } from './flow/flow.component';
 import { TabNavComponent } from './tab-nav/tab-nav.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: '', redirectTo: '/userlogin', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   { path: 'menubar', component: MenubarComponent},
   { path: 'toolbar', component: ToolbarComponent},
