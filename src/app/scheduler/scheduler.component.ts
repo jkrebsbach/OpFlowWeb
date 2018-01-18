@@ -1,6 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import {HttpModule, Http} from "@angular/http";
 import 'rxjs/Rx';
+import { CalendarComponent } from 'ng-fullcalendar';
+import { Options } from 'fullcalendar';
+import { EventService } from './event.service';
 
 @Component({
   selector: 'app-scheduler',
@@ -13,8 +16,12 @@ export class SchedulerComponent implements OnInit {
   selectedProcedure = 'option2';
   selectedSurgeon = 'option2';
   data: getJson;
+  calendarOptions: Options;
+  displayEvent: any;
+  @ViewChild(CalendarComponent) ucCalendar: CalendarComponent;
 
-  constructor(private http: Http) { }
+  constructor(private http: Http, protected eventService: EventService) { }
+  
 
   ngOnInit() {
     this.http.get("https://jsonplaceholder.typicode.com/posts").subscribe(
@@ -22,6 +29,51 @@ export class SchedulerComponent implements OnInit {
       this.data = result.json();
       }
     )
+    this.eventService.getEvents().subscribe(data2 => {
+      this.calendarOptions = {
+        editable: true,
+        eventLimit: false,
+        header: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'month,agendaWeek,agendaDay,listMonth'
+        },
+        events: data2
+      };
+    });
+  }
+
+  clickButton(model: any) {
+    this.displayEvent = model;
+  }
+  eventClick(model: any) {
+    model = {
+      event: {
+        id: model.event.id,
+        start: model.event.start,
+        end: model.event.end,
+        title: model.event.title,
+        allDay: model.event.allDay
+        // other params
+      },
+      duration: {}
+    }
+    this.displayEvent = model;
+  }
+  updateEvent(model: any) {
+    model = {
+      event: {
+        id: model.event.id,
+        start: model.event.start,
+        end: model.event.end,
+        title: model.event.title
+        // other params
+      },
+      duration: {
+        _data: model.duration._data
+      }
+    }
+    this.displayEvent = model;
   }
 
   deleteMe(event) {

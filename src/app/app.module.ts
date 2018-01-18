@@ -13,6 +13,7 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { HttpModule } from '@angular/http';
 import {MatSelectModule} from '@angular/material/select';
 import {MatTabsModule} from '@angular/material/tabs';
+import { FullCalendarModule } from 'ng-fullcalendar';
 
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './/app-routing.module';
@@ -35,6 +36,8 @@ import { AuthGuard } from './services/auth-guard.service';
 import { AuthHttp, AuthConfig, AUTH_PROVIDERS, provideAuth } from 'angular2-jwt';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { TabNavComponent } from './tab-nav/tab-nav.component';
+import { EventService } from './scheduler/event.service';
+
 
 
 @NgModule({
@@ -72,7 +75,8 @@ import { TabNavComponent } from './tab-nav/tab-nav.component';
     FormsModule,
     HttpModule,
     MatSelectModule,
-    MatTabsModule
+    MatTabsModule,
+    FullCalendarModule
   ],
   exports: [
     BrowserAnimationsModule,
@@ -98,7 +102,8 @@ import { TabNavComponent } from './tab-nav/tab-nav.component';
         tokenGetter: (() => localStorage.getItem('accessToken')),
         globalHeaders: [{ 'Content-Type':'application/x-www-form-urlencoded; charset=utf-8' }],
         noJwtError: true
-    })
+    }),
+    EventService
 ],
   bootstrap: [AppComponent]
 })
