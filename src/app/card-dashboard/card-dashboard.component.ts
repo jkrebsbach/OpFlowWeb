@@ -13,6 +13,31 @@ export class CardDashboardComponent implements OnInit {
   selectedSurgeon = 'option2';
   data: getJson;
 
+  droppedSupplies: any[] = [];
+  droppedEquipment: any[] = [];
+  Supplies = [
+    {name: "Basin", Open: "4", Hold: "3", Cost: "32.32"},
+    {name: "Gauze", Open: "4", Hold: "0", Cost: "87.43"},
+    {name: "Gauze", Open: "8", Hold: "0", Cost: "170.34"}];
+  Equipment = [
+    {name: "Injector", Open: "1", Hold: "0", Cost: "32.32"},
+    {name: "C Arm", Open: "1", Hold: "0", Cost: "87.43"}];
+  
+    
+onSupplyDrop(event) {
+  // Get the dropped data here
+  this.droppedSupplies.push(event.dragData);
+  this.removeSupply(event.dragData, this.Supplies);
+}
+
+onEquipmentDrop(event) {
+  // Get the dropped data here
+  this.droppedEquipment.push(event.dragData);
+  this.removeEquipment(event.dragData, this.Equipment);
+}
+
+
+
   constructor(private http: Http) { }
 
   ngOnInit() {
@@ -22,25 +47,36 @@ export class CardDashboardComponent implements OnInit {
       }
     )
   }
-
-  deleteMe(event) {
-    var myList = document.getElementById(event.target.parentNode.id);
-    myList.remove();
-  }
-  
-  dragStart(event) {
-    event.dataTransfer.setData("Text", event.target.id);
+  removeSupply(item: any, list: Array<any>) {
+    let index = list.map(function (e) {
+      return e.name
+    }).indexOf(item.name);
+    list.splice(index, 1);
   }
 
-  allowDrop(event) {
-    event.preventDefault();
+  removeDroppedSupply(index: number) {
+    this.droppedSupplies.splice(index, 1);
   }
 
-  drop(event) {
-    event.stopPropagation();
-    event.preventDefault();
-    var data = event.dataTransfer.getData("Text");
-    event.target.appendChild(document.getElementById(data));
+  returnSupply(index: number) {
+    this.Supplies.push(this.droppedSupplies[index]);
+    this.droppedSupplies.splice(index, 1);
+  }
+
+  removeEquipment(item: any, list: Array<any>) {
+    let index = list.map(function (e) {
+      return e.name
+    }).indexOf(item.name);
+    list.splice(index, 1);
+  }
+
+  removeDroppedEquipment(index: number) {
+    this.droppedEquipment.splice(index, 1);
+  }
+
+  returnEquipment(index: number) {
+    this.Equipment.push(this.droppedEquipment[index]);
+    this.droppedEquipment.splice(index, 1);
   }
 }
 

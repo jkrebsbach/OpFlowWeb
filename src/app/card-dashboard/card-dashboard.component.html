@@ -50,44 +50,43 @@
     </mat-form-field>
   </div>
   <hr>
-  <!--how to delete items from a list, logic already in typescript
-  <ul *ngFor="let patient of data">
-      <li id="{{patient.id}}">{{patient.id}}<div (click)='deleteMe($event)'>X</div></li>
-  </ul>
--->
-<table>
-    <td class="fieldset-first">
-      <div >  
-        <!--Required Equipment -->
-        <fieldset >
-          <legend>Required Equipment</legend>
-            <div class="my-overflow">
-              <table>
-                <tr *ngFor="let patient of data">
-                  <td id="{{patient.id}}" class="droptarget" (drop)="drop($event)" (dragover)="$event.preventDefault();">
-                      <p (dragstart)="dragStart($event)" draggable="true" id="dragtarget">{{patient.id}}</p> <span (click)='deleteMe($event)'> X </span>
-                  </td>
-                </tr>
-              </table>
-            </div>
-        </fieldset>
-      </div>
-      
-    <td class="fieldset-second">
-      <fieldset id="field1">
-        <legend>Available Equipment</legend>
-          <div class="droptarget" (drop)="drop($event)" (dragover)="$event.preventDefault();">
-            <p (dragstart)="dragStart($event)" draggable="true" id="dragtarget">Drag me!</p>
-          </div>
-      </fieldset>
-    </td>
-
-    <td>  
-      <fieldset class="dragdrop" id="field2">
-        <legend>Unused Equipment</legend>
-          <div class="droptarget"(drop)="drop($event)" (dragover)="$event.preventDefault()"></div>
-      </fieldset>
-    </td>
-    
+  <table>
+      <td>
+          <h4>Used Items</h4>
+          <fieldset class="dragdrop" id="field1">
+              <legend>Supplies</legend>
+              <div class="my-overflow">
+                  <p draggable [dragScope]="'supplies'" *ngFor="let supply of Supplies" [dragData]="supply" class="list-group-item">{{supply.name}} Open {{supply.Open}} Hold {{supply.Hold}} Cost: {{supply.Cost}}</p>
+              </div>
+          </fieldset>
+      </td>
+      <td> 
+          <h4>Unused/Pulled Items</h4> 
+          <fieldset class="dragdrop" id="field2">
+              <legend>Unused</legend>
+              <div class="my-overflow" [dropScope]="'supplies'" [dragOverClass]="'drag-target-border'" droppable (onDrop)="onSupplyDrop($event)">
+                  <li *ngFor="let supply of droppedSupplies; let i = index" class="list-group-item">{{supply.name}} Pulled/Unused <i class="material-icons icon-green" (click)="returnSupply(i)">arrow_back</i><i class="material-icons icon-red" (click)="removeDroppedSupply(i)">clear</i></li>
+              </div>
+          </fieldset>
+      </td>
   </table>
+  
+  <table>
+          <td>
+              <fieldset class="dragdrop" id="field1">
+                  <legend>Equipment</legend>
+                  <div class="my-overflow">
+                      <p draggable [dragScope]="'equipment'" *ngFor="let equipment of Equipment" [dragData]="equipment" class="list-group-item">{{equipment.name}} Open {{equipment.Open}} Hold {{equipment.Hold}} Cost: {{equipment.Cost}}</p>
+                  </div>
+              </fieldset>
+          </td>
+          <td> 
+              <fieldset class="dragdrop" id="field2">
+                  <legend>Unused</legend>
+                  <div class="my-overflow" [dropScope]="'equipment'" [dragOverClass]="'drag-target-border'" droppable (onDrop)="onEquipmentDrop($event)">
+                      <li *ngFor="let equipment of droppedEquipment; let i = index" class="list-group-item">{{equipment.name}} Pulled/Unused <i class="material-icons icon-green" (click)="returnEquipment(i)">arrow_back</i><i class="material-icons icon-red" (click)="removeDroppedEquipment(i)">clear</i></li>
+                  </div>
+              </fieldset>
+          </td>
+      </table>
 

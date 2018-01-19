@@ -37,6 +37,7 @@ import { AuthHttp, AuthConfig, AUTH_PROVIDERS, provideAuth } from 'angular2-jwt'
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { TabNavComponent } from './tab-nav/tab-nav.component';
 import { EventService } from './scheduler/event.service';
+import { NgDragDropModule } from 'ng-drag-drop';
 
 
 
@@ -76,7 +77,8 @@ import { EventService } from './scheduler/event.service';
     HttpModule,
     MatSelectModule,
     MatTabsModule,
-    FullCalendarModule
+    FullCalendarModule,
+    NgDragDropModule.forRoot()
   ],
   exports: [
     BrowserAnimationsModule,

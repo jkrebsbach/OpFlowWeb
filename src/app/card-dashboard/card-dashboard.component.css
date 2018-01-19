@@ -1,22 +1,93 @@
-.patient-id{
-    text-align: center;
+
+/* Draggable*/
+
+.drag-border {
+    border: #ff525b dashed 2px;
 }
+
+.drag-handle {
+    cursor: move; /* fallback if grab cursor is unsupported */
+    cursor: grab;
+    cursor: -moz-grab;
+    cursor: -webkit-grab;
+}
+
+.drag-handle:active { 
+    cursor: grabbing;
+    cursor: -moz-grabbing;
+    cursor: -webkit-grabbing;
+}
+
+/* Droppable */
+
+.drag-hint-border {
+    border: #3c763d dashed 2px;
+}
+
+.drag-over-border {
+    border: #fbbc05 dashed 2px;
+}
+
+.drag-transit {
+    border: #3500FF dashed 2px;
+}
+.example-container {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .example-container > * {
+    position: relative;
+    width: 75%;
+  }
+  .textbox-half-width {
+    position: relative;
+    width: 37%;
+    display: flex;
+    flex-direction: column;
+  }
+
+
+.well {
+    position: relative;
+    overflow: hidden;
+}
+.fieldset-horizontal {
+    display: block;
+    margin: 0 10px;
+   /** float: left; */
+}
+
+fieldset {
+  vertical-align: top;
+  font-size: 11px;
+  margin: 0;
+  width: 550px;
+}
+
+
 .my-overflow {
-    overflow-y: auto;
-    height: 150px;
-    max-height: 150px;
-  }
-  .droptarget {
-    float: left; 
-    width: 85%; 
-    height: 85%;
-    margin: 15px;
-    padding: 10px;
-    border: 1px solid #aaaaaa;
-  }
-  .fieldset-first{
-      width: 45%;
-  }
-  .fieldset-second{
-    width: 45%;
+  overflow-y: auto;
+  height: 50px;
+  max-height: 50px;
+}
+.droptarget {
+  float: left;
+  min-height: 80px; 
+  width: 125%; 
+  height: 85%;
+  margin: 15px;
+  padding: 10px;
+  border: 1px solid #aaaaaa;
+}
+
+i{
+    font-size: 15px;
+}
+i.icon-red {
+    color: red;
+}
+
+i.icon-green {
+    color: greenyellow;
 }
