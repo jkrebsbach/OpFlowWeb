@@ -4,7 +4,7 @@
 
 * /
 ** /master => _Contains uncompiled source files for the project_
-** */public => _Document root_*
+** /public => _Document root_
 *** /app => _Sample pages from the Angle bootstrap theme_
 *** /server => _Sample json files that can be used until the API is connected._
 *** /vendor => _Third party libraries_
