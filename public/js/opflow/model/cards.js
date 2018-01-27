@@ -1,4 +1,4 @@
-define(['jquery', 'opflowxhr'], function($) {
+define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
 
     // Private members
     function card() {
@@ -27,7 +27,7 @@ define(['jquery', 'opflowxhr'], function($) {
          * @return array
          */
         find: function() {
-
+            opflowXhr.get('/api/card/list', {}, function(data) { console.log('success callback'); console.log('data')});
         },
 
         /**
