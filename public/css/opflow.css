@@ -6,7 +6,7 @@
     padding: 15px;
     font-weight: normal;
     background-color: #fafbfc;
-    border-bottom: 1px solid #cfdbe2;
+    border-bottom: 2px solid #000000;
 }
 
 .content-app-heading-table {
@@ -22,6 +22,37 @@
     width: 100%;
 }
 
-.app-header-table * {
+.app-header-table td {
     background-color: #ffffff;
+
+}
+
+.app-header-table tbody {
+    border: 1px solid #000000;
+    border-radius:10px;
+}
+
+.content-app-footer {
+    border-top: 2px solid #000000;
+    margin-top:1px;
+}
+
+.main-content-row {
+    height:500px;
+    background-color:#ffffff;
+}
+
+.app-logo {
+    margin-top: 10px;
+    margin-left: 15px;
+}
+
+.page-title h1 {
+    margin: auto;
+    margin-top: 10px;
+    color: #000000;
+    font-size: 24pt;
+    font-weight: normal;
+    font-style: italic;
+    text-align: center;
 }

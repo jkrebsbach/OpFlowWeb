@@ -487,7 +487,7 @@ body {
   }
   .wrapper > section,
   .wrapper > footer {
-    margin-left: 220px;
+    /*margin-left: 220px;*/
   }
   .wrapper > section.has-sidebar-right {
     margin-right: 240px;

@@ -73,123 +73,33 @@
 <div class="wrapper">
 <!-- top navbar-->
 <header class="topnavbar-wrapper">
-    <!-- START Top Navbar-->
-    <nav class="navbar topnavbar" role="navigation">
-        <!-- START navbar header-->
-        <div class="navbar-header">
-            <a class="navbar-brand" href="#/">
-                <div class="brand-logo">
+
+
+    <div class="navbar topnavbar row">
+        <div class="col col-2 col-lg-2">
+            <a href="#/">
+                <div class="app-logo">
                     <img class="img-responsive" src="img/logo.png" alt="App Logo">
-                </div>
-                <div class="brand-logo-collapsed">
-                    <img class="img-responsive" src="img/logo-single.png" alt="App Logo">
                 </div>
             </a>
         </div>
-        <!-- END navbar header-->
-        <!-- START Nav wrapper-->
-        <div class="nav-wrapper">
-            <!-- START Left navbar-->
-            <ul class="nav navbar-nav">
+        <div class="col col-8 col-lg-8 page-title">
+            <h1>Card</h1>
+        </div>
+        <div class="col col-2 col-lg-2">
+            <ul class="nav navbar-nav pull-right">
                 <li>
                     <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                    <a class="hidden-xs" href="#" data-trigger-resize="" data-toggle-state="aside-collapsed">
+                    <a class="hidden-xs" href="#">
                         <em class="fa fa-navicon"></em>
                     </a>
-                    <!-- Button to show/hide the sidebar on mobile. Visible on mobile only.-->
-                    <a class="visible-xs sidebar-toggle" href="#" data-toggle-state="aside-toggled" data-no-persist="true">
-                        <em class="fa fa-navicon"></em>
-                    </a>
-                </li>
-
-                <li>
-                    <!-- TODO: Replace inline styles with CSS -->
-                    <h3 style="margin-top:15px;">Card</h3>
                 </li>
             </ul>
-            <!-- END Left navbar-->
-
-
-
         </div>
-        <!-- END Nav wrapper-->
-        <!-- START Search form-->
-        <form class="navbar-form" role="search" action="search.html">
-            <div class="form-group has-feedback">
-                <input class="form-control" type="text" placeholder="Type and hit enter ...">
-                <div class="fa fa-times form-control-feedback" data-search-dismiss=""></div>
-            </div>
-            <button class="hidden btn btn-default" type="submit">Submit</button>
-        </form>
-        <!-- END Search form-->
-    </nav>
-    <!-- END Top Navbar-->
-</header>
-<!-- sidebar-->
-<aside class="aside">
-    <!-- START Sidebar (left)-->
-    <div class="aside-inner">
-        <nav class="sidebar" data-sidebar-anyclick-close="">
-            <!-- START sidebar nav-->
-            <ul class="nav">
-                <!-- START user info-->
-                <li class="has-user-block">
-                    <div class="collapse" id="user-block">
-                        <div class="item user-block">
-                            <!-- User picture-->
-                            <div class="user-block-picture">
-                                <div class="user-block-status">
-                                    <img class="img-thumbnail img-circle" src="img/user/02.jpg" alt="Avatar" width="60" height="60">
-                                    <div class="circle circle-success circle-lg"></div>
-                                </div>
-                            </div>
-                            <!-- Name and Job-->
-                            <div class="user-block-info">
-                                <span class="user-block-name">Hello, Mike</span>
-                                <span class="user-block-role">Designer</span>
-                            </div>
-                        </div>
-                    </div>
-                </li>
-                <!-- END user info-->
-                <!-- Iterates over all sidebar items-->
-                <li class="nav-heading ">
-                    <span data-localize="sidebar.heading.HEADER">Main Navigation</span>
-                </li>
-                <li class=" ">
-                    <a href="/dashboard.html" title="Dashboard">
-                        <em class="icon-speedometer"></em>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-                <li class=" ">
-                    <!-- TODO: Change index.html to card.html after prototyping -->
-                    <a href="/index.html" title="Card Setup">
-                        <div class="pull-right label label-info">3</div>
-                        <em class="icon-layers"></em>
-                        <span>Card Setup</span>
-                    </a>
-                </li>
-                <li class=" ">
-                    <a href="/flow.html" title="Flow Setup">
-                        <div class="pull-right label label-success">30</div>
-                        <em class="icon-directions"></em>
-                        <span>Flow Setup</span>
-                    </a>
-                </li>
-                <li class=" ">
-                    <a href="/room.html" title="Room Setup">
-                        <em class="icon-map"></em>
-                        <span>Room Setup</span>
-                    </a>
-                </li>
-
-            </ul>
-            <!-- END sidebar nav-->
-        </nav>
     </div>
-    <!-- END Sidebar (left)-->
-</aside>
+
+</header>
+
 
 <!-- Main section-->
 <section>
@@ -209,15 +119,31 @@
                             <td class="content-app-heading-table-label">Used</td>
                             <td>32</td>
                             <td class="content-app-heading-table-label">Specialty Default</td>
+                            <td>
+                                <label class="switch switch-sm">
+                                    <input checked="" type="checkbox">
+                                    <span></span>
+                                </label>
+                            </td>
                         </tr>
                         <tr>
                             <td class="content-app-heading-table-label">Bundle</td>
-                            <td>FEMPOP bypass with angio</td>
+                            <td>
+                                <select>
+                                    <option value="1">FEMPOP bypass with angio</option>
+                                </select>
+                            </td>
                             <td class="content-app-heading-table-label">Owner</td>
                             <td>MK</td>
                             <td class="content-app-heading-table-label">Location</td>
                             <td>REX</td>
                             <td class="content-app-heading-table-label">Surgeon Default</td>
+                            <td>
+                                <label class="switch switch-sm">
+                                    <input checked="" type="checkbox">
+                                    <span></span>
+                                </label>
+                            </td>
                         </tr>
                         </tbody>
                     </table>
@@ -244,7 +170,7 @@
                                     </label>
                                 </td>
                                 <td>B1324</td>
-                                <td><em class="icon-trash"></em></td>
+                                <td><em class="icon-close"></em></td>
                             </tr>
                             <tr>
                                 <td></td>
@@ -256,14 +182,14 @@
                                     </label>
                                 </td>
                                 <td>B1324</td>
-                                <td><em class="icon-trash"></em></td>
+                                <td><em class="icon-close"></em></td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>TIBIAL</td>
                                 <td>R</td>
                                 <td>B1324</td>
-                                <td><em class="icon-trash"></em></td>
+                                <td><em class="icon-close"></em></td>
                             </tr>
                         </tbody>
                     </table>
@@ -286,19 +212,19 @@
                                 <td></td>
                                 <td>Knowles</td>
                                 <td>Primary</td>
-                                <td><em class="icon-trash"></em></td>
+                                <td><em class="icon-close"></em></td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>Wood</td>
                                 <td>2</td>
-                                <td><em class="icon-trash"></em></td>
+                                <td><em class="icon-close"></em></td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>Rowe</td>
                                 <td>3</td>
-                                <td><em class="icon-trash"></em></td>
+                                <td><em class="icon-close"></em></td>
                             </tr>
                         </tbody>
                     </table>
@@ -308,16 +234,9 @@
 
 
 
-        <div class="row">
+        <div class="row main-content-row">
             <div class="col col-12 col-lg-12">
-
-
-
-                <p style="height:500px;width:100%;background-color:#ffffff;">Content Here</p>
-
-
-
-
+                <!-- Main content here -->
             </div>
         </div>
 
@@ -325,8 +244,7 @@
 
 
 
-
-        <div class="content-app-heading">
+        <div class="content-app-heading content-app-footer">
             <div class="row">
                 <div class="col col-8 col-lg-8">
                     <button class="mb-sm btn btn-success" type="button">Update Template</button>
