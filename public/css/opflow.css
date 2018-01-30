@@ -1,0 +1,27 @@
+.content-app-heading {
+    line-height: 1.1;
+    color: #929292;
+    margin: -15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    font-weight: normal;
+    background-color: #fafbfc;
+    border-bottom: 1px solid #cfdbe2;
+}
+
+.content-app-heading-table {
+    width: 100%;
+}
+
+.content-app-heading-table-label {
+    font-weight: bold;
+    color: #23b7e5;
+}
+
+.app-header-table {
+    width: 100%;
+}
+
+.app-header-table * {
+    background-color: #ffffff;
+}
