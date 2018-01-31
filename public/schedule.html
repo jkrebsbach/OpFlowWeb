@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+        <meta name="description" content="Bootstrap Admin App + jQuery">
+        <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
+        <title>Operative Flow Technologies</title>
+        <!-- =============== VENDOR STYLES ===============-->
+        <!-- FONT AWESOME-->
+        <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
+        <!-- SIMPLE LINE ICONS-->
+        <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
+        <!-- ANIMATE.CSS-->
+        <!--<link rel="stylesheet" href="../vendor/animate.css/animate.min.css">-->
+        <!-- WHIRL (spinners)-->
+        <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
+        <!-- =============== PAGE VENDOR STYLES ===============-->
+        <!-- WEATHER ICONS-->
+        <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+        <!-- =============== BOOTSTRAP STYLES ===============-->
+        <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
+        <!-- =============== APP STYLES ===============-->
+        <link rel="stylesheet" href="css/app.css" id="maincss">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    
+        <!-- =============== VENDOR SCRIPTS ===============-->
+    
+        <!-- JQUERY-->
+        <script src="../vendor/jquery/dist/jquery.js"></script>
+        <!-- MODERNIZR-->
+        <script src="../vendor/modernizr/modernizr.custom.js"></script>
+        <!-- MATCHMEDIA POLYFILL-->
+        <!--<script src="../vendor/matchMedia/matchMedia.js"></script>-->
+        <!-- BOOTSTRAP-->
+        <script src="../vendor/bootstrap/dist/js/bootstrap.js"></script>
+        <!-- STORAGE API-->
+        <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
+        <!-- ANIMO-->
+        <!--<script src="../vendor/animo.js/animo.js"></script>-->
+        <!-- SLIMSCROLL-->
+        <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+        <!-- SCREENFULL-->
+        <!--<script src="../vendor/screenfull/dist/screenfull.js"></script>-->
+        <!-- LOCALIZE-->
+        <!--<script src="../vendor/jquery-localize-i18n/dist/jquery.localize.js"></script>-->
+        <!-- RTL demo-->
+        <!--<script src="js/demo/demo-rtl.js"></script>-->
+
+    <!-- Require.js -->
+    <script src="/js/require.js"></script>
+    <script>
+        // Load global modules
+        require(['/js/global.js'], function() {
+            // Load page-specific modules
+            require(['opflow/view/cards'])
+        });
+
+     
+    </script>
+
+    <!-- Login Service -->
+    <script src="/js/opflow/loginservice.js"></script>
+   
+</head>
+
+<body>
+<div >
+<!-- top navbar-->
+<header >
+    <!-- START Top Navbar-->
+       
+    <!-- END Top Navbar-->
+</header>
+<!-- sidebar-->
+
+<!-- offsidebar-->
+
+<!-- Main section-->
+<section>
+    <!-- Page content-->
+    <div class="content-wrapper">
+        <div class="container-fluid">
+            <div class="row"  >
+                <div class="content-heading" style="width: 100%;" >
+                    
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 pull-left" style ='width: 33%; height: 27px; background-color: rgb(203, 209, 233);' >
+                            <div>OpFlowTech</div>
+                        </div> 
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 pull-left"style ='width:33%; height: 27px; background-color: rgb(203, 209, 233);' >
+                            <div>Schedule</div>
+                        </div>          
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 pull-left"style ='width: 33%; height: 27px; background-color: rgb(203, 209, 233);' >
+                            <div >Dr. Knowles</div>
+                        </div>
+                    
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4  pull-left" style ='width: 33%; height: 27px;  background-color: rgb(221, 223, 230);' >
+                        <div>Surgeon
+                            <label class="switch">
+                                <input  type="checkbox">
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                         
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4  pull-left"style ='width:33%; height: 27px;  background-color: rgb(221, 223, 230);' >
+                        <div> Room
+                            <label class="switch">
+                                <input checked type="checkbox">
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>                
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4  pull-left" style ='width: 33%; height: 27px;  background-color: rgb(221, 223, 230);' >
+                        <div >OR 2</div> 
+                    </div>
+                </div> 
+            </div>
+        </div>
+       
+           
+        <div class="container-fluid">
+            <div class="row">
+                <div class='col-lg-4 pull-left'>
+                    <div class="form-group">
+                        <input id="meeting" type="date" value="2011-01-13" style ='width:100%;'/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="row">
+                    <div class="col col-12 col-md-12">
+                        <div class="panel b">
+                            <table class="table bb">
+                                <tbody>
+                                <tr>
+                                    <td>
+                                        <input type="label" style="border:none" value="Rowe David" >
+                                        <input type="label"style="border:none" value="7:30AM">
+                                        <input type="label"style="border:none" value="REX HAV 2">
+                                    </td>
+                                   
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input type="label" style="border:none" value="47" >
+                                        <input type="label" style="border:none" value="M" >
+                                        
+                                        <input type="label"style="border:none"  value="Pref Card">
+                                        <i class="fa fa-check-square-o" style="font-size:24px;color:green"></i>
+                                        
+                                        <input type="label"style="border:none" value="Alert">
+                                        <i class="material-icons" style="font-size:24px;color:red">error_outline</i>
+                                        <input type="label" style="border:none" value="Display" >
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                            <input type="label" style="border:none" value="ARTERIOGRAM" >
+                                    </td>
+                                    
+                                </tr>
+                                <tr>
+                                    <td>
+                                            <input type="label" style="border:none" value="Expanded Description" >
+                                    </td>
+                                   
+                                </tr>
+                                
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                 </div>  
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- Page footer-->
+<footer>
+    <span>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col col-4 col-md-4">
+                        <div> Schedule
+                        </div>
+                </div>
+
+                <div class="col col-4 col-md-4">
+                        <div> Home
+                        </div>
+                </div>
+
+                <div class="col col-4 col-md-4">
+                        <div> Search Case
+                        </div>
+                </div>
+            </div>  
+        </div>  
+    </span>
+</footer>
+</div>
+
+
+<!-- =============== APP SCRIPTS ===============-->
+<script src="js/app.js"></script>
+</body>
+
+</html>
