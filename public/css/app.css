@@ -1188,7 +1188,7 @@ _:-ms-lang(x),
 @media only screen and (min-width: 768px) {
   .topnavbar {
     border: 0;
-    background-color: #0078D7;
+    background-color: #23b7e5;
     /*background-image: -webkit-linear-gradient(left, #5d9cec; 0%, #5d9cec; 100%);*/
     /*background-image: -o-linear-gradient(left, #5d9cec; 0%, #51c6ea 100%);*/
     /*background-image: linear-gradient(to right, #23b7e5 0%, #51c6ea 100%);*/

@@ -1,6 +1,6 @@
 .content-app-heading {
     line-height: 1.1;
-    color: #929292;
+    color: #000000;
     margin: -15px;
     margin-bottom: 20px;
     padding: 15px;
@@ -51,7 +51,7 @@
 .page-title h1 {
     margin: auto;
     margin-top: 10px;
-    color: #000000;
+    color: #FFFFFF;
     font-size: 24pt;
     font-weight: normal;
     font-style: italic;
