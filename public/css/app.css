@@ -284,7 +284,7 @@ fieldset .form-group {
   border: 0;
 }
 .nav.nav-pills .active > a {
-  background-color: #5d9cec;
+  background-color: #0078d7;
 }
 .dropdown-menu {
   border-radius: 3px;
@@ -487,7 +487,7 @@ body {
   }
   .wrapper > section,
   .wrapper > footer {
-    margin-left: 220px;
+    /*margin-left: 220px;*/
   }
   .wrapper > section.has-sidebar-right {
     margin-right: 240px;
@@ -1064,11 +1064,11 @@ _:-ms-lang(x),
   padding: 6px 15px;
 }
 .topnavbar .navbar-nav > li > .navbar-text {
-  color: #23b7e5;
+  color: #5d9cec;
 }
 .topnavbar .navbar-nav > li > a,
 .topnavbar .navbar-nav > .open > a {
-  color: #23b7e5;
+  color: #5d9cec;
 }
 .topnavbar .navbar-nav > li > a:hover,
 .topnavbar .navbar-nav > .open > a:hover,
@@ -1189,11 +1189,11 @@ _:-ms-lang(x),
   .topnavbar {
     border: 0;
     background-color: #23b7e5;
-    background-image: -webkit-linear-gradient(left, #23b7e5 0%, #51c6ea 100%);
-    background-image: -o-linear-gradient(left, #23b7e5 0%, #51c6ea 100%);
-    background-image: linear-gradient(to right, #23b7e5 0%, #51c6ea 100%);
-    background-repeat: repeat-x;
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ff23b7e5', endColorstr='#ff51c6ea', GradientType=1);
+    /*background-image: -webkit-linear-gradient(left, #5d9cec; 0%, #5d9cec; 100%);*/
+    /*background-image: -o-linear-gradient(left, #5d9cec; 0%, #51c6ea 100%);*/
+    /*background-image: linear-gradient(to right, #23b7e5 0%, #51c6ea 100%);*/
+    /*background-repeat: repeat-x;*/
+    /*filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ff23b7e5', endColorstr='#ff51c6ea', GradientType=1);*/
   }
   .topnavbar .navbar-header {
     background-image: none;
@@ -1338,7 +1338,7 @@ _:-ms-lang(x),
 .sidebar > .nav > li > .nav-item:hover {
   text-decoration: none;
   outline: none;
-  color: #23b7e5;
+  color: #5d9cec;
 }
 .sidebar > .nav > li > a > em,
 .sidebar > .nav > li > .nav-item > em {
@@ -1359,16 +1359,16 @@ _:-ms-lang(x),
 .sidebar > .nav > li.active .nav,
 .sidebar > .nav > li.open .nav {
   background-color: #fcfcfc;
-  color: #23b7e5;
+  color: #5d9cec;
 }
 .sidebar > .nav > li.active > .nav-item > em,
 .sidebar > .nav > li.open > .nav-item > em,
 .sidebar > .nav > li.active > a > em,
 .sidebar > .nav > li.open > a > em {
-  color: #23b7e5;
+  color: #5d9cec;
 }
 .sidebar > .nav > li.active {
-  border-left-color: #23b7e5;
+  border-left-color: #5d9cec;
 }
 .sidebar > .nav .label {
   display: block;
@@ -1405,7 +1405,7 @@ _:-ms-lang(x),
 .sidebar-subnav > li > .nav-item:focus,
 .sidebar-subnav > li > a:hover,
 .sidebar-subnav > li > .nav-item:hover {
-  color: #23b7e5;
+  color: #5d9cec;
 }
 .sidebar-subnav > li > a > em,
 .sidebar-subnav > li > .nav-item > em {
@@ -1415,12 +1415,12 @@ _:-ms-lang(x),
 }
 .sidebar-subnav > li.active > a,
 .sidebar-subnav > li.active > .nav-item {
-  color: #23b7e5;
+  color: #5d9cec;
 }
 .sidebar-subnav > li.active > a:after,
 .sidebar-subnav > li.active > .nav-item:after {
-  border-color: #23b7e5;
-  background-color: #23b7e5;
+  border-color: #5d9cec;
+  background-color: #5d9cec;
 }
 .sidebar-subnav > li .nav > li {
   padding-left: 5px;
@@ -1979,8 +1979,8 @@ fieldset[disabled] .btn-pink.focus {
   color: #27c24c;
 }
 .btn-outline.btn-info {
-  border-color: #23b7e5;
-  color: #23b7e5;
+  border-color: #5d9cec;
+  color: #5d9cec;
 }
 .btn-outline.btn-warning {
   border-color: #ff902b;
@@ -2852,7 +2852,7 @@ x:-o-prefocus,
   background-color: #27c24c;
 }
 .circle-info {
-  background-color: #23b7e5;
+  background-color: #5d9cec;
 }
 .circle-warning {
   background-color: #ff902b;
@@ -2894,7 +2894,7 @@ x:-o-prefocus,
   border: 1px solid #27c24c;
 }
 .circle-outline.circle-info {
-  border: 1px solid #23b7e5;
+  border: 1px solid #5d9cec;
 }
 .circle-outline.circle-warning {
   border: 1px solid #ff902b;
@@ -3049,7 +3049,7 @@ x:-o-prefocus,
 }
 .timeline > li > .timeline-badge.info,
 .timeline-alt > li > .timeline-badge.info {
-  background-color: #23b7e5;
+  background-color: #5d9cec;
 }
 .timeline > li > .timeline-badge.inverse,
 .timeline-alt > li > .timeline-badge.inverse {
@@ -6642,14 +6642,14 @@ body .whirl.helicopter:after {
   background-color: #5d9cec;
 }
 body .whirl.ringed:after {
-  border-right-color: #23b7e5;
+  border-right-color: #5d9cec;
   border-top-color: #7266ba;
   border-left-color: #7266ba;
   border-bottom-color: #7266ba;
 }
 body .whirl.traditional:after {
-  border-right-color: #23b7e5;
-  border-top-color: #23b7e5;
+  border-right-color: #5d9cec;
+  border-top-color: #5d9cec;
   border-left-color: #7266ba;
   border-bottom-color: #fad732;
 }
@@ -6938,7 +6938,7 @@ body .jvectormap-zoomout {
   padding-bottom: 30px;
 }
 .plan .plan-header {
-  background-color: #23b7e5;
+  background-color: #5d9cec;
   color: #fff;
   margin: 0;
   padding: 20px 10px;
@@ -6976,7 +6976,7 @@ body .jvectormap-zoomout {
   padding: 8px 24px;
 }
 .plan .plan-features > li > em {
-  color: #23b7e5;
+  color: #5d9cec;
   margin-right: 7px;
 }
 .plan .plan-features > li:last-child {
@@ -7345,7 +7345,7 @@ body .jvectormap-zoomout {
   color: inherit;
 }
 .bg-info {
-  background-color: #23b7e5;
+  background-color: #5d9cec;
   color: #fff !important;
 }
 .bg-info-light {
@@ -7353,7 +7353,7 @@ body .jvectormap-zoomout {
   color: #fff !important;
 }
 .bg-info-dark {
-  background-color: #1797be;
+  background-color: #5d9cec;
   color: #fff !important;
 }
 .bg-info small {
@@ -8008,8 +8008,8 @@ body .jvectormap-zoomout {
   border-radius: 3px;
   text-decoration: none;
   color: #fff;
-  background-color: #23b7e5;
-  border-color: #23b7e5;
+  background-color: #5d9cec;
+  border-color: #5d9cec;
 }
 .flatdoc-wrapper .button:focus,
 .flatdoc-wrapper .button.focus {
@@ -8056,10 +8056,10 @@ fieldset[disabled] .flatdoc-wrapper .button:focus,
 .flatdoc-wrapper .button.disabled.focus,
 .flatdoc-wrapper .button[disabled].focus,
 fieldset[disabled] .flatdoc-wrapper .button.focus {
-  background-color: #23b7e5;
-  border-color: #23b7e5;
+  background-color: #5d9cec;
+  border-color: #5d9cec;
 }
 .flatdoc-wrapper .button .badge {
-  color: #23b7e5;
+  color: #5d9cec;
   background-color: #fff;
 }
