@@ -75,35 +75,62 @@
 <header class="topnavbar-wrapper">
 
 
-    <div class="navbar topnavbar row">
-        <div class="col col-2 col-lg-2">
-            <div class="pull-left">
-                <a href="/">
-                    <div class="app-logo">
-                        <img class="img-responsive" src="img/logo.png" alt="App Logo">
+
+
+    <nav class="navbar navbar-fixed-top">
+        <div class="app-navbar row">
+                <div class="col col-2 col-lg-2">
+                    <div class="pull-left">
+                        <a href="/">
+                            <div class="app-logo">
+                                <img class="img-responsive" src="img/logo.png" alt="App Logo">
+                            </div>
+                        </a>
                     </div>
-                </a>
-            </div>
-            <div class="pull-left">
-                <a href="#" class="app-back-button">
-                    <em class="fa fa-chevron-circle-left"></em>
-                </a>
-            </div>
+                </div>
+                <div class="col col-2 col-lg-2 navbar-supplement">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><strong>Card Name</strong></td>
+                                <td>BW-BRS1</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Card Number</strong></td>
+                                <td>12343</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col col-4 col-lg-4 page-title">
+                    <h1>Card</h1>
+                </div>
+                <div class="col col-2 col-lg-2 navbar-supplement">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dr. Knowles</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col col-2 col-lg-2">
+                    <ul class="nav navbar-nav pull-right">
+                        <li>
+                            <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                            <a class="app-nav-icon" href="#">
+                                <em class="fa fa-navicon"></em>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
         </div>
-        <div class="col col-8 col-lg-8 page-title">
-            <h1>Card</h1>
-        </div>
-        <div class="col col-2 col-lg-2">
-            <ul class="nav navbar-nav pull-right">
-                <li>
-                    <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                    <a class="app-nav-icon" href="#">
-                        <em class="fa fa-navicon"></em>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
+    </nav>
+
+
+
+
+
 
 </header>
 
@@ -319,10 +346,27 @@
 <div class="content-app-heading content-app-footer">
     <div class="row">
         <div class="col col-8 col-lg-8">
-            <button class="mb-sm btn btn-success" type="button">Update Template</button>
-            <button class="mb-sm btn btn-warning" type="button">Save For This Case Only</button>
-            <button class="mb-sm btn btn-primary" type="button">Select This Card</button>
-            <button class="mb-sm btn btn-success" type="button">Co-Surgegion Card Review</button>
+
+            <table class="action-buttons-table">
+                <tr>
+                    <td class="app-back-button"><em class="fa fa-chevron-circle-left"></em></td>
+                    <td><img src="/img/btn_save.png"></td>
+                    <td><img src="/img/btn_save_case.png"></td>
+                    <td><img src="/img/btn_select.png"></td>
+                    <td><img src="/img/btn_confirm.png"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>Update / Select Template</td>
+                    <td>Save For This Case Only</td>
+                    <td>Select This Card</td>
+                    <td>Co-Surgeon Card Review</td>
+                </tr>
+            </table>
+
+
+
+
         </div>
         <div class="col col-4 col-lg-4">
             <h1>Total Card Cost: $1106.11</h1>

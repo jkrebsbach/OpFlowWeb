@@ -1,3 +1,5 @@
+body { padding-top: 70px; }
+
 .content-app-heading {
     line-height: 1.1;
     color: #000000;
@@ -13,9 +15,12 @@
     width: 100%;
 }
 
+.app-navbar {
+    background-color: #23B7E5;
+}
+
 .content-app-heading-table-label {
     font-weight: bold;
-    /*color: #1797be;*/
     color: #0078D7;
 }
 
@@ -35,11 +40,12 @@
 
 .content-app-footer {
     border-top: 2px solid #000000;
-    margin-top:1px;
+    margin-top:20px;
+    padding-top: 20px;
+
 }
 
 .main-content-row {
-    height:500px;
     background-color:#ffffff;
 }
 
@@ -52,14 +58,15 @@
     margin: auto;
     margin-top: 10px;
     color: #FFFFFF;
-    font-size: 20pt;
+    font-size: 24pt;
     font-weight: normal;
     font-style: italic;
     text-align: center;
 }
 
 .app-nav-icon {
-    font-size: 24pt;
+    font-size: 20pt;
+    color: #FFFFFF;
 }
 
 .add-sign {
@@ -70,13 +77,27 @@
     color: red;
 }
 
-.app-back-button {
-    /*color: #f6fafb;*/
-    color:black;
-    font-size: 20pt;
-    margin-left: 40px;
+.navbar-supplement {
+    padding-top: 5px;
+    color: #ffffff;
 }
 
-.app-back-button * {
-    padding-top:20px;
+.navbar-supplement td {
+    padding-left: 20px;
+}
+
+.action-buttons-table {
+    width: 50%;
+    text-align:center;
+    margin-bottom: 40px;
+}
+
+.action-buttons-table img{
+    margin: auto;
+}
+
+.app-back-button {
+    color: #23B7E5;
+    font-size: 24pt;
+    text-align:center;
 }
