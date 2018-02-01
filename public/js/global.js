@@ -9,6 +9,6 @@ requirejs.config({
 // Start the main app logic.
 requirejs(['jquery'], function($) {
 
-    // TODO: Remove debugging code
-    console.log('Global initialization');
+    // TODO: Remove this line for production
+    localStorage.clear();
 });
