@@ -7,6 +7,7 @@
     <meta name="description" content="Bootstrap Admin App + jQuery">
     <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
     <title>Operative Flow Technologies</title>
+
     <!-- =============== VENDOR STYLES ===============-->
     <!-- FONT AWESOME-->
     <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
@@ -26,6 +27,8 @@
 
 
 
+    <!-- =============== OPFLOW STYLES ===============-->
+    <link rel="stylesheet" href="css/opflow.css">
 
     <!-- =============== VENDOR SCRIPTS ===============-->
 
@@ -70,1426 +73,277 @@
 <div class="wrapper">
 <!-- top navbar-->
 <header class="topnavbar-wrapper">
-    <!-- START Top Navbar-->
-    <nav class="navbar topnavbar" role="navigation">
-        <!-- START navbar header-->
-        <div class="navbar-header">
-            <a class="navbar-brand" href="#/">
-                <div class="brand-logo">
-                    <img class="img-responsive" src="img/logo.png" alt="App Logo">
-                </div>
-                <div class="brand-logo-collapsed">
-                    <img class="img-responsive" src="img/logo-single.png" alt="App Logo">
-                </div>
-            </a>
-        </div>
-        <!-- END navbar header-->
-        <!-- START Nav wrapper-->
-        <div class="nav-wrapper">
-            <!-- START Left navbar-->
-            <ul class="nav navbar-nav">
-                <li>
-                    <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                    <a class="hidden-xs" href="#" data-trigger-resize="" data-toggle-state="aside-collapsed">
-                        <em class="fa fa-navicon"></em>
-                    </a>
-                    <!-- Button to show/hide the sidebar on mobile. Visible on mobile only.-->
-                    <a class="visible-xs sidebar-toggle" href="#" data-toggle-state="aside-toggled" data-no-persist="true">
-                        <em class="fa fa-navicon"></em>
-                    </a>
-                </li>
-                <!-- START User avatar toggle-->
-                <li>
-                    <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                    <a id="user-block-toggle" href="#user-block" data-toggle="collapse">
-                        <em class="icon-user"></em>
-                    </a>
-                </li>
-                <!-- END User avatar toggle-->
-                <!-- START lock screen-->
-                <li>
-                    <a href="lock.html" title="Lock screen">
-                        <em class="icon-lock"></em>
-                    </a>
-                </li>
-                <!-- END lock screen-->
-            </ul>
-            <!-- END Left navbar-->
-            <!-- START Right Navbar-->
-            <ul class="nav navbar-nav navbar-right">
-                <!-- Search icon-->
-                <li>
-                    <a href="#" data-search-open="">
-                        <em class="icon-magnifier"></em>
-                    </a>
-                </li>
-                <!-- Fullscreen (only desktops)-->
-                <li class="visible-lg">
-                    <a href="#" data-toggle-fullscreen="">
-                        <em class="fa fa-expand"></em>
-                    </a>
-                </li>
-                <!-- START Alert menu-->
-                <li class="dropdown dropdown-list">
-                    <a href="#" data-toggle="dropdown">
-                        <em class="icon-bell"></em>
-                        <div class="label label-danger">11</div>
-                    </a>
-                    <!-- START Dropdown menu-->
-                    <ul class="dropdown-menu animated flipInX">
-                        <li>
-                            <!-- START list group-->
-                            <div class="list-group">
-                                <!-- list item-->
-                                <a class="list-group-item" href="#">
-                                    <div class="media-box">
-                                        <div class="pull-left">
-                                            <em class="fa fa-twitter fa-2x text-info"></em>
-                                        </div>
-                                        <div class="media-box-body clearfix">
-                                            <p class="m0">New followers</p>
-                                            <p class="m0 text-muted">
-                                                <small>1 new follower</small>
-                                            </p>
-                                        </div>
-                                    </div>
-                                </a>
-                                <!-- list item-->
-                                <a class="list-group-item" href="#">
-                                    <div class="media-box">
-                                        <div class="pull-left">
-                                            <em class="fa fa-envelope fa-2x text-warning"></em>
-                                        </div>
-                                        <div class="media-box-body clearfix">
-                                            <p class="m0">New e-mails</p>
-                                            <p class="m0 text-muted">
-                                                <small>You have 10 new emails</small>
-                                            </p>
-                                        </div>
-                                    </div>
-                                </a>
-                                <!-- list item-->
-                                <a class="list-group-item" href="#">
-                                    <div class="media-box">
-                                        <div class="pull-left">
-                                            <em class="fa fa-tasks fa-2x text-success"></em>
-                                        </div>
-                                        <div class="media-box-body clearfix">
-                                            <p class="m0">Pending Tasks</p>
-                                            <p class="m0 text-muted">
-                                                <small>11 pending task</small>
-                                            </p>
-                                        </div>
-                                    </div>
-                                </a>
-                                <!-- last list item-->
-                                <a class="list-group-item" href="#">
-                                    <small>More notifications</small>
-                                    <span class="label label-danger pull-right">14</span>
-                                </a>
-                            </div>
-                            <!-- END list group-->
-                        </li>
-                    </ul>
-                    <!-- END Dropdown menu-->
-                </li>
-                <!-- END Alert menu-->
-                <!-- START Offsidebar button-->
-                <li>
-                    <a href="#" data-toggle-state="offsidebar-open" data-no-persist="true">
-                        <em class="icon-notebook"></em>
-                    </a>
-                </li>
-                <!-- END Offsidebar menu-->
-            </ul>
-            <!-- END Right Navbar-->
-        </div>
-        <!-- END Nav wrapper-->
-        <!-- START Search form-->
-        <form class="navbar-form" role="search" action="search.html">
-            <div class="form-group has-feedback">
-                <input class="form-control" type="text" placeholder="Type and hit enter ...">
-                <div class="fa fa-times form-control-feedback" data-search-dismiss=""></div>
-            </div>
-            <button class="hidden btn btn-default" type="submit">Submit</button>
-        </form>
-        <!-- END Search form-->
-    </nav>
-    <!-- END Top Navbar-->
-</header>
-<!-- sidebar-->
-<aside class="aside">
-<!-- START Sidebar (left)-->
-<div class="aside-inner">
-<nav class="sidebar" data-sidebar-anyclick-close="">
-<!-- START sidebar nav-->
-<ul class="nav">
-    <!-- START user info-->
-    <li class="has-user-block">
-        <div class="collapse" id="user-block">
-            <div class="item user-block">
-                <!-- User picture-->
-                <div class="user-block-picture">
-                    <div class="user-block-status">
-                        <img class="img-thumbnail img-circle" src="img/user/02.jpg" alt="Avatar" width="60" height="60">
-                        <div class="circle circle-success circle-lg"></div>
-                    </div>
-                </div>
-                <!-- Name and Job-->
-                <div class="user-block-info">
-                    <span class="user-block-name">Hello, Mike</span>
-                    <span class="user-block-role">Designer</span>
-                </div>
-            </div>
-        </div>
-    </li>
-    <!-- END user info-->
-    <!-- Iterates over all sidebar items-->
-    <li class="nav-heading ">
-        <span data-localize="sidebar.heading.HEADER">Main Navigation</span>
-    </li>
-    <li class=" ">
-        <a href="/dashboard.html" title="Dashboard">
-            <em class="icon-speedometer"></em>
-            <span>Dashboard</span>
-        </a>
-    </li>
-    <li class=" ">
-        <!-- TODO: Change index.html to card.html after prototyping -->
-        <a href="/index.html" title="Card Setup">
-            <div class="pull-right label label-info">3</div>
-            <em class="icon-layers"></em>
-            <span>Card Setup</span>
-        </a>
-    </li>
-    <li class=" ">
-        <a href="/flow.html" title="Flow Setup">
-            <div class="pull-right label label-success">30</div>
-            <em class="icon-directions"></em>
-            <span>Flow Setup</span>
-        </a>
-    </li>
-    <li class=" ">
-        <a href="/room.html" title="Room Setup">
-            <em class="icon-map"></em>
-            <span>Room Setup</span>
-        </a>
-    </li>
 
-</ul>
-<!-- END sidebar nav-->
-</nav>
-</div>
-<!-- END Sidebar (left)-->
-</aside>
-<!-- offsidebar-->
-<aside class="offsidebar hide">
-<!-- START Off Sidebar (right)-->
-<nav>
-<div role="tabpanel">
-<!-- Nav tabs-->
-<ul class="nav nav-tabs nav-justified" role="tablist">
-    <li class="active" role="presentation">
-        <a href="#app-settings" aria-controls="app-settings" role="tab" data-toggle="tab">
-            <em class="icon-equalizer fa-lg"></em>
-        </a>
-    </li>
-    <li role="presentation">
-        <a href="#app-chat" aria-controls="app-chat" role="tab" data-toggle="tab">
-            <em class="icon-user fa-lg"></em>
-        </a>
-    </li>
-</ul>
-<!-- Tab panes-->
-<div class="tab-content">
-<div class="tab-pane fade in active" id="app-settings" role="tabpanel">
-    <h3 class="text-center text-thin">Settings</h3>
-    <div class="p">
-        <h4 class="text-muted text-thin">Themes</h4>
-        <div class="table-grid mb">
-            <div class="col mb">
-                <div class="setting-color">
-                    <label data-load-css="css/theme-a.css">
-                        <input type="radio" name="setting-theme" checked="checked">
-                        <span class="icon-check"></span>
-                                    <span class="split">
-                                       <span class="color bg-info"></span>
-                                       <span class="color bg-info-light"></span>
-                                    </span>
-                        <span class="color bg-white"></span>
-                    </label>
-                </div>
-            </div>
-            <div class="col mb">
-                <div class="setting-color">
-                    <label data-load-css="css/theme-b.css">
-                        <input type="radio" name="setting-theme">
-                        <span class="icon-check"></span>
-                                    <span class="split">
-                                       <span class="color bg-green"></span>
-                                       <span class="color bg-green-light"></span>
-                                    </span>
-                        <span class="color bg-white"></span>
-                    </label>
-                </div>
-            </div>
-            <div class="col mb">
-                <div class="setting-color">
-                    <label data-load-css="css/theme-c.css">
-                        <input type="radio" name="setting-theme">
-                        <span class="icon-check"></span>
-                                    <span class="split">
-                                       <span class="color bg-purple"></span>
-                                       <span class="color bg-purple-light"></span>
-                                    </span>
-                        <span class="color bg-white"></span>
-                    </label>
-                </div>
-            </div>
-            <div class="col mb">
-                <div class="setting-color">
-                    <label data-load-css="css/theme-d.css">
-                        <input type="radio" name="setting-theme">
-                        <span class="icon-check"></span>
-                                    <span class="split">
-                                       <span class="color bg-danger"></span>
-                                       <span class="color bg-danger-light"></span>
-                                    </span>
-                        <span class="color bg-white"></span>
-                    </label>
-                </div>
-            </div>
-        </div>
-        <div class="table-grid mb">
-            <div class="col mb">
-                <div class="setting-color">
-                    <label data-load-css="css/theme-e.css">
-                        <input type="radio" name="setting-theme">
-                        <span class="icon-check"></span>
-                                    <span class="split">
-                                       <span class="color bg-info-dark"></span>
-                                       <span class="color bg-info"></span>
-                                    </span>
-                        <span class="color bg-gray-dark"></span>
-                    </label>
-                </div>
-            </div>
-            <div class="col mb">
-                <div class="setting-color">
-                    <label data-load-css="css/theme-f.css">
-                        <input type="radio" name="setting-theme">
-                        <span class="icon-check"></span>
-                                    <span class="split">
-                                       <span class="color bg-green-dark"></span>
-                                       <span class="color bg-green"></span>
-                                    </span>
-                        <span class="color bg-gray-dark"></span>
-                    </label>
-                </div>
-            </div>
-            <div class="col mb">
-                <div class="setting-color">
-                    <label data-load-css="css/theme-g.css">
-                        <input type="radio" name="setting-theme">
-                        <span class="icon-check"></span>
-                                    <span class="split">
-                                       <span class="color bg-purple-dark"></span>
-                                       <span class="color bg-purple"></span>
-                                    </span>
-                        <span class="color bg-gray-dark"></span>
-                    </label>
-                </div>
-            </div>
-            <div class="col mb">
-                <div class="setting-color">
-                    <label data-load-css="css/theme-h.css">
-                        <input type="radio" name="setting-theme">
-                        <span class="icon-check"></span>
-                                    <span class="split">
-                                       <span class="color bg-danger-dark"></span>
-                                       <span class="color bg-danger"></span>
-                                    </span>
-                        <span class="color bg-gray-dark"></span>
-                    </label>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="p">
-        <h4 class="text-muted text-thin">Layout</h4>
-        <div class="clearfix">
-            <p class="pull-left">Fixed</p>
-            <div class="pull-right">
-                <label class="switch">
-                    <input id="chk-fixed" type="checkbox" data-toggle-state="layout-fixed">
-                    <span></span>
-                </label>
-            </div>
-        </div>
-        <div class="clearfix">
-            <p class="pull-left">Boxed</p>
-            <div class="pull-right">
-                <label class="switch">
-                    <input id="chk-boxed" type="checkbox" data-toggle-state="layout-boxed">
-                    <span></span>
-                </label>
-            </div>
-        </div>
-        <div class="clearfix">
-            <p class="pull-left">RTL</p>
-            <div class="pull-right">
-                <label class="switch">
-                    <input id="chk-rtl" type="checkbox">
-                    <span></span>
-                </label>
-            </div>
-        </div>
-    </div>
-    <div class="p">
-        <h4 class="text-muted text-thin">Aside</h4>
-        <div class="clearfix">
-            <p class="pull-left">Collapsed</p>
-            <div class="pull-right">
-                <label class="switch">
-                    <input id="chk-collapsed" type="checkbox" data-toggle-state="aside-collapsed">
-                    <span></span>
-                </label>
-            </div>
-        </div>
-        <div class="clearfix">
-            <p class="pull-left">Collapsed Text</p>
-            <div class="pull-right">
-                <label class="switch">
-                    <input id="chk-collapsed-text" type="checkbox" data-toggle-state="aside-collapsed-text">
-                    <span></span>
-                </label>
-            </div>
-        </div>
-        <div class="clearfix">
-            <p class="pull-left">Float</p>
-            <div class="pull-right">
-                <label class="switch">
-                    <input id="chk-float" type="checkbox" data-toggle-state="aside-float">
-                    <span></span>
-                </label>
-            </div>
-        </div>
-        <div class="clearfix">
-            <p class="pull-left">Hover</p>
-            <div class="pull-right">
-                <label class="switch">
-                    <input id="chk-hover" type="checkbox" data-toggle-state="aside-hover">
-                    <span></span>
-                </label>
-            </div>
-        </div>
-        <div class="clearfix">
-            <p class="pull-left">Show Scrollbar</p>
-            <div class="pull-right">
-                <label class="switch">
-                    <input id="chk-hover" type="checkbox" data-toggle-state="show-scrollbar" data-target=".sidebar">
-                    <span></span>
-                </label>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="tab-pane fade" id="app-chat" role="tabpanel">
-    <h3 class="text-center text-thin">Connections</h3>
-    <ul class="nav">
-        <!-- START list title-->
-        <li class="p">
-            <small class="text-muted">ONLINE</small>
-        </li>
-        <!-- END list title-->
-        <li>
-            <!-- START User status-->
-            <a class="media-box p mt0" href="#">
-                              <span class="pull-right">
-                                 <span class="circle circle-success circle-lg"></span>
-                              </span>
-                              <span class="pull-left">
-                                 <!-- Contact avatar-->
-                                 <img class="media-box-object img-circle thumb48" src="img/user/05.jpg" alt="Image">
-                              </span>
-                <!-- Contact info-->
-                              <span class="media-box-body">
-                                 <span class="media-box-heading">
-                                    <strong>Juan Sims</strong>
-                                    <br>
-                                    <small class="text-muted">Designeer</small>
-                                 </span>
-                              </span>
-            </a>
-            <!-- END User status-->
-            <!-- START User status-->
-            <a class="media-box p mt0" href="#">
-                              <span class="pull-right">
-                                 <span class="circle circle-success circle-lg"></span>
-                              </span>
-                              <span class="pull-left">
-                                 <!-- Contact avatar-->
-                                 <img class="media-box-object img-circle thumb48" src="img/user/06.jpg" alt="Image">
-                              </span>
-                <!-- Contact info-->
-                              <span class="media-box-body">
-                                 <span class="media-box-heading">
-                                    <strong>Maureen Jenkins</strong>
-                                    <br>
-                                    <small class="text-muted">Designeer</small>
-                                 </span>
-                              </span>
-            </a>
-            <!-- END User status-->
-            <!-- START User status-->
-            <a class="media-box p mt0" href="#">
-                              <span class="pull-right">
-                                 <span class="circle circle-danger circle-lg"></span>
-                              </span>
-                              <span class="pull-left">
-                                 <!-- Contact avatar-->
-                                 <img class="media-box-object img-circle thumb48" src="img/user/07.jpg" alt="Image">
-                              </span>
-                <!-- Contact info-->
-                              <span class="media-box-body">
-                                 <span class="media-box-heading">
-                                    <strong>Billie Dunn</strong>
-                                    <br>
-                                    <small class="text-muted">Designeer</small>
-                                 </span>
-                              </span>
-            </a>
-            <!-- END User status-->
-            <!-- START User status-->
-            <a class="media-box p mt0" href="#">
-                              <span class="pull-right">
-                                 <span class="circle circle-warning circle-lg"></span>
-                              </span>
-                              <span class="pull-left">
-                                 <!-- Contact avatar-->
-                                 <img class="media-box-object img-circle thumb48" src="img/user/08.jpg" alt="Image">
-                              </span>
-                <!-- Contact info-->
-                              <span class="media-box-body">
-                                 <span class="media-box-heading">
-                                    <strong>Tomothy Roberts</strong>
-                                    <br>
-                                    <small class="text-muted">Designer</small>
-                                 </span>
-                              </span>
-            </a>
-            <!-- END User status-->
-        </li>
-        <!-- START list title-->
-        <li class="p">
-            <small class="text-muted">OFFLINE</small>
-        </li>
-        <!-- END list title-->
-        <li>
-            <!-- START User status-->
-            <a class="media-box p mt0" href="#">
-                              <span class="pull-right">
-                                 <span class="circle circle-lg"></span>
-                              </span>
-                              <span class="pull-left">
-                                 <!-- Contact avatar-->
-                                 <img class="media-box-object img-circle thumb48" src="img/user/09.jpg" alt="Image">
-                              </span>
-                <!-- Contact info-->
-                              <span class="media-box-body">
-                                 <span class="media-box-heading">
-                                    <strong>Lawrence Robinson</strong>
-                                    <br>
-                                    <small class="text-muted">Developer</small>
-                                 </span>
-                              </span>
-            </a>
-            <!-- END User status-->
-            <!-- START User status-->
-            <a class="media-box p mt0" href="#">
-                              <span class="pull-right">
-                                 <span class="circle circle-lg"></span>
-                              </span>
-                              <span class="pull-left">
-                                 <!-- Contact avatar-->
-                                 <img class="media-box-object img-circle thumb48" src="img/user/10.jpg" alt="Image">
-                              </span>
-                <!-- Contact info-->
-                              <span class="media-box-body">
-                                 <span class="media-box-heading">
-                                    <strong>Tyrone Owens</strong>
-                                    <br>
-                                    <small class="text-muted">Designer</small>
-                                 </span>
-                              </span>
-            </a>
-            <!-- END User status-->
-        </li>
-        <li>
-            <div class="p-lg text-center">
-                <!-- Optional link to list more users-->
-                <a class="btn btn-purple btn-sm" href="#" title="See more contacts">
-                    <strong>Load more..</strong>
+
+    <div class="navbar topnavbar row">
+        <div class="col col-2 col-lg-2">
+            <div class="pull-left">
+                <a href="/">
+                    <div class="app-logo">
+                        <img class="img-responsive" src="img/logo.png" alt="App Logo">
+                    </div>
                 </a>
             </div>
-        </li>
-    </ul>
-    <!-- Extra items-->
-    <div class="p">
-        <p>
-            <small class="text-muted">Tasks completion</small>
-        </p>
-        <div class="progress progress-xs m0">
-            <div class="progress-bar progress-bar-success progress-80" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
-                <span class="sr-only">80% Complete</span>
+            <div class="pull-left">
+                <a href="#" class="app-back-button">
+                    <em class="fa fa-chevron-circle-left"></em>
+                </a>
             </div>
         </div>
-    </div>
-    <div class="p">
-        <p>
-            <small class="text-muted">Upload quota</small>
-        </p>
-        <div class="progress progress-xs m0">
-            <div class="progress-bar progress-bar-warning progress-40" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
-                <span class="sr-only">40% Complete</span>
-            </div>
+        <div class="col col-8 col-lg-8 page-title">
+            <h1>Card</h1>
+        </div>
+        <div class="col col-2 col-lg-2">
+            <ul class="nav navbar-nav pull-right">
+                <li>
+                    <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                    <a class="app-nav-icon" href="#">
+                        <em class="fa fa-navicon"></em>
+                    </a>
+                </li>
+            </ul>
         </div>
     </div>
-</div>
-</div>
-</div>
-</nav>
-<!-- END Off Sidebar (right)-->
-</aside>
+
+</header>
+
+
 <!-- Main section-->
 <section>
-    <!-- Page content-->
-    <div class="content-wrapper">
-        <div class="content-heading">
-            <div class="pull-right">
-                <div class="label label-info">Card Number 12343</div>
-                <div class="label label-info">Card Name BW-BRS1</div>
-            </div>
-            Card Setup
+<!-- Page content-->
+<div class="content-wrapper">
+<div class="content-app-heading">
+
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <table class="content-app-heading-table">
+                <tbody>
+                <tr>
+                    <td class="content-app-heading-table-label">Card Name</td>
+                    <td>BW-BRS1</td>
+                    <td class="content-app-heading-table-label">Card Number</td>
+                    <td>12343</td>
+                    <td class="content-app-heading-table-label">Used</td>
+                    <td>32</td>
+                    <td class="content-app-heading-table-label">Specialty Default</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="content-app-heading-table-label">Bundle</td>
+                    <td>
+                        <select>
+                            <option value="1">FEMPOP bypass with angio</option>
+                        </select>
+                    </td>
+                    <td class="content-app-heading-table-label">Owner</td>
+                    <td>MK</td>
+                    <td class="content-app-heading-table-label">Location</td>
+                    <td>REX</td>
+                    <td class="content-app-heading-table-label">Surgeon Default</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col col-1 col-lg-1"></div>
+        <div class="col col-3 col-lg-3">
+            <table class="app-header-table">
+                <thead>
+                <tr>
+                    <th class="add-sign"><em class="icon-plus"></em></th>
+                    <th class="content-app-heading-table-label">Procedure(s)</th>
+                    <th class="content-app-heading-table-label">Status</th>
+                    <th class="content-app-heading-table-label">Card</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td></td>
+                    <td>Angiogram</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                    <td>B1324</td>
+                    <td class="remove-sign"><em class="icon-close"></em></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>FEMPOP</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                    <td>B1324</td>
+                    <td class="remove-sign"><em class="icon-close"></em></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>TIBIAL</td>
+                    <td>R</td>
+                    <td>B1324</td>
+                    <td class="remove-sign"><em class="icon-close"></em></td>
+                </tr>
+                </tbody>
+            </table>
         </div>
 
+        <div class="col col-2 col-lg-2">
+            <table class="app-header-table">
+                <thead>
+                <tr>
+                    <th class="add-sign"><em class="icon-plus"></em></th>
+                    <th class="content-app-heading-table-label">Surgeon(s)</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td></td>
+                    <td>Knowles</td>
+                    <td>Primary</td>
+                    <td class="remove-sign"><em class="icon-close"></em></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>Wood</td>
+                    <td>2</td>
+                    <td class="remove-sign"><em class="icon-close"></em></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>Rowe</td>
+                    <td>3</td>
+                    <td class="remove-sign"><em class="icon-close"></em></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
-        <div class="row">
-            <div class="col-12 col-lg-12">
 
-                <div class="row">
 
-                    <div class="col col-3 col-md-3">
-                        <div class="panel b">
+<div class="row main-content-row">
+    <div class="col col-12 col-lg-12">
+        <!-- Main content here -->
 
-                            <table class="table bb">
-                                <tbody>
-                                <tr>
-                                    <td>
-                                        <strong>Specialty Default</strong>
-                                    </td>
-                                    <td>
-                                        <label class="switch">
-                                            <input checked="" type="checkbox">
-                                            <span></span>
-                                        </label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <strong>Surgeon Default</strong>
-                                    </td>
-                                    <td>
-                                        <label class="switch">
-                                            <input checked="" type="checkbox">
-                                            <span></span>
-                                        </label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <strong>Location</strong>
-                                    </td>
-                                    <td>REX</td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <strong>Used</strong>
-                                    </td>
-                                    <td>34</td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <strong>Bundle</strong>
-                                    </td>
-                                    <td>
-                                        <select class="form-control select2-hidden-accessible" id="select2-1" tabindex="-1" aria-hidden="true">
-                                            <option value="1">FEMPOP bypass with angio</option>
-                                        </select>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <strong>Owner</strong>
-                                    </td>
-                                    <td>MK</td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <strong>Procedures</strong>
-                                    </td>
-                                    <td>
-                                        <div class="slimScrollDiv" style="position: relative; overflow: hidden; width: auto; height: 120px;"><div class="list-group" data-height="120" data-scrollable="" style="overflow: hidden; width: auto; height: 120px;">
-                                            <table class="table table-bordered bg-transparent">
-                                                <tbody>
-                                                <tr>
-                                                    <td><a class="text-muted" href="">Angiogram</a></td>
-                                                    <td>
-                                                        <label class="switch">
-                                                            <input checked="" type="checkbox">
-                                                            <span></span>
-                                                        </label>
-                                                    </td>
-                                                    <td></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a class="text-muted" href="">TEMPOP</a></td>
-                                                    <td>
-                                                        <label class="switch">
-                                                            <input type="checkbox">
-                                                            <span></span>
-                                                        </label>
-                                                    </td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a class="text-muted" href="">TIBIAL</a></td>
-                                                    <td>
-                                                        <label class="switch">
-                                                            <input type="checkbox">
-                                                            <span></span>
-                                                        </label>
-                                                    </td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        <div class="slimScrollBar" style="background: rgb(0, 0, 0) none repeat scroll 0% 0%; width: 7px; position: absolute; top: 0px; opacity: 0.4; display: none; border-radius: 7px; z-index: 99; right: 1px; height: 74.6114px;"></div><div class="slimScrollRail" style="width: 7px; height: 100%; position: absolute; top: 0px; display: none; border-radius: 7px; background: rgb(51, 51, 51) none repeat scroll 0% 0%; opacity: 0.2; z-index: 90; right: 1px;"></div></div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <strong>Surgeon Team</strong>
-                                    </td>
-                                    <td>
-                                        <div class="slimScrollDiv" style="position: relative; overflow: hidden; width: auto; height: 120px;"><div class="list-group" data-height="120" data-scrollable="" style="overflow: hidden; width: auto; height: 120px;">
-                                            <table class="table table-bordered bg-transparent">
-                                                <tbody>
-                                                <tr>
-                                                    <td><a class="text-muted" href="">Knowles</a></td>
-                                                    <td>Primary</td>
-                                                    <td></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a class="text-muted" href="">Wood</a></td>
-                                                    <td>2</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a class="text-muted" href="">Rowe</a></td>
-                                                    <td>3</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a class="text-muted" href="">Scroll Demo</a></td>
-                                                    <td>3</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
 
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        <div class="slimScrollBar" style="background: rgb(0, 0, 0) none repeat scroll 0% 0%; width: 7px; position: absolute; top: 0px; opacity: 0.4; display: none; border-radius: 7px; z-index: 99; right: 1px; height: 74.6114px;"></div><div class="slimScrollRail" style="width: 7px; height: 100%; position: absolute; top: 0px; display: none; border-radius: 7px; background: rgb(51, 51, 51) none repeat scroll 0% 0%; opacity: 0.2; z-index: 90; right: 1px;"></div></div>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+        <ul class="nav nav-tabs">
+            <li class="active"><a data-toggle="tab" href="#summary">Summary</a></li>
+            <li><a data-toggle="tab" href="#equipment">Equipment</a></li>
+            <li><a data-toggle="tab" href="#sutures">Sutures</a></li>
+            <li><a data-toggle="tab" href="#dressings">Dressings</a></li>
+            <li><a data-toggle="tab" href="#skin-prep">Skin Prep</a></li>
+            <li><a data-toggle="tab" href="#medications">Medications</a></li>
+            <li><a data-toggle="tab" href="#devices">Devices</a></li>
+            <li><a data-toggle="tab" href="#supplies">Supplies</a></li>
+        </ul>
 
-                    <!-- Card Setup -->
-                    <div class="col col-9 col-md-9">
-                        <!-- Supplies -->
-                        <div class="row">
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading">
-                                        <strong>Supplies</strong>
-                                        <div class="pull-right">
-                                            <button class="btn btn-pill-right btn-primary" type="button"><em class="icon-plus"> </em>Add</button>
-                                        </div>
-                                    </div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Open</th>
-                                                    <th>Hold</th>
-                                                    <th>Cost</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Basin</td>
-                                                    <td>4</td>
-                                                    <td>3</td>
-                                                    <td class="text-right">32.32</td>
-                                                    <td></td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="warning">4</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">87.43</td>
-                                                    <td class="text-danger">Review</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td>8</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">170.34</td>
-                                                    <td class="text-warning">Duplicate</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading"><strong>Unused / Pulled Items</strong></div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Item</th>
-                                                        <th>Disposition</th>
-                                                        <th></th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>Gauze</td>
-                                                        <td class="text-warning">Extra</td>
-                                                        <td><em class="icon-trash"></em></td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <!-- Equipment -->
-                        <div class="row">
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading">
-                                        <strong>Equipment</strong>
-                                        <div class="pull-right">
-                                            <button class="btn btn-pill-right btn-primary" type="button"><em class="icon-plus"> </em>Add</button>
-                                        </div>
-                                    </div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Open</th>
-                                                    <th>Hold</th>
-                                                    <th>Cost</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Injector</td>
-                                                    <td>1</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">32.32</td>
-                                                    <td></td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>C Arm</td>
-                                                    <td class="success">1</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">87.43</td>
-                                                    <td></td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading"><strong>Unused / Pulled Items</strong></div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Disposition</th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="text-warning">Extra</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Instruments -->
-                        <div class="row">
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-danger">
-                                    <div class="panel-heading">
-                                        <strong>Instruments</strong>
-                                        <div class="pull-right">
-                                            <button class="btn btn-pill-right btn-primary" type="button"><em class="icon-plus"> </em>Add</button>
-                                        </div>
-                                    </div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Open</th>
-                                                    <th>Hold</th>
-                                                    <th>Cost</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Basin</td>
-                                                    <td>4</td>
-                                                    <td>3</td>
-                                                    <td class="text-right">32.32</td>
-                                                    <td></td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="warning">4</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">87.43</td>
-                                                    <td class="text-danger">Review</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td>8</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">170.34</td>
-                                                    <td class="text-warning">Duplicate</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading"><strong>Unused / Pulled Items</strong></div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Disposition</th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="text-warning">Extra</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Sutures and Usage -->
-                        <div class="row">
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading">
-                                        <strong>Sutures and Usage</strong>
-                                        <div class="pull-right">
-                                            <button class="btn btn-pill-right btn-primary" type="button"><em class="icon-plus"> </em>Add</button>
-                                        </div>
-                                    </div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Open</th>
-                                                    <th>Hold</th>
-                                                    <th>Cost</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Basin</td>
-                                                    <td>4</td>
-                                                    <td>3</td>
-                                                    <td class="text-right">32.32</td>
-                                                    <td></td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="warning">4</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">87.43</td>
-                                                    <td class="text-danger">Review</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td>8</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">170.34</td>
-                                                    <td class="text-warning">Duplicate</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading"><strong>Unused / Pulled Items</strong></div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Disposition</th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="text-warning">Extra</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Dressings -->
-                        <div class="row">
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading">
-                                        <strong>Dressings</strong>
-                                        <div class="pull-right">
-                                            <button class="btn btn-pill-right btn-primary" type="button"><em class="icon-plus"> </em>Add</button>
-                                        </div>
-                                    </div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Open</th>
-                                                    <th>Hold</th>
-                                                    <th>Cost</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Basin</td>
-                                                    <td>4</td>
-                                                    <td>3</td>
-                                                    <td class="text-right">32.32</td>
-                                                    <td></td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="warning">4</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">87.43</td>
-                                                    <td class="text-danger">Review</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td>8</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">170.34</td>
-                                                    <td class="text-warning">Duplicate</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading"><strong>Unused / Pulled Items</strong></div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Disposition</th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="text-warning">Extra</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Skin Prep -->
-                        <div class="row">
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-danger">
-                                    <div class="panel-heading">
-                                        <strong>Skin Prep</strong>
-                                        <div class="pull-right">
-                                            <button class="btn btn-pill-right btn-primary" type="button"><em class="icon-plus"> </em>Add</button>
-                                        </div>
-                                    </div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Open</th>
-                                                    <th>Hold</th>
-                                                    <th>Cost</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Basin</td>
-                                                    <td>4</td>
-                                                    <td>3</td>
-                                                    <td class="text-right">32.32</td>
-                                                    <td></td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="warning">4</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">87.43</td>
-                                                    <td class="text-danger">Review</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td>8</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">170.34</td>
-                                                    <td class="text-warning">Duplicate</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading"><strong>Unused / Pulled Items</strong></div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Disposition</th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="text-warning">Extra</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Medications -->
-                        <div class="row">
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading">
-                                        <strong>Medications</strong>
-                                        <div class="pull-right">
-                                            <button class="btn btn-pill-right btn-primary" type="button"><em class="icon-plus"> </em>Add</button>
-                                        </div>
-                                    </div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Open</th>
-                                                    <th>Hold</th>
-                                                    <th>Cost</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Basin</td>
-                                                    <td>4</td>
-                                                    <td>3</td>
-                                                    <td class="text-right">32.32</td>
-                                                    <td></td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="warning">4</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">87.43</td>
-                                                    <td class="text-danger">Review</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td>8</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">170.34</td>
-                                                    <td class="text-warning">Duplicate</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading"><strong>Unused / Pulled Items</strong></div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Disposition</th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="text-warning">Extra</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Devices -->
-                        <div class="row">
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading">
-                                        <strong>Devices</strong>
-                                        <div class="pull-right">
-                                            <button class="btn btn-pill-right btn-primary" type="button"><em class="icon-plus"> </em>Add</button>
-                                        </div>
-                                    </div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Open</th>
-                                                    <th>Hold</th>
-                                                    <th>Cost</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Basin</td>
-                                                    <td>4</td>
-                                                    <td>3</td>
-                                                    <td class="text-right">32.32</td>
-                                                    <td></td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="warning">4</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">87.43</td>
-                                                    <td class="text-danger">Review</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td>8</td>
-                                                    <td>0</td>
-                                                    <td class="text-right">170.34</td>
-                                                    <td class="text-warning">Duplicate</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading"><strong>Unused / Pulled Items</strong></div>
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Item</th>
-                                                    <th>Disposition</th>
-                                                    <th></th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr>
-                                                    <td>Gauze</td>
-                                                    <td class="text-warning">Extra</td>
-                                                    <td><em class="icon-trash"></em></td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col col-4"></div>
-                    <div class="col col-8">
-                        <h1>Total Card Cost: $1106.11</h1>
-                        <button class="mb-sm btn btn-success" type="button">Update Template</button>
-                        <button class="mb-sm btn btn-warning" type="button">Save For This Case Only</button>
-                        <button class="mb-sm btn btn-primary" type="button">Select This Card</button>
-                        <button class="mb-sm btn btn-success" type="button">Co-Surgegion Card Review</button>
-                        <br><br>
-                        <p class="lead">&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
-                        <p class="lead text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
-
-                    </div>
-                </div>
-
+        <div class="tab-content">
+            <div id="summary" class="tab-pane fade in active">
+                <h3>Summary</h3>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+            </div>
+            <div id="equipment" class="tab-pane fade in active">
+                <h3>Equipment</h3>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+            </div>
+            <div id="sutures" class="tab-pane fade in">
+                <h3>Sutures</h3>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+            </div>
+            <div id="dressings" class="tab-pane fade in">
+                <h3>Dressings</h3>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+            </div>
+            <div id="skin-prep" class="tab-pane fade in">
+                <h3>Skin Prep</h3>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+            </div>
+            <div id="medications" class="tab-pane fade in">
+                <h3>Medications</h3>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+            </div>
+            <div id="devices" class="tab-pane fade in">
+                <h3>Devices</h3>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+            </div>
+            <div id="supplies" class="tab-pane fade in">
+                <h3>Supplies</h3>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
             </div>
 
         </div>
+
 
     </div>
+</div>
+
+
+
+
+
+<div class="content-app-heading content-app-footer">
+    <div class="row">
+        <div class="col col-8 col-lg-8">
+            <button class="mb-sm btn btn-success" type="button">Update Template</button>
+            <button class="mb-sm btn btn-warning" type="button">Save For This Case Only</button>
+            <button class="mb-sm btn btn-primary" type="button">Select This Card</button>
+            <button class="mb-sm btn btn-success" type="button">Co-Surgegion Card Review</button>
+        </div>
+        <div class="col col-4 col-lg-4">
+            <h1>Total Card Cost: $1106.11</h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-12 col-lg-12">
+            <p class="lead">&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
+            <p class="lead text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
+        </div>
+    </div>
+</div>
+
+
+
+</div>
 
 </section>
 <!-- Page footer-->
 <footer>
-    <span>&copy; 2017 - Angle</span>
+    <span>&copy; 2018 Operative Flow Technologies</span>
 </footer>
 </div>
 
