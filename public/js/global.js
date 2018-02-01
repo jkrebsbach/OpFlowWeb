@@ -9,6 +9,5 @@ requirejs.config({
 // Start the main app logic.
 requirejs(['jquery'], function($) {
 
-    // TODO: Remove this line for production
-    localStorage.clear();
+    // Global initialization
 });

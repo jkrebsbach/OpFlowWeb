@@ -8,9 +8,7 @@ define(['jquery', 'opflow/model/cards'], function($, cards) {
      * @return void
      */
     var init = function() {
-        console.log('cards.js initialization');
-        console.log($);
-        console.log(cards.new());
+        console.log('opflow/controller/cards initialization');
         cards.find();
     };
 

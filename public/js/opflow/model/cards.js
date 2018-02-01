@@ -27,7 +27,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @return array
          */
         find: function() {
-            opflowXhr.get('/api/card/list', {}, function(data) { console.log('success callback'); console.log('data')});
+
+            console.log('opflow/model/cards:find()');
+
+            opflowXhr.get(
+                '/api/Patient',
+                {
+                    patientId: 1
+                },
+                function() { console.log('Returned to find method'); }
+            );
         },
 
         /**
