@@ -63,6 +63,20 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.js"></script>
     <!-- Grid jsgrid implementation End-->
     
+       <!-- DATATABLES-->
+   <script src="../vendor/datatables/media/js/jquery.dataTables.min.js"></script>
+   <script src="../vendor/datatables-colvis/js/dataTables.colVis.js"></script>
+   <script src="../vendor/datatables/media/js/dataTables.bootstrap.js"></script>
+   <script src="../vendor/datatables-buttons/js/dataTables.buttons.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.bootstrap.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.colVis.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.flash.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.html5.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.print.js"></script>
+   <script src="../vendor/datatables-responsive/js/dataTables.responsive.js"></script>
+   <script src="../vendor/datatables-responsive/js/responsive.bootstrap.js"></script>
+   <script src="js/demo/demo-datatable.js"></script>
+
     
     <!-- Require.js -->
     <script src="/js/require.js"></script>
@@ -272,24 +286,7 @@
                         </div>
                     </div>
                  </div> 
-                 <div class="container-fluid">
-                    <div class="row">
-                        <div class="col col-4 col-md-4">
-                                <div> Schedule
-                                </div>
-                        </div>
-        
-                        <div class="col col-4 col-md-4">
-                                <div> Home
-                                </div>
-                        </div>
-        
-                        <div class="col col-4 col-md-4">
-                                <div> Search Case
-                                </div>
-                        </div>
-                    </div>  
-                </div>   
+                
             </div>
             
         </div>
@@ -300,10 +297,183 @@
     </div>
 </div>
 
-
-
 </div>
+    <section>
+        <!-- Page content-->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- START DATATABLE 2-->
+                <div class="row">
+                    <div class="col-lg-12">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover" id="datatable2">
+                                <thead>
+                                    <tr>
+                                        <th class="sort-alpha" style="width:150px;">Name</th>
+                                        <th style="width:30px;">Time</th>
+                                        <th style="width:30px;">Location</th>
+                                        <th style="width:30px;">Room Descr</th>
+                                        <th style="width:30px;">Age</th>
+                                        <th style="width:30px;">Gender</th>
+                                        <th style="width:100px;">PrefCard</th>
+                                        <th style="width:30px;">Alerts</th>
+                                        <th style="width:30px;">Delays</th>
+                                        <th style="width:100px;">Arteriogram</th>
+                                        <th item-width="500px">Description</th>                                                                   
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="gradeX">
+                                        <td>Jones, Tom</td>
+                                        <td>9:30AM</td>
+                                        <td>REX</td>
+                                        <td>HAV 2</td>
+                                        <td>47</td>
+                                        <td>M</td>
+                                        <td>Pref Card</td>
+                                        <td><!--Alerts-->
+                                            <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
+                                        </td>
+                                        <td><!--Delays-->
+                                                <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
+                                        </td>
+                                        <td>ARTERIOGRAM</td>
+                                        <td>Expanded Description</td>
+                                    </tr>
+                                    <tr class="gradeC">
+                                        <td>Hanson, David</td>
+                                        <td>9:30AM</td>
+                                        <td>REX</td>
+                                        <td>HAV 2</td>
+                                        <td>47</td>
+                                        <td>M</td>
+                                        <td>Pref Card</td>
+                                        <td><!--Alerts-->
+                                            <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
+                                        </td>
+                                        <td><!--Delays-->
+                                            <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
+                                         </td>
+                                        <td>ARTERIOGRAM</td>
+                                        <td>Expanded Description</td>
+                                    </tr>
+                                    <tr class="gradeA">
+                                        <td>Jones, Tom</td>
+                                        <td>9:30AM</td>
+                                        <td>REX</td>
+                                        <td>HAV 2</td>
+                                        <td>47</td>
+                                        <td>M</td>
+                                        <td>Pref Card</td>
+                                        <td><!--Alerts-->
+                                            <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
+                                        </td>
+                                        <td><!--Delays-->
+                                            <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
+                                        </td>
+                                        <td>ARTERIOGRAM</td>
+                                        <td>Expanded Description</td>
+                                    </tr>
+                                    <tr class="gradeA">
+                                        <td>Jones, Tom</td>
+                                        <td>9:30AM</td>
+                                        <td>REX</td>
+                                        <td>HAV 2</td>
+                                        <td>47</td>
+                                        <td>M</td>
+                                        <td>Pref Card</td>
+                                        <td><!--Alerts-->
+                                                <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
+                                        </td>
+                                        <td><!--Delays-->
+                                            <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
+                                        </td>
+                                        <td>ARTERIOGRAM</td>
+                                        <td>Expanded Description</td>
+                                    </tr>
+                                    <tr class="gradeX">
+                                        <td>Jones, Tom</td>
+                                        <td>9:30AM</td>
+                                        <td>REX</td>
+                                        <td>HAV 2</td>
+                                        <td>47</td>
+                                        <td>M</td>
+                                        <td>Pref Card</td>
+                                        <td><!--Alerts-->
+                                            <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
+                                        </td>
+                                        <td><!--Delays-->
+                                            <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
+                                        </td>
+                                        <td>ARTERIOGRAM</td>
+                                        <td>Expanded Description</td>
+                                    </tr>
+                                    <tr class="gradeC">
+                                        <td>Jones, Tom</td>
+                                        <td>9:30AM</td>
+                                        <td>REX</td>
+                                        <td>HAV 2</td>
+                                        <td>47</td>
+                                        <td>M</td>
+                                        <td>Pref Card</td>
+                                        <td><!--Alerts-->
+                                            <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
+                                        </td>
+                                        <td><!--Delays-->
+                                            <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
+                                        </td>
+                                        <td>ARTERIOGRAM</td>
+                                        <td>Expanded Description</td>
+                                    </tr>
+                                    <tr class="gradeU">
+                                        <td>Jones, Tom</td>
+                                        <td>9:30AM</td>
+                                        <td>REX</td>
+                                        <td>HAV 2</td>
+                                        <td>47</td>
+                                        <td>M</td>
+                                        <td>Pref Card</td>
+                                        <td><!--Alerts-->
+                                            <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
+                                        </td>
+                                        <td><!--Delays-->
+                                            <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
+                                        </td>
+                                        <td>ARTERIOGRAM</td>
+                                        <td>Expanded Description</td>
+                                    </tr>
+                                </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- END DATATABLE 2-->
+            </div>
+        </div>
 
+        <div class="container-fluid">
+                <div class="row">
+                    <div class="col col-4 col-md-4">
+                            <div> Schedule
+                            </div>
+                    </div>
+    
+                    <div class="col col-4 col-md-4">
+                            <div> Home
+                            </div>
+                    </div>
+    
+                    <div class="col col-4 col-md-4">
+                            <div> Search Case
+                            </div>
+                    </div>
+                </div>  
+            </div>   
+     </section>
 </section>
 <!-- Page footer-->
 <footer>
