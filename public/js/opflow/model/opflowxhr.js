@@ -27,7 +27,7 @@ define(['jquery'], function($) {
                 data: params,
                 dataType: 'json',
                 headers: {
-                    "Authentication": "Bearer " + localStorage.access_token
+                    "Authorization": "Bearer " + localStorage.access_token
                 },
                 success: function(data) { console.log('success'); console.log(data.responseJSON) },
                 error: function(data) { console.log('error'); console.log(data.responseJSON) }
