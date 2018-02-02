@@ -67,6 +67,27 @@ body { padding-top: 70px; }
 .app-nav-icon {
     font-size: 20pt;
     color: #FFFFFF;
+    padding-right: 40px;
+}
+
+.app-nav-icon:hover, .app-nav-icon:visited, .app-nav-icon:active {
+    color: #FFFFFF;
+}
+
+.dropdown-menu {
+    padding: 15px;
+    width: 250px;
+}
+
+.dropdown-item {
+    display: block;
+    padding-bottom: 10px;
+    font-size: 12pt;
+    color:#0078D7;
+}
+
+.dropdown-item a {
+    color: #0078D7;
 }
 
 .add-sign {

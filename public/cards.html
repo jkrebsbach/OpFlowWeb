@@ -1,4 +1,15 @@
 <!DOCTYPE html>
+
+
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+
+<!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+<!--  START                                                                                                          -->
+
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+
 <html lang="en">
 
 <head>
@@ -13,8 +24,6 @@
     <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
     <!-- SIMPLE LINE ICONS-->
     <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
-    <!-- ANIMATE.CSS-->
-    <!--<link rel="stylesheet" href="../vendor/animate.css/animate.min.css">-->
     <!-- WHIRL (spinners)-->
     <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
     <!-- =============== PAGE VENDOR STYLES ===============-->
@@ -24,8 +33,6 @@
     <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
     <!-- =============== APP STYLES ===============-->
     <link rel="stylesheet" href="css/app.css" id="maincss">
-
-
 
     <!-- =============== OPFLOW STYLES ===============-->
     <link rel="stylesheet" href="css/opflow.css">
@@ -42,24 +49,20 @@
     <script src="../vendor/bootstrap/dist/js/bootstrap.js"></script>
     <!-- STORAGE API-->
     <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
-    <!-- ANIMO-->
-    <!--<script src="../vendor/animo.js/animo.js"></script>-->
     <!-- SLIMSCROLL-->
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
-    <!-- SCREENFULL-->
-    <!--<script src="../vendor/screenfull/dist/screenfull.js"></script>-->
-    <!-- LOCALIZE-->
-    <!--<script src="../vendor/jquery-localize-i18n/dist/jquery.localize.js"></script>-->
-    <!-- RTL demo-->
-    <!--<script src="js/demo/demo-rtl.js"></script>-->
-
 
     <!-- Require.js -->
     <script src="/js/require.js"></script>
     <script>
-        // Load global modules
+        // Load global modules -- do not edit this line
+        // Functionality that is common to all pages in the app is managed from the global.js module.
         require(['/js/global.js'], function() {
-            // Load page-specific modules
+
+
+            // Load page-specific modules -- change this line to require the specific controller for this page.
+            // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
+            // Functionality specific to this page is handled in this module.
             require(['opflow/controller/cards'])
         });
     </script>
@@ -76,10 +79,21 @@
 
 
 
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+    <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+    <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
+
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
 
     <nav class="navbar navbar-fixed-top">
         <div class="app-navbar row">
-                <div class="col col-2 col-lg-2">
+                <div class="col col-1 col-lg-1">
                     <div class="pull-left">
                         <a href="/">
                             <div class="app-logo">
@@ -88,16 +102,12 @@
                         </a>
                     </div>
                 </div>
-                <div class="col col-2 col-lg-2 navbar-supplement">
+                <div class="col col-3 col-lg-3 navbar-supplement">
                     <table>
                         <tbody>
                             <tr>
-                                <td><strong>Card Name</strong></td>
-                                <td>BW-BRS1</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Card Number</strong></td>
-                                <td>12343</td>
+                                <td class="navbar-supplement-label">Card Name</td>
+                                <td><strong>BW-BRS1</strong></td>
                             </tr>
                         </tbody>
                     </table>
@@ -105,32 +115,36 @@
                 <div class="col col-4 col-lg-4 page-title">
                     <h1>Card</h1>
                 </div>
-                <div class="col col-2 col-lg-2 navbar-supplement">
-                    <table>
-                        <tbody>
+                <div class="col col-3 col-lg-3 navbar-supplement">
+                    <div class="pull-right">
+                        <table>
+                            <tbody>
                             <tr>
                                 <td><strong>Dr. Knowles</strong></td>
                             </tr>
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                <div class="col col-2 col-lg-2">
-                    <ul class="nav navbar-nav pull-right">
-                        <li>
-                            <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                            <a class="app-nav-icon" href="#">
-                                <em class="fa fa-navicon"></em>
-                            </a>
-                        </li>
-                    </ul>
+                <div class="col col-1 col-lg-1">
+                    <div class="nav navbar-nav pull-right dropdown">
+                        <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                        <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <em class="fa fa-navicon"></em>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="app-main-nav">
+                            <a class="dropdown-item" href="/home.html">Home</a>
+                            <a class="dropdown-item" href="/search.html">Search Case</a>
+                            <a class="dropdown-item" href="/cards.html">Card List</a>
+                            <a class="dropdown-item" href="/schedule.html">Schedule</a>
+                            <a class="dropdown-item" href="/new-surgery.html">New Surgery</a>
+                            <a class="dropdown-item" href="/administration.html">Administration</a>
+                            <a class="dropdown-item" href="/analytics.html">Analytics</a>
+                        </div>
+                    </div>
                 </div>
         </div>
     </nav>
-
-
-
-
-
 
 </header>
 
@@ -139,130 +153,26 @@
 <section>
 <!-- Page content-->
 <div class="content-wrapper">
-<div class="content-app-heading">
+<div class="content-app-heading" id="content-app-heading">
 
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <table class="content-app-heading-table">
-                <tbody>
-                <tr>
-                    <td class="content-app-heading-table-label">Card Name</td>
-                    <td>BW-BRS1</td>
-                    <td class="content-app-heading-table-label">Card Number</td>
-                    <td>12343</td>
-                    <td class="content-app-heading-table-label">Used</td>
-                    <td>32</td>
-                    <td class="content-app-heading-table-label">Specialty Default</td>
-                    <td>
-                        <label class="switch switch-sm">
-                            <input checked="" type="checkbox">
-                            <span></span>
-                        </label>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="content-app-heading-table-label">Bundle</td>
-                    <td>
-                        <select>
-                            <option value="1">FEMPOP bypass with angio</option>
-                        </select>
-                    </td>
-                    <td class="content-app-heading-table-label">Owner</td>
-                    <td>MK</td>
-                    <td class="content-app-heading-table-label">Location</td>
-                    <td>REX</td>
-                    <td class="content-app-heading-table-label">Surgeon Default</td>
-                    <td>
-                        <label class="switch switch-sm">
-                            <input checked="" type="checkbox">
-                            <span></span>
-                        </label>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="col col-1 col-lg-1"></div>
-        <div class="col col-3 col-lg-3">
-            <table class="app-header-table">
-                <thead>
-                <tr>
-                    <th class="add-sign"><em class="icon-plus"></em></th>
-                    <th class="content-app-heading-table-label">Procedure(s)</th>
-                    <th class="content-app-heading-table-label">Status</th>
-                    <th class="content-app-heading-table-label">Card</th>
-                    <th></th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td></td>
-                    <td>Angiogram</td>
-                    <td>
-                        <label class="switch switch-sm">
-                            <input checked="" type="checkbox">
-                            <span></span>
-                        </label>
-                    </td>
-                    <td>B1324</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td>FEMPOP</td>
-                    <td>
-                        <label class="switch switch-sm">
-                            <input checked="" type="checkbox">
-                            <span></span>
-                        </label>
-                    </td>
-                    <td>B1324</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td>TIBIAL</td>
-                    <td>R</td>
-                    <td>B1324</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  OPFLOW                                -->
+    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
+<!--
+This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+/public/cards.html
+/public/js/opflow/controller/cards.js
+/public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                            appropriate directory in /public/js/opflow/views following
+                                                            the example for the header for the cards page.
 
-        <div class="col col-2 col-lg-2">
-            <table class="app-header-table">
-                <thead>
-                <tr>
-                    <th class="add-sign"><em class="icon-plus"></em></th>
-                    <th class="content-app-heading-table-label">Surgeon(s)</th>
-                    <th></th>
-                    <th></th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td></td>
-                    <td>Knowles</td>
-                    <td>Primary</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td>Wood</td>
-                    <td>2</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td>Rowe</td>
-                    <td>3</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+-->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
 </div>
 
 
@@ -271,6 +181,18 @@
     <div class="col col-12 col-lg-12">
         <!-- Main content here -->
 
+
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+        <!--  OPFLOW                                 -->
+        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+        <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
+         <!-- (as we do for example on the cards.html page) is  -->
+        <!--  at your discretion.  -->
+
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
 
         <ul class="nav nav-tabs">
             <li class="active"><a data-toggle="tab" href="#summary">Summary</a></li>
@@ -345,26 +267,47 @@
 
 <div class="content-app-heading content-app-footer">
     <div class="row">
+
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+        <!--  OPFLOW                                 -->
+        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+        <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
+        <!--  at your discretion.  -->
+
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
         <div class="col col-8 col-lg-8">
 
             <table class="action-buttons-table">
                 <tr>
                     <td class="app-back-button"><em class="fa fa-chevron-circle-left"></em></td>
-                    <td><img src="/img/btn_save.png"></td>
-                    <td><img src="/img/btn_save_case.png"></td>
-                    <td><img src="/img/btn_select.png"></td>
-                    <td><img src="/img/btn_confirm.png"></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td>Update / Select Template</td>
-                    <td>Save For This Case Only</td>
-                    <td>Select This Card</td>
-                    <td>Co-Surgeon Card Review</td>
+                    <td>
+                        <button class="btn btn-success" type="button">
+                            Save
+                        </button>
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" type="button">
+                            Save For Case
+                        </button>
+                    </td>
+                    <td>
+                        <button class="btn btn-info" type="button">
+                            Select
+                        </button>
+                    </td>
+                    <td>
+                        <button class="btn btn-warning" type="button">
+                            Co-Surgeon Review
+                        </button>
+                    </td>
+
                 </tr>
             </table>
-
-
 
 
         </div>
@@ -374,23 +317,46 @@
     </div>
     <div class="row">
         <div class="col col-12 col-lg-12">
-            <p class="lead">&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
-            <p class="lead text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
+            <p>&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
+            <p class="text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col col-12 col-lg-12">
+            <h2>Temporary Navigation -- FOR DEVELOPMENT ONLY</h2>
+            <nav>
+                <ul class="pagination pagination-sm m0">
+                    <li>
+                        <li><a href="/card.html">Card</a></li>
+                        <li><a href="/flow-list.html">Flow List</a></li>
+                        <li><a href="/flow.html">Flow</a></li>
+                        <li><a href="/rooms.html">Room List</a></li>
+                        <li><a href="/room.html">Room</a></li>
+                        <li><a href="/surgery.html">Surgery</a></li>
+                        <li><a href="/review.html">Review</a></li>
+                        <li><a href="/debrief.html">Debrief</a></li>
+                        <li><a href="/patient.html">Patient</a></li>
+                        <li><a href="/dashboard.html">Dashboard</a></li>
+                        <li><a href="/communicator.html">Communicator</a></li>
+                    </li>
+                </ul>
+            </nav>
         </div>
     </div>
 </div>
-
-
 
 </div>
 
 </section>
 <!-- Page footer-->
 <footer>
+
+
     <span>&copy; 2018 Operative Flow Technologies</span>
 </footer>
 </div>
-
 
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
