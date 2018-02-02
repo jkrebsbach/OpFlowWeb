@@ -75,11 +75,9 @@
 <header class="topnavbar-wrapper">
 
 
-
-
     <nav class="navbar navbar-fixed-top">
         <div class="app-navbar row">
-                <div class="col col-2 col-lg-2">
+                <div class="col col-1 col-lg-1">
                     <div class="pull-left">
                         <a href="/">
                             <div class="app-logo">
@@ -88,16 +86,12 @@
                         </a>
                     </div>
                 </div>
-                <div class="col col-2 col-lg-2 navbar-supplement">
+                <div class="col col-3 col-lg-3 navbar-supplement">
                     <table>
                         <tbody>
                             <tr>
-                                <td><strong>Card Name</strong></td>
-                                <td>BW-BRS1</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Card Number</strong></td>
-                                <td>12343</td>
+                                <td class="navbar-supplement-label">Card Name</td>
+                                <td><strong>BW-BRS1</strong></td>
                             </tr>
                         </tbody>
                     </table>
@@ -350,18 +344,39 @@
             <table class="action-buttons-table">
                 <tr>
                     <td class="app-back-button"><em class="fa fa-chevron-circle-left"></em></td>
-                    <td><img src="/img/btn_save.png"></td>
-                    <td><img src="/img/btn_save_case.png"></td>
-                    <td><img src="/img/btn_select.png"></td>
-                    <td><img src="/img/btn_confirm.png"></td>
+                    <td>
+                        <button class="btn btn-labeled btn-success" type="button">
+                           <span class="btn-label"><i class="fa fa-save"></i>
+                           </span>Save
+                        </button>
+                    </td>
+                    <td>
+                        <button class="btn btn-labeled btn-primary" type="button">
+                           <span class="btn-label"><i class="fa fa-briefcase"></i>
+                           </span>Save For Case
+                        </button>
+                    </td>
+                    <td>
+                        <button class="btn btn-labeled btn-info" type="button">
+                           <span class="btn-label"><i class="fa fa-check"></i>
+                           </span>Select
+                        </button>
+                    </td>
+                    <td>
+                        <button class="btn btn-labeled btn-warning" type="button">
+                           <span class="btn-label"><i class="fa fa-list-alt"></i>
+                           </span>Co-Surgeon Review
+                        </button>
+                    </td>
+
                 </tr>
-                <tr>
-                    <td></td>
-                    <td>Update / Select Template</td>
-                    <td>Save For This Case Only</td>
-                    <td>Select This Card</td>
-                    <td>Co-Surgeon Card Review</td>
-                </tr>
+                <!--<tr>-->
+                    <!--<td></td>-->
+                    <!--<td>Update / Select Template</td>-->
+                    <!--<td>Save For This Case Only</td>-->
+                    <!--<td>Select This Card</td>-->
+                    <!--<td>Co-Surgeon Card Review</td>-->
+                <!--</tr>-->
             </table>
 
 
@@ -374,8 +389,8 @@
     </div>
     <div class="row">
         <div class="col col-12 col-lg-12">
-            <p class="lead">&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
-            <p class="lead text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
+            <p>&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
+            <p class="text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
         </div>
     </div>
 </div>

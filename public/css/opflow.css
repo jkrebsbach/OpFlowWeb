@@ -1,4 +1,4 @@
-body { padding-top: 70px; }
+body { padding-top: 50px; }
 
 .content-app-heading {
     line-height: 1.1;
@@ -42,6 +42,7 @@ body { padding-top: 70px; }
     border-top: 2px solid #000000;
     margin-top:20px;
     padding-top: 20px;
+    background-color: #eeeeee;
 
 }
 
@@ -78,12 +79,17 @@ body { padding-top: 70px; }
 }
 
 .navbar-supplement {
-    padding-top: 5px;
+    padding-top: 25px;
     color: #ffffff;
+    font-size: 14pt;
 }
 
 .navbar-supplement td {
     padding-left: 20px;
+}
+
+.navbar-supplement-label {
+    color: #cccccc;
 }
 
 .action-buttons-table {
@@ -92,12 +98,12 @@ body { padding-top: 70px; }
     margin-bottom: 40px;
 }
 
-.action-buttons-table img{
-    margin: auto;
+.action-buttons-table button {
+    box-shadow: 5px 5px #888888;
 }
 
 .app-back-button {
-    color: #23B7E5;
+    color: #888888;
     font-size: 24pt;
     text-align:center;
 }
