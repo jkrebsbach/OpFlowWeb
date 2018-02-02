@@ -2,143 +2,235 @@
 <html lang="en">
 
 <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-        <meta name="description" content="Bootstrap Admin App + jQuery">
-        <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
-        <title>Operative Flow Technologies</title>
-        <!-- =============== VENDOR STYLES ===============-->
-        <!-- FONT AWESOME-->
-        <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
-        <!-- SIMPLE LINE ICONS-->
-        <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
-        <!-- ANIMATE.CSS-->
-        <!--<link rel="stylesheet" href="../vendor/animate.css/animate.min.css">-->
-        <!-- WHIRL (spinners)-->
-        <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
-        <!-- =============== PAGE VENDOR STYLES ===============-->
-        <!-- WEATHER ICONS-->
-        <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
-        <!-- =============== BOOTSTRAP STYLES ===============-->
-        <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
-        <!-- =============== APP STYLES ===============-->
-        <link rel="stylesheet" href="css/app.css" id="maincss">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    
-    
-        <!-- =============== VENDOR SCRIPTS ===============-->
-    
-        <!-- JQUERY-->
-        <script src="../vendor/jquery/dist/jquery.js"></script>
-        <!-- MODERNIZR-->
-        <script src="../vendor/modernizr/modernizr.custom.js"></script>
-        <!-- MATCHMEDIA POLYFILL-->
-        <!--<script src="../vendor/matchMedia/matchMedia.js"></script>-->
-        <!-- BOOTSTRAP-->
-        <script src="../vendor/bootstrap/dist/js/bootstrap.js"></script>
-        <!-- STORAGE API-->
-        <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
-        <!-- ANIMO-->
-        <!--<script src="../vendor/animo.js/animo.js"></script>-->
-        <!-- SLIMSCROLL-->
-        <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
-        <!-- SCREENFULL-->
-        <!--<script src="../vendor/screenfull/dist/screenfull.js"></script>-->
-        <!-- LOCALIZE-->
-        <!--<script src="../vendor/jquery-localize-i18n/dist/jquery.localize.js"></script>-->
-        <!-- RTL demo-->
-        <!--<script src="js/demo/demo-rtl.js"></script>-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Bootstrap Admin App + jQuery">
+    <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
+    <title>Operative Flow Technologies</title>
 
+    <!-- =============== VENDOR STYLES ===============-->
+    <!-- FONT AWESOME-->
+    <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
+    <!-- SIMPLE LINE ICONS-->
+    <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
+    <!-- ANIMATE.CSS-->
+    <!--<link rel="stylesheet" href="../vendor/animate.css/animate.min.css">-->
+    <!-- WHIRL (spinners)-->
+    <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
+    <!-- =============== PAGE VENDOR STYLES ===============-->
+    <!-- WEATHER ICONS-->
+    <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- =============== BOOTSTRAP STYLES ===============-->
+    <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
+    <!-- =============== APP STYLES ===============-->
+    <link rel="stylesheet" href="css/app.css" id="maincss">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">  
+
+
+    <!-- =============== OPFLOW STYLES ===============-->
+    <link rel="stylesheet" href="css/opflow.css">
+
+    <!-- =============== VENDOR SCRIPTS ===============-->
+
+
+
+    <!-- JQUERY-->
+    <script src="../vendor/jquery/dist/jquery.js"></script>
+    <!-- MODERNIZR-->
+    <script src="../vendor/modernizr/modernizr.custom.js"></script>
+    <!-- MATCHMEDIA POLYFILL-->
+    <!--<script src="../vendor/matchMedia/matchMedia.js"></script>-->
+    <!-- BOOTSTRAP-->
+    <script src="../vendor/bootstrap/dist/js/bootstrap.js"></script>
+    <!-- STORAGE API-->
+    <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
+    <!-- ANIMO-->
+    <!--<script src="../vendor/animo.js/animo.js"></script>-->
+    <!-- SLIMSCROLL-->
+    <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+    <!-- SCREENFULL-->
+    <!--<script src="../vendor/screenfull/dist/screenfull.js"></script>-->
+    <!-- LOCALIZE-->
+    <!--<script src="../vendor/jquery-localize-i18n/dist/jquery.localize.js"></script>-->
+    <!-- RTL demo-->
+    <!--<script src="js/demo/demo-rtl.js"></script>-->
+   
+    <!-- Grid jsgrid implementation Begin-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.css" />
+    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid-theme.min.css" />
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.js"></script>
+    <!-- Grid jsgrid implementation End-->
+    
+    
     <!-- Require.js -->
     <script src="/js/require.js"></script>
     <script>
         // Load global modules
         require(['/js/global.js'], function() {
             // Load page-specific modules
-            require(['opflow/view/cards'])
+            require(['opflow/controller/cards'])
         });
 
+        var clients = [
+            { "Name": "Otto Clay", "Age": 25, "Country": 1, "Address": "Ap #897-1459 Quam Avenue", "Married": false },
+            { "Name": "Connor Johnston", "Age": 45, "Country": 2, "Address": "Ap #370-4647 Dis Av.", "Married": true },
+            { "Name": "Lacey Hess", "Age": 29, "Country": 3, "Address": "Ap #365-8835 Integer St.", "Married": false },
+            { "Name": "Timothy Henson", "Age": 56, "Country": 1, "Address": "911-5143 Luctus Ave", "Married": true },
+            { "Name": "Ramona Benton", "Age": 32, "Country": 3, "Address": "Ap #614-689 Vehicula Street", "Married": false }
+        ];
      
+        var countries = [
+            { Name: "", Id: 0 },
+            { Name: "United States", Id: 1 },
+            { Name: "Canada", Id: 2 },
+            { Name: "United Kingdom", Id: 3 }
+        ];
+     
+        $("#jsGrid").jsGrid({
+            width: "100%",
+            height: "400px",
+     
+            inserting: true,
+            editing: true,
+            sorting: true,
+            paging: true,
+     
+            data: clients,
+     
+            fields: [
+                { name: "Name", type: "text", width: 150, validate: "required" },
+                { name: "Age", type: "number", width: 50 },
+                { name: "Address", type: "text", width: 200 },
+                { name: "Country", type: "select", items: countries, valueField: "Id", textField: "Name" },
+                { name: "Married", type: "checkbox", title: "Is Married", sorting: false },
+                { type: "control" }
+            ]
+        });
+
+
     </script>
 
     <!-- Login Service -->
     <script src="/js/opflow/loginservice.js"></script>
+
    
 </head>
 
 <body>
-<div >
-    <!-- Initial markup -->
+<div class="wrapper">
 <!-- top navbar-->
-<header >
-    <!-- START Top Navbar-->
-       
-    <!-- END Top Navbar-->
-</header>
-<!-- sidebar-->
+<header class="topnavbar-wrapper">
 
-<!-- offsidebar-->
+
+    <nav class="navbar navbar-fixed-top">
+        <div class="app-navbar row">
+                <div class="col col-2 col-lg-2">
+                    <div class="pull-left">
+                        <a href="/">
+                            <div class="app-logo">
+                                <img class="img-responsive" src="img/logo.png" alt="App Logo">
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col col-2 col-lg-2 navbar-supplement">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><strong></strong></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong></strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col col-4 col-lg-4 page-title">
+                    <h1>Schedule</h1>
+                </div>
+                <div class="col col-2 col-lg-2 navbar-supplement" style="padding:20px;">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dr. Knowles</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col col-2 col-lg-2">
+                    <ul class="nav navbar-nav pull-right">
+                        <li>
+                            <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                            <a class="app-nav-icon" href="#">
+                                <em class="fa fa-navicon"></em>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+        </div>
+    </nav>
+
+</header>
+
 
 <!-- Main section-->
 <section>
-    <!-- Page content-->
-    <div class="content-wrapper">
-        <div class="container-fluid">
-            <div class="row"  >
-                <div class="content-heading" style="width: 100%;" >
-                    
-                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 pull-left" style ='width: 33%; height: 27px; background-color: rgb(203, 209, 233);' >
-                            <div>OpFlowTech</div>
-                        </div> 
-                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 pull-left"style ='width:33%; height: 27px; background-color: rgb(203, 209, 233);' >
-                            <div>Schedule</div>
-                        </div>          
-                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 pull-left"style ='width: 33%; height: 27px; background-color: rgb(203, 209, 233);' >
-                            <div >Dr. Knowles</div>
-                        </div>
-                    
-                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4  pull-left" style ='width: 33%; height: 27px;  background-color: rgb(221, 223, 230);' >
-                        <div>Surgeon
-                            <label class="switch">
-                                <input  type="checkbox">
-                                <span></span>
-                            </label>
-                        </div>
-                    </div>
-                         
-                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4  pull-left"style ='width:33%; height: 27px;  background-color: rgb(221, 223, 230);' >
-                        <div> Room
-                            <label class="switch">
-                                <input checked type="checkbox">
-                                <span></span>
-                            </label>
-                        </div>
-                    </div>                
-                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4  pull-left" style ='width: 33%; height: 27px;  background-color: rgb(221, 223, 230);' >
-                        <div >OR 2</div> 
-                    </div>
-                </div> 
-            </div>
-        </div>
-       
-           
-        <div class="container-fluid">
-            <div class="row">
-                <div class='col-lg-4 pull-left'>
-                    <div class="form-group">
-                        <input id="meeting" type="date" value="2011-01-13" style ='width:100%;'/>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
+<!-- Page content-->
+<div class="content-wrapper" style="padding-top: 0px;">
+<div class="content-app-heading" style="padding: 0,0,0,0";>
 
-        <div class="row">
+    <div class="row" style="margin-top: 0px;">
+        <div class="col col-12 col-lg-12" style="background-color:#e6e6e6;" >
+            <table class="content-app-heading-table">
+                <tbody>
+                <tr>
+                    <td class="content-app-heading-table-label">Surgeon
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                     <td class="content-app-heading-table-label">Room
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                    <td class="content-app-heading-table-label">OR 2</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid" style="padding: 0,0,0,0;">
+    <div class="row">
+        <div class='col-lg-6 pull-left'>
+            <div class="form-group">
+                <input  type="date"  style ='width:100%;'/>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="jsGrid"></div>
+
+<div class="row main-content-row" style="padding-top: 0px";>
+    <div class="col col-12 col-lg-12">
+        <!-- Main content here -->
+        <div class="content">
+           <div class="row">
             <div class="col-12 col-lg-12">
                 <div class="row">
                     <div class="col col-12 col-md-12">
                         <div class="panel b">
+                            <!-- Should probably be grid here instead of table -->
                             <table class="table bb">
                                 <tbody>
                                 <tr>
@@ -158,8 +250,8 @@
                                         <i class="fa fa-check-square-o" style="font-size:24px;color:green"></i>
                                         
                                         <input type="label"style="border:none" value="Alert">
-                                        <i class="material-icons" style="font-size:24px;color:red">error_outline</i>
-                                        <input type="label" style="border:none" value="Display" >
+                                       <i class="fa fa-exclamation" style="font-size:24px;color:red"></i>
+                                        <input type="label" style="border:none" value="Delays" >
                                     </td>
                                 </tr>
                                 <tr>
@@ -172,41 +264,50 @@
                                     <td>
                                             <input type="label" style="border:none" value="Expanded Description" >
                                     </td>
-                                   
+                                
                                 </tr>
                                 
                                 </tbody>
                             </table>
                         </div>
                     </div>
-                 </div>  
+                 </div> 
+                 <div class="container-fluid">
+                    <div class="row">
+                        <div class="col col-4 col-md-4">
+                                <div> Schedule
+                                </div>
+                        </div>
+        
+                        <div class="col col-4 col-md-4">
+                                <div> Home
+                                </div>
+                        </div>
+        
+                        <div class="col col-4 col-md-4">
+                                <div> Search Case
+                                </div>
+                        </div>
+                    </div>  
+                </div>   
             </div>
+            
         </div>
+
     </div>
+
+
+    </div>
+</div>
+
+
+
+</div>
 
 </section>
 <!-- Page footer-->
 <footer>
-    <span>
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col col-4 col-md-4">
-                        <div> Schedule
-                        </div>
-                </div>
-
-                <div class="col col-4 col-md-4">
-                        <div> Home
-                        </div>
-                </div>
-
-                <div class="col col-4 col-md-4">
-                        <div> Search Case
-                        </div>
-                </div>
-            </div>  
-        </div>  
-    </span>
+    <span>&copy; 2018 Operative Flow Technologies</span>
 </footer>
 </div>
 
