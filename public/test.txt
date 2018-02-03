@@ -1,1 +1,1 @@
-|_|
+<input type="hidden" value="SecretSquirrel" />
