@@ -2,13 +2,14 @@
 requirejs.config({
     baseUrl: 'js',
     paths: {
-        jquery: '../vendor/jquery/dist/jquery'
+        jquery: '../vendor/jquery/dist/jquery',
+        handlebars: '../vendor/handlebars/handlebars',
+        text: 'vendor/text/text'
     }
 });
 
 // Start the main app logic.
 requirejs(['jquery'], function($) {
 
-    // TODO: Remove debugging code
-    console.log('Global initialization');
+    // Global initialization
 });

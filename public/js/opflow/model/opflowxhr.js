@@ -3,7 +3,8 @@ define(['jquery'], function($) {
     var apiBaseUrl = 'https://opflowservice.azurewebsites.net';
 
     var authenticationErrorHandler = function(data) {
-        // TODO; Create authentication error handler
+        console.log('authentication error');
+        console.log(data);
     };
 
     var ajaxParams = {
@@ -28,8 +29,8 @@ define(['jquery'], function($) {
                 headers: {
                     "Authentication": "Bearer " + localStorage.access_token
                 },
-                error: authenticationErrorHandler(data),
-                success: successCallback(data)
+                success: function(data) { console.log('success'); console.log(data.responseJSON) },
+                error: function(data) { console.log('error'); console.log(data.responseJSON) }
             });
         },
 

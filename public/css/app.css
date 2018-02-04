@@ -179,10 +179,11 @@ hr {
 }
 .nav-tabs > li > a {
   font-weight: bold;
-  color: #515253;
-  background-color: #edf1f2;
+  color: #000000;
+  background-color: #f6fafb;
   margin: 0;
-  border: 1px solid #dde6e9;
+  /*border: 1px solid #000000;*/
+  border: 1px solid #666666;
   border-radius: 0;
   padding: 10px 20px;
 }
@@ -1188,7 +1189,7 @@ _:-ms-lang(x),
 @media only screen and (min-width: 768px) {
   .topnavbar {
     border: 0;
-    background-color: #0078D7;
+    background-color: #23b7e5;
     /*background-image: -webkit-linear-gradient(left, #5d9cec; 0%, #5d9cec; 100%);*/
     /*background-image: -o-linear-gradient(left, #5d9cec; 0%, #51c6ea 100%);*/
     /*background-image: linear-gradient(to right, #23b7e5 0%, #51c6ea 100%);*/
