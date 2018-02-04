@@ -53,7 +53,7 @@ define(['jquery'], function($) {
                 localStorage.access_token = data.access_token;
 
                 // Redirect to default page
-                window.location = '/cards.html';
+                window.location = '/home.html';
             })
 
         /**
