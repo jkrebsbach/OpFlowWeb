@@ -1,20 +1,17 @@
 /**
  * /card.html page.
  */
-define(['jquery', 'opflow/model/cards', 'handlebars', 'text!opflow/view/cards/app-content-header.html'], function($, cards, hbr, template) {
+define(['jquery', 'opflow/model/cards'], function($, cards) {
 
     /**
      * Initialize the page.
      * @return void
      */
     var init = function() {
-
-        // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(template);
-
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader);
+        console.log('opflow/controller/cards initialization');
+        cards.find();
     };
+
 
     // Initialize the page.
     init();
