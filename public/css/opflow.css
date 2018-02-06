@@ -1,4 +1,4 @@
-body { padding-top: 70px; }
+body { padding-top: 50px; }
 
 .content-app-heading {
     line-height: 1.1;
@@ -15,6 +15,10 @@ body { padding-top: 70px; }
     width: 100%;
 }
 
+.content-app-heading-table td {
+    padding-bottom: 5px;
+}
+
 .app-navbar {
     background-color: #23B7E5;
 }
@@ -24,13 +28,22 @@ body { padding-top: 70px; }
     color: #0078D7;
 }
 
+.app-header-table-container {
+    width: 80%;
+    padding-left: 20px;
+}
+
 .app-header-table {
     width: 100%;
 }
 
+.app-header-table th {
+    padding-bottom: 5px;
+}
+
 .app-header-table td {
     background-color: #ffffff;
-
+    padding-left: 5px;
 }
 
 .app-header-table tbody {
@@ -42,6 +55,7 @@ body { padding-top: 70px; }
     border-top: 2px solid #000000;
     margin-top:20px;
     padding-top: 20px;
+    background-color: #eeeeee;
 
 }
 
@@ -67,10 +81,32 @@ body { padding-top: 70px; }
 .app-nav-icon {
     font-size: 20pt;
     color: #FFFFFF;
+    padding-right: 40px;
+}
+
+.app-nav-icon:hover, .app-nav-icon:visited, .app-nav-icon:active {
+    color: #FFFFFF;
+}
+
+.dropdown-menu {
+    padding: 15px;
+    width: 250px;
+}
+
+.dropdown-item {
+    display: block;
+    padding-bottom: 10px;
+    font-size: 12pt;
+    color:#0078D7;
+}
+
+.dropdown-item a {
+    color: #0078D7;
 }
 
 .add-sign {
     color: green;
+    font-size:20pt;
 }
 
 .remove-sign {
@@ -78,12 +114,17 @@ body { padding-top: 70px; }
 }
 
 .navbar-supplement {
-    padding-top: 5px;
+    padding-top: 25px;
     color: #ffffff;
+    font-size: 14pt;
 }
 
 .navbar-supplement td {
     padding-left: 20px;
+}
+
+.navbar-supplement-label {
+    color: #cccccc;
 }
 
 .action-buttons-table {
@@ -92,12 +133,26 @@ body { padding-top: 70px; }
     margin-bottom: 40px;
 }
 
-.action-buttons-table img{
-    margin: auto;
+.action-buttons-table button {
+    box-shadow: 5px 5px #888888;
 }
 
 .app-back-button {
-    color: #23B7E5;
+    color: #888888;
     font-size: 24pt;
-    text-align:center;
+    text-align:left;
+}
+
+.card-list-item {
+    font-size: 14pt;
+    font-weight:bold;
+}
+
+.used-not-on-card {
+    font-size: 20pt;
+}
+
+.card-summary-panel {
+    height: 200px;
+    overflow-y: scroll;
 }
