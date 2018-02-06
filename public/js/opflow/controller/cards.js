@@ -1,7 +1,7 @@
 /**
  * /cards.html page.
  */
-define(['jquery', 'opflow/model/cards', 'handlebars', 'text!opflow/view/cards/app-content-header.html'], function($, cards, hbr, template) {
+define(['jquery', 'opflow/model/cards', 'handlebars', 'text!opflow/view/card/app-content-header.html'], function($, cards, hbr, template) {
 
     /**
      * Initialize the page.
