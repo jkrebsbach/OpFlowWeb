@@ -2,7 +2,9 @@
 requirejs.config({
     baseUrl: 'js',
     paths: {
-        jquery: '../vendor/jquery/dist/jquery'
+        jquery: '../vendor/jquery/dist/jquery',
+        handlebars: '../vendor/handlebars/handlebars',
+        text: 'vendor/text/text'
     }
 });
 
