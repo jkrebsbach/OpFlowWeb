@@ -63,7 +63,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/cards'])
+            require(['opflow/controller/card-list'])
         });
     </script>
 
@@ -113,7 +113,7 @@
                     </table>
                 </div>
                 <div class="col col-4 col-lg-4 page-title">
-                    <h1>Card</h1>
+                    <h1>Card List</h1>
                 </div>
                 <div class="col col-3 col-lg-3 navbar-supplement">
                     <div class="pull-right">
@@ -194,68 +194,169 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-        <ul class="nav nav-tabs">
-            <li class="active"><a data-toggle="tab" href="#summary">Summary</a></li>
-            <li><a data-toggle="tab" href="#equipment">Equipment</a></li>
-            <li><a data-toggle="tab" href="#sutures">Sutures</a></li>
-            <li><a data-toggle="tab" href="#dressings">Dressings</a></li>
-            <li><a data-toggle="tab" href="#skin-prep">Skin Prep</a></li>
-            <li><a data-toggle="tab" href="#medications">Medications</a></li>
-            <li><a data-toggle="tab" href="#devices">Devices</a></li>
-            <li><a data-toggle="tab" href="#supplies">Supplies</a></li>
-        </ul>
 
-        <div class="tab-content">
-            <div id="summary" class="tab-pane fade in active">
-                <h3>Summary</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="equipment" class="tab-pane fade in">
-                <h3>Equipment</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="sutures" class="tab-pane fade in">
-                <h3>Sutures</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="dressings" class="tab-pane fade in">
-                <h3>Dressings</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="skin-prep" class="tab-pane fade in">
-                <h3>Skin Prep</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="medications" class="tab-pane fade in">
-                <h3>Medications</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="devices" class="tab-pane fade in">
-                <h3>Devices</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="supplies" class="tab-pane fade in">
-                <h3>Supplies</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
 
+        <div class="panel panel-default">
+            <div class="panel-body">
+
+                <table class="table table-hover mb-mails">
+                    <thead>
+                        <tr>
+                            <th>
+                                <div class="row">
+                                    <div class="col col-3 col-lg-3">
+                                        Card Number
+                                    </div>
+                                    <div class="col col-3 col-lg-3">
+                                        Card Name
+                                    </div>
+                                    <div class="col col-2 col-lg-2">
+                                        Owner
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        Used
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        Flow
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        Metrics
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        Select
+                                    </div>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="row card-list-item">
+                                    <div class="col col-3 col-lg-3">
+                                        123
+                                    </div>
+                                    <div class="col col-3 col-lg-3">
+                                        MK-AngioS1
+                                    </div>
+                                    <div class="col col-2 col-lg-2">
+                                        BW
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        13
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <em class="fa fa-check text-success"></em>
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <em class="fa fa-check text-success"></em>
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <label class="switch switch-sm">
+                                            <input checked="" type="checkbox">
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12">
+                                        Avg Time: 81 Time Cost: $8,100
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12">
+                                        Card Cost: $1,003 Total: $9,203 Difference: <span class="text-danger">-$163</span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="row card-list-item">
+                                    <div class="col col-3 col-lg-3">
+                                        123
+                                    </div>
+                                    <div class="col col-3 col-lg-3">
+                                        MK-AngioS1
+                                    </div>
+                                    <div class="col col-2 col-lg-2">
+                                        BW
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        13
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <em class="fa fa-check text-success"></em>
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <em class="fa fa-check text-success"></em>
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <label class="switch switch-sm">
+                                            <input type="checkbox">
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12">
+                                        Avg Time: 81 Time Cost: $8,100
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12">
+                                        Card Cost: $1,003 Total: $9,203 Difference: <span class="text-danger">-$163</span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="row card-list-item">
+                                    <div class="col col-3 col-lg-3">
+                                        123
+                                    </div>
+                                    <div class="col col-3 col-lg-3">
+                                        MK-AngioS1
+                                    </div>
+                                    <div class="col col-2 col-lg-2">
+                                        BW
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        13
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <em class="fa fa-check text-success"></em>
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <em class="fa fa-check text-success"></em>
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <label class="switch switch-sm">
+                                            <input type="checkbox">
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12">
+                                        Avg Time: 81 Time Cost: $8,100
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12">
+                                        Card Cost: $1,003 Total: $9,203 Difference: <span class="text-danger">-$163</span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
+
+
+
 
 
     </div>
@@ -285,41 +386,15 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
             <table class="action-buttons-table">
                 <tr>
                     <td class="app-back-button"><em class="fa fa-chevron-circle-left"></em></td>
-                    <td>
-                        <button class="btn btn-success" type="button">
-                            Save
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-primary" type="button">
-                            Save For Case
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-info" type="button">
-                            Select
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-warning" type="button">
-                            Co-Surgeon Review
-                        </button>
-                    </td>
-
                 </tr>
             </table>
 
-
         </div>
         <div class="col col-4 col-lg-4">
-            <h1>Total Card Cost: $1106.11</h1>
+            <h1>Total Procedure Cost: <span class="text-danger">$11,203</span></h1>
+            <h1>Best Possible Savings: <span class="text-success">$1,902</span></h1>
         </div>
-    </div>
-    <div class="row">
-        <div class="col col-12 col-lg-12">
-            <p>&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
-            <p class="text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
-        </div>
+
     </div>
 
 
