@@ -63,7 +63,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/cards'])
+            require(['opflow/controller/flow'])
         });
     </script>
 
@@ -106,14 +106,14 @@
                     <table>
                         <tbody>
                             <tr>
-                                <td class="navbar-supplement-label">Card Name</td>
+                                <td class="navbar-supplement-label">Flow Name</td>
                                 <td><strong>BW-BRS1</strong></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <div class="col col-4 col-lg-4 page-title">
-                    <h1>Card</h1>
+                    <h1>Flow</h1>
                 </div>
                 <div class="col col-3 col-lg-3 navbar-supplement">
                     <div class="pull-right">
@@ -194,74 +194,367 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-        <ul class="nav nav-tabs">
-            <li class="active"><a data-toggle="tab" href="#summary">Summary</a></li>
-            <li><a data-toggle="tab" href="#equipment">Equipment</a></li>
-            <li><a data-toggle="tab" href="#sutures">Sutures</a></li>
-            <li><a data-toggle="tab" href="#dressings">Dressings</a></li>
-            <li><a data-toggle="tab" href="#skin-prep">Skin Prep</a></li>
-            <li><a data-toggle="tab" href="#medications">Medications</a></li>
-            <li><a data-toggle="tab" href="#devices">Devices</a></li>
-            <li><a data-toggle="tab" href="#supplies">Supplies</a></li>
-        </ul>
+        <div class="row">
 
-        <div class="tab-content">
-            <div id="summary" class="tab-pane fade in active">
-                <h3>Summary</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
+            <!-- Top Left White Background Table -->
+            <div class="col col-3 col-lg-3">
+
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">Step</th>
+                        <th class="content-app-heading-table-label">Duration</th>
+                        <th class="content-app-heading-table-label">Avg</th>
+                        <th class="content-app-heading-table-label">Surgeon</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="text-muted">
+                        <td>Turnover</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td class="text-danger">MK</td>
+                        <td></td>
+                    </tr>
+                    <tr class="text-muted">
+                        <td>Turnover</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td class="text-danger">MK</td>
+                        <td></td>
+                    </tr>
+                    <tr class="text-danger">
+                        <td>Turnover</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td class="text-danger">MK</td>
+                        <td>
+                            <span class="text-muted"><em class="icon-plus"></em></span>
+                            <span class="text-danger"><em class="icon-close"></em></span>
+                        </td>
+                    </tr>
+                    <tr class="text-danger">
+                        <td>Turnover</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td class="text-danger">MK</td>
+                        <td>
+                            <span class="text-muted"><em class="icon-plus"></em></span>
+                            <span class="text-danger"><em class="icon-close"></em></span>
+                        </td>
+                    </tr>
+                    <tr class="text-muted">
+                        <td>Turnover</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td class="text-danger">MK</td>
+                        <td></td>
+                    </tr>
+                    <tr class="text-muted">
+                        <td>Turnover</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td class="text-danger">MK</td>
+                        <td></td>
+                    </tr>
+                    <tr class="text-danger">
+                        <td>Turnover</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td class="text-danger">MK</td>
+                        <td>
+                            <span class="text-muted"><em class="icon-plus"></em></span>
+                            <span class="text-danger"><em class="icon-close"></em></span>
+                        </td>
+                    </tr>
+                    <tr class="text-danger">
+                        <td>Turnover</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td class="text-danger">MK</td>
+                        <td>
+                            <span class="text-muted"><em class="icon-plus"></em></span>
+                            <span class="text-danger"><em class="icon-close"></em></span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
-            <div id="equipment" class="tab-pane fade in">
-                <h3>Equipment</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="sutures" class="tab-pane fade in">
-                <h3>Sutures</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="dressings" class="tab-pane fade in">
-                <h3>Dressings</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="skin-prep" class="tab-pane fade in">
-                <h3>Skin Prep</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="medications" class="tab-pane fade in">
-                <h3>Medications</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="devices" class="tab-pane fade in">
-                <h3>Devices</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="supplies" class="tab-pane fade in">
-                <h3>Supplies</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            <div class="col col-3 col-lg-3">
+                <p class="app-info">
+                    Add/Update steps in the left box for the procedure.  Once your flow is set click on the buttons for
+                    each step to create instructions for each step.  Items in red are editable.  Grey items can't be
+                    changed.  Note if you delete a step you will lose the metrics for that step.
                 </p>
             </div>
 
+
+            <!-- Top Nav Buttons -->
+            <div class="col col-6 col-lg-6">
+                <div class="pull-right">
+                    <table>
+                        <tr>
+                            <td>
+                                <button class="btn btn-default" type="button">
+                                    Turnover
+                                </button>
+                                <button class="btn btn-primary" type="button">
+                                    Introduction
+                                </button>
+                                <button class="btn btn-default" type="button">
+                                    Timeout
+                                </button>
+                                <button class="btn btn-default" type="button">
+                                    Open
+                                </button>
+                                <button class="btn btn-default" type="button">
+                                    Critical portion 1
+                                </button>
+                                <button class="btn btn-default" type="button">
+                                    Close
+                                </button>
+                                <button class="btn btn-default" type="button">
+                                    Debrief
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table class="app-header-table">
+                        <thead>
+                        <tr>
+                            <th class="content-app-heading-table-label">Type</th>
+                            <th class="content-app-heading-table-label">Description</th>
+                            <th class="content-app-heading-table-label">Time</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="text-muted">
+                                <td>Equip</td>
+                                <td>UltraSound Warm Up</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="text-danger"><em class="icon-close"></em></span>
+                                </td>
+                            </tr>
+                            <tr class="text-muted">
+                                <td>Equip</td>
+                                <td>UltraSound Warm Up</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="text-danger"><em class="icon-close"></em></span>
+                                </td>
+                            </tr>
+                            <tr class="text-muted">
+                                <td>Equip</td>
+                                <td>UltraSound Warm Up</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="text-danger"><em class="icon-close"></em></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+        <div class="row app-section-row">
+            <div class="col col-8 col-lg-8">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">Circulator</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Calm Music</td>
+                            <td class="remove-sign text-right p-sm">
+                                <span class="text-danger"><em class="icon-close"></em></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col col-4 col-lg-4">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">Post-Procedure Comments</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>
+                            Dr. Knowles does not like the retractor opened.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <div class="row app-section-row">
+            <div class="col col-8 col-lg-8">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">Anesthesia</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td></td>
+                        <td class="remove-sign text-right p-sm">
+                            <span class="text-danger"><em class="icon-close"></em></span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col col-4 col-lg-4">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">&nbsp;</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>
+                            Dr. Knowles likes to have antibiotics given at least 30min before incision.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row app-section-row">
+            <div class="col col-8 col-lg-8">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">Tech</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td></td>
+                        <td class="remove-sign text-right p-sm">
+                            <span class="text-danger"><em class="icon-close"></em></span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col col-4 col-lg-4">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">&nbsp;</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>
+                            Lorem Ipsum
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row app-section-row">
+            <div class="col col-8 col-lg-8">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">Product Rep</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td></td>
+                        <td class="remove-sign text-right p-sm">
+                            <span class="text-danger"><em class="icon-close"></em></span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col col-4 col-lg-4">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">&nbsp;</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>
+                            Lorem Ipsum
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row app-section-row">
+            <div class="col col-8 col-lg-8">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">Start: Automated Messages</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td></td>
+                        <td class="remove-sign text-right p-sm">
+                            <span class="text-danger"><em class="icon-close"></em></span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col col-4 col-lg-4">
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">End: Automated Message</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>
+                            Lorem Ipsum
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
 
     </div>
 </div>
-
-
 
 
 
@@ -308,19 +601,14 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
                 </tr>
             </table>
-
-
         </div>
         <div class="col col-4 col-lg-4">
-            <h1>Total Card Cost: $1106.11</h1>
+            <h1>Total Flow Time: 90 min</h1>
+            <h1>Total Flow Cost: $7,290</h1>
         </div>
     </div>
-    <div class="row">
-        <div class="col col-12 col-lg-12">
-            <p>&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
-            <p class="text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
-        </div>
-    </div>
+
+</div>
 
 
     <div class="row">
