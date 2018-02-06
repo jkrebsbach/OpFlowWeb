@@ -147,3 +147,12 @@ body { padding-top: 50px; }
     font-size: 14pt;
     font-weight:bold;
 }
+
+.used-not-on-card {
+    font-size: 20pt;
+}
+
+.card-summary-panel {
+    height: 200px;
+    overflow-y: scroll;
+}
