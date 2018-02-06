@@ -116,6 +116,40 @@
             }
         }
 
+        function PopulateDataTableTest() {
+            debugger;
+            var dataSet = [
+                [ "Tiger Nixon", "02/06/2018", "Room Descript", "55", "M", "1", "1", "Arthegorizm", "Expanded Description" ],
+                [ "Tiger Nixon", "02/06/2018", "Room Descript", "55", "M", "1", "1", "Arthegorizm", "Expanded Description" ]
+            ];
+ 
+           var vTable =  $('#datatable1').DataTable;
+            if (vTable =="undefined")
+            {
+                DisplayMessage(' Could not access datatable [$("#datatable1").DataTable]') 
+                break;
+                
+            }
+            $('#datatable1').DataTable
+            ( 
+                {
+                    data: dataSet,
+                    columns: 
+                    [
+                        { title: "Name" },
+                        { title: "Time" },
+                        { title: "Room Descr" },
+                        { title: "Age" },
+                        { title: "Gender" },
+                        { title: "PrefCard" },
+                        { title: "Alerts" },
+                        { title: "Arteriogram" },
+                        { title: "Description" }
+                    ]
+                } 
+            );
+        }
+
         function PopulateDataTable(data, index) {
             switch(index) {
                 case 1:
@@ -140,11 +174,13 @@
                     break;
                 case 2:
                     url = '/api/Surgery/cases?userId=1&providerId=1&locationId=1&scheduleDate=01%2F27%2F2018&roomId=null';
-                    DisplayMessage('calling API to populate datatable #1' + '\n' + url)
+                    DisplayMessage('calling API to populate datatable #2' + '\n' + url)
                     break;
                 default:
                     url = '/api/Surgery/cases?userId=1&providerId=1&locationId=1&scheduleDate=01%2F27%2F2018&roomId=null';
             }
+
+            
 
             $.ajax
             ({
