@@ -36,19 +36,19 @@
 
 
     <!-- JQUERY-->
-    <script src="../public/vendor/jquery/dist/jquery.js"></script>
+    <script src="../vendor/jquery/dist/jquery.js"></script>
     <!-- MODERNIZR-->
-    <script src="../public/vendor/modernizr/modernizr.custom.js"></script>
+    <script src="../vendor/modernizr/modernizr.custom.js"></script>
     <!-- MATCHMEDIA POLYFILL-->
     <!--<script src="../vendor/matchMedia/matchMedia.js"></script>-->
     <!-- BOOTSTRAP-->
-    <script src="../public/vendor/bootstrap/dist/js/bootstrap.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.js"></script>
     <!-- STORAGE API-->
-    <script src="../public/vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
+    <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
     <!-- ANIMO-->
     <!--<script src="../vendor/animo.js/animo.js"></script>-->
     <!-- SLIMSCROLL-->
-    <script src="../public/vendor/slimScroll/jquery.slimscroll.min.js"></script>
+    <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
     <!-- SCREENFULL-->
     <!--<script src="../vendor/screenfull/dist/screenfull.js"></script>-->
     <!-- LOCALIZE-->
@@ -64,25 +64,25 @@
     <!-- Grid jsgrid implementation End-->
     
        <!-- DATATABLES-->
-   <script src="../public/vendor/datatables/media/js/jquery.dataTables.min.js"></script>
-   <script src="../public/vendor/datatables-colvis/js/dataTables.colVis.js"></script>
-   <script src="../public/vendor/datatables/media/js/dataTables.bootstrap.js"></script>
-   <script src="../public/vendor/datatables-buttons/js/dataTables.buttons.js"></script>
-   <script src="../public/vendor/datatables-buttons/js/buttons.bootstrap.js"></script>
-   <script src="../public/vendor/datatables-buttons/js/buttons.colVis.js"></script>
-   <script src="../public/vendor/datatables-buttons/js/buttons.flash.js"></script>
-   <script src="../public/vendor/datatables-buttons/js/buttons.html5.js"></script>
-   <script src="../public/vendor/datatables-buttons/js/buttons.print.js"></script>
-   <script src="../public/vendor/datatables-responsive/js/dataTables.responsive.js"></script>
-   <script src="../public/vendor/datatables-responsive/js/responsive.bootstrap.js"></script>
+   <script src="../vendor/datatables/media/js/jquery.dataTables.min.js"></script>
+   <script src="../vendor/datatables-colvis/js/dataTables.colVis.js"></script>
+   <script src="../vendor/datatables/media/js/dataTables.bootstrap.js"></script>
+   <script src="../vendor/datatables-buttons/js/dataTables.buttons.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.bootstrap.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.colVis.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.flash.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.html5.js"></script>
+   <script src="../vendor/datatables-buttons/js/buttons.print.js"></script>
+   <script src="../vendor/datatables-responsive/js/dataTables.responsive.js"></script>
+   <script src="../vendor/datatables-responsive/js/responsive.bootstrap.js"></script>
    <script src="js/demo/demo-datatable.js"></script>
 
     
     <!-- Require.js -->
-    <script src="../public/js/require.js"></script>
+    <script src="../js/require.js"></script>
     <script>
         // Load global modules
-        require(['../public/js/global.js'], function() {
+        require(['../js/global.js'], function() {
             // Load page-specific modules
             require(['opflow/controller/schedule'])
         });
@@ -90,179 +90,87 @@
     </script>
 
     <!-- Login Service -->
-    <script src="../public/js/opflow/loginservice.js"></script>
+    <script src="../js/opflow/loginservice.js"></script>
 
    
-    <script type="text/javascript">
-    /*
-        $(document).ready(function(){
-            debugger;
-            CallAlert();
-        },
-    */
-        $(document).ready(function(){
-           // alert('Document is ready');
-        })
-        function CallAlert()
-        {
-            
-            alert('test'); 
-
-            if (window.jQuery) {
-                alert('jQuery is loaded');
-             }
-            else {
-                alert('jQuery is not loaded');
-            }
-        }
-
-        function PopulateDataTableTest() {
-            debugger;
-            var dataSet = [
-                [ "Tiger Nixon", "02/06/2018", "Room Descript", "55", "M", "1", "1", "Arthegorizm", "Expanded Description" ],
-                [ "Tiger Nixon", "02/06/2018", "Room Descript", "55", "M", "1", "1", "Arthegorizm", "Expanded Description" ]
-            ];
- 
-           var vTable =  $('#datatable1').DataTable;
-            if (vTable =="undefined")
-            {
-                DisplayMessage(' Could not access datatable [$("#datatable1").DataTable]') 
-                break;
-                
-            }
-            $('#datatable1').DataTable
-            ( 
-                {
-                    data: dataSet,
-                    columns: 
-                    [
-                        { title: "Name" },
-                        { title: "Time" },
-                        { title: "Room Descr" },
-                        { title: "Age" },
-                        { title: "Gender" },
-                        { title: "PrefCard" },
-                        { title: "Alerts" },
-                        { title: "Arteriogram" },
-                        { title: "Description" }
-                    ]
-                } 
-            );
-        }
-
-        function PopulateDataTable(data, index) {
-            switch(index) {
-                case 1:
-                //populate datatable1
-                    break;
-                case 2:
-                    //populate datatable1
-                    break;
-                default:
-                    //populate datatable1
-                    break;
-            }
-        }
-
-        function APIcall(index){
-           // debugger;
-            var url = '';
-            switch(index) {
-                case 1:
-                    url = 'to be defined';
-                    DisplayMessage('calling API to populate datatable #1')
-                    break;
-                case 2:
-                    url = '/api/Surgery/cases?userId=1&providerId=1&locationId=1&scheduleDate=01%2F27%2F2018&roomId=null';
-                    DisplayMessage('calling API to populate datatable #2' + '\n' + url)
-                    break;
-                default:
-                    url = '/api/Surgery/cases?userId=1&providerId=1&locationId=1&scheduleDate=01%2F27%2F2018&roomId=null';
-            }
-
-            
-
-            $.ajax
-            ({
-                url : 'https://opflowservice.azurewebsites.net' + url,
-                type : 'GET',
-                dataType : 'json',
-                success : function(data) {
-                    PopulateDataTable(data, index);
-                },
-                error: function (xhr, ajaxOptions, thrownError) {
-                    var errMsg = '';
-                    var textReponse = JSON.parse(xhr.responseText);
-                    var textReponseText = textReponse.Message;
-                    errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-                    DisplayMessage(errMsg);
-               
-                }
-            });
-        }
-        function DisplayMessage(msg){
-            //debugger;
-            alert(msg);
-        }
-    </script>
+   
 </head>
 
-<body onload="APIcall(2)">
+<body>
 <div class="wrapper">
 <!-- top navbar-->
 <header class="topnavbar-wrapper">
 
-    <nav class="navbar navbar-fixed-top">
-        <div class="app-navbar row">
-                <div class="col col-2 col-lg-2">
-                    <div class="pull-left">
-                        <a href="/">
-                            <div class="app-logo">
-                                <img class="img-responsive" src="img/logo.png" alt="App Logo">
-                            </div>
-                        </a>
+
+
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+    
+        <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+        <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
+    
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+    
+    
+    
+    
+        <nav class="navbar navbar-fixed-top">
+            <div class="app-navbar row">
+                    <div class="col col-1 col-lg-1">
+                        <div class="pull-left">
+                            <a href="/">
+                                <div class="app-logo">
+                                    <img class="img-responsive" src="img/logo.png" alt="App Logo">
+                                </div>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="col col-2 col-lg-2 navbar-supplement">
-                    <table>
-                        <tbody>
-                            <tr>
-                                <td><strong></strong></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td><strong></strong></td>
-                                <td></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="col col-4 col-lg-4 page-title">
-                    <h1>Schedule</h1>
-                </div>
-                <div class="col col-2 col-lg-2 navbar-supplement">
-                    <table>
-                        <tbody>
-                            <tr>
-                                <td><strong>Dr. Knowles</strong></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="col col-2 col-lg-2">
-                    <ul class="nav navbar-nav pull-right">
-                        <li>
+                    <div class="col col-3 col-lg-3 navbar-supplement">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td class="navbar-supplement-label">Card Name</td>
+                                    <td><strong></strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col col-4 col-lg-4 page-title">
+                        <h1>Schedule</h1>
+                    </div>
+                    <div class="col col-3 col-lg-3 navbar-supplement">
+                        <div class="pull-right">
+                            <table>
+                                <tbody>
+                                <tr>
+                                    <td><strong>Dr. Knowles</strong></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        <div class="nav navbar-nav pull-right dropdown">
                             <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                            <a class="app-nav-icon" href="#">
+                            <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <em class="fa fa-navicon"></em>
                             </a>
-                        </li>
-                    </ul>
-                </div>
-        </div>
-    </nav>
-
-</header>
+                            <div class="dropdown-menu" aria-labelledby="app-main-nav">
+                                <a class="dropdown-item" href="/home.html">Home</a>
+                                <a class="dropdown-item" href="/search.html">Search Case</a>
+                                <a class="dropdown-item" href="/cards.html">Card List</a>
+                                <a class="dropdown-item" href="/schedule.html">Schedule</a>
+                                <a class="dropdown-item" href="/new-surgery.html">New Surgery</a>
+                                <a class="dropdown-item" href="/administration.html">Administration</a>
+                                <a class="dropdown-item" href="/analytics.html">Analytics</a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </nav>
+    
+    </header>
 
 
 <!-- Main section-->
