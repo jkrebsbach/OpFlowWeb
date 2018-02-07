@@ -19,11 +19,22 @@ define(['jquery'], function($) {
      */
     var init = function() {
 
-        // Register event handlers
+        /**
+         * Register event handlers
+         */
+
+        // Login button pr4essed
         $('#login-button').on('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
             login($loginEmail.val(), $loginPassword.val());
+        });
+
+        // Enter key pressed
+        $(document).keypress(function(e) {
+            if (e.which == 13) {
+                login($loginEmail.val(), $loginPassword.val());
+            }
         });
     };
 
