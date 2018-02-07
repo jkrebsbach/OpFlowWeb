@@ -156,3 +156,18 @@ body { padding-top: 50px; }
     height: 200px;
     overflow-y: scroll;
 }
+
+.cog-icon {
+    font-size:20pt;
+    padding-top: 5px;
+    color:black;
+}
+
+.app-info {
+    padding: 10px;
+    color: #0078D7;
+}
+
+.app-section-row {
+    padding-top:15px;
+}
