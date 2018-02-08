@@ -45,18 +45,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * Returns an array of schedule objects.
          * @return array
          */
-        find: function() {
+        find: function(_userId, _providerId, _locationId, _scheduleDate, _roomId ) {
 
             console.log('opflow/model/schedule:find()');
 
             opflowXhr.get(
                 '/api/Surgery/cases',
                 {
-                    userId:1,
-                    providerId:1,
-                    locationId:1,
-                    scheduleDate:'01/19/2018',
-                    roomId:null
+                    userId:_userId,
+                    providerId:_providerId,
+                    locationId:_locationId,
+                    scheduleDate:_scheduleDate, //'01/19/2018',
+                    roomId:_roomId
                 },
                 function() { console.log('Returned to find method'); }
             );

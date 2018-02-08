@@ -19,8 +19,9 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
 
    
 
-        function PopulateDataTableTest() {
+        function PopulateDataTableTest(data, index) {
             //debugger;
+            var tempData = data;
             var dataSet = [
                 [ "Tiger Nixon", "02/06/2018", "Room Descript", "55", "M", "1", "1", "Arthegorizm", "Expanded Description" ],
                 [ "Tiger Nixon", "02/06/2018", "Room Descript", "55", "M", "1", "1", "Arthegorizm", "Expanded Description" ]
@@ -69,26 +70,44 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
 
         function APIcall(index){
             //debugger;
+            var vParams;
             var url = '';
+            var urlAPI;
             switch(index) {
                 case 1:
                     url = 'to be defined';
                     //DisplayMessage('calling API to populate datatable #1')
                     break;
                 case 2:
+                    urlAPI = '/api/Surgery/cases';
+                    vParams = {userId:1, providerId:1, locationId:1, scheduleDate: '1/27/2018', roomId: null };
+                    vParams.userId = 1;
+                    vParams.providerId = 1;
+                    vParams.locationId = 1;
+                    vParams.scheduleDate = '1/19/2018';
+                    vParams.roomId = null;
                     url = '/api/Surgery/cases?userId=1&providerId=1&locationId=1&scheduleDate=01%2F27%2F2018&roomId=null';
                    // DisplayMessage('calling API to populate datatable #2' + '\n' + url)
                     break;
                 default:
-                    url = '/api/Surgery/cases?userId=1&providerId=1&locationId=1&scheduleDate=01%2F27%2F2018&roomId=null';
+                    urlAPI = '/api/Surgery/cases';
+                    vParams = {userId:1, providerId:1, locationId:1, scheduleDate: '1/27/2018', roomId: null };
+                    vParams.userId = 1;
+                    vParams.providerId = 1;
+                    vParams.locationId = 1;
+                    vParams.scheduleDate = '1/27/2018';
+                    vParams.roomId = null;
+                    url = urlFred;
+                    /*'/api/Surgery/cases?userId=1&providerId=1&locationId=1&scheduleDate=01%2F27%2F2018&roomId=null';*/
             }
 
 
             $.ajax
             ({
-                url : 'https://opflowservice.azurewebsites.net' + url,
+                url : 'https://opflowservice.azurewebsites.net' + urlAPI,
                 type : 'GET',
                 dataType : 'json',
+                data : vParams,
                 headers: {
                     "Authorization": "Bearer " + localStorage.access_token
                 },
