@@ -25,7 +25,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         /**
          * Passes an array of Card objects to the success callback.
          * @param function successCallback
-         * @return array
          */
         find: function(successCallback) {
             opflowXhr.get(
