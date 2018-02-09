@@ -207,3 +207,5 @@ body { padding-top: 50px; }
 .hold { width: 10%; }
 .cost { width: 10%; }
 .average-used { width: 10%; }
+
+.dashboard-surgeons td { padding: 10px; }
