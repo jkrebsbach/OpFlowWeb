@@ -11,7 +11,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         APIcall(2);
         //PopulateDataTable();
         // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(template);
+        var compiledHeader = hbr.compile(teminitplate);
 
         // Insert the compiled app-header-template into the DOM.
         $('#content-app-heading').html(compiledHeader);
@@ -23,8 +23,34 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
             //debugger;
             var tempData = data;
             var dataSet = [
-                [ "Tiger Nixon", "02/06/2018", "Room Descript", "55", "M", "1", "1", "Arthegorizm", "Expanded Description" ],
-                [ "Tiger Nixon", "02/06/2018", "Room Descript", "55", "M", "1", "1", "Arthegorizm", "Expanded Description" ]
+                
+               { 
+                BundleID:1,
+               CardDescription:null,
+               CardID:1,
+               CaseID:0,
+               EstDelayMinutes:null,
+               FlowDescription:null,
+               FlowID:6,
+               FlowStepDescription:null,
+               LocationID:1,
+               PatientID:6,
+               ProcedureDescription:"AORTO-BIFEM",
+               ProcedureID:1,
+               ProviderID:1,
+               RoomDescription:"HAV1",
+               RoomID:1,
+               ScheduleDate:"2018-01-19T00:00:00",
+               ScheduleTime:"12:30:10.9170000",
+               SpecialtyID:1,
+               SurgeonFirstName:null,
+               SurgeonLastName:null,
+               SurgeryID:6,
+               SurgeryStatus:"A",
+               UserID:1,
+               UserRoleID:1
+               }
+               
             ];
  
            var vTable =  $('#datatable1').DataTable;
@@ -60,6 +86,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 //populate datatable1
                     break;
                 case 2:
+                PopulateDataTableTest(data, index);
                     //populate datatable1
                     break;
                 default:
@@ -69,7 +96,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         }
 
         function APIcall(index){
-            //debugger;
+            debugger;
             var vParams;
             var url = '';
             var urlAPI;
@@ -112,9 +139,11 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                     "Authorization": "Bearer " + localStorage.access_token
                 },
                 success : function(data) {
+                    debugger;
                     PopulateDataTable(data, index);
                 },
                 error: function (xhr, ajaxOptions, thrownError) {
+                    debugger;
                     var errMsg = '';
                     var textReponse = JSON.parse(xhr.responseText);
                     var textReponseText = textReponse.Message;
