@@ -36,6 +36,9 @@
 
     <!-- =============== OPFLOW STYLES ===============-->
     <link rel="stylesheet" href="css/opflow.css">
+    <link rel="stylesheet" href="css/homepage.css">
+
+
 
     <!-- =============== VENDOR SCRIPTS ===============-->
 
@@ -151,64 +154,6 @@
 
 <!-- Main section-->
 <section>
-<!-- Page content-->
-<div class="content-wrapper">
-<div class="content-app-heading" id="content-app-heading">
-
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  OPFLOW                                -->
-    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
-<!--
-This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
-/public/cards.html
-/public/js/opflow/controller/cards.js
-/public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
-                                                            appropriate directory in /public/js/opflow/views following
-                                                            the example for the header for the cards page.
-
--->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-
-
-</div>
-
-
-
-<div class="row main-content-row">
-    <div class="col col-12 col-lg-12">
-        <!-- Main content here -->
-
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-        <!--  OPFLOW                                 -->
-        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
-        <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
-         <!-- (as we do for example on the cards.html page) is  -->
-        <!--  at your discretion.  -->
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-        <div class="jumbotron">
-            <h1 class="display-3">Home Page Placeholder</h1>
-            <p class="lead">Home page layout will replace this section.  Home page design has not yet been pushed to git repo.</p>
-            <hr class="my-4">
-            <p class="lead">
-                <a class="btn btn-primary btn-lg" href="#" role="button">Learn more</a>
-            </p>
-        </div>
-
-
-    </div>
-</div>
-
-
-
 
 
 <div class="content-app-heading content-app-footer">
@@ -225,42 +170,52 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-
-        <div class="col col-8 col-lg-8">
-
-            <table class="action-buttons-table">
-                <tr>
-                    <td class="app-back-button"><em class="fa fa-chevron-circle-left"></em></td>
-                </tr>
-            </table>
-
-
-        </div>
     </div>
+    <section>
+        <ul id='services'>
+          <h1>Welcome to OpFlow</h1>
+          <li>
+                <a href="/schedule.html">
+            <div class="icon-refresh"></div>
+            <span>Schedule</span>
+          </li>
+          <li>
+            <a href="/new-surgery.html">
+                <div class="icon-handbag"></div>
+                <span>New Surgery</span>
+            </a>
+          </li>
+          <li>
+                <a href="/analytics.html">
+            <div class="icon-graph"></div>
+            <span>Analytics</span>
+          </li>
+        </ul>
+        <ul id='services'>
+          <li>
+                <a href="/search.html">
+            <div class="icon-magnifier"></div>
+            <span>Search Case</span>
+          </li>
+          <li>
+            <a href="/cards.html">
+                <div class="icon-envelope"></div>
+                <span>Cards</span>
+            </a>
+          </li>
+          <li>
+                <a href="/communicator.html">
+                <div class="icon-organization"></div>
+                <span>Communicator</span>
+         </li>
+        </ul>
+      </section>
+
+</section>
+        
 
 
-    <div class="row">
-        <div class="col col-12 col-lg-12">
-            <h2>Temporary Navigation -- FOR DEVELOPMENT ONLY</h2>
-            <nav>
-                <ul class="pagination pagination-sm m0">
-                    <li>
-                        <li><a href="/card.html">Card</a></li>
-                        <li><a href="/flow-list.html">Flow List</a></li>
-                        <li><a href="/flow.html">Flow</a></li>
-                        <li><a href="/rooms.html">Room List</a></li>
-                        <li><a href="/room.html">Room</a></li>
-                        <li><a href="/surgery.html">Surgery</a></li>
-                        <li><a href="/review.html">Review</a></li>
-                        <li><a href="/debrief.html">Debrief</a></li>
-                        <li><a href="/patient.html">Patient</a></li>
-                        <li><a href="/dashboard.html">Dashboard</a></li>
-                        <li><a href="/communicator.html">Communicator</a></li>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </div>
+    
 </div>
 
 </div>
