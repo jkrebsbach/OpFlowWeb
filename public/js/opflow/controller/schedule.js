@@ -57,7 +57,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
             if (vTable =="undefined")
             {
                 //DisplayMessage(' Could not access datatable [$("#datatable1").DataTable]') 
-                break;
+                return;
                 
             }
             $('#datatable1').DataTable

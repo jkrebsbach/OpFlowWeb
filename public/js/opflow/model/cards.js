@@ -23,43 +23,46 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Returns an array of Card objects.
+         * Passes an array of Card objects to the success callback.
+         * @param function successCallback
          * @return array
          */
-        find: function() {
-
-            console.log('opflow/model/cards:find()');
-
+        find: function(successCallback) {
             opflowXhr.get(
-                '/api/Patient',
+                '/api/card/list',
                 {
-                    patientId: 1
+                    userId: 1,
+                    providerId: 1,
+                    locationId: 1
                 },
-                function() { console.log('Returned to find method'); }
+                successCallback
             );
         },
 
         /**
-         * Returns the Card having the specified id.
+         * Passes the Card object having the specified id to the success callback.
          * @param id
+         * @param function successCallback
          */
-        get: function(id) {
+        get: function(id, successCallback) {
 
         },
 
         /**
          * Saves the provided card object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
+         * @param function successCallback
          */
-        save: function(cardObject) {
+        save: function(cardObject, successCallback) {
 
         },
 
         /**
-         * Deletes the card having the specified id.
+         * Deletes the card having the specified id and calls the success callback.
          * @param id
+         * @param function successCallback
          */
-        delete: function(id) {
+        delete: function(id, successCallback) {
 
         }
     };
