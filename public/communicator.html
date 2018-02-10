@@ -63,7 +63,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/cards'])
+            require(['opflow/controller/card-list'])
         });
     </script>
 
@@ -113,7 +113,7 @@
                     </table>
                 </div>
                 <div class="col col-4 col-lg-4 page-title">
-                    <h1>Card</h1>
+                    <h1>Communicator</h1>
                 </div>
                 <div class="col col-3 col-lg-3 navbar-supplement">
                     <div class="pull-right">
@@ -193,71 +193,226 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
         <!--  -----------------------------------------------------------------------------------------------------------    -->
+        
+        <div class="content-wrapper">
+                <!-- START panel-->
+                <div class="row">
+                        <!-- Left Panel For Surgical Team -->
+                        <div class="col-lg-6">
+                                <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <div class="pull-right label label-danger">5</div>
+                                    <div class="pull-right label label-success">12</div>
+                                    <div class="panel-title">Surgical Team Contacts</div>
+                                </div>
+                                <!-- START list group-->
+                                <div class="list-group" data-height="230" data-scrollable="">
+                                    <!-- START list group item-->
+                                    <a class="list-group-item" href="#">
+                                        <div class="media-box">
+                                            <div class="pull-left">
+                                            <img class="media-box-object img-circle thumb32" src="img/user/03.jpg" alt="Image">
+                                            </div>
+                                            <div class="media-box-body clearfix">
+                                            <small class="pull-right">2h</small>
+                                            <strong class="media-box-heading text-primary">
+                                                <span class="circle circle-success circle-lg text-left"></span>Martin Knowles</strong>
+                                            <p class="mb-sm">
+                                                <small>Surgeon</small>
+                                            </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <!-- END list group item-->
+                                    <!-- START list group item-->
+                                    <a class="list-group-item" href="#">
+                                        <div class="media-box">
+                                            <div class="pull-left">
+                                            <img class="media-box-object img-circle thumb32" src="img/user/02.jpg" alt="Image">
+                                            </div>
+                                            <div class="media-box-body clearfix">
+                                            <small class="pull-right">3h</small>
+                                            <strong class="media-box-heading text-primary">
+                                                <span class="circle circle-success circle-lg text-left"></span>James Hanson</strong>
+                                            <p class="mb-sm">
+                                                <small>Circulator</small>
+                                            </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <!-- END list group item-->
+                                    <!-- START list group item-->
+                                    <a class="list-group-item" href="#">
+                                        <div class="media-box">
+                                            <div class="pull-left">
+                                            <img class="media-box-object img-circle thumb32" src="img/user/09.jpg" alt="Image">
+                                            </div>
+                                            <div class="media-box-body clearfix">
+                                            <small class="pull-right">4h</small>
+                                            <strong class="media-box-heading text-primary">
+                                                <span class="circle circle-danger circle-lg text-left"></span>Jessie Pena</strong>
+                                            <p class="mb-sm">
+                                                <small>Scrub Tech</small>
+                                            </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <!-- END list group item-->
+                                    <!-- START list group item-->
+                                    <a class="list-group-item" href="#">
+                                        <div class="media-box">
+                                            <div class="pull-left">
+                                            <img class="media-box-object img-circle thumb32" src="img/user/12.jpg" alt="Image">
+                                            </div>
+                                            <div class="media-box-body clearfix">
+                                            <small class="pull-right">1d</small>
+                                            <strong class="media-box-heading text-primary">
+                                                <span class="circle circle-danger circle-lg text-left"></span>Rosa Berra</strong>
+                                            <p class="mb-sm">
+                                                <small>Front Desk</small>
+                                            </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <!-- END list group item-->
+                                    <!-- START list group item-->
+                                    <a class="list-group-item" href="#">
+                                        <div class="media-box">
+                                            <div class="pull-left">
+                                            <img class="media-box-object img-circle thumb32" src="img/user/10.jpg" alt="Image">
+                                            </div>
+                                            <div class="media-box-body clearfix">
+                                            <small class="pull-right">2d</small>
+                                            <strong class="media-box-heading text-primary">
+                                                <span class="circle circle-danger circle-lg text-left"></span>Dave Rowe</strong>
+                                            <p class="mb-sm">
+                                                <small>Anesthesia</small>
+                                            </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <!-- END list group item-->
+                                </div>
+                                <!-- END list group-->
+                                <!-- START panel footer-->
+                                <div class="panel-footer clearfix">
+                                    <div class="input-group">
+                                        <input class="form-control input-sm" type="text" placeholder="Search message ..">
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-default btn-sm" type="submit"><i class="fa fa-search"></i>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <!-- END panel-footer-->
+                                </div>
+                            </div>
+                            <!-- End -->
+              
+            <!--</div> -->
 
-        <ul class="nav nav-tabs">
-            <li class="active"><a data-toggle="tab" href="#summary">Summary</a></li>
-            <li><a data-toggle="tab" href="#equipment">Equipment</a></li>
-            <li><a data-toggle="tab" href="#sutures">Sutures</a></li>
-            <li><a data-toggle="tab" href="#dressings">Dressings</a></li>
-            <li><a data-toggle="tab" href="#skin-prep">Skin Prep</a></li>
-            <li><a data-toggle="tab" href="#medications">Medications</a></li>
-            <li><a data-toggle="tab" href="#devices">Devices</a></li>
-            <li><a data-toggle="tab" href="#supplies">Supplies</a></li>
-        </ul>
-
-        <div class="tab-content">
-            <div id="summary" class="tab-pane fade in active">
-                <h3>Summary</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
+        <!-- End of First Div Container -->
+                <!-- START panel-->
+                        <!-- Left Panel For Surgical Team -->
+                        <div class="col-lg-6">
+                                <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <div class="pull-right label label-danger">5</div>
+                                    <div class="pull-right label label-success">12</div>
+                                    <div class="panel-title">Patient Contacts</div>
+                                </div>
+                                <!-- START list group-->
+                                <div class="list-group" data-height="230" data-scrollable="">
+                                    <!-- START list group item-->
+                                    <a class="list-group-item" href="#">
+                                        <div class="media-box">
+                                            <div class="pull-left">
+                                                <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">                                          
+                                            </div>
+                                            <div class="media-box-body clearfix">
+                                            <small class="pull-right">2h</small>
+                                            <strong class="media-box-heading text-primary">
+                                                <span class="circle circle-success circle-lg text-left"></span>Leslie Nutall</strong>
+                                            <p class="mb-sm">
+                                                <small>Patient</small>
+                                            </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <!-- END list group item-->
+                                    <!-- START list group item-->
+                                    <a class="list-group-item" href="#">
+                                        <div class="media-box">
+                                            <div class="pull-left">
+                                                <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">
+                                            </div>
+                                            <div class="media-box-body clearfix">
+                                            <small class="pull-right">3h</small>
+                                            <strong class="media-box-heading text-primary">
+                                                <span class="circle circle-success circle-lg text-left"></span>Anna Nutall</strong>
+                                            <p class="mb-sm">
+                                                <small>Family</small>
+                                            </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <!-- END list group item-->
+                                    <!-- START list group item-->
+                                    <a class="list-group-item" href="#">
+                                        <div class="media-box">
+                                            <div class="pull-left">
+                                                <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">
+                                            </div>
+                                            <div class="media-box-body clearfix">
+                                            <small class="pull-right">4h</small>
+                                            <strong class="media-box-heading text-primary">
+                                                <span class="circle circle-danger circle-lg text-left"></span>Jackson Jones</strong>
+                                            <p class="mb-sm">
+                                                <small>Referer</small>
+                                            </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <!-- END list group item-->
+                                    <!-- START list group item-->
+                                    <a class="list-group-item" href="#">
+                                        <div class="media-box">
+                                            <div class="pull-left">
+                                            <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">
+                                            </div>
+                                            <div class="media-box-body clearfix">
+                                            <small class="pull-right">1d</small>
+                                            <strong class="media-box-heading text-primary">
+                                                <span class="circle circle-danger circle-lg text-left"></span>Jeff Lee</strong>
+                                            <p class="mb-sm">
+                                                <small>Product Rep</small>
+                                            </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <!-- END list group item-->
+                                    <!-- START list group item-->
+                                    <!-- END list group item-->
+                                </div>
+                                <!-- END list group-->
+                                <!-- START panel footer-->
+                                <div class="panel-footer clearfix">
+                                    <div class="input-group">
+                                        <input class="form-control input-sm" type="text" placeholder="Search message ..">
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-default btn-sm" type="submit"><i class="fa fa-search"></i>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <!-- END panel-footer-->
+                                </div>
+                            </div>
+                            <!-- End -->
             </div>
-            <div id="equipment" class="tab-pane fade in">
-                <h3>Equipment</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="sutures" class="tab-pane fade in">
-                <h3>Sutures</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="dressings" class="tab-pane fade in">
-                <h3>Dressings</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="skin-prep" class="tab-pane fade in">
-                <h3>Skin Prep</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="medications" class="tab-pane fade in">
-                <h3>Medications</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="devices" class="tab-pane fade in">
-                <h3>Devices</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="supplies" class="tab-pane fade in">
-                <h3>Supplies</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-
         </div>
-
-
+        <!-- End Second Contact Div -->
+            
     </div>
 </div>
 
@@ -280,71 +435,13 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
 
-        <div class="col col-8 col-lg-8">
+      
+        
 
-            <table class="action-buttons-table">
-                <tr>
-                    <td class="app-back-button"><em class="fa fa-chevron-circle-left"></em></td>
-                    <td>
-                        <button class="btn btn-success" type="button">
-                            Save
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-primary" type="button">
-                            Save For Case
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-info" type="button">
-                            Select
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-warning" type="button">
-                            Co-Surgeon Review
-                        </button>
-                    </td>
-
-                </tr>
-            </table>
-
-
-        </div>
-        <div class="col col-4 col-lg-4">
-            <h1>Total Card Cost: $1106.11</h1>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col col-12 col-lg-12">
-            <p>&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
-            <p class="text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
-        </div>
     </div>
 
 
-    <div class="row">
-        <div class="col col-12 col-lg-12">
-            <h2>Temporary Navigation -- FOR DEVELOPMENT ONLY</h2>
-            <nav>
-                <ul class="pagination pagination-sm m0">
-                    <li>
-                        <li><a href="/card.html">Card</a></li>
-                        <li><a href="/flow-list.html">Flow List</a></li>
-                        <li><a href="/flow.html">Flow</a></li>
-                        <li><a href="/rooms.html">Room List</a></li>
-                        <li><a href="/room.html">Room</a></li>
-                        <li><a href="/surgery.html">Surgery</a></li>
-                        <li><a href="/review.html">Review</a></li>
-                        <li><a href="/debrief.html">Debrief</a></li>
-                        <li><a href="/patient.html">Patient</a></li>
-                        <li><a href="/dashboard.html">Dashboard</a></li>
-                        <li><a href="/communicator.html">Communicator</a></li>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </div>
+    
 </div>
 
 </div>
