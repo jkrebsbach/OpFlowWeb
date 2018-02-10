@@ -8,13 +8,22 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
      * @return void
      */
     var init = function() {
+        //these are stored values for REX
+        var providerId = 1;
+        var locationId = 1;
+        var specialtyId;
+        var bundleId;
         //Disable surgeonName until Speciality has been chosen
-        var specialtyId = 0;
         $('#surgeonName').attr('disabled', 'disabled');
-        $('#Bundle').attr('disabled', 'disabled');  
-        APIcall(1);
+        $('#Bundle').attr('disabled', 'disabled');
 
+        //Disable Default Card/Flow/Room until bundle is called
+        $('#defaultCard').attr('disabled', 'disabled');
+        $('#defaultFlow').attr('disabled', 'disabled');
+        $('#defaultRoom').attr('disabled', 'disabled');
 
+        //Load list of specialtys on initialization
+        initAPIcall(providerId, locationId);
 
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeader = hbr.compile(template);
@@ -24,29 +33,96 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
 
         //Enable surgeonName once Speciality has loaded and call the API
         $('#Specialty').change(function() {
-            //alert($('#Specialty').val());
+
+            //Enable DropDowns
             $('#surgeonName').removeAttr('disabled');
             $('#Bundle').removeAttr('disabled');
-            APIcall(2);
-            APIcall(3);
+            
+            specialtyId = $('#Specialty').val();
+            APIcall('loadBundle', specialtyId, providerId, locationId);
+            APIcall('loadSurgeon', specialtyId, providerId, locationId);
+
+        });
+
+        //Enable surgeonName once Speciality has loaded and call the API
+        $('#Bundle').change(function() {
+
+            //Enable Default Card/Flow/Room
+            $('#defaultCard').removeAttr('disabled');
+            $('#defaultFlow').removeAttr('disabled');
+            $('#defaultRoom').removeAttr('disabled');
+            
+            bundleId = $('#Bundle').val();
+            CardFlowRoomAPIcall(bundleId);
+            
         });
     };
 
-    function APIcall(index){
+    function initAPIcall(providerId, locationId){
+        var url = `/api/Specialty?providerId=${providerId}&locationId=${locationId}`;
+    
+        $.ajax
+        ({
+            url : 'https://opflowservice.azurewebsites.net' + url,
+            type : 'GET',
+            dataType : 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success : function(data) {
+                PopulateSpecialtyDropDown(data);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                var errMsg = '';
+                var textReponse = JSON.parse(xhr.responseText);
+                var textReponseText = textReponse.Message;
+                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+           
+            }
+        });
+    }
+
+
+    function CardFlowRoomAPIcall(bundleId){
+        //COME BACK TO THIS
+        var url = `/api/card/bundledefault?bundleId=${bundleId}`;
+    
+        $.ajax
+        ({
+            url : 'https://opflowservice.azurewebsites.net' + url,
+            type : 'GET',
+            dataType : 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success : function(data) {
+                console.log(data);
+                //PopulateDefaultCardFlowRoom(data);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                var errMsg = '';
+                var textReponse = JSON.parse(xhr.responseText);
+                var textReponseText = textReponse.Message;
+                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+           
+            }
+        });
+    }
+
+    function APIcall(option, specialtyId, providerId, locationId){
         //debugger;
         var url = '';
-        switch(index) {
-            case 1:
-                url = '/api/Specialty?providerId=1&locationId=1';
+        switch(option) {
+            case 'loadBundle':
+                url = `/api/Bundle?specialtyId=${specialtyId}&providerId=${providerId}&locationId=${locationId}`;
                 break;
-            case 2:
-                url = '/api/Surgeon?specialtyId=1&providerId=1&locationId=1';
-                break;
-            case 3:
-                url = '/api/Bundle?specialtyId=2&providerId=1&locationId=1';
+            case 'loadSurgeon':
+                url = `/api/Surgeon?specialtyId=${specialtyId}&providerId=${providerId}&locationId=${locationId}`;
                 break;
             default:
-                url = '/api/Surgery/cases?userId=1&providerId=1&locationId=1&scheduleDate=01%2F27%2F2018&roomId=null';
+                url = '';
+                console.log("An error has occured");
+                break;
         }
 
 
@@ -59,7 +135,8 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
                 "Authorization": "Bearer " + localStorage.access_token
             },
             success : function(data) {
-                PopulateDropDown(data, index);
+                PopulateOtherDropDowns(data,option);
+               
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 var errMsg = '';
@@ -72,17 +149,18 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
         });
     }
 
-    function PopulateDropDown(data, index) {
-        switch(index) {
-            case 1:
-                $.each(data, function (i, item) {
-                    $('#Specialty').append($('<option>', { 
-                        value: item.SpecialtyID,
-                        text : item.SpecialtyDescription 
-                    }));
-                });
-                break;
-            case 2:
+    function PopulateSpecialtyDropDown(data) {
+        $.each(data, function (i, item) {
+            $('#Specialty').append($('<option>', { 
+                value: item.SpecialtyID,
+                text : item.SpecialtyDescription 
+            }));
+        });
+    }
+
+    function PopulateOtherDropDowns(data, option) {
+        switch(option) {
+            case 'loadSurgeon':
                 $('#surgeonName').empty();
                 $.each(data, function (i, item) {
                     $('#surgeonName').append($('<option>', { 
@@ -91,7 +169,7 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
                     }));
                 });
                 break;
-            case 3:
+            case 'loadBundle':
                 $('#Bundle').empty();
                 $.each(data, function (i, item) {
                     $('#Bundle').append($('<option>', { 
@@ -100,8 +178,8 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
                     }));
                 });
                 break;
-             default:
-                 break;
+            default:
+                break;
         }
     }
 
