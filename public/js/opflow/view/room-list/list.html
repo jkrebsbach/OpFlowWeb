@@ -1,0 +1,44 @@
+<table class="table table-hover mb-mails">
+    <thead>
+    <tr>
+        <th>
+            <div class="row">
+                <div class="col col-3 col-lg-3">
+                    Name
+                </div>
+                <div class="col col-3 col-lg-3">
+                    Room Type
+                </div>
+                <div class="col col-3 col-lg-3">
+                    Patient Position
+                </div>
+                <div class="col col-3 col-lg-3">
+                    Room Configuration
+                </div>
+            </div>
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    {{#each rooms}}
+    <tr>
+        <td>
+            <div class="row card-list-item">
+                <div class="col col-3 col-lg-3">
+                    {{this.RoomDescription}}
+                </div>
+                <div class="col col-3 col-lg-3">
+                    {{this.RoomType}}
+                </div>
+                <div class="col col-3 col-lg-3">
+                    <span class="bg-info">Supine</span>
+                </div>
+                <div class="col col-3 col-lg-3">
+                    <span class="bg-info">(not mapped to API)</span>
+                </div>
+            </div>
+        </td>
+    </tr>
+    {{/each}}
+    </tbody>
+</table>

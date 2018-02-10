@@ -1,0 +1,75 @@
+<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>
+                <div class="row">
+                    <div class="col col-3 col-lg-3">
+                        Card Number
+                    </div>
+                    <div class="col col-3 col-lg-3">
+                        Card Name
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        Owner
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        Used
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        Flow
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        Metrics
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        Select
+                    </div>
+                </div>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each cards}}
+            <tr>
+                <td>
+                    <div class="row card-list-item">
+                        <div class="col col-3 col-lg-3">
+                            {{this.CardID}}
+                        </div>
+                        <div class="col col-3 col-lg-3">
+                            {{this.CardDescription}}
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <span class="bg-info">{{this.ProviderID}}</span>
+                        </div>
+                        <div class="col col-1 col-lg-1">
+                            {{this.TimesUsed}}
+                        </div>
+                        <div class="col col-1 col-lg-1">
+                            <em class="fa fa-check text-success"></em>
+                        </div>
+                        <div class="col col-1 col-lg-1">
+                            <em class="fa fa-check text-success"></em>
+                        </div>
+                        <div class="col col-1 col-lg-1">
+                            <label class="switch switch-sm">
+                                <input checked="" type="checkbox">
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-12 col-lg-12">
+                            Avg Time: {{this.AvgMinutes}}min Time Cost: <span class="bg-info">$8,100</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-12 col-lg-12">
+                            <span class="bg-info">Card Cost: $1,003 Total: $9,203 Difference: <span class="text-danger">-$163</span></span>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        {{/each}}
+    </tbody>
+</table>

@@ -177,30 +177,8 @@
 
     <!-- Page content-->
     <div class="content-wrapper" style="padding-top: 0px; padding-bottom: 0px; margin-top:0px; margin-bottom:0px;">
-        <div class="content-app-heading" style="padding-top: 40px;">
-            <div class="row" style="padding-top: 0px; padding-bottom: 0px; margin-top:0px; margin-bottom:0px; ">
-                <div class="col col-12 col-lg-12" style="background-color:#e6e6e6;">
-                    <table class="content-app-heading-table">
-                        <tbody>
-                            <tr>
-                                <td>Surgeon
-                                    <label class="switch switch-sm">
-                                        <input checked="" type="checkbox">
-                                        <span></span>
-                                    </label>
-                                </td>
-                                <td>Room
-                                    <label class="switch switch-sm">
-                                        <input checked="" type="checkbox">
-                                        <span></span>
-                                    </label>
-                                </td>
-                                <td>OR 2</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+        <div class="content-app-heading" id="content-app-heading" style="padding-top: 20px;">
+            <!--This is loaded from View -->
         </div>
         <div class="container-fluid" >
             <div class="row" style="padding: -70px; margin: -50;">
@@ -237,7 +215,8 @@
                                             <th style="width:30px;">Alerts</th>
                                             <th style="width:30px;">Delays</th>
                                             <th style="width:100px;">Arteriogram</th>
-                                            <th item-width="500px">Description</th>                                                                   
+                                            <th item-width="500px;">Description</th>    
+                                            <th style="width: 50px;">Debrief</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -258,6 +237,7 @@
                                                 </td>
                                                 <td>ARTERIOGRAM</td>
                                                 <td>Expanded Description</td>
+                                                <td> <a href="debrief.html" class="btn btn-warning" role="button">DEBRIEF</a></td>
                                             </tr>
                                         </a>
                                     </tbody>

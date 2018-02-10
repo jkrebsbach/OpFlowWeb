@@ -44,6 +44,7 @@ body { padding-top: 50px; }
 .app-header-table td {
     background-color: #ffffff;
     padding-left: 5px;
+    padding-right: 5px;
 }
 
 .app-header-table tbody {
@@ -171,3 +172,40 @@ body { padding-top: 50px; }
 .app-section-row {
     padding-top:15px;
 }
+
+.app-data-table {
+    width: 100%;
+    background-color: #ffffff;
+}
+
+.app-data-table tbody {
+    border: 1px solid #000000;
+    border-radius:10px;
+}
+
+.app-data-table-header {
+    font-size: 14px;
+    padding-left: 10px;
+}
+
+.app-data-table td {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.app-data-table .add-sign {
+    font-size: 14pt;
+}
+
+.app-data-table tbody tr:hover {
+    background-color: #eeeeee;
+}
+
+.cpt-code { width: 20%; }
+.description { width: 30%; }
+.quantity { width: 20%; }
+.hold { width: 10%; }
+.cost { width: 10%; }
+.average-used { width: 10%; }
+
+.dashboard-surgeons td { padding: 10px; }
