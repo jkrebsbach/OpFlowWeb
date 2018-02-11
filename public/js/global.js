@@ -12,4 +12,16 @@ requirejs.config({
 requirejs(['jquery'], function($) {
 
     // Global initialization
+    var init = function() {
+
+        // Global back button
+        $('#app-back-button').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            window.history.go(-1);
+        });
+
+    };
+
+    init();
 });
