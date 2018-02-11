@@ -31,11 +31,17 @@
     <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
     <!-- =============== BOOTSTRAP STYLES ===============-->
     <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
+
+    <!-- SWEET ALERT-->
+    <link rel="stylesheet" href="vendor/sweetalert/dist/sweetalert.css">
+
+
     <!-- =============== APP STYLES ===============-->
     <link rel="stylesheet" href="css/app.css" id="maincss">
 
     <!-- =============== OPFLOW STYLES ===============-->
     <link rel="stylesheet" href="css/opflow.css">
+    <link rel="stylesheet" href="css/conversation.css">
 
     <!-- =============== VENDOR SCRIPTS ===============-->
 
@@ -51,6 +57,8 @@
     <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
     <!-- SLIMSCROLL-->
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+    <!-- SWEET ALERT -->
+    <script src="vendor/sweetalert/dist/sweetalert.min.js"></script>
 
     <!-- Require.js -->
     <script src="/js/require.js"></script>
@@ -63,7 +71,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/card-list'])
+            require(['opflow/controller/communicator'])
         });
     </script>
 
@@ -201,20 +209,20 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         <div class="col-lg-6">
                                 <div class="panel panel-default">
                                 <div class="panel-heading">
-                                    <div class="pull-right label label-danger">5</div>
-                                    <div class="pull-right label label-success">12</div>
+                                    <div class="pull-right label label-danger">Unread Messages: 5</div>
                                     <div class="panel-title">Surgical Team Contacts</div>
                                 </div>
                                 <!-- START list group-->
+                            
                                 <div class="list-group" data-height="230" data-scrollable="">
                                     <!-- START list group item-->
-                                    <a class="list-group-item" href="#">
+                                    <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
                                         <div class="media-box">
                                             <div class="pull-left">
                                             <img class="media-box-object img-circle thumb32" src="img/user/03.jpg" alt="Image">
                                             </div>
                                             <div class="media-box-body clearfix">
-                                            <small class="pull-right">2h</small>
+                                            <small class="pull-right">1m</small>
                                             <strong class="media-box-heading text-primary">
                                                 <span class="circle circle-success circle-lg text-left"></span>Martin Knowles</strong>
                                             <p class="mb-sm">
@@ -225,13 +233,13 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     </a>
                                     <!-- END list group item-->
                                     <!-- START list group item-->
-                                    <a class="list-group-item" href="#">
+                                    <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
                                         <div class="media-box">
                                             <div class="pull-left">
                                             <img class="media-box-object img-circle thumb32" src="img/user/02.jpg" alt="Image">
                                             </div>
                                             <div class="media-box-body clearfix">
-                                            <small class="pull-right">3h</small>
+                                            <small class="pull-right">2m</small>
                                             <strong class="media-box-heading text-primary">
                                                 <span class="circle circle-success circle-lg text-left"></span>James Hanson</strong>
                                             <p class="mb-sm">
@@ -242,13 +250,13 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     </a>
                                     <!-- END list group item-->
                                     <!-- START list group item-->
-                                    <a class="list-group-item" href="#">
+                                    <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
                                         <div class="media-box">
                                             <div class="pull-left">
                                             <img class="media-box-object img-circle thumb32" src="img/user/09.jpg" alt="Image">
                                             </div>
                                             <div class="media-box-body clearfix">
-                                            <small class="pull-right">4h</small>
+                                            <small class="pull-right">10m</small>
                                             <strong class="media-box-heading text-primary">
                                                 <span class="circle circle-danger circle-lg text-left"></span>Jessie Pena</strong>
                                             <p class="mb-sm">
@@ -259,13 +267,13 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     </a>
                                     <!-- END list group item-->
                                     <!-- START list group item-->
-                                    <a class="list-group-item" href="#">
+                                    <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
                                         <div class="media-box">
                                             <div class="pull-left">
                                             <img class="media-box-object img-circle thumb32" src="img/user/12.jpg" alt="Image">
                                             </div>
                                             <div class="media-box-body clearfix">
-                                            <small class="pull-right">1d</small>
+                                            <small class="pull-right">12m</small>
                                             <strong class="media-box-heading text-primary">
                                                 <span class="circle circle-danger circle-lg text-left"></span>Rosa Berra</strong>
                                             <p class="mb-sm">
@@ -276,13 +284,13 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     </a>
                                     <!-- END list group item-->
                                     <!-- START list group item-->
-                                    <a class="list-group-item" href="#">
+                                    <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
                                         <div class="media-box">
                                             <div class="pull-left">
                                             <img class="media-box-object img-circle thumb32" src="img/user/10.jpg" alt="Image">
                                             </div>
                                             <div class="media-box-body clearfix">
-                                            <small class="pull-right">2d</small>
+                                            <small class="pull-right">1h</small>
                                             <strong class="media-box-heading text-primary">
                                                 <span class="circle circle-danger circle-lg text-left"></span>Dave Rowe</strong>
                                             <p class="mb-sm">
@@ -317,22 +325,21 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         <div class="col-lg-6">
                                 <div class="panel panel-default">
                                 <div class="panel-heading">
-                                    <div class="pull-right label label-danger">5</div>
-                                    <div class="pull-right label label-success">12</div>
+                                    
                                     <div class="panel-title">Patient Contacts</div>
                                 </div>
                                 <!-- START list group-->
                                 <div class="list-group" data-height="230" data-scrollable="">
                                     <!-- START list group item-->
-                                    <a class="list-group-item" href="#">
+                                    <a class="list-group-item" data-toggle="modal" data-target="#patientConversation" href="">
                                         <div class="media-box">
                                             <div class="pull-left">
                                                 <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">                                          
                                             </div>
                                             <div class="media-box-body clearfix">
-                                            <small class="pull-right">2h</small>
+                                            <small class="pull-right">1m</small>
                                             <strong class="media-box-heading text-primary">
-                                                <span class="circle circle-success circle-lg text-left"></span>Leslie Nutall</strong>
+                                                <span class="text-left"></span>Leslie Nutall</strong>
                                             <p class="mb-sm">
                                                 <small>Patient</small>
                                             </p>
@@ -341,15 +348,15 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     </a>
                                     <!-- END list group item-->
                                     <!-- START list group item-->
-                                    <a class="list-group-item" href="#">
+                                    <a class="list-group-item" data-toggle="modal" data-target="#patientConversation" href="">
                                         <div class="media-box">
                                             <div class="pull-left">
                                                 <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">
                                             </div>
                                             <div class="media-box-body clearfix">
-                                            <small class="pull-right">3h</small>
+                                            <small class="pull-right">2m</small>
                                             <strong class="media-box-heading text-primary">
-                                                <span class="circle circle-success circle-lg text-left"></span>Anna Nutall</strong>
+                                                <span class="text-left"></span>Anna Nutall</strong>
                                             <p class="mb-sm">
                                                 <small>Family</small>
                                             </p>
@@ -358,15 +365,15 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     </a>
                                     <!-- END list group item-->
                                     <!-- START list group item-->
-                                    <a class="list-group-item" href="#">
+                                    <a class="list-group-item" data-toggle="modal" data-target="#patientConversation" href="">
                                         <div class="media-box">
                                             <div class="pull-left">
                                                 <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">
                                             </div>
                                             <div class="media-box-body clearfix">
-                                            <small class="pull-right">4h</small>
+                                            <small class="pull-right">4m</small>
                                             <strong class="media-box-heading text-primary">
-                                                <span class="circle circle-danger circle-lg text-left"></span>Jackson Jones</strong>
+                                                <span class="text-left"></span>Jackson Jones</strong>
                                             <p class="mb-sm">
                                                 <small>Referer</small>
                                             </p>
@@ -375,15 +382,15 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     </a>
                                     <!-- END list group item-->
                                     <!-- START list group item-->
-                                    <a class="list-group-item" href="#">
+                                    <a class="list-group-item" data-toggle="modal" data-target="#patientConversation" href="">
                                         <div class="media-box">
                                             <div class="pull-left">
                                             <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">
                                             </div>
                                             <div class="media-box-body clearfix">
-                                            <small class="pull-right">1d</small>
+                                            <small class="pull-right">10m</small>
                                             <strong class="media-box-heading text-primary">
-                                                <span class="circle circle-danger circle-lg text-left"></span>Jeff Lee</strong>
+                                                <span class="text-left"></span>Jeff Lee</strong>
                                             <p class="mb-sm">
                                                 <small>Product Rep</small>
                                             </p>
@@ -410,17 +417,108 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </div>
                             <!-- End -->
             </div>
+
+            <!-- START panel-->
+            <div class="row">
+                    <!-- Left Panel For Surgical Team -->
+                    <div class="col-lg-6">
+                            <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <div class="panel-title">Group Message with All Staff Members</div>
+                            </div>
+                            <!-- START list group-->
+                            <div class="chat">
+                                    <ul>
+                                        <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                                        <div class="message">Hi Dave</div>
+                                        </li>
+                                        <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                                        <div class="message">Hello Martin</div>
+                                        </li>
+                                        
+                                        <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                                        <div class="message">Can you begin the surgery now?</div>
+                                        </li>
+                                        
+                                        <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                                        <div class="message">Yes. Go ahead and begin</div>
+                                        </li>
+                                    </ul>
+                                    <input type="text" placeholder="send message..." /><button>Send</button>
+                                </div>
+                                
+                                <!-- END list group item-->
+                                <!-- START list group item-->
+                                
+                                <!-- END list group item-->
+                                <!-- START list group item-->
+                                <!-- END list group item-->
+                            </div>
+                            <!-- END panel-footer-->
+                            </div>
+                        <!-- End -->
+          
+        <!--</div> -->
+
+    <!-- End of First Div Container -->
+            <!-- START panel-->
+                    <!-- Left Panel For Surgical Team -->
+                    <div class="col-lg-6">
+                            <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <div class="panel-title">Group Message to All Patient Contacts</div>
+                            </div>
+                            <!-- START list group-->
+                            <div class="chat">
+                                    <ul>
+                                      <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                                        <div class="message">Began Surgery on Patient</div>
+                                      </li>
+                                      <li></li>
+                                      <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                                        <div class="message">Status Update: Everything is going smoothly</div>
+                                      </li>
+                                      <li></li>
+                                      <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                                        <div class="message">Status Update: Finished Successfully</div>
+                                      </li>
+                                    </ul>
+                                    <input type="text" placeholder="send message..." /><button>Send</button>
+                                </div>
+                            </div>
+                                
+                                <!-- END list group item-->
+                                <!-- START list group item-->
+                                
+                                <!-- END list group item-->
+                                <!-- START list group item-->
+                                <!-- END list group item-->
+                            </div>
+                            <!-- END panel-footer-->
+                            </div>
+                        </div>
+                        <!-- End -->
+        </div>
+
+
+
+
+
+
+
+
+
         </div>
         <!-- End Second Contact Div -->
             
     </div>
 </div>
+  
 
 
 
 
-
-<div class="content-app-heading content-app-footer">
+<!--<div class="content-app-heading content-app-footer">
     <div class="row">
 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
@@ -454,9 +552,71 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
     <span>&copy; 2018 Operative Flow Technologies</span>
 </footer>
 </div>
-
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
+    <div class="modal fade" id="patientConversation" tabindex="1" role="dialog" aria-labelledby="myModalLabelLarge" aria-hidden="false">
+        <div class="modal-dialog modal-lg">
+           <div class="modal-content">
+              <div class="modal-header">
+                 <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                 </button>
+                 <h4 class="modal-title" id="myModalLabelLarge">Conversation with Patient Contact</h4>
+              </div>
+              <div class="modal-body">
+                   <div class="chat">
+                        <ul>
+                          <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                            <div class="message">Began Surgery on Patient</div>
+                          </li>
+                          <li></li>
+                          <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                            <div class="message">Status Update: Everything is going smoothly</div>
+                          </li>
+                          <li></li>
+                          <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                            <div class="message">Status Update: Finished Successfully</div>
+                          </li>
+                        </ul>
+                        <input type="text" placeholder="send message..." /><button>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="surgeonConversation" tabindex="1" role="dialog" aria-labelledby="myModalLabelLarge" aria-hidden="false">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabelLarge">Conversation with Staff Member</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="chat">
+                        <ul>
+                            <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                            <div class="message">Hi Dave</div>
+                            </li>
+                            <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                            <div class="message">Hello Martin</div>
+                            </li>
+                            
+                            <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                            <div class="message">Can you begin the surgery now?</div>
+                            </li>
+                            
+                            <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
+                            <div class="message">Yes. Go ahead and begin</div>
+                            </li>
+                        </ul>
+                        <input type="text" placeholder="send message..." /><button>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>
