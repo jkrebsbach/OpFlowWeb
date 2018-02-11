@@ -63,7 +63,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/cards'])
+            require(['opflow/controller/room'])
         });
     </script>
 
@@ -103,17 +103,10 @@
                     </div>
                 </div>
                 <div class="col col-3 col-lg-3 navbar-supplement">
-                    <table>
-                        <tbody>
-                            <tr>
-                                <td class="navbar-supplement-label">Card Name</td>
-                                <td><strong>BW-BRS1</strong></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <!-- Card Number -->
                 </div>
                 <div class="col col-4 col-lg-4 page-title">
-                    <h1>Card</h1>
+                    <h1>Room</h1>
                 </div>
                 <div class="col col-3 col-lg-3 navbar-supplement">
                     <div class="pull-right">
@@ -199,68 +192,116 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-        <ul class="nav nav-tabs">
-            <li class="active"><a data-toggle="tab" href="#summary">Summary</a></li>
-            <li><a data-toggle="tab" href="#equipment">Equipment</a></li>
-            <li><a data-toggle="tab" href="#sutures">Sutures</a></li>
-            <li><a data-toggle="tab" href="#dressings">Dressings</a></li>
-            <li><a data-toggle="tab" href="#skin-prep">Skin Prep</a></li>
-            <li><a data-toggle="tab" href="#medications">Medications</a></li>
-            <li><a data-toggle="tab" href="#devices">Devices</a></li>
-            <li><a data-toggle="tab" href="#supplies">Supplies</a></li>
-        </ul>
 
-        <div class="tab-content">
-            <div id="summary" class="tab-pane fade in active">
-                <h3>Summary</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="equipment" class="tab-pane fade in">
-                <h3>Equipment</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="sutures" class="tab-pane fade in">
-                <h3>Sutures</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="dressings" class="tab-pane fade in">
-                <h3>Dressings</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="skin-prep" class="tab-pane fade in">
-                <h3>Skin Prep</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="medications" class="tab-pane fade in">
-                <h3>Medications</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="devices" class="tab-pane fade in">
-                <h3>Devices</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
-            <div id="supplies" class="tab-pane fade in">
-                <h3>Supplies</h3>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-            </div>
 
+
+        <div class="row">
+            <div class="col col-2 col-lg-2"></div>
+            <div class="col col-8 col-lg-8">
+                <div class="row">
+                    <div class="col col-12 col-lg-12">
+                        <div class="row">
+
+
+
+
+
+                            <div class="col col-4 col-lg-4 dashboard-top-column">
+                                <!-- Top Left Section -->
+                                <table class="dashboard-room-table">
+                                    <tr>
+                                        <td>Foley</td>
+                                        <td>
+                                            <label class="switch switch-sm">
+                                                <input checked="" type="checkbox">
+                                                <span></span>
+                                            </label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Chloraprep</td>
+                                        <td>
+                                            <label class="switch switch-sm">
+                                                <input type="checkbox">
+                                                <span></span>
+                                            </label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Betadine</td>
+                                        <td>
+                                            <label class="switch switch-sm">
+                                                <input type="checkbox">
+                                                <span></span>
+                                            </label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>&nbsp;</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ioban</td>
+                                        <td>
+                                            <label class="switch switch-sm">
+                                                <input checked="" type="checkbox">
+                                                <span></span>
+                                            </label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Supine</td>
+                                        <td>
+                                            <label class="switch switch-sm">
+                                                <input type="checkbox">
+                                                <span></span>
+                                            </label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Prone</td>
+                                        <td>
+                                            <label class="switch switch-sm">
+                                                <input type="checkbox">
+                                                <span></span>
+                                            </label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col col-8 col-lg-8">
+                                <!-- Top Right Section -->
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12">
+                                        <img src="http://via.placeholder.com/100x100">
+                                        <img src="http://via.placeholder.com/100x100">
+                                        <img src="http://via.placeholder.com/100x100">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12 dashboard-patient-image">
+                                        <img src="http://via.placeholder.com/300x200">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row dashboard-room-notes">
+                            <div class="col col-12 col-lg-12">
+                                <!-- Bottom row for text area -->
+                                <textarea class="form-control note-editor" rows="5">
+                                    No IV Left Arm
+                                    General Anesthesia - LMA
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col col-2 col-lg-2"></div>
         </div>
+
+
+
+
 
 
     </div>
@@ -296,41 +337,18 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </td>
                     <td>
                         <button class="btn btn-success" type="button">
-                            Save
+                            Done
                         </button>
                     </td>
-                    <td>
-                        <button class="btn btn-primary" type="button">
-                            Save For Case
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-info" type="button">
-                            Select
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-warning" type="button">
-                            Co-Surgeon Review
-                        </button>
-                    </td>
-
                 </tr>
             </table>
 
 
         </div>
         <div class="col col-4 col-lg-4">
-            <h1>Total Card Cost: $1106.11</h1>
+            <!-- Summary Data -->
         </div>
     </div>
-    <div class="row">
-        <div class="col col-12 col-lg-12">
-            <p>&ast; Cards must be submitted for Review / Approval at least 72 hours before surgery.</p>
-            <p class="text-danger">&ast; Co-Surgeons will be notified when they are assigned to a case and when changes occur so they can review.</p>
-        </div>
-    </div>
-
 
 </div>
 
