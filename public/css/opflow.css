@@ -209,3 +209,41 @@ body { padding-top: 50px; }
 .average-used { width: 10%; }
 
 .dashboard-surgeons td { padding: 10px; }
+
+.dashboard-footer {
+    margin: 20px;
+    border: 2px solid black;
+    background-color: #ffffff;
+    padding-top: 20px;
+}
+
+.dashboard-footer .action-buttons-table {
+    width: 100%;
+    margin: 20px;
+}
+
+.step-countdown, .procedure-countdown {
+    text-align: center;
+    font-size: 14pt;
+    color: green;
+}
+
+.dashboard-room-notes {
+    margin-top: 40px;
+}
+
+.dashboard-room-table {
+    font-size: 20pt;
+}
+
+.dashboard-room-table td {
+    padding-right: 40px;
+}
+
+.dashboard-top-column {
+    padding-top: 120px;
+}
+
+.dashboard-patient-image {
+    padding-top: 20px;
+}

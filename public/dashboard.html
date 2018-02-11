@@ -430,10 +430,121 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
             </div>
             <div id="room" class="tab-pane fade in">
-                <h3>Room</h3>
-                <p>
-                    TODO: ROOM TAB.  Please explore other tabs.
-                </p>
+
+
+                <!-- START ROOM TAB -->
+                <div class="row">
+                    <div class="col col-2 col-lg-2"></div>
+                    <div class="col col-8 col-lg-8">
+                        <div class="row">
+                            <div class="col col-12 col-lg-12">
+                                <div class="row">
+
+
+
+
+
+                                    <div class="col col-4 col-lg-4 dashboard-top-column">
+                                        <!-- Top Left Section -->
+                                        <table class="dashboard-room-table">
+                                            <tr>
+                                                <td>Foley</td>
+                                                <td>
+                                                    <label class="switch switch-sm">
+                                                        <input checked="" type="checkbox">
+                                                        <span></span>
+                                                    </label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Chloraprep</td>
+                                                <td>
+                                                    <label class="switch switch-sm">
+                                                        <input type="checkbox">
+                                                        <span></span>
+                                                    </label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Betadine</td>
+                                                <td>
+                                                    <label class="switch switch-sm">
+                                                        <input type="checkbox">
+                                                        <span></span>
+                                                    </label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>&nbsp;</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Ioban</td>
+                                                <td>
+                                                    <label class="switch switch-sm">
+                                                        <input checked="" type="checkbox">
+                                                        <span></span>
+                                                    </label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Supine</td>
+                                                <td>
+                                                    <label class="switch switch-sm">
+                                                        <input type="checkbox">
+                                                        <span></span>
+                                                    </label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Prone</td>
+                                                <td>
+                                                    <label class="switch switch-sm">
+                                                        <input type="checkbox">
+                                                        <span></span>
+                                                    </label>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="col col-8 col-lg-8">
+                                        <!-- Top Right Section -->
+                                        <div class="row">
+                                            <div class="col col-12 col-lg-12">
+                                                <img src="http://via.placeholder.com/100x100">
+                                                <img src="http://via.placeholder.com/100x100">
+                                                <img src="http://via.placeholder.com/100x100">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col col-12 col-lg-12 dashboard-patient-image">
+                                                <img src="http://via.placeholder.com/300x200">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row dashboard-room-notes">
+                                    <div class="col col-12 col-lg-12">
+                                        <!-- Bottom row for text area -->
+                                        <textarea class="form-control note-editor" rows="5">
+                                            No IV Left Arm
+                                            General Anesthesia - LMA
+                                        </textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-2 col-lg-2"></div>
+                </div>
+
+
+
+
+
+
+
+                <!-- END ROOM TAB -->
+
             </div>
 
         </div>
@@ -539,8 +650,35 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
 
 
-    <div class="row">
+    <div class="row dashboard-footer">
         <div class="col col-12 col-lg-12">
+            <table class="action-buttons-table">
+                <tr>
+                    <td>
+                        <button class="btn btn-success" type="button">
+                            Next
+                        </button>
+                    </td>
+                    <td>
+                        <span class="text-danger">Delay </span> <em class="icon-close"></em>
+                    </td>
+                    <td class="content-app-heading-table-label">
+                        Required Equipment
+                    </td>
+                    <td>
+                        <select>
+                            <option value="1">Equipment</option>
+                        </select>
+                    </td>
+                    <td>Step Countdown</td>
+                    <td>Procedure Countdown</td>
+                </tr>
+                <tr>
+                    <td colspan="4"></td>
+                    <td class="step-countdown">8:45</td>
+                    <td class="procedure-countdown">45:12</td>
+                </tr>
+            </table>
         </div>
     </div>
 
