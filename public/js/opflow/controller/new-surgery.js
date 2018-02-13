@@ -41,6 +41,7 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
             specialtyId = $('#Specialty').val();
             APIcall('loadBundle', specialtyId, providerId, locationId);
             APIcall('loadSurgeon', specialtyId, providerId, locationId);
+            
 
         });
 
@@ -56,7 +57,30 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
             CardFlowRoomAPIcall(bundleId);
             
         });
-    };
+
+        //If you leave the CPT Code(s) section OR press enter inside of it, call API
+        $('#CPTCodes').focusout(function(){
+            APIcall('loadDefaultCardFlowRoomFromCPT', specialtyId, providerId, locationId);
+        });
+
+        $('#CPTCodes').on("keypress", function(e) {
+            if (e.keyCode == 13) {
+                APIcall('loadDefaultCardFlowRoomFromCPT', specialtyId, providerId, locationId);
+            }
+        });
+
+        //Template
+        $('#savedone-button').click(function() {
+            window.history.back();
+        });
+        $('#savenew-button').click(function() {
+            location.reload(true);
+        });
+        $('#discard-button').click(function() {
+            window.history.back();
+        });
+
+    }
 
     function initAPIcall(providerId, locationId){
         var url = `/api/Specialty?providerId=${providerId}&locationId=${locationId}`;
@@ -85,7 +109,8 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
 
     function CardFlowRoomAPIcall(bundleId){
         //COME BACK TO THIS
-        var url = `/api/card/bundledefault?bundleId=${bundleId}`;
+        var url = `/api/card/bundledefault?bundleId=1`; //THIS API SEEMS STRANGE, BUT WE'RE GOOD FOR NOW
+        //var url = `/api/card/bundledefault?bundleId=${bundleId}`; 
     
         $.ajax
         ({
@@ -96,8 +121,11 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
                 "Authorization": "Bearer " + localStorage.access_token
             },
             success : function(data) {
-                console.log(data);
                 //PopulateDefaultCardFlowRoom(data);
+                //console.log(data["CardID"]);
+                $('#defaultCard').val(data[$('#Bundle').val()].CardID);
+                $('#defaultFlow').val(data[$('#Bundle').val()].TemplateFlowID);
+                $('#defaultRoom').val(data[$('#Bundle').val()].TemplateRoomID);
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 var errMsg = '';
@@ -119,6 +147,11 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
             case 'loadSurgeon':
                 url = `/api/Surgeon?specialtyId=${specialtyId}&providerId=${providerId}&locationId=${locationId}`;
                 break;
+            case 'loadDefaultCardFlowRoomFromCPT':
+                //Grab value from CPT code box for API call
+                var cptCode = $('#CPTCodes').val();
+                url = `/api/card/proceduredefault?providerId=${providerId}&locationId=${locationId}&cptCode=${cptCode}`;
+                break;
             default:
                 url = '';
                 console.log("An error has occured");
@@ -135,7 +168,7 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
                 "Authorization": "Bearer " + localStorage.access_token
             },
             success : function(data) {
-                PopulateOtherDropDowns(data,option);
+                PopulateOtherFields(data,option);
                
             },
             error: function (xhr, ajaxOptions, thrownError) {
@@ -158,14 +191,14 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
         });
     }
 
-    function PopulateOtherDropDowns(data, option) {
+    function PopulateOtherFields(data, option) {
         switch(option) {
             case 'loadSurgeon':
                 $('#surgeonName').empty();
                 $.each(data, function (i, item) {
                     $('#surgeonName').append($('<option>', { 
-                        value: item.FirstName,
-                        text : item.FirstName
+                        value: item.LastName,
+                        text : item.LastName
                     }));
                 });
                 break;
@@ -177,6 +210,16 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
                         text : item.BundleDescription
                     }));
                 });
+                //Grab the bundle value, and call DefaultCardFlowRoom
+                this.bundleId = $('#Bundle').val();
+                CardFlowRoomAPIcall(this.bundleId);
+                break;
+
+            case 'loadDefaultCardFlowRoomFromCPT':
+                //Grab the Specialty ID to figure out which Array is needed (Do we need to do this?)
+                $('#defaultCard').val(data[$('#Specialty').val()-1].CardID);
+                $('#defaultFlow').val(data[$('#Specialty').val()-1].TemplateFlowID);
+                $('#defaultRoom').val(data[$('#Specialty').val()-1].TemplateRoomID);
                 break;
             default:
                 break;
