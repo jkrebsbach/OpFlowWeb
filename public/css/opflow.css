@@ -28,6 +28,8 @@ body { padding-top: 50px; }
     color: white;
 }
 
+
+
 .app-header-table-container {
     width: 80%;
     padding-left: 20px;
@@ -187,6 +189,7 @@ body { padding-top: 50px; }
 .app-data-table-header {
     font-size: 14px;
     padding-left: 10px;
+    color: #0078D7;
 }
 
 .app-data-table td {
@@ -264,4 +267,16 @@ body { padding-top: 50px; }
 
 .team-assignments-table option {
     width: 200px;
+}
+
+.tab-content {
+    background-color: #ffffff;
+}
+
+.p-t-lg {
+    padding-top:20px;
+}
+
+.flow-content-row {
+    height: 200px;
 }
