@@ -198,7 +198,7 @@ body { padding-top: 50px; }
     font-size: 14pt;
 }
 
-.app-data-table tbody tr:hover {
+.app-data-table tbody tr:hover, {
     background-color: #eeeeee;
 }
 
@@ -252,4 +252,16 @@ body { padding-top: 50px; }
 .app-logo-image {
     width: 124px;
     height: 36px;
+}
+
+.tab-pane {
+    border: 20px solid white;
+}
+
+.team-assignments-table td {
+    padding: 10px;
+}
+
+.team-assignments-table option {
+    width: 200px;
 }
