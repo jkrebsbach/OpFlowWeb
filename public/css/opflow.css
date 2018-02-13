@@ -7,8 +7,7 @@ body { padding-top: 50px; }
     margin-bottom: 20px;
     padding: 15px;
     font-weight: normal;
-    /*background-color: #23B7E5;*/
-    background: linear-gradient(#efefef, #cccccc);
+    background: linear-gradient(30deg, #63b9cc, #015071);
     border-bottom: 2px solid #000000;
 }
 
@@ -132,6 +131,10 @@ body { padding-top: 50px; }
     color: #23B7E5;
 }
 
+.navbar-fixed-top {
+    border: 2px solid black;
+}
+
 .action-buttons-table {
     width: 50%;
     text-align:center;
@@ -165,7 +168,7 @@ body { padding-top: 50px; }
 .cog-icon {
     font-size:20pt;
     padding-top: 5px;
-    color:black;
+    color:white;;
 }
 
 .app-info {
@@ -278,6 +281,20 @@ body { padding-top: 50px; }
     padding-top:20px;
 }
 
+.p-l-lg {
+    padding-left:20px;
+}
+
 .flow-content-row {
-    height: 200px;
+    display: flex;
+}
+
+.border-right {
+    border-right: 4px solid black;
+}
+
+.border-bottom {
+    padding-bottom: 20px;
+    border-bottom: 4px solid black;
+    margin-bottom:20px;
 }

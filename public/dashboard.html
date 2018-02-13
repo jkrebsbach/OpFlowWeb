@@ -200,10 +200,10 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <div class="tab-content">
             <div id="main" class="tab-pane fade in active">
                 <!-- START MAIN TAB -->
-                <div  class="row">
-                <div class="col col-8 col-lg-8">
+                <div  class="row flow-content-row">
+                <div class="col col-8 col-lg-8 border-right">
 
-                    <div class="row flow-content-row">
+                    <div class="row">
                         <h2>Comments</h2>
                         <div class="col col-6 col-lg-6">
                             <table class="app-data-table">
@@ -249,7 +249,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         </div>
 
                     </div>
-                    <div class="row flow-content-row">
+                    <div class="row border-bottom">
                         <div class="col col-6 col-lg-6">
                             <table class="app-data-table">
                                 <thead>
@@ -289,7 +289,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </div>
 
 
-                    <div class="row flow-content-row">
+                    <div class="row">
                         <h2>Counts</h2>
                         <div class="col col-6 col-lg-6">
                             <table class="app-data-table">
@@ -325,7 +325,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </table>
                             <div class="row">
                                 <div class="col col-12 col-lg-12 p-lg">
-                                    <h1 class="text-danger text-center">TOTAL INSTRUMENTS @ Open:<br>132</h1>
+                                    <h3 class="text-danger text-center">TOTAL INSTRUMENTS @ Open:<br>132</h3>
                                 </div>
                             </div>
                         </div>
@@ -363,7 +363,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </table>
                             <div class="row">
                                 <div class="col col-12 col-lg-12 p-lg">
-                                    <h1 class="text-danger text-center">TOTAL DISPOSABLES @ Open:<br>132</h1>
+                                    <h3 class="text-danger text-center">TOTAL DISPOSABLES @ Open:<br>132</h3>
                                 </div>
                             </div>
                         </div>
@@ -376,22 +376,61 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     <!-- Right Side -->
 
 
-                    <div class="row p-t-lg flow-content-row">
+                    <div class="row p-t-lg border-bottom">
+                        <h2 class="p-l-lg">Media</h2>
                         <div class="col col-6 col-lg-6">
-                            <h2>Media</h2>
+                            <img src="http://via.placeholder.com/200x100" class="p-lg">
+                            <img src="http://via.placeholder.com/200x100" class="p-lg">
+                        </div>
+                        <div class="col col-6 col-lg-6">
+                            <img src="http://via.placeholder.com/200x100" class="p-lg">
+                            <img src="http://via.placeholder.com/200x100" class="p-lg">
                         </div>
                     </div>
 
 
-                    <div class="row p-t-lg flow-content-row">
+                    <div class="row p-t-lg border-bottom">
                         <div class="col col-6 col-lg-6">
                             <h2>Equipment</h2>
+                            <table class="app-data-table">
+                                <thead>
+                                <tr>
+                                    <th class="app-data-table-header">Disposables</th>
+                                    <th class="app-data-table-header">Open</th>
+                                    <th class="app-data-table-header">Hold</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td>SUT VICRYL 4-0</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>SUT VICRYL 4-0</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>SUT VICRYL 4-0</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>SUT VICRYL 4-0</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <span class="add-sign"><em class="icon-plus"></em></span>
                         </div>
                     </div>
 
-                    <div class="row p-t-lg flow-content-row">
+                    <div class="row">
                         <div class="col col-6 col-lg-6">
                             <h2>Room</h2>
+                            <img src="img/surgeon.jpg">
                         </div>
                     </div>
 
@@ -746,16 +785,10 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     </div>
                                     <div class="col col-8 col-lg-8">
                                         <!-- Top Right Section -->
-                                        <div class="row">
-                                            <div class="col col-12 col-lg-12">
-                                                <img src="http://via.placeholder.com/100x100">
-                                                <img src="http://via.placeholder.com/100x100">
-                                                <img src="http://via.placeholder.com/100x100">
-                                            </div>
-                                        </div>
+
                                         <div class="row">
                                             <div class="col col-12 col-lg-12 dashboard-patient-image">
-                                                <img src="http://via.placeholder.com/300x200">
+                                                <img src="img/surgeon.jpg">
                                             </div>
                                         </div>
                                     </div>
