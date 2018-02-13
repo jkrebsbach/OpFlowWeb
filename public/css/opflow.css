@@ -7,7 +7,7 @@ body { padding-top: 50px; }
     margin-bottom: 20px;
     padding: 15px;
     font-weight: normal;
-    background-color: #fafbfc;
+    background-color: #23B7E5;
     border-bottom: 2px solid #000000;
 }
 
@@ -20,12 +20,12 @@ body { padding-top: 50px; }
 }
 
 .app-navbar {
-    background-color: #23B7E5;
+    background-color: white;
 }
 
 .content-app-heading-table-label {
     font-weight: bold;
-    color: #0078D7;
+    color: white;
 }
 
 .app-header-table-container {
@@ -61,7 +61,10 @@ body { padding-top: 50px; }
 }
 
 .main-content-row {
-    background-color:#ffffff;
+    /* background-color:gray; */
+    background: linear-gradient(#e6dadabe, #1f2627); 
+    border-style: groove;
+    /*background-image: url("../img/X-ray.jpg");*/
 }
 
 .app-logo {
@@ -72,11 +75,11 @@ body { padding-top: 50px; }
 .page-title h1 {
     margin: auto;
     margin-top: 10px;
-    color: #FFFFFF;
+    color: #23B7E5;
     font-size: 24pt;
     font-weight: normal;
-    font-style: italic;
     text-align: center;
+    font-family: 'Trocchi', serif;
 }
 
 .app-nav-icon {
@@ -86,7 +89,7 @@ body { padding-top: 50px; }
 }
 
 .app-nav-icon:hover, .app-nav-icon:visited, .app-nav-icon:active {
-    color: #FFFFFF;
+    color: #23B7E5;
 }
 
 .dropdown-menu {
@@ -116,7 +119,7 @@ body { padding-top: 50px; }
 
 .navbar-supplement {
     padding-top: 25px;
-    color: #ffffff;
+    color: #23B7E5;
     font-size: 14pt;
 }
 
@@ -125,7 +128,7 @@ body { padding-top: 50px; }
 }
 
 .navbar-supplement-label {
-    color: #cccccc;
+    color: #23B7E5;
 }
 
 .action-buttons-table {
