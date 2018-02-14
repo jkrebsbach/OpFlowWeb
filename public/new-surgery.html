@@ -36,8 +36,7 @@
 
     <!-- =============== OPFLOW STYLES ===============-->
     <link rel="stylesheet" href="css/opflow.css">
-    <!-- =============== JQUERY UI STYLE =============-->
-    <link rel="stylesheet" href="../vendor/jquery-ui/themes/smoothness/jquery-ui.css">
+
 
     <!-- =============== VENDOR SCRIPTS ===============-->
 
@@ -180,7 +179,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
 
 
-<div class="row main-content-row">
+<div class="row" style="background: linear-gradient(30deg, #63b9cc, #015071);">
     <div class="col col-12 col-lg-12">
         <!-- Main content here -->
 
@@ -342,12 +341,27 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                 <!-- END panel-->
                 </div>
             </div>
-            <hr style="height:1px;border:none;color:#666;background-color:#666;" />
-            <div class="text-center">
+            <hr style="height:1px;border:none;color:#000000;background-color:#000000;" />
+
+            <!-- <div class="action-buttons-table">
                 <button class="btn btn-success" id="savedone-button">Save/Done</button>
                 <button class="btn btn-info" id="savenew-button">Save/New</button>
                 <button class="btn btn-danger" id="discard-button">Discard</button>
-            </div>
+            </div> -->
+            <table class="action-buttons-table" style="width:100%">
+                <tr >
+                    <td>
+                        <button class="btn btn-success" id="savedone-button">Save/Done</button>
+                    </td>
+                    <td>
+                        <button class="btn btn-info" id="savedone-button">Save/New</button>
+                    </td>
+                    <td>
+                        <button class="btn btn-danger" id="savedone-button">Discard</button>
+                    </td>
+                </tr>
+            </table>
+
         </div>
     </div>
     <!-- END panel-->
