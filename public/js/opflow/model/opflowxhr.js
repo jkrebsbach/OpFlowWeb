@@ -3,8 +3,8 @@ define(['jquery'], function($) {
     var apiBaseUrl = 'https://opflowservice.azurewebsites.net';
 
     var authenticationErrorHandler = function(data) {
-        alert('Please log in to continue.');
-        window.location = '/login.html';
+        alert('An error occurred.');
+        window.location = '/';
     };
 
     var ajaxParams = {

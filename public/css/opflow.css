@@ -143,6 +143,8 @@ body { padding-top: 50px; }
 
 .action-buttons-table button {
     box-shadow: 5px 5px #888888;
+    color: black;
+    text-weight: bold;
 }
 
 .app-back-button {

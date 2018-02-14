@@ -44,7 +44,39 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         get: function(id, successCallback) {
+            opflowXhr.get(
+                '/api/card',
+                {
+                    cardID: id,
+                    providerId: 1,
+                    locationId: 1
+                },
+                successCallback
+            );
+        },
 
+        getSurgeryItems: function(id, successCallback) {
+            opflowXhr.get(
+                '/api/card/surgery',
+                {
+                    cardId: id,
+                    providerId: 1,
+                    locationId: 1
+                },
+                successCallback
+            );
+        },
+
+        getPulled: function(id, successCallback) {
+            opflowXhr.get(
+                '/api/card/pulled',
+                {
+                    surgeryId: id,
+                    providerId: 1,
+                    locationId: 1
+                },
+                successCallback
+            );
         },
 
         /**
