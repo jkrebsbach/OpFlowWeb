@@ -300,3 +300,11 @@ body { padding-top: 50px; }
     border-bottom: 4px solid black;
     margin-bottom:20px;
 }
+.simple-table td {
+    border-bottom: 1px solid grey;
+    padding: 5px;
+}
+
+.simple-panel {
+    color: black;
+}

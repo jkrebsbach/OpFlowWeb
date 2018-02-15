@@ -9,16 +9,6 @@ define([
     'text!opflow/view/card/tabs.html'
 ], function($, cards, hbr, headerTemplate, tabsTemplate) {
 
-    // TODO: Refactor this to be globally available
-    // Register conditional check handlebars helper
-    hbr.registerHelper('ifvalue', function (conditional, options) {
-        if (options.hash.value === conditional) {
-            return options.fn(this)
-        } else {
-            return options.inverse(this);
-        }
-    });
-
     /**
      * Initialize the page.
      * @return void
