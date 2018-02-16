@@ -37,6 +37,10 @@
     <!-- =============== OPFLOW STYLES ===============-->
     <link rel="stylesheet" href="css/opflow.css">
 
+    <!-- =============== JQueryUI STYLES ===============-->
+    <link rel="stylesheet" href="/vendor/jquery-ui/themes/smoothness/jquery-ui.min.css">
+    <link rel="stylesheet" href="/vendor/jquery-ui/themes/smoothness/theme.css">
+
     <!-- =============== VENDOR SCRIPTS ===============-->
 
     <!-- JQUERY-->
@@ -87,8 +91,6 @@
 
     <!--  -----------------------------------------------------------------------------------------------------------    -->
     <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-
 
 
     <nav class="navbar navbar-fixed-top">
@@ -272,8 +274,10 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                 <div class="row">
                     <div class="col col-6 col-lg-6 pull-left">
                         <h3>
-                            Card:  	LAPAROSCOPIC COLECTOMY
-                            <a href="#" id="select-card-link"> <em class="fa fa-search-plus"></em></a>
+                            Card:  	LAPAROSCOPIC COLECTOMY.
+                            <button type="button" class="btn btn-primary" id="select-card-modal-link">
+                                <em class="fa fa-search-plus"></em>
+                            </button>
                         </h3>
                     </div>
                     <div class="col col-6 col-lg-6 pull-right">
@@ -799,10 +803,57 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
     <span>&copy; 2018 Operative Flow Technologies</span>
 </footer>
+
+
+
+
+
 </div>
+
+
+
+
+
+<!-- Modal -->
+<div class="modal" id="select-card-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Select Card</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="card-list-app-header-target"></div>
+                </div>
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="card-list-target"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
 
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
+
+
+
+
+
 </body>
 
 </html>

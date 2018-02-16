@@ -308,3 +308,11 @@ body { padding-top: 50px; }
 .simple-panel {
     color: black;
 }
+
+.modal-open {
+    overflow: inherit !important;
+}
+
+.modal-lg {
+    width: 90% !important;
+}

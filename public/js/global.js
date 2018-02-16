@@ -3,8 +3,13 @@ requirejs.config({
     baseUrl: 'js',
     paths: {
         jquery: '../vendor/jquery/dist/jquery',
+        jqueryUi: '../vendor/jquery-ui',
         handlebars: '../vendor/handlebars/handlebars',
-        text: 'vendor/text/text'
+        text: 'vendor/text/text',
+        bootstrap: '../vendor/bootstrap/dist/js/bootstrap'
+    },
+    shim: {
+        bootstrap: { deps: ['jquery']}
     }
 });
 
