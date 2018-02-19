@@ -276,7 +276,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         <h3>
                             Card:  	LAPAROSCOPIC COLECTOMY.
                             <button type="button" class="btn btn-primary" id="select-card-modal-link">
-                                <em class="fa fa-search-plus"></em>
+                                Select Card
                             </button>
                         </h3>
                     </div>
@@ -422,7 +422,9 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     <div class="col col-6 col-lg-6 pull-left">
                         <h3>
                             Flow: LAPAROSCOPIC COLECTOMY OR SUPINE
-                            <a href="#" id="select-flow-link"> <em class="fa fa-search-plus"></em></a>
+                            <button type="button" class="btn btn-primary" id="select-flow-modal-link">
+                                Select Flow
+                            </button>
                         </h3>
                     </div>
                     <div class="col col-6 col-lg-6 pull-right">
@@ -514,7 +516,9 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     <div class="col col-6 col-lg-6 pull-left">
                         <h3>
                             Room: OR
-                            <a href="#" id="select-room-link"> <em class="fa fa-search-plus"></em></a>
+                            <button type="button" class="btn btn-primary" id="select-room-modal-link">
+                                Select Room
+                            </button>
                         </h3>
                     </div>
                     <div class="col col-6 col-lg-6 pull-right">
@@ -814,12 +818,12 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
 
 
-<!-- Modal -->
+<!-- Select Card Modal -->
 <div class="modal" id="select-card-modal" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Select Card</h5>
+                <h5 class="modal-title">Select Card</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -840,8 +844,58 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 </div>
 
 
+<!-- Select Room Modal -->
+<div class="modal" id="select-room-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Select Card</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="room-list-app-header-target"></div>
+                </div>
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="room-list-target"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
+
+
+<!-- Select Flow Modal -->
+<div class="modal" id="select-flow-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Select Card</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="flow-list-app-header-target"></div>
+                </div>
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="flow-list-target"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 

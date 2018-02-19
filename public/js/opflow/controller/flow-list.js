@@ -1,7 +1,13 @@
 /**
  * /card-list.html page.
  */
-define(['jquery', 'opflow/model/cards', 'handlebars', 'text!opflow/view/flow-list/app-content-header.html'], function($, cards, hbr, template) {
+define([
+    'jquery',
+    'opflow/model/flows',
+    'handlebars',
+    'text!opflow/view/flow-list/app-content-header.html',
+    'text!opflow/view/flow-list/list.html'
+], function($, flows, hbr, headerHtemplate, listTemplate) {
 
     /**
      * Initialize the page.
@@ -10,10 +16,19 @@ define(['jquery', 'opflow/model/cards', 'handlebars', 'text!opflow/view/flow-lis
     var init = function() {
 
         // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(template);
+        var compiledHeader = hbr.compile(headerHtemplate);
 
         // Insert the compiled app-header-template into the DOM.
         $('#content-app-heading').html(compiledHeader);
+
+        // Asynchronouly load flows from the api
+        flows.find(function(data) {
+
+            var context = { flows: data };
+            var compiledListTemplate = hbr.compile(listTemplate);
+            $('#flow-list-target').html(compiledListTemplate(context));
+
+        });
     };
 
     // Initialize the page.

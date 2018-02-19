@@ -8,8 +8,27 @@ define([
     'text!opflow/view/surgery/app-content-header.html',
     'text!opflow/view/card-list/app-content-header.html',
     'text!opflow/view/card-list/list.html',
-    'opflow/model/cards'
-], function(bs, $, hbr, headerTemplate, cardHeaderTemplate, cardListTemplate, cards) {
+    'text!opflow/view/room-list/app-content-header.html',
+    'text!opflow/view/room-list/list.html',
+    'text!opflow/view/flow-list/app-content-header.html',
+    'text!opflow/view/flow-list/list.html',
+    'opflow/model/cards',
+    'opflow/model/rooms',
+    'opflow/model/flows'
+], function(
+    bs,
+    $,
+    hbr,
+    headerTemplate,
+    cardHeaderTemplate,
+    cardListTemplate,
+    roomHeaderTemplate,
+    roomListTemplate,
+    flowHeaderTemplate,
+    flowListTemplate,
+    cards,
+    rooms,
+    flows) {
 
     /**
      * Initialize the page.
@@ -31,6 +50,16 @@ define([
             $('#select-card-modal-link').on('click', function (e) {
                 showSelectCardModal();
             });
+
+            // Event handler for Select Room modal
+            $('#select-room-modal-link').on('click', function (e) {
+                showSelectRoomModal();
+            });
+
+            // Event handler for Select Flow modal
+            $('#select-flow-modal-link').on('click', function (e) {
+                showSelectFlowModal();
+            });
         });
     };
 
@@ -50,8 +79,42 @@ define([
             var compiledListTemplate = hbr.compile(cardListTemplate);
             $('#card-list-target').html(compiledListTemplate(context));
         });
+    };
 
+    /**
+     * Displays the Select Room modal
+     */
+    var showSelectRoomModal = function() {
 
+            $('#select-room-modal').modal('show');
+
+            rooms.find(function(data) {
+
+                var compiledHeaderTemplate = hbr.compile(roomHeaderTemplate);
+                $('#room-list-app-header-target').html(compiledHeaderTemplate);
+
+                var context = { rooms: data };
+                var compiledListTemplate = hbr.compile(roomListTemplate);
+                $('#room-list-target').html(compiledListTemplate(context));
+            });
+        };
+
+    /**
+     * Displays the Select Flow modal
+     */
+    var showSelectFlowModal = function() {
+
+        $('#select-flow-modal').modal('show');
+
+        flows.find(function(data) {
+
+            var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
+            $('#flow-list-app-header-target').html(compiledHeaderTemplate);
+
+            var context = { flows: data };
+            var compiledListTemplate = hbr.compile(flowListTemplate);
+            $('#flow-list-target').html(compiledListTemplate(context));
+        });
     };
 
     // Initialize the page.
