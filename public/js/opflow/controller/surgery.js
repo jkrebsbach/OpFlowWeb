@@ -73,6 +73,16 @@ define([
              assignCardToSurgery($(this).data('card-id'));
         });
 
+        // Event handler for Select Flow button
+        $('#select-flow-modal').on('click', '.select-flow-button', function(e) {
+            assignFlowToSurgery($(this).data('flow-id'));
+        });
+
+        // Event handler for Select Room button
+        $('#select-room-modal').on('click', '.select-room-button', function(e) {
+            assignRoomToSurgery($(this).data('room-id'));
+        });
+
         // Populate the page with data
         refreshPage();
     };
@@ -173,11 +183,34 @@ define([
     var assignCardToSurgery = function(cardId) {
         // TODO: Replace hard-coded surgeryId value with actual caseId
         surgery.assignCard(1, cardId, function(data) {
-            console.log('done');
             window.location.reload();
 
         });
     };
+
+    /**
+     * Assigns a flow to this surgery.
+     * @param flowId
+     */
+    var assignFlowToSurgery = function(flowId) {
+        // TODO: Replace hard-coded surgeryId value with actual caseId
+        surgery.assignFlow(1, flowId, function(data) {
+            window.location.reload();
+        });
+    };
+
+    /**
+     * Assigns a flow to this surgery.
+     * @param rommId
+     */
+    var assignRoomToSurgery = function(rommId) {
+        // TODO: Replace hard-coded surgeryId value with actual caseId
+        surgery.assignRoom(1, rommId, function(data) {
+            console.log('assign room');
+            window.location.reload();
+        });
+    };
+
 
     // Initialize the page.
     init();
