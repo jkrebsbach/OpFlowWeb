@@ -318,3 +318,9 @@ body { padding-top: 50px; }
 .modal-lg {
     width: 90% !important;
 }
+
+.flow-role-description-column {
+    width: 10%;
+    color: red;
+    text-align: right;
+}

@@ -68,6 +68,11 @@ define([
             showSelectFlowModal();
         });
 
+        // Event handler for Select Card button
+        $('#select-card-modal').on('click', '.select-card-button', function(e) {
+             assignCardToSurgery($(this).data('card-id'));
+        });
+
         // Populate the page with data
         refreshPage();
     };
@@ -155,16 +160,22 @@ define([
             // Fetch flow data
             // TODO: Replace actual parameter stubs with real data.
             flows.getInstructions(cardId, 1, 1,  function(data) {
-
-
-
                 var context = { items: data };
-
-                console.log(flowTemplate);
-                console.log(context);
-
                 $('#flow').html(flowTemplate(context));
             });
+        });
+    };
+
+    /**
+     * Assigns a card to this surgery.
+     * @param cardId
+     */
+    var assignCardToSurgery = function(cardId) {
+        // TODO: Replace hard-coded surgeryId value with actual caseId
+        surgery.assignCard(1, cardId, function(data) {
+            console.log('done');
+            window.location.reload();
+
         });
     };
 

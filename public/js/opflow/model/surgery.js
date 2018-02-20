@@ -58,6 +58,23 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         delete: function(id, successCallback) {
 
+        },
+
+        /**
+         * Assign a card to this surgery.
+         * @param surgeryId
+         * @param cardId
+         * @param successCallback
+         */
+        assignCard: function(surgeryId, cardId, successCallback)
+        {
+            opflowXhr.put(
+                '/api/Surgery/' + surgeryId,
+                {
+                    cardId: cardId
+                },
+                successCallback
+            );
         }
     };
 });
