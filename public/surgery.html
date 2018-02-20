@@ -890,7 +890,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
     <div class="row">
         <div class="col col-6 col-lg-6 pull-left">
             <h3>
-                Flow: LAPAROSCOPIC COLECTOMY OR SUPINE
+                Flow: <span class="bg-info">LAPAROSCOPIC COLECTOMY OR SUPINE</span>
                 <button type="button" class="btn btn-primary" id="select-flow-modal-link">
                     Select Flow
                 </button>
@@ -912,27 +912,13 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                 <div class="panel-body simple-panel">
                     <table class="app-data-table simple-table">
                         <tbody>
-                        <tr>
-                            <td>
-                                Laterality: Default<br>
-                                Body: Lithotomy Low, Sheet Draw, Strap Safety, Gel Pad Torso, STRAP NISSEN LEG<br>
-                                Left Arm: Extended, Armboard
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                #11 Blade<br>
-                                Verres needle (Almost always wants a syringe w/ water to check placement)<br>
-                                6" Cotton Tip Applicators Available to...
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                LAPCOLON Card #: M-33960 Proc<br>
-                                Group: 639<br>
-                                10 minute warning requested when preepping.
-                            </td>
-                        </tr>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Turnover"}}
+                                <tr>
+                                    <td>{{this.StepInstruction}}</td>
+                                </tr>
+                            {{/ifvalue}}
+                        {{/each}}
                         </tbody>
                     </table>
                 </div>
@@ -944,11 +930,13 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                 <div class="panel-body simple-panel">
                     <table class="app-data-table">
                         <tbody>
-                        <tr>
-                            <td>
-                                Start antibiotics before open
-                            </td>
-                        </tr>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Induction"}}
+                                <tr>
+                                    <td>{{this.StepInstruction}}</td>
+                                </tr>
+                            {{/ifvalue}}
+                        {{/each}}
                         </tbody>
                     </table>
                 </div>
@@ -958,22 +946,115 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
     <div class="row">
         <div class="col col-6 col-lg-6">
             <div class="panel panel-info">
-                <div class="panel-heading">Medication</div>
+                <div class="panel-heading">Timeout</div>
                 <div class="panel-body simple-panel">
                     <table class="app-data-table">
                         <tbody>
-                        <tr>
-                            <td>
-                                <br><br>
-                            </td>
-                        </tr>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Timeout"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
         <div class="col col-6 col-lg-6">
-
+            <div class="panel panel-info">
+                <div class="panel-heading">Medication</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Medication"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Open</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Open"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Critical Portion</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Critical Portion"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Close</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Close"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Debrief</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Debrief"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </script>

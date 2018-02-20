@@ -154,11 +154,16 @@ define([
 
             // Fetch flow data
             // TODO: Replace actual parameter stubs with real data.
-            flows.get(cardId, 1, 1, 1, function(data) {
+            flows.getInstructions(cardId, 1, 1,  function(data) {
 
-                console.log(data);
 
-                $('#flow').html(flowTemplate(data));
+
+                var context = { items: data };
+
+                console.log(flowTemplate);
+                console.log(context);
+
+                $('#flow').html(flowTemplate(context));
             });
         });
     };
