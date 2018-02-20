@@ -4,7 +4,7 @@ define(['jquery'], function($) {
 
     var authenticationErrorHandler = function(data) {
         alert('An error occurred.');
-        window.location = '/';
+//        window.location = '/';
     };
 
     var ajaxParams = {

@@ -25,9 +25,11 @@ body { padding-top: 50px; }
 
 .content-app-heading-table-label {
     font-weight: bold;
-    color: white;
 }
 
+.content-app-heading .content-app-heading-table-label {
+    color: white;
+}
 
 
 .app-header-table-container {

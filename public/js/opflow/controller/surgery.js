@@ -35,12 +35,11 @@ define([
     patient
     ) {
 
-    // Keep track of which tabs have already been loaded so the system does not load them twice.
-    var patientTabLoaded = false;
-    var cardTabLoaded = false;
-    var flowTabLoaded = false;
-    var roomTabLoaded = false;
-
+    // Which card, flow, patient, and room are assigned to this surgery
+    var cardId = null;
+    var flowId = null;
+    var patientId = null;
+    var roomId = null;
 
     /**
      * Initialize the page.
@@ -55,17 +54,17 @@ define([
         $('#content-app-heading').html(compiledHeaderTemplate);
 
         // Event handler for Select Card modal
-        $('#select-card-modal-link').on('click', function (e) {
+        $('#surgery-tab-panels-container').on('click', '#select-card-modal-link', function(e) {
             showSelectCardModal();
         });
 
         // Event handler for Select Room modal
-        $('#select-room-modal-link').on('click', function (e) {
+        $('#surgery-tab-panels-container').on('click', '#select-room-modal-link', function(e) {
             showSelectRoomModal();
         });
 
         // Event handler for Select Flow modal
-        $('#select-flow-modal-link').on('click', function (e) {
+        $('#surgery-tab-panels-container').on('click', '#select-flow-modal-link', function(e) {
             showSelectFlowModal();
         });
 
@@ -91,22 +90,22 @@ define([
      * Displays the Select Room modal
      */
     var showSelectRoomModal = function() {
-            $('#select-room-modal').modal('show');
-            rooms.find(function(data) {
-                var compiledHeaderTemplate = hbr.compile(roomHeaderTemplate);
-                $('#room-list-app-header-target').html(compiledHeaderTemplate);
-                var context = { rooms: data };
-                var compiledListTemplate = hbr.compile(roomListTemplate);
-                $('#room-list-target').html(compiledListTemplate(context));
-            });
-        };
+        $('#select-room-modal').modal('show');
+        rooms.find(function(data) {
+            var compiledHeaderTemplate = hbr.compile(roomHeaderTemplate);
+            $('#room-list-app-header-target').html(compiledHeaderTemplate);
+            var context = { rooms: data };
+            var compiledListTemplate = hbr.compile(roomListTemplate);
+            $('#room-list-target').html(compiledListTemplate(context));
+        });
+    };
 
     /**
      * Displays the Select Flow modal
      */
     var showSelectFlowModal = function() {
         $('#select-flow-modal').modal('show');
-        flows.find(function(data) {
+        flows.find(cardId, 1, 1, function(data) {
             var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
             $('#flow-list-app-header-target').html(compiledHeaderTemplate);
             var context = { flows: data };
@@ -122,10 +121,15 @@ define([
         // Load surgery data on page load
         surgery.get(1, function(data) {
 
+            if (data === null) {
+                alert('No data available: No surgery selected.');
+                return;
+            }
+
             // IDs for objects associated with this surgery:
-            var patientId = data.PatientID;
-            var cardId = data.CardID;
-            var flowId = data.FlowId;
+            patientId = data.PatientID;
+            cardId = data.CardID;
+            flowId = data.FlowId;
 
             // TEMPO: Override the above with test data
             patientId = 1;
@@ -134,14 +138,28 @@ define([
 
             // Compile handlebars templates while waiting for ajax response
             var patientTemplate = hbr.compile($('#patient-template').html());
-
+            var cardTemplate = hbr.compile($('#card-template').html());
+            var flowTemplate = hbr.compile($('#flow-template').html());
 
             // Fetch patient data
             patient.get(patientId, function(data) {
-                console.log(data);
                 $('#patient').html(patientTemplate(data));
             });
 
+            // Fetch card data
+            cards.getSurgeryItems(cardId, function(data) {
+                var context = { items: data };
+                $('#card').html(cardTemplate(context));
+            });
+
+            // Fetch flow data
+            // TODO: Replace actual parameter stubs with real data.
+            flows.get(cardId, 1, 1, 1, function(data) {
+
+                console.log(data);
+
+                $('#flow').html(flowTemplate(data));
+            });
         });
     };
 

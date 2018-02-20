@@ -24,8 +24,10 @@ define([
         // Get surgery items for this card
         cards.getSurgeryItems(1, function(data) {
             var context = { items: data };
-            var compiledTabsTemplate = hbr.compile(tabsTemplate);
-            $('#tabs-target').html(compiledTabsTemplate(context));
+
+
+            var compiledCardTemplate = hbr.compile(tabsTemplate);
+            $('#tabs-target').html(compiledCardTemplate(context));
         });
     };
 

@@ -19,30 +19,44 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
 
         /**
          * Passes an array of Flow objects to the success callback.
+         * @param int cardId
+         * @param int providerId
+         * @param int locationId
          * @param function successCallback
          */
-        find: function(successCallback) {
-
-            // TODO: Implement this method.  Currently unmapped.
-
-//            opflowXhr.get(
-//                '/api/Room',
-//                {
-//                    locationId: 1
-//                },
-//                successCallback
-//            );
-
-            successCallback();
+        find: function(cardId, providerId, locationId, successCallback)
+        {
+            opflowXhr.get(
+                '/api/flow/cardFlowList',
+                {
+                    cardId: cardId,
+                    providerId: providerId,
+                    locationId: locationId
+                },
+                successCallback
+           );
         },
 
         /**
          * Passes the Flow object having the specified id to the success callback.
-         * @param id
+         * @param flowId
+         * @param cardId
+         * @param providerId
+         * @param locationId
          * @param function successCallback
          */
-        get: function(id, successCallback) {
-
+        get: function(flowId, cardId, providerId, locationId, successCallback)
+        {
+            opflowXhr.get(
+                '/api/Flow',
+                {
+                    flowId: flowId,
+                    cardId: cardId,
+                    providerId: providerId,
+                    locationId: locationId
+                },
+                successCallback
+            );
         },
 
         /**

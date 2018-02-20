@@ -22,8 +22,9 @@ define([
         $('#content-app-heading').html(compiledHeader);
 
         // Asynchronouly load flows from the api
-        flows.find(function(data) {
 
+        // TODO: Replace actual parameter data stubs with real data
+        flows.find(1, 1, 1, function(data) {
             var context = { flows: data };
             var compiledListTemplate = hbr.compile(listTemplate);
             $('#flow-list-target').html(compiledListTemplate(context));
