@@ -18,16 +18,33 @@ define([
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
 
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeaderTemplate);
-
         // Get surgery items for this card
         cards.getSurgeryItems(1, function(data) {
             var context = { items: data };
-
-
             var compiledCardTemplate = hbr.compile(tabsTemplate);
             $('#tabs-target').html(compiledCardTemplate(context));
+        });
+
+        // Get all data for the page header - this requires multiple requests.  Callback fun!
+
+        // Get surgeons associated with the card
+
+
+        cards.get(1, function(data) {
+            console.log(data);
+
+            var context = {
+                cardData: data
+            };
+
+//            cards.getUsers(1, 1, 1, 1, function(data) {
+//            console.log(data);
+//        });
+
+
+            // Insert the compiled app-header-template into the DOM.
+            $('#content-app-heading').html(compiledHeaderTemplate(context));
+
         });
     };
 

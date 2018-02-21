@@ -55,6 +55,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        /**
+         * Pass a list of surgery items for the card to the success callback
+         * @param id
+         * @param successCallback
+         */
         getSurgeryItems: function(id, successCallback) {
             opflowXhr.get(
                 '/api/card/surgery',
@@ -66,6 +71,28 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 successCallback
             );
         },
+
+        /**
+         * Pass a list of users assigned to the card to the success callback
+         * @param cardId
+         * @param providerId
+         * @param locationId
+         * @param typeId
+         * @param successCallback
+         */
+        getUsers: function(cardId, providerId, locationId, typeId, successCallback) {
+            opflowXhr.get(
+                '/api/card/users',
+                {
+                    cardId: cardId,
+                    providerId: providerId,
+                    locationId: locationId,
+                    typeId: typeId
+                },
+                successCallback
+            );
+        },
+
 
         getPulled: function(id, successCallback) {
             opflowXhr.get(
