@@ -319,8 +319,28 @@ body { padding-top: 50px; }
     width: 90% !important;
 }
 
+.flow-notes-box {
+    min-height: 100px;
+}
+
 .flow-role-description-column {
     width: 10%;
     color: red;
     text-align: right;
+}
+
+.flow-notes-box-black {
+    border: 1px solid black;
+}
+
+.flow-notes-box-circulator {
+    border: 1px solid blue;
+}
+
+.flow-notes-box-feedback {
+    border: 1px solid black;
+}
+
+.flow-notes-box-anes {
+    border: 1px solid orange;
 }

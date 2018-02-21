@@ -1,7 +1,12 @@
 /**
  * /flow.html page.
  */
-define(['jquery', 'opflow/model/cards', 'handlebars', 'text!opflow/view/flow/app-content-header.html'], function($, cards, hbr, template) {
+define([
+    'jquery',
+    'opflow/model/flows',
+    'handlebars',
+    'text!opflow/view/flow/app-content-header.html'
+], function($, flows, hbr, template) {
 
     /**
      * Initialize the page.
@@ -9,11 +14,24 @@ define(['jquery', 'opflow/model/cards', 'handlebars', 'text!opflow/view/flow/app
      */
     var init = function() {
 
-        // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(template);
+        // TODO: Update with actual data
+        var flowId = 1;
 
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader);
+        // Load initial data on page load
+        // TODO: Replace hard-coded parameters with actual data
+        flows.getInstructions(flowId, 1, 1,  function(data) {
+
+            // Asynchronously load, compile, and display the content-app-header template for this page.
+            var compiledHeader = hbr.compile(template);
+            $('#content-app-heading').html(compiledHeader);
+
+            // Load, compile, and display the data for this flow.
+            var flowTemplate = hbr.compile($('#flow-template').html());
+
+            var context = { items: data };
+            console.log(context);
+            $('#flow-target').html(flowTemplate(context));
+        });
     };
 
     // Initialize the page.
