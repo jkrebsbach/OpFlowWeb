@@ -56,15 +56,17 @@
     <!-- RTL demo-->
     <!--<script src="js/demo/demo-rtl.js"></script>-->
    
-    <!-- Grid jsgrid implementation Begin-->
+
+        <!-- ALEX'S IMPORTS, IN HERE FOR SAFE KEEPING FOR NOW -->
+    <!-- Grid jsgrid implementation Begin
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.css" />
     <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid-theme.min.css" />
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.js"></script> -->
     <!-- Grid jsgrid implementation End-->
     
        <!-- DATATABLES-->
-   <script src="../vendor/datatables/media/js/jquery.dataTables.min.js"></script>
+   <!-- <script src="../vendor/datatables/media/js/jquery.dataTables.min.js"></script>
    <script src="../vendor/datatables-colvis/js/dataTables.colVis.js"></script>
    <script src="../vendor/datatables/media/js/dataTables.bootstrap.js"></script>
    <script src="../vendor/datatables-buttons/js/dataTables.buttons.js"></script>
@@ -75,7 +77,7 @@
    <script src="../vendor/datatables-buttons/js/buttons.print.js"></script>
    <script src="../vendor/datatables-responsive/js/dataTables.responsive.js"></script>
    <script src="../vendor/datatables-responsive/js/responsive.bootstrap.js"></script>
-   <script src="js/demo/demo-datatable.js"></script>
+   <script src="js/demo/demo-datatable.js"></script> -->
 
     
     <!-- Require.js -->
@@ -130,7 +132,6 @@
                         <table>
                             <tbody>
                                 <tr>
-                                    <td class="navbar-supplement-label">Card Name</td>
                                     <td><strong></strong></td>
                                 </tr>
                             </tbody>
@@ -182,28 +183,69 @@
 <!-- Main section-->
 
     <!-- Page content-->
-    <div class="content-wrapper" style="padding-top: 0px; padding-bottom: 0px; margin-top:0px; margin-bottom:0px;">
-        <div class="content-app-heading" id="content-app-heading" style="padding-top: 20px;">
-            <!--This is loaded from View -->
-        </div>
-        <div class="container-fluid" >
-            <div class="row" style="padding: -70px; margin: -50;">
-                <div class='col-lg-6 pull-left' >
-                    <div class="form-group">
-                        <input type="date" style='width:100%;' />
-                    </div>
-                </div>
-            </div>
+    <div class="content-wrapper">
+        <div class="content-app-heading" id="content-app-heading">
+            
         </div>
     </div>
-   
 
 <section>
+        <p id="month" style="text-align:center"></p>
+        <p id="year" style="text-align: center"></p>
+        <ul class="list-inline row">
+                <li class="col-sm-4">
+                    <div id="backWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">&lt;<br>Back</p></div>
+                    <div id="sunday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Sunday</p><p id="sundayDay" style="text-align: center"></p></div>
+                    <div id="monday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Monday</p><p id="mondayDay" style="text-align: center"></p></div>
+                </li>
+                <li class="col-sm-4">
+                    <div id="tuesday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Tuesday</p><p id="tuesdayDay" style="text-align: center"></p></div>
+                    <div id="wednesday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Wednesday</p><p id="wednesdayDay" style="text-align: center"></p></div>
+                    <div id="thursday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Thursday</p><p id="thursdayDay" style="text-align: center"></p></div>
+                </li>
+                <li class="col-sm-4">
+                    <div id="friday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Friday</p><p id="fridayDay" style="text-align: center"></p></div>
+                    <div id="saturday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Saturday</p><p id="saturdayDay" style="text-align: center"></p></div>
+                    <div id="nextWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">&gt;<br>Next</p></div>
+                </li>
+        <!-- <div style="margin:auto; max-width: 85%;">
+         <div class="col-md-4">
+                <div class="row">
+                    <div class="col-md-4" ><button class="btn btn-warning">Back</button></div> 
+                     <div class="col-md-4" style="border-style: groove;"> <b style="font-size:20px ">Sunday</b> <br>hi </div>
+                    <div class="col-md-4" style="border-style: groove;"> <b style="font-size:20px">Monday</b> </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="row">
+                    <div class="col-md-2" style="border-style: groove;"> <b style="font-size:20px">Tuesday</b> </div>
+                    <div class="col-md-2" style="border-style: groove;"> <b style="font-size:20px">Wednesday</b> </div>
+                    <div class="col-md-2" style="border-style: groove;"> <b style="font-size:20px">Thursday</b> </div>
+                    <div class="col-md-2" style="border-style: groove;"> <b style="font-size:20px">Friday</b> </div>
+                    <div class="col-md-2" style="border-style: groove;"> <b style="font-size:20px">Saturday</b> </div>
+                    <div class="col-md-2"><button class="btn btn-warning">Next</button></div> 
+                 </div>
+            </div> 
+        </div> -->
+
+            <!-- <div style="margin-left: 80px; margin-right: 80px; max-width: 85%;">
+                <div class="row">
+                    <div class="col-sm-1"><button class="btn btn-warning">Back</button></div>
+                    <div class="col-sm-1" style="border-style:solid">Sunday<br>15</div>
+                    <div class="col-sm-1" style="border-style:solid">Monday<br>15</div>
+                    <div class="col-sm-1" style="border-style:solid">Tuesday<br>15</div>
+                    <div class="col-sm-1" style="border-style:solid">Wednesday<br>15</div>
+                    <div class="col-sm-1" style="border-style:solid">Thursday<br>15</div>
+                    <div class="col-sm-1" style="border-style:solid">Friday<br>15</div>
+                    <div class="col-sm-1" style="border-style:solid">Saturday<br>15</div>
+                    <div class="col-sm-1"><button class="btn btn-warning">Next</button></div>
+                </div>
+            </div> -->
         <!-- Page content-->
-        <div class="content-wrapper" style="padding: -70px; margin: -50;">
+        <div class="content-wrapper">
             <div class="container-fluid">
                  <!-- START DATATABLE 1-->
-                 <div class="row" style="background-color: grey;">
+                 <div class="row">
                         <div class="col-lg-12">
                         <div class="panel panel-default">
                             <div class="panel-body">
