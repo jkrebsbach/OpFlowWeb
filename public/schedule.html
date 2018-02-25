@@ -193,20 +193,20 @@
         <span id="month" style="text-align:center; display: block;"></span>
         <span id="year" style="text-align: center; display: block;"></span>
         <ul class="list-inline row">
-                <li class="col-sm-4">
+                <li class="col-sm-4" style="padding:0px">
                     <div id="backWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;"><i class="fa fa-arrow-left"></i><br>Back</p></div>
-                    <div id="sunday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Sunday</p><p id="sundayDay" style="text-align: center"></p></div>
+                    <div id="sunday" class="col-sm-4" style="border-style: groove; cursor: pointer; "><p style="text-align: center;">Sunday</p><p id="sundayDay" style="text-align: center"></p></div>
                     <div id="monday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Monday</p><p id="mondayDay" style="text-align: center"></p></div>
                 </li>
-                <li class="col-sm-4">
+                <li class="col-sm-4" style="padding:0px">
                     <div id="tuesday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Tuesday</p><p id="tuesdayDay" style="text-align: center"></p></div>
                     <div id="wednesday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Wednesday</p><p id="wednesdayDay" style="text-align: center"></p></div>
-                    <div id="thursday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Thursday</p><p id="thursdayDay" style="text-align: center"></p></div>
+                    <div id="thursday" class="col-sm-4" style="border-style: groove; cursor: pointer; "><p style="text-align: center;">Thursday</p><p id="thursdayDay" style="text-align: center"></p></div>
                 </li>
-                <li class="col-sm-4">
+                <li class="col-sm-4" style="padding:0px">
                     <div id="friday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Friday</p><p id="fridayDay" style="text-align: center"></p></div>
-                    <div id="saturday" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Saturday</p><p id="saturdayDay" style="text-align: center"></p></div>
-                    <div id="nextWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;"><i class="fa fa-arrow-right"></i><br>Next</p></div>
+                    <div id="saturday" class="col-sm-4" style="border-style: groove; cursor: pointer; "><p style="text-align: center;">Saturday</p><p id="saturdayDay" style="text-align: center"></p></div>
+                    <div id="nextWeek" class="col-sm-4" style="border-style: groove; cursor: pointer; "><p style="text-align: center;"><i class="fa fa-arrow-right"></i><br>Next</p></div>
                 </li>
         </ul>
         <!-- <div style="margin:auto; max-width: 85%;">
@@ -256,7 +256,7 @@
                                     <table class="table table-striped table-hover" id="datatable1">
                                     <thead>
                                         <tr>
-                                            <th class="sort-alpha" style="width:150px;">Name</th>
+                                            <th class="sort-alpha" style="width:150px;">Patient Initials</th>
                                             <th style="width:30px;">Time</th>
                                             <th style="width:30px;">Location</th>
                                             <th style="width:30px;">Room Descr</th>
@@ -265,11 +265,11 @@
                                             <th style="width:160px;">Flow Step</th>
                                             <th style="width:100px;">Bundle Description</th>
                                             <th item-width="500px;">Description</th>    
-                                            <th style="width: 50px;">Debrief</th>
+                                            <th style="width: 50px;"></th>
                                         </tr>
                                     </thead>
                                     <tbody id="activeTable">
-                                            <tr class="gradeX" style="background-color:lightgray;" >
+                                            <!-- <tr class="gradeX" style="background-color:lightgray;" >
                                                 <td>Jones, Tom</td>
                                                 <td >9:30AM</td>
                                                 <td >REX</td>
@@ -280,7 +280,7 @@
                                                 <td>ARTERIOGRAM</td>
                                                 <td>Expanded Description</td>
                                                 <td> <a href="#" class="btn btn-warning" role="button">DEBRIEF</a></td>
-                                            </tr>
+                                            </tr> -->
                                     </tbody>
                                     </table>
                                 </div>
@@ -299,7 +299,7 @@
                                 <table class="table table-striped table-hover" id="datatable2">
                                 <thead>
                                     <tr>
-                                        <th class="sort-alpha" style="width:150px;">Name</th>
+                                        <th class="sort-alpha" style="width:150px;">Patient Initials</th>
                                         <th style="width:30px;">Time</th>
                                         <th style="width:30px;">Location</th>
                                         <th style="width:30px;">Room Descr</th>
@@ -308,12 +308,12 @@
                                         <th style="width:100px;">PrefCard</th>
                                         <th style="width:30px;">Alerts</th>
                                         <th style="width:30px;">Delays</th>
-                                        <th style="width:100px;">Bundle Description???</th>
+                                        <th style="width:100px;">Bundle Description</th>
                                         <th item-width="500px">Description</th>                                                                   
                                     </tr>
                                 </thead>
                                 <tbody id="openTable">
-                                    <tr class="gradeA">
+                                    <!-- <tr class="gradeA">
                                         <td>Jones, Tom</td>
                                         <td>9:30AM</td>
                                         <td>REX</td>
@@ -321,10 +321,10 @@
                                         <td>47</td>
                                         <td>M</td>
                                         <td>Pref Card</td>
-                                        <td><!--Alerts-->
+                                        <td>
                                                 <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
                                         </td>
-                                        <td><!--Delays-->
+                                        <td>
                                             <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
                                         </td>
                                         <td>ARTERIOGRAM</td>
@@ -338,10 +338,10 @@
                                         <td>47</td>
                                         <td>M</td>
                                         <td>Pref Card</td>
-                                        <td><!--Alerts-->
+                                        <td>
                                             <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
                                         </td>
-                                        <td><!--Delays-->
+                                        <td>
                                             <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
                                         </td>
                                         <td>ARTERIOGRAM</td>
@@ -355,10 +355,10 @@
                                         <td>47</td>
                                         <td>M</td>
                                         <td>Pref Card</td>
-                                        <td><!--Alerts-->
+                                        <td>
                                             <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
                                         </td>
-                                        <td><!--Delays-->
+                                        <td>
                                             <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
                                         </td>
                                         <td>ARTERIOGRAM</td>
@@ -372,15 +372,15 @@
                                         <td>47</td>
                                         <td>M</td>
                                         <td>Pref Card</td>
-                                        <td><!--Alerts-->
+                                        <td>
                                             <i class="fa fa-check-square-o" style="font-size:20px;color:green"></i>
                                         </td>
-                                        <td><!--Delays-->
+                                        <td>
                                             <i class="fa fa-exclamation" style="font-size:20px;color:red"></i>
                                         </td>
                                         <td>ARTERIOGRAM</td>
                                         <td>Expanded Description</td>
-                                    </tr>
+                                    </tr> -->
                                 </tbody>
                                 </table>
                             </div>

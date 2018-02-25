@@ -5,14 +5,12 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
 
     //will be used to trace the date along
     var showDate = new Date();
-    var dateRecord;
     /**
      * Initialize the page.
      * @return void
      */
     var init = function() {
         console.log("hi");
-        
         //PopulateDataTable();
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeader = hbr.compile(template);
@@ -40,25 +38,25 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,tempDate.findDay(0));
+            APIcall(1,1,1,showDate.findDay(0));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,tempDate.findDay(-1));
+            APIcall(1,1,1,showDate.findDay(-1));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,tempDate.findDay(-2));
+            APIcall(1,1,1,showDate.findDay(-2));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,tempDate.findDay(-3));
+            APIcall(1,1,1,showDate.findDay(-3));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,tempDate.findDay(-4));
+            APIcall(1,1,1,showDate.findDay(-4));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,tempDate.findDay(-5));
+            APIcall(1,1,1,showDate.findDay(-5));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,tempDate.findDay(-6));
+            APIcall(1,1,1,showDate.findDay(-6));
         }
         
     });
@@ -75,25 +73,25 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
         
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,tempDate.findDay(1));
+            APIcall(1,1,1,showDate.findDay(1));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,tempDate.findDay(0));
+            APIcall(1,1,1,showDate.findDay(0));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,tempDate.findDay(-1));
+            APIcall(1,1,1,showDate.findDay(-1));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,tempDate.findDay(-2));
+            APIcall(1,1,1,showDate.findDay(-2));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,tempDate.findDay(-3));
+            APIcall(1,1,1,showDate.findDay(-3));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,tempDate.findDay(-4));
+            APIcall(1,1,1,showDate.findDay(-4));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,tempDate.findDay(-5));
+            APIcall(1,1,1,showDate.findDay(-5));
         }
     });
 
@@ -109,25 +107,25 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,tempDate.findDay(2));
+            APIcall(1,1,1,showDate.findDay(2));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,tempDate.findDay(1));
+            APIcall(1,1,1,showDate.findDay(1));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,tempDate.findDay(0));
+            APIcall(1,1,1,showDate.findDay(0));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,tempDate.findDay(-1));
+            APIcall(1,1,1,showDate.findDay(-1));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,tempDate.findDay(-2));
+            APIcall(1,1,1,showDate.findDay(-2));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,tempDate.findDay(-3));
+            APIcall(1,1,1,showDate.findDay(-3));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,tempDate.findDay(-4));
+            APIcall(1,1,1,showDate.findDay(-4));
         }
     });
 
@@ -143,25 +141,25 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,tempDate.findDay(3));
+            APIcall(1,1,1,showDate.findDay(3));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,tempDate.findDay(2));
+            APIcall(1,1,1,showDate.findDay(2));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,tempDate.findDay(1));
+            APIcall(1,1,1,showDate.findDay(1));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,tempDate.findDay(0));
+            APIcall(1,1,1,showDate.findDay(0));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,tempDate.findDay(-1));
+            APIcall(1,1,1,showDate.findDay(-1));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,tempDate.findDay(-2));
+            APIcall(1,1,1,showDate.findDay(-2));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,tempDate.findDay(-3));
+            APIcall(1,1,1,showDate.findDay(-3));
         }
     });
 
@@ -177,25 +175,25 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,tempDate.findDay(4));
+            APIcall(1,1,1,showDate.findDay(4));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,tempDate.findDay(3));
+            APIcall(1,1,1,showDate.findDay(3));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,tempDate.findDay(2));
+            APIcall(1,1,1,showDate.findDay(2));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,tempDate.findDay(1));
+            APIcall(1,1,1,showDate.findDay(1));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,tempDate.findDay(0));
+            APIcall(1,1,1,showDate.findDay(0));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,tempDate.findDay(-1));
+            APIcall(1,1,1,showDate.findDay(-1));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,tempDate.findDay(-2));
+            APIcall(1,1,1,showDate.findDay(-2));
         }
     });
 
@@ -211,25 +209,25 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,tempDate.findDay(5));
+            APIcall(1,1,1,showDate.findDay(5));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,tempDate.findDay(4));
+            APIcall(1,1,1,showDate.findDay(4));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,tempDate.findDay(3));
+            APIcall(1,1,1,showDate.findDay(3));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,tempDate.findDay(2));
+            APIcall(1,1,1,showDate.findDay(2));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,tempDate.findDay(1));
+            APIcall(1,1,1,showDate.findDay(1));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,tempDate.findDay(0));
+            APIcall(1,1,1,showDate.findDay(0));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,tempDate.findDay(-1));
+            APIcall(1,1,1,showDate.findDay(-1));
         }
     });
 
@@ -245,34 +243,48 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,tempDate.findDay(6));
+            APIcall(1,1,1,showDate.findDay(6));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,tempDate.findDay(5));
+            APIcall(1,1,1,showDate.findDay(5));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,tempDate.findDay(4));
+            APIcall(1,1,1,showDate.findDay(4));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,tempDate.findDay(3));
+            APIcall(1,1,1,showDate.findDay(3));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,tempDate.findDay(2));
+            APIcall(1,1,1,showDate.findDay(2));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,tempDate.findDay(1));
+            APIcall(1,1,1,showDate.findDay(1));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,tempDate.findDay(0));
+            APIcall(1,1,1,showDate.findDay(0));
         }
     });
 
     $('#backWeek').click(function() {
+        $('#sunday').css('background', 'white');
+        $('#monday').css('background', 'white');
+        $('#tuesday').css('background', 'white');
+        $('#wednesday').css('background', 'white');
+        $('#thursday').css('background', 'white');
+        $('#friday').css('background', 'white');
+        $('#saturday').css('background', 'white');
         showDate = showDate.subtractWeek();
         showDate.loadDates();
     });
 
-    $('#nextWeek').click(function() { 
+    $('#nextWeek').click(function() {
+        $('#sunday').css('background', 'white');
+        $('#monday').css('background', 'white');
+        $('#tuesday').css('background', 'white');
+        $('#wednesday').css('background', 'white');
+        $('#thursday').css('background', 'white');
+        $('#friday').css('background', 'white');
+        $('#saturday').css('background', 'white'); 
         showDate = showDate.addWeek();
         showDate.loadDates();
     });
@@ -430,8 +442,8 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
      //API Calls below
 
      function APIcall(userId, providerId, locationId, scheduleDate){
-        //convert scheduleDate to datetime so the DB can read it
-        var dateParm = scheduleDate.toISOString().slice(0, 11) + "00:00:00";
+        //Have to format into datetime for db: YYYY-MM-DDT00:00:00
+        var dateParm = scheduleDate.getFullYear() + '-' + (scheduleDate.getMonth()+1) + '-' + scheduleDate.getDate() + 'T00:00:00';
         
         //alert(dateParm);
 
@@ -461,40 +473,94 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
 
     function populateSchedule(data){
         $("#activeTable td").remove();
-        $("#openTable td").remove();  
+        $("#openTable td").remove(); 
+         
         //run through and check if active, and write that out, or inactive, and write that out
         $.each(data, function (i, item) {
+            var patientInfo = getPatientInfo(item.PatientID);
             if(item.SurgeryStatus == "A"){
                 //var Aname = item.SurgeonFirstName + " " + item.SurgeonLastName;
                 var ATime = item.ScheduleTime;
                 var ALocation = item.LocationID;
                 var ARoom = item.RoomDescription;
-                var AAge = "?";
-                var AGender = "?";
+                var AAge = calculateAge(patientInfo.BirthDate);
+                var AGender = patientInfo.Gender;
                 var AFlow = item.FlowStepDescription;
                 var ABundle = item.BundleDescription;
                 var ADescription = item.ProcedureDescription;
 
-                $("#activeTable").append("<tr class='gradeX' style='background-color:lightgray;'> <td>" + item.SurgeonLastName + ", " + item.SurgeonFirstName + "</td><td>" + ATime + "</td><td>" + ALocation + "</td><td>" + ARoom + "</td><td>" + AAge + "</td><td>" + AGender + "</td><td>" + AFlow + "</td><td>" + ABundle + "</td><td>" + ADescription + "</td><td> <a href='#' class='btn btn-warning' role='button'>DEBRIEF</a></td>");
+                $("#activeTable").append("<tr class='gradeX' style='background-color:lightgray;'> <td>" + patientInfo.Initials + "</td><td>" + ATime + "</td><td>" + ALocation + "</td><td>" + ARoom + "</td><td>" + AAge + "</td><td>" + AGender + "</td><td>" + AFlow + "</td><td>" + ABundle + "</td><td>" + ADescription + "</td><td> <a href='debrief.html' class='btn btn-warning' role='button'>DEBRIEF</a></td>");
 
             }
             else if(item.SurgeryStatus == "O"){ 
-                var OName = item.SurgeonLastName + ", " + item.SurgeonFirstName;
+                var OName = patientInfo.Initials;
                 var OTime = item.ScheduleTime;
                 var OLocation = item.LocationID;
                 var ORoom = item.RoomDescription;
-                var OAge = "?";
-                var OGender = "?";
-                var OPrefCard = "???<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>";
-                var OAlerts = "???<i class='fa fa-exclamation' style='font-size:20px;color:red'></i>";
-                var ODelays = "Delayed: " + item.EstDelayMinutes + " minutes";
+                var OAge = calculateAge(patientInfo.BirthDate);
+                var OGender = patientInfo.Gender;
+                var OPrefCard = "<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>";
+                var OAlerts = "<i class='fa fa-exclamation' style='font-size:20px;color:red'></i>";
+                //var ODelays = "Delayed: " + item.EstDelayMinutes + " minutes";
+                var ODelays = "<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>"
                 var OBundleDescription = item.BundleDescription;
                 var ODescription = item.ProcedureDescription;
 
-                $("#openTable").append("<tr class='gradeX'><td>" + OName + "</td><td>" + OTime + "</td><td>" + OLocation + "</td><td>" + ORoom + "</td><td>" + OAge + "</td><td>" + OGender + "</td><td>" + OPrefCard + "</td><td>" + OAlerts + "</td><td>" + ODelays + "</td><td>" + OBundleDescription + "</td><td>" + ODescription);
+                $("#openTable").append("<tr class='clickable'><td>" + OName + "</td><td>" + OTime + "</td><td>" + OLocation + "</td><td>" + ORoom + "</td><td>" + OAge + "</td><td>" + OGender + "</td><td>" + OPrefCard + "</td><td>" + OAlerts + "</td><td>" + ODelays + "</td><td>" + OBundleDescription + "</td><td>" + ODescription + "</td></a>");
 
             }
         });
+    }
+
+    function getPatientInfo(patientId){
+         //First we have to do another API call to get the patientInfo.
+         var url = `/api/Patient?patientId=${patientId}`;
+         var result;
+         $.ajax
+         ({
+             url : 'https://opflowservice.azurewebsites.net' + url,
+             async: false,
+             type : 'GET',
+             dataType : 'json',
+             headers: {
+                 "Authorization": "Bearer " + localStorage.access_token
+             },
+             success : function(data) {
+                 result = data;
+             },
+             error: function (xhr, ajaxOptions, thrownError) {
+                 var errMsg = '';
+                 var textReponse = JSON.parse(xhr.responseText);
+                 var textReponseText = textReponse.Message;
+                 errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+            
+             }
+         });
+         return result;
+    }
+
+    //TODO: Calculate Age of Patient, could also just use the "BirthDate" from the Stored Proc and calculate with today's date
+    function calculateAge(birthday) { 
+        var today = new Date();
+        var birthYear = birthday.substring(0,4);
+        var birthMonth = birthday.substring(5,7);
+        var birthDate = birthday.substring(8,10);
+        var age;
+        if(today.getMonth() < birthMonth){ //not had birthday yet, subtract one
+            age = (today.getFullYear() - birthYear) - "1";
+        }
+        if(today.getMonth() > birthMonth){ //had their birthday this year, leave subtraction
+            age = (today.getFullYear() - birthYear);
+        }
+        if(today.getMonth() - birthMonth == 0){ //if the current month is their birthmonth
+            if(today.getDate() < birthDate){
+                age = (today.getFullYear() - birthYear) - "1";
+            }
+            else{
+                age = (today.getFullYear() - birthYear)
+            }
+        }
+        return age;
     }
 
     // Initialize the page.
