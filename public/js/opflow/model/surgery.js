@@ -58,6 +58,57 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         delete: function(id, successCallback) {
 
+        },
+
+        /**
+         * Assign a card to this surgery.
+         * @param surgeryId
+         * @param cardId
+         * @param successCallback
+         */
+        assignCard: function(surgeryId, cardId, successCallback)
+        {
+            opflowXhr.put(
+                '/api/Surgery/' + surgeryId,
+                {
+                    cardId: cardId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Assign a flow to this surgery.
+         * @param surgeryId
+         * @param flowId
+         * @param successCallback
+         */
+        assignFlow: function(surgeryId, flowId, successCallback)
+        {
+            opflowXhr.put(
+                '/api/Surgery/' + surgeryId,
+                {
+                    flowId: flowId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Assign a room to this surgery.
+         * @param surgeryId
+         * @param roomId
+         * @param successCallback
+         */
+        assignRoom: function(surgeryId, roomId, successCallback)
+        {
+            opflowXhr.put(
+                '/api/Surgery/' + surgeryId,
+                {
+                    roomId: roomId
+                },
+                successCallback
+            );
         }
     };
 });

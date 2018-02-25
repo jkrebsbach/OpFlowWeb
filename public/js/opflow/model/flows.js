@@ -60,6 +60,26 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Passes the flow instructions to the success callback.
+         * @param flowId
+         * @param providerId
+         * @param locationId
+         * @param successCallback
+         */
+        getInstructions: function(flowId, providerId, locationId, successCallback)
+        {
+            opflowXhr.get(
+                '/api/flow/instructions',
+                {
+                    flowId: flowId,
+                    providerId: providerId,
+                    locationId: locationId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided Flow object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback

@@ -68,6 +68,21 @@ define([
             showSelectFlowModal();
         });
 
+        // Event handler for Select Card button
+        $('#select-card-modal').on('click', '.select-card-button', function(e) {
+             assignCardToSurgery($(this).data('card-id'));
+        });
+
+        // Event handler for Select Flow button
+        $('#select-flow-modal').on('click', '.select-flow-button', function(e) {
+            assignFlowToSurgery($(this).data('flow-id'));
+        });
+
+        // Event handler for Select Room button
+        $('#select-room-modal').on('click', '.select-room-button', function(e) {
+            assignRoomToSurgery($(this).data('room-id'));
+        });
+
         // Populate the page with data
         refreshPage();
     };
@@ -154,14 +169,48 @@ define([
 
             // Fetch flow data
             // TODO: Replace actual parameter stubs with real data.
-            flows.get(cardId, 1, 1, 1, function(data) {
-
-                console.log(data);
-
-                $('#flow').html(flowTemplate(data));
+            flows.getInstructions(cardId, 1, 1,  function(data) {
+                var context = { items: data };
+                $('#flow').html(flowTemplate(context));
             });
         });
     };
+
+    /**
+     * Assigns a card to this surgery.
+     * @param cardId
+     */
+    var assignCardToSurgery = function(cardId) {
+        // TODO: Replace hard-coded surgeryId value with actual caseId
+        surgery.assignCard(1, cardId, function(data) {
+            window.location.reload();
+
+        });
+    };
+
+    /**
+     * Assigns a flow to this surgery.
+     * @param flowId
+     */
+    var assignFlowToSurgery = function(flowId) {
+        // TODO: Replace hard-coded surgeryId value with actual caseId
+        surgery.assignFlow(1, flowId, function(data) {
+            window.location.reload();
+        });
+    };
+
+    /**
+     * Assigns a flow to this surgery.
+     * @param rommId
+     */
+    var assignRoomToSurgery = function(rommId) {
+        // TODO: Replace hard-coded surgeryId value with actual caseId
+        surgery.assignRoom(1, rommId, function(data) {
+            console.log('assign room');
+            window.location.reload();
+        });
+    };
+
 
     // Initialize the page.
     init();
