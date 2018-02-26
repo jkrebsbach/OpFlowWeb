@@ -6,27 +6,25 @@
                 <td class="content-app-heading-table-label">User</td>
                 <td>
                     <label class="switch switch-sm">
-                        <input type="radio" name="userRoom">
+                        <input id="userChecked" type="radio" name="userRoom" checked="">
                         <span></span>
                     </label>
                 </td>
 
                 <td class="content-app-heading-table-label"></td>
-                <td>
-                        <select>
-                            <option>
-                                OR 2
-                            </option>
-                        </select>
-                </td>
             </tr>
             <tr>
                 <td class="content-app-heading-table-label">Room</td>
                 <td>
                     <label class="switch switch-sm">
-                        <input type="radio" name="userRoom" checked="">
+                        <input id="roomChecked" type="radio" name="userRoom">
                         <span></span>
                     </label>
+                </td>
+                <td id="roomDropdown">
+                        <select id="roomList">
+                            <!-- list of rooms to be populated by GET request -->
+                        </select>
                 </td>
             </tr>
             </tbody>

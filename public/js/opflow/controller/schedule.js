@@ -11,12 +11,29 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
      */
     var init = function() {
         console.log("hi");
+
+
         //PopulateDataTable();
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeader = hbr.compile(template);
 
         // Insert the compiled app-header-template into the DOM.
         $('#content-app-heading').html(compiledHeader);
+
+        $('#roomList').hide();
+
+        $('#roomChecked').click(function(event) {   
+            if(this.checked) {
+                $('#roomList').show();
+                getRoomList(1);
+            }
+        });
+
+        $('#userChecked').click(function(event) {   
+            if(this.checked) {
+                $('#roomList').hide();
+            }
+        });
 
         //Using showDate, we check the day of the week, and populate the calendar on initilization
         showDate.loadDates();
@@ -537,6 +554,45 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
              }
          });
          return result;
+    }
+
+
+    function getRoomList(locationId){
+        //alert(locationId);
+        //First we have to do another API call to get the patientInfo.
+        var url = `/api/Room?locationId=${locationId}`;
+        var result;
+        $.ajax
+        ({
+            url : 'https://opflowservice.azurewebsites.net' + url,
+            type : 'GET',
+            dataType : 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success : function(data) {
+                PopulateRoomDropDown(data);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                var errMsg = '';
+                var textReponse = JSON.parse(xhr.responseText);
+                var textReponseText = textReponse.Message;
+                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+           
+            }
+        });
+   }
+
+
+
+    function PopulateRoomDropDown(data) {
+        $('#roomList').empty();
+        $.each(data, function (i, item) {
+            $('#roomList').append($('<option>', { 
+                value: item.RoomID,
+                text : item.RoomDescription 
+            }));
+        });
     }
 
     //TODO: Calculate Age of Patient, could also just use the "BirthDate" from the Stored Proc and calculate with today's date
