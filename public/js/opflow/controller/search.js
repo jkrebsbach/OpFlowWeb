@@ -218,16 +218,17 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
     function PopulateListFromAPI(data) {
         $("#listBody td").remove();
         $.each(data, function (i, item) {
-            var cardId = item.CardID;
-            var caseSurgeonName = item.RoleID1Name;
-            var bundle = item.BundleDescription;
-            var patientName = item.RoleID2Name;
-            var dateOfCard = item.ScheduleDate;
-            var timeOfCard = item.ScheduleTime;
-            var roomDesc = item.RoomDescription;
-            var teamPA = item.RoleID5Name;
-            var teamCRNA = item.RoleID4Name;
-            var teamREP = item.RoleID7Name;
+            var cardId = new Option(item.CardID).innerHTML;
+            var caseSurgeonName = new Option(item.RoleID1Name).innerHTML;
+            var bundle = new Option(item.BundleDescription).innerHTML;
+            var patientName = new Option(item.RoleID2Name).innerHTML;
+            var dateOfCard = new Option(item.ScheduleDate).innerHTML;
+            var timeOfCard = new Option(item.ScheduleTime).innerHTML;
+            var roomDesc = new Option(item.RoomDescription).innerHTML;
+            var teamPA = new Option(item.RoleID5Name).innerHTML;
+            var teamCRNA = new Option(item.RoleID4Name).innerHTML;
+            var teamREP = new Option(item.RoleID7Name).innerHTML;
+
             $('#listBody').append($('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + cardId + '</div><div class="col col-1 col-lg-1">' + caseSurgeonName + '</div><div class="col col-1 col-lg-1">' + bundle + '</div><div class="col col-1 col-lg-1">' + patientName + '</div><div class="col col-2 col-lg-2">' + dateOfCard + ' ' + timeOfCard + '</div><div class="col col-2 col-lg-2">' + roomDesc + '</div><div class="col col-1 col-lg-1">PA:' + teamPA + ',\nCRNA:' + teamCRNA + ',\nREP:' + teamREP + '</div><div class="col col-2 col-lg-2"><label class="switch switch-sm"><input checked="" type="checkbox" name="checkbox-' + i + '" id="checkbox-' + i + '"><span></span></label></div></div></td></tr>'));
     
         });
