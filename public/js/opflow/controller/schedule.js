@@ -496,32 +496,32 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         $.each(data, function (i, item) {
             var patientInfo = getPatientInfo(item.PatientID);
             if(item.SurgeryStatus == "A"){
-                //var Aname = item.SurgeonFirstName + " " + item.SurgeonLastName;
-                var ATime = item.ScheduleTime;
-                var ALocation = item.LocationID;
-                var ARoom = item.RoomDescription;
-                var AAge = calculateAge(patientInfo.BirthDate);
-                var AGender = patientInfo.Gender;
-                var AFlow = item.FlowStepDescription;
-                var ABundle = item.BundleDescription;
-                var ADescription = item.ProcedureDescription;
+                var Aname = new Option(patientInfo.Initials).innerHTML;
+                var ATime = new Option(item.ScheduleTime).innerHTML;
+                var ALocation = new Option(item.LocationID).innerHTML;
+                var ARoom = new Option(item.RoomDescription).innerHTML;
+                var AAge = calculateAge(new Option(patientInfo.BirthDate).innerHTML);
+                var AGender = new Option(patientInfo.Gender).innerHTML;
+                var AFlow = new Option(item.FlowStepDescription).innerHTML;
+                var ABundle = new Option(item.BundleDescription).innerHTML;
+                var ADescription = new Option(item.ProcedureDescription).innerHTML;
 
                 $("#activeTable").append("<tr class='gradeX' style='background-color:lightgray;'> <td>" + patientInfo.Initials + "</td><td>" + ATime + "</td><td>" + ALocation + "</td><td>" + ARoom + "</td><td>" + AAge + "</td><td>" + AGender + "</td><td>" + AFlow + "</td><td>" + ABundle + "</td><td>" + ADescription + "</td><td> <a href='debrief.html' class='btn btn-warning' role='button'>DEBRIEF</a></td>");
 
             }
             else if(item.SurgeryStatus == "O"){ 
-                var OName = patientInfo.Initials;
-                var OTime = item.ScheduleTime;
-                var OLocation = item.LocationID;
-                var ORoom = item.RoomDescription;
-                var OAge = calculateAge(patientInfo.BirthDate);
-                var OGender = patientInfo.Gender;
+                var OName = new Option(patientInfo.Initials).innerHTML;
+                var OTime = new Option(item.ScheduleTime).innerHTML;
+                var OLocation = new Option(item.LocationID).innerHTML;
+                var ORoom = new Option(item.RoomDescription).innerHTML;
+                var OAge = calculateAge(new Option(patientInfo.BirthDate).innerHTML);
+                var OGender = new Option(patientInfo.Gender).innerHTML;
                 var OPrefCard = "<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>";
                 var OAlerts = "<i class='fa fa-exclamation' style='font-size:20px;color:red'></i>";
                 //var ODelays = "Delayed: " + item.EstDelayMinutes + " minutes";
                 var ODelays = "<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>"
-                var OBundleDescription = item.BundleDescription;
-                var ODescription = item.ProcedureDescription;
+                var OBundleDescription = new Option(item.BundleDescription).innerHTML;
+                var ODescription = new Option(item.ProcedureDescription).innerHTML;
 
                 $("#openTable").append("<tr class='clickable'><td>" + OName + "</td><td>" + OTime + "</td><td>" + OLocation + "</td><td>" + ORoom + "</td><td>" + OAge + "</td><td>" + OGender + "</td><td>" + OPrefCard + "</td><td>" + OAlerts + "</td><td>" + ODelays + "</td><td>" + OBundleDescription + "</td><td>" + ODescription + "</td></a>");
 
