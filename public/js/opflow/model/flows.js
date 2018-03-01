@@ -80,6 +80,72 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Passes the flow notifications to the success callback.
+         * @param flowId
+         * @param stepId
+         * @param providerId
+         * @param locationId
+         * @param successCallback
+         */
+        getNotifications: function(flowId, stepId, providerId, locationId, successCallback)
+        {
+            opflowXhr.get(
+                '/api/flow/notifications',
+                {
+                    flowId: flowId,
+                    stepId: stepId,
+                    providerId: providerId,
+                    locationId: locationId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes the feedback for the specified flow and step to the success callback.
+         * @param flowId
+         * @param stepId
+         * @param providerId
+         * @param locationId
+         * @param successCallback
+         */
+        getFeedback: function(flowId, stepId, providerId, locationId, successCallback)
+        {
+            opflowXhr.get(
+                '/api/flow/feedback',
+                {
+                    flowId: flowId,
+                    stepId: stepId,
+                    providerId: providerId,
+                    locationId: locationId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes content to the success callback.
+         * @param flowId
+         * @param surgeryId
+         * @param providerId
+         * @param locationId
+         * @param successCallback
+         */
+        getContent: function(flowId, surgeryId, providerId, locationId, successCallback)
+        {
+            opflowXhr.get(
+                '/api/flow/content',
+                {
+                    flowId: flowId,
+                    surgeryId: surgeryId,
+                    providerId: providerId,
+                    locationId: locationId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided Flow object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback
