@@ -4,10 +4,11 @@
 define([
     'jquery',
     'opflow/model/cards',
+    'opflow/model/bundles',
     'handlebars',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html'
-], function($, cards, hbr, headerTemplate, tabsTemplate) {
+], function($, cards, bundles, hbr, headerTemplate, tabsTemplate) {
 
     /**
      * Initialize the page.
@@ -30,21 +31,22 @@ define([
         // Get surgeons associated with the card
 
 
-        cards.get(1, function(data) {
-            console.log(data);
+        cards.get(1, function(cardData) {
 
-            var context = {
-                cardData: data
-            };
+            cards.getUsers(1, 1, 1, 1, function(cardUsers) {
 
-//            cards.getUsers(1, 1, 1, 1, function(data) {
-//            console.log(data);
-//        });
+               bundles.findBySpecialtyId(4, function(bundles) {
+                   var context = {
+                       cardData: cardData[0],
+                       cardUsers: cardUsers,
+                       bundles: bundles
+                   };
 
+                   // Insert the compiled app-header-template into the DOM.
+                   $('#content-app-heading').html(compiledHeaderTemplate(context));
 
-            // Insert the compiled app-header-template into the DOM.
-            $('#content-app-heading').html(compiledHeaderTemplate(context));
-
+               });
+            });
         });
     };
 
