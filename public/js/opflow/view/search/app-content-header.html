@@ -4,23 +4,36 @@
             <tbody>
             <tr>
                 <td class="content-app-heading-table-label">Case Number</td>
-                <td>1231</td>
+                <td>
+                    <input id="caseNumber" type="number">
+                </td>
                 <td class="content-app-heading-table-label">Surgeon</td>
-                <td>Knowles</td>
-                <td class="content-app-heading-table-label">Date</td>
-                <td>DR</td>
+                <td>
+                    <select id="surgeonName">
+                        <option value="0"></option>
+                        <option value="1">Podnos</option>
+                    </select>
+                </td>
+                <td class="content-app-heading-table-label">Start Date</td>
+                <td><input id="startDate" type="date"></td>
+                <td>
+                    <button class="btn btn-default" id="searchButton" type="button">
+                        Search Cases
+                    </button>
+                </td>
             </tr>
             <tr>
                 <td class="content-app-heading-table-label">Room Number</td>
                 <td>
-                    <select>
-                        <option value="1">HAV 1</option>
+                    <select id="roomNumber">
+                        <option value="1"></option>
+                        <option value="2">HAV 1</option>
                     </select>
                 </td>
                 <td class="content-app-heading-table-label">Patient</td>
                 <td>DR</td>
-                <td></td>
-                <td></td>
+                <td id="endDateLabel"class="content-app-heading-table-label">End Date</td>
+                <td><input id="endDate" type="date"></td>
             </tr>
             </tbody>
         </table>
