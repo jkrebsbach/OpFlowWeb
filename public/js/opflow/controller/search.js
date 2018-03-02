@@ -28,11 +28,13 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
         $('#endDate').hide();
         $('#endDateLabel').hide();
         getRoomList(1);
+        getSpecialtyList(1,1);
 
         $('#caseNumber').focusin(function (){
             searchOption = "searchUsingCaseNumber";
             $("#roomNumber").prop("disabled", true);
             $("#surgeonName").prop("disabled", true);
+            $("#specialtyName").prop("disabled", true);
             $("#startDate").prop('disabled', true);
             $("#endDate").prop('disabled', true);
             $('#endDate').hide();
@@ -45,6 +47,7 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
                 searchOption = "";
                 $("#roomNumber").prop("disabled", false);
                 $("#surgeonName").prop("disabled", false);
+                $("#specialtyName").prop("disabled", false);
                 $("#startDate").prop('disabled', false);
                 $("#endDate").prop('disabled', false);
             }
@@ -57,6 +60,7 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
             $('#endDateLabel').show();
             $("#caseNumber").prop("disabled", true);
             $("#surgeonName").prop("disabled", true);
+            $("#specialtyName").prop("disabled", true);
             var now = new Date();
             var day = ("0" + now.getDate()).slice(-2);
             var month = ("0" + (now.getMonth() + 1)).slice(-2);
@@ -72,9 +76,14 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
                 searchOption = "";
                 $("#caseNumber").prop("disabled", false);
                 $("#surgeonName").prop("disabled", false);
+                $("#specialtyName").prop("disabled", false);
                 $("input[id='startDate']").val("");
                 $("input[id='endDate']").val("");
             }
+        });
+
+        $("#specialtyName").change(function () {
+            getSurgeonList($('#specialtyName').val());
         });
 
         $('#searchButton').click(function() {
@@ -167,7 +176,6 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
                 "Authorization": "Bearer " + localStorage.access_token
             },
             success : function(data) {
-                console.log(data);
                 PopulateListFromAPI(data);
             },
             error: function (xhr, ajaxOptions, thrownError) {
@@ -184,7 +192,6 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
     function getRoomList(locationId){
         //alert(locationId);
         //First we have to do another API call to get the patientInfo.
-        alert("getting Room list");
         var url = `/api/Room?locationId=${locationId}`;
         var result;
         $.ajax
@@ -208,10 +215,59 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
         });
    }
 
+   function getSurgeonList(specialtyId){
+    var url = `/api/Surgeon?specialtyId=${specialtyId}`;
+
+    $.ajax
+    ({
+        url : 'https://opflowservice.azurewebsites.net' + url,
+        type : 'GET',
+        dataType : 'json',
+        headers: {
+            "Authorization": "Bearer " + localStorage.access_token
+        },
+        success : function(data) {
+            console.log(data);
+            PopulateSurgeonDropDown(data);
+           
+        },
+        error: function (xhr, ajaxOptions, thrownError) {
+            var errMsg = '';
+            var textReponse = JSON.parse(xhr.responseText);
+            var textReponseText = textReponse.Message;
+            errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+       
+        }
+    });
+    }
+
+   function getSpecialtyList(providerId, locationId){
+    var url = `/api/Specialty`;
+
+    $.ajax
+    ({
+        url : 'https://opflowservice.azurewebsites.net' + url,
+        type : 'GET',
+        dataType : 'json',
+        headers: {
+            "Authorization": "Bearer " + localStorage.access_token
+        },
+        success : function(data) {
+            PopulateSpecialtyDropDown(data);
+        },
+        error: function (xhr, ajaxOptions, thrownError) {
+            var errMsg = '';
+            var textReponse = JSON.parse(xhr.responseText);
+            var textReponseText = textReponse.Message;
+            errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+       
+        }
+    });
+    }
+
    function getRoomList(locationId){
     //alert(locationId);
     //First we have to do another API call to get the patientInfo.
-    alert("getting Room list");
     var url = `/api/Room?locationId=${locationId}`;
     var result;
     $.ajax
@@ -254,14 +310,35 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
         });
     }
 
+    function PopulateSpecialtyDropDown(data) {
+        $('#specialtyName').empty();
+        $('#specialtyName').append($('<option value=""></option'));
+        $.each(data, function (i, item) {
+            $('#specialtyName').append($('<option>', { 
+                value: item.SpecialtyID,
+                text : item.SpecialtyDescription
+            }));
+        });
+    }
+
     function PopulateRoomDropDown(data) {
         $('#roomNumber').empty();
-        alert("hi");
         $('#roomNumber').append($('<option value=""></option'));
         $.each(data, function (i, item) {
             $('#roomNumber').append($('<option>', { 
                 value: item.RoomID,
-                text : item.RoomDescription 
+                text : item.RoomDescription  
+            }));
+        });
+    }
+
+    function PopulateSurgeonDropDown(data) {
+        $('#surgeonName').empty();
+        $('#surgeonName').append($('<option value=""></option'));
+        $.each(data, function (i, item) {
+            $('#surgeonName').append($('<option>', { 
+                value: item.UserID,
+                text : item.LastName  
             }));
         });
     }
