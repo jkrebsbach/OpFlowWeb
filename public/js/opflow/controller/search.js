@@ -27,6 +27,7 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
         //hide endDate until needed
         $('#endDate').hide();
         $('#endDateLabel').hide();
+        $("#surgeonName").prop("disabled", true);
         getRoomList(1);
         getSpecialtyList(1,1);
 
@@ -83,6 +84,7 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
         });
 
         $("#specialtyName").change(function () {
+            $("#surgeonName").prop("disabled", false);
             getSurgeonList($('#specialtyName').val());
         });
 
