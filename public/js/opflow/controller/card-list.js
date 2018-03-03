@@ -24,7 +24,7 @@ define([
         // Asynchronouly load cards from the api
         cards.find(function(data) {
 
-            var context = { cards: data };
+            var context = { cards: data, userSelect: false };
             var compiledListTemplate = hbr.compile(listTemplate);
             $('#cards-list-target').html(compiledListTemplate(context));
 

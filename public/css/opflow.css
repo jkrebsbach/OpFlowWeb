@@ -25,9 +25,11 @@ body { padding-top: 50px; }
 
 .content-app-heading-table-label {
     font-weight: bold;
-    color: white;
 }
 
+.content-app-heading .content-app-heading-table-label {
+    color: white;
+}
 
 
 .app-header-table-container {
@@ -307,4 +309,38 @@ body { padding-top: 50px; }
 
 .simple-panel {
     color: black;
+}
+
+.modal-open {
+    overflow: inherit !important;
+}
+
+.modal-lg {
+    width: 90% !important;
+}
+
+.flow-notes-box {
+    min-height: 100px;
+}
+
+.flow-role-description-column {
+    width: 10%;
+    color: red;
+    text-align: right;
+}
+
+.flow-notes-box-black {
+    border: 1px solid black;
+}
+
+.flow-notes-box-circulator {
+    border: 1px solid blue;
+}
+
+.flow-notes-box-feedback {
+    border: 1px solid black;
+}
+
+.flow-notes-box-anes {
+    border: 1px solid orange;
 }

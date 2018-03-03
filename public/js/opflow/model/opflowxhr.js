@@ -4,7 +4,7 @@ define(['jquery'], function($) {
 
     var authenticationErrorHandler = function(data) {
         alert('An error occurred.');
-        window.location = '/';
+//        window.location = '/';
     };
 
     var ajaxParams = {
@@ -38,8 +38,24 @@ define(['jquery'], function($) {
 
         },
 
-        put: function(apiEndpoint, params, data, successCallback) {
+        put: function(apiEndpoint, params, successCallback) {
+            var xhr = $.ajax({
+                type: 'PUT',
+                url: apiBaseUrl + apiEndpoint,
+                data: params,
+                dataType: 'text',
+                headers: {
+                    "Authorization": "Bearer " + localStorage.access_token
+                }
+            });
 
+            xhr.complete(function(data) {
+                if (data.status == 200 || data.status == 204) {
+                    successCallback(data);
+                } else {
+                    authenticationErrorHandler(data);
+                }
+            });
         },
 
         delete: function(apiEndpoint, params, data, successCallback) {

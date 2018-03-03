@@ -4,10 +4,11 @@
 define([
     'jquery',
     'opflow/model/cards',
+    'opflow/model/bundles',
     'handlebars',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html'
-], function($, cards, hbr, headerTemplate, tabsTemplate) {
+], function($, cards, bundles, hbr, headerTemplate, tabsTemplate) {
 
     /**
      * Initialize the page.
@@ -18,14 +19,34 @@ define([
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
 
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeaderTemplate);
-
         // Get surgery items for this card
         cards.getSurgeryItems(1, function(data) {
             var context = { items: data };
-            var compiledTabsTemplate = hbr.compile(tabsTemplate);
-            $('#tabs-target').html(compiledTabsTemplate(context));
+            var compiledCardTemplate = hbr.compile(tabsTemplate);
+            $('#tabs-target').html(compiledCardTemplate(context));
+        });
+
+        // Get all data for the page header - this requires multiple requests.  Callback fun!
+
+        // Get surgeons associated with the card
+
+
+        cards.get(1, function(cardData) {
+
+            cards.getUsers(1, 1, 1, 1, function(cardUsers) {
+
+               bundles.findBySpecialtyId(4, function(bundles) {
+                   var context = {
+                       cardData: cardData[0],
+                       cardUsers: cardUsers,
+                       bundles: bundles
+                   };
+
+                   // Insert the compiled app-header-template into the DOM.
+                   $('#content-app-heading').html(compiledHeaderTemplate(context));
+
+               });
+            });
         });
     };
 

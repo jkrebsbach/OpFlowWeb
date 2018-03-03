@@ -37,6 +37,10 @@
     <!-- =============== OPFLOW STYLES ===============-->
     <link rel="stylesheet" href="css/opflow.css">
 
+    <!-- =============== JQueryUI STYLES ===============-->
+    <link rel="stylesheet" href="/vendor/jquery-ui/themes/smoothness/jquery-ui.min.css">
+    <link rel="stylesheet" href="/vendor/jquery-ui/themes/smoothness/theme.css">
+
     <!-- =============== VENDOR SCRIPTS ===============-->
 
     <!-- JQUERY-->
@@ -87,8 +91,6 @@
 
     <!--  -----------------------------------------------------------------------------------------------------------    -->
     <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-
 
 
     <nav class="navbar navbar-fixed-top">
@@ -202,210 +204,15 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
             <li><a data-toggle="tab" href="#debrief">Debrief</a></li>
         </ul>
 
-        <div class="tab-content">
+        <div class="tab-content" id="surgery-tab-panels-container">
             <div id="patient" class="tab-pane fade in active">
-                <div class="row">
-                    <div class="col col-6 col-lg-6 pull-left">
-                        <h3>
-                            Patient: JOHN DOE
-                            <a href="#" id="select-patient-link"> <em class="fa fa-search-plus"></em></a>
-                        </h3>
-                    </div>
-                    <div class="col col-6 col-lg-6 pull-right">
-                        <div class="input-group">
-                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                            <div class="input-group-btn">
-                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Risk Factors</div>
-                            <div class="panel-body simple-panel">
-                                <ul>
-                                    <li>Hypertension</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Medications</div>
-                            <div class="panel-body simple-panel">
-                                <ul>
-                                    <li>Prilosec</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Allergies</div>
-                            <div class="panel-body simple-panel">
-                                <ul>
-                                    <li>Negative</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Lab Results</div>
-                            <div class="panel-body simple-panel">
-                                <ul>
-                                    <li>Hip Replacement 01/04/09</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
             </div>
 
 
 
             <div id="card" class="tab-pane fade in">
-                <div class="row">
-                    <div class="col col-6 col-lg-6 pull-left">
-                        <h3>
-                            Card:  	LAPAROSCOPIC COLECTOMY
-                            <a href="#" id="select-card-link"> <em class="fa fa-search-plus"></em></a>
-                        </h3>
-                    </div>
-                    <div class="col col-6 col-lg-6 pull-right">
-                        <div class="input-group">
-                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                            <div class="input-group-btn">
-                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="row">
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Equipment</div>
-                            <div class="panel-body simple-panel">
-                                <table class="app-data-table">
-                                    <thead>
-                                    <tr>
-                                        <th class="cpt-code">CPT Code</th>
-                                        <th class="description">Description</th>
-                                        <th class="quantity text-right">Open</th>
-                                        <th class="hold text-right">Hold</th>
-                                        <th class="cost text-right">Cost</th>
-                                        <th class="average-used text-right">Average Used</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr>
-                                        <td class="bg-info"></td>
-                                        <td>{{this.ItemDescription}}</td>
-                                        <td class="text-right">{{this.QtyOpen}}</td>
-                                        <td class="text-right">{{this.QtyHold}}</td>
-                                        <td class="text-right">{{this.UnitCost}}</td>
-                                        <td class="text-right">2</td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Instrument</div>
-                            <div class="panel-body simple-panel">
-                                <table class="app-data-table">
-                                    <thead>
-                                    <tr>
-                                        <th class="cpt-code">CPT Code</th>
-                                        <th class="description">Description</th>
-                                        <th class="quantity text-right">Open</th>
-                                        <th class="hold text-right">Hold</th>
-                                        <th class="cost text-right">Cost</th>
-                                        <th class="average-used text-right">Average Used</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr>
-                                        <td class="bg-info"></td>
-                                        <td>{{this.ItemDescription}}</td>
-                                        <td class="text-right">{{this.QtyOpen}}</td>
-                                        <td class="text-right">{{this.QtyHold}}</td>
-                                        <td class="text-right">{{this.UnitCost}}</td>
-                                        <td class="text-right">2</td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Medication</div>
-                            <div class="panel-body simple-panel">
-                                <table class="app-data-table">
-                                    <thead>
-                                    <tr>
-                                        <th class="cpt-code">CPT Code</th>
-                                        <th class="description">Description</th>
-                                        <th class="quantity text-right">Open</th>
-                                        <th class="hold text-right">Hold</th>
-                                        <th class="cost text-right">Cost</th>
-                                        <th class="average-used text-right">Average Used</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr>
-                                        <td class="bg-info"></td>
-                                        <td>{{this.ItemDescription}}</td>
-                                        <td class="text-right">{{this.QtyOpen}}</td>
-                                        <td class="text-right">{{this.QtyHold}}</td>
-                                        <td class="text-right">{{this.UnitCost}}</td>
-                                        <td class="text-right">2</td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Supply</div>
-                            <div class="panel-body simple-panel">
-                                <table class="app-data-table">
-                                    <thead>
-                                    <tr>
-                                        <th class="cpt-code">CPT Code</th>
-                                        <th class="description">Description</th>
-                                        <th class="quantity text-right">Open</th>
-                                        <th class="hold text-right">Hold</th>
-                                        <th class="cost text-right">Cost</th>
-                                        <th class="average-used text-right">Average Used</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr>
-                                        <td class="bg-info"></td>
-                                        <td>{{this.ItemDescription}}</td>
-                                        <td class="text-right">{{this.QtyOpen}}</td>
-                                        <td class="text-right">{{this.QtyHold}}</td>
-                                        <td class="text-right">{{this.UnitCost}}</td>
-                                        <td class="text-right">2</td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
 
@@ -414,93 +221,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
 
             <div id="flow" class="tab-pane fade in">
-                <div class="row">
-                    <div class="col col-6 col-lg-6 pull-left">
-                        <h3>
-                            Flow: LAPAROSCOPIC COLECTOMY OR SUPINE
-                            <a href="#" id="select-flow-link"> <em class="fa fa-search-plus"></em></a>
-                        </h3>
-                    </div>
-                    <div class="col col-6 col-lg-6 pull-right">
-                        <div class="input-group">
-                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                            <div class="input-group-btn">
-                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Turnover</div>
-                            <div class="panel-body simple-panel">
-                                <table class="app-data-table simple-table">
-                                    <tbody>
-                                    <tr>
-                                        <td>
-                                            Laterality: Default<br>
-                                            Body: Lithotomy Low, Sheet Draw, Strap Safety, Gel Pad Torso, STRAP NISSEN LEG<br>
-                                            Left Arm: Extended, Armboard
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            #11 Blade<br>
-                                            Verres needle (Almost always wants a syringe w/ water to check placement)<br>
-                                            6" Cotton Tip Applicators Available to...
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            LAPCOLON Card #: M-33960 Proc<br>
-                                            Group: 639<br>
-                                            10 minute warning requested when preepping.
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Induction</div>
-                            <div class="panel-body simple-panel">
-                                <table class="app-data-table">
-                                    <tbody>
-                                    <tr>
-                                        <td>
-                                            Start antibiotics before open
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-6 col-lg-6">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">Medication</div>
-                            <div class="panel-body simple-panel">
-                                <table class="app-data-table">
-                                    <tbody>
-                                    <tr>
-                                        <td>
-                                            <br><br>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col col-6 col-lg-6">
 
-                    </div>
-                </div>
             </div>
 
 
@@ -510,7 +231,9 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     <div class="col col-6 col-lg-6 pull-left">
                         <h3>
                             Room: OR
-                            <a href="#" id="select-room-link"> <em class="fa fa-search-plus"></em></a>
+                            <button type="button" class="btn btn-primary" id="select-room-modal-link">
+                                Select Room
+                            </button>
                         </h3>
                     </div>
                     <div class="col col-6 col-lg-6 pull-right">
@@ -798,11 +521,561 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
 
     <span>&copy; 2018 Operative Flow Technologies</span>
+
 </footer>
+
+
 </div>
+
+
+
+
+
+<!-- Select Card Modal -->
+<div class="modal" id="select-card-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Select Card</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="card-list-app-header-target"></div>
+                </div>
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="card-list-target"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Select Room Modal -->
+<div class="modal" id="select-room-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Select Card</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="room-list-app-header-target"></div>
+                </div>
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="room-list-target"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Select Flow Modal -->
+<div class="modal" id="select-flow-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Select Card</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="flow-list-app-header-target"></div>
+                </div>
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="flow-list-target"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Patient tab template -->
+<script id="patient-template" type="text/x-handlebars-template">
+    <div class="row">
+        <div class="col col-6 col-lg-6 pull-left">
+            <h3>
+                Patient: {{FirstName}} {{LastName}}
+            </h3>
+        </div>
+        <div class="col col-6 col-lg-6 pull-right">
+            <div class="input-group">
+                <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                <div class="input-group-btn">
+                    <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Risk Factors</div>
+                <div class="panel-body simple-panel">
+                    <ul>
+                        {{#each DemoData}}
+                            {{#ifvalue this.DemoType value=2}}
+                                <li>{{this.DemoDescription}}</li>
+                            {{/ifvalue}}
+                        {{/each}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Medications</div>
+                <div class="panel-body simple-panel">
+                    <ul>
+                        {{#each DemoData}}
+                            {{#ifvalue this.DemoType value=3}}
+                                <li>{{this.DemoDescription}}</li>
+                            {{/ifvalue}}
+                        {{/each}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Allergies</div>
+                <div class="panel-body simple-panel">
+                    <ul>
+                        {{#each DemoData}}
+                            {{#ifvalue this.DemoType value=4}}
+                                <li>{{this.DemoDescription}}</li>
+                            {{/ifvalue}}
+                        {{/each}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Lab Results</div>
+                <div class="panel-body simple-panel">
+                    <ul>
+                        {{#each DemoData}}
+                            {{#ifvalue this.DemoType value=5}}
+                                <li>{{this.DemoDescription}}</li>
+                            {{/ifvalue}}
+                        {{/each}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Medical History</div>
+                <div class="panel-body simple-panel">
+                    <ul>
+                        {{#each DemoData}}
+                            {{#ifvalue this.DemoType value=1}}
+                                <li>{{this.DemoDescription}}</li>
+                            {{/ifvalue}}
+                        {{/each}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Past Procedure Result</div>
+                <div class="panel-body simple-panel">
+                    <ul>
+                        {{#each DemoData}}
+                            {{#ifvalue this.DemoType value=6}}
+                                <li>{{this.DemoDescription}}</li>
+                            {{/ifvalue}}
+                        {{/each}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+
+
+
+<!-- Card tab template -->
+<script id="card-template" type="text/x-handlebars-template">
+    <div class="row">
+        <div class="col col-6 col-lg-6 pull-left">
+            <h3>
+                Card:  	LAPAROSCOPIC COLECTOMY.
+                <button type="button" class="btn btn-primary" id="select-card-modal-link">
+                    Select Card
+                </button>
+            </h3>
+        </div>
+        <div class="col col-6 col-lg-6 pull-right">
+            <div class="input-group">
+                <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                <div class="input-group-btn">
+                    <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Equipment</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <thead>
+                        <tr>
+                            <th class="cpt-code">CPT Code</th>
+                            <th class="description">Description</th>
+                            <th class="quantity text-right">Open</th>
+                            <th class="hold text-right">Hold</th>
+                            <th class="cost text-right">Cost</th>
+                            <th class="average-used text-right">Average Used</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.ItemType value="EQUIPMENT"}}
+                                <tr>
+                                    <td class="bg-info"></td>
+                                    <td>{{this.ItemDescription}}</td>
+                                    <td class="text-right">{{this.QtyOpen}}</td>
+                                    <td class="text-right">{{this.QtyHold}}</td>
+                                    <td class="text-right">{{this.UnitCost}}</td>
+                                    <td class="text-right">2</td>
+                                </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Instrument</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <thead>
+                        <tr>
+                            <th class="cpt-code">CPT Code</th>
+                            <th class="description">Description</th>
+                            <th class="quantity text-right">Open</th>
+                            <th class="hold text-right">Hold</th>
+                            <th class="cost text-right">Cost</th>
+                            <th class="average-used text-right">Average Used</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.ItemType value="INSTRUMENT"}}
+                                <tr>
+                                    <td class="bg-info"></td>
+                                    <td>{{this.ItemDescription}}</td>
+                                    <td class="text-right">{{this.QtyOpen}}</td>
+                                    <td class="text-right">{{this.QtyHold}}</td>
+                                    <td class="text-right">{{this.UnitCost}}</td>
+                                    <td class="text-right">2</td>
+                                </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Medication</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <thead>
+                        <tr>
+                            <th class="cpt-code">CPT Code</th>
+                            <th class="description">Description</th>
+                            <th class="quantity text-right">Open</th>
+                            <th class="hold text-right">Hold</th>
+                            <th class="cost text-right">Cost</th>
+                            <th class="average-used text-right">Average Used</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.ItemType value="MEDICATION"}}
+                                <tr>
+                                    <td class="bg-info"></td>
+                                    <td>{{this.ItemDescription}}</td>
+                                    <td class="text-right">{{this.QtyOpen}}</td>
+                                    <td class="text-right">{{this.QtyHold}}</td>
+                                    <td class="text-right">{{this.UnitCost}}</td>
+                                    <td class="text-right">2</td>
+                                </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Supply</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <thead>
+                        <tr>
+                            <th class="cpt-code">CPT Code</th>
+                            <th class="description">Description</th>
+                            <th class="quantity text-right">Open</th>
+                            <th class="hold text-right">Hold</th>
+                            <th class="cost text-right">Cost</th>
+                            <th class="average-used text-right">Average Used</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.ItemType value="SUPPLY"}}
+                                <tr>
+                                    <td class="bg-info"></td>
+                                    <td>{{this.ItemDescription}}</td>
+                                    <td class="text-right">{{this.QtyOpen}}</td>
+                                    <td class="text-right">{{this.QtyHold}}</td>
+                                    <td class="text-right">{{this.UnitCost}}</td>
+                                    <td class="text-right">2</td>
+                                </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+
+
+
+
+<!-- Card tab template -->
+<script id="flow-template" type="text/x-handlebars-template">
+    <div class="row">
+        <div class="col col-6 col-lg-6 pull-left">
+            <h3>
+                Flow: <span class="bg-info">LAPAROSCOPIC COLECTOMY OR SUPINE</span>
+                <button type="button" class="btn btn-primary" id="select-flow-modal-link">
+                    Select Flow
+                </button>
+            </h3>
+        </div>
+        <div class="col col-6 col-lg-6 pull-right">
+            <div class="input-group">
+                <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                <div class="input-group-btn">
+                    <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Turnover</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table simple-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Turnover"}}
+                                <tr>
+                                    <td>{{this.StepInstruction}}</td>
+                                    <td class="flow-role-description-column">{{this.RoleDescription}}</td>
+                                </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Induction</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Induction"}}
+                                <tr>
+                                    <td>{{this.StepInstruction}}</td>
+                                    <td class="flow-role-description-column">{{this.RoleDescription}}</td>
+                                </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Timeout</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Timeout"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Medication</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Medication"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Open</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Open"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Critical Portion</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Critical Portion"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Close</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Close"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col col-6 col-lg-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">Debrief</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <tbody>
+                        {{#each items}}
+                            {{#ifvalue this.StepDescription value="Debrief"}}
+                            <tr>
+                                <td>{{this.StepInstruction}}</td>
+                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
+                            </tr>
+                            {{/ifvalue}}
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+
 
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
+
+
+
+
+
 </body>
 
 </html>

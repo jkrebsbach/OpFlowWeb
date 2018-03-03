@@ -1,29 +1,239 @@
 /**
- * /card-list.html page.
+ * /search.html page.
  */
-define([
-    'jquery',
-    'handlebars',
-    'text!opflow/view/search/app-content-header.html',
-    'text!opflow/view/search/list.html'
-], function($, hbr, headerTeamplate, listTemplate) {
-
+define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/app-content-header.html', 'text!opflow/view/search/list.html' ], function($, hbr, cards, template, listTemplate) {
     /**
      * Initialize the page.
      * @return void
      */
     var init = function() {
 
-        // Load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(headerTeamplate);
+        //These fields are now dragged in from access_token
+        // var providerId = 1;
+        // var locationId = 1;
+        var searchOption = ""; //This will be used to flag whichever search needs to be done
+
+       
+
+        // Asynchronously load and compile the content-app-header template for this page.
+        var compiledHeader = hbr.compile(template);
+        var compiledListTemplate = hbr.compile(listTemplate);
 
         // Insert the compiled app-header-template into the DOM.
         $('#content-app-heading').html(compiledHeader);
-
-        var compiledListTemplate = hbr.compile(listTemplate);
         $('#search-list-target').html(compiledListTemplate);
 
+        //hide endDate until needed
+        $('#endDate').hide();
+        $('#endDateLabel').hide();
+
+        $('#caseNumber').focusin(function (){
+            searchOption = "searchUsingCaseNumber";
+            $("#roomNumber").prop("disabled", true);
+            $("#surgeonName").prop("disabled", true);
+            $("#startDate").prop('disabled', true);
+            $("#endDate").prop('disabled', true);
+            $('#endDate').hide();
+            $('#endDateLabel').hide();
+        });
+
+        //if they click away, see if they emptied the caseNumber field, if they have, reenable everything
+        $('#caseNumber').focusout(function (){
+            if($("#caseNumber").val() == ''){
+                searchOption = "";
+                $("#roomNumber").prop("disabled", false);
+                $("#surgeonName").prop("disabled", false);
+                $("#startDate").prop('disabled', false);
+                $("#endDate").prop('disabled', false);
+            }
+
+        });
+
+        $('#roomNumber').focusin(function (){
+            searchOption = "searchUsingRoomNumber";
+            $('#endDate').show();
+            $('#endDateLabel').show();
+            $("#caseNumber").prop("disabled", true);
+            $("#surgeonName").prop("disabled", true);
+            var now = new Date();
+            var day = ("0" + now.getDate()).slice(-2);
+            var month = ("0" + (now.getMonth() + 1)).slice(-2);
+            var today = now.getFullYear()+"-"+(month)+"-"+(day) ;
+
+            $('#startDate').val(today);
+            $('#endDate').val(today);
+        });
+
+        $('#roomNumber').focusout(function (){
+            //if RoomNumber is set to blank (or first element), reenable
+            if($("select[id='roomNumber']")[0].selectedIndex == 0){
+                searchOption = "";
+                $("#caseNumber").prop("disabled", false);
+                $("#surgeonName").prop("disabled", false);
+                $("input[id='startDate']").val("");
+                $("input[id='endDate']").val("");
+            }
+        });
+
+        $('#searchButton').click(function() {
+            //console.log(caseNumber);
+            //alert(searchOption);
+            if(searchOption == "searchUsingCaseNumber"){
+                var caseNumber = $('#caseNumber').val();
+                searchCaseNumberAPIcall(caseNumber);
+            }
+            else if(searchOption == "searchUsingRoomNumber"){
+                var startDateParm = $('#startDate').val();
+                var endDateParm = $('#endDate').val();
+                searchRoomNumberAPIcall(1, startDateParm, endDateParm);
+            }
+            else if(searchOption == "searchUsingSurgeonName"){
+                var startDateParm = $('#startDate').val();
+                var endDateParm = $('#endDate').val();
+                searchSurgeonNameAPIcall(1, startDateParm, endDateParm);
+            }
+            else{
+                alert("Please Enter a Case Number, Room Number or Surgeon");
+            }
+        });
+
+        $('#surgeonName').focusin(function (){
+            searchOption = "searchUsingSurgeonName";
+            $('#endDate').show();
+            $('#endDateLabel').show();
+            $("#caseNumber").prop("disabled", true);
+            $("#roomNumber").prop("disabled", true);
+            var now = new Date();
+            var day = ("0" + now.getDate()).slice(-2);
+            var month = ("0" + (now.getMonth() + 1)).slice(-2);
+            var today = now.getFullYear()+"-"+(month)+"-"+(day) ;
+
+            $('#startDate').val(today);
+            $('#endDate').val(today);
+        
+        });
+
+        $('#surgeonName').focusout(function (){
+            //if surgeonName is set to blank (or first element), reenable
+            if($("select[id='surgeonName']")[0].selectedIndex == 0){
+                searchOption = "";
+                $("#caseNumber").prop("disabled", false);
+                $("#roomNumber").prop("disabled", false);
+                $("input[id='startDate']").val("");
+                $("input[id='endDate']").val("");
+            }
+        });
+
+        $('#select-all').click(function(event) {   
+            if(this.checked) {
+                // Iterate each checkbox
+                $(':checkbox').each(function() {
+                    this.checked = true;                        
+                });
+            }
+            else { // Iterate each checkbox 
+                $(":checkbox").each(function() { 
+                    this.checked = false; 
+                }); 
+            }
+        });
+
     };
+
+    function searchCaseNumberAPIcall(caseNumber){
+        var url = `/api/Surgery/searchCaseNbr?caseNbr=${caseNumber}`;
+    
+        $.ajax
+        ({
+            url : 'https://opflowservice.azurewebsites.net' + url,
+            type : 'GET',
+            dataType : 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success : function(data) {
+                console.log(data);
+                PopulateListFromAPI(data);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                var errMsg = '';
+                var textReponse = JSON.parse(xhr.responseText);
+                var textReponseText = textReponse.Message;
+                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+           
+            }
+        });
+    }
+
+
+    function searchRoomNumberAPIcall(roomId, startDate, endDate){
+        var url = `/api/Surgery/searchRoomCases?roomId=${roomId}&begDate=${startDate}&endDate=${endDate}`;
+    
+        $.ajax
+        ({
+            url : 'https://opflowservice.azurewebsites.net' + url,
+            type : 'GET',
+            dataType : 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success : function(data) {
+                console.log(data);
+                PopulateListFromAPI(data);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                var errMsg = '';
+                var textReponse = JSON.parse(xhr.responseText);
+                var textReponseText = textReponse.Message;
+                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+           
+            }
+        });
+    }
+
+    function searchSurgeonNameAPIcall(surgeonUser, startDate, endDate){
+        var url = `/api/Surgery/searchSurgeonCases?surgeonUserId=${surgeonUser}&begDate=${startDate}&endDate=${endDate}`;
+    
+        $.ajax
+        ({
+            url : 'https://opflowservice.azurewebsites.net' + url,
+            type : 'GET',
+            dataType : 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success : function(data) {
+                PopulateListFromAPI(data);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                var errMsg = '';
+                var textReponse = JSON.parse(xhr.responseText);
+                var textReponseText = textReponse.Message;
+                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+           
+            }
+        });
+    }
+
+    function PopulateListFromAPI(data) {
+        $("#listBody td").remove();
+        $.each(data, function (i, item) {
+            var cardId = new Option(item.CardID).innerHTML;
+            var caseSurgeonName = new Option(item.RoleID1Name).innerHTML;
+            var bundle = new Option(item.BundleDescription).innerHTML;
+            var patientName = new Option(item.RoleID2Name).innerHTML;
+            var dateOfCard = new Option(item.ScheduleDate).innerHTML;
+            var timeOfCard = new Option(item.ScheduleTime).innerHTML;
+            var roomDesc = new Option(item.RoomDescription).innerHTML;
+            var teamPA = new Option(item.RoleID5Name).innerHTML;
+            var teamCRNA = new Option(item.RoleID4Name).innerHTML;
+            var teamREP = new Option(item.RoleID7Name).innerHTML;
+
+            $('#listBody').append($('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + cardId + '</div><div class="col col-1 col-lg-1">' + caseSurgeonName + '</div><div class="col col-1 col-lg-1">' + bundle + '</div><div class="col col-1 col-lg-1">' + patientName + '</div><div class="col col-2 col-lg-2">' + dateOfCard + ' ' + timeOfCard + '</div><div class="col col-2 col-lg-2">' + roomDesc + '</div><div class="col col-1 col-lg-1">PA:' + teamPA + ',\nCRNA:' + teamCRNA + ',\nREP:' + teamREP + '</div><div class="col col-2 col-lg-2"><label class="switch switch-sm"><input checked="" type="checkbox" name="checkbox-' + i + '" id="checkbox-' + i + '"><span></span></label></div></div></td></tr>'));
+    
+        });
+    }
+
 
     // Initialize the page.
     init();

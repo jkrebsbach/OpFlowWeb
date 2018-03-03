@@ -1,0 +1,114 @@
+define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
+
+    // Private members
+    function surgery() {
+        return {
+        };
+    }
+
+    // Public API
+    return {
+
+        /**
+         * Returns an empty Surgery object.
+         * @return Card
+         */
+        new: function() {
+            return surgery();
+        },
+
+        /**
+         * Passes an array of Surgery objects to the success callback.
+         * @param function successCallback
+         */
+        find: function(successCallback) {
+
+        },
+
+        /**
+         * Passes the Surgery object having the specified id to the success callback.
+         * @param id
+         * @param function successCallback
+         */
+        get: function(id, successCallback) {
+            opflowXhr.get(
+                '/api/Surgery/case',
+                {
+                    caseId: id,
+                    providerId: 1,
+                    locationId: 1
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Saves the provided surgery object.  If id is provided, updates; otherwise creates new.
+         * @param cardObject
+         * @param function successCallback
+         */
+        save: function(cardObject, successCallback) {
+
+        },
+
+        /**
+         * Deletes the surgery having the specified id and calls the success callback.
+         * @param id
+         * @param function successCallback
+         */
+        delete: function(id, successCallback) {
+
+        },
+
+        /**
+         * Assign a card to this surgery.
+         * @param surgeryId
+         * @param cardId
+         * @param successCallback
+         */
+        assignCard: function(surgeryId, cardId, successCallback)
+        {
+            opflowXhr.put(
+                '/api/Surgery/' + surgeryId,
+                {
+                    cardId: cardId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Assign a flow to this surgery.
+         * @param surgeryId
+         * @param flowId
+         * @param successCallback
+         */
+        assignFlow: function(surgeryId, flowId, successCallback)
+        {
+            opflowXhr.put(
+                '/api/Surgery/' + surgeryId,
+                {
+                    flowId: flowId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Assign a room to this surgery.
+         * @param surgeryId
+         * @param roomId
+         * @param successCallback
+         */
+        assignRoom: function(surgeryId, roomId, successCallback)
+        {
+            opflowXhr.put(
+                '/api/Surgery/' + surgeryId,
+                {
+                    roomId: roomId
+                },
+                successCallback
+            );
+        }
+    };
+});
