@@ -18,16 +18,18 @@
                 </td>
             </tr>
             <tr>
-                <td class="content-app-heading-table-label bg-info">Bundle</td>
-                <td class="bg-info">
+                <td class="content-app-heading-table-label">Bundle</td>
+                <td>
                     <select>
-                        <option value="1">COLECTOMY</option>
+                        {{#each bundles}}
+                            <option value=""{{this.BundleID}}">{{this.BundleDescription}}</option>
+                        {{/each}}
                     </select>
                 </td>
-                <td class="content-app-heading-table-label bg-info">Owner</td>
-                <td class="bg-info">YP</td>
-                <td class="content-app-heading-table-label bg-info">Location</td>
-                <td class="bg-info">REX</td>
+                <td class="content-app-heading-table-label">Owner</td>
+                <td>{{cardData.OwnerLastName}}</td>
+                <td class="content-app-heading-table-label">Location</td>
+                <td>{{cardData.LocationName}}</td>
                 <td class="content-app-heading-table-label">Surgeon Default</td>
                 <td>
                     <label class="switch switch-sm">
@@ -102,21 +104,21 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr>
-                    <td>Knowles</td>
-                    <td>Primary</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td>Wood</td>
-                    <td>2</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td>Rowe</td>
-                    <td>3</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
+                    <tr>
+                        <td>{{cardData.OwnerLastName}}</td>
+                        <td>Primary</td>
+                        <td class="remove-sign"><em class="icon-close"></em></td>
+                    </tr>
+                    <tr>
+                        <td>{{cardData.SecondSurgeonLastName}}</td>
+                        <td>2</td>
+                        <td class="remove-sign"><em class="icon-close"></em></td>
+                    </tr>
+                    <tr>
+                        <td>{{cardData.ThirdSurgeonLastName}}</td>
+                        <td>3</td>
+                        <td class="remove-sign"><em class="icon-close"></em></td>
+                    </tr>
                 </tbody>
             </table>
         </div>

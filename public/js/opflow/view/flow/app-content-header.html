@@ -4,11 +4,11 @@
             <tbody>
             <tr>
                 <td class="content-app-heading-table-label">Flow Name</td>
-                <td>LAPAROSCOPIC COLECTOMY OR SUPINE</td>
+                <td>{{FlowDescription}}</td>
                 <td class="content-app-heading-table-label">Flow Number</td>
-                <td>1</td>
+                <td>{{FlowID}}</td>
                 <td class="content-app-heading-table-label">Used</td>
-                <td>32</td>
+                <td>{{TimesUsed}}</td>
                 <td class="content-app-heading-table-label">Default</td>
                 <td>
                     <label class="switch switch-sm">
@@ -21,13 +21,15 @@
                 <td class="content-app-heading-table-label">Bundle</td>
                 <td>
                     <select>
-                        <option value="1">COLECTOMY</option>
+                        {{#each bundles}}
+                            <option value=""{{this.BundleID}}">{{this.BundleDescription}}</option>
+                        {{/each}}
                     </select>
                 </td>
                 <td class="content-app-heading-table-label">Owner</td>
-                <td>YP</td>
+                <td>{{OwnerLastName}}</td>
                 <td class="content-app-heading-table-label">Card Number</td>
-                <td>1</td>
+                <td>{{CardID}}</td>
                 <td class="content-app-heading-table-label"></td>
                 </td>
             </tr>
