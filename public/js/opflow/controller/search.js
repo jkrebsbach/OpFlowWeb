@@ -103,7 +103,7 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
             else if(searchOption == "searchUsingSurgeonName"){
                 var startDateParm = $('#startDate').val();
                 var endDateParm = $('#endDate').val();
-                APIcall(null,null,$('#surgeonName').val(), startDateParm, endDateParm);
+                APIcall(null,$('#surgeonName').val(),null, startDateParm, endDateParm);
             }
             
         });
@@ -153,6 +153,9 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
 
     function APIcall(caseNumber, surgeonUser, roomId, startDate, endDate){ //Toss in all parameters and only grab the necessary ones
         //URL for searchCaseNumberAPIcall(caseNumber){
+        alert(surgeonUser);
+        alert(startDate);
+        alert(endDate);
         if(searchOption == "searchUsingCaseNumber"){
             var url = `/api/Surgery/searchCases?caseNbr=${caseNumber}`;
         }
