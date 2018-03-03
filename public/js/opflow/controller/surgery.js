@@ -2,7 +2,6 @@
  * /surgery.html page.
  */
 define([
-    'bootstrap',
     'jquery',
     'handlebars',
     'text!opflow/view/surgery/app-content-header.html',
@@ -18,7 +17,6 @@ define([
     'opflow/model/surgery',
     'opflow/model/patient'
 ], function(
-    bs,
     $,
     hbr,
     headerTemplate,
@@ -184,7 +182,6 @@ define([
         // TODO: Replace hard-coded surgeryId value with actual caseId
         surgery.assignCard(1, cardId, function(data) {
             window.location.reload();
-
         });
     };
 
@@ -201,11 +198,11 @@ define([
 
     /**
      * Assigns a flow to this surgery.
-     * @param rommId
+     * @param roomId
      */
-    var assignRoomToSurgery = function(rommId) {
+    var assignRoomToSurgery = function(roomId) {
         // TODO: Replace hard-coded surgeryId value with actual caseId
-        surgery.assignRoom(1, rommId, function(data) {
+        surgery.assignRoom(1, roomId, function(data) {
             console.log('assign room');
             window.location.reload();
         });
