@@ -6,12 +6,13 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
      * Initialize the page.
      * @return void
      */
+    var searchOption = ""; //This will be used to flag whichever search needs to be done
     var init = function() {
 
         //These fields are now dragged in from access_token
         // var providerId = 1;
         // var locationId = 1;
-        var searchOption = ""; //This will be used to flag whichever search needs to be done
+        
 
        
 
@@ -26,11 +27,15 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
         //hide endDate until needed
         $('#endDate').hide();
         $('#endDateLabel').hide();
+        $("#surgeonName").prop("disabled", true);
+        getRoomList(1);
+        getSpecialtyList(1,1);
 
         $('#caseNumber').focusin(function (){
             searchOption = "searchUsingCaseNumber";
             $("#roomNumber").prop("disabled", true);
             $("#surgeonName").prop("disabled", true);
+            $("#specialtyName").prop("disabled", true);
             $("#startDate").prop('disabled', true);
             $("#endDate").prop('disabled', true);
             $('#endDate').hide();
@@ -43,6 +48,7 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
                 searchOption = "";
                 $("#roomNumber").prop("disabled", false);
                 $("#surgeonName").prop("disabled", false);
+                $("#specialtyName").prop("disabled", false);
                 $("#startDate").prop('disabled', false);
                 $("#endDate").prop('disabled', false);
             }
@@ -55,6 +61,7 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
             $('#endDateLabel').show();
             $("#caseNumber").prop("disabled", true);
             $("#surgeonName").prop("disabled", true);
+            $("#specialtyName").prop("disabled", true);
             var now = new Date();
             var day = ("0" + now.getDate()).slice(-2);
             var month = ("0" + (now.getMonth() + 1)).slice(-2);
@@ -70,9 +77,15 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
                 searchOption = "";
                 $("#caseNumber").prop("disabled", false);
                 $("#surgeonName").prop("disabled", false);
+                $("#specialtyName").prop("disabled", false);
                 $("input[id='startDate']").val("");
                 $("input[id='endDate']").val("");
             }
+        });
+
+        $("#specialtyName").change(function () {
+            $("#surgeonName").prop("disabled", false);
+            getSurgeonList($('#specialtyName').val());
         });
 
         $('#searchButton').click(function() {
@@ -80,21 +93,19 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
             //alert(searchOption);
             if(searchOption == "searchUsingCaseNumber"){
                 var caseNumber = $('#caseNumber').val();
-                searchCaseNumberAPIcall(caseNumber);
+                APIcall(caseNumber , null, null, null, null);
             }
             else if(searchOption == "searchUsingRoomNumber"){
                 var startDateParm = $('#startDate').val();
                 var endDateParm = $('#endDate').val();
-                searchRoomNumberAPIcall(1, startDateParm, endDateParm);
+                APIcall(null, null, $('#roomNumber').val(), startDateParm, endDateParm);
             }
             else if(searchOption == "searchUsingSurgeonName"){
                 var startDateParm = $('#startDate').val();
                 var endDateParm = $('#endDate').val();
-                searchSurgeonNameAPIcall(1, startDateParm, endDateParm);
+                APIcall(null,$('#surgeonName').val(),null, startDateParm, endDateParm);
             }
-            else{
-                alert("Please Enter a Case Number, Room Number or Surgeon");
-            }
+            
         });
 
         $('#surgeonName').focusin(function (){
@@ -140,59 +151,26 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
 
     };
 
-    function searchCaseNumberAPIcall(caseNumber){
-        var url = `/api/Surgery/searchCaseNbr?caseNbr=${caseNumber}`;
-    
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                console.log(data);
-                PopulateListFromAPI(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
-            }
-        });
-    }
+    function APIcall(caseNumber, surgeonUser, roomId, startDate, endDate){ //Toss in all parameters and only grab the necessary ones
+        //URL for searchCaseNumberAPIcall(caseNumber){
+        alert(surgeonUser);
+        alert(startDate);
+        alert(endDate);
+        if(searchOption == "searchUsingCaseNumber"){
+            var url = `/api/Surgery/searchCases?caseNbr=${caseNumber}`;
+        }
+        //URL for searchRoomNumberAPIcall(roomId, startDate, endDate){
+        else if(searchOption == "searchUsingRoomNumber"){
+            var url = `/api/Surgery/searchCases?roomId=${roomId}&begDate=${startDate}&endDate=${endDate}`;
+        }
+        //URL for searchSurgeonNameAPIcall(surgeonUser, startDate, endDate){
+        else if(searchOption == "searchUsingSurgeonName"){
+            var url = `/api/Surgery/searchCases?surgeonUserId=${surgeonUser}&begDate=${startDate}&endDate=${endDate}`;
+        }
+        else{
+            alert("Please Enter a Case Number, Room Number or Surgeon");
+        }
 
-
-    function searchRoomNumberAPIcall(roomId, startDate, endDate){
-        var url = `/api/Surgery/searchRoomCases?roomId=${roomId}&begDate=${startDate}&endDate=${endDate}`;
-    
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                console.log(data);
-                PopulateListFromAPI(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
-            }
-        });
-    }
-
-    function searchSurgeonNameAPIcall(surgeonUser, startDate, endDate){
-        var url = `/api/Surgery/searchSurgeonCases?surgeonUserId=${surgeonUser}&begDate=${startDate}&endDate=${endDate}`;
     
         $.ajax
         ({
@@ -214,6 +192,109 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
             }
         });
     }
+
+
+    function getRoomList(locationId){
+        //alert(locationId);
+        //First we have to do another API call to get the patientInfo.
+        var url = `/api/Room?locationId=${locationId}`;
+        var result;
+        $.ajax
+        ({
+            url : 'https://opflowservice.azurewebsites.net' + url,
+            type : 'GET',
+            dataType : 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success : function(data) {
+                PopulateRoomDropDown(data);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                var errMsg = '';
+                var textReponse = JSON.parse(xhr.responseText);
+                var textReponseText = textReponse.Message;
+                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+           
+            }
+        });
+   }
+
+   function getSurgeonList(specialtyId){
+    var url = `/api/Surgeon?specialtyId=${specialtyId}`;
+
+    $.ajax
+    ({
+        url : 'https://opflowservice.azurewebsites.net' + url,
+        type : 'GET',
+        dataType : 'json',
+        headers: {
+            "Authorization": "Bearer " + localStorage.access_token
+        },
+        success : function(data) {
+            console.log(data);
+            PopulateSurgeonDropDown(data);
+           
+        },
+        error: function (xhr, ajaxOptions, thrownError) {
+            var errMsg = '';
+            var textReponse = JSON.parse(xhr.responseText);
+            var textReponseText = textReponse.Message;
+            errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+       
+        }
+    });
+    }
+
+   function getSpecialtyList(providerId, locationId){
+    var url = `/api/Specialty`;
+
+    $.ajax
+    ({
+        url : 'https://opflowservice.azurewebsites.net' + url,
+        type : 'GET',
+        dataType : 'json',
+        headers: {
+            "Authorization": "Bearer " + localStorage.access_token
+        },
+        success : function(data) {
+            PopulateSpecialtyDropDown(data);
+        },
+        error: function (xhr, ajaxOptions, thrownError) {
+            var errMsg = '';
+            var textReponse = JSON.parse(xhr.responseText);
+            var textReponseText = textReponse.Message;
+            errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+       
+        }
+    });
+    }
+
+   function getRoomList(locationId){
+    //alert(locationId);
+    //First we have to do another API call to get the patientInfo.
+    var url = `/api/Room?locationId=${locationId}`;
+    var result;
+    $.ajax
+    ({
+        url : 'https://opflowservice.azurewebsites.net' + url,
+        type : 'GET',
+        dataType : 'json',
+        headers: {
+            "Authorization": "Bearer " + localStorage.access_token
+        },
+        success : function(data) {
+            PopulateRoomDropDown(data);
+        },
+        error: function (xhr, ajaxOptions, thrownError) {
+            var errMsg = '';
+            var textReponse = JSON.parse(xhr.responseText);
+            var textReponseText = textReponse.Message;
+            errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+       
+        }
+    });
+}
 
     function PopulateListFromAPI(data) {
         $("#listBody td").remove();
@@ -231,6 +312,39 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
 
             $('#listBody').append($('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + cardId + '</div><div class="col col-1 col-lg-1">' + caseSurgeonName + '</div><div class="col col-1 col-lg-1">' + bundle + '</div><div class="col col-1 col-lg-1">' + patientName + '</div><div class="col col-2 col-lg-2">' + dateOfCard + ' ' + timeOfCard + '</div><div class="col col-2 col-lg-2">' + roomDesc + '</div><div class="col col-1 col-lg-1">PA:' + teamPA + ',\nCRNA:' + teamCRNA + ',\nREP:' + teamREP + '</div><div class="col col-2 col-lg-2"><label class="switch switch-sm"><input checked="" type="checkbox" name="checkbox-' + i + '" id="checkbox-' + i + '"><span></span></label></div></div></td></tr>'));
     
+        });
+    }
+
+    function PopulateSpecialtyDropDown(data) {
+        $('#specialtyName').empty();
+        $('#specialtyName').append($('<option value=""></option'));
+        $.each(data, function (i, item) {
+            $('#specialtyName').append($('<option>', { 
+                value: item.SpecialtyID,
+                text : item.SpecialtyDescription
+            }));
+        });
+    }
+
+    function PopulateRoomDropDown(data) {
+        $('#roomNumber').empty();
+        $('#roomNumber').append($('<option value=""></option'));
+        $.each(data, function (i, item) {
+            $('#roomNumber').append($('<option>', { 
+                value: item.RoomID,
+                text : item.RoomDescription  
+            }));
+        });
+    }
+
+    function PopulateSurgeonDropDown(data) {
+        $('#surgeonName').empty();
+        $('#surgeonName').append($('<option value=""></option'));
+        $.each(data, function (i, item) {
+            $('#surgeonName').append($('<option>', { 
+                value: item.UserID,
+                text : item.LastName  
+            }));
         });
     }
 

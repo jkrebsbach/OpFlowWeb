@@ -463,8 +463,14 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var dateParm = scheduleDate.getFullYear() + '-' + (scheduleDate.getMonth()+1) + '-' + scheduleDate.getDate() + 'T00:00:00';
         
         //alert(dateParm);
+        if($('#' + 'roomChecked').is(":checked")){
+            var url = `/api/Surgery/RoomSchedule?roomId=${userId}&providerId=${providerId}&locationId=${locationId}&scheduleDate=${dateParm}`;
+        }
+        else{
+            var url = `/api/Surgery/cases?userId=${userId}&providerId=${providerId}&locationId=${locationId}&scheduleDate=${dateParm}`;
+        }
 
-        var url = `/api/Surgery/cases?userId=${userId}&providerId=${providerId}&locationId=${locationId}&scheduleDate=${dateParm}`;
+        
     
         $.ajax
         ({
