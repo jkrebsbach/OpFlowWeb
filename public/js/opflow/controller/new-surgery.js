@@ -112,9 +112,7 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
 
 
     function CardFlowRoomAPIcall(bundleId){
-        //COME BACK TO THIS
-        var url = `/api/card/bundledefault?bundleId=1`; //THIS API SEEMS STRANGE, BUT WE'RE GOOD FOR NOW
-        //var url = `/api/card/bundledefault?bundleId=${bundleId}`; 
+        var url = `/api/card/bundledefault?bundleId=${bundleId}`;
     
         $.ajax
         ({
@@ -125,12 +123,9 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
                 "Authorization": "Bearer " + localStorage.access_token
             },
             success : function(data) {
-                //PopulateDefaultCardFlowRoom(data);
-                //console.log(data["CardID"]);
-                $('#defaultCard').val(data[$('#Bundle').val()].CardID);
-                $('#defaultFlow').val(data[$('#Bundle').val()].TemplateFlowID);
-                $('#defaultRoom').val(data[$('#Bundle').val()].TemplateRoomID);
-                console.log(data);
+                $('#defaultCard').val(data.CardID);
+                $('#defaultFlow').val(data.TemplateFlowID);
+                $('#defaultRoom').val(data.TemplateRoomID);
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 var errMsg = '';
@@ -217,14 +212,15 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
                 });
                 //Grab the bundle value, and call DefaultCardFlowRoom
                 this.bundleId = $('#Bundle').val();
+                alert(this.bundleId);
                 CardFlowRoomAPIcall(this.bundleId);
                 break;
 
             case 'loadDefaultCardFlowRoomFromCPT':
                 //Grab the Specialty ID to figure out which Array is needed (Do we need to do this?)
-                $('#defaultCard').val(data[$('#Specialty').val()-1].CardID);
-                $('#defaultFlow').val(data[$('#Specialty').val()-1].TemplateFlowID);
-                $('#defaultRoom').val(data[$('#Specialty').val()-1].TemplateRoomID);
+                $('#defaultCard').val(data.CardID);
+                $('#defaultFlow').val(data.TemplateFlowID);
+                $('#defaultRoom').val(data.TemplateRoomID);
                 console.log(data);
                 break;
             default:
@@ -245,6 +241,7 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
             },
             dataType: 'json'
         })
+        
 
         /**
          * .success should return PatientID. We will store this to use momentarily
