@@ -22,26 +22,20 @@ define([
         // Load initial data on page load
         // TODO: Replace hard-coded parameters with actual data
         flows.getInstructions(flowId, 1, 1,  function(instructions) {
-
-//            flows.getNotifications(flowId, 1, 1, 1, function(notifications) {
-                // console.log(notifications);
-
-//                flows.getFeedback(flowId, 1, 1, 1, function(feedbacks) {
-                    // console.log(feedbacks);
-
-                flows.getContent(flowId, 1, 1, 1, function(contents) {
-                    var flowTemplate = hbr.compile($('#flow-template').html());
-                    var context = {
-                        items: instructions,
-                        contents: contents
-                    };
-                    $('#flow-target').html(flowTemplate(context));
+            flows.getNotifications(flowId, 1, 1, 1, function(notifications) {
+                flows.getFeedback(flowId, 1, 1, 1, function(feedbacks) {
+                    flows.getContent(flowId, 1, 1, 1, function(contents) {
+                        var flowTemplate = hbr.compile($('#flow-template').html());
+                        var context = {
+                            items: instructions,
+                            contents: contents,
+                            notifications: notifications,
+                            feedbacks: feedbacks
+                        };
+                        $('#flow-target').html(flowTemplate(context));
+                    });
                 });
-
-
-//                });
-
-//            });
+            });
         });
 
         // Populate page header
@@ -52,6 +46,7 @@ define([
 
                 procedures.findBySpecialtyId(4, function(procedures) {
                     data.procedures = procedures;
+                    console.log(data.procedures);
                     // Asynchronously load, compile, and display the content-app-header template for this page.
                     var compiledHeader = hbr.compile(template);
                     $('#content-app-heading').html(compiledHeader(data));

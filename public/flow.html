@@ -334,11 +334,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">
-                                    <span class="bg-info">Not mapped to API</span>
-                                </td>
-                            </tr>
+                                {{#each feedbacks}}
+                                    <tr>
+                                        <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                    </tr>
+                                {{/each}}
                             </tbody>
                         </table>
                     </div>
@@ -388,12 +388,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">
-                                    <span class="bg-info">Not mapped to API</span>
-                                </td>
-
-                            </tr>
+                                {{#each feedbacks}}
+                                    <tr>
+                                        <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                    </tr>
+                                {{/each}}
                             </tbody>
                         </table>
                     </div>
@@ -449,12 +448,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">
-                                    <span class="bg-info">Not mapped to API</span>
-                                </td>
-
-                            </tr>
+                                {{#each feedbacks}}
+                                    <tr>
+                                        <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                    </tr>
+                                {{/each}}
                             </tbody>
                         </table>
                     </div>
@@ -503,15 +501,17 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         <table class="app-data-table">
                             <thead>
                             <tr>
-                                <th class="bg-info"><em class="icon-plus"></em> <em class="icon-close"></em> <span class="app-data-table-header">Messages: Begin</span></th>
+                                <th><em class="icon-plus"></em> <em class="icon-close"></em> <span class="app-data-table-header">Messages: Begin</span></th>
                             </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">
-                                    <span class="bg-info">Not mapped to API</span>
-                                </td>
-                            </tr>
+                                {{#each notifications}}
+                                    {{#ifvalue this.NotificationType value=1}}
+                                        <tr>
+                                            <td class="flow-notes-box flow-notes-box-black">{{this.FlowMessage}}</td>
+                                        </tr>
+                                    {{/ifvalue}}
+                                {{/each}}
                             </tbody>
                         </table>
                     </div>
@@ -519,15 +519,17 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         <table class="app-data-table">
                             <thead>
                             <tr>
-                                <th class="bg-info"><em class="icon-plus"></em> <em class="icon-close"></em> <span class="app-data-table-header">Messages: End</span></th>
+                                <th><em class="icon-plus"></em> <em class="icon-close"></em> <span class="app-data-table-header">Messages: End</span></th>
                             </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td>
-                                    <span class="bg-info">Not mapped to API</span>
-                                </td>
-                            </tr>
+                            {{#each notifications}}
+                                {{#ifvalue this.NotificationType value=2}}
+                                    <tr>
+                                        <td class="flow-notes-box flow-notes-box-black">{{this.FlowMessage}}</td>
+                                    </tr>
+                                {{/ifvalue}}
+                            {{/each}}
                             </tbody>
                         </table>
                     </div>
@@ -581,11 +583,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -635,12 +637,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -696,12 +697,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -826,11 +826,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -880,12 +880,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -941,12 +940,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -1073,11 +1071,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -1127,12 +1125,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -1188,12 +1185,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -1317,11 +1313,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -1371,12 +1367,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -1432,12 +1427,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -1562,11 +1556,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -1616,12 +1610,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -1677,12 +1670,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">
-                            <span class="bg-info">Not mapped to API</span>
-                        </td>
-
-                    </tr>
+                        {{#each feedbacks}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
