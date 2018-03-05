@@ -18,10 +18,11 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
 
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeader = hbr.compile(template);
+        var context = { opflow: OpFlow };
         var compiledListTemplate = hbr.compile(listTemplate);
 
         // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader);
+        $('#content-app-heading').html(compiledHeader(context));
         $('#search-list-target').html(compiledListTemplate);
 
         //hide endDate until needed

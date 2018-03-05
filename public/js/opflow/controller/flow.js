@@ -46,7 +46,7 @@ define([
 
                 procedures.findBySpecialtyId(4, function(procedures) {
                     data.procedures = procedures;
-                    console.log(data.procedures);
+                    data.opflow = OpFlow;
                     // Asynchronously load, compile, and display the content-app-header template for this page.
                     var compiledHeader = hbr.compile(template);
                     $('#content-app-heading').html(compiledHeader(data));

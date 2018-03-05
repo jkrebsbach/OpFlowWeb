@@ -1,3 +1,17 @@
+OpFlow.ApiBaseUrl = 'https://opflowservice.azurewebsites.net';
+
+OpFlow.AuthorizedUser = {
+    UserID: null,
+    RoleID: null,
+    ProviderID: null,
+    LocationID: null,
+    Initials: '',
+    FirstName: '',
+    LastName: '',
+    Email: '',
+    Title: ''
+};
+
 // Configure require.js
 requirejs.config({
     baseUrl: 'js',
@@ -37,6 +51,21 @@ requirejs(['jquery', 'handlebars', 'bootstrap'], function($, hbr, bs) {
             e.preventDefault();
             e.stopPropagation();
             window.history.go(-1);
+        });
+
+        // Get the logged in user
+        $.ajax({
+            type: 'GET',
+            url: OpFlow.ApiBaseUrl + '/api/User/AuthorizedUser',
+            dataType: 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success: function(data) {
+                OpFlow.AuthorizedUser = data;
+                $('#current-user-name').html(data.Title + ' ' + data.FirstName);
+            },
+            error: function() {}
         });
 
     };

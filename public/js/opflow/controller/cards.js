@@ -21,7 +21,7 @@ define([
 
         // Get surgery items for this card
         cards.getSurgeryItems(1, function(data) {
-            var context = { items: data };
+            var context = {items: data};
             var compiledCardTemplate = hbr.compile(tabsTemplate);
             $('#tabs-target').html(compiledCardTemplate(context));
         });
@@ -39,7 +39,8 @@ define([
                    var context = {
                        cardData: cardData[0],
                        cardUsers: cardUsers,
-                       bundles: bundles
+                       bundles: bundles,
+                       opflow: OpFlow
                    };
 
                    // Insert the compiled app-header-template into the DOM.

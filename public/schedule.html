@@ -79,6 +79,7 @@
     <!-- Require.js -->
     <script src="../js/require.js"></script>
     <script>
+        var OpFlow = OpFlow || {};
         // Load global modules
         require(['../js/global.js'], function() {
             // Load page-specific modules
@@ -87,10 +88,6 @@
 
     </script>
 
-    <!-- Login Service -->
-    <script src="../js/opflow/loginservice.js"></script>
-
-   
    
 </head>
 
@@ -141,7 +138,7 @@
                             <table>
                                 <tbody>
                                 <tr>
-                                    <td><strong>Dr. Knowles</strong></td>
+                                    <td><strong><span id="current-user-name"></span></strong></td>
                                 </tr>
                                 </tbody>
                             </table>
