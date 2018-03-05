@@ -1,6 +1,6 @@
 define(['jquery'], function($) {
 
-    var apiBaseUrl = 'https://opflowservice.azurewebsites.net';
+    var apiBaseUrl = OpFlow.ApiBaseUrl;
 
     var authenticationErrorHandler = function(data) {
         alert('An error occurred.');

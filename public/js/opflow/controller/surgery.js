@@ -47,9 +47,10 @@ define([
 
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
+        var context = { opflow: OpFlow };
 
         // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeaderTemplate);
+        $('#content-app-heading').html(compiledHeaderTemplate(context));
 
         // Event handler for Select Card modal
         $('#surgery-tab-panels-container').on('click', '#select-card-modal-link', function(e) {
@@ -181,7 +182,12 @@ define([
     var assignCardToSurgery = function(cardId) {
         // TODO: Replace hard-coded surgeryId value with actual caseId
         surgery.assignCard(1, cardId, function(data) {
-            window.location.reload();
+
+            console.log(cardId);
+            console.log(data);
+            alert('ok');
+
+//            window.location.reload();
         });
     };
 

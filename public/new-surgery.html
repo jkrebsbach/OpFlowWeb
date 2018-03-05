@@ -55,6 +55,7 @@
     <!-- Require.js -->
     <script src="js/require.js"></script>
     <script>
+        var OpFlow = OpFlow || {};
         // Load global modules -- do not edit this line
         // Functionality that is common to all pages in the app is managed from the global.js module.
         require(['js/global.js'], function() {
@@ -66,9 +67,6 @@
             require(['opflow/controller/new-surgery'])
         });
     </script>
-
-    <!-- Login Service -->
-    <script src="/js/opflow/loginservice.js"></script>
 
 </head>
 
@@ -112,7 +110,7 @@
                         <table>
                             <tbody>
                             <tr>
-                                <td><strong>Dr. Knowles</strong></td>
+                                <td><strong><span id="current-user-name"></span></strong></td>
                             </tr>
                             </tbody>
                         </table>

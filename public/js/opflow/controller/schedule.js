@@ -10,15 +10,14 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
      * @return void
      */
     var init = function() {
-        console.log("hi");
-
 
         //PopulateDataTable();
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeader = hbr.compile(template);
+        var context = { opflow: OpFlow };
 
         // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader);
+        $('#content-app-heading').html(compiledHeader(context));
 
         $('#roomList').hide();
 
