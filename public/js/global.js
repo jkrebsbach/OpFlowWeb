@@ -14,7 +14,7 @@ requirejs.config({
 });
 
 // Start the main app logic.
-requirejs(['jquery', 'handlebars'], function($, hbr) {
+requirejs(['jquery', 'handlebars', 'bootstrap'], function($, hbr, bs) {
 
     // Global initialization
     var init = function() {
