@@ -148,7 +148,7 @@
 <section>
 <!-- Page content-->
 <div class="content-wrapper">
-<div class="content-app-heading" id="content-app-heading">
+<!-- <div class="content-app-heading" id="content-app-heading"> -->
 
     <!--  -----------------------------------------------------------------------------------------------------------    -->
     <!--  -----------------------------------------------------------------------------------------------------------    -->
@@ -168,7 +168,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
 
 
-</div> 
+<!-- </div>  -->
 
 
 
@@ -196,101 +196,140 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                 <div class="col-lg-6">
                     <div class="panel panel-default">
                         <div class="panel-heading">
-                            <div class="pull-right label label-danger">Unread Messages: 5</div>
-                            <div class="panel-title">Surgical Team Contacts</div>
+                            <div class="panel-title">Surgery Conversations</div>
                         </div>
                         <!-- START list group-->
                             
-                        <div class="list-group" data-height="230" data-scrollable="">
+                        <div class="list-group" data-height="500" data-scrollable="">
                         <!-- START list group item-->
-                            <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
-                                <div class="media-box">
-                                    <div class="pull-left">
-                                        <img class="media-box-object img-circle thumb32" src="img/user/03.jpg" alt="Image">
-                                    </div>
-                                    <div class="media-box-body clearfix">
-                                        <small class="pull-right">1m</small>
-                                        <strong class="media-box-heading text-primary">
-                                            <span class="circle circle-success circle-lg text-left"></span>Martin Knowles</strong>
-                                        <p class="mb-sm">
-                                            <small>Surgeon</small>
-                                        </p>
-                                    </div>
+                            <div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Surgery: Rowe, D | 3/1 | 7:30 | LAP COLEC | YP,DR</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Push back 15 I am still in surgery</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">On my Way</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
                                 </div>
-                            </a>
-                                    <!-- END list group item-->
-                                    <!-- START list group item-->
-                            <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
-                                <div class="media-box">
-                                    <div class="pull-left">
-                                        <img class="media-box-object img-circle thumb32" src="img/user/02.jpg" alt="Image">
-                                    </div>
-                                    <div class="media-box-body clearfix">
-                                        <small class="pull-right">2m</small>
-                                        <strong class="media-box-heading text-primary">
-                                            <span class="circle circle-success circle-lg text-left"></span>James Hanson</strong>
-                                        <p class="mb-sm">
-                                            <small>Circulator</small>
-                                        </p>
-                                    </div>
+                            </div>
+                            <div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Surgery: Hanson, H | 3/1 | 9:00 | LAP COLEC | YP,DR</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Push back 15 I am still in surgery</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">On my Way</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
                                 </div>
-                            </a>
-                                    <!-- END list group item-->
-                                    <!-- START list group item-->
-                            <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
-                                <div class="media-box">
-                                    <div class="pull-left">
-                                        <img class="media-box-object img-circle thumb32" src="img/user/09.jpg" alt="Image">
-                                    </div>
-                                    <div class="media-box-body clearfix">
-                                        <small class="pull-right">10m</small>
-                                        <strong class="media-box-heading text-primary">
-                                            <span class="circle circle-danger circle-lg text-left"></span>Jessie Pena</strong>
-                                        <p class="mb-sm">
-                                            <small>Scrub Tech</small>
-                                        </p>
-                                    </div>
+                            </div>
+                            <div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Surgery: Rowe, D | 3/1 | 7:30 | LAP COLEC | YP,DR</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Push back 15 I am still in surgery</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">On my Way</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
                                 </div>
-                            </a>
-                                    <!-- END list group item-->
-                                    <!-- START list group item-->
-                            <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
-                                <div class="media-box">
-                                    <div class="pull-left">
-                                        <img class="media-box-object img-circle thumb32" src="img/user/12.jpg" alt="Image">
-                                    </div>
-                                    <div class="media-box-body clearfix">
-                                        <small class="pull-right">12m</small>
-                                        <strong class="media-box-heading text-primary">
-                                            <span class="circle circle-danger circle-lg text-left"></span>Rosa Berra</strong>
-                                        <p class="mb-sm">
-                                            <small>Front Desk</small>
-                                        </p>
-                                    </div>
+                            </div>
+                            <div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Surgery: Rowe, D | 3/1 | 7:30 | LAP COLEC | YP,DR</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Push back 15 I am still in surgery</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">On my Way</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
                                 </div>
-                            </a>
-                                    <!-- END list group item-->
-                                    <!-- START list group item-->
-                            <a class="list-group-item" data-toggle="modal" data-target="#surgeonConversation" href="">
-                                <div class="media-box">
-                                    <div class="pull-left">
-                                        <img class="media-box-object img-circle thumb32" src="img/user/10.jpg" alt="Image">
-                                    </div>
-                                    <div class="media-box-body clearfix">
-                                        <small class="pull-right">1h</small>
-                                        <strong class="media-box-heading text-primary">
-                                            <span class="circle circle-danger circle-lg text-left"></span>Dave Rowe</strong>
-                                        <p class="mb-sm">
-                                            <small>Anesthesia</small>
-                                        </p>
-                                    </div>
+                            </div>
+                            <div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Surgery: Rowe, D | 3/1 | 7:30 | LAP COLEC | YP,DR</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Push back 15 I am still in surgery</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">On my Way</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
                                 </div>
-                            </a>
-                        <!-- END list group item-->
+                            </div>
+                            
                         </div>
                         <!-- END list group-->
-                        <!-- START panel footer-->
-                    <!-- END panel-footer-->
                     </div>
                 </div>
                 <!-- End -->
@@ -303,77 +342,139 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                 <div class="col-lg-6">
                     <div class="panel panel-default">
                         <div class="panel-heading"> 
-                            <div class="panel-title">Patient Contacts</div>
+                            <a class="pull-right icon-plus" href=""></a>
+                            <div class="panel-title">Private Conversations</div>
                         </div>
                         <!-- START list group-->
-                        <div class="list-group" data-height="230" data-scrollable="">
+                        <div class="list-group" data-height="500" data-scrollable="">
                             <!-- START list group item-->
-                            <a class="list-group-item" data-toggle="modal" data-target="#patientConversation" href="">
-                                <div class="media-box">
-                                    <div class="pull-left">
-                                        <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">                                          
-                                    </div>
-                                    <div class="media-box-body clearfix">
-                                        <small class="pull-right">1m</small>
-                                        <strong class="media-box-heading text-primary">
-                                        <span class="text-left"></span>Leslie Nutall</strong>
-                                        <p class="mb-sm">
-                                            <small>Patient</small>
-                                        </p>
-                                    </div>
+                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Dave Rowe</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Do we get the device for this case</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">Yes, it's at the front desk</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
                                 </div>
-                            </a>
+                            </div>
+                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Tom Jones</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Do we get the device for this case</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">Yes, it's at the front desk</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Allison Rowe</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Do we get the device for this case</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">Yes, it's at the front desk</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Matthew Schleder</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Do we get the device for this case</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">Yes, it's at the front desk</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                <span class="pull-right icon-arrow-right"></span>
+                                <div><b><i>Chris Rowe</i></b></div>
+                            </div>
+                            <div class="panelly" style="display: none;">
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">YP</span>
+                                </span>
+                                <span style="text-align:center">Do we get the device for this case</span>
+                                <br>
+                                <span class="fa-stack fa-1x">
+                                    <i class="fa fa-comment-o fa-stack-2x"></i>
+                                    <span  class="fa fa-stack-1x">DR</span>
+                                </span>
+                                <span style="text-align:center">Yes, it's at the front desk</span>
+                                <br>
+                                <br>
+                                <div class="input-group">
+                                    <input class="form-control" type="text" placeholder="Send Message...">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button">SEND</button>
+                                    </span>
+                                </div>
+                            </div>
                             <!-- END list group item-->
                             <!-- START list group item-->
-                            <a class="list-group-item" data-toggle="modal" data-target="#patientConversation" href="">
-                                <div class="media-box">
-                                    <div class="pull-left">
-                                        <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">
-                                    </div>
-                                    <div class="media-box-body clearfix">
-                                        <small class="pull-right">2m</small>
-                                        <strong class="media-box-heading text-primary">
-                                        <span class="text-left"></span>Anna Nutall</strong>
-                                        <p class="mb-sm">
-                                            <small>Family</small>
-                                        </p>
-                                    </div>
-                                </div>
-                            </a>
-                            <!-- END list group item-->
-                            <!-- START list group item-->
-                            <a class="list-group-item" data-toggle="modal" data-target="#patientConversation" href="">
-                                <div class="media-box">
-                                    <div class="pull-left">
-                                        <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">
-                                    </div>
-                                    <div class="media-box-body clearfix">
-                                        <small class="pull-right">4m</small>
-                                        <strong class="media-box-heading text-primary">
-                                            <span class="text-left"></span>Jackson Jones</strong>
-                                        <p class="mb-sm">
-                                            <small>Referer</small>
-                                        </p>
-                                    </div>
-                                </div>
-                            </a>
-                            <!-- END list group item-->
-                            <!-- START list group item-->
-                            <a class="list-group-item" data-toggle="modal" data-target="#patientConversation" href="">
-                                <div class="media-box">
-                                    <div class="pull-left">
-                                        <img class="media-box-object img-circle thumb32" src="img/user/unknownuser.png" alt="Image">
-                                    </div>
-                                    <div class="media-box-body clearfix">
-                                        <small class="pull-right">10m</small>
-                                        <strong class="media-box-heading text-primary">
-                                            <span class="text-left"></span>Jeff Lee</strong>
-                                        <p class="mb-sm">
-                                            <small>Product Rep</small>
-                                        </p>
-                                    </div>
-                                </div>
-                            </a>
                             <!-- END list group item-->
                             <!-- START list group item-->
                             <!-- END list group item-->
@@ -387,70 +488,6 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
             </div>
 
             <!-- START panel-->
-            <div class="row">
-                <!-- Left Panel For Surgical Team -->
-                <div class="col-lg-6">
-                    <div class="panel panel-default">
-                        <div class="panel-heading">
-                            <div class="panel-title">Group Message with All Staff Members</div>
-                        </div>
-                        <!-- START list group-->
-                        <div class="chat">
-                            <ul>
-                                <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                                <div class="message">Hi Dave</div>
-                                </li>
-                                <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                                <div class="message">Hello Martin</div>
-                                </li>
-                                
-                                <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                                <div class="message">Can you begin the surgery now?</div>
-                                </li>
-                                
-                                <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                                <div class="message">Yes. Go ahead and begin</div>
-                                </li>
-                            </ul>
-                            <input type="text" placeholder="send message..." /><button>Send</button>
-                        </div>
-                    </div>
-                            <!-- END panel-footer-->
-                </div>
-                        <!-- End -->
-          
-        <!--</div> -->
-
-    <!-- End of First Div Container -->
-            <!-- START panel-->
-                    <!-- Left Panel For Surgical Team -->
-                    <div class="col-lg-6">
-                        <div class="panel panel-default">
-                            <div class="panel-heading">
-                                <div class="panel-title">Group Message to All Patient Contacts</div>
-                            </div>
-                            <!-- START list group-->
-                            <div class="chat">
-                                <ul>
-                                    <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                                    <div class="message">Began Surgery on Patient</div>
-                                    </li>
-                                    <li></li>
-                                    <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                                    <div class="message">Status Update: Everything is going smoothly</div>
-                                    </li>
-                                    <li></li>
-                                    <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                                    <div class="message">Status Update: Finished Successfully</div>
-                                    </li>
-                                </ul>
-                                <input type="text" placeholder="send message..." /><button>Send</button>
-                            </div>
-                        </div>
-                    </div>
-                            <!-- END panel-footer-->
-                </div>
-            </div>
         </div>
     </div>
         <!-- End Second Contact Div --> 
@@ -478,69 +515,6 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
-    <div class="modal fade" id="patientConversation" tabindex="1" role="dialog" aria-labelledby="myModalLabelLarge" aria-hidden="false">
-        <div class="modal-dialog modal-lg">
-           <div class="modal-content">
-              <div class="modal-header">
-                 <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                 </button>
-                 <h4 class="modal-title" id="myModalLabelLarge">Conversation with Patient Contact</h4>
-              </div>
-              <div class="modal-body">
-                   <div class="chat">
-                        <ul>
-                          <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                            <div class="message">Began Surgery on Patient</div>
-                          </li>
-                          <li></li>
-                          <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                            <div class="message">Status Update: Everything is going smoothly</div>
-                          </li>
-                          <li></li>
-                          <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                            <div class="message">Status Update: Finished Successfully</div>
-                          </li>
-                        </ul>
-                        <input type="text" placeholder="send message..." /><button>Send</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal fade" id="surgeonConversation" tabindex="1" role="dialog" aria-labelledby="myModalLabelLarge" aria-hidden="false">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                    </button>
-                    <h4 class="modal-title" id="myModalLabelLarge">Conversation with Staff Member</h4>
-                </div>
-                <div class="modal-body">
-                    <div class="chat">
-                        <ul>
-                            <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                            <div class="message">Hi Dave</div>
-                            </li>
-                            <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                            <div class="message">Hello Martin</div>
-                            </li>
-                            
-                            <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                            <div class="message">Can you begin the surgery now?</div>
-                            </li>
-                            
-                            <li><img src="img/user/unknownuser.png" style="width: 50px; height: 50px">
-                            <div class="message">Yes. Go ahead and begin</div>
-                            </li>
-                        </ul>
-                        <input type="text" placeholder="send message..." /><button>Send</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 </body>
 
 </html>

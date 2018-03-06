@@ -14,6 +14,24 @@ define(['jquery', 'opflow/model/communicator', 'handlebars', 'text!opflow/view/c
 
         // Insert the compiled app-header-template into the DOM.
         $('#content-app-heading').html(compiledHeader);
+        console.log("hi");
+        
+        $(".list-group-item").click(function(){
+                if($(this).children("span").hasClass("pull-right icon-arrow-right")){
+                    $(this).children("span").removeClass("pull-right icon-arrow-right").addClass("pull-right icon-arrow-down");
+                }
+                else{
+                    $(this).children("span").removeClass("pull-right icon-arrow-down").addClass("pull-right icon-arrow-right");
+                }
+                $(this).next(".panelly").slideToggle(function(){
+                    var check = $(this).is(':hidden');
+                    if (check) {
+                        console.log('up');
+                    } else {
+                        console.log('down');
+                    }
+                });
+        });
     };
 
     // Initialize the page.
