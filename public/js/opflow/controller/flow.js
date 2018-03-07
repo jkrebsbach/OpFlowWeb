@@ -17,15 +17,14 @@ define([
      */
     var init = function() {
 
-        flowPartial.init();
-
-        // TODO: Update with actual data
+        // TODO: Replace test data with actual data
         var flowId = 1;
 
-
+        flowPartial.setFlowId(flowId);
+        flowPartial.init();
 
         // Populate page header
-        flows.get(flowId, 1, 2, 3, function(data) {
+        flows.get(flowId, function(data) {
 
             bundles.findBySpecialtyId(4, function(bundles) {
                 data.bundles = bundles;
@@ -33,6 +32,8 @@ define([
                 procedures.findBySpecialtyId(4, function(procedures) {
                     data.procedures = procedures;
                     data.opflow = OpFlow;
+
+
                     // Asynchronously load, compile, and display the content-app-header template for this page.
                     var compiledHeader = hbr.compile(headerTemplate);
                     $('#content-app-heading').html(compiledHeader(data));
