@@ -32,11 +32,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         get: function(id, successCallback) {
             opflowXhr.get(
-                '/api/Surgery/case',
+                '/api/Surgery',
                 {
-                    caseId: id,
-                    providerId: 1,
-                    locationId: 1
+                    surgeryId: id
                 },
                 successCallback
             );
@@ -69,10 +67,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         assignCard: function(surgeryId, cardId, successCallback)
         {
             opflowXhr.put(
-                '/api/Surgery/' + surgeryId,
-                {
-                    cardId: cardId
-                },
+                '/api/surgery/assignCard?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        cardId: cardId
+                    }
+                ),
+                {},
                 successCallback
             );
         },

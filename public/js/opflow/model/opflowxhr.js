@@ -40,10 +40,10 @@ define(['jquery'], function($) {
 
         put: function(apiEndpoint, params, successCallback) {
             var xhr = $.ajax({
-                type: 'PUT',
+                type: 'POST',
                 url: apiBaseUrl + apiEndpoint,
                 data: params,
-                dataType: 'text',
+                dataType: 'json',
                 headers: {
                     "Authorization": "Bearer " + localStorage.access_token
                 }

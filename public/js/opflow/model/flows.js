@@ -161,6 +161,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         delete: function(id, successCallback) {
 
+        },
+
+        /**
+         * Map roles to enum values
+         */
+        feedbackRoleEnum: {
+            SURGEON:            1,
+            CIRCULATOR:         2,
+            SCRUB_TECH:         3,
+            CRNA:               4,
+            PA:                 5,
+            FRONT_DESK:         7,
+            SCHEDULE:           8,
+            ADMINISTRATION:     9,
+            REPRESENTATIVE:     10,
+            ANESTHESIOLOGIST:   11
         }
     };
 });
