@@ -66,7 +66,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         assignCard: function(surgeryId, cardId, successCallback)
         {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/surgery/assignCard?' + $.param(
                     {
                         surgeryId: surgeryId,

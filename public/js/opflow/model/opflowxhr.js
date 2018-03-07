@@ -34,13 +34,31 @@ define(['jquery'], function($) {
             });
         },
 
-        post: function(apiEndpoint, params, data, successCallback) {
+        post: function(apiEndpoint, params, successCallback) {
+            $.ajax({
+                type: 'POST',
+                url: apiBaseUrl + apiEndpoint,
+                data: params,
+                contentType: 'application/json',
+                headers: {
+                    "Authorization": "Bearer " + localStorage.access_token
+                },
+                success: successCallback,
+                error: authenticationErrorHandler
+            });
 
+//            xhr.complete(function(data) {
+//                if (data.status == 200 || data.status == 204) {
+//                    successCallback(data);
+//                } else {
+//                    authenticationErrorHandler(data);
+//                }
+//            });
         },
 
         put: function(apiEndpoint, params, successCallback) {
             var xhr = $.ajax({
-                type: 'POST',
+                type: 'PUT',
                 url: apiBaseUrl + apiEndpoint,
                 data: params,
                 dataType: 'json',

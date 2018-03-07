@@ -36,6 +36,7 @@ define([
     ) {
 
     // Which card, flow, patient, and room are assigned to this surgery
+    var surgeryId = null;
     var cardId = null;
     var flowId = null;
     var patientId = null;
@@ -46,13 +47,6 @@ define([
      * @return void
      */
     var init = function() {
-
-        // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeaderTemplate = hbr.compile(headerTemplate);
-        var context = { opflow: OpFlow };
-
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeaderTemplate(context));
 
         // Event handler for Select Card modal
         $('#surgery-tab-panels-container').on('click', '#select-card-modal-link', function(e) {
@@ -137,23 +131,30 @@ define([
         // Load surgery data on page load
         surgery.get(1, function(data) {
 
-            // DEBUGGING CODE
-            console.log(data);
-
             if (data === null) {
                 alert('No data available: No surgery selected.');
                 return;
             }
 
+            console.log(data);
+
             // IDs for objects associated with this surgery:
+            surgeryId = data.SurgeryID;
             patientId = data.PatientID;
             cardId = data.CardID;
             flowId = data.FlowId;
 
-            // TEMPO: Override the above with test data
-            patientId = 1;
-            cardId = 1;
-            flowId = 1;
+            // Asynchronously load and compile the content-app-header template for this page.
+            var compiledHeaderTemplate = hbr.compile(headerTemplate);
+            var context = {
+                opflow: OpFlow,
+                surgeryId: surgeryId,
+                patientId: patientId,
+                cardId: cardId,
+                flowId: flowId
+            };
+            // Insert the compiled app-header-template into the DOM.
+            $('#content-app-heading').html(compiledHeaderTemplate(context));
 
             // Compile handlebars templates while waiting for ajax response
             var patientTemplate = hbr.compile($('#patient-template').html());
@@ -165,10 +166,15 @@ define([
             });
 
             // Fetch card data
-            cards.getSurgeryItems(cardId, function(data) {
-                var context = { items: data };
-                $('#card').html(cardTemplate(context));
+            cards.get(cardId, function(data) {
+                var context = { cardData: data[0] };
+                cards.getSurgeryItems(cardId, function(items) {
+                    context.items = items;
+                    console.log(context);
+                    $('#card').html(cardTemplate(context));
+                });
             });
+
 
             // Fetch flow data
             flowPartial.init();
@@ -180,8 +186,7 @@ define([
      * @param cardId
      */
     var assignCardToSurgery = function(cardId) {
-        // TODO: Replace hard-coded surgeryId value with actual caseId
-        surgery.assignCard(1, cardId, function(data) {
+        surgery.assignCard(surgeryId, cardId, function(data) {
             window.location.reload();
         });
     };
@@ -191,8 +196,7 @@ define([
      * @param flowId
      */
     var assignFlowToSurgery = function(flowId) {
-        // TODO: Replace hard-coded surgeryId value with actual caseId
-        surgery.assignFlow(1, flowId, function(data) {
+        surgery.assignFlow(surgeryId, flowId, function(data) {
             window.location.reload();
         });
     };
@@ -202,9 +206,7 @@ define([
      * @param roomId
      */
     var assignRoomToSurgery = function(roomId) {
-        // TODO: Replace hard-coded surgeryId value with actual caseId
-        surgery.assignRoom(1, roomId, function(data) {
-            console.log('assign room');
+        surgery.assignRoom(surgeryId, roomId, function(data) {
             window.location.reload();
         });
     };
