@@ -135,6 +135,9 @@ define([
         // Load surgery data on page load
         surgery.get(1, function(data) {
 
+            // DEBUGGING CODE
+            console.log(data);
+
             if (data === null) {
                 alert('No data available: No surgery selected.');
                 return;
@@ -182,12 +185,7 @@ define([
     var assignCardToSurgery = function(cardId) {
         // TODO: Replace hard-coded surgeryId value with actual caseId
         surgery.assignCard(1, cardId, function(data) {
-
-            console.log(cardId);
-            console.log(data);
-            alert('ok');
-
-//            window.location.reload();
+            window.location.reload();
         });
     };
 

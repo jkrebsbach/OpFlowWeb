@@ -329,9 +329,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </thead>
                             <tbody>
                                 {{#each feedbacks}}
-                                    <tr>
-                                        <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                                    </tr>
+                                    {{#ifvalue this.RoleID value=2}}
+                                        <tr>
+                                            <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                        </tr>
+                                    {{/ifvalue}}
                                 {{/each}}
                             </tbody>
                         </table>
@@ -383,9 +385,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </thead>
                             <tbody>
                                 {{#each feedbacks}}
-                                    <tr>
-                                        <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                                    </tr>
+                                    {{#ifvalue this.RoleID value=3}}
+                                        <tr>
+                                            <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                        </tr>
+                                    {{/ifvalue}}
                                 {{/each}}
                             </tbody>
                         </table>
@@ -443,9 +447,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </thead>
                             <tbody>
                                 {{#each feedbacks}}
-                                    <tr>
-                                        <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                                    </tr>
+                                    {{#ifvalue this.RoleID value=11}}
+                                        <tr>
+                                            <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                        </tr>
+                                    {{/ifvalue}}
                                 {{/each}}
                             </tbody>
                         </table>
@@ -578,9 +584,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=2}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -632,9 +640,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=3}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -692,9 +702,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=11}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -821,9 +833,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=2}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -875,9 +889,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=3}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -935,9 +951,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=11}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -1066,9 +1084,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=2}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -1120,9 +1140,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=3}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -1180,9 +1202,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=11}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -1308,9 +1332,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=2}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -1362,9 +1388,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=3}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -1422,9 +1450,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=11}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -1551,9 +1581,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=2}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -1605,9 +1637,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=3}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
@@ -1665,9 +1699,11 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </thead>
                     <tbody>
                         {{#each feedbacks}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                            </tr>
+                            {{#ifvalue this.RoleID value=11}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                                </tr>
+                            {{/ifvalue}}
                         {{/each}}
                     </tbody>
                 </table>
