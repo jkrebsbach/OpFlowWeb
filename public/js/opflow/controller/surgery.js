@@ -150,7 +150,6 @@ define([
 
             // Fetch patient data
             patient.get(patientId, function(data) {
-                console.log(data);
                 $('#patient').html(patientTemplate(data));
 
                 // Asynchronously load and compile the content-app-header template for this page.
