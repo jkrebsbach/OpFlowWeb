@@ -86,11 +86,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         assignFlow: function(surgeryId, flowId, successCallback)
         {
-            opflowXhr.put(
-                '/api/Surgery/' + surgeryId,
-                {
-                    flowId: flowId
-                },
+            opflowXhr.post(
+                '/api/surgery/assignFlow?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        flowId: flowId
+                    }),
+                {},
                 successCallback
             );
         },

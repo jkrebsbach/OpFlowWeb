@@ -46,14 +46,6 @@ define(['jquery'], function($) {
                 success: successCallback,
                 error: authenticationErrorHandler
             });
-
-//            xhr.complete(function(data) {
-//                if (data.status == 200 || data.status == 204) {
-//                    successCallback(data);
-//                } else {
-//                    authenticationErrorHandler(data);
-//                }
-//            });
         },
 
         put: function(apiEndpoint, params, successCallback) {

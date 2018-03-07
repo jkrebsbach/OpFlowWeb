@@ -142,19 +142,7 @@ define([
             surgeryId = data.SurgeryID;
             patientId = data.PatientID;
             cardId = data.CardID;
-            flowId = data.FlowId;
-
-            // Asynchronously load and compile the content-app-header template for this page.
-            var compiledHeaderTemplate = hbr.compile(headerTemplate);
-            var context = {
-                opflow: OpFlow,
-                surgeryId: surgeryId,
-                patientId: patientId,
-                cardId: cardId,
-                flowId: flowId
-            };
-            // Insert the compiled app-header-template into the DOM.
-            $('#content-app-heading').html(compiledHeaderTemplate(context));
+            flowId = data.FlowID;
 
             // Compile handlebars templates while waiting for ajax response
             var patientTemplate = hbr.compile($('#patient-template').html());
@@ -162,7 +150,21 @@ define([
 
             // Fetch patient data
             patient.get(patientId, function(data) {
+                console.log(data);
                 $('#patient').html(patientTemplate(data));
+
+                // Asynchronously load and compile the content-app-header template for this page.
+                var compiledHeaderTemplate = hbr.compile(headerTemplate);
+                var context = {
+                    opflow: OpFlow,
+                    surgeryId: surgeryId,
+                    patientId: patientId,
+                    cardId: cardId,
+                    flowId: flowId,
+                    patient: data
+                };
+                // Insert the compiled app-header-template into the DOM.
+                $('#content-app-heading').html(compiledHeaderTemplate(context));
             });
 
             // Fetch card data
@@ -170,13 +172,12 @@ define([
                 var context = { cardData: data[0] };
                 cards.getSurgeryItems(cardId, function(items) {
                     context.items = items;
-                    console.log(context);
                     $('#card').html(cardTemplate(context));
                 });
             });
 
-
             // Fetch flow data
+            flowPartial.setFlowId(flowId);
             flowPartial.init();
         });
     };

@@ -45,15 +45,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param locationId
          * @param function successCallback
          */
-        get: function(flowId, cardId, providerId, locationId, successCallback)
+        get: function(flowId, successCallback)
         {
             opflowXhr.get(
                 '/api/Flow',
                 {
-                    flowId: flowId,
-                    cardId: cardId,
-                    providerId: providerId,
-                    locationId: locationId
+                    flowId: flowId
                 },
                 successCallback
             );
@@ -66,14 +63,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param locationId
          * @param successCallback
          */
-        getInstructions: function(flowId, providerId, locationId, successCallback)
+        getInstructions: function(flowId, successCallback)
         {
             opflowXhr.get(
                 '/api/flow/instructions',
                 {
-                    flowId: flowId,
-                    providerId: providerId,
-                    locationId: locationId
+                    flowId: flowId
                 },
                 successCallback
             );
