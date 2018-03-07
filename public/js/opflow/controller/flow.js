@@ -7,8 +7,9 @@ define([
     'opflow/model/bundles',
     'opflow/model/procedures',
     'handlebars',
-    'text!opflow/view/flow/app-content-header.html'
-], function($, flows, bundles, procedures, hbr, template) {
+    'text!opflow/view/flow/app-content-header.html',
+    'opflow/controller/flow-partial'
+], function($, flows, bundles, procedures, hbr, headerTemplate, flowPartial) {
 
     /**
      * Initialize the page.
@@ -16,27 +17,12 @@ define([
      */
     var init = function() {
 
+        flowPartial.init();
+
         // TODO: Update with actual data
         var flowId = 1;
 
-        // Load initial data on page load
-        // TODO: Replace hard-coded parameters with actual data
-        flows.getInstructions(flowId, 1, 1,  function(instructions) {
-            flows.getNotifications(flowId, 1, 1, 1, function(notifications) {
-                flows.getFeedback(flowId, 1, 1, 1, function(feedbacks) {
-                    flows.getContent(flowId, 1, 1, 1, function(contents) {
-                        var flowTemplate = hbr.compile($('#flow-template').html());
-                        var context = {
-                            items: instructions,
-                            contents: contents,
-                            notifications: notifications,
-                            feedbacks: feedbacks
-                        };
-                        $('#flow-target').html(flowTemplate(context));
-                    });
-                });
-            });
-        });
+
 
         // Populate page header
         flows.get(flowId, 1, 2, 3, function(data) {
@@ -48,7 +34,7 @@ define([
                     data.procedures = procedures;
                     data.opflow = OpFlow;
                     // Asynchronously load, compile, and display the content-app-header template for this page.
-                    var compiledHeader = hbr.compile(template);
+                    var compiledHeader = hbr.compile(headerTemplate);
                     $('#content-app-heading').html(compiledHeader(data));
                 });
             });

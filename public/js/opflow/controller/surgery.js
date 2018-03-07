@@ -15,7 +15,8 @@ define([
     'opflow/model/rooms',
     'opflow/model/flows',
     'opflow/model/surgery',
-    'opflow/model/patient'
+    'opflow/model/patient',
+    'opflow/controller/flow-partial'
 ], function(
     $,
     hbr,
@@ -30,7 +31,8 @@ define([
     rooms,
     flows,
     surgery,
-    patient
+    patient,
+    flowPartial
     ) {
 
     // Which card, flow, patient, and room are assigned to this surgery
@@ -156,7 +158,6 @@ define([
             // Compile handlebars templates while waiting for ajax response
             var patientTemplate = hbr.compile($('#patient-template').html());
             var cardTemplate = hbr.compile($('#card-template').html());
-            var flowTemplate = hbr.compile($('#flow-template').html());
 
             // Fetch patient data
             patient.get(patientId, function(data) {
@@ -170,11 +171,7 @@ define([
             });
 
             // Fetch flow data
-            // TODO: Replace actual parameter stubs with real data.
-            flows.getInstructions(cardId, 1, 1,  function(data) {
-                var context = { items: data };
-                $('#flow').html(flowTemplate(context));
-            });
+            flowPartial.init();
         });
     };
 

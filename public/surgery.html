@@ -215,6 +215,33 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
             <div id="flow" class="tab-pane fade in">
 
+
+                <div class="row">
+                    <div class="col col-6 col-lg-6 pull-left">
+                        <h3>
+                            Flow: <span class="bg-info">LAPAROSCOPIC COLECTOMY OR SUPINE</span>
+                            <button type="button" class="btn btn-primary" id="select-flow-modal-link">
+                                Select Flow
+                            </button>
+                        </h3>
+                    </div>
+                    <div class="col col-6 col-lg-6 pull-right">
+                        <div class="input-group">
+                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                            <div class="input-group-btn">
+                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="flow-target">
+
+
+                </div>
+
+
+
             </div>
 
 
@@ -875,190 +902,6 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 </script>
 
 
-
-
-
-<!-- Card tab template -->
-<script id="flow-template" type="text/x-handlebars-template">
-    <div class="row">
-        <div class="col col-6 col-lg-6 pull-left">
-            <h3>
-                Flow: <span class="bg-info">LAPAROSCOPIC COLECTOMY OR SUPINE</span>
-                <button type="button" class="btn btn-primary" id="select-flow-modal-link">
-                    Select Flow
-                </button>
-            </h3>
-        </div>
-        <div class="col col-6 col-lg-6 pull-right">
-            <div class="input-group">
-                <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                <div class="input-group-btn">
-                    <button class="btn btn-success" type="button" tabindex="-1">Send</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Turnover</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table simple-table">
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.StepDescription value="Turnover"}}
-                                <tr>
-                                    <td>{{this.StepInstruction}}</td>
-                                    <td class="flow-role-description-column">{{this.RoleDescription}}</td>
-                                </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Induction</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.StepDescription value="Induction"}}
-                                <tr>
-                                    <td>{{this.StepInstruction}}</td>
-                                    <td class="flow-role-description-column">{{this.RoleDescription}}</td>
-                                </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Timeout</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.StepDescription value="Timeout"}}
-                            <tr>
-                                <td>{{this.StepInstruction}}</td>
-                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
-                            </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Medication</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.StepDescription value="Medication"}}
-                            <tr>
-                                <td>{{this.StepInstruction}}</td>
-                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
-                            </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Open</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.StepDescription value="Open"}}
-                            <tr>
-                                <td>{{this.StepInstruction}}</td>
-                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
-                            </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Critical Portion</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.StepDescription value="Critical Portion"}}
-                            <tr>
-                                <td>{{this.StepInstruction}}</td>
-                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
-                            </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Close</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.StepDescription value="Close"}}
-                            <tr>
-                                <td>{{this.StepInstruction}}</td>
-                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
-                            </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Debrief</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.StepDescription value="Debrief"}}
-                            <tr>
-                                <td>{{this.StepInstruction}}</td>
-                                <td class="flow-role-description-column">{{this.RoleDescription}}</td>
-                            </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-</script>
 
 
 
