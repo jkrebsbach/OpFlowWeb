@@ -235,11 +235,14 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
             type: 'POST',
             url: 'https://opflowservice.azurewebsites.net/api/Patient',
             data: {
-                initials: 'SS',
-                birth_date: '1/1/1965',
-                gender: 'M'
+                Initials: 'SS',
+                BirthDate: '1/1/1965',
+                Gender: 'M'
             },
-            dataType: 'json'
+            dataType: 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
         })
         
 
@@ -266,11 +269,14 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
             type: 'POST',
             url: 'https://opflowservice.azurewebsites.net/api/Patient',
             data: {
-                initials: 'SS',
-                birth_date: '1/1/1965',
-                gender: 'M'
+                Initials: 'SS',
+                BirthDate: '1/1/1965',
+                Gender: 'M'
             },
-            dataType: 'json'
+            dataType: 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
         })
 
         /**
