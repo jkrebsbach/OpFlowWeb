@@ -143,14 +143,15 @@ define([
             patientId = data.PatientID;
             cardId = data.CardID;
             flowId = data.FlowID;
+            roomId = data.RoomID;
 
             // Compile handlebars templates while waiting for ajax response
             var patientTemplate = hbr.compile($('#patient-template').html());
             var cardTemplate = hbr.compile($('#card-template').html());
 
             // Fetch patient data
-            patient.get(patientId, function(data) {
-                $('#patient').html(patientTemplate(data));
+            patient.get(patientId, function(patientData) {
+                $('#patient').html(patientTemplate(patientData));
 
                 // Asynchronously load and compile the content-app-header template for this page.
                 var compiledHeaderTemplate = hbr.compile(headerTemplate);
@@ -160,7 +161,7 @@ define([
                     patientId: patientId,
                     cardId: cardId,
                     flowId: flowId,
-                    patient: data
+                    patient: patientData
                 };
                 // Insert the compiled app-header-template into the DOM.
                 $('#content-app-heading').html(compiledHeaderTemplate(context));
@@ -178,6 +179,16 @@ define([
             // Fetch flow data
             flowPartial.setFlowId(flowId);
             flowPartial.init();
+
+            // Fetch Room Data
+            rooms.get(roomId, function(data) {
+
+                if (!(data instanceof Array)) {
+                    return;
+                }
+                var room = data[0];
+                $('#room-description').html(room.RoomDescription);
+            });
         });
     };
 

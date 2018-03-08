@@ -27,6 +27,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         find: function(successCallback) {
+
+            // TODO: Remove hard-coded value for locationId
+
             opflowXhr.get(
                 '/api/Room',
                 {
@@ -38,11 +41,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
 
         /**
          * Passes the Room object having the specified id to the success callback.
+         * The API returns an array containing a single element.
          * @param id
          * @param function successCallback
          */
         get: function(id, successCallback) {
 
+            // TODO: Remove hard-coded value for locationId
+
+            opflowXhr.get(
+                '/api/Room',
+                {
+                    roomId: id,
+                    locationId: 1
+                },
+                successCallback
+            );
         },
 
         /**
