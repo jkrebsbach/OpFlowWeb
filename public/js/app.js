@@ -1563,6 +1563,10 @@
         theme: 'bootstrap'
     });
 
+    $('.select2Theme').select2({
+        theme: 'bootstrap'
+    });
+
   });
 
 })(window, document, window.jQuery);

@@ -3,43 +3,44 @@
         <table class="content-app-heading-table">
             <tbody>
             <tr>
-                <td class="content-app-heading-table-label">Case Number</td>
+                <td class="content-app-heading-table-label" style="min-width: 100px;">Case Number</td>
                 <td>
-                    <input id="caseNumber" type="number" style="width:90%">
+                    <input id="caseNumber" type="number" style="width:100%;min-width: 100px;">
                 </td>
-                <td class="content-app-heading-table-label">Specialty</td>
+                <td class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Specialty</td>
                 <td>
-                    <select id="specialtyName" style="width:100%;max-width:95%">
+                    <select id="specialtyName" style="width:100%;min-width: 100px;">
                         <option value="0"></option>
                         <option value="1">Podnos</option>
                     </select>
                 </td>
-                <td class="content-app-heading-table-label">Surgeon</td>
+                <td class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Surgeon</td>
                 <td>
-                    <select id="surgeonName">
+                    <select id="surgeonName" style="width:100%;min-width: 100px;">
                             <option value="" disabled selected>Select Specialty First</option>
                     </select>
                 </td>
-                <td class="content-app-heading-table-label">Start Date</td>
+                <td class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Start Date</td>
                 <td><input id="startDate" type="date"></td>
                 <td>
-                    <button class="btn btn-default" id="searchButton" type="button">
+                    <button class="btn btn-default" id="searchButton" type="button" style="min-width: 100px;padding-left: 15px">
                         Search Cases
                     </button>
                 </td>
+                <td></td>
             </tr>
             <tr>
-                <td class="content-app-heading-table-label">Room Number</td>
+                <td class="content-app-heading-table-label" style="min-width: 100px;">Room</td>
                 <td>
-                    <select id="roomNumber">
+                    <select id="roomNumber" style="width:100%;min-width: 100px;">
                         <option value="1"></option>
                     </select>
                 </td>
-                <td class="content-app-heading-table-label">Patient</td>
-                <td><input id="patientName" type="text" style="width:90%"></td>
+                <td class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Patient</td>
+                <td><input id="patientName" type="text" style="width:100%;min-width: 100px;"></td>
                 <td></td>
                 <td></td>
-                <td id="endDateLabel"class="content-app-heading-table-label">End Date</td>
+                <td id="endDateLabel"class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">End Date</td>
                 <td><input id="endDate" type="date"></td>
             </tr>
             </tbody>
