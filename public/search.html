@@ -29,6 +29,9 @@
     <!-- =============== PAGE VENDOR STYLES ===============-->
     <!-- WEATHER ICONS-->
     <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- SELECT2-->
+   <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
+   <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
     <!-- =============== BOOTSTRAP STYLES ===============-->
     <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
     <!-- =============== APP STYLES ===============-->
@@ -47,6 +50,8 @@
     <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
     <!-- SLIMSCROLL-->
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+    <!-- SELECT2 -->
+    <script src="vendor/select2/dist/js/select2.js"></script>
 
     <!-- Require.js -->
     <script src="/js/require.js"></script>
@@ -223,54 +228,42 @@
                     <!--  -----------------------------------------------------------------------------------------------------------    -->
 
 
-                    <div class="col col-1 col-lg-1">
-                        <table class="action-buttons-table">
-                            <tr>
-                                <td class="app-back-button">
-                                    <a href="#" id="app-back-button">
-                                        <em class="fa fa-chevron-circle-left"></em>
-                                    </a>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-
 
                     <div class="col col-6 col-lg-6">
                         <div class="app-header-table-container">
                             <table class="app-header-table team-assignments-table">
                                 <thead>
                                 <tr>
-                                    <th class="content-app-footer-table-label">Assign Team Members to Cases Selected</th>
                                     <th>Name</th>
                                     <th>Role</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 <tr>
-                                    <td></td>
+                                    
                                     <td>
-                                        <select>
-                                            <option>Anderson</option>
-                                        </select>
+                                        <select class="form-control select2Theme" style="width:100%" id="pa">
+                                            
+                                         </select>
+           
                                     </td>
                                     <td>PA</td>
                                 </tr>
                                 <tr>
-                                    <td></td>
+                                    
                                     <td>
-                                        <select>
-                                            <option>Johnson</option>
-                                        </select>
+                                        <select class="form-control select2Theme" style="width:100%" id="crna">
+                                            
+                                         </select>
+           
                                     </td>
                                     <td>CRNA</td>
                                 </tr>
                                 <tr>
-                                    <td></td>
                                     <td>
-                                        <select>
-                                            <option>Rowe</option>
-                                        </select>
+                                        <select class="form-control select2Theme" style="width:100%" id="rep">
+                                            
+                                         </select>
                                     </td>
                                     <td>REP</td>
                                 </tr>
@@ -293,31 +286,6 @@
 
 
                 </div>
-
-                <div class="row p-lg">
-                    <div class="col col-12 col-lg-12">
-                        <table class="action-buttons-table">
-                            <tr>
-                                <td>
-                                    <button class="btn btn-default" type="button">
-                                        Schedule
-                                    </button>
-                                </td>
-                                <td>
-                                    <button class="btn btn-default" type="button">
-                                        Home
-                                    </button>
-                                </td>
-                                <td>
-                                    <button class="btn btn-default" type="button">
-                                        Search Cases
-                                    </button>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </div>
-
             </div>
 
         </div>
@@ -333,6 +301,8 @@
 
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
+
+
 </body>
 
 </html>
