@@ -6,6 +6,8 @@ define([
     'handlebars',
     'lodash',
     'text!opflow/view/dashboard/app-content-header.html',
+    'text!opflow/view/card-list/use-counts.html',
+    'opflow/model/cards',
     'opflow/model/dashboard',
     'opflow/model/flows',
     'opflow/model/surgery'
@@ -14,6 +16,8 @@ define([
     hbr,
     lodash,
     headerTemplate,
+    cardItemUseCountTemplate,
+    cards,
     dashboard,
     flows,
     surgery
@@ -41,9 +45,19 @@ define([
         $('#content-app-heading').html(compiledHeader(context));
 
 
+        // Event handler for Update Item Use Count button
+        $('#select-counts-modal').on('click', '.update-use-count-button', function (e) {
+            updateSurgeryItemUseCounts($(this).data('item-id'));
+        });
+
         // Event handler for Select Flow button
         $('#flowStepButtons').on('click', '.btn', function (e) {
             loadStepToDashboard($(this).data('step-id'));
+        });
+
+        // Event handler for Counts modal dialog button
+        $('#content-app-heading').on('click', '#select-counts-modal-link', function (e) {
+            showSelectSurgeryCountsModal();
         });
 
         // Populate the page with data
@@ -59,6 +73,18 @@ define([
         default:
             return 'btn-default';
         }
+    };
+
+    /**
+     * Assigns a item use count for this surgery.
+     * @param itemId
+     */
+    var updateSurgeryItemUseCounts = function (itemId) {
+        var quantity = $('input.use-quantity[data-item-id="' + itemId + '"]').val();
+
+        surgery.updateItemUsedQuantity(surgeryId, itemId, quantity, function (data) {
+            window.location.reload();
+        });
     };
 
     /**
@@ -129,6 +155,18 @@ define([
         }
 
         loadInstructions(stepId);
+    };
+
+    /**
+     * Displays the Select Flow modal
+     */
+    var showSelectSurgeryCountsModal = function () {
+        $('#select-counts-modal').modal('show');
+        cards.getSurgeryItems(cardId, function (data) {
+            var context = { items: data };
+            var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+            $('#flow-list-app-header-target').html(itemCountsTemplate(context));
+        });
     };
 
     // Initialize the page.

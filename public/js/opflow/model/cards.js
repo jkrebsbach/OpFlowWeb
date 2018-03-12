@@ -47,9 +47,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             opflowXhr.get(
                 '/api/card',
                 {
-                    cardID: id,
-                    providerId: 1,
-                    locationId: 1
+                    cardID: id
                 },
                 successCallback
             );
@@ -60,13 +58,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param id
          * @param successCallback
          */
-        getSurgeryItems: function(id, successCallback) {
+        getSurgeryItems: function(cardId, successCallback) {
             opflowXhr.get(
-                '/api/card/surgery',
+                '/api/card/surgeryitems',
                 {
-                    cardId: id,
-                    providerId: 1,
-                    locationId: 1
+                    cardId: cardId
                 },
                 successCallback
             );
@@ -98,9 +94,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             opflowXhr.get(
                 '/api/card/pulled',
                 {
-                    surgeryId: id,
-                    providerId: 1,
-                    locationId: 1
+                    surgeryId: id
                 },
                 successCallback
             );
