@@ -60,7 +60,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/room'])
+            require(['opflow/controller/room-setup'])
         });
     </script>
 
@@ -100,7 +100,7 @@
                     <!-- Card Number -->
                 </div>
                 <div class="col col-4 col-lg-4 page-title">
-                    <h1>Room</h1>
+                    <h1>Room Setup</h1>
                 </div>
                 <div class="col col-3 col-lg-3 navbar-supplement">
                     <div class="pull-right">
@@ -188,117 +188,51 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-
-
-
         <div class="row">
-            <div class="col col-2 col-lg-2"></div>
-            <div class="col col-8 col-lg-8">
-                <div class="row">
-                    <div class="col col-12 col-lg-12">
-                        <div class="row">
-
-
-
-
-
-                            <div class="col col-4 col-lg-4 dashboard-top-column">
-                                <!-- Top Left Section -->
-                                <table class="dashboard-room-table">
-                                    <tr>
-                                        <td>Foley</td>
-                                        <td>
-                                            <label class="switch switch-sm">
-                                                <input checked="" type="checkbox">
-                                                <span></span>
-                                            </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Chloraprep</td>
-                                        <td>
-                                            <label class="switch switch-sm">
-                                                <input type="checkbox">
-                                                <span></span>
-                                            </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Betadine</td>
-                                        <td>
-                                            <label class="switch switch-sm">
-                                                <input type="checkbox">
-                                                <span></span>
-                                            </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>&nbsp;</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ioban</td>
-                                        <td>
-                                            <label class="switch switch-sm">
-                                                <input checked="" type="checkbox">
-                                                <span></span>
-                                            </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Supine</td>
-                                        <td>
-                                            <label class="switch switch-sm">
-                                                <input type="checkbox">
-                                                <span></span>
-                                            </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Prone</td>
-                                        <td>
-                                            <label class="switch switch-sm">
-                                                <input type="checkbox">
-                                                <span></span>
-                                            </label>
-                                        </td>
-                                    </tr>
-                                </table>
-                            </div>
-                            <div class="col col-8 col-lg-8">
-                                <!-- Top Right Section -->
-                                <div class="row">
-                                    <div class="col col-12 col-lg-12">
-                                        <img src="http://via.placeholder.com/100x100">
-                                        <img src="http://via.placeholder.com/100x100">
-                                        <img src="http://via.placeholder.com/100x100">
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col col-12 col-lg-12 dashboard-patient-image">
-                                        <img src="http://via.placeholder.com/300x200">
-                                    </div>
-                                </div>
-                            </div>
+            <div class="col-lg-6">
+                <!-- START panel-->
+                <div class="panel panel-default">
+                    <div class="panel-heading">Equipment</div>
+                    <div class="panel-body">
+                        <!-- START table-responsive-->
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Username</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Mark</td>
+                                    <td>Otto</td>
+                                    <td>@mdo</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Jacob</td>
+                                    <td>Thornton</td>
+                                    <td>@fat</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Larry</td>
+                                    <td>the Bird</td>
+                                    <td>@twitter</td>
+                                </tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="row dashboard-room-notes">
-                            <div class="col col-12 col-lg-12">
-                                <!-- Bottom row for text area -->
-                                <textarea class="form-control note-editor" rows="5">
-                                    No IV Left Arm
-                                    General Anesthesia - LMA
-                                </textarea>
-                            </div>
-                        </div>
+                        <!-- END table-responsive-->
                     </div>
                 </div>
+                <!-- END panel-->
             </div>
-            <div class="col col-2 col-lg-2"></div>
         </div>
-
-
-
-
-
 
     </div>
 </div>
