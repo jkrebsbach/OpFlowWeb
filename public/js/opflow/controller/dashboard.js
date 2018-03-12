@@ -51,7 +51,7 @@ define([
         });
 
         // Event handler for Select Flow button
-        $('#flowStepButtons').on('click', '.btn', function (e) {
+        $('#flow-header-overview').on('click', 'button.flow-step', function (e) {
             loadStepToDashboard($(this).data('step-id'));
         });
 
@@ -93,7 +93,7 @@ define([
     var refreshPage = function() {
 
         // Compile handlebars templates while waiting for ajax response
-        var stepFlowButtonTemplate = hbr.compile($('#flow-step-button-template').html());
+        var dashboardHeaderTemplate = hbr.compile($('#flow-header-overview-template').html());
 
         surgery.get(surgeryId,
             function(data) {
@@ -102,6 +102,7 @@ define([
                     return;
                 }
 
+                var surgery = data;
                 console.log(data);
 
                 // IDs for objects associated with this surgery:
@@ -118,7 +119,12 @@ define([
                             flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
                         });
 
-                    $('#flowStepButtons').html(stepFlowButtonTemplate(flowData));
+                    var context = {
+                        Header: surgery,
+                        FlowSteps: flowData
+                    };
+
+                    $('#flow-header-overview').html(dashboardHeaderTemplate(context));
 
                     var activeStep = _.find(flowData, { StepStatus: 'O' });
                     loadStepToDashboard(activeStep == null ? 1 : activeStep.StepID);

@@ -1,6 +1,17 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\public",
+    "\\public\\js",
+    "\\public\\js\\opflow",
+    "\\public\\js\\opflow\\controller",
+    "\\public\\js\\opflow\\model",
+    "\\public\\js\\opflow\\view\\card-list",
+    "\\public\\vendor\\bootstrap\\dist",
+    "\\public\\vendor\\bootstrap\\dist\\js",
+    "\\public\\vendor\\handlebars",
+    "\\public\\vendor\\lodash"
   ],
+  "SelectedNode": "\\public\\js\\opflow\\controller\\dashboard.js",
   "PreviewInSolutionExplorer": false
 }
