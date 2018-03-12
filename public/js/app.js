@@ -970,8 +970,42 @@
     'desktop':                992,
     'tablet':                 768,
     'mobile':                 480
-  };
+    };
 
+
+    /**
+     * Map roles to enum values
+     */
+    window.APP_ROLES_NAMES = [{
+        SURGEON: 1,
+        CIRCULATOR: 2,
+        SCRUB_TECH: 3,
+        CRNA: 4,
+        PA: 5,
+        FRONT_DESK: 7,
+        SCHEDULER: 8,
+        ADMINISTRATION: 9,
+        REPRESENTATIVE: 10,
+        ANESTHESIOLOGIST: 11
+    }];
+
+
+    /**
+     * Map roles to enum values
+     */
+    window.APP_ROLE_COLORS = {
+        1: 'green', // Surgeon
+        2: 'blue', // Circulator
+        3: 'black', // Scrub tech
+        4: 'black', // CRNA
+        5: 'black', // PA
+        7: 'purple', // Front desk
+        8: 'red', // Scheduler
+        9: 'purple', // Administration
+        10: 'red', // Representative
+        11: 'orange' // Anesthesiologist
+    };
+    
 })(window, document, window.jQuery);
 
 

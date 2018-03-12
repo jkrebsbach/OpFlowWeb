@@ -57,10 +57,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Passes the flow instructions to the success callback.
+         * Passes the flow instructions for various roles to the success callback.
          * @param flowId
-         * @param providerId
-         * @param locationId
          * @param successCallback
          */
         getInstructions: function(flowId, successCallback)
@@ -69,6 +67,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 '/api/flow/instructions',
                 {
                     flowId: flowId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes the flow timings for flow steps of current surgery to the success callback.
+         * @param flowId
+         * @param successCallback
+         */
+        getSurgeryTimings: function (flowId, surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/flow/surgerytimings',
+                {
+                    flowId: flowId,
+                    surgeryId: surgeryId
                 },
                 successCallback
             );
@@ -156,22 +170,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         delete: function(id, successCallback) {
 
-        },
-
-        /**
-         * Map roles to enum values
-         */
-        feedbackRoleEnum: {
-            SURGEON:            1,
-            CIRCULATOR:         2,
-            SCRUB_TECH:         3,
-            CRNA:               4,
-            PA:                 5,
-            FRONT_DESK:         7,
-            SCHEDULE:           8,
-            ADMINISTRATION:     9,
-            REPRESENTATIVE:     10,
-            ANESTHESIOLOGIST:   11
         }
+
     };
 });
