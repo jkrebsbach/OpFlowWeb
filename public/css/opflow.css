@@ -344,3 +344,10 @@ body { padding-top: 50px; }
 .flow-notes-box-anes {
     border: 1px solid orange;
 }
+
+.room-image {
+    width: 249px;
+    height: 183px;
+    margin: auto;
+    display: block;
+}
