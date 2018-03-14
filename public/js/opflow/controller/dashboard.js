@@ -5,21 +5,27 @@ define([
     'jquery',
     'handlebars',
     'lodash',
+    'slider',
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/card-list/use-counts.html',
     'opflow/model/cards',
+    'opflow/model/communicator',
     'opflow/model/dashboard',
     'opflow/model/flows',
+    'opflow/model/item',
     'opflow/model/surgery'
 ], function (
     $,
     hbr,
     lodash,
+    slider,
     headerTemplate,
     cardItemUseCountTemplate,
     cards,
+    communicator,
     dashboard,
     flows,
+    item,
     surgery
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
@@ -28,8 +34,10 @@ define([
     var flowId = null;
     var patientId = null;
     var roomId = null;
+    var stepId = null;
 
     var surgeryInstructions = null;
+    var flowSteps = null;
 
     /**
      * Initialize the page.
@@ -58,6 +66,16 @@ define([
         // Event handler for Counts modal dialog button
         $('#content-app-heading').on('click', '#select-counts-modal-link', function (e) {
             showSelectSurgeryCountsModal();
+        });
+
+        // Event handler for Start Surgery button
+        $('#content-app-heading').on('click', '#start-surgery-link', function (e) {
+            startSurgery();
+        });
+
+        // Event handler for Next Step button
+        $('.dashboard-footer').on('click', '#next-flow-step-link', function (e) {
+            nextFlowStep();
         });
 
         // Populate the page with data
@@ -91,10 +109,6 @@ define([
      * Refresh all tabs on the page.
      */
     var refreshPage = function() {
-
-        // Compile handlebars templates while waiting for ajax response
-        var dashboardHeaderTemplate = hbr.compile($('#flow-header-overview-template').html());
-
         surgery.get(surgeryId,
             function(data) {
                 if (data == null) {
@@ -111,35 +125,60 @@ define([
                 flowId = data.FlowID;
                 roomId = data.RoomID;
 
-                // Populate page header
-                flows.getSurgeryTimings(flowId, surgeryId, function (data) {
-                    var flowData = data;
-                    _.forEach(flowData,
-                        function(flowStep) {
-                            flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
-                        });
-
-                    var context = {
-                        Header: surgery,
-                        FlowSteps: flowData
-                    };
-
-                    $('#flow-header-overview').html(dashboardHeaderTemplate(context));
-
-                    var activeStep = _.find(flowData, { StepStatus: 'O' });
-                    loadStepToDashboard(activeStep == null ? 1 : activeStep.StepID);
-                });
+                loadSurgeryTimings();
+                loadSurgeryChat();
             });
 
-        
+
+        setupItemCountTabs(); 
     };
+
+    var loadSurgeryTimings = function () {
+        // Compile handlebars templates while waiting for ajax response
+        var dashboardHeaderTemplate = hbr.compile($('#flow-header-overview-template').html());
+
+        // Populate page header
+        flows.getSurgeryTimings(flowId,
+            surgeryId,
+            function(data) {
+                flowSteps = data;
+                $.each(flowSteps,
+                    function(index, flowStep) {
+                        flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
+
+                        if (flowStep.StepStatus == 'O')
+                            stepId = flowStep.StepID;
+                    });
+
+                var context = {
+                    Header: surgery,
+                    FlowSteps: flowSteps
+                };
+
+                $('#flow-header-overview').html(dashboardHeaderTemplate(context));
+
+                var activeStep = _.find(flowSteps, { StepStatus: 'O' });
+                loadStepToDashboard(activeStep == null ? 1 : activeStep.StepID);
+            });
+    };
+
+    var loadSurgeryChat = function() {
+
+        communicator.findSurgeryMessages(surgeryId,
+            function (data) {
+                var surgeryChatTemplate = hbr.compile($('#surgery-chat-template').html());
+                var chatPanel = $('#surgery-chat-panel');
+                chatPanel.html(surgeryChatTemplate(data))
+                    .scrollTop(chatPanel[0].scrollHeight);
+            });
+    }
 
     var loadInstructions = function (stepId) {
         var instructions = _.filter(surgeryInstructions, { StepID: stepId });
 
         var stepInstructionTemplate = hbr.compile($('#flow-step-instruction-template').html());
-        _.forEach(instructions,
-            function(instruction) {
+        $.each(instructions,
+            function(index, instruction) {
                 instruction.RoleColor = window.APP_ROLE_COLORS[instruction.RoleID];
             });
 
@@ -168,12 +207,104 @@ define([
      */
     var showSelectSurgeryCountsModal = function () {
         $('#select-counts-modal').modal('show');
-        cards.getSurgeryItems(cardId, function (data) {
-            var context = { items: data };
-            var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
-            $('#flow-list-app-header-target').html(itemCountsTemplate(context));
+    };
+
+    /*
+     * Start the surgery
+     */
+    var startSurgery = function () {
+        if (stepId != null) {
+            alert('Surgery already started - can\'t start over again...');
+            return;
+        }
+
+        dashboard.startSurgery(surgeryId, function(data) {
+            alert('STARTING THE SURGERY NOW');  
         });
     };
+    
+    /*
+     * Advance to the next step
+     */
+    var nextFlowStep = function () {
+        if (stepId == flowSteps.length) {
+            alert('You are already on the last step.');
+            return;
+        }
+
+        dashboard.moveNextStep(surgeryId, function (data) {
+            loadSurgeryTimings();
+            alert('MOVED TO NEXT STEP');
+        });
+    }
+
+    /*
+     * Setup tray and other item count tabs
+     * */
+    var setupItemCountTabs = function() {
+
+        item.getTrays(function(data) {
+            $.each(data,
+                function(index, tray) {
+                    // create the tab
+                    $('<li><a href="#tab' +
+                        tray.TrayID +
+                        '" data-toggle="tab">' +
+                        tray.TrayName +
+                        '</a></li>').prependTo('#tray-tab-list');
+
+                    // create the tab content
+                    $('<div class="tab-pane" id="tab' +
+                        tray.TrayID +
+                        '" data-type="tray" data-tray-id="' +
+                        tray.TrayID +
+                        '">' +
+                        tray.TrayName +
+                        ' content</div>').prependTo('#tray-tab-content');
+                });
+
+            setupTab($('#tray-tab-content .tab-pane:first'));
+
+            // make the first tab active
+            $('#tray-tab-list a:first').tab('show');  
+
+        });
+
+    };
+
+    /*
+     * Traverse tabs recursively, populating with data
+     * */
+    var currentAjaxTab;
+    var setupTab = function (currentTab) {
+        currentAjaxTab = currentTab;
+
+        var itemType = currentTab.data("type");
+        var trayId = currentTab.data("tray-id");
+
+        item.find(itemType, trayId, true,
+            function (data) {
+                var context = { items: data };
+                var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+                currentAjaxTab.html(itemCountsTemplate(context));
+
+                currentAjaxTab.find('.slider').slider({
+                    formatter: function(value) {
+                        return 'Current value: ' + value;
+                    }
+                });
+
+                currentAjaxTab.find('.slider').on("slideStop",
+                    function(slideEvt) {
+                        var slider = $(slideEvt.currentTarget).data('slider-id');
+                        $('span[data-slider-val="' + slider + '"]').text(slideEvt.value);
+                    });
+
+                var nextTab = currentAjaxTab.next();
+                if (nextTab.length > 0)
+                    setupTab(nextTab);
+            });
+    }
 
     // Initialize the page.
     init();

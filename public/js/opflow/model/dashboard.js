@@ -38,6 +38,36 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        /**
+         * Advance to next step
+         */
+        startSurgery: function (surgeryId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/start?' + $.param(
+                    {
+                        surgeryId: surgeryId
+                    }
+                ),
+                {},
+                successCallback
+            );
+        },
+
+        /**
+         * Advance to next step
+         */
+        moveNextStep: function (surgeryId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/nextStep?' + $.param(
+                    {
+                        surgeryId: surgeryId
+                    }
+                ),
+                {},
+                successCallback
+            );
         }
     };
 });

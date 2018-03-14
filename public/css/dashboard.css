@@ -3,3 +3,25 @@
     max-height: 100px;
     overflow: auto;
 }
+
+.count-header {
+    
+}
+
+.count-header-item {
+    padding: 0 25px 25px 0;
+    float: left;
+}
+
+.count-body {
+    clear:both;
+}
+
+.chat-panel {
+    background: white;
+    border: 1px solid black;
+}
+.chat-scroller {
+    max-height: 75px;
+    overflow: auto;
+}

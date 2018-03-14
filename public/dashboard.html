@@ -27,6 +27,8 @@
     <!-- WHIRL (spinners)-->
     <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
     <!-- =============== PAGE VENDOR STYLES ===============-->
+    <!-- SLIDER CTRL-->
+    <link rel="stylesheet" href="../vendor/seiyria-bootstrap-slider/dist/css/bootstrap-slider.min.css">
     <!-- WEATHER ICONS-->
     <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
     <!-- =============== BOOTSTRAP STYLES ===============-->
@@ -906,42 +908,26 @@
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-                        <div class="col col-1 col-lg-1">
-                            <table class="action-buttons-table">
-                                <tr>
-                                    <td class="app-back-button">
-                                        <a href="#" id="app-back-button">
-                                            <em class="fa fa-chevron-circle-left"></em>
-                                        </a>
-                                    </td>
-                                </tr>
-                            </table>
-                        </div>
+
 
 
                         <div class="col col-3 col-lg-3">
                             <div class="app-header-table-container">
-                                <table class="app-header-table">
-                                    <thead>
-                                        <tr>
-                                            <th class="content-app-footer-table-label">Room Alerts</th>
-                                            <th></th>
-                                            <th></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><em class="icon-message"></em></td>
-                                            <td>MK</td>
-                                            <td>Grab 2 extra catethers</td>
-                                        </tr>
-                                        <tr>
-                                            <td><em class="icon-message"></em></td>
-                                            <td>MK</td>
-                                            <td>Device dropped off with Circulator</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                <div>
+                                    <h5>Surgery Communication</h5>
+                                </div>
+                                <div>
+                                    <div class="chat-panel">
+                                        <div id="surgery-chat-panel" class="chat-scroller">
+                                        </div>
+                                        <div class="input-group">
+                                            <input class="form-control" type="text" placeholder="Send Message...">
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-default chat-panel-send" type="button">SEND</button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col col-4 col-lg-4">
@@ -991,11 +977,23 @@
 
 
                     <div class="row dashboard-footer">
-                        <div class="col col-12 col-lg-12">
+                        <div class="col col-1 col-lg-1">
+                            <table class="action-buttons-table">
+                                <tr>
+                                    <td class="app-back-button">
+                                        <a href="#" id="app-back-button">
+                                            <em class="fa fa-chevron-circle-left"></em>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="col col-11 col-lg-11">
                             <table class="action-buttons-table">
                                 <tr>
                                     <td>
-                                        <button class="btn btn-success" type="button">
+                                        <button id="next-flow-step-link" class="btn btn-success" type="button">
                                             Next
                                         </button>
                                     </td>
@@ -1049,7 +1047,37 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col col-12 col-lg-12" id="flow-list-app-header-target"></div>
+                        <div class="col col-12 col-lg-12" id="flow-list-app-header-target">
+                            <div class="count-header">
+                                <div class="count-header-item">
+                                    <select>
+                                        <option value="Counts" selected="selected">Counts</option>
+                                        <option value="Usages">Usages</option>
+                                    </select>
+                                </div>
+                                <div class="count-header-item">
+                                    Needle Count <input type="number" value="0" />
+                                </div>
+                                <div class="count-header-item">
+                                    Sharps Count <input type="number" value="0" />
+                                </div>
+                            </div>
+                            <div class="count-body">
+                                <ul id="tray-tab-list" class="nav nav-tabs">
+                                    <li><a data-toggle="tab" href="#supplies">Supplies</a></li>
+                                    <li><a data-toggle="tab" href="#instruments">Instruments</a></li>
+                                </ul>
+
+                                <div id="tray-tab-content" class="tab-content">
+                                    <div id="supplies" class="tab-pane fade in active" data-type="SUPPLY">
+                                        Supplies
+                                    </div>
+                                    <div id="instruments" class="tab-pane fade in" data-type="INSTRUMENT">
+                                        Instruments
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col col-12 col-lg-12" id="flow-list-target"></div>
@@ -1061,7 +1089,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Step Flow Button template -->
     <script id="flow-header-overview-template" type="text/x-handlebars-template">
         <table class="content-app-heading-table">
@@ -1113,8 +1141,10 @@
                 </tr>
             </tbody>
         </table>
+
+
     </script>
-    
+
     <!-- Step Instruction template -->
     <script id="flow-step-instruction-template" type="text/x-handlebars-template">
         {{#each this}}
@@ -1138,6 +1168,71 @@
             </table>
         </div>
         {{/each}}
+    </script>
+
+    <!-- Surgery Chat template -->
+    <script id="surgery-chat-template" type="text/x-handlebars-template">
+        {{#each this}}
+        <div>
+            <span class="fa-stack fa-1x">
+                <i class="fa fa-comment-o fa-stack-2x"></i>
+                <span class="fa fa-stack-1x">{{UserName}}</span>
+            </span>
+            <span style="text-align: center">{{Message}}</span>
+        </div>
+        {{/each}}
+    </script>
+
+    <!-- Item Count Table template -->
+    <script id="item-count-template" type="text/x-handlebars-template">
+        <table class="table table-hover mb-mails">
+            <thead>
+                <tr>
+                    <th>
+                        <div class="row">
+                            <div class="col col-5 col-lg-5">
+                                Item Name
+                            </div>
+                            <div class="col col-1 col-lg-1">
+                                Item Type
+                            </div>
+                            <div class="col col-1 col-lg-1">
+                                Unit Cost
+                            </div>
+                            <div class="col col-2 col-lg-2">
+                                Qty Used
+                            </div>
+                            <div class="col col-1 col-lg-1"></div>
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each items}}
+                <tr>
+                    <td>
+                        <div class="row card-list-item">
+                            <div class="col col-5 col-lg-5">
+                                {{this.ItemDescription}}
+                            </div>
+                            <div class="col col-1 col-lg-1">
+                                {{this.ItemType}}
+                            </div>
+                            <div class="col col-1 col-lg-1">
+                                {{this.UnitCost}}
+                            </div>
+                            <div class="col col-2 col-lg-2">
+                                <input type="number" class="use-quantity" data-item-id="{{this.ItemID}}" value="{{this.QtyUsed}}" />
+                            </div>
+                            <div class="col col-1 col-lg-1">
+                                <button class="btn btn-success update-use-count-button" type="button" data-item-id="{{this.ItemID}}">UPDATE</button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
     </script>
 
     <!-- =============== APP SCRIPTS ===============-->

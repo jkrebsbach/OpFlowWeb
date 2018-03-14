@@ -23,16 +23,43 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Passes an array of Card objects to the success callback.
+         * Passes an array of message objects to the success callback.
+         * @param surgeryId surgery to filter messages against successCallback
          * @param function successCallback
          */
-        find: function(successCallback) {
+        findSurgeryMessages: function(surgeryId, successCallback) {
             opflowXhr.get(
-                '/api/card/list',
+                '/api/message/list',
                 {
-                    userId: 1,
-                    providerId: 1,
-                    locationId: 1
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes an array of Card objects to the success callback.
+         * @param recipientId userId as target of communication history
+         * @param function successCallback
+         */
+        findPersonalMessages: function (recipientId, successCallback) {
+            opflowXhr.get(
+                '/api/message/list',
+                {
+                    recipientId: recipientId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Returns all active communications for a particular user
+         * @param function successCallback
+         */
+        findMessageGroups: function (successCallback) {
+            opflowXhr.get(
+                '/api/message/groups',
+                {
                 },
                 successCallback
             );

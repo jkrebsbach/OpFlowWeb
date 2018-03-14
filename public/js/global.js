@@ -21,7 +21,8 @@ requirejs.config({
         handlebars: '../vendor/handlebars/handlebars',
         lodash: '../vendor/lodash/lodash.min',
         text: 'vendor/text/text',
-        bootstrap: '../vendor/bootstrap/dist/js/bootstrap'
+        bootstrap: '../vendor/bootstrap/dist/js/bootstrap',
+        slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'
     },
     shim: {
         bootstrap: { deps: ['jquery']}
