@@ -77,16 +77,13 @@ define(['jquery',
             }
         });
 
-        //Template
+        //Three Buttons on the bottom of the New Surgery Page
         $('#savedone-button').click(function() {
-            //getPatientID(getCaseID(publishSurgeryToDatabase()));  
-            //window.history.back(); 
-            //This will iterate through the 3 API calls syncrounously and end with a back button return.  
             saveDoneButtonClicked();   
         });
         $('#savenew-button').click(function() {
-            getPatientIDNoBackButton();
-            //location.reload(true);
+            saveButtonClicked();
+            
         });
         $('#discard-button').click(function() {
             window.history.back();
@@ -119,8 +116,6 @@ define(['jquery',
     }
 
     function getRoomList(){
-        //alert(locationId);
-        //First we have to do another API call to get the patientInfo.
 
         room.get(function(data) {
             PopulateRoomDropDown(data);
@@ -131,8 +126,7 @@ define(['jquery',
         function CardFlowRoomAPIcall(bundleId) {
 
             card.getBundleDefault(bundleId,
-                function() {
-                    console.log(data);
+                function(data) {
                     $('#defaultCard').val(data.CardDescription);
                     $('#defaultFlow').val(data.FlowDescription);
                     $('#defaultRoom').val(data.RoomDescription);
@@ -195,11 +189,13 @@ define(['jquery',
 
     function PopulateOtherFields(data, option) {
         switch(option) {
+            
             case 'loadSurgeon':
+            console.log(data);
                 $('#surgeonName').empty();
                 $.each(data, function (i, item) {
                     $('#surgeonName').append($('<option>', { 
-                        value: item.LastName,
+                        value: item.UserID,
                         text : item.LastName
                     }));
                 });
@@ -214,16 +210,14 @@ define(['jquery',
                 });
                 //Grab the bundle value, and call DefaultCardFlowRoom
                 this.bundleId = $('#Bundle').val();
-                alert(this.bundleId);
                 CardFlowRoomAPIcall(this.bundleId);
                 break;
 
             case 'loadDefaultCardFlowRoomFromCPT':
                 //Grab the Specialty ID to figure out which Array is needed (Do we need to do this?)
-                $('#defaultCard').val(data.CardID);
-                $('#defaultFlow').val(data.TemplateFlowID);
-                $('#defaultRoom').val(data.TemplateRoomID);
-                console.log(data);
+                $('#defaultCard').val(data.CardDescription);
+                $('#defaultFlow').val(data.FlowDescription);
+                $('#defaultRoom').val(data.RoomDescription);
                 break;
             default:
                 break;
@@ -243,13 +237,45 @@ define(['jquery',
     function saveDoneButtonClicked() { 
 
         surgery.newSurgery(
-            "1", "123",
-            "2018-03-13T22:14:34.303Z", "MS",
-            "M", "Matthew", "Schleder", 123, 123, 123,
-            1, 1, "250", "2018-03-13T22:14:34.303Z",
-            function (data) {
+            $('#EHRCase').val(),                        //caseNbr (string)
+            $('#patientID').val(),                      //ptAcctNbr (string)
+            $('#dateOfBirth').val() + 'T00:00:00.000Z', //ptDOB (dateTime) "2018-03-13T22:14:34.303Z"
+            $('#initials').val(),                       //PtInitials (string)
+            $('#gender').val(),                         //ptGender (string)
+            $('#fname').val(),                          //ptFirstName (string)
+            $('#lname').val(),                          //ptLastName (string)
+            $('#bmi').val(),                            //PtBMI (int)
+            $('#Specialty').val(),                      //specialtyID (int)
+            $('#surgeonName').val(),                    //surgeonUserID (string)
+            $('#roomList').val(),                       //roomID (int)
+            $('#Bundle').val(),                         //BundleID (int)
+            $('#CPTCodes').val(),                       //CptCode (string)
+            $('#dateofsurgery').val() + 'T' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "2018-03-13T22:14:34.303Z"
+            function (data) {       //Success callback
                 var surgeryId = data;
-                alert('NEW SURGERY!  AWESOMES!');
+                window.location.href = "/surgery.html?surgeryId=" + surgeryId; //Go to new surgery page for done button
+            });
+    }
+
+    function saveNewButtonClicked() { 
+
+        surgery.newSurgery(
+            $('#EHRCase').val(),                        //caseNbr (string)
+            $('#patientID').val(),                      //ptAcctNbr (string)
+            $('#dateOfBirth').val() + 'T00:00:00.000Z', //ptDOB (dateTime) "2018-03-13T22:14:34.303Z"
+            $('#initials').val(),                       //PtInitials (string)
+            $('#gender').val(),                         //ptGender (string)
+            $('#fname').val(),                          //ptFirstName (string)
+            $('#lname').val(),                          //ptLastName (string)
+            $('#bmi').val(),                            //PtBMI (int)
+            $('#Specialty').val(),                      //specialtyID (int)
+            $('#surgeonName').val(),                    //surgeonUserID (string)
+            $('#roomList').val(),                       //roomID (int)
+            $('#Bundle').val(),                         //BundleID (int)
+            $('#CPTCodes').val(),                       //CptCode (string)
+            $('#dateofsurgery').val() + 'T' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "2018-03-13T22:14:34.303Z"
+            function () {       //Success callback
+                location.reload(true);
             });
     }
 
