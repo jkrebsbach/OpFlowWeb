@@ -75,12 +75,39 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Saves the provided card object.  If id is provided, updates; otherwise creates new.
+         * Send a message to the surgery communication group.
          * @param cardObject
          * @param function successCallback
          */
-        save: function(cardObject, successCallback) {
+        sendSurgeryMessage: function(surgeryId, message, successCallback) {
+            opflowXhr.post(
+                '/api/message?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        message: message
+                    }
+                ),
+                {},
+                successCallback
+            );
+        },
 
+        /**
+         * Send a personal message to one individual.
+         * @param cardObject
+         * @param function successCallback
+         */
+        sendPrivateMessage: function (recipientId, message, successCallback) {
+            opflowXhr.post(
+                '/api/message?' + $.param(
+                    {
+                        recipientId: recipientId,
+                        message: message
+                    }
+                ),
+                {},
+                successCallback
+            );
         },
 
         /**
