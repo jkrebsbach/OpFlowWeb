@@ -1,0 +1,48 @@
+<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>
+                <div class="row">
+                    <div class="col col-5 col-lg-5">
+                        Item Name
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        Item Type
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        Unit Cost
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        Qty Used
+                    </div>
+                    <div class="col col-1 col-lg-1"></div>
+                </div>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each items}}
+        <tr>
+            <td>
+                <div class="row card-list-item">
+                    <div class="col col-5 col-lg-5">
+                        {{this.ItemDescription}}
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        {{this.ItemType}}
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        {{this.UnitCost}}
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <input type="number" class="use-quantity" data-item-id="{{this.ItemID}}" value="{{this.QtyUsed}}"/>
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        <button class="btn btn-success update-use-count-button" type="button" data-item-id="{{this.ItemID}}">UPDATE</button>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

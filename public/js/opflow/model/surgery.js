@@ -114,6 +114,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 {},
                 successCallback
             );
+        },
+
+        /**
+         * Assign a room to this surgery.
+         * @param surgeryId
+         * @param roomId
+         * @param successCallback
+         */
+        updateItemUsedQuantity: function (surgeryId, itemId, quantity, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/updateCounts',
+                {
+                    SurgeryID: surgeryId,
+                    ItemID: itemId,
+                    Quantity: quantity
+                },
+                successCallback
+            );
         }
     };
 });

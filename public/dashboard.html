@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 
 <!--  -----------------------------------------------------------------------------------------------------------    -->
@@ -36,9 +36,9 @@
 
     <!-- =============== OPFLOW STYLES ===============-->
     <link rel="stylesheet" href="css/opflow.css">
+    <link rel="stylesheet" href="css/dashboard.css">
 
     <!-- =============== VENDOR SCRIPTS ===============-->
-
     <!-- JQUERY-->
     <script src="../vendor/jquery/dist/jquery.js"></script>
     <!-- MODERNIZR-->
@@ -48,1074 +48,1100 @@
     <!-- SLIMSCROLL-->
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
 
+
+
     <!-- Require.js -->
     <script src="/js/require.js"></script>
     <script>
         var OpFlow = OpFlow || {};
         // Load global modules -- do not edit this line
         // Functionality that is common to all pages in the app is managed from the global.js module.
-        require(['/js/global.js'], function() {
+        require(['/js/global.js'], function () {
 
 
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/dashboard'])
+            require(['opflow/controller/dashboard']);
         });
     </script>
 
 </head>
 
 <body>
-<div class="wrapper">
-<!-- top navbar-->
-<header class="topnavbar-wrapper">
+    <div class="wrapper">
+        <!-- top navbar-->
+        <header class="topnavbar-wrapper">
 
 
 
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-    <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
-    <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
-
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+            <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
 
 
 
 
-    <nav class="navbar navbar-fixed-top">
-        <div class="app-navbar row">
-                <div class="col col-1 col-lg-1">
-                    <div class="pull-left">
-                        <a href="/">
-                            <div class="app-logo">
-                                <img class="img-responsive" src="img/logo.png" alt="App Logo">
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <div class="col col-3 col-lg-3 navbar-supplement">
-                </div>
-                <div class="col col-4 col-lg-4 page-title">
-                    <h1>Dashboard</h1>
-                </div>
-                <div class="col col-3 col-lg-3 navbar-supplement">
-                    <div class="pull-right">
-                        <table>
-                            <tbody>
-                            <tr>
-                                <td><strong><span id="current-user-name"></span></strong></td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="col col-1 col-lg-1">
-                    <div class="nav navbar-nav pull-right dropdown">
-                        <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                        <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <em class="fa fa-navicon"></em>
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="app-main-nav">
-                            <a class="dropdown-item" href="/home.html">Home</a>
-                            <a class="dropdown-item" href="/search.html">Search Case</a>
-                            <a class="dropdown-item" href="/cards.html">Card List</a>
-                            <a class="dropdown-item" href="/schedule.html">Schedule</a>
-                            <a class="dropdown-item" href="/new-surgery.html">New Surgery</a>
-                            <a class="dropdown-item" href="/administration.html">Administration</a>
-                            <a class="dropdown-item" href="/analytics.html">Analytics</a>
-                            <a class="dropdown-item" href="/dashboard.html">Dashboard</a>
-                            <a class="dropdown-item" href="/flow.html">Flow</a>
-                            <a class="dropdown-item" href="/flow-list.html">Flow List</a>
-                            <a class="dropdown-item" href="/card.html">Card</a>
-                            <a class="dropdown-item" href="/rooms.html">Room List</a>
-                            <a class="dropdown-item" href="/surgery.html">Surgery</a>
-                            <a class="dropdown-item" href="/room-setup.html">Room Setup</a>
-                        </div>
-                    </div>
-                </div>
-        </div>
-    </nav>
-
-</header>
-
-
-<!-- Main section-->
-<section>
-<!-- Page content-->
-<div class="content-wrapper">
-<div class="content-app-heading" id="content-app-heading">
-
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  OPFLOW                                -->
-    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
-<!--
-This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
-/public/cards.html
-/public/js/opflow/controller/cards.js
-/public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
-                                                            appropriate directory in /public/js/opflow/views following
-                                                            the example for the header for the cards page.
-
--->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-
-
-</div>
-
-
-
-<div class="row main-content-row">
-    <div class="col col-12 col-lg-12">
-        <!-- Main content here -->
-
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-        <!--  OPFLOW                                 -->
-        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
-        <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
-         <!-- (as we do for example on the cards.html page) is  -->
-        <!--  at your discretion.  -->
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-        <ul class="nav nav-tabs">
-            <li class="active"><a data-toggle="tab" href="#main">Main</a></li>
-            <li><a data-toggle="tab" href="#comments">Comments</a></li>
-            <li><a data-toggle="tab" href="#counts">Counts</a></li>
-            <li><a data-toggle="tab" href="#media">Media</a></li>
-            <li><a data-toggle="tab" href="#equipment">Equipment</a></li>
-            <li><a data-toggle="tab" href="#room">Room</a></li>
-        </ul>
-
-        <div class="tab-content">
-            <div id="main" class="tab-pane fade in active">
-                <!-- START MAIN TAB -->
-                <div  class="row">
-                <div class="col col-8 col-lg-8 border-right">
-
-                    <div class="row">
-                        <h2 style="padding-top:0;margin-top:0;">Comments</h2>
-                        <div class="col col-6 col-lg-6">
-                            <table class="app-data-table">
-                                <thead>
-                                <tr>
-                                    <th class="cpt-code app-data-table-header">Circulator</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr>
-                                    <td style="border: 1px solid blue;">
-                                        During Induction: Prep Right Leg,<br>
-                                        Drape above and below. Check to<br>
-                                        make sure devices are on cart<br>
-                                        next to table.<br>
-                                        Make sure access to right arm and<br>
-                                        right leg. Pateints BMI is high and<br>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="col col-6 col-lg-6">
-                            <table class="app-data-table">
-                                <thead>
-                                <tr>
-                                    <th class="cpt-code app-data-table-header">Tech</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr>
-                                    <td style="border: 1px solid black;">
-                                        During Induction: Prep Right Leg,<br>
-                                        Drape above and below. Check to<br>
-                                        make sure devices are on cart<br>
-                                        next to table.<br>
-                                        Make sure access to right arm and<br>
-                                        right leg. Pateints BMI is high and<br>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                    </div>
-                    <div class="row border-bottom">
-                        <div class="col col-6 col-lg-6">
-                            <table class="app-data-table">
-                                <thead>
-                                <tr>
-                                    <th class="cpt-code app-data-table-header">Anesthesia</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr>
-                                    <td style="border: 1px solid orange;">
-                                        DurNinogteInsd: uction: Check to make<br>
-                                        sure devices are on cart next to<br>
-                                        table.<br>
-                                        Make sure access to right arm and<br>
-                                        right leg. Pateints BMI is high<br>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="col col-6 col-lg-6">
-                            <table class="app-data-table">
-                                <thead>
-                                <tr>
-                                    <th class="cpt-code app-data-table-header">Rep Notes</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr>
-                                    <td style="border: 1px solid purple;">
-                                        <br><br><br><br><br>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-
-                    <div class="row">
-                        <h2>Counts</h2>
-                        <div class="col col-6 col-lg-6">
-                            <table class="app-data-table">
-                                <thead>
-                                <tr>
-                                    <th class="app-data-table-header">Instruments</th>
-                                    <th class="app-data-table-header">Used</th>
-                                    <th class="app-data-table-header">Open</th>
-                                    <th class="app-data-table-header">Hold</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                </tbody>
-                            </table>
-                            <div class="row">
-                                <div class="col col-12 col-lg-12 p-lg">
-                                    <h3 class="text-danger text-center">TOTAL INSTRUMENTS @ Open:<br>132</h3>
+            <nav class="navbar navbar-fixed-top">
+                <div class="app-navbar row">
+                    <div class="col col-1 col-lg-1">
+                        <div class="pull-left">
+                            <a href="/">
+                                <div class="app-logo">
+                                    <img class="img-responsive" src="img/logo.png" alt="App Logo">
                                 </div>
-                            </div>
+                            </a>
                         </div>
-                        <div class="col col-6 col-lg-6">
-                            <table class="app-data-table">
-                                <thead>
-                                <tr>
-                                    <th class="app-data-table-header">Disposables</th>
-                                    <th class="app-data-table-header">Used</th>
-                                    <th class="app-data-table-header">Open</th>
-                                    <th class="app-data-table-header">Hold</th>
-                                </tr>
-                                </thead>
+                    </div>
+                    <div class="col col-3 col-lg-3 navbar-supplement">
+                    </div>
+                    <div class="col col-4 col-lg-4 page-title">
+                        <h1>Dashboard</h1>
+                    </div>
+                    <div class="col col-3 col-lg-3 navbar-supplement">
+                        <div class="pull-right">
+                            <table>
                                 <tbody>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>2</td>
-                                </tr>
+                                    <tr>
+                                        <td><strong><span id="current-user-name"></span></strong></td>
+                                    </tr>
                                 </tbody>
                             </table>
-                            <div class="row">
-                                <div class="col col-12 col-lg-12 p-lg">
-                                    <h3 class="text-danger text-center">TOTAL DISPOSABLES @ Open:<br>132</h3>
-                                </div>
+                        </div>
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        <div class="nav navbar-nav pull-right dropdown">
+                            <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                            <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <em class="fa fa-navicon"></em>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="app-main-nav">
+                                <a class="dropdown-item" href="/home.html">Home</a>
+                                <a class="dropdown-item" href="/search.html">Search Case</a>
+                                <a class="dropdown-item" href="/cards.html">Card List</a>
+                                <a class="dropdown-item" href="/schedule.html">Schedule</a>
+                                <a class="dropdown-item" href="/new-surgery.html">New Surgery</a>
+                                <a class="dropdown-item" href="/administration.html">Administration</a>
+                                <a class="dropdown-item" href="/analytics.html">Analytics</a>
+                                <a class="dropdown-item" href="/dashboard.html">Dashboard</a>
+                                <a class="dropdown-item" href="/flow.html">Flow</a>
+                                <a class="dropdown-item" href="/flow-list.html">Flow List</a>
+                                <a class="dropdown-item" href="/card.html">Card</a>
+                                <a class="dropdown-item" href="/rooms.html">Room List</a>
+                                <a class="dropdown-item" href="/surgery.html">Surgery</a>
+                                <a class="dropdown-item" href="/room-setup.html">Room Setup</a>
                             </div>
                         </div>
-
                     </div>
-
-
                 </div>
-                <div class="col col-4 col-lg-4">
-                    <!-- Right Side -->
+            </nav>
+
+        </header>
 
 
-                    <div class="row order-bottom">
-                        <h2 style="padding-top:0;margin-top:0;padding-left:20px;">Media</h2>
-                        <div class="col col-6 col-lg-6">
-                            <img src="img/left-thigh.jpg" width="105" height="93" class="p-lg">
-                            <img src="img/lithotomy.jpg" width="190" height="142" class="p-lg">
-                        </div>
-                        <div class="col col-6 col-lg-6">
-                            <img src="http://via.placeholder.com/200x100" class="p-lg">
-                            <img src="http://via.placeholder.com/200x100" class="p-lg">
-                        </div>
-                    </div>
+        <!-- Main section-->
+        <section>
+            <!-- Page content-->
+            <div class="content-wrapper">
+                <div class="content-app-heading" id="content-app-heading">
 
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  OPFLOW                                -->
+                    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
+                    <!--
+                    This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+                    /public/cards.html
+                    /public/js/opflow/controller/cards.js
+                    /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                                                appropriate directory in /public/js/opflow/views following
+                                                                                the example for the header for the cards page.
 
-                    <div class="row p-t-lg border-bottom">
-                        <div class="col col-6 col-lg-6">
-                            <h2>Equipment</h2>
-                            <table class="app-data-table">
-                                <thead>
-                                <tr>
-                                    <th class="app-data-table-header">Disposables</th>
-                                    <th class="app-data-table-header">Open</th>
-                                    <th class="app-data-table-header">Hold</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr>
-                                    <td>SUT VICRYL 4-0</td>
-                                    <td>2</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>SUT VICRYL 4-0</td>
-                                    <td>2</td>
-                                    <td>2</td>
-                                </tr>
-                                </tbody>
-                            </table>
-                            <span class="add-sign"><em class="icon-plus"></em></span>
-                        </div>
-                    </div>
+                    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-                    <div class="row">
-                        <div class="col col-6 col-lg-6">
-                            <h2>Room</h2>
-                            <img src="img/surgeon.jpg" width="364" height="273">
-                        </div>
-                    </div>
 
 
                 </div>
 
 
 
-
-
-
-
-
-
-
-            </div>
-
-
-
-
-
-
-                <!-- END MAIN TAB -->
-            </div>
-            <div id="comments" class="tab-pane fade in">
-
-                <!-- COMMENTS TAB -->
-
-                <h3>Comments</h3>
-
-                <div class="row app-section-row">
-                    <div class="col col-8 col-lg-8">
-                        <table class="app-data-table">
-                            <thead>
-                                <tr>
-                                    <th class="content-app-heading-table-label">
-                                        Circulator
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        <textarea class="form-control note-editor" rows="5"></textarea>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="col col-4 col-lg-4">
-                        <table class="app-data-table">
-                            <thead>
-                                <tr>
-                                    <th class="content-app-heading-table-label">Tech</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>
-                                    <textarea class="form-control note-editor" rows="5"></textarea>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-
-                <div class="row app-section-row">
-                    <div class="col col-8 col-lg-8">
-                        <table class="app-data-table">
-                            <thead>
-                            <tr>
-                                <th class="content-app-heading-table-label">
-                                    Anesthesia Notes
-                                </th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>
-                                    <textarea class="form-control note-editor" rows="5"></textarea>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="col col-4 col-lg-4">
-                        <table class="app-data-table">
-                            <thead>
-                            <tr>
-                                <th class="content-app-heading-table-label">Rep Notes</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>
-                                    <textarea class="form-control note-editor" rows="5"></textarea>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- END COMMENTS TAB -->
-
-            </div>
-            <div id="counts" class="tab-pane fade in">
-
-                <!-- COUNTS TAB -->
-
-                <h3>Counts</h3>
-
-
-                <div class="row app-section-row">
-                    <div class="col col-6 col-lg-6">
-                        <table class="app-data-table">
-                            <thead>
-                            <tr>
-                                <th class="content-app-heading-table-label">
-                                    Instruments
-                                </th>
-                                <th colspan="5"></th>
-                            </tr>
-                            <tr>
-                                <th class="cpt-code">Description</th>
-                                <th class="quantity text-right">Open</th>
-                                <th class="hold text-right">Hold</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Clamp Hemostat CVD 5.5</td>
-                                    <td class="text-right">5</td>
-                                    <td class="text-right">3</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD 5.5</td>
-                                    <td class="text-right">5</td>
-                                    <td class="text-right">3</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD 5.5</td>
-                                    <td class="text-right">5</td>
-                                    <td class="text-right">3</td>
-                                </tr>
-                                <tr>
-                                    <td>Clamp Hemostat CVD 5.5</td>
-                                    <td class="text-right">5</td>
-                                    <td class="text-right">3</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="col col-6 col-lg-6">
-                        <table class="app-data-table">
-                            <thead>
-                            <tr>
-                                <th class="content-app-heading-table-label">
-                                    Disposables
-                                </th>
-                                <th colspan="5"></th>
-                            </tr>
-                            <tr>
-                                <th class="cpt-code">Description</th>
-                                <th class="quantity text-right">Open</th>
-                                <th class="hold text-right">Hold</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>Clamp Hemostat CVD 5.5</td>
-                                <td class="text-right">5</td>
-                                <td class="text-right">3</td>
-                            </tr>
-                            <tr>
-                                <td>Clamp Hemostat CVD 5.5</td>
-                                <td class="text-right">5</td>
-                                <td class="text-right">3</td>
-                            </tr>
-                            <tr>
-                                <td>Clamp Hemostat CVD 5.5</td>
-                                <td class="text-right">5</td>
-                                <td class="text-right">3</td>
-                            </tr>
-                            <tr>
-                                <td>Clamp Hemostat CVD 5.5</td>
-                                <td class="text-right">5</td>
-                                <td class="text-right">3</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- END COUTNS TAB -->
-
-            </div>
-            <div id="media" class="tab-pane fade in">
-                <span class="add-sign"><em class="icon-plus"></em></span>
-
-                <div class="row p-lg">
-                    <div class="col col-6 col-lg-6 p-lg">
-                        <img src="http://via.placeholder.com/400x200">
-                    </div>
-                    <div class="col col-6 col-lg-6 p-lg">
-                        <img src="http://via.placeholder.com/400x200">
-                    </div>
-                </div>
-                <div class="row p-lg">
-                    <div class="col col-6 col-lg-6 p-lg">
-                        <img src="http://via.placeholder.com/400x200">
-                    </div>
-                    <div class="col col-6 col-lg-6 p-lg">
-                        <img src="http://via.placeholder.com/400x200">
-                    </div>
-                </div>
-                <div class="row p-lg">
-                    <div class="col col-6 col-lg-6 p-lg">
-                        <img src="http://via.placeholder.com/400x200">
-                    </div>
-                    <div class="col col-6 col-lg-6 p-lg">
-                        <img src="http://via.placeholder.com/400x200">
-                    </div>
-                </div>
-
-
-            </div>
-            <div id="equipment" class="tab-pane fade in">
-                <h3>Equipment</h3>
-
-                <div class="row app-section-row">
+                <div class="row main-content-row">
                     <div class="col col-12 col-lg-12">
-                        <table class="app-data-table">
-                            <thead>
-                            <tr>
-                                <th class="content-app-heading-table-label">
-                                </th>
-                                <th colspan="5"></th>
-                            </tr>
-                            <tr>
-                                <th class="cpt-code">Description</th>
-                                <th class="quantity text-right">Open</th>
-                                <th class="hold text-right">Hold</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>Clamp Hemostat CVD 5.5</td>
-                                <td class="text-right">5</td>
-                                <td class="text-right">3</td>
-                            </tr>
-                            <tr>
-                                <td>Clamp Hemostat CVD 5.5</td>
-                                <td class="text-right">5</td>
-                                <td class="text-right">3</td>
-                            </tr>
-                            <tr>
-                                <td>Clamp Hemostat CVD 5.5</td>
-                                <td class="text-right">5</td>
-                                <td class="text-right">3</td>
-                            </tr>
-                            <tr>
-                                <td>Clamp Hemostat CVD 5.5</td>
-                                <td class="text-right">5</td>
-                                <td class="text-right">3</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                        <!-- Main content here -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  OPFLOW                                 -->
+                        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+                        <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
+                         <!-- (as we do for example on the cards.html page) is  -->
+                        <!--  at your discretion.  -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
 
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a data-toggle="tab" href="#main">Main</a></li>
+                            <li><a data-toggle="tab" href="#comments">Comments</a></li>
+                            <li><a data-toggle="tab" href="#cardItems">Card Items</a></li>
+                            <li><a data-toggle="tab" href="#media">Media</a></li>
+                            <li><a data-toggle="tab" href="#equipment">Equipment</a></li>
+                            <li><a data-toggle="tab" href="#room">Room</a></li>
+                        </ul>
 
-            </div>
-            <div id="room" class="tab-pane fade in">
-
-
-                <!-- START ROOM TAB -->
-                <div class="row">
-                    <div class="col col-2 col-lg-2"></div>
-                    <div class="col col-8 col-lg-8">
-                        <div class="row">
-                            <div class="col col-12 col-lg-12">
+                        <div class="tab-content">
+                            <div id="main" class="tab-pane fade in active">
+                                <!-- START MAIN TAB -->
                                 <div class="row">
-
-
-
-
-
-                                    <div class="col col-4 col-lg-4 dashboard-top-column">
-                                        <!-- Top Left Section -->
-                                        <table class="dashboard-room-table">
-                                            <tr>
-                                                <td>Foley</td>
-                                                <td>
-                                                    <label class="switch switch-sm">
-                                                        <input checked="" type="checkbox">
-                                                        <span></span>
-                                                    </label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>Chloraprep</td>
-                                                <td>
-                                                    <label class="switch switch-sm">
-                                                        <input type="checkbox">
-                                                        <span></span>
-                                                    </label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>Betadine</td>
-                                                <td>
-                                                    <label class="switch switch-sm">
-                                                        <input type="checkbox">
-                                                        <span></span>
-                                                    </label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>&nbsp;</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Ioban</td>
-                                                <td>
-                                                    <label class="switch switch-sm">
-                                                        <input checked="" type="checkbox">
-                                                        <span></span>
-                                                    </label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>Supine</td>
-                                                <td>
-                                                    <label class="switch switch-sm">
-                                                        <input type="checkbox">
-                                                        <span></span>
-                                                    </label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>Prone</td>
-                                                <td>
-                                                    <label class="switch switch-sm">
-                                                        <input type="checkbox">
-                                                        <span></span>
-                                                    </label>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </div>
-                                    <div class="col col-8 col-lg-8">
-                                        <!-- Top Right Section -->
+                                    <div class="col col-8 col-lg-8 border-right">
 
                                         <div class="row">
-                                            <div class="col col-12 col-lg-12 dashboard-patient-image">
-                                                <img src="img/surgeon.jpg" width="364" height="273" style="margin:auto;">
+                                            <h2 style="padding-top:0;margin-top:0;">Instructions</h2>
+
+                                        </div>
+                                        <div id="flowStepInstructions"></div>
+                                        <div class="row border-bottom">
+                                            &nbsp;
+                                        </div>
+
+                                        <div class="row">
+
+                                            <h2>Counts</h2>
+                                            <div class="col col-6 col-lg-6">
+                                                <table class="app-data-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="app-data-table-header">Instruments</th>
+                                                            <th class="app-data-table-header">Used</th>
+                                                            <th class="app-data-table-header">Open</th>
+                                                            <th class="app-data-table-header">Hold</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <div class="row">
+                                                    <div class="col col-12 col-lg-12 p-lg">
+                                                        <h3 class="text-danger text-center">
+                                                            TOTAL INSTRUMENTS @ Open:<br>132
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col col-6 col-lg-6">
+                                                <table class="app-data-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="app-data-table-header">Disposables</th>
+                                                            <th class="app-data-table-header">Used</th>
+                                                            <th class="app-data-table-header">Open</th>
+                                                            <th class="app-data-table-header">Hold</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Clamp Hemostat CVD</td>
+                                                            <td>2</td>
+                                                            <td>5</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <div class="row">
+                                                    <div class="col col-12 col-lg-12 p-lg">
+                                                        <h3 class="text-danger text-center">
+                                                            TOTAL DISPOSABLES @ Open:<br>132
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+                                    <div class="col col-4 col-lg-4">
+                                        <!-- Right Side -->
+
+
+                                        <div class="row order-bottom">
+                                            <h2 style="padding-top:0;margin-top:0;padding-left:20px;">Media</h2>
+                                            <div class="col col-6 col-lg-6">
+                                                <img src="img/left-thigh.jpg" width="105" height="93" class="p-lg">
+                                                <img src="img/lithotomy.jpg" width="190" height="142" class="p-lg">
+                                            </div>
+                                            <div class="col col-6 col-lg-6">
+                                                <img src="http://via.placeholder.com/200x100" class="p-lg">
+                                                <img src="http://via.placeholder.com/200x100" class="p-lg">
                                             </div>
                                         </div>
+
+
+                                        <div class="row p-t-lg border-bottom">
+                                            <div class="col col-6 col-lg-6">
+                                                <h2>Equipment</h2>
+                                                <table class="app-data-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="app-data-table-header">Disposables</th>
+                                                            <th class="app-data-table-header">Open</th>
+                                                            <th class="app-data-table-header">Hold</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>SUT VICRYL 4-0</td>
+                                                            <td>2</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>SUT VICRYL 4-0</td>
+                                                            <td>2</td>
+                                                            <td>2</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <span class="add-sign"><em class="icon-plus"></em></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col col-6 col-lg-6">
+                                                <h2>Room</h2>
+                                                <img src="img/surgeon.jpg" width="364" height="273">
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+
+
+
+
+
+
+
+
+
+                                </div>
+
+
+
+
+
+
+                                <!-- END MAIN TAB -->
+                            </div>
+                            <div id="comments" class="tab-pane fade in">
+
+                                <!-- COMMENTS TAB -->
+
+                                <h3>Comments</h3>
+
+                                <div class="row app-section-row">
+                                    <div class="col col-8 col-lg-8">
+                                        <table class="app-data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="content-app-heading-table-label">
+                                                        Circulator
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <textarea class="form-control note-editor" rows="5"></textarea>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col col-4 col-lg-4">
+                                        <table class="app-data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="content-app-heading-table-label">Tech</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <textarea class="form-control note-editor" rows="5"></textarea>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
                                     </div>
                                 </div>
-                                <div class="row dashboard-room-notes">
+
+
+                                <div class="row app-section-row">
+                                    <div class="col col-8 col-lg-8">
+                                        <table class="app-data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="content-app-heading-table-label">
+                                                        Anesthesia Notes
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <textarea class="form-control note-editor" rows="5"></textarea>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col col-4 col-lg-4">
+                                        <table class="app-data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="content-app-heading-table-label">Rep Notes</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <textarea class="form-control note-editor" rows="5"></textarea>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- END COMMENTS TAB -->
+
+                            </div>
+                            <div id="cardItems" class="tab-pane fade in">
+
+                                <!-- CARD ITEMS TAB -->
+
+                                <h3>Card Items</h3>
+
+
+                                <div class="row app-section-row">
+                                    <div class="col col-6 col-lg-6">
+                                        <table class="app-data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="content-app-heading-table-label">
+                                                        Instruments
+                                                    </th>
+                                                    <th colspan="5"></th>
+                                                </tr>
+                                                <tr>
+                                                    <th class="cpt-code">Description</th>
+                                                    <th class="quantity text-right">Open</th>
+                                                    <th class="hold text-right">Hold</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col col-6 col-lg-6">
+                                        <table class="app-data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="content-app-heading-table-label">
+                                                        Disposables
+                                                    </th>
+                                                    <th colspan="5"></th>
+                                                </tr>
+                                                <tr>
+                                                    <th class="cpt-code">Description</th>
+                                                    <th class="quantity text-right">Open</th>
+                                                    <th class="hold text-right">Hold</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- END COUTNS TAB -->
+
+                            </div>
+                            <div id="media" class="tab-pane fade in">
+                                <span class="add-sign"><em class="icon-plus"></em></span>
+
+                                <div class="row p-lg">
+                                    <div class="col col-6 col-lg-6 p-lg">
+                                        <img src="http://via.placeholder.com/400x200">
+                                    </div>
+                                    <div class="col col-6 col-lg-6 p-lg">
+                                        <img src="http://via.placeholder.com/400x200">
+                                    </div>
+                                </div>
+                                <div class="row p-lg">
+                                    <div class="col col-6 col-lg-6 p-lg">
+                                        <img src="http://via.placeholder.com/400x200">
+                                    </div>
+                                    <div class="col col-6 col-lg-6 p-lg">
+                                        <img src="http://via.placeholder.com/400x200">
+                                    </div>
+                                </div>
+                                <div class="row p-lg">
+                                    <div class="col col-6 col-lg-6 p-lg">
+                                        <img src="http://via.placeholder.com/400x200">
+                                    </div>
+                                    <div class="col col-6 col-lg-6 p-lg">
+                                        <img src="http://via.placeholder.com/400x200">
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div id="equipment" class="tab-pane fade in">
+                                <h3>Equipment</h3>
+
+                                <div class="row app-section-row">
                                     <div class="col col-12 col-lg-12">
-                                        <!-- Bottom row for text area -->
-                                        <textarea class="form-control note-editor" rows="5">
+                                        <table class="app-data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="content-app-heading-table-label">
+                                                    </th>
+                                                    <th colspan="5"></th>
+                                                </tr>
+                                                <tr>
+                                                    <th class="cpt-code">Description</th>
+                                                    <th class="quantity text-right">Open</th>
+                                                    <th class="hold text-right">Hold</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Clamp Hemostat CVD 5.5</td>
+                                                    <td class="text-right">5</td>
+                                                    <td class="text-right">3</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div id="room" class="tab-pane fade in">
+
+
+                                <!-- START ROOM TAB -->
+                                <div class="row">
+                                    <div class="col col-2 col-lg-2"></div>
+                                    <div class="col col-8 col-lg-8">
+                                        <div class="row">
+                                            <div class="col col-12 col-lg-12">
+                                                <div class="row">
+
+
+
+
+
+                                                    <div class="col col-4 col-lg-4 dashboard-top-column">
+                                                        <!-- Top Left Section -->
+                                                        <table class="dashboard-room-table">
+                                                            <tr>
+                                                                <td>Foley</td>
+                                                                <td>
+                                                                    <label class="switch switch-sm">
+                                                                        <input checked="" type="checkbox">
+                                                                        <span></span>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Chloraprep</td>
+                                                                <td>
+                                                                    <label class="switch switch-sm">
+                                                                        <input type="checkbox">
+                                                                        <span></span>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Betadine</td>
+                                                                <td>
+                                                                    <label class="switch switch-sm">
+                                                                        <input type="checkbox">
+                                                                        <span></span>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>&nbsp;</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Ioban</td>
+                                                                <td>
+                                                                    <label class="switch switch-sm">
+                                                                        <input checked="" type="checkbox">
+                                                                        <span></span>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Supine</td>
+                                                                <td>
+                                                                    <label class="switch switch-sm">
+                                                                        <input type="checkbox">
+                                                                        <span></span>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Prone</td>
+                                                                <td>
+                                                                    <label class="switch switch-sm">
+                                                                        <input type="checkbox">
+                                                                        <span></span>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
+                                                    <div class="col col-8 col-lg-8">
+                                                        <!-- Top Right Section -->
+
+                                                        <div class="row">
+                                                            <div class="col col-12 col-lg-12 dashboard-patient-image">
+                                                                <img src="img/surgeon.jpg" width="364" height="273" style="margin:auto;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row dashboard-room-notes">
+                                                    <div class="col col-12 col-lg-12">
+                                                        <!-- Bottom row for text area -->
+                                                        <textarea class="form-control note-editor" rows="5">
                                             No IV Left Arm
                                             General Anesthesia - LMA
                                         </textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
+                                    <div class="col col-2 col-lg-2"></div>
                                 </div>
+
+
+
+
+
+
+
+                                <!-- END ROOM TAB -->
+
                             </div>
+
                         </div>
+
                     </div>
-                    <div class="col col-2 col-lg-2"></div>
                 </div>
 
 
 
 
 
+                <div class="content-app-heading content-app-footer">
+                    <div class="row">
+
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  OPFLOW                                 -->
+                        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+                        <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
+                        <!--  at your discretion.  -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+                        <div class="col col-1 col-lg-1">
+                            <table class="action-buttons-table">
+                                <tr>
+                                    <td class="app-back-button">
+                                        <a href="#" id="app-back-button">
+                                            <em class="fa fa-chevron-circle-left"></em>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
 
 
-                <!-- END ROOM TAB -->
+                        <div class="col col-3 col-lg-3">
+                            <div class="app-header-table-container">
+                                <table class="app-header-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="content-app-footer-table-label">Room Alerts</th>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><em class="icon-message"></em></td>
+                                            <td>MK</td>
+                                            <td>Grab 2 extra catethers</td>
+                                        </tr>
+                                        <tr>
+                                            <td><em class="icon-message"></em></td>
+                                            <td>MK</td>
+                                            <td>Device dropped off with Circulator</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col col-4 col-lg-4">
+                            <div class="app-header-table-container">
+                                <table class="app-header-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="content-app-footer-table-label">Start Notifications</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Inform family start of step</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Inform team the step has begun</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col col-4 col-lg-4">
+                            <div class="app-header-table-container">
+                                <table class="app-header-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="content-app-footer-table-label">End Notifications</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Inform family start of step</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Inform team the step has begun</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+
+
+
+
+                    <div class="row dashboard-footer">
+                        <div class="col col-12 col-lg-12">
+                            <table class="action-buttons-table">
+                                <tr>
+                                    <td>
+                                        <button class="btn btn-success" type="button">
+                                            Next
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <span class="text-danger">Delay </span> <em class="icon-close"></em>
+                                    </td>
+                                    <td class="content-app-heading-table-label">
+                                        Required Equipment
+                                    </td>
+                                    <td>
+                                        <select>
+                                            <option value="1">Equipment</option>
+                                        </select>
+                                    </td>
+                                    <td>Step Countdown</td>
+                                    <td>Procedure Countdown</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"></td>
+                                    <td class="step-countdown">8:45</td>
+                                    <td class="procedure-countdown">45:12</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+
+                </div>
 
             </div>
 
-        </div>
+        </section>
+        <!-- Page footer-->
+        <footer>
 
+
+            <span>&copy; 2018 Operative Flow Technologies</span>
+        </footer>
     </div>
-</div>
 
 
-
-
-
-<div class="content-app-heading content-app-footer">
-    <div class="row">
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-        <!--  OPFLOW                                 -->
-        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
-        <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
-        <!--  at your discretion.  -->
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-        <div class="col col-1 col-lg-1">
-            <table class="action-buttons-table">
+    <!-- Select Counts Modal -->
+    <div class="modal" id="select-counts-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Item Counts</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="flow-list-app-header-target"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="flow-list-target"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Step Flow Button template -->
+    <script id="flow-header-overview-template" type="text/x-handlebars-template">
+        <table class="content-app-heading-table">
+            <tbody>
                 <tr>
-                    <td class="app-back-button">
-                        <a href="#" id="app-back-button">
-                            <em class="fa fa-chevron-circle-left"></em>
-                        </a>
-                    </td>
+                    <td class="content-app-heading-table-label">Patient</td>
+                    <td>{{this.Header.Patient.LastName}}, {{this.Header.Patient.FirstName}}</td>
+                    <td class="content-app-heading-table-label">Case</td>
+                    <td>{{this.Header.CaseNumber}}</td>
+                    <td class="content-app-heading-table-label">Start</td>
+                    <td>{{this.Header.ScheduleTime}}</td>
                 </tr>
-            </table>
-        </div>
-
-
-        <div class="col col-3 col-lg-3">
-            <div class="app-header-table-container">
-                <table class="app-header-table">
-                    <thead>
-                    <tr>
-                        <th class="content-app-footer-table-label">Room Alerts</th>
-                        <th></th>
-                        <th></th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td><em class="icon-message"></em></td>
-                        <td>MK</td>
-                        <td>Grab 2 extra catethers</td>
-                    </tr>
-                    <tr>
-                        <td><em class="icon-message"></em></td>
-                        <td>MK</td>
-                        <td>Device dropped off with Circulator</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="col col-4 col-lg-4">
-            <div class="app-header-table-container">
-                <table class="app-header-table">
-                    <thead>
-                        <tr>
-                            <th class="content-app-footer-table-label">Start Notifications</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Inform family start of step</td>
-                        </tr>
-                        <tr>
-                            <td>Inform team the step has begun</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="col col-4 col-lg-4">
-            <div class="app-header-table-container">
-                <table class="app-header-table">
-                    <thead>
-                    <tr>
-                        <th class="content-app-footer-table-label">End Notifications</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td>Inform family start of step</td>
-                    </tr>
-                    <tr>
-                        <td>Inform team the step has begun</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </div>
-    </div>
-
-
-
-
-
-
-    <div class="row dashboard-footer">
-        <div class="col col-12 col-lg-12">
-            <table class="action-buttons-table">
                 <tr>
-                    <td>
-                        <button class="btn btn-success" type="button">
-                            Next
+                    <td class="content-app-heading-table-label">Position</td>
+                    <td>{{this.Header.PatientPosition}}</td>
+                    <td class="content-app-heading-table-label">BMI</td>
+                    <td>{{this.Header.Patient.BMI}}</td>
+                    <td class="content-app-heading-table-label">Duration</td>
+                    <td>{{this.Header.TotalMinutes}}</td>
+                </tr>
+                <tr>
+                    <td class="content-app-heading-table-label">Card</td>
+                    <td>{{this.Header.CardDescription}}</td>
+                    <td class="content-app-heading-table-label">Flow</td>
+                    <td>{{this.Header.FlowDescription}}</td>
+                    <td class="content-app-heading-table-label">Setup</td>
+                    <td>{{this.Header.RoomSetupDescription}}</td>
+                </tr>
+                <tr>
+                    <td colspan="5" id="flowStepButtons">
+                        {{#each this.FlowSteps}}
+                        <button class="btn {{this.ButtonCss}} flow-step" data-step-id="{{this.StepID}}" type="button">
+                            {{this.StepDescription}}<br>{{this.StepDuration}} (Avg {{this.AverageDuration}})
                         </button>
+                        {{/each}}
                     </td>
                     <td>
-                        <span class="text-danger">Delay </span> <em class="icon-close"></em>
+                        <table style="width:100%;border-collapse:separate;border-spacing:5px;" class="text-center dashboard-surgeons">
+                            <tr>
+                                <td style="border:1px solid blue;">Dave Rowe</td>
+                                <td style="border:1px solid black;">Tim Hines</td>
+                            </tr>
+                            <tr>
+                                <td style="border:1px solid orange;">Bill Jones</td>
+                                <td style="border:1px solid purple;">Jeff Tanner</td>
+                            </tr>
+                        </table>
                     </td>
-                    <td class="content-app-heading-table-label">
-                        Required Equipment
-                    </td>
-                    <td>
-                        <select>
-                            <option value="1">Equipment</option>
-                        </select>
-                    </td>
-                    <td>Step Countdown</td>
-                    <td>Procedure Countdown</td>
                 </tr>
-                <tr>
-                    <td colspan="4"></td>
-                    <td class="step-countdown">8:45</td>
-                    <td class="procedure-countdown">45:12</td>
-                </tr>
+            </tbody>
+        </table>
+    </script>
+    
+    <!-- Step Instruction template -->
+    <script id="flow-step-instruction-template" type="text/x-handlebars-template">
+        {{#each this}}
+
+        <div class="col col-6 col-lg-6">
+            <table class="app-data-table">
+                <thead>
+                    <tr>
+                        <th class="cpt-code app-data-table-header">{{this.RoleDescription}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border: 1px solid {{this.RoleColor}};">
+                            <div class="surgery-step-cell">
+                                {{this.StepInstruction}}
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
             </table>
         </div>
-    </div>
+        {{/each}}
+    </script>
 
-
-</div>
-
-</div>
-
-</section>
-<!-- Page footer-->
-<footer>
-
-
-    <span>&copy; 2018 Operative Flow Technologies</span>
-</footer>
-</div>
-
-<!-- =============== APP SCRIPTS ===============-->
-<script src="js/app.js"></script>
+    <!-- =============== APP SCRIPTS ===============-->
+    <script src="js/app.js"></script>
 </body>
 
 </html>

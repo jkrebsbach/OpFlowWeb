@@ -19,6 +19,7 @@ requirejs.config({
         jquery: '../vendor/jquery/dist/jquery',
         jqueryUi: '../vendor/jquery-ui',
         handlebars: '../vendor/handlebars/handlebars',
+        lodash: '../vendor/lodash/lodash.min',
         text: 'vendor/text/text',
         bootstrap: '../vendor/bootstrap/dist/js/bootstrap'
     },
