@@ -194,6 +194,23 @@ define([
         $('#flowStepButtons .btn').removeClass('btn-info');
         $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
 
+        var startTime;
+        var stepDuration = 0;
+        var procedureDuration = 0;
+        $.each(flowSteps,
+            function (index, flowStep) {
+                if (flowStep.StepID == stepId) {
+                    //startTime = Date.parse(flowStep.StartTime);
+                    stepDuration += flowStep.StepDuration;
+                }
+                if (flowStep.StepID >= stepId) {
+                    procedureDuration += flowStep.StepDuration;
+                }
+            });
+
+        //var stepFinish = new Date(startTime.getTime() + stepDuration * 60 * 1000);
+        //var procedureFinish = new Date(startTime.getTime() + procedureDuration * 60 * 1000);
+
         if (surgeryInstructions == null) {
             // Populate page header
             flows.getInstructions(flowId, function (data) {
@@ -224,7 +241,7 @@ define([
         }
 
         dashboard.startSurgery(surgeryId, function(data) {
-            alert('STARTING THE SURGERY NOW');  
+            alert('Surgery is started');  
         });
     };
     
@@ -239,7 +256,7 @@ define([
 
         dashboard.moveNextStep(surgeryId, function (data) {
             loadSurgeryTimings();
-            alert('MOVED TO NEXT STEP');
+            alert('Moved to next step');
         });
     }
 
