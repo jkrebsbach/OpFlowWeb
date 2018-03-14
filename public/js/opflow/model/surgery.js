@@ -59,6 +59,38 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Create new surgery.
+         * @param surgeryId
+         * @param cardId
+         * @param successCallback
+         */
+        newSurgery: function (caseNbr, ptAcctNbr, ptDOB, ptInitials,
+            ptGender, ptFirstName, ptLastName, ptBMI, specialtyID, surgeonUserID,
+            roomID, bundleID, cptCode, scheduleDate, successCallback) {
+
+            opflowXhr.post(
+                '/api/surgery',
+                {
+                    CaseNbr: caseNbr,
+                    PtAcctNbr: ptAcctNbr,
+                    PtDOB: ptDOB,
+                    PtInitials: ptInitials,
+                    PtGender: ptGender,
+                    PtFirstName: ptFirstName,
+                    PtLastName: ptLastName,
+                    PtBMI: ptBMI,
+                    SpecialtyID: specialtyID,
+                    SurgeonUserID: surgeonUserID,
+                    RoomID: roomID,
+                    BundleID: bundleID,
+                    CptCode: cptCode,
+                    ScheduleDate: scheduleDate
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Assign a card to this surgery.
          * @param surgeryId
          * @param cardId

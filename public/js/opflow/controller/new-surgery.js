@@ -1,7 +1,14 @@
 /**
  * /new-surgery.html page.
  */
-define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/new-surgery/app-content-header.html'], function($, cards, hbr, template) {
+define(['jquery',
+        'opflow/model/new-surgery',
+        'opflow/model/surgery',
+        'opflow/model/room',
+        'opflow/model/cards',
+        'handlebars',
+        'text!opflow/view/new-surgery/app-content-header.html'],
+    function ($, newSurgery, surgery, room, card, hbr, template) {
 
     /**
      * Initialize the page.
@@ -114,55 +121,22 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
     function getRoomList(){
         //alert(locationId);
         //First we have to do another API call to get the patientInfo.
-        var url = `/api/Room`;
-        var result;
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                PopulateRoomDropDown(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-        
-            }
+
+        room.get(function(data) {
+            PopulateRoomDropDown(data);
         });
     }
 
 
-    function CardFlowRoomAPIcall(bundleId){
-        var url = `/api/card/bundledefault?bundleId=${bundleId}`;
-    
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                console.log(data);
-                $('#defaultCard').val(data.CardDescription);
-                $('#defaultFlow').val(data.FlowDescription);
-                $('#defaultRoom').val(data.RoomDescription);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
-            }
-        });
+        function CardFlowRoomAPIcall(bundleId) {
+
+            card.getBundleDefault(bundleId,
+                function() {
+                    console.log(data);
+                    $('#defaultCard').val(data.CardDescription);
+                    $('#defaultFlow').val(data.FlowDescription);
+                    $('#defaultRoom').val(data.RoomDescription);
+                });
     }
 
     function APIcall(option, specialtyId, providerId, locationId){
@@ -267,31 +241,16 @@ define(['jquery', 'opflow/model/new-surgery', 'handlebars', 'text!opflow/view/ne
 
     //POST MESSAGES BELOW, MUST GO IN ORDER OF PATIENT_ID, CASE_ID, POST TO DB
     function saveDoneButtonClicked() { 
- 
-        $.ajax({
-            type: 'POST',
-            url: 'https://opflowservice.azurewebsites.net/api/Surgery',
-            data: {
-                CaseNbr: "1",
-                PtAcctNbr: "123",
-                PtDOB: "2018-03-13T22:14:34.303Z",
-                PtInitials: "MS",
-                PtGender: "M",
-                PtFirstName: "Matthew",
-                PtLastName: "Schleder",
-                PtBMI: 123,
-                SpecialtyID: 123,
-                SurgeonUserID: 123,
-                RoomID: 1,
-                BundleID: 1,
-                CptCode: "250",
-                ScheduleDate: "2018-03-13T22:14:34.303Z"
-            },
-            dataType: 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-        })
+
+        surgery.newSurgery(
+            "1", "123",
+            "2018-03-13T22:14:34.303Z", "MS",
+            "M", "Matthew", "Schleder", 123, 123, 123,
+            1, 1, "250", "2018-03-13T22:14:34.303Z",
+            function (data) {
+                var surgeryId = data;
+                alert('NEW SURGERY!  AWESOMES!');
+            });
     }
 
     // Initialize the page.

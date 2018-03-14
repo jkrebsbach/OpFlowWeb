@@ -94,6 +94,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
 
+        getBundleDefault: function (bundleId, successCallback) {
+            opflowXhr.get(
+                '/api/card/bundledefault',
+                {
+                    bundleId: bundleId
+                },
+                successCallback
+            );
+        },
+
         getPulled: function(id, successCallback) {
             opflowXhr.get(
                 '/api/card/pulled',
