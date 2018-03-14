@@ -227,16 +227,19 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                 <div class="form-row">
                                     <div class="col has-feedback">
                                         <label>DOB</label>
-                                        <input class="form-control" id="dateOfBirth" type="text">
+                                        <input class="form-control" id="dateOfBirth" type="date">
                                         <span class="fa fa-calendar form-control-feedback text-muted"></span>
                                     </div>
                                     <div class="col">
                                         <label>Gender</label>
-                                        <input class="form-control" id="initials" type="text">
+                                        <select class="form-control" style="min-width: 85px" id="gender" type="text">
+                                            <option value="M">M</option>
+                                            <option value="F">F</option>
+                                        </select>
                                     </div>
                                     <div class="col">
                                         <label>BMI</label>
-                                        <input class="form-control" id="bmi" type="text">
+                                        <input class="form-control" style="max-width: 130px"id="bmi" type="text">
                                     </div>
                                     <div class="col">
                                         <label>Room</label>
