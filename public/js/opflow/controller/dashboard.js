@@ -14,7 +14,7 @@ define([
     'opflow/model/flows',
     'opflow/model/item',
     'opflow/model/surgery'
-], function (
+],  function (
     $,
     hbr,
     lodash,
@@ -76,6 +76,11 @@ define([
         // Event handler for Next Step button
         $('.dashboard-footer').on('click', '#next-flow-step-link', function (e) {
             nextFlowStep();
+        });
+
+        // Event handler for Next Step button
+        $('.chat-panel').on('click', '#dashboard-chat-panel-send', function (e) {
+            sendCommunication();
         });
 
         // Populate the page with data
@@ -271,6 +276,20 @@ define([
         });
 
     };
+
+    /*
+     * Send chat message to server
+     * */
+    var sendCommunication = function () {
+        var message = $('#surgery-chat-text').val();
+        if (message == '')
+            return;
+    
+        communicator.sendSurgeryMessage(surgeryId, message, function (data) {
+            $('#surgery-chat-text').val('');
+            loadSurgeryChat();
+        });
+    }
 
     /*
      * Traverse tabs recursively, populating with data

@@ -38,7 +38,7 @@ define(['jquery'], function($) {
             $.ajax({
                 type: 'POST',
                 url: apiBaseUrl + apiEndpoint,
-                data: params,
+                data: JSON.stringify(params),
                 contentType: 'application/json',
                 headers: {
                     "Authorization": "Bearer " + localStorage.access_token
@@ -53,7 +53,6 @@ define(['jquery'], function($) {
                 type: 'PUT',
                 url: apiBaseUrl + apiEndpoint,
                 data: params,
-                dataType: 'json',
                 headers: {
                     "Authorization": "Bearer " + localStorage.access_token
                 }

@@ -80,14 +80,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         sendSurgeryMessage: function(surgeryId, message, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/message?' + $.param(
                     {
-                        surgeryId: surgeryId,
-                        message: message
+                        surgeryId: surgeryId
                     }
                 ),
-                {},
+                {
+                    message: message
+                },
                 successCallback
             );
         },
@@ -98,14 +99,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         sendPrivateMessage: function (recipientId, message, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/message?' + $.param(
                     {
-                        recipientId: recipientId,
-                        message: message
+                        recipientId: recipientId
                     }
                 ),
-                {},
+                {
+                    message: message
+                },
                 successCallback
             );
         },
