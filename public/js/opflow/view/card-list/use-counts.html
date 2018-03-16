@@ -16,25 +16,26 @@
                     Product ID
                 </div>
             </th>
-            <th>
+            <th class="item-count">
 
                 <div>
                     1st
                 </div>
             </th>
-            <th>
+            <th class="item-count">
                 <div>
                     2nd
                 </div>
             </th>
-            <th>
+            <th class="item-count">
                 <div>
                     3rd/Final
                 </div>
             </th>
-            <th>
+            <th class="item-usage" colspan="3">
                 <div>
-                    </div>
+                    Usage
+                </div>
             </th>
         </tr>
     </thead>
@@ -52,26 +53,30 @@
                 <td class="col col-2 col-lg-2">
                     {{this.CatalogID}}
                 </td>
-            <td>
-                <span data-slider-val="first{{this.ItemID}}">{{this.FirstUsage}}</span>
+            <td class="item-count">
+                <label class="switch switch-sm">
+                    <input checked="" type="checkbox" data-count-id="first{{this.ItemID}}" >
+                    <span></span>
+                </label>
+            </td>
+            <td class="item-count">
+                <label class="switch switch-sm">
+                    <input type="checkbox" data-count-id="second{{this.ItemID}}">
+                    <span></span>
+                </label>
+            </td>
+            <td class="item-count">
+                <label class="switch switch-sm">
+                    <input type="checkbox" data-count-id="third{{this.ItemID}}">
+                    <span></span>
+                </label>
+            </td>
+            <td class="item-usage" colspan="3">
+                <span data-slider-val="third{{this.ItemID}}">{{this.Usage}}</span>
                 <input class="slider"
-                       type="text" data-slider-id="first{{this.ItemID}}" data-slider-min="0" data-slider-max="20"
-                       data-slider-step="1" data-slider-value="0"/>
-            </td>
-            <td>
-                <span data-slider-val="second{{this.ItemID}}">{{this.SecondUsage}}</span>
-                <input class="slider" 
-                        type="text" data-slider-id="second{{this.ItemID}}" data-slider-min="0" data-slider-max="20"
-                        data-slider-step="1" data-slider-value="0" />
-            </td>
-            <td>
-                <span data-slider-val="third{{this.ItemID}}">{{this.ThirdUsage}}</span>
-                <input class="slider"
-                        type="text" data-slider-id="third{{this.ItemID}}" data-slider-min="0" data-slider-max="20"
-                        data-slider-step="1" data-slider-value="0" />
-            </td>
-            <td>
-                <button class="btn btn-success update-use-count-button" type="button" data-item-id="{{this.ItemID}}">UPDATE</button>
+                       type="text" data-slider-id="usage{{this.ItemID}}" data-slider-min="0" data-slider-max="20"
+                       data-slider-step="1" data-slider-value="0" />
+
             </td>
         </tr>
         {{/each}}

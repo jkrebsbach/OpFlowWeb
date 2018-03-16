@@ -43,10 +43,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          * @param id
          * @param successCallback
          */
-        getTrays: function (successCallback) {
+        getTrayItems: function (trayId, successCallback) {
             opflowXhr.get(
-                '/api/item/trays',
+                '/api/item/trayItems',
                 {
+                    trayId: trayId
                 },
                 successCallback
             );

@@ -3,11 +3,6 @@
         
     </div>
     <div class="col col-1 col-lg-1">
-        <div style="padding-bottom: 5px;">
-            <button id="start-surgery-link" class="btn btn-danger" type="button">
-                START
-            </button>
-        </div>
         <div>
             <button id="select-counts-modal-link" class="btn btn-success" type="button">
                 Counts
@@ -19,46 +14,52 @@
             <span class="add-sign"><em class="icon-plus"></em></span>
         </div>
         <div class="pull-left app-header-table-container">
-            <table class="app-header-table">
-                <thead>
-                <tr>
-                    <th class="content-app-heading-table-label">Procedure(s)</th>
-                    <th class="content-app-heading-table-label">Status</th>
-                    <th class="content-app-heading-table-label">Card</th>
-                    <th></th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>Angiogram</td>
-                    <td>
-                        <label class="switch switch-sm">
-                            <input checked="" type="checkbox">
-                            <span></span>
-                        </label>
-                    </td>
-                    <td>B1324</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td>FEMPOP</td>
-                    <td>
-                        <label class="switch switch-sm">
-                            <input checked="" type="checkbox">
-                            <span></span>
-                        </label>
-                    </td>
-                    <td>B1324</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td>TIBIAL</td>
-                    <td>R</td>
-                    <td>B1324</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                </tbody>
-            </table>
+            <div>
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">Procedure(s)</th>
+                        <th class="content-app-heading-table-label">Status</th>
+                        <th class="content-app-heading-table-label">Card</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Angiogram</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input checked="" type="checkbox">
+                                <span></span>
+                            </label>
+                        </td>
+                        <td>B1324</td>
+                        <td class="remove-sign"><em class="icon-close"></em></td>
+                    </tr>
+                    <tr>
+                        <td>FEMPOP</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input checked="" type="checkbox">
+                                <span></span>
+                            </label>
+                        </td>
+                        <td>B1324</td>
+                        <td class="remove-sign"><em class="icon-close"></em></td>
+                    </tr>
+                    <tr>
+                        <td>TIBIAL</td>
+                        <td>R</td>
+                        <td>B1324</td>
+                        <td class="remove-sign"><em class="icon-close"></em></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="header-counter content-app-heading-table-label">
+                Needle Count <input id="needle-count-input" type="number" value="0" />
+                <span class="add-sign icon count-increase" data-type="needle"><em class="icon-plus"></em></span>
+            </div>
         </div>
     </div>
 
@@ -67,32 +68,38 @@
             <span class="add-sign"><em class="icon-plus"></em></span>
         </div>
         <div class="pull-left app-header-table-container">
-            <table class="app-header-table">
-                <thead>
-                <tr>
-                    <th class="content-app-heading-table-label">Surgeon(s)</th>
-                    <th></th>
-                    <th></th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>Knowles</td>
-                    <td>Primary</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td>Wood</td>
-                    <td>2</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td>Rowe</td>
-                    <td>3</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                </tbody>
-            </table>
+            <div>
+                <table class="app-header-table">
+                    <thead>
+                    <tr>
+                        <th class="content-app-heading-table-label">Surgeon(s)</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Knowles</td>
+                        <td>Primary</td>
+                        <td class="remove-sign"><em class="icon-close"></em></td>
+                    </tr>
+                    <tr>
+                        <td>Wood</td>
+                        <td>2</td>
+                        <td class="remove-sign"><em class="icon-close"></em></td>
+                    </tr>
+                    <tr>
+                        <td>Rowe</td>
+                        <td>3</td>
+                        <td class="remove-sign"><em class="icon-close"></em></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="header-counter content-app-heading-table-label">
+                Sharps Count <input id="sharp-count-input" type="number" value="0" />
+                    <span class="add-sign icon count-increase" data-type="sharps"><em class="icon-plus"></em></span>
+            </div>
         </div>
     </div>
 </div>

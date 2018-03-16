@@ -3,11 +3,37 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
     // Private members
     function surgery() {
         return {
+            SurgeryID: null,
+            PatientID: null,
+            CardID: null,
+            FlowID: null,
+            RoomID: null,
+            ProcedureID: null,
+            SpecialtyID: null,
+            StepID: null,
+            ScheduleDate: null,
+            ScheduleTime: null,
+            ScheduleDateTime: null,
+            TotalMinutes: null,
         };
     }
 
     // Public API
     return {
+
+        map: function(source) {
+            this.SurgeryID = source.SurgeryID;
+            this.PatientID = source.PatientID;
+            this.CardID = source.CardID;
+            this.FlowID = source.FlowID;
+            this.RoomID = source.RoomID;
+            this.ProcedureID = source.ProcedureID;
+            this.SpecialtyID = source.SpecialtyID;
+            this.ScheduleDate = source.ScheduleDate;
+            this.ScheduleTime = source.ScheduleTime;
+            this.ScheduleDateTime = source.ScheduleDateTime;
+            this.TotalMinutes = source.TotalMinutes;
+        },
 
         /**
          * Returns an empty Surgery object.
