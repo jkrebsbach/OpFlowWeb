@@ -49,6 +49,8 @@
     <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
     <!-- SLIMSCROLL-->
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+    <!-- MOMENT JS-->
+    <script src="../vendor/moment/min/moment-with-locales.min.js"></script>
 
 
 
@@ -1050,16 +1052,16 @@
                         <div class="col col-12 col-lg-12" id="flow-list-app-header-target">
                             <div class="count-header">
                                 <div class="count-header-item">
-                                    <select>
-                                        <option value="Counts" selected="selected">Counts</option>
-                                        <option value="Usages">Usages</option>
-                                    </select>
+                                    <span class="count-type-label">
+                                        Counts
+                                    </span>
+                                    <label class="switch switch-sm">
+                                        <input type="checkbox" class="count-type-switch" checked="">
+                                        <span></span>
+                                    </label>
                                 </div>
-                                <div class="count-header-item">
-                                    Needle Count <input type="number" value="0" />
-                                </div>
-                                <div class="count-header-item">
-                                    Sharps Count <input type="number" value="0" />
+                                <div style="float:right">
+                                    <button class="btn btn-success update-use-count-button" type="button">UPDATE</button>
                                 </div>
                             </div>
                             <div class="count-body">

@@ -30,15 +30,11 @@ define([
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
     var surgeryId = 1;
-    var cardId = null;
-    var flowId = null;
-    var patientId = null;
-    var roomId = null;
-    var stepId = null;
 
     var surgeryInstructions = null;
     var flowSteps = null;
-
+    var surgeryItems = null;
+    
     /**
      * Initialize the page.
      * @return void
@@ -58,6 +54,11 @@ define([
             updateSurgeryItemUseCounts($(this).data('item-id'));
         });
 
+        // Event handler for Update Item Use Count button
+        $('#select-counts-modal').on('click', '.count-type-switch', function (e) {
+            toggleCountMode();
+        });
+
         // Event handler for Select Flow button
         $('#flow-header-overview').on('click', 'button.flow-step', function (e) {
             loadStepToDashboard($(this).data('step-id'));
@@ -68,9 +69,19 @@ define([
             showSelectSurgeryCountsModal();
         });
 
+        // Event handler for Next Step button
+        $('#content-app-heading').on('click', '.count-increase', function (e) {
+            increaseCounts($(this).data('type'));
+        });
+
         // Event handler for Start Surgery button
-        $('#content-app-heading').on('click', '#start-surgery-link', function (e) {
+        $('#flow-header-overview').on('click', '#start-surgery-link', function (e) {
             startSurgery();
+        });
+
+        // Event handler for Start Surgery button
+        $('#flow-header-overview').on('click', '#start-surgery-link', function (e) {
+            finishSurgery();
         });
 
         // Event handler for Next Step button
@@ -99,6 +110,24 @@ define([
     };
 
     /**
+     * Switch between counts and usages of item count dialog.
+     * @param itemId
+     */
+    var toggleCountMode = function () {
+        var countToggle = $('.count-type-switch').is(":checked");
+        var countLabel = countToggle ? 'Counts' : 'Usages';
+
+        $('.count-type-label').text(countLabel);
+        if (countToggle) {
+            $('.item-usage').hide();
+            $('.item-count').show();
+        } else {
+            $('.item-count').hide();
+            $('.item-usage').show();
+        }
+    };
+
+    /**
      * Assigns a item use count for this surgery.
      * @param itemId
      */
@@ -121,21 +150,13 @@ define([
                     return;
                 }
 
-                var surgery = data;
+                surgery.map(data);
                 console.log(data);
-
-                // IDs for objects associated with this surgery:
-                patientId = data.PatientID;
-                cardId = data.CardID;
-                flowId = data.FlowID;
-                roomId = data.RoomID;
 
                 loadSurgeryTimings();
                 loadSurgeryChat();
+                setupItemCountTabs(); 
             });
-
-
-        setupItemCountTabs(); 
     };
 
     var loadSurgeryTimings = function () {
@@ -143,7 +164,7 @@ define([
         var dashboardHeaderTemplate = hbr.compile($('#flow-header-overview-template').html());
 
         // Populate page header
-        flows.getSurgeryTimings(flowId,
+        flows.getSurgeryTimings(surgery.FlowID,
             surgeryId,
             function(data) {
                 flowSteps = data;
@@ -152,7 +173,7 @@ define([
                         flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
 
                         if (flowStep.StepStatus == 'O')
-                            stepId = flowStep.StepID;
+                            surgery.StepID = flowStep.StepID;
                     });
 
                 var context = {
@@ -163,7 +184,7 @@ define([
                 $('#flow-header-overview').html(dashboardHeaderTemplate(context));
 
                 var activeStep = _.find(flowSteps, { StepStatus: 'O' });
-                loadStepToDashboard(activeStep == null ? 1 : activeStep.StepID);
+                loadStepToDashboard(activeStep == null ? null : activeStep.StepID);
             });
     };
 
@@ -190,11 +211,54 @@ define([
         $('#flowStepInstructions').html(stepInstructionTemplate(instructions));
     }
 
+    var updateStepTimings = function (curStep) {
+        var surgeryStart = (surgery.ScheduleDateTime == null ? moment() : moment(surgery.ScheduleDateTime));
+        var stepStart = moment(surgeryStart.format('YYYY-MM-DD') + ' ' + curStep.StartTime,
+            'YYYY-MM-DD HH:mm:ss');
+        
+        var surgeryFinish = surgeryStart.add(surgery.TotalMinutes, 'minutes');
+        var stepFinish = stepStart.add(curStep.StepDuration, 'minutes');
+        
+        var surgerySpan = Math.floor(surgeryFinish.diff(moment()) / 1000);
+        var stepSpan = Math.floor(stepFinish.diff(moment()) / 1000);
+
+        var surgeryMins = Math.floor(surgerySpan / 60);
+        var stepMins = Math.floor(stepSpan / 60);
+
+        var surgerySecs = ('00' + Math.floor(surgerySpan / 60)).slice(-2);
+        var stepSecs = ('00' + Math.floor(stepSpan / 60)).slice(-2);
+
+        $('.procedure-countdown').text(surgeryMins + ':' + surgerySecs);
+        $('.step-countdown').text(stepMins + ':' + stepSecs);
+
+        $('.procedure-countdown').removeClass('procedure-countdown-valid')
+            .removeClass('procedure-countdown-error')
+            .addClass(surgerySpan > 0 ? 'procedure-countdown-valid' : 'procedure-countdown-error');
+
+        $('.step-countdown').removeClass('step-countdown-valid')
+            .removeClass('step-countdown-error')
+            .addClass(surgerySpan > 0 ? 'step-countdown-valid' : 'step-countdown-error');
+    }
+
     var loadStepToDashboard = function (stepId) {
         $('#flowStepButtons .btn').removeClass('btn-info');
-        $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
 
-        var startTime;
+
+        if (stepId == null) {
+            $('#next-flow-step-link').text('START');
+        } else if (stepId == _.last(flowSteps).StepID) {
+            $('#next-flow-step-link').text('FINISH');
+        } else {
+            $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
+        }
+
+        var curStep = _.find(flowSteps, { StepID: stepId });
+        if (curStep == null) {
+            $('.step-countdown').text('N/A');
+            $('.procedure-countdown').text('N/A');
+        } else {
+            updateStepTimings(curStep);
+        }
         var stepDuration = 0;
         var procedureDuration = 0;
         $.each(flowSteps,
@@ -208,12 +272,10 @@ define([
                 }
             });
 
-        //var stepFinish = new Date(startTime.getTime() + stepDuration * 60 * 1000);
-        //var procedureFinish = new Date(startTime.getTime() + procedureDuration * 60 * 1000);
 
         if (surgeryInstructions == null) {
             // Populate page header
-            flows.getInstructions(flowId, function (data) {
+            flows.getInstructions(surgery.FlowID, function (data) {
                 surgeryInstructions = data;
                 loadInstructions(stepId);
             });
@@ -228,7 +290,17 @@ define([
      * Displays the Select Flow modal
      */
     var showSelectSurgeryCountsModal = function () {
+        toggleCountMode(); // Make sure modal is initialized
         $('#select-counts-modal').modal('show');
+    };
+
+    /**
+     * Increase the needle/sharps count
+     */
+    var increaseCounts = function (countType) {
+        var input = (countType == 'needle' ? '#needle-count-input' : '#sharp-count-input');
+
+        $(input).val(parseInt($(input).val()) + 1);
     };
 
     /*
@@ -240,8 +312,19 @@ define([
             return;
         }
 
-        dashboard.startSurgery(surgeryId, function(data) {
-            alert('Surgery is started');  
+    };
+
+    /*
+     * Start the surgery
+     */
+    var startSurgery = function () {
+        if (stepId != null) {
+            alert('Surgery already started - can\'t start over again...');
+            return;
+        }
+
+        dashboard.startSurgery(surgeryId, function (data) {
+            alert('Surgery is started');
         });
     };
     
@@ -249,8 +332,19 @@ define([
      * Advance to the next step
      */
     var nextFlowStep = function () {
+        if (stepId == null) {
+            dashboard.startSurgery(surgeryId, function (data) {
+                loadSurgeryTimings();
+                alert('Surgery is started');
+            });
+            return;
+        }
+
         if (stepId == flowSteps.length) {
-            alert('You are already on the last step.');
+            dashboard.finishSurgery(surgeryId, function (data) {
+                loadSurgeryTimings();
+                alert('Surgery is finished');
+            });
             return;
         }
 
@@ -265,33 +359,42 @@ define([
      * */
     var setupItemCountTabs = function() {
 
-        item.getTrays(function(data) {
-            $.each(data,
-                function(index, tray) {
-                    // create the tab
-                    $('<li><a href="#tab' +
-                        tray.TrayID +
-                        '" data-toggle="tab">' +
-                        tray.TrayName +
-                        '</a></li>').prependTo('#tray-tab-list');
+        cards.getSurgeryItems(surgery.CardID,
+            function(data) {
+                surgeryItems = {
+                    Supplies: _.filter(data, { ItemType: 'SUPPLY', CountNeeded: true }),
+                    Instruments: _.filter(data, { ItemType: 'INSTRUMENT', CountNeeded: true }),
+                    Trays: _.filter(data, { ItemType: 'TRAY', CountNeeded: true })
+                };
 
-                    // create the tab content
-                    $('<div class="tab-pane" id="tab' +
-                        tray.TrayID +
-                        '" data-type="tray" data-tray-id="' +
-                        tray.TrayID +
-                        '">' +
-                        tray.TrayName +
-                        ' content</div>').prependTo('#tray-tab-content');
-                });
+                setupTab($('#tray-tab-content #supplies'), surgeryItems.Supplies);
+                setupTab($('#tray-tab-content #instruments'), surgeryItems.Instruments);
 
-            setupTab($('#tray-tab-content .tab-pane:first'));
+                $.each(surgeryItems.Trays,
+                    function (index, tray) {
+                        item.getTrayItems(tray.ItemID, function (data) {
+                            // create the tab
+                            $('<li><a href="#tab' +
+                                tray.ItemID +
+                                '" data-toggle="tab">' +
+                                tray.ItemDescription +
+                                '</a></li>').prependTo('#tray-tab-list');
 
-            // make the first tab active
-            $('#tray-tab-list a:first').tab('show');  
+                            // create the tab content
+                            $('<div class="tab-pane" id="tab' +
+                                tray.ItemID +
+                                '" data-type="tray" data-tray-id="' +
+                                tray.ItemID +
+                                '"></div>').prependTo('#tray-tab-content');
 
+                            setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.ItemID + '"]'), data);
+
+                            // make the first tab active
+                            if (index == surgeryItems.Trays.length - 1)
+                                $('#tray-tab-list a:first').tab('show');
+                        });
+                    });
         });
-
     };
 
     /*
@@ -309,36 +412,23 @@ define([
     }
 
     /*
-     * Traverse tabs recursively, populating with data
+     * Traverse tabs recursively, populate item table with data
      * */
-    var currentAjaxTab;
-    var setupTab = function (currentTab) {
-        currentAjaxTab = currentTab;
+    var setupTab = function (currentTab, items) {
+        var context = { items: items };
+        var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+        currentTab.html(itemCountsTemplate(context));
 
-        var itemType = currentTab.data("type");
-        var trayId = currentTab.data("tray-id");
+        currentTab.find('.slider').slider({
+            formatter: function(value) {
+                return 'Current value: ' + value;
+            }
+        });
 
-        item.find(itemType, trayId, true,
-            function (data) {
-                var context = { items: data };
-                var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
-                currentAjaxTab.html(itemCountsTemplate(context));
-
-                currentAjaxTab.find('.slider').slider({
-                    formatter: function(value) {
-                        return 'Current value: ' + value;
-                    }
-                });
-
-                currentAjaxTab.find('.slider').on("slideStop",
-                    function(slideEvt) {
-                        var slider = $(slideEvt.currentTarget).data('slider-id');
-                        $('span[data-slider-val="' + slider + '"]').text(slideEvt.value);
-                    });
-
-                var nextTab = currentAjaxTab.next();
-                if (nextTab.length > 0)
-                    setupTab(nextTab);
+        currentTab.find('.slider').on("slideStop",
+            function(slideEvt) {
+                var slider = $(slideEvt.currentTarget).data('slider-id');
+                $('span[data-slider-val="' + slider + '"]').text(slideEvt.value);
             });
     }
 

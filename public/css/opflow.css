@@ -240,6 +240,14 @@ body { padding-top: 50px; }
     color: green;
 }
 
+.step-countdown-valid, .procedure-countdown-valid {
+    color: green;
+}
+
+.step-countdown-error, .procedure-countdown-error {
+    color: red;
+}
+
 .dashboard-room-notes {
     margin-top: 40px;
 }
