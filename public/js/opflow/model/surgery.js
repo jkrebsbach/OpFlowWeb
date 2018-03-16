@@ -3,6 +3,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
     // Private members
     function surgery() {
         return {
+            Patient: null,
             SurgeryID: null,
             PatientID: null,
             CardID: null,
@@ -11,6 +12,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             ProcedureID: null,
             SpecialtyID: null,
             StepID: null,
+            CaseNumber: null,
+            PatientPosition: null,
+            CardDescription: null,
+            FlowDescription: null,
+            RoomSetupDescription: null,
             ScheduleDate: null,
             ScheduleTime: null,
             ScheduleDateTime: null,
@@ -21,7 +27,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
     // Public API
     return {
 
-        map: function(source) {
+        map: function (source) {
+            this.Patient = source.Patient;
             this.SurgeryID = source.SurgeryID;
             this.PatientID = source.PatientID;
             this.CardID = source.CardID;
@@ -29,6 +36,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.RoomID = source.RoomID;
             this.ProcedureID = source.ProcedureID;
             this.SpecialtyID = source.SpecialtyID;
+            this.StepID = source.StepID;
+            this.CaseNumber = source.CaseNumber;
+            this.PatientPosition = source.PatientPosition;
+            this.CardDescription = source.CardDescription;
+            this.FlowDescription = source.FlowDescription;
+            this.RoomSetupDescription = source.RoomSetupDescription;
             this.ScheduleDate = source.ScheduleDate;
             this.ScheduleTime = source.ScheduleTime;
             this.ScheduleDateTime = source.ScheduleDateTime;
