@@ -2,7 +2,7 @@
 <div class="col-lg-6">
 <!-- START panel-->
 <div class="panel panel-default">
-    <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Equipment</div>
+    <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Setup Equipment</div>
     <div class="panel-body">
         <!-- START table-responsive-->
         <div class="table-responsive">
@@ -33,7 +33,7 @@
 
 <!-- START panel-->
 <div class="panel panel-default">
-    <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Equipment</div>
+    <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Setup Items</div>
     <div class="panel-body">
         <!-- START table-responsive-->
         <div class="table-responsive">
@@ -52,6 +52,10 @@
                         </tr>
                     {{/each}}
                 </tbody>
+                <caption class="bg-info">
+                    API returns a list of Item descriptions and quantities for a particular room setup; not a
+                    list of "Types" and "Items" as depicted in wireframes.
+                </caption>
             </table>
         </div>
         <!-- END table-responsive-->
@@ -72,35 +76,12 @@
                 <table class="table">
                     <tbody>
                     <tr>
-                        <td>Room Type</td>
-                        <td>
-                            <select name="roomType" id="room-type">
-                                {{#each roomTypes}}
-                                    <option value="{{this.RoomTypeID}}">{{this.RoomTypeDescription}}</option>
-                                {{/each}}
-                            </select>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Patient Position</td>
-                        <td>
-                            <select name="patientPosition" id="patient-position">
-                                {{#each patientPositions}}
-                                    <option value="{{this.PatientPositionID}}">{{this.PositionDescription}}</option>
-                                {{/each}}
-                            </select>
-                        </td>
-                    </tr>
-                    <tr>
                         <td>Surgeion Position</td>
-                        <td class="bg-info">
-                            <select name="surgeonPosition" id="surgeon-position">
-                                <option value="1" selected="selected">A1</option>
-                            </select>
-                        </td>
+                        <td>{{roomSetup.SurgeonPosition}}</td>
                     </tr>
                     </tbody>
-
+                    <caption class="bg-info">API returns only a single surgeon position; not a list of roles and
+                    positions as depicted in the wireframe.</caption>
                 </table>
             </div>
         </div>

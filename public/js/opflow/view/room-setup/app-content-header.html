@@ -4,23 +4,31 @@
             <tbody>
             <tr>
                 <td class="content-app-heading-table-label">Room Setup Name</td>
-                <td>BW - Aug Sup OR</td>
+                <td>{{SetupName}}</td>
                 <td class="content-app-heading-table-label">Room Type</td>
                 <td>
-                    <select>
-                        <option value="1">OR</option>
+                    <select name="roomType" id="room-type">
+                        {{#each roomTypes}}
+                            <option value="{{this.RoomTypeID}}" {{#ifvalue this.RoomTypeDescription value=RoomTypeDescription}}selected="selected"{{/ifvalue}}>{{this.RoomTypeDescription}}</option>
+                        {{/each}}
                     </select>
                 </td>
+                <td class="content-app-heading-table-label">Bed Orientation</td>
+                <td>{{BedOrientation}}</td>
             </tr>
             <tr>
                 <td class="content-app-heading-table-label">Specialty</td>
-                <td>Plastics</td>
+                <td class="bg-info">Plastics</td>
                 <td class="content-app-heading-table-label">Patient Position</td>
                 <td>
-                    <select>
-                        <option value="1">Supine</option>
+                    <select name="patientPosition" id="patient-position">
+                        {{#each patientPositions}}
+                            <option value="{{this.PatientPositionID}}" {{#ifvalue this.PositionDescription value=PatientPosition}}selected="selected"{{/ifvalue}}>{{this.PositionDescription}}</option>
+                        {{/each}}
                     </select>
                 </td>
+                <td></td>
+                <td></td>
             </tr>
             </tbody>
         </table>

@@ -25,26 +25,34 @@ define([
         var compiledSetup = hbr.compile(setupTemplate);
         var headerContext = { opflow: OpFlow };
 
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader(headerContext));
-
         // Get room setup data
         rooms.getSetup(roomSetupId, 1, function(roomSetupData) {
             var roomSetup = roomSetupData[0];
-            var context = {
+            var setupContext = {
                 roomSetup: roomSetup
             };
 
             rooms.getRoomTypes(1, function(roomTypes) {
-                context.roomTypes = roomTypes;
+                setupContext.roomTypes = roomTypes;
 
                 rooms.getPatientPositions(function(patientPositions) {
-                    context.patientPositions = patientPositions;
-                    console.log(context);
-                    $('#setup-target').html(compiledSetup(context));
+
+                    // Populate and render the setup template
+                    console.log(setupContext);
+                    setupContext.patientPositions = patientPositions;
+                    $('#setup-target').html(compiledSetup(setupContext));
+
+                    // Populate and render the header template
+                    headerContext.PatientPosition = roomSetup.PatientPosition;
+                    headerContext.RoomTypeDescription = roomSetup.RoomTypeDescription;
+                    headerContext.SetupName = roomSetup.SetupName;
+                    headerContext.BedOrientation = roomSetup.BedOrientation;
+                    headerContext.roomTypes = setupContext.roomTypes;
+                    headerContext.patientPositions = setupContext.patientPositions;
+
+                    // Insert the compiled app-header-template into the DOM.
+                    $('#content-app-heading').html(compiledHeader(headerContext));
                 });
-
-
             });
 
         });
