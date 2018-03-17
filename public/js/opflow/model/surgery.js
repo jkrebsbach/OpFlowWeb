@@ -21,6 +21,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             ScheduleTime: null,
             ScheduleDateTime: null,
             TotalMinutes: null,
+            Title: null,
         };
     }
 
@@ -46,6 +47,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.ScheduleTime = source.ScheduleTime;
             this.ScheduleDateTime = source.ScheduleDateTime;
             this.TotalMinutes = source.TotalMinutes;
+            this.Title = source.Title;
         },
 
         /**
@@ -201,6 +203,32 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     ItemID: itemId,
                     Quantity: quantity
                 },
+                successCallback
+            );
+        },
+
+        /**
+         * Assign a room to this surgery.
+         * @param surgeryId
+         * @param roomId
+         * @param successCallback
+         */
+        updateTeamAssignments: function (surgeryId, userId, roleId, providerId, 
+                                        locationId, initials, firstName, lastName, 
+                                        email, title, successCallback) {
+            opflowXhr.post(
+                '/api/User/Assign?surgeryId=' + surgeryId,
+                    {
+                        UserID: userId,
+                        RoleID: roleId,
+                        ProviderID: providerId,
+                        LocationID: locationId,
+                        Initials: initials,
+                        FirstName: firstName,
+                        LastName: lastName,
+                        Email: email,
+                        Title: title
+                    },
                 successCallback
             );
         }

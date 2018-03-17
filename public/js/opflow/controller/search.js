@@ -1,7 +1,13 @@
 /**
  * /search.html page.
  */
-define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/app-content-header.html', 'text!opflow/view/search/list.html' ], function($, hbr, cards, template, listTemplate) {
+define(['jquery', 
+        'handlebars', 
+        'opflow/model/search',
+        'opflow/model/surgery', 
+        'text!opflow/view/search/app-content-header.html', 
+        'text!opflow/view/search/list.html' ], 
+    function($, hbr, search, surgery, template, listTemplate) {
     /**
      * Initialize the page.
      * @return void
@@ -40,6 +46,10 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
         getTeamAssignmentList(5);
         //Get REP
         getTeamAssignmentList(10);
+
+        $('#updateTeam').click(function() {
+            updateTeamAssignmentsButtonClicked();   
+        });
 
 
         $('#caseNumber').focusin(function (){
@@ -240,7 +250,6 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
             "Authorization": "Bearer " + localStorage.access_token
         },
         success : function(data) {
-            console.log(data);
             PopulateSurgeonDropDown(data);
            
         },
@@ -337,14 +346,43 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
         });
     }
 
+    function getPatientInfoFromSurgeryID(surgeryId){
+        //First we have to do another API call to get the patientInfo.
+        var url = `/api/Surgery?surgeryId=${surgeryId}`;
+        var result;
+        $.ajax
+        ({
+            url : 'https://opflowservice.azurewebsites.net' + url,
+            type : 'GET',
+            async: false,
+            dataType : 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success : function(data) {
+                result = data;
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                var errMsg = '';
+                var textReponse = JSON.parse(xhr.responseText);
+                var textReponseText = textReponse.Message;
+                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+           
+            }
+        });
+        return result;
+    }
+
     function PopulateListFromAPI(data) {
         $("#listBody td").remove();
-        console.log(data);
         $.each(data, function (i, item) {
+            console.log()
+            var patientInfo = getPatientInfoFromSurgeryID(item.SurgeryID);
+            var patientFName = new Option(patientInfo.Patient.FirstName).innerHTML;
+            var patientLName = new Option(patientInfo.Patient.LastName).innerHTML;
             var cardId = new Option(item.CardID).innerHTML;
             var caseSurgeonName = new Option(item.RoleID1Name).innerHTML;
             var bundle = new Option(item.BundleDescription).innerHTML;
-            var patientName = new Option(item.RoleID2Name).innerHTML;
             var dateOfCard = new Option(item.ScheduleDate).innerHTML;
             var timeOfCard = new Option(item.ScheduleTime).innerHTML;
             var roomDesc = new Option(item.RoomDescription).innerHTML;
@@ -353,7 +391,7 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
             var teamREP = new Option(item.RoleID7Name).innerHTML;
             var surgeryId = new Option(item.SurgeryID).innerHTML;
 
-            $('#listBody').append($('<tr><td><a style="color: #000000; text-decoration: none;" href="/surgery.html?surgeryId=' + surgeryId + '"><div class="row"><div class="col col-1 col-lg-1">' + cardId + '</div><div class="col col-1 col-lg-1">' + caseSurgeonName + '</div><div class="col col-1 col-lg-1">' + bundle + '</div><div class="col col-1 col-lg-1">' + patientName + '</div><div class="col col-2 col-lg-2">' + dateOfCard + ' ' + timeOfCard + '</div><div class="col col-2 col-lg-2">' + roomDesc + '</div><div class="col col-1 col-lg-1">PA:' + teamPA + ',\nCRNA:' + teamCRNA + ',\nREP:' + teamREP + '</div><div class="col col-2 col-lg-2"><label class="switch switch-sm"><input type="checkbox" name="checkbox-' + i + '" id="checkbox-' + i + '"><span></span></label></div></div></a></td></tr>'));
+            $('#listBody').append($('<tr><td><a style="color: #000000; text-decoration: none;" href="/surgery.html?surgeryId=' + surgeryId + '"><div class="row"><div class="col col-1 col-lg-1">' + cardId + '</div><div class="col col-1 col-lg-1">' + caseSurgeonName + '</div><div class="col col-1 col-lg-1">' + bundle + '</div><div class="col col-1 col-lg-1">' + patientLName + ', ' + patientFName + '</div><div class="col col-2 col-lg-2">' + dateOfCard + ' ' + timeOfCard + '</div><div class="col col-2 col-lg-2">' + roomDesc + '</div><div class="col col-1 col-lg-1">PA:' + teamPA + ',\nCRNA:' + teamCRNA + ',\nREP:' + teamREP + '</div><div class="col col-2 col-lg-2"><label class="switch switch-sm"><input type="checkbox" name="checkbox-' + i + '" id="checkbox-' + i + '"><span></span></label></div></div></a></td></tr>'));
     
         });
     }
@@ -417,6 +455,24 @@ define(['jquery', 'handlebars', 'opflow/model/search', 'text!opflow/view/search/
                 text : item.LastName  
             }));
         });
+    }
+
+    function updateTeamAssignmentsButtonClicked() { 
+
+        surgery.updateTeamAssignments(
+            1,
+            1,
+            1,
+            1,
+            1,
+            "HS",
+            "Hi",
+            "Shelly",
+            "hs@aol.com",
+            "Mrs.",
+            function () {       //Success callback
+                alert("worked");
+            });
     }
 
 
