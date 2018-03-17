@@ -5,9 +5,10 @@ define([
     'jquery',
     'handlebars',
     'opflow/model/rooms',
+    'opflow/model/item',
     'text!opflow/view/room-setup/app-content-header.html',
     'text!opflow/view/room-setup/setup.html'
-], function($, hbr, rooms,headerTemplate, setupTemplate) {
+], function($, hbr, rooms, items, headerTemplate, setupTemplate) {
 
     var roomSetupId = null;
 
@@ -37,21 +38,30 @@ define([
 
                 rooms.getPatientPositions(function(patientPositions) {
 
-                    // Populate and render the setup template
-                    console.log(setupContext);
-                    setupContext.patientPositions = patientPositions;
-                    $('#setup-target').html(compiledSetup(setupContext));
+                    items.find('EQUIPMENT', null, false, function(equipmentItems) {
+                        setupContext.equipmentItems = equipmentItems;
 
-                    // Populate and render the header template
-                    headerContext.PatientPosition = roomSetup.PatientPosition;
-                    headerContext.RoomTypeDescription = roomSetup.RoomTypeDescription;
-                    headerContext.SetupName = roomSetup.SetupName;
-                    headerContext.BedOrientation = roomSetup.BedOrientation;
-                    headerContext.roomTypes = setupContext.roomTypes;
-                    headerContext.patientPositions = setupContext.patientPositions;
+                        items.find('INSTRUMENT', null, false, function(instrumentItems) {
+                            setupContext.instrumentItems = instrumentItems;
 
-                    // Insert the compiled app-header-template into the DOM.
-                    $('#content-app-heading').html(compiledHeader(headerContext));
+                            // Populate and render the setup template
+                            console.log(setupContext);
+                            setupContext.patientPositions = patientPositions;
+                            $('#setup-target').html(compiledSetup(setupContext));
+
+                            // Populate and render the header template
+                            headerContext.PatientPosition = roomSetup.PatientPosition;
+                            headerContext.RoomTypeDescription = roomSetup.RoomTypeDescription;
+                            headerContext.SetupName = roomSetup.SetupName;
+                            headerContext.BedOrientation = roomSetup.BedOrientation;
+                            headerContext.roomTypes = setupContext.roomTypes;
+                            headerContext.patientPositions = setupContext.patientPositions;
+
+                            // Insert the compiled app-header-template into the DOM.
+                            $('#content-app-heading').html(compiledHeader(headerContext));
+
+                        });
+                    });
                 });
             });
 

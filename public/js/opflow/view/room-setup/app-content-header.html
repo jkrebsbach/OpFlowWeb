@@ -14,7 +14,14 @@
                     </select>
                 </td>
                 <td class="content-app-heading-table-label">Bed Orientation</td>
-                <td>{{BedOrientation}}</td>
+                <td>
+                    <select>
+                        <option value="45" {{#ifvalue BedOrientation value=45}} selected="selected"{{/ifvalue}}>45</option>
+                        <option value="90" {{#ifvalue BedOrientation value=90}} selected="selected"{{/ifvalue}}>90</option>
+                        <option value="180" {{#ifvalue BedOrientation value=180}} selected="selected"{{/ifvalue}}>180</option>
+                        <option value="360" {{#ifvalue BedOrientation value=360}} selected="selected"{{/ifvalue}}>360</option>
+                    </select>
+                </td>
             </tr>
             <tr>
                 <td class="content-app-heading-table-label">Specialty</td>
