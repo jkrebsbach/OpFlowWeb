@@ -5,6 +5,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
 
     //will be used to trace the date along
     var showDate = new Date();
+    var selectedDay = "";
     /**
      * Initialize the page.
      * @return void
@@ -28,21 +29,67 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
             }
         });
 
+        $('#roomList').on('change', function() {
+            if(selectedDay == "sunday"){
+                $("#sunday").click()
+            }
+            if(selectedDay == "monday"){
+                $("#monday").click()
+            }
+            if(selectedDay == "tuesday"){
+                $("#tuesday").click()
+            }
+            if(selectedDay == "wednesday"){
+                $("#wednesday").click()
+            }
+            if(selectedDay == "thursday"){
+                $("#thursday").click()
+            }
+            if(selectedDay == "friday"){
+                $("#friday").click()
+            }
+            if(selectedDay == "saturday"){
+                $("#saturday").click()
+            }
+          })
+
         $('#userChecked').click(function(event) {   
             if(this.checked) {
                 $('#roomList').hide();
+                if(selectedDay == "sunday"){
+                    $("#sunday").click()
+                }
+                if(selectedDay == "monday"){
+                    $("#monday").click()
+                }
+                if(selectedDay == "tuesday"){
+                    $("#tuesday").click()
+                }
+                if(selectedDay == "wednesday"){
+                    $("#wednesday").click()
+                }
+                if(selectedDay == "thursday"){
+                    $("#thursday").click()
+                }
+                if(selectedDay == "friday"){
+                    $("#friday").click()
+                }
+                if(selectedDay == "saturday"){
+                    $("#saturday").click()
+                }
             }
         });
 
         //Using showDate, we check the day of the week, and populate the calendar on initilization
         showDate.loadDates();
-        APIcall(1,1,1,showDate);
+        APIcall($('#roomList').val(),showDate);
 
     };
 
     //When you click on a date, turn all others white, then active yellow
     //TODO: Call API from as well
     $('#sunday').click(function() {
+        selectedDay = "sunday";
         $('#monday').css('background', 'white');
         $('#tuesday').css('background', 'white');
         $('#wednesday').css('background', 'white');
@@ -50,34 +97,37 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         $('#friday').css('background', 'white');
         $('#saturday').css('background', 'white');
         $(this).css('background', 'yellow');
+        
+
 
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,showDate.findDay(0));
+            APIcall($('#roomList').val(),showDate.findDay(0));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,showDate.findDay(-1));
+            APIcall($('#roomList').val(),showDate.findDay(-1));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,showDate.findDay(-2));
+            APIcall($('#roomList').val(),showDate.findDay(-2));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,showDate.findDay(-3));
+            APIcall($('#roomList').val(),showDate.findDay(-3));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,showDate.findDay(-4));
+            APIcall($('#roomList').val(),showDate.findDay(-4));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,showDate.findDay(-5));
+            APIcall($('#roomList').val(),showDate.findDay(-5));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,showDate.findDay(-6));
+            APIcall($('#roomList').val(),showDate.findDay(-6));
         }
         
     });
 
     $('#monday').click(function() {
+        selectedDay = "monday";
         $('#sunday').css('background', 'white');
         $('#tuesday').css('background', 'white');
         $('#wednesday').css('background', 'white');
@@ -89,29 +139,30 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
         
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,showDate.findDay(1));
+            APIcall($('#roomList').val(),showDate.findDay(1));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,showDate.findDay(0));
+            APIcall($('#roomList').val(),showDate.findDay(0));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,showDate.findDay(-1));
+            APIcall($('#roomList').val(),showDate.findDay(-1));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,showDate.findDay(-2));
+            APIcall($('#roomList').val(),showDate.findDay(-2));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,showDate.findDay(-3));
+            APIcall($('#roomList').val(),showDate.findDay(-3));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,showDate.findDay(-4));
+            APIcall($('#roomList').val(),showDate.findDay(-4));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,showDate.findDay(-5));
+            APIcall($('#roomList').val(),showDate.findDay(-5));
         }
     });
 
     $('#tuesday').click(function() {
+        selectedDay = "tuesday";
         $('#sunday').css('background', 'white');
         $('#monday').css('background', 'white');
         $('#wednesday').css('background', 'white');
@@ -123,29 +174,30 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,showDate.findDay(2));
+            APIcall($('#roomList').val(),showDate.findDay(2));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,showDate.findDay(1));
+            APIcall($('#roomList').val(),showDate.findDay(1));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,showDate.findDay(0));
+            APIcall($('#roomList').val(),showDate.findDay(0));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,showDate.findDay(-1));
+            APIcall($('#roomList').val(),showDate.findDay(-1));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,showDate.findDay(-2));
+            APIcall($('#roomList').val(),showDate.findDay(-2));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,showDate.findDay(-3));
+            APIcall($('#roomList').val(),showDate.findDay(-3));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,showDate.findDay(-4));
+            APIcall($('#roomList').val(),showDate.findDay(-4));
         }
     });
 
     $('#wednesday').click(function() {
+        selectedDay = "wednesday";
         $('#sunday').css('background', 'white');
         $('#monday').css('background', 'white');
         $('#tuesday').css('background', 'white');
@@ -157,29 +209,30 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,showDate.findDay(3));
+            APIcall($('#roomList').val(),showDate.findDay(3));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,showDate.findDay(2));
+            APIcall($('#roomList').val(),showDate.findDay(2));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,showDate.findDay(1));
+            APIcall($('#roomList').val(),showDate.findDay(1));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,showDate.findDay(0));
+            APIcall($('#roomList').val(),showDate.findDay(0));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,showDate.findDay(-1));
+            APIcall($('#roomList').val(),showDate.findDay(-1));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,showDate.findDay(-2));
+            APIcall($('#roomList').val(),showDate.findDay(-2));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,showDate.findDay(-3));
+            APIcall($('#roomList').val(),showDate.findDay(-3));
         }
     });
 
     $('#thursday').click(function() {
+        selectedDay = "thursday";
         $('#sunday').css('background', 'white');
         $('#monday').css('background', 'white');
         $('#tuesday').css('background', 'white');
@@ -191,29 +244,30 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,showDate.findDay(4));
+            APIcall($('#roomList').val(),showDate.findDay(4));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,showDate.findDay(3));
+            APIcall($('#roomList').val(),showDate.findDay(3));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,showDate.findDay(2));
+            APIcall($('#roomList').val(),showDate.findDay(2));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,showDate.findDay(1));
+            APIcall($('#roomList').val(),showDate.findDay(1));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,showDate.findDay(0));
+            APIcall($('#roomList').val(),showDate.findDay(0));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,showDate.findDay(-1));
+            APIcall($('#roomList').val(),showDate.findDay(-1));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,showDate.findDay(-2));
+            APIcall($('#roomList').val(),showDate.findDay(-2));
         }
     });
 
     $('#friday').click(function() {
+        selectedDay = "friday";
         $('#sunday').css('background', 'white');
         $('#monday').css('background', 'white');
         $('#tuesday').css('background', 'white');
@@ -225,29 +279,30 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,showDate.findDay(5));
+            APIcall($('#roomList').val(),showDate.findDay(5));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,showDate.findDay(4));
+            APIcall($('#roomList').val(),showDate.findDay(4));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,showDate.findDay(3));
+            APIcall($('#roomList').val(),showDate.findDay(3));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,showDate.findDay(2));
+            APIcall($('#roomList').val(),showDate.findDay(2));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,showDate.findDay(1));
+            APIcall($('#roomList').val(),showDate.findDay(1));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,showDate.findDay(0));
+            APIcall($('#roomList').val(),showDate.findDay(0));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,showDate.findDay(-1));
+            APIcall($('#roomList').val(),showDate.findDay(-1));
         }
     });
 
     $('#saturday').click(function() {
+        selectedDay = "saturday";
         $('#sunday').css('background', 'white');
         $('#monday').css('background', 'white');
         $('#tuesday').css('background', 'white');
@@ -259,25 +314,25 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         var tempDate = showDate;
 
         if(showDate.getDay() == 0){
-            APIcall(1,1,1,showDate.findDay(6));
+            APIcall($('#roomList').val(),showDate.findDay(6));
         }
         else if(showDate.getDay() == 1){
-            APIcall(1,1,1,showDate.findDay(5));
+            APIcall($('#roomList').val(),showDate.findDay(5));
         }
         else if(showDate.getDay() == 2){
-            APIcall(1,1,1,showDate.findDay(4));
+            APIcall($('#roomList').val(),showDate.findDay(4));
         }
         else if(showDate.getDay() == 3){
-            APIcall(1,1,1,showDate.findDay(3));
+            APIcall($('#roomList').val(),showDate.findDay(3));
         }
         else if(showDate.getDay() == 4){
-            APIcall(1,1,1,showDate.findDay(2));
+            APIcall($('#roomList').val(),showDate.findDay(2));
         }
         else if(showDate.getDay() == 5){
-            APIcall(1,1,1,showDate.findDay(1));
+            APIcall($('#roomList').val(),showDate.findDay(1));
         }
         else if(showDate.getDay() == 6){
-            APIcall(1,1,1,showDate.findDay(0));
+            APIcall($('#roomList').val(),showDate.findDay(0));
         }
     });
 
@@ -355,6 +410,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 if(highlightTodaysDate.getMonth() == this.getMonth() && highlightTodaysDate.getDate() == this.getDate()  ){
                     $('#sunday').css('font-weight', 'Bold');
                     $('#sunday').css('background', 'yellow');
+                    selectedDay = "sunday";
                 }
                 
                 $('#sundayDay').html(showDate.addDays(0)); //could also be $('#sundayDay').html(showDate.getDate());
@@ -369,6 +425,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 if(highlightTodaysDate.getMonth() == this.getMonth() && highlightTodaysDate.getDate() == this.getDate()  ){
                     $('#monday').css('font-weight', 'Bold');
                     $('#monday').css('background', 'yellow');
+                    selectedDay = "monday";
                 }
 
                 $('#sundayDay').html(showDate.addDays(-1));
@@ -383,6 +440,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 if(highlightTodaysDate.getMonth() == this.getMonth() && highlightTodaysDate.getDate() == this.getDate()  ){
                     $('#tuesday').css('font-weight', 'Bold');
                     $('#tuesday').css('background', 'yellow');
+                    selectedDay = "tuesday";
                 }
 
 
@@ -398,6 +456,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 if(highlightTodaysDate.getMonth() == this.getMonth() && highlightTodaysDate.getDate() == this.getDate()  ){
                     $('#wednesday').css('font-weight', 'Bold');
                     $('#wednesday').css('background', 'yellow');
+                    selectedDay = "wednesday";
                 }
 
 
@@ -413,6 +472,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 if(highlightTodaysDate.getMonth() == this.getMonth() && highlightTodaysDate.getDate() == this.getDate()  ){
                     $('#thursday').css('font-weight', 'Bold');
                     $('#thursday').css('background', 'yellow');
+                    selectedDay = "thursday";
                 }
 
 
@@ -428,6 +488,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 if(highlightTodaysDate.getMonth() == this.getMonth() && highlightTodaysDate.getDate() == this.getDate()  ){
                     $('#friday').css('font-weight', 'Bold');
                     $('#friday').css('background', 'yellow');
+                    selectedDay = "friday";
                 }
 
                 $('#sundayDay').html(showDate.addDays(-5));
@@ -442,6 +503,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 if(highlightTodaysDate.getMonth() == this.getMonth() && highlightTodaysDate.getDate() == this.getDate()  ){
                     $('#saturday').css('font-weight', 'Bold');
                     $('#saturday').css('background', 'yellow');
+                    selectedDay = "saturday";
                 }
 
                 $('#sundayDay').html(showDate.addDays(-6));
@@ -457,16 +519,16 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
 
      //API Calls below
 
-     function APIcall(userId, providerId, locationId, scheduleDate){
+     function APIcall(roomId, scheduleDate){
         //Have to format into datetime for db: YYYY-MM-DDT00:00:00
         var dateParm = scheduleDate.getFullYear() + '-' + (scheduleDate.getMonth()+1) + '-' + scheduleDate.getDate() + 'T00:00:00';
         
         //alert(dateParm);
         if($('#' + 'roomChecked').is(":checked")){
-            var url = `/api/Surgery/RoomSchedule?roomId=${userId}&providerId=${providerId}&locationId=${locationId}&scheduleDate=${dateParm}`;
+            var url = `/api/Surgery/RoomSchedule?roomId=${roomId}&scheduleDate=${dateParm}`;
         }
         else{
-            var url = `/api/Surgery/cases?userId=${userId}&providerId=${providerId}&locationId=${locationId}&scheduleDate=${dateParm}`;
+            var url = `/api/Surgery/cases?scheduleDate=${dateParm}`;
         }
 
         
@@ -501,7 +563,8 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         $.each(data, function (i, item) {
             var patientInfo = getPatientInfo(item.PatientID);
             if(item.SurgeryStatus == "A"){
-                var Aname = new Option(patientInfo.Initials).innerHTML;
+                var ALastName = new Option(patientInfo.LastName).innerHTML;
+                var AFirstName  = new Option(patientInfo.FirstName).innerHTML;
                 var ATime = new Option(item.ScheduleTime).innerHTML;
                 var ALocation = new Option(item.LocationID).innerHTML;
                 var ARoom = new Option(item.RoomDescription).innerHTML;
@@ -510,12 +573,15 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 var AFlow = new Option(item.FlowStepDescription).innerHTML;
                 var ABundle = new Option(item.BundleDescription).innerHTML;
                 var ADescription = new Option(item.ProcedureDescription).innerHTML;
+                var surgeryId = new Option(item.SurgeryID).innerHTML;
 
-                $("#activeTable").append("<tr class='gradeX' style='background-color:lightgray;'> <td>" + patientInfo.Initials + "</td><td>" + ATime + "</td><td>" + ALocation + "</td><td>" + ARoom + "</td><td>" + AAge + "</td><td>" + AGender + "</td><td>" + AFlow + "</td><td>" + ABundle + "</td><td>" + ADescription + "</td><td> <a href='debrief.html' class='btn btn-warning' role='button'>DEBRIEF</a></td>");
+
+                $("#activeTable").append("<tr class='gradeX' style='background-color:lightgray;'><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ALastName + ", " + AFirstName + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ATime + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ALocation + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ARoom + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AAge + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AGender + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AFlow + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ABundle + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ADescription + "</a></td><td> <a href='debrief.html?surgeryId=" + surgeryId + "' class='btn btn-warning' role='button'>DEBRIEF</a></td></tr>");
 
             }
             else if(item.SurgeryStatus == "O"){ 
-                var OName = new Option(patientInfo.Initials).innerHTML;
+                var OLastName = new Option(patientInfo.LastName).innerHTML;
+                var OFirstName  = new Option(patientInfo.FirstName).innerHTML;
                 var OTime = new Option(item.ScheduleTime).innerHTML;
                 var OLocation = new Option(item.LocationID).innerHTML;
                 var ORoom = new Option(item.RoomDescription).innerHTML;
@@ -527,8 +593,9 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 var ODelays = "<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>"
                 var OBundleDescription = new Option(item.BundleDescription).innerHTML;
                 var ODescription = new Option(item.ProcedureDescription).innerHTML;
+                var surgeryId = new Option(item.SurgeryID).innerHTML;
 
-                $("#openTable").append("<tr class='clickable'><td>" + OName + "</td><td>" + OTime + "</td><td>" + OLocation + "</td><td>" + ORoom + "</td><td>" + OAge + "</td><td>" + OGender + "</td><td>" + OPrefCard + "</td><td>" + OAlerts + "</td><td>" + ODelays + "</td><td>" + OBundleDescription + "</td><td>" + ODescription + "</td></a>");
+                $("#openTable").append("<tr class='clickable'><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OLastName + ", " + OFirstName + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OTime + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OLocation + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ORoom + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OAge + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OGender + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OPrefCard + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OAlerts + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ODelays + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OBundleDescription + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ODescription + "</a></td>");
 
             }
         });
@@ -577,6 +644,28 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
             },
             success : function(data) {
                 PopulateRoomDropDown(data);
+                console.log(selectedDay);
+                if(selectedDay == "sunday"){
+                    $("#sunday").click()
+                }
+                if(selectedDay == "monday"){
+                    $("#monday").click()
+                }
+                if(selectedDay == "tuesday"){
+                    $("#tuesday").click()
+                }
+                if(selectedDay == "wednesday"){
+                    $("#wednesday").click()
+                }
+                if(selectedDay == "thursday"){
+                    $("#thursday").click()
+                }
+                if(selectedDay == "friday"){
+                    $("#friday").click()
+                }
+                if(selectedDay == "saturday"){
+                    $("#saturday").click()
+                }
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 var errMsg = '';
