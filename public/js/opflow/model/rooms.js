@@ -72,6 +72,31 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Creates a new room setup.
+         * @param params
+         * @param successCallback
+         */
+        createSetup: function(params, successCallback)
+        {
+
+        },
+
+        /**
+         * Updates an existing room setup.
+         * @param roomSetupId       Int
+         * @param params            Object
+         * @param successCallback   Function
+         */
+        updateSetup: function(roomSetupId, params, successCallback)
+        {
+            opflowXhr.put(
+                '/api/room/' + roomSetupId,
+                params,
+                successCallback
+            );
+        },
+
+        /**
          * Passes an array containing a single room setup to the success callback.
          * @param roomSetupId
          * @param locationId
