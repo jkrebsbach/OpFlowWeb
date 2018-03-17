@@ -1,7 +1,7 @@
 define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
     // Private members
-    function surgery() {
+    function room() {
         return {
         };
     }
@@ -10,11 +10,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
     return {
 
         /**
-         * Returns an empty Surgery object.
+         * Returns an empty Room object.
          * @return Card
          */
         new: function () {
-            return surgery();
+            return room();
         },
 
         /**
@@ -26,7 +26,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
-         * Passes the Surgery object having the specified id to the success callback.
+         * Passes the Room object having the specified id to the success callback.
          * @param id
          * @param function successCallback
          */

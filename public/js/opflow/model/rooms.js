@@ -27,9 +27,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         find: function(successCallback) {
-
             // TODO: Remove hard-coded value for locationId
-
             opflowXhr.get(
                 '/api/Room',
                 {
@@ -46,9 +44,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         get: function(id, successCallback) {
-
             // TODO: Remove hard-coded value for locationId
-
             opflowXhr.get(
                 '/api/Room',
                 {
@@ -57,6 +53,69 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        /**
+         * Passes all room setups to the success callback.
+         * @param locationId
+         * @param successCallback
+         */
+        getSetups: function(locationId, successCallback)
+        {
+            opflowXhr.get(
+                '/api/room/setups',
+                {
+                    locationId: locationId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes an array containing a single room setup to the success callback.
+         * @param roomSetupId
+         * @param locationId
+         * @param successCallback
+         */
+        getSetup: function(roomSetupId, locationId, successCallback)
+        {
+            opflowXhr.get(
+                '/api/room/setups',
+                {
+                    roomSetupId: roomSetupId,
+                    locationId: locationId
+                },
+                successCallback
+            )
+        },
+
+        /**
+         * Pass a list of all patient positions to the success callback.
+         * @param successCallback
+         */
+        getPatientPositions: function(successCallback)
+        {
+            opflowXhr.get(
+                '/api/room/patientPositions',
+                {},
+                successCallback
+            )
+        },
+
+        /**
+         * Passes a list of room types for the providad location to the success callback.
+         * @param locationId
+         * @param successCallback
+         */
+        getRoomTypes: function(locationId, successCallback)
+        {
+            opflowXhr.get(
+                '/api/room/types',
+                {
+                    locationId: locationId
+                },
+                successCallback
+            )
         },
 
         /**

@@ -1,0 +1,121 @@
+<div class="row">
+<div class="col-lg-6">
+<!-- START panel-->
+<div class="panel panel-default">
+    <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Equipment</div>
+    <div class="panel-body">
+        <!-- START table-responsive-->
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Equipment</th>
+                    <th>Position</th>
+                </tr>
+                </thead>
+                <tbody>
+                    {{#each roomSetup.SetupEquipment}}
+                        <tr>
+                            <td>{{this.ItemDescription}}</td>
+                            <td>{{this.EquipmentPosition}}</td>
+                        </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        <!-- END table-responsive-->
+    </div>
+</div>
+<!-- END panel-->
+
+
+
+
+<!-- START panel-->
+<div class="panel panel-default">
+    <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Equipment</div>
+    <div class="panel-body">
+        <!-- START table-responsive-->
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each roomSetup.SetupItems}}
+                        <tr>
+                            <td>{{this.ItemDescription}}</td>
+                            <td>{{this.ItemQuantity}}</td>
+                        </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        <!-- END table-responsive-->
+    </div>
+</div>
+<!-- END panel-->
+
+
+
+</div>  <!-- End Left Side -->
+
+<div class="col col-6 col-lg-6">  <!-- Begin Right Side -->
+
+    <!-- START panel-->
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <tbody>
+                    <tr>
+                        <td>Room Type</td>
+                        <td>
+                            <select name="roomType" id="room-type">
+                                {{#each roomTypes}}
+                                    <option value="{{this.RoomTypeID}}">{{this.RoomTypeDescription}}</option>
+                                {{/each}}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Patient Position</td>
+                        <td>
+                            <select name="patientPosition" id="patient-position">
+                                {{#each patientPositions}}
+                                    <option value="{{this.PatientPositionID}}">{{this.PositionDescription}}</option>
+                                {{/each}}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Surgeion Position</td>
+                        <td class="bg-info">
+                            <select name="surgeonPosition" id="surgeon-position">
+                                <option value="1" selected="selected">A1</option>
+                            </select>
+                        </td>
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- End Panel -->
+
+
+
+
+    <!-- START panel-->
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <img src="/img/room.png" class="room-image">
+        </div>
+    </div>
+
+</div>
+</div>

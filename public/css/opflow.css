@@ -356,6 +356,6 @@ body { padding-top: 50px; }
 .room-image {
     width: 249px;
     height: 183px;
-    margin: auto;
+    margin: 100px auto;
     display: block;
 }
