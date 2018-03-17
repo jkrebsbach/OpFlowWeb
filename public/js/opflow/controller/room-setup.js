@@ -12,6 +12,45 @@ define([
 
     var roomSetupId = null;
 
+    var params = {
+        RoomSetupID: roomSetupId,
+        RoomTypeID: 0,
+        PatientPositionID: 0,
+        RoomTypeDescription: "string",
+        OwnerUserID: 0,
+        SetupName: "string",
+        PatientPosition: "string",
+        PatientAccess: "string",
+        BedOrientation: 0,
+        Comments: "string",
+        StaffPositions: [
+            {
+                "RoomSetupID": 0,
+                "StaffRoleID": 0,
+                "StaffPosition": "string"
+            }
+        ],
+        SetupEquipment: [
+            {
+                "RoomSetupEquipmentID": 0,
+                "RoomSetupID": 0,
+                "ItemID": 0,
+                "ItemDescription": "string",
+                "EquipmentPosition": "string"
+            }
+        ],
+        SetupItems: [
+            {
+                RoomSetupItemID: 0,
+                RoomSetupID: 0,
+                ItemID: 0,
+                ItemDescription: "string",
+                ItemQuantity: 0,
+                ItemCost: 0
+            }
+        ]
+    }
+
     /**
      * Initialize the page.
      * @return void
@@ -24,65 +63,68 @@ define([
         // Asynchronously load and compile the handlebars templates for this page.
         var compiledHeader = hbr.compile(headerTemplate);
         var compiledSetup = hbr.compile(setupTemplate);
-        var headerContext = { opflow: OpFlow };
+        var context = { opflow: OpFlow };
 
         // Get room setup data
         rooms.getSetup(roomSetupId, 1, function(roomSetupData) {
             var roomSetup = roomSetupData[0];
-            var setupContext = {
-                roomSetup: roomSetup
-            };
+            context = roomSetup;
+
+            // There's probably a better way to do this.
+            params = $.extend(true, {}, context);
 
             rooms.getRoomTypes(1, function(roomTypes) {
-                setupContext.roomTypes = roomTypes;
+                context.roomTypes = roomTypes;
 
                 rooms.getPatientPositions(function(patientPositions) {
 
                     items.find('EQUIPMENT', null, false, function(equipmentItems) {
-                        setupContext.equipmentItems = equipmentItems;
+                        context.equipmentItems = equipmentItems;
 
                         items.find('INSTRUMENT', null, false, function(instrumentItems) {
-                            setupContext.instrumentItems = instrumentItems;
+                            context.instrumentItems = instrumentItems;
 
                             // Populate and render the setup template
-                            console.log(setupContext);
-                            setupContext.patientPositions = patientPositions;
-                            $('#setup-target').html(compiledSetup(setupContext));
+                            console.log(context);
 
-                            // Populate and render the header template
-                            headerContext.PatientPosition = roomSetup.PatientPosition;
-                            headerContext.RoomTypeDescription = roomSetup.RoomTypeDescription;
-                            headerContext.SetupName = roomSetup.SetupName;
-                            headerContext.BedOrientation = roomSetup.BedOrientation;
-                            headerContext.roomTypes = setupContext.roomTypes;
-                            headerContext.patientPositions = setupContext.patientPositions;
+                            context.patientPositions = patientPositions;
+                            $('#setup-target').html(compiledSetup(context));
 
                             // Insert the compiled app-header-template into the DOM.
-                            $('#content-app-heading').html(compiledHeader(headerContext));
-
+                            $('#content-app-heading').html(compiledHeader(context));
                         });
                     });
                 });
             });
-
         });
 
+        // Event handler for Save Room Setup button
+        $('#save-room-setup-btn').on('click', function(e) {
+           saveRoomSetup();
+        });
+    };
+
+    /**
+     * Saves the current room setup based on the current state of the view and refreshes the page.
+     * @return void
+     */
+    var saveRoomSetup = function()
+    {
+        if (roomSetupId != null) {
+            // Update existing room setup
+            rooms.updateSetup(
+                roomSetupId,
+                params,
+                function(data) {
+                    console.log(data);
+                }
+            )
 
 
-        // Test rooms model functions
-//        rooms.getSetups(1, function(data) {
-//            console.log({ setups: data});
-//        });
-//        rooms.getPatientPositions(function(data) {
-//            console.log({ patientPositions: data });
-//        });
-//        rooms.getRoomTypes(1, function(data) {
-//            console.log({ roomTypes: data });
-//        });
-//        rooms.getSetup(1, 1, function(data) {
-//            console.log(data);
-//        });
 
+        } else {
+            // Create new room setup
+        }
     };
 
     // Initialize the page.

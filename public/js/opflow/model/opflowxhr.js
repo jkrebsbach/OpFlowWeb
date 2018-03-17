@@ -4,6 +4,7 @@ define(['jquery'], function($) {
 
     var authenticationErrorHandler = function(data) {
         alert('An error occurred.');
+        // TODO: Redirect to login page.
 //        window.location = '/';
     };
 
@@ -34,6 +35,12 @@ define(['jquery'], function($) {
             });
         },
 
+        /**
+         * Perform an AJAX post request and call the successCallback on success.
+         * @param apiEndpoint
+         * @param params
+         * @param successCallback
+         */
         post: function(apiEndpoint, params, successCallback) {
             $.ajax({
                 type: 'POST',
@@ -48,6 +55,12 @@ define(['jquery'], function($) {
             });
         },
 
+        /**
+         * Perform an AJAX put request and call the successcallback on success.
+         * @param apiEndpoint
+         * @param params
+         * @param successCallback
+         */
         put: function(apiEndpoint, params, successCallback) {
             var xhr = $.ajax({
                 type: 'PUT',
