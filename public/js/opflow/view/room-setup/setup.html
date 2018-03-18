@@ -156,11 +156,19 @@
         <div class="panel-body">
             <div class="table-responsive">
                 <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Surgeon Position</th>
+                            <th></th>
+                        </tr>
+                    </thead>
                     <tbody>
-                    <tr>
-                        <td>Surgeion Position</td>
-                        <td>{{roomSetup.SurgeonPosition}}</td>
-                    </tr>
+                        {{#each StaffPositions}}
+                            <tr>
+                                <td>{{roleName this.StaffRoleID}}</td>
+                                <td>{{this.StaffPosition}}</td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
