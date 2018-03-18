@@ -16,7 +16,7 @@
                 </thead>
                 <tbody>
                     {{#each SetupEquipment}}
-                        <tr>
+                        <tr class="room-setup-equipment" data-item-id="{{this.ItemID}}" data-position="{{this.EquipmentPosition}}">
                             <td>{{this.ItemDescription}}</td>
                             <td>
                                 <select>
@@ -90,26 +90,26 @@
                 </thead>
                 <tbody>
                 {{#each SetupItems}}
-                <tr>
-                    <td>{{this.ItemDescription}}</td>
-                    <td>
-                        <select class="bg-info">
-                            <option value="H3">H3</option>
-                            <option value="H2">H2</option>
-                            <option value="A2">A2</option>
-                            <option value="T2">T2</option>
-                            <option value="L2">L2</option>
-                            <option value="L3">L3</option>
-                            <option value="L1">L1</option>
-                            <option value="T1">T1</option>
-                            <option value="A1">A1</option>
-                            <option value="H1">H1</option>
-                        </select>
-                    </td>
-                    <td>
-                        <a class="remove-setup-item" href="#"><em class="icon-close"></em></a>
-                    </td>
-                </tr>
+                    <tr class="room-setup-item" data-item-id="{{this.ItemID}}">
+                        <td>{{this.ItemDescription}}</td>
+                        <td>
+                            <select class="bg-info">
+                                <option value="H3">H3</option>
+                                <option value="H2">H2</option>
+                                <option value="A2">A2</option>
+                                <option value="T2">T2</option>
+                                <option value="L2">L2</option>
+                                <option value="L3">L3</option>
+                                <option value="L1">L1</option>
+                                <option value="T1">T1</option>
+                                <option value="A1">A1</option>
+                                <option value="H1">H1</option>
+                            </select>
+                        </td>
+                        <td>
+                            <a class="remove-setup-item" href="#"><em class="icon-close"></em></a>
+                        </td>
+                    </tr>
                 {{/each}}
                 <tr>
                     <td>
@@ -158,15 +158,17 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>Surgeon Position</th>
+                            <th>Staff Positions</th>
                             <th></th>
                         </tr>
                     </thead>
                     <tbody>
                         {{#each StaffPositions}}
-                            <tr>
+                            <tr class="room-setup-staff-position" data-role-id="{{this.StaffRoleID}}" data-position="{{this.StaffPosition}}">
                                 <td>{{roleName this.StaffRoleID}}</td>
-                                <td>{{this.StaffPosition}}</td>
+                                <td>
+                                    {{this.StaffPosition}}
+                                </td>
                             </tr>
                         {{/each}}
                     </tbody>
