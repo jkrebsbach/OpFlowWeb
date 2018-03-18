@@ -12,6 +12,12 @@ define([
 
     var roomSetupId = null;
 
+    /**
+     * This default object is replaced with the initial state of the room setup
+     * through an AJAX request on page load.  It is modified and sent back to the
+     * API when the user clicks the "Save Room Setup" button on the UI.
+     * @type {Object}
+     */
     var params = {
         RoomSetupID: roomSetupId,
         RoomTypeID: 0,
@@ -85,7 +91,7 @@ define([
                             context.instrumentItems = instrumentItems;
 
                             // Populate and render the setup template
-                            console.log(context);
+//                            console.log(context);
 
                             context.patientPositions = patientPositions;
                             $('#setup-target').html(compiledSetup(context));
@@ -98,38 +104,123 @@ define([
             });
         });
 
-        // Event handler for Save Room Setup button
-        $('#save-room-setup-btn').on('click', function(e) {
-           saveRoomSetup();
-        });
+        // Register event handlers for manipulating Room Setup
+        registerEventHandlers();
     };
 
     /**
      * Saves the current room setup based on the current state of the view and refreshes the page.
-     * @return void
+     * @return {}
+     * @private
      */
-    var saveRoomSetup = function()
+    var _getRoomSetupModelFromCurrentUiState = function()
     {
-        if (roomSetupId != null) {
-            // Update existing room setup
-            rooms.updateSetup(
-                roomSetupId,
-                params,
-                function(data) {
-                    console.log(data);
-                }
-            )
+        // Build the data model to save from the current state of the UI.
 
+        // Start with the initial state of the room setup when the page was loaded.
+        var roomSetup = params;
 
+        // Reset the items that will be later re-built by examining the current state of the UI.
+        roomSetup.StaffPositions = [];
+        roomSetup.SetupEquipment = [];
+        roomSetup.SetupItems = [];
 
-        } else {
-            // Create new room setup
-        }
+        // Update the model with values from the current state of the UI
+        roomSetup.RoomTypeID = $('#room-type').val();
+        roomSetup.PatientPositionID = $('#patient-position').val();
+        roomSetup.PatientPosition = $('#patient-position:selected').text();
+        roomSetup.BedOrientation = $('#bed-orientation').val();
+
+        // Add Staff Positions to the data model
+        $('.room-setup-staff-position').each(function() {
+            var $this = $(this);
+            var staffPosition = {
+                RoomSetupID: roomSetupId,
+                StaffRoleID: $this.data('role-id'),
+                StaffPosition: $this.data('position')
+            };
+            roomSetup.StaffPositions.push(staffPosition);
+        });
+
+        // Add Setup Equipment to the data model
+        $('.room-setup-equipment').each(function() {
+            var $this = $(this);
+            var setupEquipment = {
+                RoomSetupID: roomSetupId,
+                ItemID: $this.data('item-id'),
+                EquipmentPosition: $this.data('position')
+            };
+            roomSetup.SetupEquipment.push(setupEquipment);
+        });
+
+        $('.room-setup-item').each(function() {
+            var $this = $(this);
+            var setupItem = {
+                RoomSetupID: roomSetupId,
+                ItemID: $this.data('item-id')
+            };
+        });
+
+        return roomSetup;
     };
+
+    /**
+     * Calls the API to persist the room setup.
+     * @param roomSetupModel
+     * @param successCallback
+     * @private
+     */
+    var _updateRoomSetup = function(roomSetupModel, successCallback)
+    {
+
+        // TODO: Differentiate between UPDATES and CREATES.
+
+        rooms.updateSetup(
+            roomSetupId,
+            roomSetupModel,
+            function(data) {
+                console.log(data);
+            }
+        );
+    };
+
+    /**
+     * Regsiter all event handlers for the page
+     * Includes event handlers for the app-content- header AND setup templates.
+     */
+    var registerEventHandlers = function()
+    {
+        // TODO: Activate this functionality after the HTTP 401 error has been fixed from the API endpoint.
+//        $('#content-app-heading').on('click', '#patient-position', function(e) {
+//            console.log('here');
+//             $('.room-image').prop('src', OpFlow.ApiBaseUrl + '/api/image/patientPosition?patientPositionId=' + $(this).val());
+//        });
+
+        // Event handler for Save Room Setup button
+        $('#save-room-setup-btn').on('click', function(e) {
+            _updateRoomSetup(_getRoomSetupModelFromCurrentUiState(), function(data) {
+//                console.log(data);
+            });
+        });
+    }
 
     // Initialize the page.
     init();
 
     // Public API
-    return {};
+    return {
+
+        /**
+         * Expose the _updateRoomSetup function to the public.
+         * @return void
+         */
+        updateRoomSetup: _updateRoomSetup,
+
+        /**
+         * Expose the _getRoomSetupModelFromCurrentUiState function to the public.
+         * @return {}
+         */
+        getRoomSetupModelFromCurrentUiState: _getRoomSetupModelFromCurrentUiState()
+
+    };
 });
