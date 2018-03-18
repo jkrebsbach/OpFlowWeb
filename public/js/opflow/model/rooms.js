@@ -90,7 +90,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         updateSetup: function(roomSetupId, params, successCallback)
         {
             opflowXhr.put(
-                '/api/room/' + roomSetupId,
+                '/api/room/roomSetup/' + roomSetupId,
                 params,
                 successCallback
             );
