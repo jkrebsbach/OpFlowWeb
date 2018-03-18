@@ -208,29 +208,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Assign a room to this surgery.
+         * Update Role assignments for specific Surgery
          * @param surgeryId
-         * @param roomId
+         * @param userId
          * @param successCallback
          */
-        updateTeamAssignments: function (surgeryId, userId, roleId, providerId, 
-                                        locationId, initials, firstName, lastName, 
-                                        email, title, successCallback) {
-            opflowXhr.post(
-                '/api/User/Assign?surgeryId=' + surgeryId,
-                    {
-                        UserID: userId,
-                        RoleID: roleId,
-                        ProviderID: providerId,
-                        LocationID: locationId,
-                        Initials: initials,
-                        FirstName: firstName,
-                        LastName: lastName,
-                        Email: email,
-                        Title: title
-                    },
-                successCallback
-            );
-        }
+        updateTeamAssignments: function (surgeryId, userId, successCallback) 
+            {
+                opflowXhr.post(
+                    '/api/User/Assign?' + $.param(
+                        {
+                            surgeryId: surgeryId,
+                            UserID: userId
+                        }),
+                    {},
+                    successCallback
+                );
+            },
     };
 });
