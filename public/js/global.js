@@ -42,7 +42,7 @@ requirejs(['jquery', 'handlebars', 'bootstrap'], function($, hbr, bs) {
          */
         hbr.registerHelper('ifvalue', function (conditional, options) {
             if (options.hash.value === conditional) {
-                return options.fn(this)
+                return options.fn(this);
             } else {
                 return options.inverse(this);
             }
@@ -65,6 +65,13 @@ requirejs(['jquery', 'handlebars', 'bootstrap'], function($, hbr, bs) {
             }
             return new hbr.SafeString(roleName);
         });
+
+        hbr.registerHelper('formatDate',
+            function(datetime, format) {
+                var currentDate = moment(datetime);
+
+                return currentDate.format(format);
+            });
 
         // Global back button
         $('#app-back-button').on('click', function(e) {

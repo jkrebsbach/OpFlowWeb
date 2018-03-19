@@ -8,6 +8,7 @@ define([
     'slider',
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/card-list/use-counts.html',
+    'text!opflow/view/dashboard/card-items.html',
     'opflow/model/cards',
     'opflow/model/communicator',
     'opflow/model/dashboard',
@@ -21,6 +22,7 @@ define([
     slider,
     headerTemplate,
     cardItemUseCountTemplate,
+    cardItemCountTemplate,
     cards,
     communicator,
     dashboard,
@@ -64,8 +66,13 @@ define([
             calculateTotals();
         });
 
-        // Event handler to update totals when custom counts change
+        // Event handler to update totals when custom usage changes
         $('#select-counts-modal').on('input', 'input.custom-item-usage', function (e) {
+            calculateTotals();
+        });
+
+        // Event handler to update totals when counts change
+        $('#select-counts-modal').on('click', 'input.item-count-pass', function (e) {
             calculateTotals();
         });
 
@@ -81,7 +88,12 @@ define([
 
         // Event handler for Next Step button
         $('#content-app-heading').on('click', '.count-increase', function (e) {
-            increaseCounts($(this).data('type'));
+            adjustCounts($(this).data('type'), +1);
+        });
+
+        // Event handler for Next Step button
+        $('#content-app-heading').on('click', '.count-decrease', function (e) {
+            adjustCounts($(this).data('type'), -1);
         });
 
         // Event handler for Start Surgery button
@@ -124,6 +136,8 @@ define([
     var slidersObjects = {};
 
     var initSliders = function () {
+        calculateTotals();
+
         // make sure we've opened the tab window
         if (!tabOpen)
             return;
@@ -174,16 +188,28 @@ define([
         var activeTab = $('#select-counts-modal div.tab-pane.active');
         var itemRows = activeTab.find('tr.item-usage-count');
 
+        var totalCount = 0;
         var usageCount = 0;
         var addedCount = 0;
+
+        var count1 = 0;
+        var count2 = 0;
+        var count3 = 0;
 
         $.each(itemRows,
             function(index, itemRowElement) {
                 var itemRow = $(itemRowElement);
+                var itemAdded = 0;
 
                 var itemUsage = itemRow.find('input.slider').val();
                 var itemQuantity = itemRow.find('input.slider').data('slider-max');
                 var custom = itemRow.find('.custom-item-usage').val();
+
+                var pass1 = itemRow.find('input[data-count-index="1"]').is(':checked');
+                var pass2 = itemRow.find('input[data-count-index="2"]').is(':checked');
+                var pass3 = itemRow.find('input[data-count-index="3"]').is(':checked');
+
+                var itemCount = itemQuantity;
 
                 if (custom != '')
                     itemUsage = custom;
@@ -191,13 +217,31 @@ define([
                 itemUsage = parseInt(itemUsage);
                 itemQuantity = parseInt(itemQuantity);
 
+                if (itemUsage > itemQuantity) {
+                    itemAdded += (itemUsage - itemQuantity);
+                    itemCount = itemUsage;
+                }
+
+                totalCount += itemCount;
                 usageCount += itemUsage;
-                if (itemUsage > itemQuantity)
-                    addedCount += (itemUsage - itemQuantity);
+                addedCount += itemAdded;
+                
+                count1 += (pass1 ? itemCount : 0);
+                count2 += (pass2 ? itemCount : 0);
+                count3 += (pass3 ? itemCount : 0);
+
+                itemRow.find('.item-count-added').text(itemAdded == 0 ? '' : itemAdded);
             });
 
-        $('.usage-count-custom').text(usageCount);
+        $('.item-count-total').text(totalCount);
+
+        $('.item-count-pass[data-count-index="1"]').text(count1);
+        $('.item-count-pass[data-count-index="2"]').text(count2);
+        $('.item-count-pass[data-count-index="3"]').text(count3);
+
+        $('.usage-count-total').text(usageCount);
         $('.usage-count-added').text(addedCount);
+        
     }
 
 
@@ -228,6 +272,7 @@ define([
 
                 loadSurgeryTimings();
                 loadSurgeryChat();
+                loadCardItems();
                 setupItemCountTabs(); 
             });
     };
@@ -269,6 +314,29 @@ define([
                 var chatPanel = $('#surgery-chat-panel');
                 chatPanel.html(surgeryChatTemplate(data))
                     .scrollTop(chatPanel[0].scrollHeight);
+            });
+    }
+
+    var loadCardItems = function() {
+        cards.getCardItems(surgery.CardID,
+            function (data) {
+                var instrumentItems = _.filter(data, { ItemType: 'INSTRUMENT' });
+                var disposableItems = _.filter(data, { ItemType: 'SUPPLY' });
+
+                var instruments = {
+                    ItemType: 'INSTRUMENTS',
+                    Items: instrumentItems,
+                    ItemTotal: _.sumBy(instrumentItems, 'QtyOpen')
+                };
+                var disposables = {
+                    ItemType: 'DISPOSABLES',
+                    Items: disposableItems,
+                    ItemTotal: _.sumBy(disposableItems, 'QtyOpen')
+                };
+
+                var itemCountTemplate = hbr.compile(cardItemCountTemplate);
+                $('.card-item-table-instrument').html(itemCountTemplate(instruments));
+                $('.card-item-table-disposable').html(itemCountTemplate(disposables));
             });
     }
 
@@ -370,12 +438,13 @@ define([
     };
 
     /**
-     * Increase the needle/sharps count
+     * Adjust the needle/sharps count
      */
-    var increaseCounts = function (countType) {
+    var adjustCounts = function (countType, increment) {
         var input = (countType == 'needle' ? '#needle-count-input' : '#sharp-count-input');
+        var newVal = parseInt($(input).val()) + increment;
 
-        $(input).val(parseInt($(input).val()) + 1);
+        $(input).val(newVal < 0 ? 0 : newVal);
     };
 
     /*

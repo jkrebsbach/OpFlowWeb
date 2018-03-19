@@ -1,0 +1,37 @@
+﻿<table class="card-item-table">
+    <thead class="fixedHeader">
+        <tr>
+            <th class="app-data-table-header">
+                {{this.ItemType}}
+            </th>
+            <th class="app-data-table-header">
+                Open
+            </th>
+            <th class="app-data-table-header">
+                Hold
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this.Items}}
+        <tr data-item-id="{{this.ItemID}}" class="card-item-count">
+            <td>
+                {{this.ItemDescription}}
+            </td>
+            <td>
+                {{this.QtyOpen}}
+            </td>
+            <td>
+                {{this.QtyHold}}
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<div class="row">
+    <div class="col col-12 col-lg-12 p-lg">
+        <h3 class="text-danger text-center">
+            TOTAL {{this.ItemType}} @ Open:<br>{{this.ItemTotal}}
+        </h3>
+    </div>
+</div>

@@ -37,3 +37,15 @@
     width: 50px;
     color: black;
 }
+
+.card-item-table thead {
+    color: #0078D7;
+    font-size: 14px;
+}
+.card-item-table tbody {
+    display: block;
+    height: 200px;
+    overflow: auto;
+    width: 100%;
+    border: 1px solid #000;
+}

@@ -15,7 +15,7 @@
             <div>
 
                 <label class="switch switch-sm">
-                    <input type="checkbox" class="select-all" data-count-index="1">
+                    <input type="checkbox" class=" item-count-pass select-all" data-count-index="1">
                     <span></span>
                 </label>
             </div>
@@ -26,7 +26,7 @@
         <th class="item-count">
             <div>
                 <label class="switch switch-sm">
-                    <input type="checkbox" class="select-all" data-count-index="2">
+                    <input type="checkbox" class="item-count-pass select-all" data-count-index="2">
                     <span></span>
                 </label>
             </div>
@@ -37,7 +37,7 @@
         <th class="item-count">
             <div>
                 <label class="switch switch-sm">
-                    <input type="checkbox" class="select-all" data-count-index="3">
+                    <input type="checkbox" class="item-count-pass select-all" data-count-index="3">
                     <span></span>
                 </label>
             </div>
@@ -73,34 +73,37 @@
                 {{this.Quantity}}
             </div>
         </td>
-        <td class="item-count">
+        <td class="col col-1 item-count">
             <label class="switch switch-sm">
-                <input {{#if this.Pass1}}
+                <input  
+                       {{#if this.Pass1}}
                        checked="checked"
                        {{/if}}
-                       type="checkbox" data-count-index="1">
+                        class="item-count-pass"type="checkbox" data-count-index="1">
                 <span></span>
             </label>
         </td>
-        <td class="item-count">
+        <td class="col col-1 item-count">
             <label class="switch switch-sm">
-                <input {{#if this.Pass2}}
+                <input  
+                       {{#if this.Pass2}}
                        checked="checked"
                        {{/if}}
-                       type="checkbox" data-count-index="2">
+                        class="item-count-pass" type="checkbox" data-count-index="2">
                 <span></span>
             </label>
         </td>
-        <td class="item-count">
+        <td class="col col-1 item-count">
             <label class="switch switch-sm">
-                <input {{#if this.Pass3}}
+                <input
+                       {{#if this.Pass3}}
                        checked="checked"
                        {{/if}}
-                       type="checkbox" data-count-index="3">
+                       class="item-count-pass" type="checkbox" data-count-index="3">
                 <span></span>
             </label>
         </td>
-        <td class="item-usage">
+        <td class="col col-1 item-usage">
             <input class="slider"
                    type="text" data-slider-id="usage{{this.ItemID}}" data-slider-min="0" data-slider-max="{{this.Quantity}}"
                    data-slider-value="{{this.Usage}}"
@@ -111,14 +114,14 @@
                    data-slider-ticks="{{this.SliderLabels}}" />
 
         </td>
-        <td>
+        <td class="col col-1">
             <input type="number" class="custom-item-usage"
                    {{#if this.CustomUsage }}
                         value="{{this.Usage}}"
                     {{/if}}
                    />
         </td>
-        <td>
+        <td class="col col-1 item-count-added">
             {{this.Added}}
         </td>
     </tr>
@@ -126,8 +129,12 @@
     </tbody>
     <tfoot>
         <tr>
-            <td colspan="5">TOTALS</td>
-            <td colspan="2" class="usage-count-custom"></td>
+            <td>TOTALS</td>
+            <td class="item-count-total"></td>
+            <td class="item-count-pass" data-count-index="1"></td>
+            <td class="item-count-pass" data-count-index="2"></td>
+            <td class="item-count-pass" data-count-index="3"></td>
+            <td class="usage-count-total" colspan="2"></td>
             <td class="usage-count-added"></td>
         </tr>
     </tfoot>

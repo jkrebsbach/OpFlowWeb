@@ -359,3 +359,16 @@ body { padding-top: 50px; }
     margin: 100px auto;
     display: block;
 }
+
+thead.fixedHeader tr {
+    position: relative
+}
+
+html>body thead.fixedHeader tr {
+    display: block
+}
+
+thead.fixedHeader th {
+    font-weight: normal;
+    text-align: left
+}
