@@ -16,7 +16,7 @@
                 </thead>
                 <tbody>
                     {{#each SetupEquipment}}
-                        <tr class="room-setup-equipment" data-item-id="{{this.ItemID}}" data-position="{{this.EquipmentPosition}}">
+                        <tr class="room-setup-equipment" data-item-id="{{this.ItemID}}" data-room-setup-equipment-id="{{this.RoomSetupEquipmentID}}">
                             <td class="item-description">{{this.ItemDescription}}</td>
                             <td>
                                 <select>
@@ -86,7 +86,8 @@
                 <thead>
                     <tr>
                         <th>Instrument</th>
-                        <th>Position</th>
+                        <th>Cost</th>
+                        <th>Quantity</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -94,20 +95,8 @@
                 {{#each SetupItems}}
                     <tr class="room-setup-item" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
-                        <td>
-                            <select class="bg-info">
-                                <option value="H3">H3</option>
-                                <option value="H2">H2</option>
-                                <option value="A2">A2</option>
-                                <option value="T2">T2</option>
-                                <option value="L2">L2</option>
-                                <option value="L3">L3</option>
-                                <option value="L1">L1</option>
-                                <option value="T1">T1</option>
-                                <option value="A1">A1</option>
-                                <option value="H1">H1</option>
-                            </select>
-                        </td>
+                        <td>{{this.ItemCost}}</td>
+                        <td>{{this.ItemQuantity}}</td>
                         <td>
                             <a class="remove-setup-item" href="#"><em class="icon-close"></em></a>
                         </td>
@@ -123,19 +112,9 @@
                             {{/each}}
                         </select>
                     </td>
+                    <td></td>
                     <td>
-                        <select id="new-setup-instrument-position">
-                            <option value="H3">H3</option>
-                            <option value="H2">H2</option>
-                            <option value="A2">A2</option>
-                            <option value="T2">T2</option>
-                            <option value="L2">L2</option>
-                            <option value="L3">L3</option>
-                            <option value="L1">L1</option>
-                            <option value="T1">T1</option>
-                            <option value="A1">A1</option>
-                            <option value="H1">H1</option>
-                        </select>
+                        <input id="new-setup-item-quantity" value="">
                     </td>
                     <td>
                         <a id="add-instrument-item" href="#"><em class="icon-plus"></em></a>

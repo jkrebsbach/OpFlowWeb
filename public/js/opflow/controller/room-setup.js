@@ -91,7 +91,7 @@ define([
                             context.instrumentItems = instrumentItems;
 
                             // Populate and render the setup template
-//                            console.log(context);
+                            console.log(context);
 
                             context.patientPositions = patientPositions;
                             $('#setup-target').html(compiledSetup(context));
@@ -115,6 +115,9 @@ define([
      */
     var _getRoomSetupModelFromCurrentUiState = function()
     {
+
+        // TODO: Validate that StaffPosition locations are unique for a Room Setup
+
         // Build the data model to save from the current state of the UI.
 
         // Start with the initial state of the room setup when the page was loaded.
@@ -131,18 +134,13 @@ define([
         roomSetup.PatientPosition = $('#patient-position:selected').text();
         roomSetup.BedOrientation = $('#bed-orientation').val();
 
-        // TODO: The following two code blocks use the data-* attributes to determine which positions were
-        // selected.  However, the user could change the value of the <select> without having those data-*
-        // attributes affected.  Change the code so that it directly reads the value of the <select> rather
-        // than relying on the data-* attributes.
-
         // Add Staff Positions to the data model
         $('.room-setup-staff-position').each(function() {
             var $this = $(this);
             var staffPosition = {
                 RoomSetupID: roomSetupId,
                 StaffRoleID: $this.data('role-id'),
-                StaffPosition: $this.data('position')
+                StaffPosition: $this.find('select').find(':selected').val()
             };
             roomSetup.StaffPositions.push(staffPosition);
         });
@@ -153,7 +151,9 @@ define([
             var setupEquipment = {
                 RoomSetupID: roomSetupId,
                 ItemID: $this.data('item-id'),
-                EquipmentPosition: $this.data('position')
+                ItemDescription: $this.find('.item-description').text(),
+                EquipmentPosition: $this.find('select').find(':selected').val(),
+                RoomSetupEquipmentID: $this.data('room-setup-equipment-id')
             };
             roomSetup.SetupEquipment.push(setupEquipment);
         });
@@ -162,8 +162,11 @@ define([
             var $this = $(this);
             var setupItem = {
                 RoomSetupID: roomSetupId,
-                ItemID: $this.data('item-id')
+                ItemID: $this.data('item-id'),
+                ItemQuantity: $this.find('.setup-item-quantity').text(),                        // User-entered
+                RoomSetupItemID: null               // Pass the existing one if one exists.
             };
+            roomSetup.SetupItems.push(setupItem);
         });
 
         return roomSetup;
@@ -175,7 +178,7 @@ define([
      * @param successCallback
      * @private
      */
-    var _updateRoomSetup = function(roomSetupModel, successCallback)
+    var _updateRoomSetup = function(roomSetupModel)
     {
         // TODO: Differentiate between UPDATES and CREATES.
         // TODO: Make this work after getting a working example from Jeff.
@@ -183,7 +186,7 @@ define([
             roomSetupId,
             roomSetupModel,
             function(data) {
-                console.log(data);
+                location.reload();
             }
         );
     };
@@ -207,9 +210,7 @@ define([
 
         // Event handler for Save Room Setup button
         $('#save-room-setup-btn').on('click', function(e) {
-            _updateRoomSetup(_getRoomSetupModelFromCurrentUiState(), function(data) {
-//                console.log(data);
-            });
+            _updateRoomSetup(_getRoomSetupModelFromCurrentUiState());
         });
 
         // Event handler for Remove Setup Equipment and Remove Setup Item buttons
@@ -226,7 +227,8 @@ define([
             var context = {
                 ItemDescription: $selectedItem.text(),
                 ItemID: $selectedItem.val(),
-                EquipmentPosition: $('#new-setup-equipment-position').val()
+                EquipmentPosition: $('#new-setup-equipment-position').val(),
+                RoomSetupEquipmentID: ''
             };
             // Add a new row to the table.
             // TODO: Add caching so that the Handlebars template is not compiled more than once.
@@ -243,7 +245,7 @@ define([
             var context = {
                 ItemDescription: $selectedItem.text(),
                 ItemID: $selectedItem.val(),
-                EquipmentPosition: $('#new-setup-instrument-position').val()
+                ItemQuantity: $('#new-setup-item-quantity').val()
             };
             // Add a new row to the table.
             // TODO: Add caching so that the Handlebars template is not compiled more than once.
