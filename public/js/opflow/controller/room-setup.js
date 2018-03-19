@@ -131,6 +131,11 @@ define([
         roomSetup.PatientPosition = $('#patient-position:selected').text();
         roomSetup.BedOrientation = $('#bed-orientation').val();
 
+        // TODO: The following two code blocks use the data-* attributes to determine which positions were
+        // selected.  However, the user could change the value of the <select> without having those data-*
+        // attributes affected.  Change the code so that it directly reads the value of the <select> rather
+        // than relying on the data-* attributes.
+
         // Add Staff Positions to the data model
         $('.room-setup-staff-position').each(function() {
             var $this = $(this);
@@ -172,9 +177,8 @@ define([
      */
     var _updateRoomSetup = function(roomSetupModel, successCallback)
     {
-
         // TODO: Differentiate between UPDATES and CREATES.
-
+        // TODO: Make this work after getting a working example from Jeff.
         rooms.updateSetup(
             roomSetupId,
             roomSetupModel,
@@ -185,16 +189,21 @@ define([
     };
 
     /**
-     * Regsiter all event handlers for the page
+     * Register all event handlers for the page
      * Includes event handlers for the app-content- header AND setup templates.
      */
     var registerEventHandlers = function()
     {
-        // TODO: Activate this functionality after the HTTP 401 error has been fixed from the API endpoint.
-//        $('#content-app-heading').on('click', '#patient-position', function(e) {
-//            console.log('here');
-//             $('.room-image').prop('src', OpFlow.ApiBaseUrl + '/api/image/patientPosition?patientPositionId=' + $(this).val());
-//        });
+        /**
+         * The jQuery element to which all events on the page (except those that happen in the header) get propagated
+         * @type {*}
+         */
+        var $setupTarget = $('#setup-target');
+
+        $('#content-app-heading').on('click', '#patient-position', function(e) {
+            console.log('here');
+             $('.room-image').prop('src', OpFlow.ApiBaseUrl + '/api/image/patientPosition?patientPositionId=' + $(this).val());
+        });
 
         // Event handler for Save Room Setup button
         $('#save-room-setup-btn').on('click', function(e) {
@@ -202,7 +211,47 @@ define([
 //                console.log(data);
             });
         });
-    }
+
+        // Event handler for Remove Setup Equipment and Remove Setup Item buttons
+        $setupTarget.on('click', '.remove-equipment-item,.remove-setup-item', function(e) {
+            e.preventDefault();
+            $(this).closest('tr').remove();
+        });
+
+        // Event handler for Add New Setup Equipment
+        $setupTarget.on('click', '#add-equipment-item', function(e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $selectedItem = $('#new-setup-equipment-item').find(':selected');
+            var context = {
+                ItemDescription: $selectedItem.text(),
+                ItemID: $selectedItem.val(),
+                EquipmentPosition: $('#new-setup-equipment-position').val()
+            };
+            // Add a new row to the table.
+            // TODO: Add caching so that the Handlebars template is not compiled more than once.
+            var templateSource = $('#create-equipment-setup-item').html();
+            var template = hbr.compile(templateSource);
+            $this.closest('table').find('tbody').append(template(context));
+        });
+
+        // Event handler for Add New Setup Item
+        $setupTarget.on('click', '#add-instrument-item', function(e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $selectedItem = $('#new-setup-instrument-item').find(':selected');
+            var context = {
+                ItemDescription: $selectedItem.text(),
+                ItemID: $selectedItem.val(),
+                EquipmentPosition: $('#new-setup-instrument-position').val()
+            };
+            // Add a new row to the table.
+            // TODO: Add caching so that the Handlebars template is not compiled more than once.
+            var templateSource = $('#create-instrument-setup-item').html();
+            var template = hbr.compile(templateSource);
+            $this.closest('table').find('tbody').append(template(context));
+        });
+    };
 
     // Initialize the page.
     init();
