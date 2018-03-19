@@ -82,6 +82,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Pass a list of items for the card to the success callback
+         * @param id
+         * @param successCallback
+         */
+        getCardItemCounts: function (surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/carditemcounts',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided surgery object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback
@@ -195,13 +210,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param roomId
          * @param successCallback
          */
-        updateItemUsedQuantity: function (surgeryId, itemId, quantity, successCallback) {
+        updateItemUsedQuantity: function (surgeryId, updatedCounts, successCallback) {
             opflowXhr.post(
-                '/api/surgery/updateCounts',
+                '/api/surgery/updateCounts?' + $.param(
+                    {
+                        surgeryId: surgeryId
+                    }),
                 {
-                    SurgeryID: surgeryId,
-                    ItemID: itemId,
-                    Quantity: quantity
+                    Counts: updatedCounts
                 },
                 successCallback
             );

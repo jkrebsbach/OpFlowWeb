@@ -54,13 +54,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Pass a list of surgery items for the card to the success callback
+         * Pass a list of items for the card to the success callback
          * @param id
          * @param successCallback
          */
-        getSurgeryItems: function(cardId, successCallback) {
+        getCardItems: function(cardId, successCallback) {
             opflowXhr.get(
-                '/api/card/surgeryitems',
+                '/api/card/carditems',
                 {
                     cardId: cardId
                 },
