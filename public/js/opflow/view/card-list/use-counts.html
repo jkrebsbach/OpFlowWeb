@@ -1,84 +1,134 @@
 <table class="table table-hover mb-mails">
     <thead>
-        <tr>
-            <th>
-                <div>
-                    Req. Count
-                </div>
-            </th>
-            <th>
-                <div>
-                    Item Name
-                </div>
-            </th>
-            <th>
-                <div>
-                    Product ID
-                </div>
-            </th>
-            <th class="item-count">
+    <tr>
+        <th>
+            <div>
+                Item Name
+            </div>
+        </th>
+        <th>
+            <div>
+                Req. Count
+            </div>
+        </th>
+        <th class="item-count">
+            <div>
 
-                <div>
-                    1st
-                </div>
-            </th>
-            <th class="item-count">
-                <div>
-                    2nd
-                </div>
-            </th>
-            <th class="item-count">
-                <div>
-                    3rd/Final
-                </div>
-            </th>
-            <th class="item-usage" colspan="3">
-                <div>
-                    Usage
-                </div>
-            </th>
-        </tr>
+                <label class="switch switch-sm">
+                    <input type="checkbox" class="select-all" data-count-index="1">
+                    <span></span>
+                </label>
+            </div>
+            <div>
+                1st
+            </div>
+        </th>
+        <th class="item-count">
+            <div>
+                <label class="switch switch-sm">
+                    <input type="checkbox" class="select-all" data-count-index="2">
+                    <span></span>
+                </label>
+            </div>
+            <div>
+                2nd
+            </div>
+        </th>
+        <th class="item-count">
+            <div>
+                <label class="switch switch-sm">
+                    <input type="checkbox" class="select-all" data-count-index="3">
+                    <span></span>
+                </label>
+            </div>
+            <div>
+                3rd/Final
+            </div>
+        </th>
+        <th class="item-usage">
+            <div>
+                Usage
+            </div>
+        </th>
+        <th class="item-usage">
+            <div>
+                Custom
+            </div>
+        </th>
+        <th class="item-usage">
+            <div>
+                Added
+            </div>
+        </th>
+    </tr>
     </thead>
     <tbody>
-        {{#each items}}
-        <tr>
-                <td class="row card-list-item">
-                <div>
-                    4
-                </div>
-                </td>
-                <td class="col col-3 col-lg-3">
-                    {{this.ItemDescription}}
-                </td>
-                <td class="col col-2 col-lg-2">
-                    {{this.CatalogID}}
-                </td>
-            <td class="item-count">
-                <label class="switch switch-sm">
-                    <input checked="" type="checkbox" data-count-id="first{{this.ItemID}}" >
-                    <span></span>
-                </label>
-            </td>
-            <td class="item-count">
-                <label class="switch switch-sm">
-                    <input type="checkbox" data-count-id="second{{this.ItemID}}">
-                    <span></span>
-                </label>
-            </td>
-            <td class="item-count">
-                <label class="switch switch-sm">
-                    <input type="checkbox" data-count-id="third{{this.ItemID}}">
-                    <span></span>
-                </label>
-            </td>
-            <td class="item-usage" colspan="3">
-                <span data-slider-val="third{{this.ItemID}}">{{this.Usage}}</span>
-                <input class="slider"
-                       type="text" data-slider-id="usage{{this.ItemID}}" data-slider-min="0" data-slider-max="20"
-                       data-slider-step="1" data-slider-value="0" />
+    {{#each items}}
+    <tr data-item-id="{{this.ItemID}}" class="item-usage-count">
+        <td class="col col-3 col-lg-3">
+            {{this.ItemDescription}}
+        </td>
+        <td class="row card-list-item">
+            <div>
+                {{this.Quantity}}
+            </div>
+        </td>
+        <td class="item-count">
+            <label class="switch switch-sm">
+                <input {{#if this.Pass1}}
+                       checked="checked"
+                       {{/if}}
+                       type="checkbox" data-count-index="1">
+                <span></span>
+            </label>
+        </td>
+        <td class="item-count">
+            <label class="switch switch-sm">
+                <input {{#if this.Pass2}}
+                       checked="checked"
+                       {{/if}}
+                       type="checkbox" data-count-index="2">
+                <span></span>
+            </label>
+        </td>
+        <td class="item-count">
+            <label class="switch switch-sm">
+                <input {{#if this.Pass3}}
+                       checked="checked"
+                       {{/if}}
+                       type="checkbox" data-count-index="3">
+                <span></span>
+            </label>
+        </td>
+        <td class="item-usage">
+            <input class="slider"
+                   type="text" data-slider-id="usage{{this.ItemID}}" data-slider-min="0" data-slider-max="{{this.Quantity}}"
+                   data-slider-value="{{this.Usage}}"
+                   data-value="{{this.Usage}}"
+                   value="{{this.Usage}}"
+                   data-slider-ticks-snap-bounds="1"
+                   data-slider-ticks-labels="{{this.SliderLabels}}"
+                   data-slider-ticks="{{this.SliderLabels}}" />
 
-            </td>
-        </tr>
-        {{/each}}
+        </td>
+        <td>
+            <input type="number" class="custom-item-usage"
+                   {{#if this.CustomUsage }}
+                        value="{{this.Usage}}"
+                    {{/if}}
+                   />
+        </td>
+        <td>
+            {{this.Added}}
+        </td>
+    </tr>
+    {{/each}}
     </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="5">TOTALS</td>
+            <td colspan="2" class="usage-count-custom"></td>
+            <td class="usage-count-added"></td>
+        </tr>
+    </tfoot>
 </table>

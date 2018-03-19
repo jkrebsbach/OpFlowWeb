@@ -33,8 +33,8 @@ define([
 
     var surgeryInstructions = null;
     var flowSteps = null;
-    var surgeryItems = null;
-    
+    var surgeryItemCounts = null;
+
     /**
      * Initialize the page.
      * @return void
@@ -51,12 +51,22 @@ define([
 
         // Event handler for Update Item Use Count button
         $('#select-counts-modal').on('click', '.update-use-count-button', function (e) {
-            updateSurgeryItemUseCounts($(this).data('item-id'));
+            updateSurgeryItemUseCounts();
         });
 
-        // Event handler for Update Item Use Count button
-        $('#select-counts-modal').on('click', '.count-type-switch', function (e) {
-            toggleCountMode();
+        // Event handler for select-all switch command
+        $('#select-counts-modal').on('click', '.select-all', function (e) {
+            toggleSelectAll($(this));
+        });
+
+        // Event handler to update totals on slider changes command
+        $('#select-counts-modal').on('slideStop', '.slider', function (e) {
+            calculateTotals();
+        });
+
+        // Event handler to update totals when custom counts change
+        $('#select-counts-modal').on('input', 'input.custom-item-usage', function (e) {
+            calculateTotals();
         });
 
         // Event handler for Select Flow button
@@ -94,6 +104,7 @@ define([
             sendCommunication();
         });
 
+
         // Populate the page with data
         refreshPage();
     };
@@ -109,34 +120,96 @@ define([
         }
     };
 
-    /**
-     * Switch between counts and usages of item count dialog.
-     * @param itemId
-     */
-    var toggleCountMode = function () {
-        var countToggle = $('.count-type-switch').is(":checked");
-        var countLabel = countToggle ? 'Counts' : 'Usages';
+    var tabOpen = false;
+    var slidersObjects = {};
 
-        $('.count-type-label').text(countLabel);
-        if (countToggle) {
-            $('.item-usage').hide();
-            $('.item-count').show();
-        } else {
-            $('.item-count').hide();
-            $('.item-usage').show();
+    var initSliders = function () {
+        // make sure we've opened the tab window
+        if (!tabOpen)
+            return;
+
+        var activeTab = $('#select-counts-modal div.tab-pane.active');
+
+        if (activeTab.length > 0 && slidersObjects[activeTab.attr('id')] == null) {
+            activeTab.find('.slider').slider({});
+
+            slidersObjects[activeTab.attr('id')] = true;
         }
-    };
+    }
 
     /**
      * Assigns a item use count for this surgery.
      * @param itemId
      */
-    var updateSurgeryItemUseCounts = function (itemId) {
-        var quantity = $('input.use-quantity[data-item-id="' + itemId + '"]').val();
+    var updateSurgeryItemUseCounts = function () {
+        var itemCountRows = $('tr.item-usage-count');
+        var updatedCounts = new Array();
 
-        surgery.updateItemUsedQuantity(surgeryId, itemId, quantity, function (data) {
+        $.each(itemCountRows,
+            function (index, itemCountRowElement) {
+                var itemCountRow = $(itemCountRowElement);
+
+                itemCount = {
+                    ItemID: itemCountRow.data('item-id'),
+                    Pass1: itemCountRow.find('[data-count-index="1"]').is(':checked'),
+                    Pass2: itemCountRow.find('[data-count-index="2"]').is(':checked'),
+                    Pass3: itemCountRow.find('[data-count-index="3"]').is(':checked'),
+                    Usage: itemCountRow.find('input.slider').val()
+                };
+
+                var customUsage = itemCountRow.find('input.custom-item-usage').val();
+                if (customUsage != '') {
+                    itemCount.Usage = customUsage;
+                }
+
+                updatedCounts.push(itemCount);
+            });
+
+        surgery.updateItemUsedQuantity(surgeryId, updatedCounts, function (data) {
             window.location.reload();
         });
+    };
+
+    var calculateTotals = function () {
+        var activeTab = $('#select-counts-modal div.tab-pane.active');
+        var itemRows = activeTab.find('tr.item-usage-count');
+
+        var usageCount = 0;
+        var addedCount = 0;
+
+        $.each(itemRows,
+            function(index, itemRowElement) {
+                var itemRow = $(itemRowElement);
+
+                var itemUsage = itemRow.find('input.slider').val();
+                var itemQuantity = itemRow.find('input.slider').data('slider-max');
+                var custom = itemRow.find('.custom-item-usage').val();
+
+                if (custom != '')
+                    itemUsage = custom;
+
+                itemUsage = parseInt(itemUsage);
+                itemQuantity = parseInt(itemQuantity);
+
+                usageCount += itemUsage;
+                if (itemUsage > itemQuantity)
+                    addedCount += (itemUsage - itemQuantity);
+            });
+
+        $('.usage-count-custom').text(usageCount);
+        $('.usage-count-added').text(addedCount);
+    }
+
+
+    /**
+     * Refresh all tabs on the page.
+     */
+    var toggleSelectAll = function (toggleSwitch) {
+        var countIndex = toggleSwitch.data('count-index');
+        var activeTab = $('#select-counts-modal div.tab-pane.active');
+
+        activeTab.find('input[data-count-index="' + countIndex + '"]')
+            .prop('checked', toggleSwitch.is(':checked'));
     };
 
     /**
@@ -290,8 +363,10 @@ define([
      * Displays the Select Flow modal
      */
     var showSelectSurgeryCountsModal = function () {
-        toggleCountMode(); // Make sure modal is initialized
+        tabOpen = true;
         $('#select-counts-modal').modal('show');
+
+        initSliders();
     };
 
     /**
@@ -359,41 +434,39 @@ define([
      * */
     var setupItemCountTabs = function() {
 
-        cards.getSurgeryItems(surgery.CardID,
-            function(data) {
-                surgeryItems = {
-                    Supplies: _.filter(data, { ItemType: 'SUPPLY', CountNeeded: true }),
-                    Instruments: _.filter(data, { ItemType: 'INSTRUMENT', CountNeeded: true }),
-                    Trays: _.filter(data, { ItemType: 'TRAY', CountNeeded: true })
-                };
+        surgery.getCardItemCounts(surgery.SurgeryID,
+            function (data) {
+                surgeryItemCounts = data;
 
-                setupTab($('#tray-tab-content #supplies'), surgeryItems.Supplies);
-                setupTab($('#tray-tab-content #instruments'), surgeryItems.Instruments);
+                setupTab($('#tray-tab-content #supplies'), data.Supplies);
+                setupTab($('#tray-tab-content #instruments'), data.Instruments);
 
-                $.each(surgeryItems.Trays,
-                    function (index, tray) {
-                        item.getTrayItems(tray.ItemID, function (data) {
-                            // create the tab
-                            $('<li><a href="#tab' +
-                                tray.ItemID +
-                                '" data-toggle="tab">' +
-                                tray.ItemDescription +
-                                '</a></li>').prependTo('#tray-tab-list');
+                $.each(data.Trays, function (trayItemID, trayItems) {
+                    // create the tab
+                    $('<li><a href="#tab' +
+                        trayItemID +
+                        '" data-toggle="tab">' +
+                        trayItems[0].ItemType +
+                        '</a></li>').prependTo('#tray-tab-list');
 
-                            // create the tab content
-                            $('<div class="tab-pane" id="tab' +
-                                tray.ItemID +
-                                '" data-type="tray" data-tray-id="' +
-                                tray.ItemID +
-                                '"></div>').prependTo('#tray-tab-content');
+                    // create the tab content
+                    $('<div class="tab-pane" id="tab' +
+                        trayItemID +
+                        '" data-type="tray" data-tray-id="' +
+                        trayItemID +
+                        '"></div>').prependTo('#tray-tab-content');
 
-                            setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.ItemID + '"]'), data);
+                    setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + trayItemID + '"]'), trayItems);
+                });
+                
+                // make the first tab active
+                $('#tray-tab-list a:first').tab('show');
 
-                            // make the first tab active
-                            if (index == surgeryItems.Trays.length - 1)
-                                $('#tray-tab-list a:first').tab('show');
-                        });
-                    });
+
+                $('#select-counts-modal').on('shown.bs.tab', function (e) {
+                    // https://github.com/seiyria/bootstrap-slider/issues/396 - seiyria ticks not rendering in modal properly
+                    initSliders();
+                });
         });
     };
 
@@ -415,21 +488,35 @@ define([
      * Traverse tabs recursively, populate item table with data
      * */
     var setupTab = function (currentTab, items) {
+
+        var usageTotal = 0;
+        var addedTotal = 0;
+        $.each(items,
+            function(index, item) {
+                var sliderLabels = '[';
+                var strDelim = '';
+
+                for (var index = 0; index <= item.Quantity; index++) {
+                    sliderLabels += strDelim + index;
+                    strDelim = ',';
+                }
+
+                sliderLabels += ']';
+
+                item.SliderLabels = sliderLabels;
+
+                usageTotal += item.Usage;
+                var added = item.Usage - item.Quantity;
+                if (added > 0)
+                    addedTotal += added;
+            });
+
         var context = { items: items };
         var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
         currentTab.html(itemCountsTemplate(context));
 
-        currentTab.find('.slider').slider({
-            formatter: function(value) {
-                return 'Current value: ' + value;
-            }
-        });
-
-        currentTab.find('.slider').on("slideStop",
-            function(slideEvt) {
-                var slider = $(slideEvt.currentTarget).data('slider-id');
-                $('span[data-slider-val="' + slider + '"]').text(slideEvt.value);
-            });
+        currentTab.find('.usage-count-custom').text(usageTotal);
+        currentTab.find('.usage-count-added').text(addedTotal);
     }
 
     // Initialize the page.
