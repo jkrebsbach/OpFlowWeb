@@ -22,7 +22,7 @@
     border: 1px solid black;
 }
 .chat-scroller {
-    max-height: 75px;
+    max-height: 150px;
     overflow: auto;
 }
 

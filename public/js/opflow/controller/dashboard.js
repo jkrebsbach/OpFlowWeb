@@ -47,6 +47,8 @@ define([
         var compiledHeader = hbr.compile(headerTemplate);
         var context = { opflow: OpFlow };
 
+        
+
         // Insert the compiled app-header-template into the DOM.
         $('#content-app-heading').html(compiledHeader(context));
 
@@ -112,10 +114,14 @@ define([
         });
 
         // Event handler for Next Step button
-        $('.chat-panel').on('click', '#dashboard-chat-panel-send', function (e) {
-            sendCommunication();
+        $('.chat-panel').on('click', '.dashboard-chat-panel-send', function (e) {
+            sendCommunication($(this).data('chat-section'));
         });
 
+
+        $('.list-group-item').on('click', function(e) {
+            toggleSurgeonCommunicationPanel($(this));
+        });
 
         // Populate the page with data
         refreshPage();
@@ -271,7 +277,7 @@ define([
                 console.log(data);
 
                 loadSurgeryTimings();
-                loadSurgeryChat();
+                loadChatPanels();
                 loadCardItems();
                 setupItemCountTabs(); 
             });
@@ -306,8 +312,7 @@ define([
             });
     };
 
-    var loadSurgeryChat = function() {
-
+    var loadChatPanels = function() {
         communicator.findSurgeryMessages(surgeryId,
             function (data) {
                 var surgeryChatTemplate = hbr.compile($('#surgery-chat-template').html());
@@ -315,6 +320,8 @@ define([
                 chatPanel.html(surgeryChatTemplate(data))
                     .scrollTop(chatPanel[0].scrollHeight);
             });
+
+        
     }
 
     var loadCardItems = function() {
@@ -542,14 +549,36 @@ define([
     /*
      * Send chat message to server
      * */
-    var sendCommunication = function () {
-        var message = $('#surgery-chat-text').val();
+    var sendCommunication = function (chatSection) {
+        var chatMessage = $('#' + chatSection + '-chat-text');
+
+        var message = chatMessage.val();
         if (message == '')
             return;
     
+        charMessage.val('');
         communicator.sendSurgeryMessage(surgeryId, message, function (data) {
-            $('#surgery-chat-text').val('');
-            loadSurgeryChat();
+            loadChatPanels();
+        });
+    }
+
+    /*
+     * 
+     * */
+    var toggleSurgeonCommunicationPanel = function(sectionHeader) {
+        if (sectionHeader.children("span").hasClass("pull-right icon-arrow-right")) {
+            sectionHeader.children("span").removeClass("pull-right icon-arrow-right").addClass("pull-right icon-arrow-down");
+        }
+        else {
+            sectionHeader.children("span").removeClass("pull-right icon-arrow-down").addClass("pull-right icon-arrow-right");
+        }
+        sectionHeader.next(".panelly").slideToggle(function () {
+            var check = $(this).is(':hidden');
+            if (check) {
+                console.log('up');
+            } else {
+                console.log('down');
+            }
         });
     }
 
