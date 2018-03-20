@@ -29,6 +29,9 @@
     <!-- =============== PAGE VENDOR STYLES ===============-->
     <!-- WEATHER ICONS-->
     <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+     <!-- SELECT2-->
+    <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
+    <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
     <!-- =============== BOOTSTRAP STYLES ===============-->
     <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
 
@@ -55,6 +58,8 @@
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
     <!-- SWEET ALERT -->
     <script src="vendor/sweetalert/dist/sweetalert.min.js"></script>
+    <!-- SELECT2 -->
+    <script src="vendor/select2/dist/js/select2.js"></script>
 
     <!-- Require.js -->
     <script src="/js/require.js"></script>
@@ -201,7 +206,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         </div>
                         <!-- START list group-->
                             
-                        <div class="list-group" data-height="500" data-scrollable="">
+                        <div id="listOfSurgeryConversations" class="list-group" data-height="500" data-scrollable="">
                         <!-- START list group item-->
                             <div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px">
                                 <span class="pull-right icon-arrow-right"></span>
@@ -343,11 +348,32 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                 <div class="col-lg-6">
                     <div class="panel panel-default">
                         <div class="panel-heading"> 
-                            <a class="pull-right icon-plus" href=""></a>
+                            <div class="pull-right icon-plus clickable" id="createMessage"></div>
+                                <!-- Modal -->
+                                <div class="modal fade" id="addNewConversation" role="dialog">
+                                  <div class="modal-dialog">
+                                    <!-- Modal content-->
+                                    <div class="modal-content">
+                                      <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Search For User</h4>
+                                      </div>
+                                      <div class="modal-body">
+                                        <select class="form-control select2Theme" style="width: 100%" id="listOfAllUsers">
+                                            
+                                        </select>
+                                      </div>
+                                      <div class="modal-footer">
+                                        <button id="appendConversation" type="button" class="btn btn-default" data-dismiss="modal">Create Conversation</button>
+                                      </div>
+                                    </div>
+                                    
+                                  </div>
+                                </div>
                             <div class="panel-title">Private Conversations</div>
                         </div>
                         <!-- START list group-->
-                        <div class="list-group" data-height="500" data-scrollable="">
+                        <div id="listOfPrivateConversations" class="list-group" data-height="500" data-scrollable="">
                             <!-- START list group item-->
                             <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
                                 <span class="pull-right icon-arrow-right"></span>
