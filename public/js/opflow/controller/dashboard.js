@@ -37,7 +37,7 @@ define([
     surgery
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
-    var surgeryId = 1;
+    var surgeryId = window.currentSurgeryId();
 
     var procedures;
     var users;
@@ -333,6 +333,9 @@ define([
                 chatPanel.html(surgeryChatTemplate(data))
                     .scrollTop(chatPanel[0].scrollHeight);
             });
+
+        // Refresh chat dialog every 20 seconds
+        setInterval(loadChatPanels, 20 * 1000);
     }
 
     var loadSurgeryProcedures = function () {

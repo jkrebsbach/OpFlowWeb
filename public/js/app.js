@@ -1687,18 +1687,18 @@
 
     $('#swal-demo1').on('click', function(e){
       e.preventDefault();
-      swal("Here's a message!")
+        swal("Here's a message!");
     });
 
 
     $('#swal-demo2').on('click', function(e){
       e.preventDefault();
-      swal("Here's a message!", "It's pretty, isn't it?")
+        swal("Here's a message!", "It's pretty, isn't it?");
     });
 
     $('#swal-demo3').on('click', function(e){
       e.preventDefault();
-      swal("Good job!", "You clicked the button!", "success")
+        swal("Good job!", "You clicked the button!", "success");
     });
 
     $('#swal-demo4').on('click', function(e){
@@ -1868,6 +1868,32 @@
 
     };
   };
+
+    window.getParameterByName = function(name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    };
+
+    window.currentSurgeryId = function() {
+        var surgeryId = getParameterByName('surgeryId');
+
+        if (surgeryId != null) {
+            $.localStorage.set('surgeryId', surgeryId);
+        } else {
+            surgeryId = $.localStorage.get('surgeryId');
+        }
+
+        // Error condition
+        if (surgeryId == null)
+            surgeryId = 1;
+
+        return surgeryId;
+    };
 
 })(window, document, window.jQuery);
 

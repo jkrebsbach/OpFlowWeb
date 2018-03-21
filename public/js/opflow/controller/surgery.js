@@ -36,7 +36,8 @@ define([
     ) {
 
     // Which card, flow, patient, and room are assigned to this surgery
-    var surgeryId = null;
+    var surgeryId = surgeryId = window.currentSurgeryId();
+
     var cardId = null;
     var flowId = null;
     var patientId = null;
@@ -127,9 +128,9 @@ define([
     /**
      * Refresh all tabs on the page.
      */
-    var refreshPage = function() {
+    var refreshPage = function () {
         // Load surgery data on page load
-        surgery.get(1, function(data) {
+        surgery.get(surgeryId, function(data) {
 
             if (data === null) {
                 alert('No data available: No surgery selected.');
@@ -139,7 +140,6 @@ define([
             console.log(data);
 
             // IDs for objects associated with this surgery:
-            surgeryId = data.SurgeryID;
             patientId = data.PatientID;
             cardId = data.CardID;
             flowId = data.FlowID;
@@ -170,7 +170,7 @@ define([
             // Fetch card data
             cards.get(cardId, function(data) {
                 var context = { cardData: data[0] };
-                cards.getSurgeryItems(cardId, function(items) {
+                cards.getCardItems(cardId, function(items) {
                     context.items = items;
                     $('#card').html(cardTemplate(context));
                 });
