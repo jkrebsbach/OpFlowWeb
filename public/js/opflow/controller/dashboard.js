@@ -135,6 +135,9 @@ define([
 
         // Populate the page with data
         refreshPage();
+
+        // Refresh chat dialog every 20 seconds
+        setInterval(loadChatPanels, 20 * 1000);
     };
 
     var stepStatusClass = function(statusName) {
@@ -341,18 +344,32 @@ define([
                         // exclude current surgery from the list
                         var groups = _.filter(data,
                             function(group) {
-                                return group.SurgeryID !== surgeryId;
+                                return group.SurgeryID != null && group.SurgeryID !== surgeryId;
                             });
 
                         var surgeryChatTemplate = hbr.compile($('#communication-group-template').html());
                         var communicationGroupPanel = $('#communication-group-panel');
                         communicationGroupPanel.html(surgeryChatTemplate(groups));
+
+                        $.each(groups,
+                            function(index, group) {
+                                communicator.findSurgeryMessages(group.SurgeryID,
+                                    function (chatData) {
+                                        if (chatData.length > 0) {
+                                            var surgeryId = chatData[0].SurgeryID;
+
+                                            var surgeryChatTemplate = hbr.compile($('#surgery-chat-template').html());
+                                            var surgeryChatPanel = $('#communication-group-panel .panelly[data-surgery-id="' + surgeryId + '"]');
+                                            surgeryChatPanel.html(surgeryChatTemplate(chatData));
+                                        }
+                                        
+                                    });
+
+
+                            });
                     });
             }
         }
-
-        // Refresh chat dialog every 20 seconds
-        setInterval(loadChatPanels, 20 * 1000);
     }
 
     var loadSurgeryProcedures = function () {
@@ -632,7 +649,7 @@ define([
         if (message == '')
             return;
     
-        charMessage.val('');
+        chatMessage.val('');
         communicator.sendSurgeryMessage(surgeryId, message, function (data) {
             loadChatPanels();
         });

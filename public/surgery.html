@@ -38,7 +38,6 @@
     <link rel="stylesheet" href="css/opflow.css">
 
     <!-- =============== VENDOR SCRIPTS ===============-->
-
     <!-- JQUERY-->
     <script src="../vendor/jquery/dist/jquery.js"></script>
     <!-- MODERNIZR-->
@@ -47,6 +46,8 @@
     <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
     <!-- SLIMSCROLL-->
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+    <!-- MOMENT JS-->
+    <script src="../vendor/moment/min/moment-with-locales.min.js"></script>
 
     <!-- Require.js -->
     <script src="/js/require.js"></script>
@@ -56,13 +57,13 @@
 
         // Load global modules -- do not edit this line
         // Functionality that is common to all pages in the app is managed from the global.js module.
-        require(['/js/global.js'], function() {
+        require(['/js/global.js'], function () {
 
 
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/surgery'])
+            require(['opflow/controller/surgery']);
         });
     </script>
 

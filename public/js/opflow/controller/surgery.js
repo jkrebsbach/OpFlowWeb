@@ -137,6 +137,7 @@ define([
                 return;
             }
 
+            surgery.map(data);
             console.log(data);
 
             // IDs for objects associated with this surgery:
@@ -150,17 +151,15 @@ define([
             var cardTemplate = hbr.compile($('#card-template').html());
 
             // Fetch patient data
-            patient.get(patientId, function(patientData) {
-                $('#patient').html(patientTemplate(patientData));
+            patient.get(patientId, function (patientData) {
+                $('#patient').html(patientTemplate(patient));
+
+                patientData.Age = moment().diff(patientData.BirthDate, 'years');
 
                 // Asynchronously load and compile the content-app-header template for this page.
                 var compiledHeaderTemplate = hbr.compile(headerTemplate);
                 var context = {
-                    opflow: OpFlow,
-                    surgeryId: surgeryId,
-                    patientId: patientId,
-                    cardId: cardId,
-                    flowId: flowId,
+                    surgery: surgery,
                     patient: patientData
                 };
                 // Insert the compiled app-header-template into the DOM.

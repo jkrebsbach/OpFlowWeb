@@ -848,26 +848,7 @@
             <span class="pull-right icon-arrow-right"></span>
             <div><b><i>{{CommunicationTargetName}}</i></b></div>
         </div>
-        <div class="panelly" style="display: none;">
-            <span class="fa-stack fa-1x">
-                <i class="fa fa-comment-o fa-stack-2x"></i>
-                <span class="fa fa-stack-1x">YP</span>
-            </span>
-            <span style="text-align:center">Do we get the device for this case</span>
-            <br>
-            <span class="fa-stack fa-1x">
-                <i class="fa fa-comment-o fa-stack-2x"></i>
-                <span class="fa fa-stack-1x">DR</span>
-            </span>
-            <span style="text-align:center">Yes, it's at the front desk</span>
-            <br>
-            <br>
-            <div class="input-group">
-                <input class="form-control" type="text" placeholder="Send Message...">
-                <span class="input-group-btn">
-                    <button class="btn btn-default" type="button">SEND</button>
-                </span>
-            </div>
+        <div class="panelly" style="display: none;" data-surgery-id="{{SurgeryID}}">
         </div>
     {{/each}}
 </script>

@@ -2,21 +2,27 @@
     <div class="col col-4 col-lg-4">
         <table class="content-app-heading-table">
             <tbody>
-            <tr>
-                <td class="content-app-heading-table-label">Patient Name</td>
-                <td>{{patient.FirstName}} {{patient.LastName}}</td>
-                <td class="content-app-heading-table-label">Time</td>
-                <td class="bg-info">7:30 AM</td>
-                <td class="content-app-heading-table-label">Location</td>
-                <td class="bg-info">REX HAV 2</td>
-            </tr>
+                <tr>
+                    <td class="content-app-heading-table-label">Patient Name</td>
+                    <td>{{patient.FirstName}} {{patient.LastName}}</td>
+                    <td class="content-app-heading-table-label">Flow Step</td>
+                    <td>Close</td>
+                    <td class="content-app-heading-table-label">Location</td>
+                    <td>REX</td>
+                </tr>
             <tr>
                 <td class="content-app-heading-table-label">Age / Sex</td>
-                <td class="bg-info">47 M</td>
-                <td class="content-app-heading-table-label">Flow Step</td>
-                <td class="bg-info">Close</td>
-                <td class="content-app-heading-table-label">Location</td>
-                <td class="bg-info">REX</td>
+                <td>{{patient.Age}} {{patient.Gender}}</td>
+                <td class="content-app-heading-table-label" style="border-width: 1px 0 0 1px; border-style: solid; border-color: black;">Time</td>
+                <td style="border-width: 1px 0 0 0; border-style: solid; border-color: black;">{{formatDate surgery.ScheduleDateTime 'HH:mm'}}</td>
+                <td class="content-app-heading-table-label" style="border-width: 1px 0 0 0; border-style: solid; border-color: black;">Room</td>
+                <td style="border-width: 1px 1px 0 0; border-style: solid; border-color: black;">{{surgery.RoomDescription}}</td>
+            </tr>
+            <tr>
+                <td colspan="2"></td>
+                <td colspan="4" align="center" style="border-width: 0 1px 1px 1px; border-style: solid;">
+                    <button class="modal-edit-surgery btn btn-success">Edit</button>    
+                </td>
             </tr>
             </tbody>
         </table>

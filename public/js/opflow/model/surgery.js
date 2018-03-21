@@ -19,6 +19,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             PatientPosition: null,
             CardDescription: null,
             FlowDescription: null,
+            RoomDescription: null,
             RoomSetupDescription: null,
             ScheduleDate: null,
             ScheduleTime: null,
@@ -48,6 +49,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.PatientPosition = source.PatientPosition;
             this.CardDescription = source.CardDescription;
             this.FlowDescription = source.FlowDescription;
+            this.RoomDescription = source.RoomDescription;
             this.RoomSetupDescription = source.RoomSetupDescription;
             this.ScheduleDate = source.ScheduleDate;
             this.ScheduleTime = source.ScheduleTime;
