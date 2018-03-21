@@ -42,10 +42,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param recipientId userId as target of communication history
          * @param function successCallback
          */
-        findPersonalMessages: function (recipientId, successCallback) {
+        findPersonalMessages: function (userId, recipientId, successCallback) {
             opflowXhr.get(
                 '/api/message/list',
                 {
+                    userId: userId,
                     recipientId: recipientId
                 },
                 successCallback
@@ -56,10 +57,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * Returns all active communications for a particular user
          * @param function successCallback
          */
-        findMessageGroups: function (successCallback) {
+        findMessageGroups: function (userId, successCallback) {
             opflowXhr.get(
                 '/api/message/groups',
                 {
+                    userId: userId
                 },
                 successCallback
             );

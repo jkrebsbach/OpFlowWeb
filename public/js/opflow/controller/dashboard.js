@@ -38,7 +38,7 @@ define([
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
     var surgeryId = window.currentSurgeryId();
-
+    
     var procedures;
     var users;
     var roomSetup;
@@ -129,7 +129,7 @@ define([
         });
 
 
-        $('.list-group-item').on('click', function(e) {
+        $('#communication-group-panel').on('click', '.list-group-item', function(e) {
             toggleSurgeonCommunicationPanel($(this));
         });
 
@@ -286,13 +286,12 @@ define([
                 surgery.map(data);
                 console.log(data);
 
+                loadSurgeryUsers();
                 loadSurgeryTimings();
                 loadSurgeryProcedures();
-                loadSurgeryUsers();
-                loadChatPanels();
                 loadCardItems();
                 loadRoomSetup();
-                setupItemCountTabs(); 
+                setupItemCountTabs();
             });
     };
 
@@ -334,6 +333,24 @@ define([
                     .scrollTop(chatPanel[0].scrollHeight);
             });
 
+        if (users != null) {
+            var primarySurgeon = _.first(users, { RoleID: 1, OrderNbr: 1 });
+            if (primarySurgeon != null) {
+                communicator.findMessageGroups(primarySurgeon.UserID,
+                    function (data) {
+                        // exclude current surgery from the list
+                        var groups = _.filter(data,
+                            function(group) {
+                                return group.SurgeryID !== surgeryId;
+                            });
+
+                        var surgeryChatTemplate = hbr.compile($('#communication-group-template').html());
+                        var communicationGroupPanel = $('#communication-group-panel');
+                        communicationGroupPanel.html(surgeryChatTemplate(groups));
+                    });
+            }
+        }
+
         // Refresh chat dialog every 20 seconds
         setInterval(loadChatPanels, 20 * 1000);
     }
@@ -358,6 +375,8 @@ define([
                 var surgeonTemplate = hbr.compile($('#surgeon-list-template').html());
                 var surgeonPanel = $('#flow-surgeon-list');
                 surgeonPanel.html(surgeonTemplate(surgeons));
+
+                loadChatPanels();
             });
     }
 
