@@ -5,10 +5,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         return {
             Patient: null,
             SurgeryID: null,
+            CaseID: null,
             PatientID: null,
             CardID: null,
             FlowID: null,
             RoomID: null,
+            RoomSetupID: null,
+            BundleID: null,
             ProcedureID: null,
             SpecialtyID: null,
             StepID: null,
@@ -31,10 +34,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         map: function (source) {
             this.Patient = source.Patient;
             this.SurgeryID = source.SurgeryID;
+            this.CaseID = source.CaseID;
             this.PatientID = source.PatientID;
             this.CardID = source.CardID;
             this.FlowID = source.FlowID;
             this.RoomID = source.RoomID;
+            this.RoomSetupID = source.RoomSetupID;
+            this.BundleID = source.BundleID;
             this.ProcedureID = source.ProcedureID;
             this.SpecialtyID = source.SpecialtyID;
             this.StepID = source.StepID;
@@ -76,6 +82,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 '/api/Surgery',
                 {
                     surgeryId: id
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Pass a list of users for the surgery to the success callback
+         * @param id
+         * @param successCallback
+         */
+        getUsers: function (caseId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/users',
+                {
+                    caseId: caseId
                 },
                 successCallback
             );

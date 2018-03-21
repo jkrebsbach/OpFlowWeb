@@ -72,7 +72,7 @@ define([
         var context = { opflow: OpFlow };
 
         // Get room setup data
-        rooms.getSetup(roomSetupId, 1, function(roomSetupData) {
+        rooms.getSetup(roomSetupId, function(roomSetupData) {
             var roomSetup = roomSetupData[0];
             context = roomSetup;
 

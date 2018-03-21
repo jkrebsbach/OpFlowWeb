@@ -9,11 +9,14 @@ define([
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/card-list/use-counts.html',
     'text!opflow/view/dashboard/card-items.html',
+    'opflow/model/bundles',
     'opflow/model/cards',
     'opflow/model/communicator',
     'opflow/model/dashboard',
     'opflow/model/flows',
+    'opflow/model/image',
     'opflow/model/item',
+    'opflow/model/rooms',
     'opflow/model/surgery'
 ],  function (
     $,
@@ -23,15 +26,22 @@ define([
     headerTemplate,
     cardItemUseCountTemplate,
     cardItemCountTemplate,
+    bundles,
     cards,
     communicator,
     dashboard,
     flows,
+    image,
     item,
+    rooms,
     surgery
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
-    var surgeryId = 1;
+    var surgeryId = window.currentSurgeryId();
+    
+    var procedures;
+    var users;
+    var roomSetup;
 
     var surgeryInstructions = null;
     var flowSteps = null;
@@ -119,7 +129,7 @@ define([
         });
 
 
-        $('.list-group-item').on('click', function(e) {
+        $('#communication-group-panel').on('click', '.list-group-item', function(e) {
             toggleSurgeonCommunicationPanel($(this));
         });
 
@@ -276,10 +286,12 @@ define([
                 surgery.map(data);
                 console.log(data);
 
+                loadSurgeryUsers();
                 loadSurgeryTimings();
-                loadChatPanels();
+                loadSurgeryProcedures();
                 loadCardItems();
-                setupItemCountTabs(); 
+                loadRoomSetup();
+                setupItemCountTabs();
             });
     };
 
@@ -321,7 +333,51 @@ define([
                     .scrollTop(chatPanel[0].scrollHeight);
             });
 
-        
+        if (users != null) {
+            var primarySurgeon = _.first(users, { RoleID: 1, OrderNbr: 1 });
+            if (primarySurgeon != null) {
+                communicator.findMessageGroups(primarySurgeon.UserID,
+                    function (data) {
+                        // exclude current surgery from the list
+                        var groups = _.filter(data,
+                            function(group) {
+                                return group.SurgeryID !== surgeryId;
+                            });
+
+                        var surgeryChatTemplate = hbr.compile($('#communication-group-template').html());
+                        var communicationGroupPanel = $('#communication-group-panel');
+                        communicationGroupPanel.html(surgeryChatTemplate(groups));
+                    });
+            }
+        }
+
+        // Refresh chat dialog every 20 seconds
+        setInterval(loadChatPanels, 20 * 1000);
+    }
+
+    var loadSurgeryProcedures = function () {
+        bundles.getProcedures(surgery.BundleID,
+            function (data) {
+                procedures = data;
+
+                var procedureTemplate = hbr.compile($('#surgery-procedure-template').html());
+                var procedurePanel = $('#flow-procedure-list');
+                procedurePanel.html(procedureTemplate(data));
+            });
+    }
+
+    var loadSurgeryUsers = function () {
+        surgery.getUsers(surgery.CaseID,
+            function (data) {
+                users = data;
+                var surgeons = _.filter(users, { RoleID: 1 });
+
+                var surgeonTemplate = hbr.compile($('#surgeon-list-template').html());
+                var surgeonPanel = $('#flow-surgeon-list');
+                surgeonPanel.html(surgeonTemplate(surgeons));
+
+                loadChatPanels();
+            });
     }
 
     var loadCardItems = function() {
@@ -347,6 +403,26 @@ define([
             });
     }
 
+    var loadRoomSetup = function () {
+        rooms.getSetup(surgery.RoomSetupID,
+            function (data) {
+                if (data.length == 0)
+                    return;
+
+                roomSetup = data[0];
+
+                var equipmentListTemplate = hbr.compile($('#equipment-list-template').html());
+                var equipmentPanel = $('.equipment-table-list');
+                equipmentPanel.html(equipmentListTemplate(roomSetup.SetupEquipment));
+
+                roomSetup.PatientPositionUrl = image.patientPositionUrl(roomSetup.PatientPositionID);
+
+                var roomSetupTemplate = hbr.compile($('#room-setup-template').html());
+                var roomSetupPanel = $('.room-setup-images');
+                roomSetupPanel.html(roomSetupTemplate(roomSetup));
+            });
+    }
+
     var loadInstructions = function (stepId) {
         var instructions = _.filter(surgeryInstructions, { StepID: stepId });
 
@@ -356,7 +432,7 @@ define([
                 instruction.RoleColor = window.APP_ROLE_COLORS[instruction.RoleID];
             });
 
-        $('#flowStepInstructions').html(stepInstructionTemplate(instructions));
+        $('.flow-step-instructions').html(stepInstructionTemplate(instructions));
     }
 
     var updateStepTimings = function (curStep) {

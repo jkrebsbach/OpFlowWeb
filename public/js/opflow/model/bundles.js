@@ -32,6 +32,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        /**
+         * Passes a list of bundles belonging to the specified specialtyId to the success callback.
+         * @param specialtyId
+         * @param successCallback
+         */
+        getProcedures: function (bundleId, successCallback) {
+            opflowXhr.get(
+                '/api/Bundle/Procedures',
+                {
+                    bundleId: bundleId
+                },
+                successCallback
+            );
         }
     };
 });
