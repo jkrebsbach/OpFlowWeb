@@ -14,6 +14,7 @@ define([
     'opflow/model/communicator',
     'opflow/model/dashboard',
     'opflow/model/flows',
+    'opflow/model/image',
     'opflow/model/item',
     'opflow/model/rooms',
     'opflow/model/surgery'
@@ -30,6 +31,7 @@ define([
     communicator,
     dashboard,
     flows,
+    image,
     item,
     rooms,
     surgery
@@ -390,6 +392,12 @@ define([
                 var equipmentListTemplate = hbr.compile($('#equipment-list-template').html());
                 var equipmentPanel = $('.equipment-table-list');
                 equipmentPanel.html(equipmentListTemplate(roomSetup.SetupEquipment));
+
+                roomSetup.PatientPositionUrl = image.patientPositionUrl(roomSetup.PatientPositionID);
+
+                var roomSetupTemplate = hbr.compile($('#room-setup-template').html());
+                var roomSetupPanel = $('.room-setup-images');
+                roomSetupPanel.html(roomSetupTemplate(roomSetup));
             });
     }
 

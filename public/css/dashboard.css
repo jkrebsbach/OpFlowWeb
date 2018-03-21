@@ -1,10 +1,15 @@
-﻿.large-table .surgery-step-cell {
+﻿.xtra-large-table .bounding-cell {
+    max-height: 500px;
+    overflow: auto;
+}
+
+.large-table .bounding-cell {
     height: 200px;
     max-height: 200px;
     overflow: auto;
 }
 
-.small-table .surgery-step-cell {
+.small-table .bounding-cell {
     height: 100px;
     max-height: 100px;
     overflow: auto;
@@ -66,4 +71,8 @@
 
 .img-thumbnail {
     margin: 15px;
+}
+
+.rightCol h2 {
+    padding-left: 20px;
 }
