@@ -1,4 +1,10 @@
-﻿.surgery-step-cell {
+﻿.large-table .surgery-step-cell {
+    height: 200px;
+    max-height: 200px;
+    overflow: auto;
+}
+
+.small-table .surgery-step-cell {
     height: 100px;
     max-height: 100px;
     overflow: auto;
@@ -48,4 +54,16 @@
     overflow: auto;
     width: 100%;
     border: 1px solid #000;
+}
+
+.flow-step-instructions {
+    
+}
+
+.card-item-table-instrument, .card-item-table-disposable {
+    
+}
+
+.img-thumbnail {
+    margin: 15px;
 }

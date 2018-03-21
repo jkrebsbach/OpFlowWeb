@@ -189,7 +189,7 @@
 
                         <ul class="nav nav-tabs">
                             <li class="active"><a data-toggle="tab" href="#main">Main</a></li>
-                            <li><a data-toggle="tab" href="#comments">Comments</a></li>
+                            <li><a data-toggle="tab" href="#instructions">Instructions</a></li>
                             <li><a data-toggle="tab" href="#cardItems">Card Items</a></li>
                             <li><a data-toggle="tab" href="#media">Media</a></li>
                             <li><a data-toggle="tab" href="#equipment">Equipment</a></li>
@@ -206,7 +206,7 @@
                                             <h2 style="padding-top:0;margin-top:0;">Instructions</h2>
 
                                         </div>
-                                        <div id="flowStepInstructions"></div>
+                                        <div class="flow-step-instructions small-table"></div>
                                         <div class="row border-bottom">
                                             &nbsp;
                                         </div>
@@ -215,15 +215,13 @@
 
                                             <h2>Card Items</h2>
                                             <div class="card-item-table-instrument col col-6 col-lg-6">
-                                                
+
                                             </div>
                                             <div class="card-item-table-disposable col col-6 col-lg-6">
-                                                
+
                                             </div>
 
                                         </div>
-
-
                                     </div>
                                     <div class="col col-4 col-lg-4">
                                         <!-- Right Side -->
@@ -232,41 +230,23 @@
                                         <div class="row order-bottom">
                                             <h2 style="padding-top:0;margin-top:0;padding-left:20px;">Media</h2>
                                             <div class="col col-6 col-lg-6">
-                                                <img src="img/left-thigh.jpg" width="105" height="93" class="p-lg">
-                                                <img src="img/lithotomy.jpg" width="190" height="142" class="p-lg">
+                                                <img src="img/left-thigh.jpg" width="105" height="93" class="img-thumbnail">
+                                                <img src="img/lithotomy.jpg" width="190" height="142" class="img-thumbnail">
                                             </div>
                                             <div class="col col-6 col-lg-6">
-                                                <img src="http://via.placeholder.com/200x100" class="p-lg">
-                                                <img src="http://via.placeholder.com/200x100" class="p-lg">
+                                                <img src="http://via.placeholder.com/200x100" class="img-thumbnail">
+                                                <img src="http://via.placeholder.com/200x100" class="img-thumbnail">
                                             </div>
+
+                                            <div style="clear: both;"></div>
                                         </div>
 
 
                                         <div class="row p-t-lg border-bottom">
-                                            <div class="col col-6 col-lg-6">
-                                                <h2>Equipment</h2>
-                                                <table class="app-data-table">
-                                                    <thead>
-                                                        <tr>
-                                                            <th class="app-data-table-header">Disposables</th>
-                                                            <th class="app-data-table-header">Open</th>
-                                                            <th class="app-data-table-header">Hold</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr>
-                                                            <td>SUT VICRYL 4-0</td>
-                                                            <td>2</td>
-                                                            <td>2</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>SUT VICRYL 4-0</td>
-                                                            <td>2</td>
-                                                            <td>2</td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                                <span class="add-sign"><em class="icon-plus"></em></span>
+                                            <h2>Equipment</h2>
+
+                                            <div class="equipment-table-list">
+
                                             </div>
                                         </div>
 
@@ -276,109 +256,20 @@
                                                 <img src="img/surgeon.jpg" width="364" height="273">
                                             </div>
                                         </div>
-
-
                                     </div>
-
-
-
-
-
-
-
-
-
-
                                 </div>
-
-
-
-
-
 
                                 <!-- END MAIN TAB -->
                             </div>
-                            <div id="comments" class="tab-pane fade in">
+                            <div id="instructions" class="tab-pane fade in">
 
-                                <!-- COMMENTS TAB -->
+                                <!-- INSTRUCTIONS TAB -->
 
-                                <h3>Comments</h3>
+                                <h3>Instructions</h3>
 
-                                <div class="row app-section-row">
-                                    <div class="col col-8 col-lg-8">
-                                        <table class="app-data-table">
-                                            <thead>
-                                                <tr>
-                                                    <th class="content-app-heading-table-label">
-                                                        Circulator
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <textarea class="form-control note-editor" rows="5"></textarea>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="col col-4 col-lg-4">
-                                        <table class="app-data-table">
-                                            <thead>
-                                                <tr>
-                                                    <th class="content-app-heading-table-label">Tech</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <textarea class="form-control note-editor" rows="5"></textarea>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
+                                <div class="flow-step-instructions large-table"></div>
 
-
-                                <div class="row app-section-row">
-                                    <div class="col col-8 col-lg-8">
-                                        <table class="app-data-table">
-                                            <thead>
-                                                <tr>
-                                                    <th class="content-app-heading-table-label">
-                                                        Anesthesia Notes
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <textarea class="form-control note-editor" rows="5"></textarea>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="col col-4 col-lg-4">
-                                        <table class="app-data-table">
-                                            <thead>
-                                                <tr>
-                                                    <th class="content-app-heading-table-label">Rep Notes</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <textarea class="form-control note-editor" rows="5"></textarea>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-
+                                <div style="clear:both"></div>
                                 <!-- END COMMENTS TAB -->
 
                             </div>
@@ -390,16 +281,16 @@
 
 
                                 <div class="row app-section-row">
-                                    
+
                                     <div class="card-item-table-instrument col col-6 col-lg-6">
-                                                
+
                                     </div>
                                     <div class="card-item-table-disposable col col-6 col-lg-6">
-                                                
+
                                     </div>
                                 </div>
 
-                                <!-- END COUTNS TAB -->
+                                <!-- END CARD ITEMS TAB -->
 
                             </div>
                             <div id="media" class="tab-pane fade in">
@@ -435,45 +326,9 @@
                             <div id="equipment" class="tab-pane fade in">
                                 <h3>Equipment</h3>
 
-                                <div class="row app-section-row">
-                                    <div class="col col-12 col-lg-12">
-                                        <table class="app-data-table">
-                                            <thead>
-                                                <tr>
-                                                    <th class="content-app-heading-table-label">
-                                                    </th>
-                                                    <th colspan="5"></th>
-                                                </tr>
-                                                <tr>
-                                                    <th class="cpt-code">Description</th>
-                                                    <th class="quantity text-right">Open</th>
-                                                    <th class="hold text-right">Hold</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>Clamp Hemostat CVD 5.5</td>
-                                                    <td class="text-right">5</td>
-                                                    <td class="text-right">3</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Clamp Hemostat CVD 5.5</td>
-                                                    <td class="text-right">5</td>
-                                                    <td class="text-right">3</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Clamp Hemostat CVD 5.5</td>
-                                                    <td class="text-right">5</td>
-                                                    <td class="text-right">3</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Clamp Hemostat CVD 5.5</td>
-                                                    <td class="text-right">5</td>
-                                                    <td class="text-right">3</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
+
+                                <div class="equipment-table-list">
+
                                 </div>
 
 
@@ -595,208 +450,208 @@
                     </div>
                     <div class="col col-3 col-lg-3">
 
-                            <div class="">
-                                <div class="app-header-table-container">
-                                    <div>
-                                        <h5>Surgery Communication</h5>
-                                    </div>
-                                    <div>
-                                        <div class="chat-panel">
-                                            <div id="surgery-chat-panel" class="chat-scroller">
-                                            </div>
-                                            <div class="input-group">
-                                                <input id="surgery-chat-text" class="form-control" type="text" placeholder="Send Message...">
-                                                <span class="input-group-btn">
-                                                    <button id="surgery-chat-send" class="dashboard-chat-panel-send btn btn-default" data-chat-section="surgery" type="button">SEND</button>
-                                                </span>
-                                            </div>
+                        <div class="">
+                            <div class="app-header-table-container">
+                                <div>
+                                    <h5>Surgery Communication</h5>
+                                </div>
+                                <div>
+                                    <div class="chat-panel">
+                                        <div id="surgery-chat-panel" class="chat-scroller">
+                                        </div>
+                                        <div class="input-group">
+                                            <input id="surgery-chat-text" class="form-control" type="text" placeholder="Send Message...">
+                                            <span class="input-group-btn">
+                                                <button id="surgery-chat-send" class="dashboard-chat-panel-send btn btn-default" data-chat-section="surgery" type="button">SEND</button>
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="">
-                                <div class="app-header-table-container">
-                                    <div>
-                                        <h5>Surgeon Communication</h5>
-                                    </div>
-                                    <div>
-
-                                        <div class="list-group" data-height="500" data-scrollable="">
-                                            <!-- START list group item-->
-                                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
-                                                <span class="pull-right icon-arrow-right"></span>
-                                                <div><b><i>Dave Rowe</i></b></div>
-                                            </div>
-                                            <div class="panelly" style="display: none;">
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">YP</span>
-                                                </span>
-                                                <span style="text-align:center">Do we get the device for this case</span>
-                                                <br>
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">DR</span>
-                                                </span>
-                                                <span style="text-align:center">Yes, it's at the front desk</span>
-                                                <br>
-                                                <br>
-                                                <div class="input-group">
-                                                    <input class="form-control" type="text" placeholder="Send Message...">
-                                                    <span class="input-group-btn">
-                                                        <button class="btn btn-default" type="button">SEND</button>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
-                                                <span class="pull-right icon-arrow-right"></span>
-                                                <div><b><i>Tom Jones</i></b></div>
-                                            </div>
-                                            <div class="panelly" style="display: none;">
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">YP</span>
-                                                </span>
-                                                <span style="text-align:center">Do we get the device for this case</span>
-                                                <br>
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">DR</span>
-                                                </span>
-                                                <span style="text-align:center">Yes, it's at the front desk</span>
-                                                <br>
-                                                <br>
-                                                <div class="input-group">
-                                                    <input class="form-control" type="text" placeholder="Send Message...">
-                                                    <span class="input-group-btn">
-                                                        <button class="btn btn-default" type="button">SEND</button>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
-                                                <span class="pull-right icon-arrow-right"></span>
-                                                <div><b><i>Allison Rowe</i></b></div>
-                                            </div>
-                                            <div class="panelly" style="display: none;">
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">YP</span>
-                                                </span>
-                                                <span style="text-align:center">Do we get the device for this case</span>
-                                                <br>
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">DR</span>
-                                                </span>
-                                                <span style="text-align:center">Yes, it's at the front desk</span>
-                                                <br>
-                                                <br>
-                                                <div class="input-group">
-                                                    <input class="form-control" type="text" placeholder="Send Message...">
-                                                    <span class="input-group-btn">
-                                                        <button class="btn btn-default" type="button">SEND</button>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
-                                                <span class="pull-right icon-arrow-right"></span>
-                                                <div><b><i>Matthew Schleder</i></b></div>
-                                            </div>
-                                            <div class="panelly" style="display: none;">
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">YP</span>
-                                                </span>
-                                                <span style="text-align:center">Do we get the device for this case</span>
-                                                <br>
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">DR</span>
-                                                </span>
-                                                <span style="text-align:center">Yes, it's at the front desk</span>
-                                                <br>
-                                                <br>
-                                                <div class="input-group">
-                                                    <input class="form-control" type="text" placeholder="Send Message...">
-                                                    <span class="input-group-btn">
-                                                        <button class="btn btn-default" type="button">SEND</button>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
-                                                <span class="pull-right icon-arrow-right"></span>
-                                                <div><b><i>Chris Rowe</i></b></div>
-                                            </div>
-                                            <div class="panelly" style="display: none;">
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">YP</span>
-                                                </span>
-                                                <span style="text-align:center">Do we get the device for this case</span>
-                                                <br>
-                                                <span class="fa-stack fa-1x">
-                                                    <i class="fa fa-comment-o fa-stack-2x"></i>
-                                                    <span class="fa fa-stack-1x">DR</span>
-                                                </span>
-                                                <span style="text-align:center">Yes, it's at the front desk</span>
-                                                <br>
-                                                <br>
-                                                <div class="input-group">
-                                                    <input class="form-control" type="text" placeholder="Send Message...">
-                                                    <span class="input-group-btn">
-                                                        <button class="btn btn-default" type="button">SEND</button>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <!-- END list group item-->
-                                            <!-- START list group item-->
-                                            <!-- END list group item-->
-                                            <!-- START list group item-->
-                                            <!-- END list group item-->
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="app-header-table-container">
-                                    <table class="app-header-table">
-                                        <thead>
-                                            <tr>
-                                                <th class="content-app-footer-table-label">Start Notifications</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>Inform family start of step</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Inform team the step has begun</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="app-header-table-container">
-                                    <table class="app-header-table">
-                                        <thead>
-                                            <tr>
-                                                <th class="content-app-footer-table-label">End Notifications</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>Inform family start of step</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Inform team the step has begun</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-
                             </div>
                         </div>
+                        <div class="">
+                            <div class="app-header-table-container">
+                                <div>
+                                    <h5>Surgeon Communication</h5>
+                                </div>
+                                <div>
+
+                                    <div class="list-group" data-height="500" data-scrollable="">
+                                        <!-- START list group item-->
+                                        <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                            <span class="pull-right icon-arrow-right"></span>
+                                            <div><b><i>Dave Rowe</i></b></div>
+                                        </div>
+                                        <div class="panelly" style="display: none;">
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">YP</span>
+                                            </span>
+                                            <span style="text-align:center">Do we get the device for this case</span>
+                                            <br>
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">DR</span>
+                                            </span>
+                                            <span style="text-align:center">Yes, it's at the front desk</span>
+                                            <br>
+                                            <br>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="Send Message...">
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-default" type="button">SEND</button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                            <span class="pull-right icon-arrow-right"></span>
+                                            <div><b><i>Tom Jones</i></b></div>
+                                        </div>
+                                        <div class="panelly" style="display: none;">
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">YP</span>
+                                            </span>
+                                            <span style="text-align:center">Do we get the device for this case</span>
+                                            <br>
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">DR</span>
+                                            </span>
+                                            <span style="text-align:center">Yes, it's at the front desk</span>
+                                            <br>
+                                            <br>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="Send Message...">
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-default" type="button">SEND</button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                            <span class="pull-right icon-arrow-right"></span>
+                                            <div><b><i>Allison Rowe</i></b></div>
+                                        </div>
+                                        <div class="panelly" style="display: none;">
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">YP</span>
+                                            </span>
+                                            <span style="text-align:center">Do we get the device for this case</span>
+                                            <br>
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">DR</span>
+                                            </span>
+                                            <span style="text-align:center">Yes, it's at the front desk</span>
+                                            <br>
+                                            <br>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="Send Message...">
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-default" type="button">SEND</button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                            <span class="pull-right icon-arrow-right"></span>
+                                            <div><b><i>Matthew Schleder</i></b></div>
+                                        </div>
+                                        <div class="panelly" style="display: none;">
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">YP</span>
+                                            </span>
+                                            <span style="text-align:center">Do we get the device for this case</span>
+                                            <br>
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">DR</span>
+                                            </span>
+                                            <span style="text-align:center">Yes, it's at the front desk</span>
+                                            <br>
+                                            <br>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="Send Message...">
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-default" type="button">SEND</button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
+                                            <span class="pull-right icon-arrow-right"></span>
+                                            <div><b><i>Chris Rowe</i></b></div>
+                                        </div>
+                                        <div class="panelly" style="display: none;">
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">YP</span>
+                                            </span>
+                                            <span style="text-align:center">Do we get the device for this case</span>
+                                            <br>
+                                            <span class="fa-stack fa-1x">
+                                                <i class="fa fa-comment-o fa-stack-2x"></i>
+                                                <span class="fa fa-stack-1x">DR</span>
+                                            </span>
+                                            <span style="text-align:center">Yes, it's at the front desk</span>
+                                            <br>
+                                            <br>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="Send Message...">
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-default" type="button">SEND</button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <!-- END list group item-->
+                                        <!-- START list group item-->
+                                        <!-- END list group item-->
+                                        <!-- START list group item-->
+                                        <!-- END list group item-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="app-header-table-container">
+                                <table class="app-header-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="content-app-footer-table-label">Start Notifications</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Inform family start of step</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Inform team the step has begun</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="app-header-table-container">
+                                <table class="app-header-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="content-app-footer-table-label">End Notifications</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Inform family start of step</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Inform team the step has begun</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
                 </div>
 
 
@@ -804,15 +659,15 @@
 
 
                 <div class="content-app-heading content-app-footer">
-                   
-                        <!--  -----------------------------------------------------------------------------------------------------------    -->
-                        <!--  -----------------------------------------------------------------------------------------------------------    -->
-                        <!--  OPFLOW                                 -->
-                        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
-                        <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
-                        <!--  at your discretion.  -->
-                        <!--  -----------------------------------------------------------------------------------------------------------    -->
-                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  OPFLOW                                 -->
+                    <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+                    <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
+                    <!--  at your discretion.  -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
 
                     <div class="row dashboard-footer">
                         <div class="col col-1 col-lg-1">
@@ -1012,6 +867,63 @@
         {{/each}}
     </script>
 
+    <!-- Surgery procedure template -->
+    <script id="surgery-procedure-template" type="text/x-handlebars-template">
+        <table class="app-header-table">
+            <thead>
+                <tr>
+                    <th class="content-app-heading-table-label">Procedure(s)</th>
+                    <th class="content-app-heading-table-label">Status</th>
+                    <th class="content-app-heading-table-label">CPT</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each this}}
+                <tr>
+                    <td>{{ProcedureDescription}}</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                    <td>{{CPTCode}}</td>
+                    <td class="remove-sign"><em class="icon-close"></em></td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </script>
+
+    <!-- Surgeon list template -->
+    <script id="surgeon-list-template" type="text/x-handlebars-template">
+        <table class="app-header-table">
+            <thead>
+                <tr>
+                    <th class="content-app-heading-table-label">Surgeon(s)</th>
+                    <th class="content-app-heading-table-label"></th>
+                    <th class="content-app-heading-table-label"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each this}}
+                <tr>
+                    <td>{{LastName}}</td>
+                    <td>
+                        {{#ifvalue OrderNbr value=1}}
+                        Primary
+                        {{else}}
+                        {{OrderNbr}}
+                        {{/ifvalue}}
+                    </td>
+                    <td class="remove-sign"><em class="icon-close"></em></td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </script>
+
     <!-- Item Count Table template -->
     <script id="item-count-template" type="text/x-handlebars-template">
         <table class="table table-hover mb-mails">
@@ -1056,6 +968,49 @@
                             <div class="col col-1 col-lg-1">
                                 <button class="btn btn-success update-use-count-button" type="button" data-item-id="{{this.ItemID}}">UPDATE</button>
                             </div>
+                        </div>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </script>
+
+
+    <!-- Item Count Table template -->
+    <script id="equipment-list-template" type="text/x-handlebars-template">
+        <table class="table table-hover mb-mails">
+            <thead>
+                <tr>
+                    <th>
+                        <div class="row">
+                            <div class="col col-5 col-lg-5">
+                                Equipment Name
+                            </div>
+                            <div class="col col-3 col-lg-3">
+                                Position
+                            </div>
+                            <div class="col col-3 col-lg-3">
+                                Image
+                            </div>
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each this}}
+                <tr>
+                    <td>
+                        <div class="row">
+                            <div class="col col-5 col-lg-5">
+                                {{this.ItemDescription}}
+                            </div>
+                            <div class="col col-3 col-lg-3">
+                                {{this.EquipmentPosition}}
+                            </div>
+                            <div class="col col-3 col-lg-3">
+                                {{this.ImagePath}}
+                            </div>                            
                         </div>
                     </td>
                 </tr>
