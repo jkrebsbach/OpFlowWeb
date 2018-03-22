@@ -10,6 +10,10 @@ define([
     'text!opflow/view/room-setup/setup.html'
 ], function($, hbr, rooms, items, headerTemplate, setupTemplate) {
 
+    /*******************************************************************************************************************
+     * PRIVATE MEMBERS
+     ******************************************************************************************************************/
+
     var roomSetupId = null;
 
     /**
@@ -98,6 +102,9 @@ define([
 
                             // Insert the compiled app-header-template into the DOM.
                             $('#content-app-heading').html(compiledHeader(context));
+
+                            // Update the Bed Orientation image
+                            _updateBedOrientationImage($('#bed-orientation').val());
                         });
                     });
                 });
@@ -203,6 +210,13 @@ define([
          */
         var $setupTarget = $('#setup-target');
 
+        // TODO: Refactor this; we may be displaying this header in a modal instead of natively on a page.
+        /**
+         * The jQuery element to which all events in the app-content-header will get propagated
+         * @type {*}
+         */
+        var $contentAppHeading = $('#content-app-heading');
+
         $('#content-app-heading').on('click', '#patient-position', function(e) {
             console.log('here');
              $('.room-image').prop('src', OpFlow.ApiBaseUrl + '/api/image/patientPosition?patientPositionId=' + $(this).val());
@@ -253,10 +267,38 @@ define([
             var template = hbr.compile(templateSource);
             $this.closest('table').find('tbody').append(template(context));
         });
+
+        // Update Bed Orientation Image
+        $contentAppHeading.on('change', '#bed-orientation', function() {
+            _updateBedOrientationImage($(this).val());
+        });
+    };
+
+    /**
+     * Updates the Bed Orientation Image based on the current selection of the Bed Orientation dropdown.
+     * @param degrees
+     * @private
+     */
+    var _updateBedOrientationImage = function(degrees) {
+        var imageUrl = '/img/bed_orientation/';
+        switch (parseInt(degrees)) {
+            case 45: imageUrl += '45.png'; break;
+            case 90: imageUrl += '90.png'; break;
+            case 180: imageUrl += '180.png'; break;
+            case 360:
+            default:
+                imageUrl += '360.png';
+        }
+
+        $('#bed-orientation-image').prop('src', imageUrl);
     };
 
     // Initialize the page.
     init();
+
+    /*******************************************************************************************************************
+     * PUBLIC MEMBERS
+     ******************************************************************************************************************/
 
     // Public API
     return {
@@ -271,7 +313,12 @@ define([
          * Expose the _getRoomSetupModelFromCurrentUiState function to the public.
          * @return {}
          */
-        getRoomSetupModelFromCurrentUiState: _getRoomSetupModelFromCurrentUiState()
+        getRoomSetupModelFromCurrentUiState: _getRoomSetupModelFromCurrentUiState,
+
+        /**
+         * Expose the _updateBedOrientationImage function to the public.
+         */
+        updateBedOrientationImage: _updateBedOrientationImage
 
     };
 });
