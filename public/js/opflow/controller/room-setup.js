@@ -103,8 +103,10 @@ define([
                             // Insert the compiled app-header-template into the DOM.
                             $('#content-app-heading').html(compiledHeader(context));
 
-                            // Update the Bed Orientation image
+                            // Update UI based on fetched data
                             _updateBedOrientationImage($('#bed-orientation').val());
+                            updateArmLegPositionImage();
+                            updatePatientPositionImage();
                         });
                     });
                 });
@@ -218,8 +220,7 @@ define([
         var $contentAppHeading = $('#content-app-heading');
 
         $('#content-app-heading').on('click', '#patient-position', function(e) {
-            console.log('here');
-             $('.room-image').prop('src', OpFlow.ApiBaseUrl + '/api/image/patientPosition?patientPositionId=' + $(this).val());
+             updatePatientPositionImage();
         });
 
         // Event handler for Save Room Setup button
@@ -272,6 +273,11 @@ define([
         $contentAppHeading.on('change', '#bed-orientation', function() {
             _updateBedOrientationImage($(this).val());
         });
+
+        // Update arm/leg posotion image
+        $contentAppHeading.on('change', '#arm-leg-position', function() {
+            updateArmLegPositionImage();
+        });
     };
 
     /**
@@ -291,6 +297,19 @@ define([
         }
 
         $('#bed-orientation-image').prop('src', imageUrl);
+    };
+
+    /**
+     * Update the arm-leg-position-image based on the current selection of the arm-leg-position select box.
+     */
+    var updateArmLegPositionImage = function()
+    {
+        $('#arm-leg-position-image').prop('src', '/img/arm_leg_positions/' + $('#arm-leg-position').val());
+    };
+
+    var updatePatientPositionImage = function()
+    {
+        $('#patient-position-image').prop('src', OpFlow.ApiBaseUrl + '/api/image/patientPosition?patientPositionId=' + $('#patient-position').val());
     };
 
     // Initialize the page.

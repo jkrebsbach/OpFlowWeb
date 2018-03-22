@@ -372,3 +372,16 @@ thead.fixedHeader th {
     font-weight: normal;
     text-align: left
 }
+
+.arm-leg-position-first-column {
+    width: 40px;
+}
+
+#arm-leg-position-table {
+    background-color: #AAAAAA;
+    font-weight: bold;
+}
+
+#arm-leg-position-table td {
+    padding: 5px;
+}

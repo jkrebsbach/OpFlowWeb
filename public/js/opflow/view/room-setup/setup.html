@@ -177,10 +177,39 @@
     <div class="panel panel-default">
         <div class="panel-body">
             <div class="row">
-                <img src="/img/room.png" class="room-image">
-            </div>
-            <div class="row">
-                <img src="/img/bed_orientation/360.png" id="bed-orientation-image">
+                <div class="col col-4 col-lg-4">
+                    <table id="arm-leg-position-table">
+                        <tr>
+                            <td class="arm-leg-position-first-column"></td>
+                            <td>H2</td>
+                            <td>A2</td>
+                            <td>T2</td>
+                            <td>L2</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>H3</td>
+                            <td colspan="4" id="arm-leg-position-cell">
+                                <img src="/img/arm_leg_positions/arms_in.png" id="arm-leg-position-image">
+                            </td>
+                            <td>L3</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>H1</td>
+                            <td>A1</td>
+                            <td>T1</td>
+                            <td>L1</td>
+                            <td></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col col-4 col-lg-4">
+                    <img src="/img/bed_orientation/360.png" id="bed-orientation-image">
+                </div>
+                <div class="col col-4 col-lg-4">
+                    <img src="" id="patient-position-image">
+                </div>
             </div>
         </div>
     </div>
