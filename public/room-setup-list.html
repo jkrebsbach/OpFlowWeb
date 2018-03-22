@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+
+<!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+<!--  START                                                                                                          -->
+
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Bootstrap Admin App + jQuery">
+    <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
+    <title>Operative Flow Technologies</title>
+
+    <!-- =============== VENDOR STYLES ===============-->
+    <!-- FONT AWESOME-->
+    <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
+    <!-- SIMPLE LINE ICONS-->
+    <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
+    <!-- WHIRL (spinners)-->
+    <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
+    <!-- =============== PAGE VENDOR STYLES ===============-->
+    <!-- WEATHER ICONS-->
+    <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- =============== BOOTSTRAP STYLES ===============-->
+    <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
+    <!-- =============== APP STYLES ===============-->
+    <link rel="stylesheet" href="css/app.css" id="maincss">
+
+    <!-- =============== OPFLOW STYLES ===============-->
+    <link rel="stylesheet" href="css/opflow.css">
+
+    <!-- =============== VENDOR SCRIPTS ===============-->
+
+    <!-- JQUERY-->
+    <script src="../vendor/jquery/dist/jquery.js"></script>
+    <!-- MODERNIZR-->
+    <script src="../vendor/modernizr/modernizr.custom.js"></script>
+    <!-- STORAGE API-->
+    <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
+    <!-- SLIMSCROLL-->
+    <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+
+    <!-- Require.js -->
+    <script src="/js/require.js"></script>
+    <script>
+        var OpFlow = OpFlow || {};
+        // Load global modules -- do not edit this line
+        // Functionality that is common to all pages in the app is managed from the global.js module.
+        require(['/js/global.js'], function() {
+
+
+            // Load page-specific modules -- change this line to require the specific controller for this page.
+            // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
+            // Functionality specific to this page is handled in this module.
+            require(['opflow/controller/room-setup'])
+        });
+    </script>
+
+</head>
+
+<body>
+<div class="wrapper">
+<!-- top navbar-->
+<header class="topnavbar-wrapper">
+
+
+
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+    <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+    <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
+
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
+
+    <nav class="navbar navbar-fixed-top">
+        <div class="app-navbar row">
+                <div class="col col-1 col-lg-1">
+                    <div class="pull-left">
+                        <a href="/">
+                            <div class="app-logo">
+                               <img class="img-responsive" src="img/logo.png" alt="App Logo">
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col col-3 col-lg-3 navbar-supplement">
+                    <!-- Card Number -->
+                </div>
+                <div class="col col-4 col-lg-4 page-title">
+                    <h1>Room Setup</h1>
+                </div>
+                <div class="col col-3 col-lg-3 navbar-supplement">
+                    <div class="pull-right">
+                        <table>
+                            <tbody>
+                            <tr>
+                                <td><strong><span id="current-user-name"></span></strong></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col col-1 col-lg-1">
+                    <div class="nav navbar-nav pull-right dropdown">
+                        <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                        <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <em class="fa fa-navicon"></em>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="app-main-nav">
+                            <a class="dropdown-item" href="/home.html">Home</a>
+                            <a class="dropdown-item" href="/search.html">Search Case</a>
+                            <a class="dropdown-item" href="/cards.html">Card List</a>
+                            <a class="dropdown-item" href="/schedule.html">Schedule</a>
+                            <a class="dropdown-item" href="/new-surgery.html">New Surgery</a>
+                            <a class="dropdown-item" href="/administration.html">Administration</a>
+                            <a class="dropdown-item" href="/analytics.html">Analytics</a>
+                            <a class="dropdown-item" href="/dashboard.html">Dashboard</a>
+                            <a class="dropdown-item" href="/flow.html">Flow</a>
+                            <a class="dropdown-item" href="/flow-list.html">Flow List</a>
+                            <a class="dropdown-item" href="/card.html">Card</a>
+                            <a class="dropdown-item" href="/rooms.html">Room List</a>
+                            <a class="dropdown-item" href="/surgery.html">Surgery</a>
+                            <a class="dropdown-item" href="/room-setup.html">Room Setup</a>
+                            <a class="dropdown-item" href="/room-setup-list.html">Room Setup List</a>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </nav>
+
+</header>
+
+
+<!-- Main section-->
+<section>
+<!-- Page content-->
+<div class="content-wrapper">
+<div class="content-app-heading" id="content-app-heading">
+
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  OPFLOW                                -->
+    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
+<!--
+This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+/public/cards.html
+/public/js/opflow/controller/cards.js
+/public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                            appropriate directory in /public/js/opflow/views following
+                                                            the example for the header for the cards page.
+
+-->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
+</div>
+
+
+
+<div class="row main-content-row">
+    <div class="col col-12 col-lg-12">
+        <!-- Main content here -->
+
+
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+        <!--  OPFLOW                                 -->
+        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+        <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
+         <!-- (as we do for example on the cards.html page) is  -->
+        <!--  at your discretion.  -->
+
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+        <div id="setup-target"></div>
+
+    </div>
+</div>
+
+
+
+
+
+<div class="content-app-heading content-app-footer">
+    <div class="row">
+
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+        <!--  OPFLOW                                 -->
+        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+        <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
+        <!--  at your discretion.  -->
+
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+        <div class="col col-8 col-lg-8">
+
+            <table class="action-buttons-table">
+                <tr>
+                    <td class="app-back-button">
+                        <a href="#" id="app-back-button">
+                            <em class="fa fa-chevron-circle-left"></em>
+                        </a>
+                    </td>
+                    <td>
+                        <button class="btn btn-success" type="button" id="save-room-setup-btn">Save Room Setup</button>
+                        <button class="btn btn-primary" type="button">Duplicate</button>
+                        <button class="btn btn-danger" type="button">Delete</button>
+                    </td>
+                </tr>
+            </table>
+
+
+        </div>
+        <div class="col col-4 col-lg-4">
+            <!-- Summary Data -->
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+</section>
+<!-- Page footer-->
+<footer>
+
+
+    <span>&copy; 2018 Operative Flow Technologies</span>
+</footer>
+</div>
+
+
+<script id="create-equipment-setup-item" type="text/x-handlebars-template">
+    <tr class="room-setup-equipment" data-item-id="{{ItemID}}" data-room-setup-equipment-id="{{RoomSetupEquipmentID}}">
+        <td>{{ItemDescription}}</td>
+        <td>
+            <select>
+                <option value="H3" {{#ifvalue EquipmentPosition value="H3"}}selected="selected"{{/ifvalue}}>H3</option>
+                <option value="H2" {{#ifvalue EquipmentPosition value="H2"}}selected="selected"{{/ifvalue}}>H2</option>
+                <option value="A2" {{#ifvalue EquipmentPosition value="A2"}}selected="selected"{{/ifvalue}}>A2</option>
+                <option value="T2" {{#ifvalue EquipmentPosition value="T2"}}selected="selected"{{/ifvalue}}>T2</option>
+                <option value="L2" {{#ifvalue EquipmentPosition value="L2"}}selected="selected"{{/ifvalue}}>L2</option>
+                <option value="L3" {{#ifvalue EquipmentPosition value="L3"}}selected="selected"{{/ifvalue}}>L3</option>
+                <option value="L1" {{#ifvalue EquipmentPosition value="L1"}}selected="selected"{{/ifvalue}}>L1</option>
+                <option value="T1" {{#ifvalue EquipmentPosition value="T1"}}selected="selected"{{/ifvalue}}>T1</option>
+                <option value="A1" {{#ifvalue EquipmentPosition value="A1"}}selected="selected"{{/ifvalue}}>A1</option>
+                <option value="H1" {{#ifvalue EquipmentPosition value="H1"}}selected="selected"{{/ifvalue}}>H1</option>
+            </select>
+        </td>
+        <td>
+            <a class="remove-equipment-item" href="#"><em class="icon-close"></em></a>
+        </td>
+    </tr>
+</script>
+
+<script id="create-instrument-setup-item" type="text/x-handlebars-template">
+    <tr class="room-setup-item" data-item-id="{{ItemID}}">
+        <td>{{ItemDescription}}</td>
+        <td></td>
+        <td class="setup-item-quantity">{{ItemQuantity}}</td>
+        <td>
+            <a class="remove-setup-item" href="#"><em class="icon-close"></em></a>
+        </td>
+    </tr>
+</script>
+
+
+<!-- =============== APP SCRIPTS ===============-->
+<script src="js/app.js"></script>
+</body>
+
+</html>
