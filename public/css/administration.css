@@ -1,0 +1,26 @@
+.comment-panel {
+    background: #FFF;
+    border: 1px solid black;
+}
+
+.file-layout-table-column {
+    background: #FFF;
+    padding: 0px;
+}
+
+.column-type {
+    border: 1px solid black;
+}
+.column-type-header {
+    font-weight: bold;
+}
+
+.import-history-data {
+    background: #FFF;
+    padding: 0px;
+    border: 1px solid black;
+}
+
+.admin-div {
+    padding: 5px;
+}

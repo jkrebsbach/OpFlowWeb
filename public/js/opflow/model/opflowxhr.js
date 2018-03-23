@@ -56,6 +56,28 @@ define(['jquery'], function($) {
         },
 
         /**
+         * Perform an AJAX post request and call the successCallback on success.
+         * @param apiEndpoint
+         * @param params
+         * @param successCallback
+         */
+        postFile: function (apiEndpoint, file, successCallback) {
+            $.ajax({
+                type: 'POST',
+                processData: false,
+                contentType: false,
+                url: 'http://localhost:53429' + apiEndpoint,
+                data: file,
+                headers: {
+                    "Authorization": "Bearer " + localStorage.access_token
+                },
+                success: successCallback,
+                error: authenticationErrorHandler
+            });
+        },
+
+
+        /**
          * Perform an AJAX put request and call the successcallback on success.
          * @param apiEndpoint
          * @param params
