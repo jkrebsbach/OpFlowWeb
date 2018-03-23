@@ -14,7 +14,8 @@ define([
      * PRIVATE MEMBERS
      ******************************************************************************************************************/
 
-    var roomSetupId = null;
+    // Declare and initialize a default value for roomSetupId.
+    var roomSetupId = 1;
 
     /**
      * This default object is replaced with the initial state of the room setup
@@ -67,8 +68,8 @@ define([
      */
     var init = function() {
 
-        // TODO: Fetch the Room Setup ID from the URL query parameter instead of hard coding.
-        roomSetupId = 1;
+        // Get the roomSetupId from the URL Query String.
+        roomSetupId = getParameterByName('roomSetupId');
 
         // Asynchronously load and compile the handlebars templates for this page.
         var compiledHeader = hbr.compile(headerTemplate);
@@ -93,9 +94,6 @@ define([
 
                         items.find('INSTRUMENT', null, false, function(instrumentItems) {
                             context.instrumentItems = instrumentItems;
-
-                            // Populate and render the setup template
-                            console.log(context);
 
                             context.patientPositions = patientPositions;
                             $('#setup-target').html(compiledSetup(context));

@@ -60,7 +60,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/room-setup'])
+            require(['opflow/controller/room-setup-list'])
         });
     </script>
 
@@ -100,7 +100,7 @@
                     <!-- Card Number -->
                 </div>
                 <div class="col col-4 col-lg-4 page-title">
-                    <h1>Room Setup</h1>
+                    <h1>Room Setup List</h1>
                 </div>
                 <div class="col col-3 col-lg-3 navbar-supplement">
                     <div class="pull-right">
@@ -189,7 +189,12 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-        <div id="setup-target"></div>
+        <div class="panel panel-default">
+            <div class="panel-body" id="room-setups-list-target">
+
+
+            </div>
+        </div>
 
     </div>
 </div>
@@ -223,9 +228,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         </a>
                     </td>
                     <td>
-                        <button class="btn btn-success" type="button" id="save-room-setup-btn">Save Room Setup</button>
-                        <button class="btn btn-primary" type="button">Duplicate</button>
-                        <button class="btn btn-danger" type="button">Delete</button>
+                        <button class="btn btn-success" type="button" id="create-room-setup-btn">Create New Room Setup</button>
                     </td>
                 </tr>
             </table>
@@ -250,40 +253,6 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 </footer>
 </div>
 
-
-<script id="create-equipment-setup-item" type="text/x-handlebars-template">
-    <tr class="room-setup-equipment" data-item-id="{{ItemID}}" data-room-setup-equipment-id="{{RoomSetupEquipmentID}}">
-        <td>{{ItemDescription}}</td>
-        <td>
-            <select>
-                <option value="H3" {{#ifvalue EquipmentPosition value="H3"}}selected="selected"{{/ifvalue}}>H3</option>
-                <option value="H2" {{#ifvalue EquipmentPosition value="H2"}}selected="selected"{{/ifvalue}}>H2</option>
-                <option value="A2" {{#ifvalue EquipmentPosition value="A2"}}selected="selected"{{/ifvalue}}>A2</option>
-                <option value="T2" {{#ifvalue EquipmentPosition value="T2"}}selected="selected"{{/ifvalue}}>T2</option>
-                <option value="L2" {{#ifvalue EquipmentPosition value="L2"}}selected="selected"{{/ifvalue}}>L2</option>
-                <option value="L3" {{#ifvalue EquipmentPosition value="L3"}}selected="selected"{{/ifvalue}}>L3</option>
-                <option value="L1" {{#ifvalue EquipmentPosition value="L1"}}selected="selected"{{/ifvalue}}>L1</option>
-                <option value="T1" {{#ifvalue EquipmentPosition value="T1"}}selected="selected"{{/ifvalue}}>T1</option>
-                <option value="A1" {{#ifvalue EquipmentPosition value="A1"}}selected="selected"{{/ifvalue}}>A1</option>
-                <option value="H1" {{#ifvalue EquipmentPosition value="H1"}}selected="selected"{{/ifvalue}}>H1</option>
-            </select>
-        </td>
-        <td>
-            <a class="remove-equipment-item" href="#"><em class="icon-close"></em></a>
-        </td>
-    </tr>
-</script>
-
-<script id="create-instrument-setup-item" type="text/x-handlebars-template">
-    <tr class="room-setup-item" data-item-id="{{ItemID}}">
-        <td>{{ItemDescription}}</td>
-        <td></td>
-        <td class="setup-item-quantity">{{ItemQuantity}}</td>
-        <td>
-            <a class="remove-setup-item" href="#"><em class="icon-close"></em></a>
-        </td>
-    </tr>
-</script>
 
 
 <!-- =============== APP SCRIPTS ===============-->

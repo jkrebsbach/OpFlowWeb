@@ -1,0 +1,28 @@
+<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Bed Orientation</th>
+            <th>Patient Position</th>
+            <th>Room Type</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each roomSetups}}
+            <tr>
+                <td>{{this.SetupName}}</td>
+                <td>{{this.BedOrientation}}</td>
+                <td>{{this.PatientPosition}}</td>
+                <td>{{this.RoomTypeDescription}}</td>
+                <td>
+                    <a class="btn btn-primary edit-room-setup-btn" type="button" href="/room-setup.html?roomSetupId={{this.RoomSetupID}}">Edit</a>
+                </td>
+                <td>
+                    <button class="btn btn-success select-room-setup-btn" type="button" data-id="{{this.RoomSetupID}}">Use This Room Setup</button>
+                </td>
+            </tr>
+        {{/each}}
+    </tbody>
+</table>
