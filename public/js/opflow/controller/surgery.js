@@ -16,7 +16,8 @@ define([
     'opflow/model/flows',
     'opflow/model/surgery',
     'opflow/model/patient',
-    'opflow/controller/flow-partial'
+    'opflow/controller/flow-partial',
+    'opflow/controller/room-setup-partial'
 ], function(
     $,
     hbr,
@@ -32,7 +33,8 @@ define([
     flows,
     surgery,
     patient,
-    flowPartial
+    flowPartial,
+    roomSetupPartial
     ) {
 
     // Which card, flow, patient, and room are assigned to this surgery
@@ -42,6 +44,8 @@ define([
     var flowId = null;
     var patientId = null;
     var roomId = null;
+
+    var roomTabLoaded = false;
 
     /**
      * Initialize the page.
@@ -77,6 +81,13 @@ define([
         // Event handler for Select Room button
         $('#select-room-modal').on('click', '.select-room-button', function(e) {
             assignRoomToSurgery($(this).data('room-id'));
+        });
+
+        // Event handler for Room tab
+        $('a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
+            if ($(e.target).attr('href') == '#room') {
+                refreshRoomSetup();
+            }
         });
 
         // Populate the page with data
@@ -138,7 +149,6 @@ define([
             }
 
             surgery.map(data);
-            console.log(data);
 
             // IDs for objects associated with this surgery:
             patientId = data.PatientID;
@@ -152,9 +162,9 @@ define([
 
             // Fetch patient data
             patient.get(patientId, function (patientData) {
-                $('#patient').html(patientTemplate(patient));
 
                 patientData.Age = moment().diff(patientData.BirthDate, 'years');
+                $('#patient').html(patientTemplate(patientData));
 
                 // Asynchronously load and compile the content-app-header template for this page.
                 var compiledHeaderTemplate = hbr.compile(headerTemplate);
@@ -220,6 +230,23 @@ define([
             window.location.reload();
         });
     };
+
+    /**
+     * Insert the Room Setup view into the Room tab when it is clicked.
+     * @return void
+     */
+    var refreshRoomSetup = function()
+    {
+        if (roomTabLoaded) {
+            return;
+        }
+
+        roomSetupPartial.showRoomSetup(1, true, function(context) {
+
+        });
+
+        roomTabLoaded = true;
+    }
 
 
     // Initialize the page.

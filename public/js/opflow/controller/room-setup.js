@@ -7,8 +7,8 @@ define([
     'opflow/model/rooms',
     'opflow/model/item',
     'text!opflow/view/room-setup/app-content-header.html',
-    'text!opflow/view/room-setup/setup.html'
-], function($, hbr, rooms, items, headerTemplate, setupTemplate) {
+    'opflow/controller/room-setup-partial'
+], function($, hbr, rooms, items, headerTemplate, roomSetupPartial) {
 
     /*******************************************************************************************************************
      * PRIVATE MEMBERS
@@ -73,46 +73,19 @@ define([
 
         // Asynchronously load and compile the handlebars templates for this page.
         var compiledHeader = hbr.compile(headerTemplate);
-        var compiledSetup = hbr.compile(setupTemplate);
-        var context = { opflow: OpFlow };
 
-        // Get room setup data
-        rooms.getSetup(roomSetupId, function(roomSetupData) {
-            var roomSetup = roomSetupData[0];
-            context = roomSetup;
+        // Display the Room Setup Partial for the current roomSetupId.
+        roomSetupPartial.showRoomSetup(roomSetupId, false, function(context) {
 
             // There's probably a better way to do this.
             params = $.extend(true, {}, context);
 
-            rooms.getRoomTypes(1, function(roomTypes) {
-                context.roomTypes = roomTypes;
+            // Insert the compiled app-header-template into the DOM.
+            $('#content-app-heading').html(compiledHeader(context));
 
-                rooms.getPatientPositions(function(patientPositions) {
-
-                    items.find('EQUIPMENT', null, false, function(equipmentItems) {
-                        context.equipmentItems = equipmentItems;
-
-                        items.find('INSTRUMENT', null, false, function(instrumentItems) {
-                            context.instrumentItems = instrumentItems;
-
-                            context.patientPositions = patientPositions;
-                            $('#setup-target').html(compiledSetup(context));
-
-                            // Insert the compiled app-header-template into the DOM.
-                            $('#content-app-heading').html(compiledHeader(context));
-
-                            // Update UI based on fetched data
-                            _updateBedOrientationImage($('#bed-orientation').val());
-                            updateArmLegPositionImage();
-                            updatePatientPositionImage();
-                        });
-                    });
-                });
-            });
+            // Register event handlers for manipulating Room Setup
+            registerEventHandlers();
         });
-
-        // Register event handlers for manipulating Room Setup
-        registerEventHandlers();
     };
 
     /**
@@ -269,7 +242,7 @@ define([
 
         // Update Bed Orientation Image
         $contentAppHeading.on('change', '#bed-orientation', function() {
-            _updateBedOrientationImage($(this).val());
+            roomSetupPartial.updateBedOrientationImage($(this).val());
         });
 
         // Update arm/leg posotion image
@@ -307,7 +280,7 @@ define([
 
     var updatePatientPositionImage = function()
     {
-        $('#patient-position-image').prop('src', OpFlow.ApiBaseUrl + '/api/image/patientPosition?patientPositionId=' + $('#patient-position').val());
+        roomSetupPartial.updatePatientPositionImage($('#patient-position').val());
     };
 
     // Initialize the page.
@@ -319,23 +292,5 @@ define([
 
     // Public API
     return {
-
-        /**
-         * Expose the _updateRoomSetup function to the public.
-         * @return void
-         */
-        updateRoomSetup: _updateRoomSetup,
-
-        /**
-         * Expose the _getRoomSetupModelFromCurrentUiState function to the public.
-         * @return {}
-         */
-        getRoomSetupModelFromCurrentUiState: _getRoomSetupModelFromCurrentUiState,
-
-        /**
-         * Expose the _updateBedOrientationImage function to the public.
-         */
-        updateBedOrientationImage: _updateBedOrientationImage
-
     };
 });

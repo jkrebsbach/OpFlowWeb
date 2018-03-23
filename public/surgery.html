@@ -195,7 +195,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
             <li class="active"><a data-toggle="tab" href="#patient">Patient</a></li>
             <li><a data-toggle="tab" href="#card">Card</a></li>
             <li><a data-toggle="tab" href="#flow">Flow</a></li>
-            <li><a data-toggle="tab" href="#room">Room</a></li>
+            <li><a data-toggle="tab" href="#room" id="room-tab-btn">Room</a></li>
             <li><a data-toggle="tab" href="#communication">Communication</a></li>
             <li><a data-toggle="tab" href="#debrief">Debrief</a></li>
         </ul>
@@ -210,9 +210,6 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
             <div id="card" class="tab-pane fade in">
 
             </div>
-
-
-
 
 
 
@@ -268,7 +265,9 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         </div>
                     </div>
                 </div>
-                <img src="img/surgeon.jpg">
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="setup-target"></div>
+                </div>
             </div>
 
 

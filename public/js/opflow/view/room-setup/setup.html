@@ -19,7 +19,7 @@
                         <tr class="room-setup-equipment" data-item-id="{{this.ItemID}}" data-room-setup-equipment-id="{{this.RoomSetupEquipmentID}}">
                             <td class="item-description">{{this.ItemDescription}}</td>
                             <td>
-                                <select>
+                                <select {{#if readOnly}}disabled{{/if}}>
                                     <option value="H3" {{#ifvalue this.EquipmentPosition value="H3"}}selected="selected"{{/ifvalue}}>H3</option>
                                     <option value="H2" {{#ifvalue this.EquipmentPosition value="H2"}}selected="selected"{{/ifvalue}}>H2</option>
                                     <option value="A2" {{#ifvalue this.EquipmentPosition value="A2"}}selected="selected"{{/ifvalue}}>A2</option>
@@ -33,7 +33,7 @@
                                 </select>
                             </td>
                             <td>
-                                <a class="remove-equipment-item" href="#"><em class="icon-close"></em></a>
+                                <a class="remove-equipment-item" href="#"><em class="icon-close {{#if readOnly}}hidden{{/if}}"></em></a>
                             </td>
                         </tr>
                     {{/each}}
@@ -41,14 +41,14 @@
                 <tfoot>
                     <tr>
                         <td>
-                            <select id="new-setup-equipment-item">
+                            <select id="new-setup-equipment-item" {{#if readOnly}}disabled{{/if}}>
                                 {{#each equipmentItems}}
                                     <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
                                 {{/each}}
                             </select>
                         </td>
                         <td>
-                            <select id="new-setup-equipment-position">
+                            <select id="new-setup-equipment-position" {{#if readOnly}}disabled{{/if}}>
                                 <option value="H3">H3</option>
                                 <option value="H2">H2</option>
                                 <option value="A2">A2</option>
@@ -62,7 +62,7 @@
                             </select>
                         </td>
                         <td>
-                            <a id="add-equipment-item" href="#"><em class="icon-plus"></em></a>
+                            <a id="add-equipment-item" href="#"><em class="icon-plus  {{#if readOnly}}hidden{{/if}}"></em></a>
                         </td>
                     </tr>
                 </tfoot>
@@ -98,7 +98,7 @@
                         <td>{{this.ItemCost}}</td>
                         <td>{{this.ItemQuantity}}</td>
                         <td>
-                            <a class="remove-setup-item" href="#"><em class="icon-close"></em></a>
+                            <a class="remove-setup-item" href="#"><em class="icon-close {{#if readOnly}}hidden{{/if}}"></em></a>
                         </td>
                     </tr>
                 {{/each}}
@@ -106,7 +106,7 @@
                 <tfoot>
                 <tr>
                     <td>
-                        <select id="new-setup-instrument-item">
+                        <select id="new-setup-instrument-item" {{#if readOnly}}disabled{{/if}}>
                             {{#each instrumentItems}}
                                 <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
                             {{/each}}
@@ -114,10 +114,10 @@
                     </td>
                     <td></td>
                     <td>
-                        <input id="new-setup-item-quantity" value="">
+                        <input id="new-setup-item-quantity" value="" {{#if readOnly}}disabled{{/if}}>
                     </td>
                     <td>
-                        <a id="add-instrument-item" href="#"><em class="icon-plus"></em></a>
+                        <a id="add-instrument-item" href="#"><em class="icon-plus {{#if readOnly}}hidden{{/if}}"></em></a>
                     </td>
                 </tr>
                 </tfoot>
@@ -150,7 +150,7 @@
                             <tr class="room-setup-staff-position" data-role-id="{{this.StaffRoleID}}" data-position="{{this.StaffPosition}}">
                                 <td>{{roleName this.StaffRoleID}}</td>
                                 <td>
-                                    <select>
+                                    <select {{#if readOnly}}disabled{{/if}}>
                                         <option value="H3" {{#ifvalue this.StaffPosition value="H3"}}selected="selected"{{/ifvalue}}>H3</option>
                                         <option value="H2" {{#ifvalue this.StaffPosition value="H2"}}selected="selected"{{/ifvalue}}>H2</option>
                                         <option value="A2" {{#ifvalue this.StaffPosition value="A2"}}selected="selected"{{/ifvalue}}>A2</option>
