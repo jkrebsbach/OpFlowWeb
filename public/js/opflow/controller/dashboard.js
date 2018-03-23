@@ -7,7 +7,7 @@ define([
     'lodash',
     'slider',
     'text!opflow/view/dashboard/app-content-header.html',
-    'text!opflow/view/card-list/use-counts.html',
+    'text!opflow/view/dashboard/use-counts.html',
     'text!opflow/view/dashboard/card-items.html',
     'opflow/model/bundles',
     'opflow/model/cards',
@@ -66,6 +66,15 @@ define([
         // Event handler for Update Item Use Count button
         $('#select-counts-modal').on('click', '.update-use-count-button', function (e) {
             updateSurgeryItemUseCounts();
+        });
+
+        // Event handler for New Item For Use button
+        $('#select-counts-modal').on('click', '.new-item-button', function (e) {
+            showNewItemSurgeryUseModel($(this).data('item-type'));
+        });
+
+        $('#new-item-modal').on('click', '.add-new-item-button', function(e) {
+            addNewItemSurgeryUse();
         });
 
         // Event handler for select-all switch command
@@ -528,7 +537,7 @@ define([
     };
 
     /**
-     * Displays the Select Flow modal
+     * Displays the Select Surgery Counts modal
      */
     var showSelectSurgeryCountsModal = function () {
         tabOpen = true;
@@ -536,6 +545,37 @@ define([
 
         initSliders();
     };
+
+    /**
+     * Displays the New Item For Surgery Use modal
+     */
+    var showNewItemSurgeryUseModel = function(itemType) {
+        $('#new-item-modal').modal('show');
+
+        item.find(itemType, null, null, function (items) {
+            items = _.sortBy(items, 'ItemDescription');
+
+            var newItemSelect = $('select.new-item-select');
+            newItemSelect.empty();
+            $('input.new-item-quantity').val();
+
+            $.each(items, function(index, currentItem) {
+                newItemSelect.append($('<option></option>').val(currentItem.ItemID).html(currentItem.ItemDescription));
+            });
+        });
+    }
+
+    /***
+     * Add new item to surgery for use
+     */
+    var addNewItemSurgeryUse = function() {
+        var quantity = $('.new-item-quantity').val();
+
+        if (quantity == '') {
+            alert('Please enter quantity');
+            return;
+        }
+    }
 
     /**
      * Adjust the needle/sharps count
@@ -607,8 +647,8 @@ define([
             function (data) {
                 surgeryItemCounts = data;
 
-                setupTab($('#tray-tab-content #supplies'), data.Supplies);
-                setupTab($('#tray-tab-content #instruments'), data.Instruments);
+                setupTab($('#tray-tab-content #supplies'), { ItemType: 'SUPPLY', Items: data.Supplies });
+                setupTab($('#tray-tab-content #instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments });
 
                 $.each(data.Trays, function (trayItemID, trayItems) {
                     // create the tab
@@ -625,9 +665,11 @@ define([
                         trayItemID +
                         '"></div>').prependTo('#tray-tab-content');
 
-                    setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + trayItemID + '"]'), trayItems);
+                    setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + trayItemID + '"]'),
+                        { ItemType: 'INSTRUMENT', Items: trayItems });
+
                 });
-                
+
                 // make the first tab active
                 $('#tray-tab-list a:first').tab('show');
 
@@ -678,11 +720,11 @@ define([
     /*
      * Traverse tabs recursively, populate item table with data
      * */
-    var setupTab = function (currentTab, items) {
+    var setupTab = function (currentTab, context) {
 
         var usageTotal = 0;
         var addedTotal = 0;
-        $.each(items,
+        $.each(context.Items,
             function(index, item) {
                 var sliderLabels = '[';
                 var strDelim = '';
@@ -702,7 +744,6 @@ define([
                     addedTotal += added;
             });
 
-        var context = { items: items };
         var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
         currentTab.html(itemCountsTemplate(context));
 

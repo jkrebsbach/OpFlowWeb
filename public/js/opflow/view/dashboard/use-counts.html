@@ -1,3 +1,4 @@
+<button class="btn btn-success new-item-button" type="button" data-item-type="{{ItemType}}">ADD NEW ITEM</button>
 <table class="table table-hover mb-mails">
     <thead>
     <tr>
@@ -63,7 +64,7 @@
     </tr>
     </thead>
     <tbody>
-    {{#each items}}
+    {{#each this.Items}}
     <tr data-item-id="{{this.ItemID}}" class="item-usage-count">
         <td class="col col-3 col-lg-3">
             {{this.ItemDescription}}

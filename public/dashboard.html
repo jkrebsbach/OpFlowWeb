@@ -631,6 +631,47 @@
         </div>
     </div>
 
+    <!-- New Item - add to use count modal -->
+    <div class="modal" id="new-item-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Item</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="count-header">
+                        <div style="float:right">
+                            <button class="btn btn-success add-new-item-button" type="button">ADD</button>
+                        </div>
+                    </div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col col-5 col-lg-5">ITEM</div>
+                            <div class="col col-5 col-lg-5">QUANTITY</div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-5 col-lg-5">
+                                <select class="new-item-select"></select>
+                            </div>
+                            <div class="col col-5 col-lg-5">
+                                <input type="number" class="new-item-quantity"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-12 col-lg-12"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Step Flow Button template -->
     <script id="flow-header-overview-template" type="text/x-handlebars-template">
         <table class="content-app-heading-table">
@@ -841,21 +882,21 @@
             </tbody>
         </table>
     </script>
-    
-<!-- Communication Group template-->
-<script id="communication-group-template" type="text/x-handlebars=template">
-    {{#each this}}
+
+    <!-- Communication Group template-->
+    <script id="communication-group-template" type="text/x-handlebars=template">
+        {{#each this}}
         <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px">
             <span class="pull-right icon-arrow-right"></span>
             <div><b><i>{{CommunicationTargetName}}</i></b></div>
         </div>
         <div class="panelly" style="display: none;" data-surgery-id="{{SurgeryID}}">
         </div>
-    {{/each}}
-</script>
+        {{/each}}
+    </script>
 
 
-<!-- Item Count Table template -->
+    <!-- Item Count Table template -->
     <script id="equipment-list-template" type="text/x-handlebars-template">
         <table class="table table-hover mb-mails">
             <thead>
@@ -888,7 +929,7 @@
                             </div>
                             <div class="col col-3 col-lg-3">
                                 {{this.ImagePath}}
-                            </div>                            
+                            </div>
                         </div>
                     </td>
                 </tr>
