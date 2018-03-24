@@ -104,7 +104,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             opflowXhr.put(
                 '/api/message?' + $.param(
                     {
-                        recipientId: recipientId
+                        communicationUserId: recipientId
                     }
                 ),
                 {
