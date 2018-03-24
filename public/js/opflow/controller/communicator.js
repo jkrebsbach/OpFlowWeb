@@ -12,6 +12,7 @@ define(['jquery',
     var numberOfConversations; //Number of conversations, used to check if a new conversation came across on refresh
     var arrayOfLatestInsertTimestamps;
     var arrayOfCommunicationIDs = new Array();
+    var currentUser;
     /**
      * Initialize the page.
      * @return void
@@ -31,6 +32,7 @@ define(['jquery',
             $("#addNewConversation").modal();
             getListOfUsers();
         });
+        whoAmI();
 
         $(document).on('click','.input-group-btn',function(){
             var conversationId = $(this).parent().parent().attr('id');
@@ -124,6 +126,32 @@ define(['jquery',
         });
     }
 
+    function whoAmI(){
+        //alert(locationId);
+        //First we have to do another API call to get the patientInfo.
+        var url = `/api/user/authorizedUser`;
+        $.ajax
+        ({
+            url : 'https://opflowservice.azurewebsites.net' + url,
+            type : 'GET',
+            dataType : 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success : function(data) {
+                currentUser = data.UserID;
+                
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                var errMsg = '';
+                var textReponse = JSON.parse(xhr.responseText);
+                var textReponseText = textReponse.Message;
+                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
+           
+            }
+        });
+    }
+
     function getListOfUsers(){
         //alert(locationId);
         //First we have to do another API call to get the patientInfo.
@@ -170,7 +198,13 @@ define(['jquery',
                 }
             else{
                 arrayOfCommunicationIDs[i] = item.CommunicationUserID;
-                $('#listOfPrivateConversations').append($('<div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ item.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none;">  <span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span  class="fa fa-stack-1x">DR</span></span><span style="text-align:center">Yes, its at the front desk</span><br><br><div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'));
+                $('#listOfPrivateConversations').append($('<div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ item.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none;"> </div>'));
+                communicator.findPersonalMessages(currentUser, item.CommunicationUserID, function(data){
+                    $.each(data, function (j, item) {
+                        $('#' + i).append($('<span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span class="fa fa-stack-1x">' + item.UserName + '</span></span><span style="text-align:center">' + item.Message + '</span><br>'));
+                    });
+                    $('#' + i).append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
+                });
             }
         });
     }
