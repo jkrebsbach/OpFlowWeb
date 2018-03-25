@@ -233,6 +233,7 @@ define([
 
     /**
      * Insert the Room Setup view into the Room tab when it is clicked.
+     * @param cardId
      * @return void
      */
     var refreshRoomSetup = function()
@@ -241,9 +242,22 @@ define([
             return;
         }
 
-        roomSetupPartial.showRoomSetup(1, true, function(context) {
-
-        });
+        // Fetch card data - Equipment on the card should be pre-populated on the Room Setup tab
+        if (cardId != null) {
+            cards.getCardItems(cardId, function(items) {
+                var cardEquipmentItems = [];
+                // Filter the list by EQUIPMENT items only.
+                for (var i = 0; i < items.length; i++) {
+                    if (items[i].ItemType == 'EQUIPMENT') {
+                        cardEquipmentItems.push(items[i]);
+                    }
+                }
+                roomSetupPartial.injectAdditionalEquipmentItems(cardEquipmentItems);
+                roomSetupPartial.showRoomSetup(1, true, function() {});
+            });
+        } else {
+            roomSetupPartial.showRoomSetup(1, true, function() {});
+        }
 
         roomTabLoaded = true;
     }

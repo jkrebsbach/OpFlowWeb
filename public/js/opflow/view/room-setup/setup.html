@@ -20,6 +20,7 @@
                             <td class="item-description">{{this.ItemDescription}}</td>
                             <td>
                                 <select {{#if readOnly}}disabled{{/if}}>
+                                    <option value=""> </option>
                                     <option value="H3" {{#ifvalue this.EquipmentPosition value="H3"}}selected="selected"{{/ifvalue}}>H3</option>
                                     <option value="H2" {{#ifvalue this.EquipmentPosition value="H2"}}selected="selected"{{/ifvalue}}>H2</option>
                                     <option value="A2" {{#ifvalue this.EquipmentPosition value="A2"}}selected="selected"{{/ifvalue}}>A2</option>

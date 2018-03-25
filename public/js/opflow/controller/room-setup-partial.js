@@ -17,6 +17,17 @@ define([
     var roomSetupId = 1;
 
     /**
+     * An array of Equipment objects injected into this object, that should be displayed on the UI in addition to the
+     * Equipment objects fetched from the Room Setup entity.
+     *
+     * When this partial is displayed within the context of a Surgery, it should include all equipment listed on the
+     * card associated with that surgery.
+     *
+     * @type {Array}
+     */
+    var additionalEquipmentItems = [];
+
+    /**
      * Updates the Bed Orientation Image based on the current selection of the Bed Orientation dropdown.
      * @param degrees
      * @private
@@ -70,6 +81,9 @@ define([
                 var context = roomSetup;
                 context.readOnly = readOnly;
 
+                // Inject addtional equipment items, if any.
+                context.SetupEquipment = context.SetupEquipment.concat(additionalEquipmentItems);
+
                 rooms.getRoomTypes(1, function(roomTypes) {
                     context.roomTypes = roomTypes;
 
@@ -83,8 +97,6 @@ define([
 
                                 context.patientPositions = patientPositions;
                                 $('#setup-target').html(compiledSetup(context));
-
-                                console.log(context);
 
                                 // Update UI based on fetched data
                                 _updateBedOrientationImage(context.BedOrientation);
@@ -110,6 +122,16 @@ define([
          * @param degrees
          * @return void
          */
-        updateBedOrientationImage: _updateBedOrientationImage
+        updateBedOrientationImage: _updateBedOrientationImage,
+
+        /**
+         * Inject additional equipment items to display on the user interface.
+         * @param equipmentItems
+         * @return void
+         */
+        injectAdditionalEquipmentItems: function(equipmentItems)
+        {
+            additionalEquipmentItems = equipmentItems;
+        }
     };
 });
