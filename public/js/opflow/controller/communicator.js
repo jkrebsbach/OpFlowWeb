@@ -47,13 +47,16 @@ define(['jquery',
                 communicator.sendSurgeryMessage(arrayOfCommunicationIDs[conversationId], messageField,
                     function () {       //Success callback
                         alert("Surgery Group Message Sent to " + locationOfMessage);
-
+                        refreshFlag = true;
+                        getListOfSurgeryConversations();
                     });
             }
             else{
                 communicator.sendPrivateMessage(arrayOfCommunicationIDs[conversationId], messageField,
                     function () {       //Success callback
                         alert("Private Message Sent to " + locationOfMessage);
+                        refreshFlag = true;
+                        getListOfSurgeryConversations();
                     });
             }
 
