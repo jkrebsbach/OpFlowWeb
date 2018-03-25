@@ -32,6 +32,7 @@ define(['jquery',
             $("#addNewConversation").modal();
             getListOfUsers();
         });
+
         whoAmI();
 
         $(document).on('click','.input-group-btn',function(){
@@ -59,8 +60,10 @@ define(['jquery',
         });
 
         $("#appendConversation").click(function() {
-            var conversationPartnerName = $("#listOfAllUsers").children("option").filter(":selected").text();
-            appendNewConversation(conversationPartnerName);
+            var conversationPartnerNameFullName = $("#listOfAllUsers").children("option").filter(":selected").text();
+            var conversationPartnerName = conversationPartnerNameFullName.split(',');
+            var communicationUserId = $("#listOfAllUsers").children("option").filter(":selected").val();
+            appendNewConversation(conversationPartnerName[0], communicationUserId);
         });
 
         window.setInterval(function(){
@@ -104,10 +107,15 @@ define(['jquery',
                     console.log("refreshed");
                     if(numberOfConversations != data.length){
                         numberOfConversations = data.length;
-                        appendSingleNewConversation(data[data.length-1]); //This will append the last conversation added to the array
+                        //console.log(data[data.length-1]);
+                        $('#listOfPrivateConversations').html($(''));
+                        $('#listOfSurgeryConversations').html($(''));
+                        populatePrivateConversations(data);
+                        //appendSingleNewConversation(data); //This will append the last conversation added to the array
                     }
-
-                    populatePrivateConversationsRefresh(data);
+                    else{
+                        populatePrivateConversationsRefresh(data);
+                    }
                 }
                 else{ //happens once, on page load
                     numberOfConversations = data.length;
@@ -178,7 +186,6 @@ define(['jquery',
     }
 
     function populatePrivateConversations(data){
-        console.log(data);
         $.each(data, function (i, item) {
             arrayOfLatestInsertTimestamps[i] = item.LatestInsertTimestamp;
             if((item.CommunicationTargetName).includes("SURGERY:")){
@@ -210,7 +217,6 @@ define(['jquery',
     }
 
     function appendSingleNewConversation(data){ //This will be hit if a new conversation comes across in the 20 second refresh
-            console.log(data);
             if((data.CommunicationTargetName).includes("SURGERY:")){
                 //Get the name of the room, don't even lookup unless it's a Surgery Conversation
                 surgery.get(data.SurgeryID, 
@@ -230,6 +236,7 @@ define(['jquery',
             if(item.LatestInsertTimestamp != arrayOfLatestInsertTimestamps[i]){ //Check to see if any of the messages have a new timestamp
                 arrayOfLatestInsertTimestamps[i] = item.LatestInsertTimestamp;
                 console.log("new message received in the conversation with local array of ID " + i);
+                var quickStore = $('#' + i).find('div').find('input').val();
                 if((item.CommunicationTargetName).includes("SURGERY:")){
                     $('#' + i).html('');
                     communicator.findSurgeryMessages(item.SurgeryID,function(data){
@@ -237,12 +244,20 @@ define(['jquery',
                             $('#' + i).append($('<span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span class="fa fa-stack-1x">' + item.UserName + '</span></span><span style="text-align:center">' + item.Message + '</span><br>'));
                         });
                         $('#' + i).append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
+                        $('#' + i).find('div').find('input').val(quickStore);
                     });
                     // alert(item.SurgeryID); This will only include list of surgeries on refresh
                 }
                 else{
-                    console.log("new personal message added");
-                    //console.log("normalconvo"); //only include list of private conversations
+                    $('#' + i).html('');
+                    communicator.findPersonalMessages(currentUser, item.CommunicationUserID, function(data){
+                        $.each(data, function (j, item) {
+                            $('#' + i).append($('<span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span class="fa fa-stack-1x">' + item.UserName + '</span></span><span style="text-align:center">' + item.Message + '</span><br>'));
+                        });
+                        $('#' + i).append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
+                        $('#' + i).find('div').find('input').val(quickStore);
+                    });
+                    
                 }
             }
         });
@@ -277,7 +292,7 @@ define(['jquery',
                 roleName = "Administration";
             }
             else if(item.RoleID == "10"){
-                roleName = "Representative";
+                roleName = "Vendor Rep";
             }
             else if(item.RoleID == "11"){
                 roleName = "Anesthesiologist";
@@ -292,9 +307,13 @@ define(['jquery',
         });
     }
 
-    function appendNewConversation(name){
-        numberOfConversations++;
-        $('#listOfPrivateConversations').append($('<div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ name +'</i></b></div></div><div id="' + numberOfConversations + '" class="panelly" style="display: none;">  <span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span  class="fa fa-stack-1x">DR</span></span><span style="text-align:center">Yes, its at the front desk</span><br><br><div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'))
+    function appendNewConversation(name, communicationUserId){
+        //numberOfConversations++;
+        arrayOfCommunicationIDs.push(communicationUserId);
+        arrayOfLatestInsertTimestamps.push("New conversation"); //push this so it will be able to grab new data
+        // arrayOfCommunicationIDs
+        // arrayOfLatestInsertTimestamps
+        $('#listOfPrivateConversations').append($('<div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ name +'</i></b></div></div><div id="' + numberOfConversations + '" class="panelly" style="display: none;"> <div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'))
     }
 
     // Initialize the page.
