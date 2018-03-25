@@ -17,7 +17,9 @@ define([
     'opflow/model/image',
     'opflow/model/item',
     'opflow/model/rooms',
-    'opflow/model/surgery'
+    'opflow/model/surgery',
+    'text!opflow/view/partials/surgery-list.html',
+    'text!opflow/view/partials/flow-procedure-list.html'
 ],  function (
     $,
     hbr,
@@ -34,7 +36,9 @@ define([
     image,
     item,
     rooms,
-    surgery
+    surgery,
+    surgeryListTemplate,
+    flowProcedureListTemplate
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
     var surgeryId = window.currentSurgeryId();
@@ -385,8 +389,7 @@ define([
         bundles.getProcedures(surgery.BundleID,
             function (data) {
                 procedures = data;
-
-                var procedureTemplate = hbr.compile($('#surgery-procedure-template').html());
+                var procedureTemplate = hbr.compile(flowProcedureListTemplate);
                 var procedurePanel = $('#flow-procedure-list');
                 procedurePanel.html(procedureTemplate(data));
             });
@@ -398,7 +401,7 @@ define([
                 users = data;
                 var surgeons = _.filter(users, { RoleID: 1 });
 
-                var surgeonTemplate = hbr.compile($('#surgeon-list-template').html());
+                var surgeonTemplate = hbr.compile(surgeryListTemplate);
                 var surgeonPanel = $('#flow-surgeon-list');
                 surgeonPanel.html(surgeonTemplate(surgeons));
 

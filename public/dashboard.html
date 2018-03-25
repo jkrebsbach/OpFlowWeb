@@ -776,59 +776,7 @@
 
     <!-- Surgery procedure template -->
     <script id="surgery-procedure-template" type="text/x-handlebars-template">
-        <table class="app-header-table">
-            <thead>
-                <tr>
-                    <th class="content-app-heading-table-label">Procedure(s)</th>
-                    <th class="content-app-heading-table-label">Status</th>
-                    <th class="content-app-heading-table-label">CPT</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                {{#each this}}
-                <tr>
-                    <td>{{ProcedureDescription}}</td>
-                    <td>
-                        <label class="switch switch-sm">
-                            <input checked="" type="checkbox">
-                            <span></span>
-                        </label>
-                    </td>
-                    <td>{{CPTCode}}</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                {{/each}}
-            </tbody>
-        </table>
-    </script>
 
-    <!-- Surgeon list template -->
-    <script id="surgeon-list-template" type="text/x-handlebars-template">
-        <table class="app-header-table">
-            <thead>
-                <tr>
-                    <th class="content-app-heading-table-label">Surgeon(s)</th>
-                    <th class="content-app-heading-table-label"></th>
-                    <th class="content-app-heading-table-label"></th>
-                </tr>
-            </thead>
-            <tbody>
-                {{#each this}}
-                <tr>
-                    <td>{{LastName}}</td>
-                    <td>
-                        {{#ifvalue OrderNbr value=1}}
-                        Primary
-                        {{else}}
-                        {{OrderNbr}}
-                        {{/ifvalue}}
-                    </td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                {{/each}}
-            </tbody>
-        </table>
     </script>
 
     <!-- Item Count Table template -->

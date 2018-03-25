@@ -1,0 +1,24 @@
+<table class="app-header-table">
+    <thead>
+    <tr>
+        <th class="content-app-heading-table-label">Surgeon(s)</th>
+        <th class="content-app-heading-table-label"></th>
+        <th class="content-app-heading-table-label"></th>
+    </tr>
+    </thead>
+    <tbody>
+    {{#each this}}
+    <tr>
+        <td>{{LastName}}</td>
+        <td>
+            {{#ifvalue OrderNbr value=1}}
+            Primary
+            {{else}}
+            {{OrderNbr}}
+            {{/ifvalue}}
+        </td>
+        <td class="remove-sign"><em class="icon-close"></em></td>
+    </tr>
+    {{/each}}
+    </tbody>
+</table>

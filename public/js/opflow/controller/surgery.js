@@ -4,6 +4,7 @@
 define([
     'jquery',
     'handlebars',
+    'lodash',
     'text!opflow/view/surgery/app-content-header.html',
     'text!opflow/view/card-list/app-content-header.html',
     'text!opflow/view/card-list/list.html',
@@ -17,10 +18,14 @@ define([
     'opflow/model/surgery',
     'opflow/model/patient',
     'opflow/controller/flow-partial',
-    'opflow/controller/room-setup-partial'
+    'opflow/controller/room-setup-partial',
+    'text!opflow/view/partials/surgery-list.html',
+    'text!opflow/view/partials/flow-procedure-list.html',
+    'opflow/model/bundles'
 ], function(
     $,
     hbr,
+    _,
     headerTemplate,
     cardHeaderTemplate,
     cardListTemplate,
@@ -34,7 +39,10 @@ define([
     surgery,
     patient,
     flowPartial,
-    roomSetupPartial
+    roomSetupPartial,
+    surgeryListTemplate,
+    flowProcedureListTemplate,
+    bundles
     ) {
 
     // Which card, flow, patient, and room are assigned to this surgery
@@ -172,8 +180,32 @@ define([
                     surgery: surgery,
                     patient: patientData
                 };
+
                 // Insert the compiled app-header-template into the DOM.
                 $('#content-app-heading').html(compiledHeaderTemplate(context));
+
+                // Populate the surgeon positions
+                surgery.getUsers(surgeryId,
+                    function (data) {
+                        var users = data;
+                        var surgeons = _.filter(users, { RoleID: 1 });
+
+                        var surgeonTemplate = hbr.compile(surgeryListTemplate);
+                        var surgeonPanel = $('#flow-surgeon-list');
+                        surgeonPanel.html(surgeonTemplate(surgeons));
+
+//                        loadChatPanels();
+                    });
+
+                // Populate the Flow Procedures List
+                bundles.getProcedures(surgery.BundleID,
+                    function (data) {
+                        var procedures = data;
+
+                        var procedureTemplate = hbr.compile(flowProcedureListTemplate);
+                        var procedurePanel = $('#flow-procedure-list');
+                        procedurePanel.html(procedureTemplate(data));
+                    });
             });
 
             // Fetch card data

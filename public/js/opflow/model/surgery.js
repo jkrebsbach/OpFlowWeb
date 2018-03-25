@@ -25,7 +25,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             ScheduleTime: null,
             ScheduleDateTime: null,
             TotalMinutes: null,
-            Title: null,
+            Title: null
         };
     }
 
@@ -263,6 +263,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     {},
                     successCallback
                 );
-            },
+            }
     };
 });
