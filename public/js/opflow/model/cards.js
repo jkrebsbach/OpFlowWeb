@@ -111,6 +111,25 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Assign a flow to this card.
+         * @param cardId
+         * @param flowId
+         * @param successCallback
+         */
+        assignFlow: function(cardId, flowId, successCallback)
+        {
+            opflowXhr.post(
+                '/api/card/assignFlow?' + $.param(
+                    {
+                        cardId: cardId,
+                        flowId: flowId
+                    }),
+                {},
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided card object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback

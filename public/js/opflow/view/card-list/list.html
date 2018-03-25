@@ -30,7 +30,7 @@
     </thead>
     <tbody>
         {{#each cards}}
-            <tr>
+            <tr class="select-card-row" data-card-id="{{this.CardID}}">
                 <td>
                     <div class="row card-list-item">
                         <div class="col col-3 col-lg-3">
@@ -52,6 +52,7 @@
                             <em class="fa fa-check text-success"></em>
                         </div>
                         <div class="col col-1 col-lg-1">
+                            <a class="btn btn-default" type="button" href="/card.html?cardId={{this.CardID}}">View Card</a>
                             <button class="btn btn-success select-card-button" type="button" data-card-id="{{this.CardID}}">Use This Card</button>
                         </div>
                     </div>
