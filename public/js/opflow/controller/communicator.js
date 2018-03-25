@@ -114,7 +114,10 @@ define(['jquery',
                         //appendSingleNewConversation(data); //This will append the last conversation added to the array
                     }
                     else{
-                        populatePrivateConversationsRefresh(data);
+                        $('#listOfPrivateConversations').html($(''));
+                        $('#listOfSurgeryConversations').html($(''));
+                        populatePrivateConversations(data);
+                        //populatePrivateConversationsRefresh(data);
                     }
                 }
                 else{ //happens once, on page load
