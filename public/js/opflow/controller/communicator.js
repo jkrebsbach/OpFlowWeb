@@ -114,10 +114,7 @@ define(['jquery',
                         //appendSingleNewConversation(data); //This will append the last conversation added to the array
                     }
                     else{
-                        $('#listOfPrivateConversations').html($(''));
-                        $('#listOfSurgeryConversations').html($(''));
-                        populatePrivateConversations(data);
-                        //populatePrivateConversationsRefresh(data);
+                        populatePrivateConversationsRefresh(data);
                     }
                 }
                 else{ //happens once, on page load
@@ -250,13 +247,16 @@ define(['jquery',
                     // alert(item.SurgeryID); This will only include list of surgeries on refresh
                 }
                 else{
+                    var quickStore = $('#' + i).find('div').find('input').val();
                     $('#' + i).html('');
                     communicator.findPersonalMessages(currentUser, item.CommunicationUserID, function(data){
                         $.each(data, function (j, item) {
                             $('#' + i).append($('<span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span class="fa fa-stack-1x">' + item.UserName + '</span></span><span style="text-align:center">' + item.Message + '</span><br>'));
                         });
                         $('#' + i).append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
+                        $('#' + i).find('div').find('input').val(quickStore);
                     });
+                    
                 }
             }
         });
