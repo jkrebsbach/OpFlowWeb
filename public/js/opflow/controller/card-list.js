@@ -30,6 +30,10 @@ define([
 
         });
 
+        $('#cards-list-target').on('click', '.select-card-row', function() {
+            window.location.pathName = '/card.html?cardId=' + $(this).data('card-id');
+        });
+
     };
 
     // Initialize the page.
