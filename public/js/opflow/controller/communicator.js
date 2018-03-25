@@ -236,6 +236,7 @@ define(['jquery',
             if(item.LatestInsertTimestamp != arrayOfLatestInsertTimestamps[i]){ //Check to see if any of the messages have a new timestamp
                 arrayOfLatestInsertTimestamps[i] = item.LatestInsertTimestamp;
                 console.log("new message received in the conversation with local array of ID " + i);
+                var quickStore = $('#' + i).find('div').find('input').val();
                 if((item.CommunicationTargetName).includes("SURGERY:")){
                     $('#' + i).html('');
                     communicator.findSurgeryMessages(item.SurgeryID,function(data){
@@ -243,11 +244,11 @@ define(['jquery',
                             $('#' + i).append($('<span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span class="fa fa-stack-1x">' + item.UserName + '</span></span><span style="text-align:center">' + item.Message + '</span><br>'));
                         });
                         $('#' + i).append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
+                        $('#' + i).find('div').find('input').val(quickStore);
                     });
                     // alert(item.SurgeryID); This will only include list of surgeries on refresh
                 }
                 else{
-                    var quickStore = $('#' + i).find('div').find('input').val();
                     $('#' + i).html('');
                     communicator.findPersonalMessages(currentUser, item.CommunicationUserID, function(data){
                         $.each(data, function (j, item) {
