@@ -64,7 +64,7 @@ define([
 
         cards.get(cardId, function(cardData) {
 
-            flowId = cardData[0].FlowID;
+            flowId = cardData[0].TemplateFlowID;
 
             cards.getUsers(cardId, 1, 1, 1, function(cardUsers) {
 
