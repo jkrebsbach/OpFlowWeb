@@ -256,12 +256,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         updateSurgeryProperties: function (surgeryId, roomId, surgeryDateTime, notificationUser, successCallback) {
             opflowXhr.post(
-                '/api/surgery/updateCounts?' + $.param(
+                '/api/surgery/editProperties?' + $.param(
                     {
                         surgeryId: surgeryId
                     }),
                 {
-                    Counts: updatedCounts
+                    RoomID: roomId,
+                    ScheduleDateTime: surgeryDateTime,
+                    NotificationUser: notificationUser
                 },
                 successCallback
             );

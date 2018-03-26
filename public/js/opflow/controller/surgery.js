@@ -180,7 +180,7 @@ define([
 
         // Only send broadcast messages to "Role 100" users
         users.searchUsers(null, 100, function (data) {
-            data.unshift({ UserID: -1, LastName: 'No Message' });
+            data.unshift({ UserID: '', LastName: 'No Message' });
 
             $('select.surgery-edit-broadcast').empty();
             $.each(data, function (i, item) {
