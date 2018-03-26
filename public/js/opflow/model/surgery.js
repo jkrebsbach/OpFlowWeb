@@ -209,15 +209,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Assign a room to this surgery.
+         * Assign a room setup to this surgery.
          * @param surgeryId
-         * @param roomId
+         * @param roomSetupId
          * @param successCallback
          */
-        assignRoom: function(surgeryId, roomId, successCallback)
+        assignRoomSetup: function(surgeryId, roomSetupId, successCallback)
         {
             opflowXhr.post(
-                '/api/surgery/assignRoom?' + $.param(
+                '/api/surgery/assignRoomSetup?' + $.param(
                     {
                         surgeryId: surgeryId,
                         roomId: roomId
@@ -228,12 +228,33 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Assign a room to this surgery.
+         * Update item usage counts for this surgery.
          * @param surgeryId
-         * @param roomId
+         * @param updatedCounts
          * @param successCallback
          */
         updateItemUsedQuantity: function (surgeryId, updatedCounts, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/updateCounts?' + $.param(
+                    {
+                        surgeryId: surgeryId
+                    }),
+                {
+                    Counts: updatedCounts
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Update various properties for a surgery.
+         * @param surgeryId
+         * @param roomId - room surgery is location within
+         * @param surgeryDateTime - date / time for surgery start
+         * @param notificationUser - optional - this user will be notified via text message
+         * @param successCallback
+         */
+        updateSurgeryProperties: function (surgeryId, roomId, surgeryDateTime, notificationUser, successCallback) {
             opflowXhr.post(
                 '/api/surgery/updateCounts?' + $.param(
                     {

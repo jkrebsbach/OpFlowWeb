@@ -66,7 +66,7 @@ define(['jquery'], function($) {
                 type: 'POST',
                 processData: false,
                 contentType: false,
-                url: apiBaseUrl + apiEndpoint,
+                url: 'http://localhost:53429' + apiEndpoint,
                 data: file,
                 headers: {
                     "Authorization": "Bearer " + localStorage.access_token

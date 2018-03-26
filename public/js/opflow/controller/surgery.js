@@ -83,6 +83,10 @@ define([
             showEditSurgeryModal();
         });
 
+        $('#edit-surgery-modal').on('click', '.update-surgery-properties-button', function (e) {
+            updateSurgeryProperties();
+        });
+
         // Event handler for Select Card button
         $('#select-card-modal').on('click', '.select-card-button', function(e) {
              assignCardToSurgery($(this).data('card-id'));
@@ -169,10 +173,15 @@ define([
             $('select.select-room').val(surgery.RoomID);
         });
 
-        $('surgery.surgery-start-time').val(surgery.StartTime);
+        var startTime = moment(surgery.ScheduleDateTime).format('HH:mm');
+        $('select.surgery-start-time').val(startTime);
+        var scheduleDate = moment(surgery.ScheduleDateTime).format('YYYY-MM-DD');
+        $('input.surgery-schedule-date').val(scheduleDate);
 
         // Only send broadcast messages to "Role 100" users
         users.searchUsers(null, 100, function (data) {
+            data.unshift({ UserID: -1, LastName: 'No Message' });
+
             $('select.surgery-edit-broadcast').empty();
             $.each(data, function (i, item) {
                 $('select.surgery-edit-broadcast').append($('<option>', {
@@ -180,6 +189,22 @@ define([
                     text: item.LastName
                 }));
             });
+        });
+    };
+
+    /**
+     * Update room / start time properties for a surgery
+     */
+    var updateSurgeryProperties = function () {
+        var roomId = $('select.select-room').val();
+        var startTime = $('select.surgery-start-time').val();
+        var scheduleDate = $('input.surgery-schedule-date').val();
+        var notificationUser = $('select.surgery-edit-broadcast').val();
+
+        var surgeryDateTime = scheduleDate + 'T' + startTime;
+
+        surgery.updateSurgeryProperties(surgery.SurgeryID, roomId, surgeryDateTime, notificationUser, function(data) {
+            window.location.reload();
         });
     };
 
