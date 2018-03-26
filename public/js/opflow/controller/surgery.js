@@ -21,6 +21,7 @@ define([
     'opflow/controller/flow-partial',
     'opflow/controller/room-setup-partial',
     'text!opflow/view/partials/surgery-list.html',
+    'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
     'opflow/model/bundles'
 ], function(
@@ -43,6 +44,7 @@ define([
     flowPartial,
     roomSetupPartial,
     surgeryListTemplate,
+    surgeryUserGridTemplate,
     flowProcedureListTemplate,
     bundles
     ) {
@@ -248,18 +250,8 @@ define([
                 // Insert the compiled app-header-template into the DOM.
                 $('#content-app-heading').html(compiledHeaderTemplate(context));
 
-                // Populate the surgeon positions
-                surgery.getUsers(surgeryId,
-                    function (data) {
-                        var users = data;
-                        var surgeons = _.filter(users, { RoleID: 1 });
-
-                        var surgeonTemplate = hbr.compile(surgeryListTemplate);
-                        var surgeonPanel = $('#flow-surgeon-list');
-                        surgeonPanel.html(surgeonTemplate(surgeons));
-
-//                        loadChatPanels();
-                    });
+                // load surgeon list & colored user name grid
+                loadSurgeryUsers();
 
                 // Populate the Flow Procedures List
                 bundles.getProcedures(surgery.BundleID,
@@ -297,6 +289,31 @@ define([
             });
         });
     };
+
+    var loadSurgeryUsers = function () {
+        surgery.getUsers(surgery.CaseID,
+            function (data) {
+                users = data;
+
+                $.each(users, function (index, user) {
+                    user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
+                });
+
+                var surgeons = _.filter(users, { RoleID: 1 });
+
+                var surgeonTemplate = hbr.compile(surgeryListTemplate);
+                var surgeonPanel = $('#flow-surgeon-list');
+                surgeonPanel.html(surgeonTemplate(surgeons));
+
+                var nonSurgeons = _.filter(users,
+                    function (user) {
+                        return user.RoleID != 1;
+                    });
+                var userGridTemplate = hbr.compile(surgeryUserGridTemplate);
+                var userGridPanel = $('#surgery-user-grid');
+                userGridPanel.html(userGridTemplate(nonSurgeons));
+            });
+    }
 
     /**
      * Assigns a card to this surgery.

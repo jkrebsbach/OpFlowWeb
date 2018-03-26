@@ -19,6 +19,7 @@ define([
     'opflow/model/rooms',
     'opflow/model/surgery',
     'text!opflow/view/partials/surgery-list.html',
+    'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html'
 ],  function (
     $,
@@ -38,6 +39,7 @@ define([
     rooms,
     surgery,
     surgeryListTemplate,
+    surgeryUserGridTemplate,
     flowProcedureListTemplate
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
@@ -56,16 +58,6 @@ define([
      * @return void
      */
     var init = function() {
-
-        // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(headerTemplate);
-        var context = { opflow: OpFlow };
-
-        
-
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader(context));
-
 
         // Event handler for Update Item Use Count button
         $('#select-counts-modal').on('click', '.update-use-count-button', function (e) {
@@ -302,9 +294,7 @@ define([
                 surgery.map(data);
                 console.log(data);
 
-                loadSurgeryUsers();
                 loadSurgeryTimings();
-                loadSurgeryProcedures();
                 loadCardItems();
                 loadRoomSetup();
                 setupItemCountTabs();
@@ -312,32 +302,33 @@ define([
     };
 
     var loadSurgeryTimings = function () {
-        // Compile handlebars templates while waiting for ajax response
-        var dashboardHeaderTemplate = hbr.compile($('#flow-header-overview-template').html());
-
         // Populate page header
-        flows.getSurgeryTimings(surgery.FlowID,
-            surgeryId,
-            function(data) {
-                flowSteps = data;
-                $.each(flowSteps,
-                    function(index, flowStep) {
-                        flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
+        flows.getSurgeryTimings(surgery.FlowID, surgeryId, function(data) {
+            flowSteps = data;
+            $.each(flowSteps,
+                function(index, flowStep) {
+                    flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
 
-                        if (flowStep.StepStatus == 'O')
-                            surgery.StepID = flowStep.StepID;
-                    });
+                    if (flowStep.StepStatus == 'O')
+                        surgery.StepID = flowStep.StepID;
+                });
 
-                var context = {
-                    Header: surgery,
-                    FlowSteps: flowSteps
-                };
+            var context = {
+                Header: surgery,
+                FlowSteps: flowSteps
+            };
 
-                $('#flow-header-overview').html(dashboardHeaderTemplate(context));
+            var compiledHeader = hbr.compile(headerTemplate);
+            $('#content-app-heading').html(compiledHeader(context));
 
-                var activeStep = _.find(flowSteps, { StepStatus: 'O' });
-                loadStepToDashboard(activeStep == null ? null : activeStep.StepID);
-            });
+            var activeStep = _.find(flowSteps, { StepStatus: 'O' });
+            loadStepToDashboard(activeStep == null ? null : activeStep.StepID);
+
+            // Additional header details go here...
+            loadSurgeryUsers();
+            loadSurgeryProcedures();
+
+        });
     };
 
     var loadChatPanels = function() {
@@ -399,11 +390,24 @@ define([
         surgery.getUsers(surgery.CaseID,
             function (data) {
                 users = data;
+
+                $.each(users, function (index, user) {
+                    user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
+                });
+
                 var surgeons = _.filter(users, { RoleID: 1 });
 
                 var surgeonTemplate = hbr.compile(surgeryListTemplate);
                 var surgeonPanel = $('#flow-surgeon-list');
                 surgeonPanel.html(surgeonTemplate(surgeons));
+
+                var nonSurgeons = _.filter(users,
+                    function (user) {
+                        return user.RoleID != 1;
+                    });
+                var userGridTemplate = hbr.compile(surgeryUserGridTemplate);
+                var userGridPanel = $('#surgery-user-grid');
+                userGridPanel.html(userGridTemplate(nonSurgeons));
 
                 loadChatPanels();
             });

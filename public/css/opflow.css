@@ -360,6 +360,17 @@ body { padding-top: 50px; }
     display: block;
 }
 
+.surgery-user-container {
+    width: 200px;
+}
+
+.surgery-user-element {
+    margin: 5px;
+    padding: 5px;
+    height: 30px;
+    text-align: center
+}
+
 thead.fixedHeader tr {
     position: relative
 }
