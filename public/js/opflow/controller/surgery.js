@@ -17,6 +17,7 @@ define([
     'opflow/model/flows',
     'opflow/model/surgery',
     'opflow/model/patient',
+    'opflow/model/users',
     'opflow/controller/flow-partial',
     'opflow/controller/room-setup-partial',
     'text!opflow/view/partials/surgery-list.html',
@@ -25,7 +26,7 @@ define([
 ], function(
     $,
     hbr,
-    _,
+    lodash,
     headerTemplate,
     cardHeaderTemplate,
     cardListTemplate,
@@ -38,6 +39,7 @@ define([
     flows,
     surgery,
     patient,
+    users,
     flowPartial,
     roomSetupPartial,
     surgeryListTemplate,
@@ -67,13 +69,18 @@ define([
         });
 
         // Event handler for Select Room modal
-        $('#surgery-tab-panels-container').on('click', '#select-room-modal-link', function(e) {
-            showSelectRoomModal();
+        $('#surgery-tab-panels-container').on('click', '#select-room-setup-modal-link', function(e) {
+            showSelectRoomSetupModal();
         });
 
         // Event handler for Select Flow modal
         $('#surgery-tab-panels-container').on('click', '#select-flow-modal-link', function(e) {
             showSelectFlowModal();
+        });
+
+        // Event handler for Select Card button
+        $('#content-app-heading').on('click', '.modal-edit-surgery', function (e) {
+            showEditSurgeryModal();
         });
 
         // Event handler for Select Card button
@@ -119,9 +126,9 @@ define([
     /**
      * Displays the Select Room modal
      */
-    var showSelectRoomModal = function() {
-        $('#select-room-modal').modal('show');
-        rooms.find(function(data) {
+    var showSelectRoomSetupModal = function() {
+        $('#select-room-setup-modal').modal('show');
+        rooms.getSetups(function(data) {
             var compiledHeaderTemplate = hbr.compile(roomHeaderTemplate);
             $('#room-list-app-header-target').html(compiledHeaderTemplate);
             var context = { rooms: data };
@@ -141,6 +148,38 @@ define([
             var context = { flows: data };
             var compiledListTemplate = hbr.compile(flowListTemplate);
             $('#flow-list-target').html(compiledListTemplate(context));
+        });
+    };
+
+    /**
+     * Displays the Edit Surgery modal
+     */
+    var showEditSurgeryModal = function () {
+        $('#edit-surgery-modal').modal('show');
+
+        rooms.find(function (data) {
+            $('select.select-room').empty();
+            $.each(data, function (i, item) {
+                $('select.select-room').append($('<option>', {
+                    value: item.RoomID,
+                    text: item.RoomDescription
+                }));
+            });
+
+            $('select.select-room').val(surgery.RoomID);
+        });
+
+        $('surgery.surgery-start-time').val(surgery.StartTime);
+
+        // Only send broadcast messages to "Role 100" users
+        users.searchUsers(null, 100, function (data) {
+            $('select.surgery-edit-broadcast').empty();
+            $.each(data, function (i, item) {
+                $('select.surgery-edit-broadcast').append($('<option>', {
+                    value: item.UserID,
+                    text: item.LastName
+                }));
+            });
         });
     };
 
@@ -220,15 +259,16 @@ define([
             // Fetch flow data
             flowPartial.setFlowId(flowId);
             flowPartial.init();
+            
+            $('#room-setup-description').html(surgery.RoomSetupDescription);
 
-            // Fetch Room Data
+            // Fetch Room Setup Data
             rooms.get(roomId, function(data) {
 
                 if (!(data instanceof Array)) {
                     return;
                 }
                 var room = data[0];
-                $('#room-description').html(room.RoomDescription);
             });
         });
     };

@@ -27,11 +27,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         find: function(successCallback) {
-            // TODO: Remove hard-coded value for locationId
             opflowXhr.get(
                 '/api/Room',
                 {
-                    locationId: 1
                 },
                 successCallback
             );
@@ -44,12 +42,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         get: function(id, successCallback) {
-            // TODO: Remove hard-coded value for locationId
             opflowXhr.get(
                 '/api/Room',
                 {
-                    roomId: id,
-                    locationId: 1
+                    roomId: id
                 },
                 successCallback
             );

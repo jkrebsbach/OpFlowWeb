@@ -70,725 +70,823 @@
 </head>
 
 <body>
-<div class="wrapper">
-<!-- top navbar-->
-<header class="topnavbar-wrapper">
+    <div class="wrapper">
+        <!-- top navbar-->
+        <header class="topnavbar-wrapper">
 
 
 
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-    <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
-    <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
-
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+            <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
 
 
-    <nav class="navbar navbar-fixed-top">
-        <div class="app-navbar row">
-                <div class="col col-1 col-lg-1">
-                    <div class="pull-left">
-                        <a href="/">
-                            <div class="app-logo">
-                                <img class="img-responsive" src="img/logo.png" alt="App Logo">
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <div class="col col-3 col-lg-3 navbar-supplement">
-                    <!-- Card Name -->
-                    &nbsp;
-                </div>
-                <div class="col col-4 col-lg-4 page-title">
-                    <h1>Surgery</h1>
-                </div>
-                <div class="col col-3 col-lg-3 navbar-supplement">
-                    <div class="pull-right">
-                        <table>
-                            <tbody>
-                            <tr>
-                                <td><strong><span id="current-user-name"></span></strong></td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="col col-1 col-lg-1">
-                    <div class="nav navbar-nav pull-right dropdown">
-                        <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                        <a class="app-nav-icon dropdown-toggle" href="http://google.com" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <em class="fa fa-navicon"></em>
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="app-main-nav">
-                            <a class="dropdown-item" href="/home.html">Home</a>
-                            <a class="dropdown-item" href="/search.html">Search Case</a>
-                            <a class="dropdown-item" href="/cards.html">Card List</a>
-                            <a class="dropdown-item" href="/schedule.html">Schedule</a>
-                            <a class="dropdown-item" href="/new-surgery.html">New Surgery</a>
-                            <a class="dropdown-item" href="/administration.html">Administration</a>
-                            <a class="dropdown-item" href="/analytics.html">Analytics</a>
-                            <a class="dropdown-item" href="/dashboard.html">Dashboard</a>
-                            <a class="dropdown-item" href="/flow.html">Flow</a>
-                            <a class="dropdown-item" href="/flow-list.html">Flow List</a>
-                            <a class="dropdown-item" href="/card.html">Card</a>
-                            <a class="dropdown-item" href="/rooms.html">Room List</a>
-                            <a class="dropdown-item" href="/surgery.html">Surgery</a>
-                            <a class="dropdown-item" href="/room-setup.html">Room Setup</a>
-                            <a class="dropdown-item" href="/room-setup-list.html">Room Setup List</a>
+            <nav class="navbar navbar-fixed-top">
+                <div class="app-navbar row">
+                    <div class="col col-1 col-lg-1">
+                        <div class="pull-left">
+                            <a href="/">
+                                <div class="app-logo">
+                                    <img class="img-responsive" src="img/logo.png" alt="App Logo">
+                                </div>
+                            </a>
                         </div>
                     </div>
-                </div>
-        </div>
-    </nav>
-
-</header>
-
-
-<!-- Main section-->
-<section>
-<!-- Page content-->
-<div class="content-wrapper">
-<div class="content-app-heading" id="content-app-heading">
-
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  OPFLOW                                -->
-    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
-<!--
-This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
-/public/cards.html
-/public/js/opflow/controller/cards.js
-/public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
-                                                            appropriate directory in /public/js/opflow/views following
-                                                            the example for the header for the cards page.
-
--->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-
-
-</div>
-
-
-
-<div class="row main-content-row">
-    <div class="col col-12 col-lg-12">
-        <!-- Main content here -->
-
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-        <!--  OPFLOW                                 -->
-        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
-        <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
-         <!-- (as we do for example on the cards.html page) is  -->
-        <!--  at your discretion.  -->
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-        <ul class="nav nav-tabs">
-            <li class="active"><a data-toggle="tab" href="#patient">Patient</a></li>
-            <li><a data-toggle="tab" href="#card">Card</a></li>
-            <li><a data-toggle="tab" href="#flow">Flow</a></li>
-            <li><a data-toggle="tab" href="#room" id="room-tab-btn">Room</a></li>
-            <li><a data-toggle="tab" href="#communication">Communication</a></li>
-            <li><a data-toggle="tab" href="#debrief">Debrief</a></li>
-        </ul>
-
-        <div class="tab-content" id="surgery-tab-panels-container">
-            <div id="patient" class="tab-pane fade in active">
-
-            </div>
-
-
-
-            <div id="card" class="tab-pane fade in">
-
-            </div>
-
-
-
-            <div id="flow" class="tab-pane fade in">
-
-
-                <div class="row">
-                    <div class="col col-6 col-lg-6 pull-left">
-                        <h3>
-                            Flow: <span id="flow-description"></span>
-                            <button type="button" class="btn btn-primary" id="select-flow-modal-link">
-                                Select Flow
-                            </button>
-                        </h3>
+                    <div class="col col-3 col-lg-3 navbar-supplement">
+                        <!-- Card Name -->
+                        &nbsp;
                     </div>
-                    <div class="col col-6 col-lg-6 pull-right">
-                        <div class="input-group">
-                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                            <div class="input-group-btn">
-                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
-                            </div>
-                        </div>
+                    <div class="col col-4 col-lg-4 page-title">
+                        <h1>Surgery</h1>
                     </div>
-                </div>
-
-                <div id="flow-target">
-
-
-                </div>
-
-
-
-            </div>
-
-
-
-            <div id="room" class="tab-pane fade in">
-                <div class="row">
-                    <div class="col col-6 col-lg-6 pull-left">
-                        <h3>
-                            Room: <span id="room-description">No Room Selected</span>
-                            <button type="button" class="btn btn-primary" id="select-room-modal-link">
-                                Select Room
-                            </button>
-                        </h3>
-                    </div>
-                    <div class="col col-6 col-lg-6 pull-right">
-                        <div class="input-group">
-                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                            <div class="input-group-btn">
-                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-12 col-lg-12" id="setup-target"></div>
-                </div>
-            </div>
-
-
-
-
-            <div id="communication" class="tab-pane fade in">
-                <div class="row">
-                    <div class="col col-6 col-lg-6 pull-left">
-                        <h3>
-                            Communication
-                        </h3>
-                    </div>
-                    <div class="col col-6 col-lg-6 pull-right">
-                        <div class="input-group">
-                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                            <div class="input-group-btn">
-                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="row">
-                    <div class="col col-12 col-lg-12">
-                        <div class="panel panel-default">
-                            <table class="table table-striped">
+                    <div class="col col-3 col-lg-3 navbar-supplement">
+                        <div class="pull-right">
+                            <table>
                                 <tbody>
-                                <tr>
-                                    <td class="text-center">
-                                        <a href="">
-                                            <strong>Leslie Stewart</strong>
-                                        </a>
-                                    </td>
-                                    <td class="text-right">on
-                                        <em>March 10, 2015 at 12:00</em>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center" style="width: 15%;">
-                                        <div class="mt">
-                                            <a href="">
-                                                <img class="img-circle thumb64" src="img/user/01.jpg" alt="avatar">
-                                            </a>
-                                        </div>
-                                        <small>98 Posts</small>
-                                        <br>
-                                        <small>Since 10/01/2010</small>
-                                    </td>
-                                    <td>
-                                        <p>Duis ut urna diam, ac sagittis neque. Nunc vitae ipsum elit, non lacinia dui. Curabitur porttitor fermentum dapibus. Vivamus feugiat faucibus enim. Quisque vehicula rutrum justo, sed aliquam sem fringilla nec. Lorem ipsum dolor
-                                            sit amet, consectetur adipiscing elit.</p>
-                                        <div class="text-right">
-                                            <em>I am me</em>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">
-                                        <a href="">
-                                            <strong>Terrence Moreno</strong>
-                                        </a>
-                                    </td>
-                                    <td class="text-right">on
-                                        <em>March 25, 2015 at 19:30</em>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">
-                                        <div class="mt">
-                                            <a href="">
-                                                <img class="img-circle thumb64" src="img/user/02.jpg" alt="avatar">
-                                            </a>
-                                        </div>
-                                        <small>87 Posts</small>
-                                        <br>
-                                        <small>Since 10/01/2010</small>
-                                    </td>
-                                    <td>
-                                        <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Sed elementum lorem dolor, id fermentum metus. In massa justo, pellentesque a porttitor sit amet, imperdiet sed nisl.</p>
-                                        <p>Praesent a rhoncus magna. Integer ligula mauris, iaculis pellentesque consequat non, semper sit amet velit.</p>
-                                        <div class="text-right">
-                                            <em>Signed by some user</em>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">
-                                        <a href="">
-                                            <strong>Robin Richardson</strong>
-                                        </a>
-                                    </td>
-                                    <td class="text-right">on
-                                        <em>May 11, 2015 at 15:00</em>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">
-                                        <div class="mt">
-                                            <a href="">
-                                                <img class="img-circle thumb64" src="img/user/03.jpg" alt="avatar">
-                                            </a>
-                                        </div>
-                                        <small>333 Posts</small>
-                                        <br>
-                                        <small>Since 10/01/2010</small>
-                                    </td>
-                                    <td>
-                                        <p>Suspendisse risus nisl, iaculis at rhoncus sed, ultrices sed lacus. Nullam rutrum convallis lacus non mattis. Fusce at enim eget nibh convallis elementum. Fusce quis nibh id elit pharetra ultricies eget auctor nibh. Nunc posuere
-                                            eleifend lobortis. Aenean risus nulla, aliquam sed aliquam vitae, ultricies non elit. Cras aliquam mauris massa. Duis eleifend rutrum purus, sit amet rutrum lacus facilisis id. Class aptent taciti sociosqu ad litora torquent
-                                            per conubia nostra, per inceptos himenaeos. Donec et lacus velit. Nullam lobortis consectetur hendrerit.</p>
-                                        <p>Mauris id augue id elit convallis accumsan. Ut tempus libero vel metus pellentesque commodo. Cras lorem magna, viverra ac facilisis vitae, porttitor sed massa. Fusce quis nibh id elit pharetra ultricies eget auctor nibh. Aenean
-                                            fringilla porttitor elit, sit amet vestibulum magna viverra a. Curabitur imperdiet consequat hendrerit. Cras aliquam mauris massa.</p>
-                                        <div class="text-right">
-                                            <em>Signed by some user</em>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">
-                                        <a href="">
-                                            <strong>Salvador Stone</strong>
-                                        </a>
-                                    </td>
-                                    <td class="text-right">on
-                                        <em>Apr 13, 2015 at 10:10</em>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">
-                                        <div class="mt">
-                                            <a href="">
-                                                <img class="img-circle thumb64" src="img/user/04.jpg" alt="avatar">
-                                            </a>
-                                        </div>
-                                        <small>123 Posts</small>
-                                        <br>
-                                        <small>Since 10/01/2010</small>
-                                    </td>
-                                    <td>
-                                        <p>Praesent lacus nisi, hendrerit ac dignissim a, accumsan at purus. Maecenas neque eros, viverra vitae cursus sit amet, varius ut ante. Nam eget risus tellus. Sed ac nulla risus, nec tempus massa.</p>
-                                        <div class="text-right">
-                                            <em>Signed by some user</em>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">
-                                        <a href="">
-                                            <strong>Alicia Garrett</strong>
-                                        </a>
-                                    </td>
-                                    <td class="text-right">on
-                                        <em>Apr 13, 2015 at 10:10</em>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">
-                                        <div class="mt">
-                                            <a href="">
-                                                <img class="img-circle thumb64" src="img/user/05.jpg" alt="avatar">
-                                            </a>
-                                        </div>
-                                        <small>6588 Posts</small>
-                                        <br>
-                                        <small>Since 10/01/2010</small>
-                                    </td>
-                                    <td>
-                                        <p>Suspendisse velit erat, vulputate sit amet feugiat a, lobortis nec felis. Cras et dui non erat ornare ornare eget non sapien. Curabitur ipsum arcu, molestie a adipiscing consequat, cursus in leo. Nam in purus in lacus dictum
-                                            pharetra sit amet ac arcu. Vestibulum rutrum venenatis pretium. Sed accumsan adipiscing enim. Quisque sed tortor at ligula pharetra pulvinar. Donec gravida metus dictum sapien auctor eu egestas mauris hendrerit. Duis nec
-                                            leo ipsum, a dignissim libero. Nam blandit fringilla faucibus.</p>
-                                        <div class="text-right">
-                                            <em>Signed by some user</em>
-                                        </div>
-                                    </td>
-                                </tr>
+                                    <tr>
+                                        <td><strong><span id="current-user-name"></span></strong></td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
-                </div>
-
-
-            </div>
-
-
-            <div id="debrief" class="tab-pane fade in">
-                <div class="row">
-                    <div class="col col-6 col-lg-6 pull-left">
-                        <h3>
-                            Debrief
-                        </h3>
-                    </div>
-                    <div class="col col-6 col-lg-6 pull-right">
-                        <div class="input-group">
-                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                            <div class="input-group-btn">
-                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                    <div class="col col-1 col-lg-1">
+                        <div class="nav navbar-nav pull-right dropdown">
+                            <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                            <a class="app-nav-icon dropdown-toggle" href="http://google.com" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <em class="fa fa-navicon"></em>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="app-main-nav">
+                                <a class="dropdown-item" href="/home.html">Home</a>
+                                <a class="dropdown-item" href="/search.html">Search Case</a>
+                                <a class="dropdown-item" href="/cards.html">Card List</a>
+                                <a class="dropdown-item" href="/schedule.html">Schedule</a>
+                                <a class="dropdown-item" href="/new-surgery.html">New Surgery</a>
+                                <a class="dropdown-item" href="/administration.html">Administration</a>
+                                <a class="dropdown-item" href="/analytics.html">Analytics</a>
+                                <a class="dropdown-item" href="/dashboard.html">Dashboard</a>
+                                <a class="dropdown-item" href="/flow.html">Flow</a>
+                                <a class="dropdown-item" href="/flow-list.html">Flow List</a>
+                                <a class="dropdown-item" href="/card.html">Card</a>
+                                <a class="dropdown-item" href="/rooms.html">Room List</a>
+                                <a class="dropdown-item" href="/surgery.html">Surgery</a>
+                                <a class="dropdown-item" href="/room-setup.html">Room Setup</a>
+                                <a class="dropdown-item" href="/room-setup-list.html">Room Setup List</a>
                             </div>
                         </div>
                     </div>
                 </div>
+            </nav>
+
+        </header>
+
+
+        <!-- Main section-->
+        <section>
+            <!-- Page content-->
+            <div class="content-wrapper">
+                <div class="content-app-heading" id="content-app-heading">
+
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  OPFLOW                                -->
+                    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
+                    <!--
+                    This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+                    /public/cards.html
+                    /public/js/opflow/controller/cards.js
+                    /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                                                appropriate directory in /public/js/opflow/views following
+                                                                                the example for the header for the cards page.
+
+                    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
+                </div>
+
+
+
+                <div class="row main-content-row">
+                    <div class="col col-12 col-lg-12">
+                        <!-- Main content here -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  OPFLOW                                 -->
+                        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+                        <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
+                         <!-- (as we do for example on the cards.html page) is  -->
+                        <!--  at your discretion.  -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a data-toggle="tab" href="#patient">Patient</a></li>
+                            <li><a data-toggle="tab" href="#card">Card</a></li>
+                            <li><a data-toggle="tab" href="#flow">Flow</a></li>
+                            <li><a data-toggle="tab" href="#room" id="room-tab-btn">Room</a></li>
+                            <li><a data-toggle="tab" href="#communication">Communication</a></li>
+                            <li><a data-toggle="tab" href="#debrief">Debrief</a></li>
+                        </ul>
+
+                        <div class="tab-content" id="surgery-tab-panels-container">
+                            <div id="patient" class="tab-pane fade in active">
+
+                            </div>
+
+
+
+                            <div id="card" class="tab-pane fade in">
+
+                            </div>
+
+
+
+                            <div id="flow" class="tab-pane fade in">
+
+
+                                <div class="row">
+                                    <div class="col col-6 col-lg-6 pull-left">
+                                        <h3>
+                                            Flow: <span id="flow-description"></span>
+                                            <button type="button" class="btn btn-primary" id="select-flow-modal-link">
+                                                Select Flow
+                                            </button>
+                                        </h3>
+                                    </div>
+                                    <div class="col col-6 col-lg-6 pull-right">
+                                        <div class="input-group">
+                                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                                            <div class="input-group-btn">
+                                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="flow-target">
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <div id="room" class="tab-pane fade in">
+                                <div class="row">
+                                    <div class="col col-6 col-lg-6 pull-left">
+                                        <h3>
+                                            Room Setup: <span id="room-setup-description">No Room Selected</span>
+                                            <button type="button" class="btn btn-primary" id="select-room-setup-modal-link">
+                                                Select Room Setup
+                                            </button>
+                                        </h3>
+                                    </div>
+                                    <div class="col col-6 col-lg-6 pull-right">
+                                        <div class="input-group">
+                                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                                            <div class="input-group-btn">
+                                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12" id="setup-target"></div>
+                                </div>
+                            </div>
+
+
+
+
+                            <div id="communication" class="tab-pane fade in">
+                                <div class="row">
+                                    <div class="col col-6 col-lg-6 pull-left">
+                                        <h3>
+                                            Communication
+                                        </h3>
+                                    </div>
+                                    <div class="col col-6 col-lg-6 pull-right">
+                                        <div class="input-group">
+                                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                                            <div class="input-group-btn">
+                                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="row">
+                                    <div class="col col-12 col-lg-12">
+                                        <div class="panel panel-default">
+                                            <table class="table table-striped">
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <a href="">
+                                                                <strong>Leslie Stewart</strong>
+                                                            </a>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            on
+                                                            <em>March 10, 2015 at 12:00</em>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center" style="width: 15%;">
+                                                            <div class="mt">
+                                                                <a href="">
+                                                                    <img class="img-circle thumb64" src="img/user/01.jpg" alt="avatar">
+                                                                </a>
+                                                            </div>
+                                                            <small>98 Posts</small>
+                                                            <br>
+                                                            <small>Since 10/01/2010</small>
+                                                        </td>
+                                                        <td>
+                                                            <p>
+                                                                Duis ut urna diam, ac sagittis neque. Nunc vitae ipsum elit, non lacinia dui. Curabitur porttitor fermentum dapibus. Vivamus feugiat faucibus enim. Quisque vehicula rutrum justo, sed aliquam sem fringilla nec. Lorem ipsum dolor
+                                                                sit amet, consectetur adipiscing elit.
+                                                            </p>
+                                                            <div class="text-right">
+                                                                <em>I am me</em>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <a href="">
+                                                                <strong>Terrence Moreno</strong>
+                                                            </a>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            on
+                                                            <em>March 25, 2015 at 19:30</em>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <div class="mt">
+                                                                <a href="">
+                                                                    <img class="img-circle thumb64" src="img/user/02.jpg" alt="avatar">
+                                                                </a>
+                                                            </div>
+                                                            <small>87 Posts</small>
+                                                            <br>
+                                                            <small>Since 10/01/2010</small>
+                                                        </td>
+                                                        <td>
+                                                            <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Sed elementum lorem dolor, id fermentum metus. In massa justo, pellentesque a porttitor sit amet, imperdiet sed nisl.</p>
+                                                            <p>Praesent a rhoncus magna. Integer ligula mauris, iaculis pellentesque consequat non, semper sit amet velit.</p>
+                                                            <div class="text-right">
+                                                                <em>Signed by some user</em>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <a href="">
+                                                                <strong>Robin Richardson</strong>
+                                                            </a>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            on
+                                                            <em>May 11, 2015 at 15:00</em>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <div class="mt">
+                                                                <a href="">
+                                                                    <img class="img-circle thumb64" src="img/user/03.jpg" alt="avatar">
+                                                                </a>
+                                                            </div>
+                                                            <small>333 Posts</small>
+                                                            <br>
+                                                            <small>Since 10/01/2010</small>
+                                                        </td>
+                                                        <td>
+                                                            <p>
+                                                                Suspendisse risus nisl, iaculis at rhoncus sed, ultrices sed lacus. Nullam rutrum convallis lacus non mattis. Fusce at enim eget nibh convallis elementum. Fusce quis nibh id elit pharetra ultricies eget auctor nibh. Nunc posuere
+                                                                eleifend lobortis. Aenean risus nulla, aliquam sed aliquam vitae, ultricies non elit. Cras aliquam mauris massa. Duis eleifend rutrum purus, sit amet rutrum lacus facilisis id. Class aptent taciti sociosqu ad litora torquent
+                                                                per conubia nostra, per inceptos himenaeos. Donec et lacus velit. Nullam lobortis consectetur hendrerit.
+                                                            </p>
+                                                            <p>
+                                                                Mauris id augue id elit convallis accumsan. Ut tempus libero vel metus pellentesque commodo. Cras lorem magna, viverra ac facilisis vitae, porttitor sed massa. Fusce quis nibh id elit pharetra ultricies eget auctor nibh. Aenean
+                                                                fringilla porttitor elit, sit amet vestibulum magna viverra a. Curabitur imperdiet consequat hendrerit. Cras aliquam mauris massa.
+                                                            </p>
+                                                            <div class="text-right">
+                                                                <em>Signed by some user</em>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <a href="">
+                                                                <strong>Salvador Stone</strong>
+                                                            </a>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            on
+                                                            <em>Apr 13, 2015 at 10:10</em>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <div class="mt">
+                                                                <a href="">
+                                                                    <img class="img-circle thumb64" src="img/user/04.jpg" alt="avatar">
+                                                                </a>
+                                                            </div>
+                                                            <small>123 Posts</small>
+                                                            <br>
+                                                            <small>Since 10/01/2010</small>
+                                                        </td>
+                                                        <td>
+                                                            <p>Praesent lacus nisi, hendrerit ac dignissim a, accumsan at purus. Maecenas neque eros, viverra vitae cursus sit amet, varius ut ante. Nam eget risus tellus. Sed ac nulla risus, nec tempus massa.</p>
+                                                            <div class="text-right">
+                                                                <em>Signed by some user</em>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <a href="">
+                                                                <strong>Alicia Garrett</strong>
+                                                            </a>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            on
+                                                            <em>Apr 13, 2015 at 10:10</em>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <div class="mt">
+                                                                <a href="">
+                                                                    <img class="img-circle thumb64" src="img/user/05.jpg" alt="avatar">
+                                                                </a>
+                                                            </div>
+                                                            <small>6588 Posts</small>
+                                                            <br>
+                                                            <small>Since 10/01/2010</small>
+                                                        </td>
+                                                        <td>
+                                                            <p>
+                                                                Suspendisse velit erat, vulputate sit amet feugiat a, lobortis nec felis. Cras et dui non erat ornare ornare eget non sapien. Curabitur ipsum arcu, molestie a adipiscing consequat, cursus in leo. Nam in purus in lacus dictum
+                                                                pharetra sit amet ac arcu. Vestibulum rutrum venenatis pretium. Sed accumsan adipiscing enim. Quisque sed tortor at ligula pharetra pulvinar. Donec gravida metus dictum sapien auctor eu egestas mauris hendrerit. Duis nec
+                                                                leo ipsum, a dignissim libero. Nam blandit fringilla faucibus.
+                                                            </p>
+                                                            <div class="text-right">
+                                                                <em>Signed by some user</em>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+                            <div id="debrief" class="tab-pane fade in">
+                                <div class="row">
+                                    <div class="col col-6 col-lg-6 pull-left">
+                                        <h3>
+                                            Debrief
+                                        </h3>
+                                    </div>
+                                    <div class="col col-6 col-lg-6 pull-right">
+                                        <div class="input-group">
+                                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                                            <div class="input-group-btn">
+                                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="content-app-heading content-app-footer">
+                    <div class="row">
+
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  OPFLOW                                 -->
+                        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+                        <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
+                        <!--  at your discretion.  -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+                        <div class="col col-8 col-lg-8">
+
+                            <table class="action-buttons-table">
+                                <tr>
+                                    <td class="app-back-button">
+                                        <a href="#" id="app-back-button">
+                                            <em class="fa fa-chevron-circle-left"></em>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-success" href="schedule.html">
+                                            Schedule
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-info" href="dashboard.html">
+                                            Dashboard
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-primary" href="home.html">
+                                            Home
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-info" type="search.html">
+                                            Search
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+
+                        </div>
+                        <div class="col col-4 col-lg-4">
+                            <!-- Total Card Cost -->
+                        </div>
+                    </div>
+
+
+                </div>
+
             </div>
 
+        </section>
+        <!-- Page footer-->
+        <footer>
 
-        </div>
+
+            <span>&copy; 2018 Operative Flow Technologies</span>
+
+        </footer>
 
 
     </div>
-</div>
 
 
 
 
 
-<div class="content-app-heading content-app-footer">
-    <div class="row">
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-        <!--  OPFLOW                                 -->
-        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
-        <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
-        <!--  at your discretion.  -->
-
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-        <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-
-        <div class="col col-8 col-lg-8">
-
-            <table class="action-buttons-table">
-                <tr>
-                    <td class="app-back-button">
-                        <a href="#" id="app-back-button">
-                            <em class="fa fa-chevron-circle-left"></em>
-                        </a>
-                    </td>
-                    <td>
-                        <a class="btn btn-success" href="schedule.html">
-                            Schedule
-                        </a>
-                    </td>
-                    <td>
-                        <a class="btn btn-info" href="dashboard.html">
-                            Dashboard
-                        </a>
-                    </td>
-                    <td>
-                        <a class="btn btn-primary" href="home.html">
-                            Home
-                        </a>
-                    </td>
-                    <td>
-                        <a class="btn btn-info" type="search.html">
-                            Search
-                        </a>
-                    </td>
-                </tr>
-            </table>
-
-
-        </div>
-        <div class="col col-4 col-lg-4">
-            <!-- Total Card Cost -->
-        </div>
-    </div>
-
-
-</div>
-
-</div>
-
-</section>
-<!-- Page footer-->
-<footer>
-
-
-    <span>&copy; 2018 Operative Flow Technologies</span>
-
-</footer>
-
-
-</div>
-
-
-
-
-
-<!-- Select Card Modal -->
-<div class="modal" id="select-card-modal" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Select Card</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col col-12 col-lg-12" id="card-list-app-header-target"></div>
+    <!-- Select Card Modal -->
+    <div class="modal" id="select-card-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Select Card</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
-                <div class="row">
-                    <div class="col col-12 col-lg-12" id="card-list-target"></div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="card-list-app-header-target"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="card-list-target"></div>
+                    </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- Select Room Modal -->
-<div class="modal" id="select-room-modal" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Select Room</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col col-12 col-lg-12" id="room-list-app-header-target"></div>
-                </div>
-                <div class="row">
-                    <div class="col col-12 col-lg-12" id="room-list-target"></div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-
-
-<!-- Select Flow Modal -->
-<div class="modal" id="select-flow-modal" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Select Flow</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col col-12 col-lg-12" id="flow-list-app-header-target"></div>
-                </div>
-                <div class="row">
-                    <div class="col col-12 col-lg-12" id="flow-list-target"></div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- Patient tab template -->
-<script id="patient-template" type="text/x-handlebars-template">
-    <div class="row">
-        <div class="col col-6 col-lg-6 pull-left">
-            <h3>
-                Patient: {{FirstName}} {{LastName}}
-            </h3>
-        </div>
-        <div class="col col-6 col-lg-6 pull-right">
-            <div class="input-group">
-                <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                <div class="input-group-btn">
-                    <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Risk Factors</div>
-                <div class="panel-body simple-panel">
-                    <ul>
-                        {{#each DemoData}}
+
+
+    <!-- Select Room Setup Modal -->
+    <div class="modal" id="select-room-setup-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Select Room Setup</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="room-list-app-header-target"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="room-list-target"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Select Flow Modal -->
+    <div class="modal" id="select-flow-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Select Flow</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="flow-list-app-header-target"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="flow-list-target"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Surgery Modal -->
+    <div class="modal" id="edit-surgery-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Surgery</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Room
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <select class="select-room"></select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Start Time
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <select class="form-control" class="surgery-start-time">
+                                <option>00:00</option>
+                                <option>00:30</option>
+                                <option>01:00</option>
+                                <option>01:30</option>
+                                <option>02:00</option>
+                                <option>02:30</option>
+                                <option>03:00</option>
+                                <option>03:30</option>
+                                <option>04:00</option>
+                                <option>04:30</option>
+                                <option>05:00</option>
+                                <option>05:30</option>
+                                <option>06:00</option>
+                                <option>06:30</option>
+                                <option selected="selected">07:00</option>
+                                <option>07:30</option>
+                                <option>08:00</option>
+                                <option>08:30</option>
+                                <option>09:00</option>
+                                <option>09:30</option>
+                                <option>10:00</option>
+                                <option>10:30</option>
+                                <option>11:00</option>
+                                <option>11:30</option>
+                                <option>12:00</option>
+                                <option>12:30</option>
+                                <option>13:00</option>
+                                <option>13:30</option>
+                                <option>14:00</option>
+                                <option>14:30</option>
+                                <option>15:00</option>
+                                <option>15:30</option>
+                                <option>16:00</option>
+                                <option>16:30</option>
+                                <option>17:00</option>
+                                <option>17:30</option>
+                                <option>18:00</option>
+                                <option>18:30</option>
+                                <option>19:00</option>
+                                <option>19:30</option>
+                                <option>20:00</option>
+                                <option>20:30</option>
+                                <option>21:00</option>
+                                <option>21:30</option>
+                                <option>22:00</option>
+                                <option>22:30</option>
+                                <option>23:00</option>
+                                <option>23:30</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Broadcast Message
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <select class="surgery-edit-broadcast" ></select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-12 col-lg-12">
+                            * The group you select will be notified of the Room/Time change via Text
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient tab template -->
+    <script id="patient-template" type="text/x-handlebars-template">
+        <div class="row">
+            <div class="col col-6 col-lg-6 pull-left">
+                <h3>
+                    Patient: {{FirstName}} {{LastName}}
+                </h3>
+            </div>
+            <div class="col col-6 col-lg-6 pull-right">
+                <div class="input-group">
+                    <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                    <div class="input-group-btn">
+                        <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Risk Factors</div>
+                    <div class="panel-body simple-panel">
+                        <ul>
+                            {{#each DemoData}}
                             {{#ifvalue this.DemoType value=2}}
-                                <li>{{this.DemoDescription}}</li>
+                            <li>{{this.DemoDescription}}</li>
                             {{/ifvalue}}
-                        {{/each}}
-                    </ul>
+                            {{/each}}
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Medications</div>
-                <div class="panel-body simple-panel">
-                    <ul>
-                        {{#each DemoData}}
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Medications</div>
+                    <div class="panel-body simple-panel">
+                        <ul>
+                            {{#each DemoData}}
                             {{#ifvalue this.DemoType value=3}}
-                                <li>{{this.DemoDescription}}</li>
+                            <li>{{this.DemoDescription}}</li>
                             {{/ifvalue}}
-                        {{/each}}
-                    </ul>
+                            {{/each}}
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Allergies</div>
-                <div class="panel-body simple-panel">
-                    <ul>
-                        {{#each DemoData}}
+        <div class="row">
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Allergies</div>
+                    <div class="panel-body simple-panel">
+                        <ul>
+                            {{#each DemoData}}
                             {{#ifvalue this.DemoType value=4}}
-                                <li>{{this.DemoDescription}}</li>
+                            <li>{{this.DemoDescription}}</li>
                             {{/ifvalue}}
-                        {{/each}}
-                    </ul>
+                            {{/each}}
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Lab Results</div>
-                <div class="panel-body simple-panel">
-                    <ul>
-                        {{#each DemoData}}
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Lab Results</div>
+                    <div class="panel-body simple-panel">
+                        <ul>
+                            {{#each DemoData}}
                             {{#ifvalue this.DemoType value=5}}
-                                <li>{{this.DemoDescription}}</li>
+                            <li>{{this.DemoDescription}}</li>
                             {{/ifvalue}}
-                        {{/each}}
-                    </ul>
+                            {{/each}}
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Medical History</div>
-                <div class="panel-body simple-panel">
-                    <ul>
-                        {{#each DemoData}}
+        <div class="row">
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Medical History</div>
+                    <div class="panel-body simple-panel">
+                        <ul>
+                            {{#each DemoData}}
                             {{#ifvalue this.DemoType value=1}}
-                                <li>{{this.DemoDescription}}</li>
+                            <li>{{this.DemoDescription}}</li>
                             {{/ifvalue}}
-                        {{/each}}
-                    </ul>
+                            {{/each}}
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Past Procedure Result</div>
-                <div class="panel-body simple-panel">
-                    <ul>
-                        {{#each DemoData}}
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Past Procedure Result</div>
+                    <div class="panel-body simple-panel">
+                        <ul>
+                            {{#each DemoData}}
                             {{#ifvalue this.DemoType value=6}}
-                                <li>{{this.DemoDescription}}</li>
+                            <li>{{this.DemoDescription}}</li>
                             {{/ifvalue}}
-                        {{/each}}
-                    </ul>
+                            {{/each}}
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</script>
+    </script>
 
 
 
 
-<!-- Card tab template -->
-<script id="card-template" type="text/x-handlebars-template">
-    <div class="row">
-        <div class="col col-6 col-lg-6 pull-left">
-            <h3>
-                Card:  	{{cardData.CardDescription}}
-                <button type="button" class="btn btn-primary" id="select-card-modal-link">
-                    Select Card
-                </button>
-            </h3>
-        </div>
-        <div class="col col-6 col-lg-6 pull-right">
-            <div class="input-group">
-                <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                <div class="input-group-btn">
-                    <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+    <!-- Card tab template -->
+    <script id="card-template" type="text/x-handlebars-template">
+        <div class="row">
+            <div class="col col-6 col-lg-6 pull-left">
+                <h3>
+                    Card:  	{{cardData.CardDescription}}
+                    <button type="button" class="btn btn-primary" id="select-card-modal-link">
+                        Select Card
+                    </button>
+                </h3>
+            </div>
+            <div class="col col-6 col-lg-6 pull-right">
+                <div class="input-group">
+                    <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                    <div class="input-group-btn">
+                        <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Equipment</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <thead>
-                        <tr>
-                            <th class="cpt-code">CPT Code</th>
-                            <th class="description">Description</th>
-                            <th class="quantity text-right">Open</th>
-                            <th class="hold text-right">Hold</th>
-                            <th class="cost text-right">Cost</th>
-                            <th class="average-used text-right">Average Used</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.ItemType value="EQUIPMENT"}}
+        <div class="row">
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Equipment</div>
+                    <div class="panel-body simple-panel">
+                        <table class="app-data-table">
+                            <thead>
+                                <tr>
+                                    <th class="cpt-code">CPT Code</th>
+                                    <th class="description">Description</th>
+                                    <th class="quantity text-right">Open</th>
+                                    <th class="hold text-right">Hold</th>
+                                    <th class="cost text-right">Cost</th>
+                                    <th class="average-used text-right">Average Used</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each items}}
+                                {{#ifvalue this.ItemType value="EQUIPMENT"}}
                                 <tr>
                                     <td class="bg-info"></td>
                                     <td>{{this.ItemDescription}}</td>
@@ -797,31 +895,31 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     <td class="text-right">{{this.UnitCost}}</td>
                                     <td class="text-right">2</td>
                                 </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
+                                {{/ifvalue}}
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Instrument</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <thead>
-                        <tr>
-                            <th class="cpt-code">CPT Code</th>
-                            <th class="description">Description</th>
-                            <th class="quantity text-right">Open</th>
-                            <th class="hold text-right">Hold</th>
-                            <th class="cost text-right">Cost</th>
-                            <th class="average-used text-right">Average Used</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.ItemType value="INSTRUMENT"}}
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Instrument</div>
+                    <div class="panel-body simple-panel">
+                        <table class="app-data-table">
+                            <thead>
+                                <tr>
+                                    <th class="cpt-code">CPT Code</th>
+                                    <th class="description">Description</th>
+                                    <th class="quantity text-right">Open</th>
+                                    <th class="hold text-right">Hold</th>
+                                    <th class="cost text-right">Cost</th>
+                                    <th class="average-used text-right">Average Used</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each items}}
+                                {{#ifvalue this.ItemType value="INSTRUMENT"}}
                                 <tr>
                                     <td class="bg-info"></td>
                                     <td>{{this.ItemDescription}}</td>
@@ -830,33 +928,33 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     <td class="text-right">{{this.UnitCost}}</td>
                                     <td class="text-right">2</td>
                                 </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
+                                {{/ifvalue}}
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Medication</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <thead>
-                        <tr>
-                            <th class="cpt-code">CPT Code</th>
-                            <th class="description">Description</th>
-                            <th class="quantity text-right">Open</th>
-                            <th class="hold text-right">Hold</th>
-                            <th class="cost text-right">Cost</th>
-                            <th class="average-used text-right">Average Used</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.ItemType value="MEDICATION"}}
+        <div class="row">
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Medication</div>
+                    <div class="panel-body simple-panel">
+                        <table class="app-data-table">
+                            <thead>
+                                <tr>
+                                    <th class="cpt-code">CPT Code</th>
+                                    <th class="description">Description</th>
+                                    <th class="quantity text-right">Open</th>
+                                    <th class="hold text-right">Hold</th>
+                                    <th class="cost text-right">Cost</th>
+                                    <th class="average-used text-right">Average Used</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each items}}
+                                {{#ifvalue this.ItemType value="MEDICATION"}}
                                 <tr>
                                     <td class="bg-info"></td>
                                     <td>{{this.ItemDescription}}</td>
@@ -865,31 +963,31 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     <td class="text-right">{{this.UnitCost}}</td>
                                     <td class="text-right">2</td>
                                 </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
+                                {{/ifvalue}}
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col col-6 col-lg-6">
-            <div class="panel panel-info">
-                <div class="panel-heading">Supply</div>
-                <div class="panel-body simple-panel">
-                    <table class="app-data-table">
-                        <thead>
-                        <tr>
-                            <th class="cpt-code">CPT Code</th>
-                            <th class="description">Description</th>
-                            <th class="quantity text-right">Open</th>
-                            <th class="hold text-right">Hold</th>
-                            <th class="cost text-right">Cost</th>
-                            <th class="average-used text-right">Average Used</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {{#each items}}
-                            {{#ifvalue this.ItemType value="SUPPLY"}}
+            <div class="col col-6 col-lg-6">
+                <div class="panel panel-info">
+                    <div class="panel-heading">Supply</div>
+                    <div class="panel-body simple-panel">
+                        <table class="app-data-table">
+                            <thead>
+                                <tr>
+                                    <th class="cpt-code">CPT Code</th>
+                                    <th class="description">Description</th>
+                                    <th class="quantity text-right">Open</th>
+                                    <th class="hold text-right">Hold</th>
+                                    <th class="cost text-right">Cost</th>
+                                    <th class="average-used text-right">Average Used</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each items}}
+                                {{#ifvalue this.ItemType value="SUPPLY"}}
                                 <tr>
                                     <td class="bg-info"></td>
                                     <td>{{this.ItemDescription}}</td>
@@ -898,22 +996,22 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     <td class="text-right">{{this.UnitCost}}</td>
                                     <td class="text-right">2</td>
                                 </tr>
-                            {{/ifvalue}}
-                        {{/each}}
-                        </tbody>
-                    </table>
+                                {{/ifvalue}}
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</script>
+    </script>
 
 
 
 
 
-<!-- =============== APP SCRIPTS ===============-->
-<script src="js/app.js"></script>
+    <!-- =============== APP SCRIPTS ===============-->
+    <script src="js/app.js"></script>
 
 </body>
 
