@@ -86,7 +86,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         /**
          * Advance to next step
          */
-        toggleDelay: function (surgeryId, startTime, delayReasonId, successCallback) {
+        toggleDelay: function (surgeryId, startTime, endTime, delayReasonId, successCallback) {
             opflowXhr.post(
                 '/api/surgery/toggleDelay?' + $.param(
                     {
@@ -95,6 +95,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 ),
                 {
                     StartTime: startTime,
+                    EndTime: endTime,
                     DelayReasonID: delayReasonId
                 },
                 successCallback

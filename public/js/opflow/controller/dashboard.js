@@ -670,11 +670,11 @@ define([
     var toggleDelay = function() {
         if (surgery.DelayStartDateTime == null) {
             // start surgery delay
-            var startTime = moment().format('YYYY-MM-DDTHH:mm');
+            var startTime = moment().format('YYYY-MM-DDTHH:mm:ss');
             surgery.DelayStartDateTime = startTime;
 
-            dashboard.toggleDelay(surgeryId, startTime, function (data) {
-                alert('PAUSED');
+            dashboard.toggleDelay(surgeryId, startTime, null, null, function (data) {
+                // delay started
             });
         } else {
             // prompt user to end surgery delay
@@ -685,7 +685,7 @@ define([
                 delayReasonSelect.empty();
                 
                 $.each(reasons, function (index, reason) {
-                    delayReasonSelect.append($('<option></option>').val(reason.ReasonID).html(currentItem.ReasonDescription));
+                    delayReasonSelect.append($('<option></option>').val(reason.ReasonID).html(reason.ReasonDescription));
                 });
             });
         }
@@ -698,8 +698,10 @@ define([
         var delayReason = $('.delay-reason-select').val();
         surgery.DelayStartDateTime = null;
 
-        surgery.toggleDelay(surgeryId, startTime, delayReason, function (data) {
-            alert('RESUMED');
+        var endTime = moment().format('YYYY-MM-DDTHH:mm:ss');
+
+        dashboard.toggleDelay(surgeryId, null, endTime, delayReason, function (data) {
+            $('#delay-resume-modal').modal('hide');
         });
     }
 
