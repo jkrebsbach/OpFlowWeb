@@ -293,19 +293,17 @@ define([
     var loadSurgeryUsers = function () {
         surgery.getUsers(surgery.CaseID,
             function (data) {
-                users = data;
-
-                $.each(users, function (index, user) {
+                $.each(data, function (index, user) {
                     user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
                 });
 
-                var surgeons = _.filter(users, { RoleID: 1 });
+                var surgeons = _.filter(data, { RoleID: 1 });
 
                 var surgeonTemplate = hbr.compile(surgeryListTemplate);
                 var surgeonPanel = $('#flow-surgeon-list');
                 surgeonPanel.html(surgeonTemplate(surgeons));
 
-                var nonSurgeons = _.filter(users,
+                var nonSurgeons = _.filter(data,
                     function (user) {
                         return user.RoleID != 1;
                     });

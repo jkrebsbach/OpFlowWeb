@@ -53,6 +53,7 @@ define([
 
     var surgeryInstructions = null;
     var flowSteps = null;
+    var curStep = null;
     var surgeryItemCounts = null;
 
     /**
@@ -120,6 +121,16 @@ define([
             nextFlowStep();
         });
 
+        // Event handler for Toggle Delay button
+        $('.dashboard-footer').on('click', '#delay-toggle-button', function (e) {
+            toggleDelay();
+        });
+
+        // Event handler for Toggle Delay button
+        $('#delay-resume-modal').on('click', '.resume-surgery-delay-button', function (e) {
+            resumeDelay();
+        });
+
         $('.select2Theme').select2({ width: '300px' });
 
         // Event handler for Next Step button
@@ -137,6 +148,9 @@ define([
 
         // Refresh chat dialog every 20 seconds
         setInterval(loadChatPanels, 20 * 1000);
+
+        // Refresh countdown timers every 1 seconds
+        setInterval(updateStepTimings, 1 * 1000);
     };
 
     var stepStatusClass = function(statusName) {
@@ -297,14 +311,18 @@ define([
 
     var loadSurgeryTimings = function () {
         // Populate page header
+        curStep = null;
+
         flows.getSurgeryTimings(surgery.FlowID, surgeryId, function(data) {
             flowSteps = data;
             $.each(flowSteps,
                 function(index, flowStep) {
                     flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
 
-                    if (flowStep.StepStatus == 'O')
+                    if (flowStep.StepStatus == 'O') {
                         surgery.StepID = flowStep.StepID;
+                        curStep = flowStep;
+                    }
                 });
 
             var context = {
@@ -315,9 +333,8 @@ define([
             var compiledHeader = hbr.compile(headerTemplate);
             $('#content-app-heading').html(compiledHeader(context));
 
-            var activeStep = _.find(flowSteps, { StepStatus: 'O' });
-            loadStepToDashboard(activeStep == null ? null : activeStep.StepID);
-
+            loadStepToDashboard(surgery.StepID);
+            
             // Additional header details go here...
             loadSurgeryUsers();
             loadSurgeryProcedures();
@@ -462,7 +479,47 @@ define([
         $('.flow-step-instructions').html(stepInstructionTemplate(instructions));
     }
 
-    var updateStepTimings = function (curStep) {
+    var procedureCountdownDiv = null;
+    var stepCountdownDiv = null;
+    var delayCountdownDiv = null;
+    var delayCountdownIcon = null;
+
+    var updateStepTimings = function () {
+        if (procedureCountdownDiv == null) {
+            procedureCountdownDiv = $('#procedure-countdown');
+            stepCountdownDiv = $('#step-countdown');
+            delayCountdownDiv = $('#delay-countdown');
+            delayCountdownIcon = $('#delay-countdown-icon');
+        }
+
+
+        if (surgery == null || surgery.StepID == null || curStep == null) {
+            stepCountdownDiv.text('N/A');
+            procedureCountdownDiv.text('N/A');
+            return;
+        }
+
+        var delayDuration = '';
+
+        if (surgery.DelayStartDateTime == null) {
+            delayCountdownIcon.removeClass('icon-control-play')
+                .addClass('icon-control-pause');
+
+        } else {
+            delayCountdownIcon.removeClass('icon-control-pause')
+                .addClass('icon-control-play');
+
+            var delayStart = moment(surgery.DelayStartDateTime);
+            var delaySpan = Math.floor(delayStart.diff(moment()) / 1000);
+
+            var delayMins = delaySpan > 0 ? Math.floor(delaySpan / 60) : Math.ceil(delaySpan / 60);
+            var delaySecs = ('00' + Math.abs(delaySpan % 60)).slice(-2);
+
+            delayDuration = delayMins + ':' + delaySecs;
+        }
+
+        delayCountdownDiv.text(delayDuration);
+
         var surgeryStart = (surgery.ScheduleDateTime == null ? moment() : moment(surgery.ScheduleDateTime));
         var stepStart = moment(surgeryStart.format('YYYY-MM-DD') + ' ' + curStep.StartTime,
             'YYYY-MM-DD HH:mm:ss');
@@ -473,20 +530,20 @@ define([
         var surgerySpan = Math.floor(surgeryFinish.diff(moment()) / 1000);
         var stepSpan = Math.floor(stepFinish.diff(moment()) / 1000);
 
-        var surgeryMins = Math.floor(surgerySpan / 60);
-        var stepMins = Math.floor(stepSpan / 60);
+        var surgeryMins = surgerySpan > 0 ? Math.floor(surgerySpan / 60) : Math.ceil(surgerySpan / 60);
+        var stepMins = stepSpan > 0 ? Math.floor(stepSpan / 60) : Math.ceil(stepSpan / 60);
+        
+        var surgerySecs = ('00' + Math.abs(surgerySpan % 60)).slice(-2);
+        var stepSecs = ('00' + Math.abs(stepSpan % 60)).slice(-2);
 
-        var surgerySecs = ('00' + Math.floor(surgerySpan / 60)).slice(-2);
-        var stepSecs = ('00' + Math.floor(stepSpan / 60)).slice(-2);
+        procedureCountdownDiv.text(surgeryMins + ':' + surgerySecs);
+        stepCountdownDiv.text(stepMins + ':' + stepSecs);
 
-        $('.procedure-countdown').text(surgeryMins + ':' + surgerySecs);
-        $('.step-countdown').text(stepMins + ':' + stepSecs);
-
-        $('.procedure-countdown').removeClass('procedure-countdown-valid')
+        procedureCountdownDiv.removeClass('procedure-countdown-valid')
             .removeClass('procedure-countdown-error')
             .addClass(surgerySpan > 0 ? 'procedure-countdown-valid' : 'procedure-countdown-error');
 
-        $('.step-countdown').removeClass('step-countdown-valid')
+        stepCountdownDiv.removeClass('step-countdown-valid')
             .removeClass('step-countdown-error')
             .addClass(surgerySpan > 0 ? 'step-countdown-valid' : 'step-countdown-error');
     }
@@ -503,13 +560,6 @@ define([
             $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
         }
 
-        var curStep = _.find(flowSteps, { StepID: stepId });
-        if (curStep == null) {
-            $('.step-countdown').text('N/A');
-            $('.procedure-countdown').text('N/A');
-        } else {
-            updateStepTimings(curStep);
-        }
         var stepDuration = 0;
         var procedureDuration = 0;
         $.each(flowSteps,
@@ -611,6 +661,45 @@ define([
         dashboard.moveNextStep(surgeryId, function (data) {
             loadSurgeryTimings();
             alert('Moved to next step');
+        });
+    }
+
+    /*
+     * Toggle status of surgery delay
+     */
+    var toggleDelay = function() {
+        if (surgery.DelayStartDateTime == null) {
+            // start surgery delay
+            var startTime = moment().format('YYYY-MM-DDTHH:mm');
+            surgery.DelayStartDateTime = startTime;
+
+            dashboard.toggleDelay(surgeryId, startTime, function (data) {
+                alert('PAUSED');
+            });
+        } else {
+            // prompt user to end surgery delay
+            $('#delay-resume-modal').modal('show');
+
+            dashboard.findSurgeryDelayReasons(function (reasons) {
+                var delayReasonSelect = $('select.delay-reason-select');
+                delayReasonSelect.empty();
+                
+                $.each(reasons, function (index, reason) {
+                    delayReasonSelect.append($('<option></option>').val(reason.ReasonID).html(currentItem.ReasonDescription));
+                });
+            });
+        }
+    }
+
+    /*
+     * Resume surgery from surgery delay given delay reason
+     */
+    var resumeDelay = function () {
+        var delayReason = $('.delay-reason-select').val();
+        surgery.DelayStartDateTime = null;
+
+        surgery.toggleDelay(surgeryId, startTime, delayReason, function (data) {
+            alert('RESUMED');
         });
     }
 

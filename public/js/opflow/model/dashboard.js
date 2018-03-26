@@ -41,6 +41,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
+         * Pass a list of surgery delay reasons to the success callback
+         * @param successCallback
+         */
+        findSurgeryDelayReasons: function (successCallback) {
+            opflowXhr.get(
+                '/api/surgery/delayReasons',
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Advance to next step
          */
         startSurgery: function (surgeryId, successCallback) {
@@ -66,6 +79,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     }
                 ),
                 {},
+                successCallback
+            );
+        },
+
+        /**
+         * Advance to next step
+         */
+        toggleDelay: function (surgeryId, startTime, delayReasonId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/toggleDelay?' + $.param(
+                    {
+                        surgeryId: surgeryId
+                    }
+                ),
+                {
+                    StartTime: startTime,
+                    DelayReasonID: delayReasonId
+                },
                 successCallback
             );
         }

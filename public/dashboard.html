@@ -551,7 +551,11 @@
                                         </button>
                                     </td>
                                     <td>
-                                        <span class="text-danger">Delay </span> <em class="icon-close"></em>
+                                        <button id="delay-toggle-button" class="btn">
+                                            <span class="text-danger">Delay </span> 
+                                            <em id="delay-countdown-icon" class="icon-control-pause"></em>
+                                        </button>
+                                        <span id="delay-countdown" style="padding-left: 20px;" class="step-countdown-error"></span>
                                     </td>
                                     <td class="content-app-heading-table-label">
                                         Required Equipment
@@ -566,8 +570,8 @@
                                 </tr>
                                 <tr>
                                     <td colspan="4"></td>
-                                    <td class="step-countdown">8:45</td>
-                                    <td class="procedure-countdown">45:12</td>
+                                    <td id="step-countdown" ></td>
+                                    <td id="procedure-countdown" ></td>
                                 </tr>
                             </table>
                         </div>
@@ -586,7 +590,6 @@
             <span>&copy; 2018 Operative Flow Technologies</span>
         </footer>
     </div>
-
 
     <!-- Select Counts Modal -->
     <div class="modal" id="select-counts-modal" role="dialog" aria-hidden="true">
@@ -634,6 +637,43 @@
         </div>
     </div>
 
+
+    <!-- Delay Resume Modal -->
+    <div class="modal" id="delay-resume-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Resume Delay</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-12 col-lg-12">
+                            <div class="count-header">
+                                <div style="float:right">
+                                    <button class="btn btn-success resume-surgery-delay-button" type="button">RESUME</button>
+                                </div>
+                            </div>
+                            <div class="count-body">
+                                <div >
+                                    Delay Reason
+                                </div>
+                                <div >
+                                    <select class="form-control delay-reason-select"></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- New Item - add to use count modal -->
     <div class="modal" id="new-item-modal" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
@@ -660,7 +700,7 @@
                                 <select class="form-control select2Theme new-item-select"></select>
                             </div>
                             <div class="col col-5 col-lg-5">
-                                <input type="number" class="new-item-quantity"/>
+                                <input type="number" class="new-item-quantity" />
                             </div>
                         </div>
                         <div class="row">
@@ -674,7 +714,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Step Instruction template -->
     <script id="flow-step-instruction-template" type="text/x-handlebars-template">
         {{#each this}}
