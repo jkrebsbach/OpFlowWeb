@@ -20,6 +20,7 @@ requirejs.config({
         jqueryUi: '../vendor/jquery-ui',
         handlebars: '../vendor/handlebars/handlebars',
         lodash: '../vendor/lodash/lodash.min',
+        select2: '../vendor/select2/dist/js/select2',
         text: 'vendor/text/text',
         bootstrap: '../vendor/bootstrap/dist/js/bootstrap',
         slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'

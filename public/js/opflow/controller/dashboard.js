@@ -5,6 +5,7 @@ define([
     'jquery',
     'handlebars',
     'lodash',
+    'select2',
     'slider',
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/dashboard/use-counts.html',
@@ -25,6 +26,7 @@ define([
     $,
     hbr,
     lodash,
+    select2,
     slider,
     headerTemplate,
     cardItemUseCountTemplate,
@@ -113,20 +115,12 @@ define([
             adjustCounts($(this).data('type'), -1);
         });
 
-        // Event handler for Start Surgery button
-        $('#flow-header-overview').on('click', '#start-surgery-link', function (e) {
-            startSurgery();
-        });
-
-        // Event handler for Start Surgery button
-        $('#flow-header-overview').on('click', '#start-surgery-link', function (e) {
-            finishSurgery();
-        });
-
         // Event handler for Next Step button
         $('.dashboard-footer').on('click', '#next-flow-step-link', function (e) {
             nextFlowStep();
         });
+
+        $('.select2Theme').select2({ width: '300px' });
 
         // Event handler for Next Step button
         $('.chat-panel').on('click', '.dashboard-chat-panel-send', function (e) {
@@ -595,35 +589,10 @@ define([
     };
 
     /*
-     * Start the surgery
-     */
-    var startSurgery = function () {
-        if (stepId != null) {
-            alert('Surgery already started - can\'t start over again...');
-            return;
-        }
-
-    };
-
-    /*
-     * Start the surgery
-     */
-    var startSurgery = function () {
-        if (stepId != null) {
-            alert('Surgery already started - can\'t start over again...');
-            return;
-        }
-
-        dashboard.startSurgery(surgeryId, function (data) {
-            alert('Surgery is started');
-        });
-    };
-    
-    /*
      * Advance to the next step
      */
     var nextFlowStep = function () {
-        if (stepId == null) {
+        if (surgery.StepID == null) {
             dashboard.startSurgery(surgeryId, function (data) {
                 loadSurgeryTimings();
                 alert('Surgery is started');
@@ -631,7 +600,7 @@ define([
             return;
         }
 
-        if (stepId == flowSteps.length) {
+        if (surgery.StepID == flowSteps.length) {
             dashboard.finishSurgery(surgeryId, function (data) {
                 loadSurgeryTimings();
                 alert('Surgery is finished');
