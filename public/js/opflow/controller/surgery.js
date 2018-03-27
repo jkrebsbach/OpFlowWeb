@@ -8,8 +8,9 @@ define([
     'text!opflow/view/surgery/app-content-header.html',
     'text!opflow/view/card-list/app-content-header.html',
     'text!opflow/view/card-list/list.html',
-    'text!opflow/view/room-list/app-content-header.html',
-    'text!opflow/view/room-list/list.html',
+//    'text!opflow/view/room-list/app-content-header.html',
+//    'text!opflow/view/room-list/list.html',
+    'text!opflow/view/room-setup-list/list.html',
     'text!opflow/view/flow-list/app-content-header.html',
     'text!opflow/view/flow-list/list.html',
     'opflow/model/cards',
@@ -31,8 +32,9 @@ define([
     headerTemplate,
     cardHeaderTemplate,
     cardListTemplate,
-    roomHeaderTemplate,
-    roomListTemplate,
+//    roomHeaderTemplate,
+//    roomListTemplate,
+    roomSetupsListTemplate,
     flowHeaderTemplate,
     flowListTemplate,
     cards,
@@ -71,6 +73,11 @@ define([
         });
 
         // Event handler for Select Room modal
+        $('#select-room-setup-modal').on('click', '.select-room-setup-btn', function(e) {
+            assignRoomSetupToSurgery($(this).data('id'));
+        });
+
+        // Event handler for Select Room Setup button
         $('#surgery-tab-panels-container').on('click', '#select-room-setup-modal-link', function(e) {
             showSelectRoomSetupModal();
         });
@@ -134,11 +141,11 @@ define([
      */
     var showSelectRoomSetupModal = function() {
         $('#select-room-setup-modal').modal('show');
-        rooms.getSetups(function(data) {
-            var compiledHeaderTemplate = hbr.compile(roomHeaderTemplate);
-            $('#room-list-app-header-target').html(compiledHeaderTemplate);
-            var context = { rooms: data };
-            var compiledListTemplate = hbr.compile(roomListTemplate);
+
+        // TODO: Remove the hard-coded locationId
+        rooms.getSetups(1, function(data) {
+            var context = { roomSetups: data };
+            var compiledListTemplate = hbr.compile(roomSetupsListTemplate);
             $('#room-list-target').html(compiledListTemplate(context));
         });
     };
@@ -319,6 +326,12 @@ define([
      */
     var assignCardToSurgery = function(cardId) {
         surgery.assignCard(surgeryId, cardId, function(data) {
+            window.location.reload();
+        });
+    };
+
+    var assignRoomSetupToSurgery = function(roomSetupId) {
+        surgery.assignRoomSetup(surgeryId, roomSetupId, function(data) {
             window.location.reload();
         });
     };

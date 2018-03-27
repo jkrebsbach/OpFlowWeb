@@ -220,7 +220,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 '/api/surgery/assignRoomSetup?' + $.param(
                     {
                         surgeryId: surgeryId,
-                        roomId: roomId
+                        roomSetupId: roomSetupId
                     }),
                 {},
                 successCallback
