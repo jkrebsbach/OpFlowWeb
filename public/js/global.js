@@ -91,7 +91,7 @@ requirejs(['jquery', 'handlebars', 'bootstrap'], function($, hbr, bs) {
             },
             success: function(data) {
                 OpFlow.AuthorizedUser = data;
-                $('#current-user-name').html(data.Title + ' ' + data.FirstName);
+                $('#current-user-name').html(data.Title + ' ' + data.LastName);
             },
             error: function() {}
         });
