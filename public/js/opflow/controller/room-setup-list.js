@@ -36,9 +36,6 @@ define([
         $('#room-setups-list-target').on('click', '.select-room-setup-btn', function() {
             alert('Not Implemented');
         });
-        $('#create-room-setup-btn').on('click', function() {
-            alert('Not Implemented');
-        });
     };
 
     // Initialize the page.

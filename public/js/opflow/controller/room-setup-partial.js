@@ -164,6 +164,42 @@ define([
         return roomSetup;
     };
 
+    /**
+     * Update the labels around the table picture.
+     * @return void
+     */
+    var _refreshPatientPositionPlaceholders = function()
+    {
+        var roomSetup = _getRoomSetupModelFromCurrentUiState();
+        var itemsByStation = {
+            h2: [],
+            a2: [],
+            t2: [],
+            l2: [],
+            l3: [],
+            l1: [],
+            t1: [],
+            a1: [],
+            h1: [],
+            h3: []
+        };
+
+        for (var i = 0; i < roomSetup.SetupEquipment.length; i++) {
+            itemsByStation[roomSetup.SetupEquipment[i].EquipmentPosition.toLowerCase()].push(
+                roomSetup.SetupEquipment[i]
+            );
+        }
+
+        $.each(itemsByStation, function(stationName, equipmentItems) {
+            var selector = '.placeholder-' + stationName;
+            var itemNames = [];
+            for (var i = 0; i < equipmentItems.length; i++) {
+                itemNames.push(equipmentItems[i].ItemDescription);
+            }
+            $(selector).html(itemNames.join('<br>'));
+        });
+    };
+
     /*******************************************************************************************************************
      * PUBLIC MEMBERS
      ******************************************************************************************************************/
@@ -177,11 +213,16 @@ define([
          * @param roomSetupId
          * @param readOnly
          * @param successCallback
-         * @return {}
          */
         showRoomSetup: function(roomSetupId, readOnly, successCallback)
         {
             var compiledSetup = hbr.compile(setupTemplate);
+            if (roomSetupId == null) {
+                var context = {};
+                $('#setup-target').html(compiledSetup(context));
+                successCallback(context);
+                return;
+            }
 
             // Get room setup data
             rooms.getSetup(roomSetupId, function(roomSetupData) {
@@ -212,6 +253,8 @@ define([
 
                                 // Update the model with fetched data
                                 params = $.extend(true, {}, context);
+
+                                _refreshPatientPositionPlaceholders();
 
                                 successCallback(context);
                             });
@@ -252,40 +295,6 @@ define([
          */
         getRoomSetupModelFromCurrentUiState: _getRoomSetupModelFromCurrentUiState,
 
-        /**
-         * Update the labels around the table picture.
-         * @return void
-         */
-        refreshPatientPositionPlaceholders: function()
-        {
-            var roomSetup = _getRoomSetupModelFromCurrentUiState();
-            var itemsByStation = {
-                h2: [],
-                a2: [],
-                t2: [],
-                l2: [],
-                l3: [],
-                l1: [],
-                t1: [],
-                a1: [],
-                h1: [],
-                h3: []
-            };
-
-            for (var i = 0; i < roomSetup.SetupEquipment.length; i++) {
-                itemsByStation[roomSetup.SetupEquipment[i].EquipmentPosition.toLowerCase()].push(
-                    roomSetup.SetupEquipment[i]
-                );
-            }
-
-            $.each(itemsByStation, function(stationName, equipmentItems) {
-                var selector = '.placeholder-' + stationName;
-                var itemNames = [];
-                for (var i = 0; i < equipmentItems.length; i++) {
-                    itemNames.push(equipmentItems[i].ItemDescription);
-                }
-                $(selector).html(itemNames.join('<br>'));
-            });
-        }
+        refreshPatientPositionPlaceholders: _refreshPatientPositionPlaceholders
     };
 });

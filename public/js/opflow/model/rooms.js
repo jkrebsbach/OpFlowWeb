@@ -85,11 +85,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         updateSetup: function(roomSetupId, params, successCallback)
         {
-            opflowXhr.put(
-                '/api/room/roomSetup/' + roomSetupId,
-                params,
-                successCallback
-            );
+            if (roomSetupId == null) {
+                opflowXhr.post(
+                    '/api/room/roomSetup',
+                    params,
+                    successCallback
+                );
+            } else {
+                opflowXhr.put(
+                    '/api/room/roomSetup/' + roomSetupId,
+                    params,
+                    successCallback
+                );
+            }
         },
 
         /**

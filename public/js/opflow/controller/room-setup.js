@@ -15,7 +15,7 @@ define([
      ******************************************************************************************************************/
 
     // Declare and initialize a default value for roomSetupId.
-    var roomSetupId = 1;
+    var roomSetupId = null;
 
     /**
      * Initialize the page.
@@ -51,8 +51,6 @@ define([
      */
     var _updateRoomSetup = function(roomSetupModel)
     {
-        // TODO: Differentiate between UPDATES and CREATES.
-        // TODO: Make this work after getting a working example from Jeff.
         rooms.updateSetup(
             roomSetupId,
             roomSetupModel,
