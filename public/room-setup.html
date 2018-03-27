@@ -133,7 +133,6 @@
                             <a class="dropdown-item" href="/card.html">Card</a>
                             <a class="dropdown-item" href="/rooms.html">Room List</a>
                             <a class="dropdown-item" href="/surgery.html">Surgery</a>
-                            <a class="dropdown-item" href="/room-setup.html">Room Setup</a>
                             <a class="dropdown-item" href="/room-setup-list.html">Room Setup List</a>
                         </div>
                     </div>
@@ -253,9 +252,10 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
 <script id="create-equipment-setup-item" type="text/x-handlebars-template">
     <tr class="room-setup-equipment" data-item-id="{{ItemID}}" data-room-setup-equipment-id="{{RoomSetupEquipmentID}}">
-        <td>{{ItemDescription}}</td>
+        <td class="item-description">{{ItemDescription}}</td>
         <td>
             <select>
+                <option value=""> </option>
                 <option value="H3" {{#ifvalue EquipmentPosition value="H3"}}selected="selected"{{/ifvalue}}>H3</option>
                 <option value="H2" {{#ifvalue EquipmentPosition value="H2"}}selected="selected"{{/ifvalue}}>H2</option>
                 <option value="A2" {{#ifvalue EquipmentPosition value="A2"}}selected="selected"{{/ifvalue}}>A2</option>

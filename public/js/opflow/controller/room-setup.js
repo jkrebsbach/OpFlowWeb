@@ -114,7 +114,12 @@ define([
             $this.closest('table').find('tbody').append(template(context));
 
             // Update the labels around the room table.
-            roomSetupPartial.refreshPatientPositionPlaceholders();
+            window.setTimeout(function() {
+                    roomSetupPartial.refreshPatientPositionPlaceholders();
+                },
+                200
+            );
+
         });
 
         // Event handler for Add New Setup Item

@@ -1,12 +1,12 @@
 <div class="row">
-<div class="col-lg-6">
+<div class="col col-5 col-lg-5">
 <!-- START panel-->
 <div class="panel panel-default">
     <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Setup Equipment</div>
     <div class="panel-body">
         <!-- START table-responsive-->
         <div class="table-responsive">
-            <table class="table">
+            <table class="table" id="room-setup-equipment-table">
                 <thead>
                 <tr>
                     <th>Equipment</th>
@@ -97,7 +97,7 @@
                     <tr class="room-setup-item" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
                         <td>{{this.ItemCost}}</td>
-                        <td>{{this.ItemQuantity}}</td>
+                        <td class="setup-item-quantity">{{this.ItemQuantity}}</td>
                         <td>
                             <a class="remove-setup-item" href="#"><em class="icon-close {{#if readOnly}}hidden{{/if}}"></em></a>
                         </td>
@@ -133,7 +133,7 @@
 
 </div>  <!-- End Left Side -->
 
-<div class="col col-6 col-lg-6">  <!-- Begin Right Side -->
+<div class="col col-7 col-lg-7">  <!-- Begin Right Side -->
 
     <!-- START panel-->
     <div class="panel panel-default">

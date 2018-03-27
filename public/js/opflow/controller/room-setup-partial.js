@@ -113,7 +113,7 @@ define([
         // Build the data model to save from the current state of the UI.
 
         // Start with the initial state of the room setup when the page was loaded.
-        var roomSetup = params;
+        var roomSetup = $.extend(true, {}, params);
 
         // Reset the items that will be later re-built by examining the current state of the UI.
         roomSetup.StaffPositions = [];
@@ -138,7 +138,7 @@ define([
         });
 
         // Add Setup Equipment to the data model
-        $('.room-setup-equipment').each(function() {
+        $('#room-setup-equipment-table').find('.room-setup-equipment').each(function() {
             var $this = $(this);
             var setupEquipment = {
                 RoomSetupID: roomSetupId,
@@ -259,7 +259,6 @@ define([
         refreshPatientPositionPlaceholders: function()
         {
             var roomSetup = _getRoomSetupModelFromCurrentUiState();
-            var stationNames = ['h2', 'a2', 't2', 'l2', 'l3', 'l1', 't1', 'a1', 'h1', 'h3'];
             var itemsByStation = {
                 h2: [],
                 a2: [],
@@ -282,9 +281,6 @@ define([
             $.each(itemsByStation, function(stationName, equipmentItems) {
                 var selector = '.placeholder-' + stationName;
                 var itemNames = [];
-
-                console.log(selector);
-
                 for (var i = 0; i < equipmentItems.length; i++) {
                     itemNames.push(equipmentItems[i].ItemDescription);
                 }
