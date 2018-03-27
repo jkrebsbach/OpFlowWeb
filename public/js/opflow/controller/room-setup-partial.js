@@ -17,6 +17,51 @@ define([
     var roomSetupId = 1;
 
     /**
+     * This default object is replaced with the initial state of the room setup
+     * through an AJAX request on page load.  It is modified and sent back to the
+     * API when the user clicks the "Save Room Setup" button on the UI.
+     * @type {Object}
+     */
+    var params = {
+        RoomSetupID: roomSetupId,
+        RoomTypeID: 0,
+        PatientPositionID: 0,
+        RoomTypeDescription: "string",
+        OwnerUserID: 0,
+        SetupName: "string",
+        PatientPosition: "string",
+        PatientAccess: "string",
+        BedOrientation: 0,
+        Comments: "string",
+        StaffPositions: [
+            {
+                "RoomSetupID": 0,
+                "StaffRoleID": 0,
+                "StaffPosition": "string"
+            }
+        ],
+        SetupEquipment: [
+            {
+                "RoomSetupEquipmentID": 0,
+                "RoomSetupID": 0,
+                "ItemID": 0,
+                "ItemDescription": "string",
+                "EquipmentPosition": "string"
+            }
+        ],
+        SetupItems: [
+            {
+                RoomSetupItemID: 0,
+                RoomSetupID: 0,
+                ItemID: 0,
+                ItemDescription: "string",
+                ItemQuantity: 0,
+                ItemCost: 0
+            }
+        ]
+    };
+
+    /**
      * An array of Equipment objects injected into this object, that should be displayed on the UI in addition to the
      * Equipment objects fetched from the Room Setup entity.
      *
@@ -46,15 +91,78 @@ define([
         $('#bed-orientation-image').prop('src', imageUrl);
     };
 
-    var updatePatientPositionImage = function(patientPosition)
+    /**
+     * Updates the Patient Position image based on the current selection of the Patient Position dropdown.
+     * @param patientPosition
+     * @private
+     */
+    var _updatePatientPositionImage = function(patientPosition)
     {
         $('#patient-position-image').prop('src', OpFlow.ApiBaseUrl + '/api/image/patientPosition?patientPositionId=' + patientPosition);
     };
 
-    var registerEventHandlers = function()
+    /**
+     * Return a populated RoomSetup object based on both initial parameters and changes to the UI.
+     * @return {Object}
+     * @private
+     */
+    var _getRoomSetupModelFromCurrentUiState = function()
     {
+        // TODO: Validate that StaffPosition locations are unique for a Room Setup
 
-    }
+        // Build the data model to save from the current state of the UI.
+
+        // Start with the initial state of the room setup when the page was loaded.
+        var roomSetup = params;
+
+        // Reset the items that will be later re-built by examining the current state of the UI.
+        roomSetup.StaffPositions = [];
+        roomSetup.SetupEquipment = [];
+        roomSetup.SetupItems = [];
+
+        // Update the model with values from the current state of the UI
+        roomSetup.RoomTypeID = $('#room-type').val();
+        roomSetup.PatientPositionID = $('#patient-position').val();
+        roomSetup.PatientPosition = $('#patient-position:selected').text();
+        roomSetup.BedOrientation = $('#bed-orientation').val();
+
+        // Add Staff Positions to the data model
+        $('.room-setup-staff-position').each(function() {
+            var $this = $(this);
+            var staffPosition = {
+                RoomSetupID: roomSetupId,
+                StaffRoleID: $this.data('role-id'),
+                StaffPosition: $this.find('select').find(':selected').val()
+            };
+            roomSetup.StaffPositions.push(staffPosition);
+        });
+
+        // Add Setup Equipment to the data model
+        $('.room-setup-equipment').each(function() {
+            var $this = $(this);
+            var setupEquipment = {
+                RoomSetupID: roomSetupId,
+                ItemID: $this.data('item-id'),
+                ItemDescription: $this.find('.item-description').text(),
+                EquipmentPosition: $this.find('select').find(':selected').val(),
+                RoomSetupEquipmentID: $this.data('room-setup-equipment-id')
+            };
+            roomSetup.SetupEquipment.push(setupEquipment);
+        });
+
+        $('.room-setup-item').each(function() {
+            var $this = $(this);
+            var setupItem = {
+                RoomSetupID: roomSetupId,
+                ItemID: $this.data('item-id'),
+                ItemQuantity: $this.find('.setup-item-quantity').text(),                        // User-entered
+                RoomSetupItemID: null               // Pass the existing one if one exists.
+            };
+            roomSetup.SetupItems.push(setupItem);
+        });
+
+        return roomSetup;
+    };
 
     /*******************************************************************************************************************
      * PUBLIC MEMBERS
@@ -100,7 +208,10 @@ define([
 
                                 // Update UI based on fetched data
                                 _updateBedOrientationImage(context.BedOrientation);
-                                updatePatientPositionImage(context.PatientPositionID);
+                                _updatePatientPositionImage(context.PatientPositionID);
+
+                                // Update the model with fetched data
+                                params = $.extend(true, {}, context);
 
                                 successCallback(context);
                             });
@@ -115,7 +226,7 @@ define([
          * @param patientPosition
          * @return void
          */
-        updatePatientPositionImage: updatePatientPositionImage,
+        updatePatientPositionImage: _updatePatientPositionImage,
 
         /**
          * Expose the updateBedOrientationImage function to the public
@@ -132,6 +243,53 @@ define([
         injectAdditionalEquipmentItems: function(equipmentItems)
         {
             additionalEquipmentItems = equipmentItems;
+        },
+
+        /**
+         * Saves the current room setup based on the current state of the view and refreshes the page.
+         * @return {}
+         * @private
+         */
+        getRoomSetupModelFromCurrentUiState: _getRoomSetupModelFromCurrentUiState,
+
+        /**
+         * Update the labels around the table picture.
+         * @return void
+         */
+        refreshPatientPositionPlaceholders: function()
+        {
+            var roomSetup = _getRoomSetupModelFromCurrentUiState();
+            var stationNames = ['h2', 'a2', 't2', 'l2', 'l3', 'l1', 't1', 'a1', 'h1', 'h3'];
+            var itemsByStation = {
+                h2: [],
+                a2: [],
+                t2: [],
+                l2: [],
+                l3: [],
+                l1: [],
+                t1: [],
+                a1: [],
+                h1: [],
+                h3: []
+            };
+
+            for (var i = 0; i < roomSetup.SetupEquipment.length; i++) {
+                itemsByStation[roomSetup.SetupEquipment[i].EquipmentPosition.toLowerCase()].push(
+                    roomSetup.SetupEquipment[i]
+                );
+            }
+
+            $.each(itemsByStation, function(stationName, equipmentItems) {
+                var selector = '.placeholder-' + stationName;
+                var itemNames = [];
+
+                console.log(selector);
+
+                for (var i = 0; i < equipmentItems.length; i++) {
+                    itemNames.push(equipmentItems[i].ItemDescription);
+                }
+                $(selector).html(itemNames.join('<br>'));
+            });
         }
     };
 });

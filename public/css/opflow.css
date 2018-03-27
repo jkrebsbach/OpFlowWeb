@@ -388,11 +388,35 @@ thead.fixedHeader th {
     width: 40px;
 }
 
+#arm-leg-position-table-container {
+    margin: 50px;
+}
+
 #arm-leg-position-table {
     background-color: #AAAAAA;
     font-weight: bold;
+    border-collapse: collapse;
+    text-align: center;
 }
 
 #arm-leg-position-table td {
-    padding: 5px;
+    padding: 20px;
+}
+
+#arm-leg-position-table .placeholder {
+    border: 1px solid black;
+    background-color: white;
+    font-weight: lighter;
+    font-size: 10px;
+    color: black;
+}
+
+.placeholder.hide-top-border { border-top: hidden !important; }
+.placeholder.hide-right-border { border-right: hidden !important; }
+.placeholder.hide-bottom-border { border-bottom: hidden !important; }
+.placeholder.hide-left-border { border-left: hidden !important; }
+
+#arm-leg-position-image {
+    width: 182px;
+    margin: auto;
 }

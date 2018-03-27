@@ -18,58 +18,16 @@ define([
     var roomSetupId = 1;
 
     /**
-     * This default object is replaced with the initial state of the room setup
-     * through an AJAX request on page load.  It is modified and sent back to the
-     * API when the user clicks the "Save Room Setup" button on the UI.
-     * @type {Object}
-     */
-    var params = {
-        RoomSetupID: roomSetupId,
-        RoomTypeID: 0,
-        PatientPositionID: 0,
-        RoomTypeDescription: "string",
-        OwnerUserID: 0,
-        SetupName: "string",
-        PatientPosition: "string",
-        PatientAccess: "string",
-        BedOrientation: 0,
-        Comments: "string",
-        StaffPositions: [
-            {
-                "RoomSetupID": 0,
-                "StaffRoleID": 0,
-                "StaffPosition": "string"
-            }
-        ],
-        SetupEquipment: [
-            {
-                "RoomSetupEquipmentID": 0,
-                "RoomSetupID": 0,
-                "ItemID": 0,
-                "ItemDescription": "string",
-                "EquipmentPosition": "string"
-            }
-        ],
-        SetupItems: [
-            {
-                RoomSetupItemID: 0,
-                RoomSetupID: 0,
-                ItemID: 0,
-                ItemDescription: "string",
-                ItemQuantity: 0,
-                ItemCost: 0
-            }
-        ]
-    }
-
-    /**
      * Initialize the page.
      * @return void
      */
     var init = function() {
 
         // Get the roomSetupId from the URL Query String.
-        roomSetupId = getParameterByName('roomSetupId');
+        var roomSetupIdQueryParameterValue = getParameterByName('roomSetupId');
+        if (roomSetupIdQueryParameterValue != null) {
+            roomSetupId = roomSetupIdQueryParameterValue;
+        }
 
         // Asynchronously load and compile the handlebars templates for this page.
         var compiledHeader = hbr.compile(headerTemplate);
@@ -77,79 +35,12 @@ define([
         // Display the Room Setup Partial for the current roomSetupId.
         roomSetupPartial.showRoomSetup(roomSetupId, false, function(context) {
 
-            // There's probably a better way to do this.
-            params = $.extend(true, {}, context);
-
             // Insert the compiled app-header-template into the DOM.
             $('#content-app-heading').html(compiledHeader(context));
 
             // Register event handlers for manipulating Room Setup
             registerEventHandlers();
         });
-    };
-
-    /**
-     * Saves the current room setup based on the current state of the view and refreshes the page.
-     * @return {}
-     * @private
-     */
-    var _getRoomSetupModelFromCurrentUiState = function()
-    {
-
-        // TODO: Validate that StaffPosition locations are unique for a Room Setup
-
-        // Build the data model to save from the current state of the UI.
-
-        // Start with the initial state of the room setup when the page was loaded.
-        var roomSetup = params;
-
-        // Reset the items that will be later re-built by examining the current state of the UI.
-        roomSetup.StaffPositions = [];
-        roomSetup.SetupEquipment = [];
-        roomSetup.SetupItems = [];
-
-        // Update the model with values from the current state of the UI
-        roomSetup.RoomTypeID = $('#room-type').val();
-        roomSetup.PatientPositionID = $('#patient-position').val();
-        roomSetup.PatientPosition = $('#patient-position:selected').text();
-        roomSetup.BedOrientation = $('#bed-orientation').val();
-
-        // Add Staff Positions to the data model
-        $('.room-setup-staff-position').each(function() {
-            var $this = $(this);
-            var staffPosition = {
-                RoomSetupID: roomSetupId,
-                StaffRoleID: $this.data('role-id'),
-                StaffPosition: $this.find('select').find(':selected').val()
-            };
-            roomSetup.StaffPositions.push(staffPosition);
-        });
-
-        // Add Setup Equipment to the data model
-        $('.room-setup-equipment').each(function() {
-            var $this = $(this);
-            var setupEquipment = {
-                RoomSetupID: roomSetupId,
-                ItemID: $this.data('item-id'),
-                ItemDescription: $this.find('.item-description').text(),
-                EquipmentPosition: $this.find('select').find(':selected').val(),
-                RoomSetupEquipmentID: $this.data('room-setup-equipment-id')
-            };
-            roomSetup.SetupEquipment.push(setupEquipment);
-        });
-
-        $('.room-setup-item').each(function() {
-            var $this = $(this);
-            var setupItem = {
-                RoomSetupID: roomSetupId,
-                ItemID: $this.data('item-id'),
-                ItemQuantity: $this.find('.setup-item-quantity').text(),                        // User-entered
-                RoomSetupItemID: null               // Pass the existing one if one exists.
-            };
-            roomSetup.SetupItems.push(setupItem);
-        });
-
-        return roomSetup;
     };
 
     /**
@@ -196,7 +87,7 @@ define([
 
         // Event handler for Save Room Setup button
         $('#save-room-setup-btn').on('click', function(e) {
-            _updateRoomSetup(_getRoomSetupModelFromCurrentUiState());
+            _updateRoomSetup(roomSetupPartial.getRoomSetupModelFromCurrentUiState());
         });
 
         // Event handler for Remove Setup Equipment and Remove Setup Item buttons
@@ -221,6 +112,9 @@ define([
             var templateSource = $('#create-equipment-setup-item').html();
             var template = hbr.compile(templateSource);
             $this.closest('table').find('tbody').append(template(context));
+
+            // Update the labels around the room table.
+            roomSetupPartial.refreshPatientPositionPlaceholders();
         });
 
         // Event handler for Add New Setup Item
@@ -249,25 +143,6 @@ define([
         $contentAppHeading.on('change', '#arm-leg-position', function() {
             updateArmLegPositionImage();
         });
-    };
-
-    /**
-     * Updates the Bed Orientation Image based on the current selection of the Bed Orientation dropdown.
-     * @param degrees
-     * @private
-     */
-    var _updateBedOrientationImage = function(degrees) {
-        var imageUrl = '/img/bed_orientation/';
-        switch (parseInt(degrees)) {
-            case 45: imageUrl += '45.png'; break;
-            case 90: imageUrl += '90.png'; break;
-            case 180: imageUrl += '180.png'; break;
-            case 360:
-            default:
-                imageUrl += '360.png';
-        }
-
-        $('#bed-orientation-image').prop('src', imageUrl);
     };
 
     /**
