@@ -33,6 +33,8 @@ requirejs.config({
 // Start the main app logic.
 requirejs(['jquery', 'handlebars', 'bootstrap'], function($, hbr, bs) {
 
+    var loginPage = '/index.html';
+
     // Global initialization
     var init = function() {
 
@@ -81,6 +83,23 @@ requirejs(['jquery', 'handlebars', 'bootstrap'], function($, hbr, bs) {
             window.history.go(-1);
         });
 
+        $('#current-user-name').on('click', '#sign-out-button',
+            function (e) {
+                // Clear the access token from local storage
+                localStorage.access_token = null;
+
+                // Redirect to login page
+                window.location = loginPage;
+        });
+
+        // If we are on sign-on page, no further action needed
+        if (window.location.pathname.includes(loginPage))
+            return;
+
+        // If there is no authenticated user, return to sign on page
+        if (localStorage.access_token == null || localStorage.access_token == 'null')
+            window.location = loginPage;
+
         // Get the logged in user
         $.ajax({
             type: 'GET',
@@ -91,7 +110,11 @@ requirejs(['jquery', 'handlebars', 'bootstrap'], function($, hbr, bs) {
             },
             success: function(data) {
                 OpFlow.AuthorizedUser = data;
-                $('#current-user-name').html(data.Title + ' ' + data.LastName);
+
+                var authenticationToken = '<p>' + data.Title + ' ' + data.LastName +
+                    ' <a href="#" id="sign-out-button">[SignOut]</a>' + '</p>';
+
+                $('#current-user-name').append(authenticationToken);
             },
             error: function() {}
         });

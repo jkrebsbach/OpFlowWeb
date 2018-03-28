@@ -944,7 +944,7 @@
 // ----------------------------------- 
 
 
-(function(window, document, $, undefined){
+(function(window, document, $, undefined) {
 
   window.APP_COLORS = {
     'primary':                '#5d9cec',
