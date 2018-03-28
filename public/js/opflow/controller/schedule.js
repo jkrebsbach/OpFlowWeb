@@ -29,29 +29,9 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
             }
         });
 
-        $('#roomList').on('change', function() {
-            if(selectedDay == "sunday"){
-                $("#sunday").click()
-            }
-            if(selectedDay == "monday"){
-                $("#monday").click()
-            }
-            if(selectedDay == "tuesday"){
-                $("#tuesday").click()
-            }
-            if(selectedDay == "wednesday"){
-                $("#wednesday").click()
-            }
-            if(selectedDay == "thursday"){
-                $("#thursday").click()
-            }
-            if(selectedDay == "friday"){
-                $("#friday").click()
-            }
-            if(selectedDay == "saturday"){
-                $("#saturday").click()
-            }
-          })
+        $('#roomList').on('change', function () {
+            APIcall($('#roomList').val(), showDate);
+        });
 
         $('#userChecked').click(function(event) {   
             if(this.checked) {

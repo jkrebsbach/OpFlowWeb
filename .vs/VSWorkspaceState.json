@@ -2,16 +2,17 @@
   "ExpandedNodes": [
     "",
     "\\public",
+    "\\public\\app",
+    "\\public\\app\\js",
     "\\public\\js",
     "\\public\\js\\opflow",
     "\\public\\js\\opflow\\controller",
-    "\\public\\js\\opflow\\model",
-    "\\public\\js\\opflow\\view\\card-list",
-    "\\public\\vendor\\bootstrap\\dist",
-    "\\public\\vendor\\bootstrap\\dist\\js",
-    "\\public\\vendor\\handlebars",
-    "\\public\\vendor\\lodash"
+    "\\public\\js\\opflow\\view",
+    "\\public\\js\\opflow\\view\\communicator",
+    "\\public\\js\\opflow\\view\\dashboard",
+    "\\public\\js\\opflow\\view\\schedule",
+    "\\public\\js\\opflow\\view\\search"
   ],
-  "SelectedNode": "\\public\\js\\opflow\\controller\\dashboard.js",
+  "SelectedNode": "\\public\\js\\opflow\\controller\\search.js",
   "PreviewInSolutionExplorer": false
 }

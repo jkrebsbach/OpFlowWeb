@@ -126,7 +126,14 @@ define(['jquery',
                 var endDateParm = $('#endDate').val();
                 APIcall(null,$('#surgeonName').val(),null, startDateParm, endDateParm);
             }
-            
+        });
+
+        $('#clearButton').click(function() {
+            $('input').val('');
+            $('select').val('');
+
+            $('select').prop('disabled', false);
+            $('input').prop('disabled', false);
         });
 
         $('#surgeonName').focusin(function (){
