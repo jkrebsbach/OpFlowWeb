@@ -233,14 +233,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param updatedCounts
          * @param successCallback
          */
-        updateItemUsedQuantity: function (surgeryId, updatedCounts, successCallback) {
+        updateItemUsedQuantity: function (surgeryId, updatedItemCounts, updatedInstrumentCounts, successCallback) {
             opflowXhr.post(
                 '/api/surgery/updateCounts?' + $.param(
                     {
                         surgeryId: surgeryId
                     }),
                 {
-                    Counts: updatedCounts
+                    ItemCounts: updatedItemCounts,
+                    InstrumentCounts: updatedInstrumentCounts
                 },
                 successCallback
             );

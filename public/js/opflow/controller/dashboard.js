@@ -188,30 +188,40 @@ define([
      * @param itemId
      */
     var updateSurgeryItemUseCounts = function () {
-        var itemCountRows = $('tr.item-usage-count');
-        var updatedCounts = new Array();
+        var updatedItemCounts = new Array();
+        var updatedInstrumentCounts = new Array();
 
-        $.each(itemCountRows,
-            function (index, itemCountRowElement) {
-                var itemCountRow = $(itemCountRowElement);
+        $.each($('#tray-tab-content div.tab-pane'),
+            function (typeIndex, itemTypeElement) {
+                var currentType = $(itemTypeElement);
+                var itemType = currentType.data('type');
 
-                itemCount = {
-                    ItemID: itemCountRow.data('item-id'),
-                    Pass1: itemCountRow.find('[data-count-index="1"]').is(':checked'),
-                    Pass2: itemCountRow.find('[data-count-index="2"]').is(':checked'),
-                    Pass3: itemCountRow.find('[data-count-index="3"]').is(':checked'),
-                    Usage: itemCountRow.find('input.slider').val()
-                };
+                $.each(currentType.find('tr.item-usage-count'),
+                    function (index, itemCountRowElement) {
+                        var itemCountRow = $(itemCountRowElement);
 
-                var customUsage = itemCountRow.find('input.custom-item-usage').val();
-                if (customUsage != '') {
-                    itemCount.Usage = customUsage;
-                }
+                        itemCount = {
+                            ItemID: itemCountRow.data('item-id'),
+                            Pass1: itemCountRow.find('[data-count-index="1"]').is(':checked'),
+                            Pass2: itemCountRow.find('[data-count-index="2"]').is(':checked'),
+                            Pass3: itemCountRow.find('[data-count-index="3"]').is(':checked'),
+                            Usage: itemCountRow.find('input.slider').val()
+                        };
 
-                updatedCounts.push(itemCount);
+                        var customUsage = itemCountRow.find('input.custom-item-usage').val();
+                        if (customUsage != '') {
+                            itemCount.Usage = customUsage;
+                        }
+
+                        if (itemType == 'tray')
+                            updatedInstrumentCounts.push(itemCount);
+                        else
+                            updatedItemCounts.push(itemCount);
+                    });
+
             });
 
-        surgery.updateItemUsedQuantity(surgeryId, updatedCounts, function (data) {
+        surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, function (data) {
             window.location.reload();
         });
     };
