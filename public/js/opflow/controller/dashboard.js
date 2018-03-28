@@ -97,7 +97,7 @@ define([
         });
 
         // Event handler for Select Flow button
-        $('#flow-header-overview').on('click', 'button.flow-step', function (e) {
+        $('#content-app-heading').on('click', 'button.flow-step', function (e) {
             loadStepToDashboard($(this).data('step-id'));
         });
 
