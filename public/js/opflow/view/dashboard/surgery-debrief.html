@@ -36,20 +36,21 @@
             
             <div class="border-div category-phases">
                 {{#each this.Categories}}
-                        <div class="row">
-                            <div class="col col-6 col-lg-6">Category: {{this.CategoryName}}</div>
-                            <div class="col col-3 col-lg-3">Step</div>
-                            <div class="col col-3 col-lg-3">
-                                Role
-                                <div style="float: right">
-                                    <span class="icon create-phrase">
-                                        <em class="icon-plus"></em>
-                                    </span>
-                                </div>
-                            </div>
+                <div class="row">
+                    <div class="col col-6 col-lg-6">Category: {{this.CategoryName}}</div>
+                    <div class="col col-2 col-lg-2">Comments</div>
+                    <div class="col col-2 col-lg-2">Step</div>
+                    <div class="col col-2 col-lg-2">
+                        Role
+                        <div style="float: right">
+                            <span class="icon debrief-append-button" data-type="phrase" data-section="{{this.CategoryName}}">
+                                <em class="icon-plus"></em>
+                            </span>
                         </div>
+                    </div>
+                </div>
                     {{#each this.FlowPhrases}}
-                    <div class="row">
+                    <div class="row category-phrase" data-smart-phrase="{{this.SmartPhraseID}}">
                         <div class="col col-6 col-lg-6">
                             <div>
                                 <label class="switch switch-sm">
@@ -62,21 +63,21 @@
                                 </label>
                                 {{this.Phrase}}
                             </div>
-                            <div style="float: right;">
-                                Comments: <input type="text"/>
-                            </div>
                         </div>
-                        <div class="col col-3 col-lg-3">
-                            <select data-initial-value="{{this.FlowStepID}}">
-                                <option>Please select...</option>
+                        <div class="col col-2 col-lg-2">
+                            <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <select class="form-control flow-step-select" data-initial-value="{{this.FlowStepID}}">
+                                <option value="">Please select...</option>
                                 {{#each ../../FlowSteps}}
                                 <option value="{{this.StepID}}">{{this.StepDescription}}</option>
                                 {{/each}}
                             </select>
                         </div>
-                        <div class="col col-3 col-lg-3">
-                            <select data-initial-value="{{this.RoleID}}">
-                                <option>Please select...</option>
+                        <div class="col col-2 col-lg-2">
+                            <select class="form-control flow-role-select" data-initial-value="{{this.RoleID}}">
+                                <option value="">Please select...</option>
                                 {{#each ../../Roles}}
                                 <option value="{{this.RoleID}}">{{this.RoleName}}</option>
                                 {{/each}}
@@ -113,12 +114,12 @@
             <div>
                 Case Notes:
             </div>
-                <textarea  class="border-div debrief-summary-zone" style="width: 100%;">{{this.Surgery.CaseNotes}}</textarea>
+                <textarea  class="border-div debrief-text-zone" style="width: 100%;">{{this.Surgery.CaseNotes}}</textarea>
             <div>
                 Action Items:
                 <div style="float: right">
                     <div style="float: right">
-                        <span class="icon create-action-item">
+                        <span class="icon create-action-item" data-type="action">
                             <em class="icon-plus"></em>
                         </span>
                     </div>
@@ -130,15 +131,12 @@
                     {{Feedback}}
                 </div>
                 {{/each}}
-                <div>
-                    Review usage to update card items
-                </div>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col col-12 col-lg-12 p-lg">
-            <button class="btn btn-success">Update Flow</button>
+            <button class="btn btn-success surgery-debrief-update">Update Flow</button>
         </div>
     </div>
 </div>

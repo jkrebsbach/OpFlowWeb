@@ -9,7 +9,7 @@
     overflow: auto;
 }
 
-.small-table .bounding-cell {
+.small-table .bounding-cell, .debrief-text-zone {
     height: 100px;
     max-height: 100px;
     overflow: auto;
@@ -41,7 +41,7 @@
 .header-counter {
     padding-top: 10px;
 }
-.header-counter span.icon {
+.header-counter span.icon, .surgery-debrief-element span.icon {
     vertical-align: middle;
     cursor: pointer;
 }

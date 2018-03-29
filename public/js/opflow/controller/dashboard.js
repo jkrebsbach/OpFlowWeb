@@ -109,9 +109,24 @@ define([
             showSelectSurgeryCountsModal();
         });
 
-        // Event handler for Counts modal dialog button
+        // Event handler for Debrief modal dialog button
         $('#content-app-heading').on('click', '#surgery-debrief-modal-link', function (e) {
             showSurgeryDebriefModal();
+        });
+
+        // Event handler for update debrief configuration button
+        $('.surgery-debrief-element').on('click', 'button.surgery-debrief-update', function (e) {
+            updateSurgeryDebrief();
+        });
+
+        // Event handler for add item to debrief configuration modal dialog button
+        $('.surgery-debrief-element').on('click', 'span.icon', function (e) {
+            showDebriefInsertModal($(this));
+        });
+
+        // Event handler for add item to debrief configuration button
+        $('#debrief-insert-modal').on('click', 'button.debrief-insert-button', function (e) {
+            insertDebriefItem($(this));
         });
 
         // Event handler for Next Step button
@@ -623,7 +638,7 @@ define([
     var showSurgeryDebriefModal = function () {
         $('#surgery-debrief-modal').modal('show');
 
-        dashboard.getDebriefPhrases(surgery.FlowID,
+        dashboard.getDebriefPhrases(surgery.FlowID, surgery.SurgeryID,
             function(data) {
                 var context = data;
 
@@ -650,7 +665,99 @@ define([
             });
     };
 
-    
+    /**
+     * Commit changes to surgery debrief properties
+     */
+    var updateSurgeryDebrief = function () {
+        var revisedPhrases = new Array();
+
+        // make sure all active phrases have step & role assigned
+        $.each($('div.category-phrase'), function(index, flowPhraseElement) {
+            var flowPhrase = $(flowPhraseElement);
+            var phraseActive = flowPhrase.find('input').is(':checked');
+            var stepId = flowPhrase.find('select.flow-step-select').val();
+            var roleId = flowPhrase.find('select.flow-role-select').val();
+            var comments = flowPhrase.find('input.flow-surgery-comments').val();
+
+            if (phraseActive) {
+
+                if (stepId === '' || roleId === '') {
+                    alert('Must provide step & role for all active phrases');
+                    revisedPhrases = null;
+                    return false;
+                }
+            }
+            revisedPhrases.push({
+                SmartPhraseID: flowPhrase.data('smart-phrase'),
+                PhraseActive: phraseActive,
+                FlowStepID: stepId,
+                RoleID: roleId,
+                PhraseComment: comments
+            });
+        });
+
+        if (revisedPhrases == null)
+            return;
+
+        dashboard.updateDebrief(surgery.FlowID, surgeryId, revisedPhrases, function (data) {
+            $('#surgery-debrief-modal').modal('hide');
+        });
+    }
+
+    /*
+     * Allow user to provider context for item being added
+     */
+    var showDebriefInsertModal = function(actionElement) {
+        $('#debrief-insert-modal').modal('hide');
+        $('#surgery-debrief-modal').modal('hide');
+
+        $('#debrief-insert-modal').modal('show');
+
+        var type = actionElement.data('type');
+        var section = actionElement.data('section');
+
+        var insertAction = 'Add action item for surgery';
+        if (actionElement.data('type') === 'phrase') {
+            insertAction = 'New smart phrase for category: ' + actionElement.data('section');
+        }
+
+        // preserve data to retrieve later
+        $('.debrief-insert-button').data('type', type)
+            .data('section', section);
+
+        $('#debrief-insert-action').text(insertAction);
+    };
+
+    /**
+     * Add item to debrief configuration for flow
+     */
+    var insertDebriefItem = function(actionButton) {
+        var itemText = $('.debrief-item-title').val();
+
+        if (itemText == '') {
+            alert('Please provide a description');
+            return;
+        }
+
+        var type = actionButton.data('type');
+        var section = actionButton.data('section');
+
+        if (type === 'phrase') {
+            // insert new smart phrase
+            dashboard.newSmartPhrase(section, itemText, function(data) {
+                // refresh surgery debrief modal with new information
+                showSurgeryDebriefModal();
+            });
+        } else {
+            // add action item to surgery
+            dashboard.newActionItem(surgeryId, itemText, function(data) {
+                // refresh surgery debrief modal with new information
+                showSurgeryDebriefModal();
+            });
+        }
+
+        
+    }
 
     /**
      * Displays the New Item For Surgery Use modal
