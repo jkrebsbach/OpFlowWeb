@@ -54,6 +54,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
+         * Load data necessary for debrief workflow
+         */
+        getDebriefPhrases: function (flowId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/debriefScreen',
+                {
+                    flowId: flowId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Advance to next step
          */
         startSurgery: function (surgeryId, successCallback) {

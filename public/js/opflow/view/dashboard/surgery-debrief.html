@@ -16,108 +16,71 @@
                     Category: Position
                 </h3>
                 <div>
-                    Positions: <select><option>Supine REX</option></select>
+                    Room Setup: 
+                    <select class="flow-room-setup">
+                        {{#each this.RoomSetups}}
+                        <option value="{{this.RoomSetupID}}">{{this.SetupName}}</option>
+                        {{/each}}
+                    </select>
                 </div>
                 <div class="border-div">
-                    Body Supine: Safety Strap Left Arm Extended
+                    {{this.SelectedRoomSetup.PositionName}} {{this.SelectedRoomSetup.PositionDescription}}
                 </div>
                 <div>
                     Position Notes:
                 </div>
                 <div class="border-div">
-                    Don't do xyz
+                    {{this.Surgery.PositionNotes}} Don't do XYZ
                 </div>
             </div>
             
             <div class="border-div category-phases">
+                {{#each this.Categories}}
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>Category: Prep</th>
+                            <th>Category: {{this.CategoryName}}</th>
                             <th>Step</th>
                             <th>Role</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>
-                                
-                                <label class="switch switch-sm">
-                                    <input checked="" type="checkbox">
-                                    <span></span>
-                                </label>
-                                ChloraPrep Nipples to Kneed
-                            </td>
-                            <td>
-                                <select><option>Turnover</option></select>
-                            </td>
-                            <td><select><option>Circulator</option></select></td>
-                        </tr>
-                        <tr>
-                            <td>ChloraPrep front and back to earlobe</td>
-                            <td>Turnover</td>
-                            <td>Circulator</td>
-                        </tr>
+                    {{#each this.FlowPhrases}}
+                    <tr>
+                        <td>
+
+                            <label class="switch switch-sm">
+                                <input 
+                                    {{#if this.PhraseActive}}
+                                    checked=""
+                                    {{/if}}
+                                    type="checkbox">
+                                <span></span>
+                            </label>
+                            {{this.Phrase}}
+                        </td>
+                        <td>
+                            <select>
+                                <option>Please select...</option>
+                                {{#each ../../FlowSteps}}
+                                <option {{this.StepID}}>{{this.StepDescription}}</option>
+                                {{/each}}
+                            </select>
+                        </td>
+                        <td>
+                            <select>
+                                <option>Please select...</option>
+                                {{#each ../../Roles}}
+                                <option value="{{this.RoleID}}">{{this.RoleName}}</option>
+                                {{/each}}
+                            </select>
+                        </td>
+                    </tr>
+                        {{/each}}
                     </tbody>
                 </table>
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Category: Drape</th>
-                            <th>Step</th>
-                            <th>Role</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Thyroid Tape</td>
-                            <td>Turnover</td>
-                            <td>Circulator</td>
-                        </tr>
-                        <tr>
-                            <td>Towels x 5</td>
-                            <td>Turnover</td>
-                            <td>Circulator</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Category: Foley</th>
-                            <th>Step</th>
-                            <th>Role</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Insert foley during prep</td>
-                            <td>Prep</td>
-                            <td>Circulator</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Category: Nursing</th>
-                            <th>Step</th>
-                            <th>Role</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>To get bed call #33 to Charge Nurse</td>
-                            <td>Close</td>
-                            <td>Circulator</td>
-                        </tr>
-                        <tr>
-                            <td>CICSU bed - PACU on CICSU bed</td>
-                            <td>Close</td>
-                            <td>Circulator</td>
-                        </tr>
-                    </tbody>
-                </table>
+                {{/each}}
+
             </div>
             <div class="surgeon-notes">
                 <div>Surgeon Notes</div>

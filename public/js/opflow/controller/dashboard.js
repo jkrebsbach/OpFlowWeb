@@ -620,9 +620,22 @@ define([
     var showSurgeryDebriefModal = function () {
         $('#surgery-debrief-modal').modal('show');
 
-        var context = { Surgery: surgery };
-        var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
-        $('.surgery-debrief-element').html(debriefTemplate(context));
+        dashboard.getDebriefPhrases(surgery.FlowID,
+            function(data) {
+                var context = data;
+
+                context.SelectedRoomSetup =
+                    _.find(data.RoomSetups, { RoomSetupID: surgery.RoomSetupID });
+                context.FlowSteps = flowSteps;
+                context.Roles = window.APP_ROLES_NAMES;
+
+                context.Surgery = surgery;
+
+                var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
+                $('.surgery-debrief-element').html(debriefTemplate(context));
+
+                $('select.flow-room-setup').val(surgery.RoomSetupID);
+            });
     };
 
     /**

@@ -976,18 +976,18 @@
     /**
      * Map roles to enum values
      */
-    window.APP_ROLES_NAMES = [{
-        SURGEON: 1,
-        CIRCULATOR: 2,
-        SCRUB_TECH: 3,
-        CRNA: 4,
-        PA: 5,
-        FRONT_DESK: 7,
-        SCHEDULER: 8,
-        ADMINISTRATION: 9,
-        REPRESENTATIVE: 10,
-        ANESTHESIOLOGIST: 11
-    }];
+    window.APP_ROLES_NAMES = [
+        { RoleId:1, RoleName: "Surgeon" },
+        { RoleId:2, RoleName: "Circulator" },
+        { RoleId: 3, RoleName: "Scrub Tech" },
+        { RoleId: 4, RoleName: "CRNA" },
+        { RoleId: 5, RoleName: "PA" },
+        { RoleId: 7, RoleName: "Front Desk" },
+        { RoleId: 8, RoleName: "Scheduler" },
+        { RoleId: 9, RoleName: "Administration" },
+        { RoleId: 10, RoleName: "Representative" },
+        { RoleId: 11, RoleName: "Anesthesiologist" }
+    ];
 
 
     /**

@@ -11,6 +11,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             FlowID: null,
             RoomID: null,
             RoomSetupID: null,
+            PatientPositionID: null,
             BundleID: null,
             ProcedureID: null,
             SpecialtyID: null,
@@ -41,6 +42,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.FlowID = source.FlowID;
             this.RoomID = source.RoomID;
             this.RoomSetupID = source.RoomSetupID;
+            this.PatientPositionID = source.PatientPositionID;
             this.BundleID = source.BundleID;
             this.ProcedureID = source.ProcedureID;
             this.SpecialtyID = source.SpecialtyID;
