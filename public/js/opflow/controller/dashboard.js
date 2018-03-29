@@ -57,6 +57,7 @@ define([
     var flowSteps = null;
     var curStep = null;
     var surgeryItemCounts = null;
+    var surgeryCommunication = null;
 
     /**
      * Initialize the page.
@@ -362,6 +363,8 @@ define([
     var loadChatPanels = function() {
         communicator.findSurgeryMessages(surgeryId,
             function (data) {
+                surgeryCommunication = data;
+
                 var surgeryChatTemplate = hbr.compile($('#surgery-chat-template').html());
                 var chatPanel = $('#surgery-chat-panel');
                 chatPanel.html(surgeryChatTemplate(data))
@@ -630,13 +633,24 @@ define([
                 context.Roles = window.APP_ROLES_NAMES;
 
                 context.Surgery = surgery;
+                context.Messaging = surgeryCommunication;
 
                 var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
                 $('.surgery-debrief-element').html(debriefTemplate(context));
 
                 $('select.flow-room-setup').val(surgery.RoomSetupID);
+
+                // wire up select boxes to their appropriate initial values
+                $.each($('div.category-phases select'), function(index, element) {
+                    var select = $(element);
+                    var initialValue = select.data('initial-value');
+                    if (initialValue != '')
+                        select.val(initialValue);
+                });
             });
     };
+
+    
 
     /**
      * Displays the New Item For Surgery Use modal

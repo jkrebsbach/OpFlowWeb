@@ -2,10 +2,10 @@
     <div class="row">
         <div class="col col-12 col-lg-12 p-lg">
             <h3 class="text-center">
-                Card Name: Carotid
+                Card Name: {{this.Surgery.CardDescription}}
             </h3>
             <h3 class="text-center">
-                Flow Name: Carotid Prone-HV
+                Flow Name: {{this.Surgery.FlowDescription}}
             </h3>
         </div>
     </div>
@@ -36,19 +36,21 @@
             
             <div class="border-div category-phases">
                 {{#each this.Categories}}
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Category: {{this.CategoryName}}</th>
-                            <th>Step</th>
-                            <th>Role</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                        <div class="row">
+                            <div class="col col-6 col-lg-6">Category: {{this.CategoryName}}</div>
+                            <div class="col col-3 col-lg-3">Step</div>
+                            <div class="col col-3 col-lg-3">
+                                Role
+                                <div style="float: right">
+                                    <span class="icon create-phrase">
+                                        <em class="icon-plus"></em>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
                     {{#each this.FlowPhrases}}
-                    <tr>
-                        <td>
-
+                    <div class="row">
+                        <div class="col col-6 col-lg-6">
                             <label class="switch switch-sm">
                                 <input 
                                     {{#if this.PhraseActive}}
@@ -58,27 +60,25 @@
                                 <span></span>
                             </label>
                             {{this.Phrase}}
-                        </td>
-                        <td>
-                            <select>
+                        </div>
+                        <div class="col col-3 col-lg-3">
+                            <select data-initial-value="{{this.FlowStepID}}">
                                 <option>Please select...</option>
                                 {{#each ../../FlowSteps}}
-                                <option {{this.StepID}}>{{this.StepDescription}}</option>
+                                <option value="{{this.StepID}}">{{this.StepDescription}}</option>
                                 {{/each}}
                             </select>
-                        </td>
-                        <td>
-                            <select>
+                        </div>
+                        <div class="col col-3 col-lg-3">
+                            <select data-initial-value="{{this.RoleID}}">
                                 <option>Please select...</option>
                                 {{#each ../../Roles}}
                                 <option value="{{this.RoleID}}">{{this.RoleName}}</option>
                                 {{/each}}
                             </select>
-                        </td>
-                    </tr>
+                        </div>
+                    </div>
                         {{/each}}
-                    </tbody>
-                </table>
                 {{/each}}
 
             </div>
@@ -91,25 +91,43 @@
 
         </div>
         <div class="col col-3 col-lg-3 p-lg">
-            <div class="border-div">
-                Last Case: Messaging
-                <br />
-                YP - Push back 15 I am still in surgery
-                <br />
-                YP - On my way
+            <div class="border-div debrief-summary-zone">
+                <div>
+                    Last Case: Messaging
+                </div>
+                {{#each Messaging}}
+                <div>
+                    <span class="fa-stack fa-1x">
+                        <i class="fa fa-comment-o fa-stack-2x"></i>
+                        <span class="fa fa-stack-1x">{{UserName}}</span>
+                    </span>
+                    <span style="text-align: center">{{Message}}</span>
+                </div>
+                {{/each}}
             </div>
-            <div class="border-div">
+            <div class="border-div debrief-summary-zone">
                 Case Notes:
                 <br />
                 <br />
                 <br />
             </div>
-            <div class="border-div">
-                Action Items:
-                <br />
-                Add new phrases for this case
-                <br />
-                Review usage to update card items
+            <div class="border-div debrief-summary-zone">
+                <div>
+                    Action Items:
+                    <div style="float: right">
+                        <div style="float: right">
+                            <span class="icon create-action-item">
+                                <em class="icon-plus"></em>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    Add new phrases for this case
+                </div>
+                <div>
+                    Review usage to update card items
+                </div>
             </div>
         </div>
     </div>

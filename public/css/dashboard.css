@@ -3,7 +3,7 @@
     overflow: auto;
 }
 
-.large-table .bounding-cell {
+.large-table .bounding-cell, .debrief-summary-zone {
     height: 200px;
     max-height: 200px;
     overflow: auto;
@@ -65,6 +65,7 @@
     width: 100%;
     border: 1px solid #000;
 }
+
 
 .flow-step-instructions {
     
