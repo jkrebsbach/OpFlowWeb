@@ -51,15 +51,20 @@
                     {{#each this.FlowPhrases}}
                     <div class="row">
                         <div class="col col-6 col-lg-6">
-                            <label class="switch switch-sm">
-                                <input 
-                                    {{#if this.PhraseActive}}
-                                    checked=""
-                                    {{/if}}
-                                    type="checkbox">
-                                <span></span>
-                            </label>
-                            {{this.Phrase}}
+                            <div>
+                                <label class="switch switch-sm">
+                                    <input
+                                        {{#if this.PhraseActive}}
+                                        checked=""
+                                        {{/if}}
+                                        type="checkbox">
+                                    <span></span>
+                                </label>
+                                {{this.Phrase}}
+                            </div>
+                            <div style="float: right;">
+                                Comments: <input type="text"/>
+                            </div>
                         </div>
                         <div class="col col-3 col-lg-3">
                             <select data-initial-value="{{this.FlowStepID}}">
@@ -91,10 +96,10 @@
 
         </div>
         <div class="col col-3 col-lg-3 p-lg">
+            <div>
+                Last Case: Messaging
+            </div>
             <div class="border-div debrief-summary-zone">
-                <div>
-                    Last Case: Messaging
-                </div>
                 {{#each Messaging}}
                 <div>
                     <span class="fa-stack fa-1x">
@@ -105,26 +110,26 @@
                 </div>
                 {{/each}}
             </div>
-            <div class="border-div debrief-summary-zone">
+            <div>
                 Case Notes:
-                <br />
-                <br />
-                <br />
             </div>
-            <div class="border-div debrief-summary-zone">
-                <div>
-                    Action Items:
+                <textarea  class="border-div debrief-summary-zone" style="width: 100%;">{{this.Surgery.CaseNotes}}</textarea>
+            <div>
+                Action Items:
+                <div style="float: right">
                     <div style="float: right">
-                        <div style="float: right">
-                            <span class="icon create-action-item">
-                                <em class="icon-plus"></em>
-                            </span>
-                        </div>
+                        <span class="icon create-action-item">
+                            <em class="icon-plus"></em>
+                        </span>
                     </div>
                 </div>
+            </div>
+            <div class="border-div debrief-summary-zone">
+                {{#each this.FlowFeedback}}
                 <div>
-                    Add new phrases for this case
+                    {{Feedback}}
                 </div>
+                {{/each}}
                 <div>
                     Review usage to update card items
                 </div>
