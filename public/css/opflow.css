@@ -403,6 +403,10 @@ thead.fixedHeader th {
     padding: 20px;
 }
 
+.border-div {
+    border: 1px solid black;
+}
+
 #arm-leg-position-table .placeholder {
     border: 1px solid black;
     background-color: white;

@@ -10,6 +10,7 @@ define([
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/dashboard/use-counts.html',
     'text!opflow/view/dashboard/card-items.html',
+    'text!opflow/view/dashboard/surgery-debrief.html',
     'opflow/model/bundles',
     'opflow/model/cards',
     'opflow/model/communicator',
@@ -31,6 +32,7 @@ define([
     headerTemplate,
     cardItemUseCountTemplate,
     cardItemCountTemplate,
+    surgeryDebriefTemplate,
     bundles,
     cards,
     communicator,
@@ -104,6 +106,11 @@ define([
         // Event handler for Counts modal dialog button
         $('#content-app-heading').on('click', '#select-counts-modal-link', function (e) {
             showSelectSurgeryCountsModal();
+        });
+
+        // Event handler for Counts modal dialog button
+        $('#content-app-heading').on('click', '#surgery-debrief-modal-link', function (e) {
+            showSurgeryDebriefModal();
         });
 
         // Event handler for Next Step button
@@ -605,6 +612,17 @@ define([
         $('#select-counts-modal').modal('show');
 
         initSliders();
+    };
+
+    /**
+     * Displays the Select Surgery Counts modal
+     */
+    var showSurgeryDebriefModal = function () {
+        $('#surgery-debrief-modal').modal('show');
+
+        var context = { Surgery: surgery };
+        var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
+        $('.surgery-debrief-element').html(debriefTemplate(context));
     };
 
     /**
