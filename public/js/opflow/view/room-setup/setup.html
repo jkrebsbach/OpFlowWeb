@@ -2,9 +2,8 @@
 <div class="col col-5 col-lg-5">
 
 
-{{#if notReadOnly }}
 <!-- START panel-->
-<div class="panel panel-default">
+<div class="panel panel-default {{#if readOnly}}hidden{{/if}}">
     <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Setup Equipment</div>
     <div class="panel-body">
         <!-- START table-responsive-->
@@ -77,12 +76,10 @@
     </div>
 </div>
 <!-- END panel-->
-{{/if}}
 
 
-{{#if notReadOnly}}
 <!-- START panel-->
-<div class="panel panel-default" id="setup-items-panel">
+<div class="panel panel-default {{#if readOnly}}hidden{{/if}}" id="setup-items-panel">
     <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Setup Items</div>
     <div class="panel-body">
         <!-- START table-responsive-->
@@ -132,7 +129,6 @@
     </div>
 </div>
 <!-- END panel-->
-{{/if}}
 
 
 </div>  <!-- End Left Side -->
@@ -140,9 +136,8 @@
 <div class="col col-7 col-lg-7">  <!-- Begin Right Side -->
 
 
-    {{#if notReadOnly}}
     <!-- START panel-->
-    <div class="panel panel-default">
+    <div class="panel panel-default {{#if readOnly}}hidden{{/if}}">
         <div class="panel-body">
             <div class="table-responsive">
                 <table class="table">
@@ -178,7 +173,6 @@
         </div>
     </div>
     <!-- End Panel -->
-    {{/if}}
 
     <!-- START panel-->
     <div class="panel panel-default">

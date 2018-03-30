@@ -185,9 +185,11 @@ define([
         };
 
         for (var i = 0; i < roomSetup.SetupEquipment.length; i++) {
-            itemsByStation[roomSetup.SetupEquipment[i].EquipmentPosition.toLowerCase()].push(
-                roomSetup.SetupEquipment[i]
-            );
+            if (roomSetup.SetupEquipment[i].EquipmentPosition != '') {
+                itemsByStation[roomSetup.SetupEquipment[i].EquipmentPosition.toLowerCase()].push(
+                    roomSetup.SetupEquipment[i]
+                );
+            }
         }
 
         $.each(itemsByStation, function(stationName, equipmentItems) {
