@@ -248,7 +248,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
     <tr class="room-setup-equipment" data-item-id="{{ItemID}}" data-room-setup-equipment-id="{{RoomSetupEquipmentID}}">
         <td class="item-description">{{ItemDescription}}</td>
         <td>
-            <select>
+            <select class="setup-equipment-position">
                 <option value=""> </option>
                 <option value="H3" {{#ifvalue EquipmentPosition value="H3"}}selected="selected"{{/ifvalue}}>H3</option>
                 <option value="H2" {{#ifvalue EquipmentPosition value="H2"}}selected="selected"{{/ifvalue}}>H2</option>

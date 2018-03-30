@@ -103,6 +103,10 @@ define([
             $('#edit-name-modal').modal('show');
         });
 
+        $setupTarget.on('change', '.setup-equipment-position', function() {
+            roomSetupPartial.refreshPatientPositionPlaceholders();
+        });
+
         // Event handler for Save Room Setup button
         $('#save-room-setup-btn').on('click', function(e) {
             _updateRoomSetup(roomSetupPartial.getRoomSetupModelFromCurrentUiState());
