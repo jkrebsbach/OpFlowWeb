@@ -16,15 +16,10 @@
                     Category: Position
                 </h3>
                 <div>
-                    Room Setup: 
-                    <select class="flow-room-setup">
-                        {{#each this.RoomSetups}}
-                        <option value="{{this.RoomSetupID}}">{{this.SetupName}}</option>
-                        {{/each}}
-                    </select>
+                    Room Setup: {{this.Surgery.RoomSetupDescription}}
                 </div>
                 <div class="border-div">
-                    {{this.SelectedRoomSetup.PositionName}} {{this.SelectedRoomSetup.PositionDescription}}
+                    {{this.Surgery.PatientPosition}}
                 </div>
                 <div>
                     Position Notes:
@@ -68,20 +63,10 @@
                             <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
                         </div>
                         <div class="col col-2 col-lg-2">
-                            <select class="form-control flow-step-select" data-initial-value="{{this.FlowStepID}}">
-                                <option value="">Please select...</option>
-                                {{#each ../../FlowSteps}}
-                                <option value="{{this.StepID}}">{{this.StepDescription}}</option>
-                                {{/each}}
-                            </select>
+                            <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
                         </div>
                         <div class="col col-2 col-lg-2">
-                            <select class="form-control flow-role-select" data-initial-value="{{this.RoleID}}">
-                                <option value="">Please select...</option>
-                                {{#each ../../Roles}}
-                                <option value="{{this.RoleID}}">{{this.RoleName}}</option>
-                                {{/each}}
-                            </select>
+                            <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
                         </div>
                     </div>
                         {{/each}}
@@ -89,9 +74,38 @@
 
             </div>
             <div class="surgeon-notes">
-                <div>Surgeon Notes</div>
-                <div class="border-div">
-                    Don't do xyz
+                <div>
+                    Surgeon Notes
+                    <div style="float: right">
+                        <span class="icon debrief-append-button" data-type="surgeon">
+                            <em class="icon-plus"></em>
+                        </span>
+                    </div>
+                </div>
+                <div class="border-div surgeon-note-container">
+                    {{#each this.SurgeonNotes}}
+                    <div class="row category-phrase" data-smart-phrase="{{this.SurgeonNoteID}}">
+                        <div class="col col-6 col-lg-6">
+                            <div>
+                                <div>
+                                    <span class="icon delete-surgeon-note" data-type="delete">
+                                        <em class="icon-trash"></em>
+                                    </span>
+                                </div>
+                                {{this.Phrase}}
+                            </div>
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
+                        </div>
+                    </div>
+                    {{/each}}
                 </div>
             </div>
 

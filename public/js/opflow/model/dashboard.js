@@ -53,19 +53,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        /**
-         * Load data necessary for debrief workflow
-         */
-        getDebriefPhrases: function (flowId, surgeryId, successCallback) {
-            opflowXhr.get(
-                '/api/surgery/debriefScreen',
-                {
-                    flowId: flowId,
-                    surgeryId: surgeryId
-                },
-                successCallback
-            );
-        },
+        
 
         /**
          * Advance to next step
@@ -111,58 +99,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     StartTime: startTime,
                     EndTime: endTime,
                     DelayReasonID: delayReasonId
-                },
-                successCallback
-            );
-        },
-
-        /**
-         * Create new smart phrase
-         */
-        newSmartPhrase: function (category, phrase, successCallback) {
-            opflowXhr.post(
-                '/api/surgery/smartPhrase?' + $.param(
-                    {
-                    }
-                ),
-                {
-                    Category: category,
-                    Phrase: phrase
-                },
-                successCallback
-            );
-        },
-
-        /**
-         * Create new flow feedback
-         */
-        newActionItem: function (flowId, feedback, successCallback) {
-            opflowXhr.post(
-                '/api/surgery/flowFeedback?' + $.param(
-                    {
-                        flowId: flowId
-                    }
-                ),
-                {
-                    Feedback: feedback
-                },
-                successCallback
-            );
-        },
-
-        /**
-         * Post revisions to debrief
-         */
-        updateDebrief: function (flowId, surgeryId, revisedPhrases, successCallback) {
-            opflowXhr.post(
-                '/api/surgery/debrief?' + $.param(
-                    {
-                        flowId: flowId,
-                        surgeryId: surgeryId
-                    }
-                ),
-                {
-                    SelectedPhrases: revisedPhrases
                 },
                 successCallback
             );

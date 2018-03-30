@@ -1,0 +1,115 @@
+ <!-- Surgery Debrief Modal -->
+<div class="modal" id="surgery-debrief-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Debrief</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row surgery-debrief-element">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delay Resume Modal -->
+<div class="modal" id="delay-resume-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Resume Delay</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-12 col-lg-12">
+                        <div class="count-header">
+                            <div style="float:right">
+                                <button class="btn btn-success resume-surgery-delay-button" type="button">RESUME</button>
+                            </div>
+                        </div>
+                        <div class="count-body">
+                            <div>
+                                Delay Reason
+                            </div>
+                            <div>
+                                <select class="form-control delay-reason-select"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Debrief Insert Modal -->
+<div class="modal" id="debrief-insert-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="debrief-insert-action" class="modal-title"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-2 col-lg-2" style="text-align: right;">
+                        Text:
+                    </div>
+                    <div class="col col-7 col-lg-7">
+                        <input type="text" class="form-control debrief-item-title"/>
+                    </div>
+
+                    <div class="col col-3 col-lg-3">
+                        <button class="btn btn-success debrief-insert-button" type="button">ADD</button>
+                    </div>
+                </div>
+                <div class="insert-phrase-filters">
+                    <div class="row">
+                        <div class="col col-2 col-lg-2" style="text-align: right;">
+                            Step:
+                        </div>
+                        <div class="col col-5 col-lg-5">
+                            <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}">
+                                {{#each ../../FlowSteps}}
+                                <option value="{{this.StepID}}">{{this.StepDescription}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row">
+                            <div class="col col-2 col-lg-2" style="text-align: right;">
+                                Role:
+                            </div>
+                            <div class="col col-5 col-lg-5">
+                                <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}">
+                                    {{#each ../../Roles}}
+                                    <option value="{{this.RoleID}}">{{this.RoleName}}</option>
+                                    {{/each}}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

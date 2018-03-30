@@ -8,11 +8,10 @@ define([
     'text!opflow/view/surgery/app-content-header.html',
     'text!opflow/view/card-list/app-content-header.html',
     'text!opflow/view/card-list/list.html',
-//    'text!opflow/view/room-list/app-content-header.html',
-//    'text!opflow/view/room-list/list.html',
     'text!opflow/view/room-setup-list/list.html',
     'text!opflow/view/flow-list/app-content-header.html',
     'text!opflow/view/flow-list/list.html',
+    'opflow/controller/debrief',
     'opflow/model/cards',
     'opflow/model/rooms',
     'opflow/model/flows',
@@ -32,11 +31,10 @@ define([
     headerTemplate,
     cardHeaderTemplate,
     cardListTemplate,
-//    roomHeaderTemplate,
-//    roomListTemplate,
     roomSetupsListTemplate,
     flowHeaderTemplate,
     flowListTemplate,
+    debriefController,
     cards,
     rooms,
     flows,
@@ -230,6 +228,9 @@ define([
             }
 
             surgery.map(data);
+
+            // Load surgery debrief tab
+            debriefController.loadSurgeryDebriefData(surgery);
 
             // IDs for objects associated with this surgery:
             patientId = data.PatientID;
