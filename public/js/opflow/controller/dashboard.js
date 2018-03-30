@@ -22,7 +22,8 @@ define([
     'opflow/model/surgery',
     'text!opflow/view/partials/surgery-list.html',
     'text!opflow/view/partials/surgery-user-grid.html',
-    'text!opflow/view/partials/flow-procedure-list.html'
+    'text!opflow/view/partials/flow-procedure-list.html',
+    'opflow/controller/room-setup-partial'
 ],  function (
     $,
     hbr,
@@ -44,11 +45,12 @@ define([
     surgery,
     surgeryListTemplate,
     surgeryUserGridTemplate,
-    flowProcedureListTemplate
+    flowProcedureListTemplate,
+    roomSetupPartial
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
     var surgeryId = window.currentSurgeryId();
-    
+
     var procedures;
     var users;
     var roomSetup;
@@ -312,7 +314,6 @@ define([
                 }
 
                 surgery.map(data);
-                console.log(data);
 
                 debriefController.loadDebriefSurgery(surgery);
 
@@ -478,11 +479,9 @@ define([
                 var equipmentPanel = $('.equipment-table-list');
                 equipmentPanel.html(equipmentListTemplate(roomSetup.SetupEquipment));
 
-                roomSetup.PatientPositionUrl = image.patientPositionUrl(roomSetup.PatientPositionID);
+                // Render the room setup image in the Room tab
+                roomSetupPartial.showRoomSetup(1, true, function() {});
 
-                var roomSetupTemplate = hbr.compile($('#room-setup-template').html());
-                var roomSetupPanel = $('.room-setup-images');
-                roomSetupPanel.html(roomSetupTemplate(roomSetup));
             });
     }
 

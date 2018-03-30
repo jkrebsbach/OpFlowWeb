@@ -56,6 +56,7 @@ define([
     var flowId = null;
     var patientId = null;
     var roomId = null;
+    var roomSetupId = null;
 
     var roomTabLoaded = false;
 
@@ -237,6 +238,15 @@ define([
             cardId = data.CardID;
             flowId = data.FlowID;
             roomId = data.RoomID;
+            roomSetupId = data.RoomSetupID;
+
+            // Update the Edit Room Setup button link
+            var $editRoomSetupBtn = $('#edit-room-setup-btn');
+            if (roomSetupId == null) {
+                $editRoomSetupBtn.prop('href', '/room-setup.html');
+            } else {
+                $editRoomSetupBtn.prop('href', $editRoomSetupBtn.attr('href') + roomSetupId);
+            }
 
             // Compile handlebars templates while waiting for ajax response
             var patientTemplate = hbr.compile($('#patient-template').html());
@@ -289,7 +299,6 @@ define([
 
             // Fetch Room Setup Data
             rooms.get(roomId, function(data) {
-
                 if (!(data instanceof Array)) {
                     return;
                 }
@@ -375,9 +384,17 @@ define([
                 // Filter the list by EQUIPMENT items only.
                 for (var i = 0; i < items.length; i++) {
                     if (items[i].ItemType == 'EQUIPMENT') {
-                        cardEquipmentItems.push(items[i]);
+                        // Map the Equipment Item listed on the card to an instance of a RoomSetup-specific Equipment Item.
+                        // Null fields are those that are not defined for an Equipment Item outside of the context of a Room Setup.
+                        cardEquipmentItems.push({
+                            EquipmentPosition: '',
+                            ItemDescription: items[i].ItemDescription,
+                            ItemID: items[i].ItemID
+                        });
                     }
                 }
+
+
                 roomSetupPartial.injectAdditionalEquipmentItems(cardEquipmentItems);
                 roomSetupPartial.showRoomSetup(1, true, function() {});
             });

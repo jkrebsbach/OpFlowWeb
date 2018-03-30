@@ -185,9 +185,11 @@ define([
         };
 
         for (var i = 0; i < roomSetup.SetupEquipment.length; i++) {
-            itemsByStation[roomSetup.SetupEquipment[i].EquipmentPosition.toLowerCase()].push(
-                roomSetup.SetupEquipment[i]
-            );
+            if (roomSetup.SetupEquipment[i].EquipmentPosition != '') {
+                itemsByStation[roomSetup.SetupEquipment[i].EquipmentPosition.toLowerCase()].push(
+                    roomSetup.SetupEquipment[i]
+                );
+            }
         }
 
         $.each(itemsByStation, function(stationName, equipmentItems) {
@@ -229,6 +231,7 @@ define([
                 var roomSetup = roomSetupData[0];
                 var context = roomSetup;
                 context.readOnly = readOnly;
+                context.notReadOnly = !readOnly;        // Because Handlebars.
 
                 // Inject addtional equipment items, if any.
                 context.SetupEquipment = context.SetupEquipment.concat(additionalEquipmentItems);
