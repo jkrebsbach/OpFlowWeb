@@ -426,3 +426,7 @@ thead.fixedHeader th {
     width: 182px;
     margin: auto;
 }
+
+.content-app-heading-table a {
+    color: #B3E5F1;
+}

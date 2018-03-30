@@ -18,6 +18,15 @@ define([
     var roomSetupId = null;
 
     /**
+     * Room type enum
+     * @type {Object}
+     */
+    var ROOM_TYPE = {
+        CATHETER:   1,
+        OR:         2
+    };
+
+    /**
      * Initialize the page.
      * @return void
      */
@@ -38,8 +47,12 @@ define([
             // Insert the compiled app-header-template into the DOM.
             $('#content-app-heading').html(compiledHeader(context));
 
+            $('#room-type').val(context.RoomTypeID);
+
             // Register event handlers for manipulating Room Setup
             registerEventHandlers();
+
+            refreshSetupItemsPanel();
         });
     };
 
@@ -51,6 +64,8 @@ define([
      */
     var _updateRoomSetup = function(roomSetupModel)
     {
+        roomSetupModel.RoomTypeID = $('#room-type').val();
+        roomSetupModel.SetupName = $('#edit-name-link').text();
         rooms.updateSetup(
             roomSetupId,
             roomSetupModel,
@@ -79,8 +94,13 @@ define([
          */
         var $contentAppHeading = $('#content-app-heading');
 
-        $('#content-app-heading').on('click', '#patient-position', function(e) {
+        $contentAppHeading.on('click', '#patient-position', function(e) {
              updatePatientPositionImage();
+        });
+
+        $contentAppHeading.on('click', '#edit-name-link', function(e) {
+            e.preventDefault();
+            $('#edit-name-modal').modal('show');
         });
 
         // Event handler for Save Room Setup button
@@ -117,7 +137,6 @@ define([
                 },
                 200
             );
-
         });
 
         // Event handler for Add New Setup Item
@@ -146,6 +165,16 @@ define([
         $contentAppHeading.on('change', '#arm-leg-position', function() {
             updateArmLegPositionImage();
         });
+
+        // Show / hide Setup Items panel based on room type.
+        $contentAppHeading.on('change', '#room-type', function() {
+            refreshSetupItemsPanel();
+        });
+
+        $('#save-name-btn').on('click', function(e) {
+            $contentAppHeading.find('#edit-name-link').text($('#room-setup-name').val());
+            _updateRoomSetup(roomSetupPartial.getRoomSetupModelFromCurrentUiState());
+        });
     };
 
     /**
@@ -159,6 +188,15 @@ define([
     var updatePatientPositionImage = function()
     {
         roomSetupPartial.updatePatientPositionImage($('#patient-position').val());
+    };
+
+    var refreshSetupItemsPanel = function()
+    {
+        if ($('#room-type').val() == ROOM_TYPE.OR) {
+            $('#setup-items-panel').hide();
+        } else {
+            $('#setup-items-panel').show();
+        }
     };
 
     // Initialize the page.

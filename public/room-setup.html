@@ -280,6 +280,29 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 </script>
 
 
+<!-- Edit Room Setup Name Modal -->
+<div class="modal" id="edit-name-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Room Setup Name</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <label for="room-setup-name">Room Setup Name</label>
+                <input type="text" value="" name="roomSetupName" id="room-setup-name">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="save-name-btn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
 </body>

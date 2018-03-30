@@ -1,5 +1,8 @@
 <div class="row">
 <div class="col col-5 col-lg-5">
+
+
+{{#if notReadOnly }}
 <!-- START panel-->
 <div class="panel panel-default">
     <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Setup Equipment</div>
@@ -74,12 +77,12 @@
     </div>
 </div>
 <!-- END panel-->
+{{/if}}
 
 
-
-
+{{#if notReadOnly}}
 <!-- START panel-->
-<div class="panel panel-default">
+<div class="panel panel-default" id="setup-items-panel">
     <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Setup Items</div>
     <div class="panel-body">
         <!-- START table-responsive-->
@@ -129,13 +132,15 @@
     </div>
 </div>
 <!-- END panel-->
-
+{{/if}}
 
 
 </div>  <!-- End Left Side -->
 
 <div class="col col-7 col-lg-7">  <!-- Begin Right Side -->
 
+
+    {{#if notReadOnly}}
     <!-- START panel-->
     <div class="panel panel-default">
         <div class="panel-body">
@@ -173,7 +178,7 @@
         </div>
     </div>
     <!-- End Panel -->
-
+    {{/if}}
 
     <!-- START panel-->
     <div class="panel panel-default">
@@ -234,7 +239,7 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col col-4 col-lg-4">
+                <div class="col col-4 col-lg-4 hidden">
                     <img src="/img/bed_orientation/360.png" id="bed-orientation-image">
                 </div>
                 <div class="col col-4 col-lg-4">

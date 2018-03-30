@@ -229,6 +229,7 @@ define([
                 var roomSetup = roomSetupData[0];
                 var context = roomSetup;
                 context.readOnly = readOnly;
+                context.notReadOnly = !readOnly;        // Because Handlebars.
 
                 // Inject addtional equipment items, if any.
                 context.SetupEquipment = context.SetupEquipment.concat(additionalEquipmentItems);
