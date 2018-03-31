@@ -310,6 +310,9 @@ define([
     var loadSurgeryUsers = function () {
         surgery.getUsers(surgery.CaseID,
             function (data) {
+
+                roomSetupPartial.injectSurgeryUsers(data);
+
                 $.each(data, function (index, user) {
                     user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
                 });

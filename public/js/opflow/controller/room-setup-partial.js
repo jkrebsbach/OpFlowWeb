@@ -73,6 +73,13 @@ define([
     var additionalEquipmentItems = [];
 
     /**
+     * Users assigned to a particular surgery.  These users will be cross-referenced with role locations on the
+     * room setup images, and their names will be included.
+     * @type {Array}
+     */
+    var surgeryUsers = [];
+
+    /**
      * Updates the Bed Orientation Image based on the current selection of the Bed Orientation dropdown.
      * @param degrees
      * @private
@@ -165,6 +172,28 @@ define([
     };
 
     /**
+     * Return the name of the person assigned to the given role, from the array of SurgeryUsers
+     * injected into this object, if any.
+     * @param staffRoleId
+     * @return string
+     * @private
+     */
+    var _getSurgeryUser = function(staffRoleId)
+    {
+        if (staffRoleId == 0 || surgeryUsers.length == 0) {
+            return '';
+        }
+
+        for (var i = 0; i < surgeryUsers.length; i++) {
+            if (surgeryUsers[i].RoleID == staffRoleId) {
+                return ': ' + surgeryUsers[i].FirstName + ' ' + surgeryUsers[i].LastName;
+            }
+        }
+
+        return '';
+    }
+
+    /**
      * Update the labels around the table picture.
      * @return void
      */
@@ -190,7 +219,9 @@ define([
         // Add Role Names to each station
         for (var i = 0; i < roomSetup.StaffPositions.length; i++) {
             if (roomSetup.StaffPositions[i].StaffPosition != '') {
-                roomSetup.StaffPositions[i].ItemDescription = window.getStaffRoleNameByStaffRoleId(roomSetup.StaffPositions[i].StaffRoleID);
+                roomSetup.StaffPositions[i].ItemDescription =
+                        window.getStaffRoleNameByStaffRoleId(roomSetup.StaffPositions[i].StaffRoleID) +
+                        _getSurgeryUser(roomSetup.StaffPositions[i].StaffRoleID);
                 itemsByStation[roomSetup.StaffPositions[i].StaffPosition.toLowerCase()].push(
                     roomSetup.StaffPositions[i]
                 );
@@ -313,6 +344,15 @@ define([
          */
         getRoomSetupModelFromCurrentUiState: _getRoomSetupModelFromCurrentUiState,
 
-        refreshPatientPositionPlaceholders: _refreshPatientPositionPlaceholders
+        refreshPatientPositionPlaceholders: _refreshPatientPositionPlaceholders,
+
+        /**
+         * If the room setup is within the context of a surgery, inject surgery users into this room setup.
+         * @param theSurgeryUsers
+         */
+        injectSurgeryUsers: function(theSurgeryUsers)
+        {
+            surgeryUsers = theSurgeryUsers;
+        }
     };
 });

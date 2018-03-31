@@ -44,6 +44,8 @@ define([
         // Display the Room Setup Partial for the current roomSetupId.
         roomSetupPartial.showRoomSetup(roomSetupId, false, function(context) {
 
+            console.log(context);
+
             // Insert the compiled app-header-template into the DOM.
             $('#content-app-heading').html(compiledHeader(context));
 

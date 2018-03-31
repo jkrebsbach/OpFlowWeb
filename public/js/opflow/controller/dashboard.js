@@ -422,6 +422,8 @@ define([
             function (data) {
                 users = data;
 
+                roomSetupPartial.injectSurgeryUsers(data);
+
                 $.each(users, function (index, user) {
                     user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
                 });
