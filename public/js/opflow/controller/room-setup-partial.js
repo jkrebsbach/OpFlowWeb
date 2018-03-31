@@ -304,6 +304,7 @@ define([
                                 params = $.extend(true, {}, context);
 
                                 _refreshPatientPositionPlaceholders();
+                                _updatePatientPositionImage(roomSetup.PatientPositionID);
 
                                 successCallback(context);
                             });

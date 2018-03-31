@@ -399,10 +399,10 @@ define([
 
 
                 roomSetupPartial.injectAdditionalEquipmentItems(cardEquipmentItems);
-                roomSetupPartial.showRoomSetup(1, true, function() {});
+                roomSetupPartial.showRoomSetup(roomSetupId, true, function() {});
             });
         } else {
-            roomSetupPartial.showRoomSetup(1, true, function() {});
+            roomSetupPartial.showRoomSetup(roomSetupId, true, function() {});
         }
 
         roomTabLoaded = true;
