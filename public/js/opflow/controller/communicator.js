@@ -39,14 +39,14 @@ define(['jquery',
             var conversationId = $(this).parent().parent().attr('id');
             //console.log(conversationId);
             console.log("Conversation being sent to ID: " + arrayOfCommunicationIDs[conversationId]); //This will output either SurgeryID or CommunicationUserID
-            //As an extra check, let's make sure it has the name "SURGERY: " before we send in the surgeryID
             var messageField = $(this).siblings('input').val(); //get the message text
             $(this).siblings('input').val(''); //clear out the message text
-            var locationOfMessage = $(this).parent().parent().prev().text();
-            if(locationOfMessage.includes("SURGERY: ")){
+            var titleOfGroup = $(this).parent().parent().prev().text();
+            var attr = $(this).parent().parent().prev().attr('data-surgery-id'); //grabs attribute of expanded DOM element
+            if (typeof attr !== typeof undefined && attr !== false) { //checks if this group contains the attr above (this only exists for Surgery Conversations)
                 communicator.sendSurgeryMessage(arrayOfCommunicationIDs[conversationId], messageField,
                     function () {       //Success callback
-                        alert("Surgery Group Message Sent to " + locationOfMessage);
+                        alert("Surgery Group Message Sent to " + titleOfGroup);
                         refreshFlag = true;
                         getListOfSurgeryConversations();
                     });
@@ -54,7 +54,7 @@ define(['jquery',
             else{
                 communicator.sendPrivateMessage(arrayOfCommunicationIDs[conversationId], messageField,
                     function () {       //Success callback
-                        alert("Private Message Sent to " + locationOfMessage);
+                        alert("Private Message Sent to " + titleOfGroup);
                         refreshFlag = true;
                         getListOfSurgeryConversations();
                     });
@@ -87,7 +87,8 @@ define(['jquery',
                     if (check) {
                         //console.log('up');
                     } else {
-                        //console.log('down');
+                        //console.log('down')
+                        $(this).scrollTop($(this)[0].scrollHeight); //When a group is open, scroll to bottom of conversation
                     }
                 });
         });
@@ -106,6 +107,7 @@ define(['jquery',
                 "Authorization": "Bearer " + localStorage.access_token
             },
             success : function(data) {
+                console.log(data);
                 if(refreshFlag == true){ //This only happens on refreshes
                     console.log("refreshed");
                     if(numberOfConversations != data.length){
@@ -196,7 +198,7 @@ define(['jquery',
                 //Get the name of the room, don't even lookup unless it's a Surgery Conversation
                 surgery.get(item.SurgeryID, 
                     function (data) { 
-                        $('#listOfSurgeryConversations').append($('<div class="list-group-item" data-surgery-id="' + item.SurgeryID + '" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ item.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none;"></div>'));
+                        $('#listOfSurgeryConversations').append($('<div class="list-group-item" data-surgery-id="' + item.SurgeryID + '" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ item.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none; max-height: 150px; overflow: auto"></div>'));
                         communicator.findSurgeryMessages(item.SurgeryID,function(data){
                             $.each(data, function (j, item) {
                                 $('#' + i).append($('<span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span class="fa fa-stack-1x">' + item.UserName + '</span></span><span style="text-align:center">' + item.Message + '</span><br>'));
@@ -207,7 +209,7 @@ define(['jquery',
                 }
             else{
                 arrayOfCommunicationIDs[i] = item.CommunicationUserID;
-                $('#listOfPrivateConversations').append($('<div class="list-group-item" data-communication-user-id="' + item.CommunicationUserID + '" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ item.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none;"> </div>'));
+                $('#listOfPrivateConversations').append($('<div class="list-group-item" data-communication-user-id="' + item.CommunicationUserID + '" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ item.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none; max-height: 150px; overflow: auto"> </div>'));
                 communicator.findPersonalMessages(currentUser, item.CommunicationUserID, function(data){
                     $.each(data, function (j, item) {
                         $('#' + i).append($('<span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span class="fa fa-stack-1x">' + item.UserName + '</span></span><span style="text-align:center">' + item.Message + '</span><br>'));
@@ -223,11 +225,12 @@ define(['jquery',
                 //Get the name of the room, don't even lookup unless it's a Surgery Conversation
                 surgery.get(data.SurgeryID, 
                     function (data) { 
-                        $('#listOfSurgeryConversations').append($('<div class="list-group-item" data-surgery-id="' + item.SurgeryID + '" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ data.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none;">  <span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span  class="fa fa-stack-1x">DR</span></span><span style="text-align:center">Yes, its at the front desk</span><br><br><div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class=" btn btn-default" type="button">SEND</button></span></div></div>'));
+                        $('#listOfSurgeryConversations').append($('<div class="list-group-item" data-surgery-id="' + item.SurgeryID + '" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ data.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none; max-height: 150px; overflow: auto">  <span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span  class="fa fa-stack-1x">DR</span></span><span style="text-align:center">Yes, its at the front desk</span><br><br><div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class=" btn btn-default" type="button">SEND</button></span></div></div>'));
+                        
                 });
                 }
             else{
-                $('#listOfPrivateConversations').append($('<div class="list-group-item" data-surgery-id="' + item.SurgeryID + '" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ data.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none;">  <span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span  class="fa fa-stack-1x">DR</span></span><span style="text-align:center">Yes, its at the front desk</span><br><br><div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'));
+                $('#listOfPrivateConversations').append($('<div class="list-group-item" data-surgery-id="' + item.SurgeryID + '" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ data.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none; max-height: 150px; overflow: auto">  <span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span  class="fa fa-stack-1x">DR</span></span><span style="text-align:center">Yes, its at the front desk</span><br><br><div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'));
             }
     }
 
@@ -238,7 +241,7 @@ define(['jquery',
                 arrayOfLatestInsertTimestamps[i] = item.LatestInsertTimestamp;
                 console.log("new message received in the conversation with local array of ID " + i);
                 var quickStore = $('#' + i).find('div').find('input').val();
-                if((item.CommunicationTargetName).includes("SURGERY:")){
+                if(item.SurgeryID != null){
                     $('#' + i).html('');
                     communicator.findSurgeryMessages(item.SurgeryID,function(data){
                         $.each(data, function (j, item) {
@@ -309,12 +312,15 @@ define(['jquery',
     }
 
     function appendNewConversation(name, communicationUserId){
-        //numberOfConversations++;
-        arrayOfCommunicationIDs.push(communicationUserId);
-        arrayOfLatestInsertTimestamps.push("New conversation"); //push this so it will be able to grab new data
-        // arrayOfCommunicationIDs
-        // arrayOfLatestInsertTimestamps
-        $('#listOfPrivateConversations').append($('<div class="list-group-item" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ name +'</i></b></div></div><div id="' + numberOfConversations + '" class="panelly" style="display: none;"> <div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'))
+        var allActivePrivateConversations = $("#listOfPrivateConversations").children().children().children().text(); //This will return text that exists in the titles of the private conversations
+        if(!allActivePrivateConversations.includes(name)){
+            arrayOfCommunicationIDs.push(communicationUserId);
+            arrayOfLatestInsertTimestamps.push("New conversation"); //push this so it will be able to grab new data
+            $('#listOfPrivateConversations').append($('<div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ name +'</i></b></div></div><div id="' + numberOfConversations + '" class="panelly" style="display: none; max-height: 150px; overflow: auto"> <div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'))
+        }
+        else{
+            alert("Conversation has already been started with " + name);
+        }
     }
 
     // Initialize the page.
