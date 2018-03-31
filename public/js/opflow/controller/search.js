@@ -214,6 +214,46 @@ define(['jquery',
             }
         });
 
+        $('#addNewRow').on('click', function() {
+            $('#assignmentTable').append(
+            `<tr>
+                <td>
+                        <select class="form-control select2Theme" style="width:100%">
+                                <option>Surgeon</option>
+                                <option>Circulator</option>
+                                <option>Scrub Tech</option>
+                                <option>CRNA</option>
+                                <option>PA</option>
+                                <option>Front Desk</option>
+                                <option>Scheduler</option>
+                                <option>Administration</option>
+                                <option>Representative</option>
+                                <option>Anesthesiologist</option>
+                            </select>
+                    </td>
+                <td>
+                    <select class="form-control select2Theme" style="width:100%" id="pa">
+                        
+                    </select>
+
+                </td>
+                <td>
+                    <label class="switch switch-sm">
+                        <input name="updatePA" id="updatePA" type="checkbox">
+                        <span></span>
+                    </label>
+                </td>
+                <td>
+                    <label class="switch switch-sm">
+                        <input name="deletePA" id="deletePA" type="checkbox">
+                        <span></span>
+                    </label>
+                </td>
+                <td></td>
+            </tr>`
+        );
+        });
+
         
 
     };
@@ -519,7 +559,7 @@ define(['jquery',
                 surgery.updateTeamAssignments(
                     id, //surgeryId
                     $('#pa').val(), //userID
-                    true, //Set active to true
+                    1, //Set active to true
                     function () {       //Success callback
                         alert("Successfully added member");
                     }
@@ -532,7 +572,7 @@ define(['jquery',
                 surgery.updateTeamAssignments(
                     id, //surgeryId
                     $('#crna').val(), //userID
-                    true,
+                    1,
                     function () {       //Success callback
                         alert("Successfully added member");
                     }
@@ -545,7 +585,7 @@ define(['jquery',
                 surgery.updateTeamAssignments(
                     id, //surgeryId
                     $('#rep').val(), //userID
-                    true,
+                    1,
                     function () {       //Success callback
                         alert("Successfully added member");
                     }
@@ -558,7 +598,7 @@ define(['jquery',
                 surgery.updateTeamAssignments(
                     id, //surgeryId
                     $('#pa').val(), //userID
-                    false, //set active to false
+                    0, //set active to false
                     function () {       //Success callback
                         alert("Successfully removed member");
                     }
@@ -571,7 +611,7 @@ define(['jquery',
                 surgery.updateTeamAssignments(
                     id, //surgeryId
                     $('#crna').val(), //userID
-                    false, //set active to false
+                    0, //set active to false
                     function () {       //Success callback
                         alert("Successfully removed member");
                     }
@@ -584,7 +624,7 @@ define(['jquery',
                 surgery.updateTeamAssignments(
                     id, //surgeryId
                     $('#rep').val(), //userID
-                    false, //set active to false
+                    0, //set active to false
                     function () {       //Success callback
                         alert("Successfully removed member");
                     }

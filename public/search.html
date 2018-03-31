@@ -231,18 +231,31 @@
                                     <th>Role</th>
                                     <th>Assign To Case</th>
                                     <th>Remove From Case</th>
+                                    <th class="pull-right icon-plus clickable" id="addNewRow"></th>
                                 </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="assignmentTable">
                                 <tr>
-                                    
+                                    <td>
+                                            <select class="form-control select2Theme" style="width:100%">
+                                                    <option>Surgeon</option>
+                                                    <option>Circulator</option>
+                                                    <option>Scrub Tech</option>
+                                                    <option>CRNA</option>
+                                                    <option>PA</option>
+                                                    <option>Front Desk</option>
+                                                    <option>Scheduler</option>
+                                                    <option>Administration</option>
+                                                    <option>Representative</option>
+                                                    <option>Anesthesiologist</option>
+                                                </select>
+                                        </td>
                                     <td>
                                         <select class="form-control select2Theme" style="width:100%" id="pa">
                                             
                                          </select>
            
                                     </td>
-                                    <td>PA</td>
                                     <td>
                                         <label class="switch switch-sm">
                                             <input name="updatePA" id="updatePA" type="checkbox">
@@ -255,16 +268,29 @@
                                             <span></span>
                                         </label>
                                     </td>
+                                    <td></td>
                                 </tr>
                                 <tr>
-                                    
+                                    <td>
+                                            <select class="form-control select2Theme" style="width:100%">
+                                                <option>Surgeon</option>
+                                                <option>Circulator</option>
+                                                <option>Scrub Tech</option>
+                                                <option>CRNA</option>
+                                                <option>PA</option>
+                                                <option>Front Desk</option>
+                                                <option>Scheduler</option>
+                                                <option>Administration</option>
+                                                <option>Representative</option>
+                                                <option>Anesthesiologist</option>
+                                            </select>
+                                        </td>
                                     <td>
                                         <select class="form-control select2Theme" style="width:100%" id="crna">
                                             
                                          </select>
            
                                     </td>
-                                    <td>CRNA</td>
                                     <td>
                                         <label class="switch switch-sm">
                                             <input name="updateCRNA" id="updateCRNA" type="checkbox">
@@ -277,14 +303,28 @@
                                             <span></span>
                                         </label>
                                     </td>
+                                    <td></td>
                                 </tr>
                                 <tr>
+                                    <td>
+                                            <select class="form-control select2Theme" style="width:100%">
+                                                    <option>Surgeon</option>
+                                                    <option>Circulator</option>
+                                                    <option>Scrub Tech</option>
+                                                    <option>CRNA</option>
+                                                    <option>PA</option>
+                                                    <option>Front Desk</option>
+                                                    <option>Scheduler</option>
+                                                    <option>Administration</option>
+                                                    <option>Representative</option>
+                                                    <option>Anesthesiologist</option>
+                                                </select>
+                                        </td>
                                     <td>
                                         <select class="form-control select2Theme" style="width:100%" id="rep">
                                             
                                          </select>
                                     </td>
-                                    <td>REP</td>
                                     <td>
                                         <label class="switch switch-sm">
                                             <input name="updateREP" id="updateREP" type="checkbox">
@@ -297,6 +337,7 @@
                                             <span></span>
                                         </label>
                                     </td>
+                                    <td></td>
                                 </tr>
                                 </tbody>
                             </table>
