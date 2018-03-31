@@ -280,13 +280,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param userId
          * @param successCallback
          */
-        updateTeamAssignments: function (surgeryId, userId, successCallback) 
+        updateTeamAssignments: function (surgeryId, userId, active, successCallback) 
             {
                 opflowXhr.post(
                     '/api/User/Assign?' + $.param(
                         {
                             surgeryId: surgeryId,
-                            UserID: userId
+                            UserID: userId,
+                            active: active
                         }),
                     {},
                     successCallback

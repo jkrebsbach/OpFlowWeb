@@ -181,6 +181,41 @@ define(['jquery',
             }
         });
 
+
+        //Prevent Having "Update" and "Delete" checked at the same time 
+        $('#updatePA').click(function() {
+            if(this.checked){
+                $('#deletePA').prop('checked', false); 
+            }
+        });
+        $('#deletePA').click(function() {
+            if(this.checked){
+                $('#updatePA').prop('checked', false); 
+            }
+        });
+        $('#updateCRNA').click(function() {
+            if(this.checked){
+                $('#deleteCRNA').prop('checked', false); 
+            }
+        });
+        $('#deleteCRNA').click(function() {
+            if(this.checked){
+                $('#updateCRNA').prop('checked', false); 
+            }
+        });
+        $('#updateREP').click(function() {
+            if(this.checked){
+                $('#deleteREP').prop('checked', false); 
+            }
+        });
+        $('#deleteREP').click(function() {
+            if(this.checked){
+                $('#updateREP').prop('checked', false); 
+            }
+        });
+
+        
+
     };
 
     function APIcall(caseNumber, surgeonUser, roomId, startDate, endDate){ //Toss in all parameters and only grab the necessary ones
@@ -357,7 +392,7 @@ define(['jquery',
         });
     }
 
-    function getPatientInfoFromSurgeryID(surgeryId){
+    function  getInfoFromSurgeryID(surgeryId){
         //First we have to do another API call to get the patientInfo.
         var url = `/api/Surgery?surgeryId=${surgeryId}`;
         var result;
@@ -385,17 +420,19 @@ define(['jquery',
     }
 
     function PopulateListFromAPI(data) {
+        console.log(data);
         $(":checkbox").each(function() { 
             this.checked = false; 
         });
         $("#listBody td").remove(); 
         $.each(data, function (i, item) {
             console.log()
-            var patientInfo = getPatientInfoFromSurgeryID(item.SurgeryID);
-            var patientFName = new Option(patientInfo.Patient.FirstName).innerHTML;
-            var patientLName = new Option(patientInfo.Patient.LastName).innerHTML;
+            var surgeryInfo =  getInfoFromSurgeryID(item.SurgeryID);
+            var patientFName = new Option(surgeryInfo.Patient.FirstName).innerHTML;
+            var patientLName = new Option(surgeryInfo.Patient.LastName).innerHTML;
+            var surgeonFName = new Option(surgeryInfo.SurgeonFirstName).innerHTML;
+            var surgeonLName = new Option(surgeryInfo.SurgeonLastName).innerHTML;
             var cardId = new Option(item.CardID).innerHTML;
-            var caseSurgeonName = new Option(item.RoleID1Name).innerHTML;
             var bundle = new Option(item.BundleDescription).innerHTML;
             var dateOfCard = new Option(item.ScheduleDate).innerHTML;
             var timeOfCard = new Option(item.ScheduleTime).innerHTML;
@@ -405,7 +442,10 @@ define(['jquery',
             var teamREP = new Option(item.RoleID7Name).innerHTML;
             var surgeryId = new Option(item.SurgeryID).innerHTML;
 
-            $('#listBody').append($('<tr><td><a style="color: #000000; text-decoration: none;" href="/surgery.html?surgeryId=' + surgeryId + '"><div class="row"><div class="col col-1 col-lg-1">' + cardId + '</div><div class="col col-1 col-lg-1">' + caseSurgeonName + '</div><div class="col col-1 col-lg-1">' + bundle + '</div><div class="col col-1 col-lg-1">' + patientLName + ', ' + patientFName + '</div><div class="col col-2 col-lg-2">' + dateOfCard + ' ' + timeOfCard + '</div><div class="col col-2 col-lg-2">' + roomDesc + '</div><div class="col col-1 col-lg-1">PA:' + teamPA + ',\nCRNA:' + teamCRNA + ',\nREP:' + teamREP + '</div><div class="col col-2 col-lg-2"><label class="switch switch-sm"><input type="checkbox" name="surgeryCheckbox" id="' + surgeryId + '"><span></span></label></div></div></a></td></tr>'));
+            var dateOfCardSubstring = dateOfCard.substring(0, 10);
+
+
+            $('#listBody').append($('<tr><td><a style="color: #000000; text-decoration: none;" href="/surgery.html?surgeryId=' + surgeryId + '"><div class="row"><div class="col col-1 col-lg-1">' + cardId + '</div><div class="col col-1 col-lg-1">' + surgeonLName + '</div><div class="col col-1 col-lg-1">' + bundle + '</div><div class="col col-1 col-lg-1">' + patientLName + ', ' + patientFName + '</div><div class="col col-2 col-lg-2">' + dateOfCardSubstring + ' @ ' + timeOfCard + '</div><div class="col col-2 col-lg-2">' + roomDesc + '</div><div class="col col-1 col-lg-1">PA:' + teamPA + ',\nCRNA:' + teamCRNA + ',\nREP:' + teamREP + '</div><div class="col col-2 col-lg-2"><label class="switch switch-sm"><input type="checkbox" name="surgeryCheckbox" id="' + surgeryId + '"><span></span></label></div></div></a></td></tr>'));
     
         });
     }
@@ -479,6 +519,7 @@ define(['jquery',
                 surgery.updateTeamAssignments(
                     id, //surgeryId
                     $('#pa').val(), //userID
+                    true, //Set active to true
                     function () {       //Success callback
                         alert("Successfully added member");
                     }
@@ -491,6 +532,7 @@ define(['jquery',
                 surgery.updateTeamAssignments(
                     id, //surgeryId
                     $('#crna').val(), //userID
+                    true,
                     function () {       //Success callback
                         alert("Successfully added member");
                     }
@@ -503,8 +545,48 @@ define(['jquery',
                 surgery.updateTeamAssignments(
                     id, //surgeryId
                     $('#rep').val(), //userID
+                    true,
                     function () {       //Success callback
                         alert("Successfully added member");
+                    }
+                );
+            });
+        }
+        else if($('#deletePA').is(":checked")){
+            $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
+                var id = $(this).attr("id");
+                surgery.updateTeamAssignments(
+                    id, //surgeryId
+                    $('#pa').val(), //userID
+                    false, //set active to false
+                    function () {       //Success callback
+                        alert("Successfully removed member");
+                    }
+                );
+            });
+        }
+        else if($('#deleteCRNA').is(":checked")){
+            $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
+                var id = $(this).attr("id");
+                surgery.updateTeamAssignments(
+                    id, //surgeryId
+                    $('#crna').val(), //userID
+                    false, //set active to false
+                    function () {       //Success callback
+                        alert("Successfully removed member");
+                    }
+                );
+            });
+        }
+        else if($('#deleteREP').is(":checked")){
+            $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
+                var id = $(this).attr("id");
+                surgery.updateTeamAssignments(
+                    id, //surgeryId
+                    $('#rep').val(), //userID
+                    false, //set active to false
+                    function () {       //Success callback
+                        alert("Successfully removed member");
                     }
                 );
             });
