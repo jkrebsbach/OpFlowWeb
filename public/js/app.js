@@ -1895,6 +1895,25 @@
         return surgeryId;
     };
 
+    window.getStaffRoleNameByStaffRoleId = function(roleId)
+    {
+        var roleName;
+        switch (roleId) {
+            case 1: roleName = 'Surgeon'; break;
+            case 2: roleName = 'Circulator'; break;
+            case 3: roleName = 'Scrub Tech'; break;
+            case 4: roleName = 'CRNA'; break;
+            case 5: roleName = 'PA'; break;
+            case 7: roleName = 'Front Desk'; break;
+            case 8: roleName = 'Scheduler'; break;
+            case 9: roleName = 'Administration'; break;
+            case 10: roleName = 'Representative'; break;
+            case 11: roleName = 'Anesthesiologist'; break;
+            default: roleName = 'Undefined Role'; break;
+        }
+        return roleName;
+    };
+
 })(window, document, window.jQuery);
 
 

@@ -171,6 +171,9 @@ define([
     var _refreshPatientPositionPlaceholders = function()
     {
         var roomSetup = _getRoomSetupModelFromCurrentUiState();
+
+        // Refresh Setup Equipment
+
         var itemsByStation = {
             h2: [],
             a2: [],
@@ -184,6 +187,17 @@ define([
             h3: []
         };
 
+        // Add Role Names to each station
+        for (var i = 0; i < roomSetup.StaffPositions.length; i++) {
+            if (roomSetup.StaffPositions[i].StaffPosition != '') {
+                roomSetup.StaffPositions[i].ItemDescription = window.getStaffRoleNameByStaffRoleId(roomSetup.StaffPositions[i].StaffRoleID);
+                itemsByStation[roomSetup.StaffPositions[i].StaffPosition.toLowerCase()].push(
+                    roomSetup.StaffPositions[i]
+                );
+            }
+        }
+
+        // Add Setup Equipment Items to each station
         for (var i = 0; i < roomSetup.SetupEquipment.length; i++) {
             if (roomSetup.SetupEquipment[i].EquipmentPosition != '') {
                 itemsByStation[roomSetup.SetupEquipment[i].EquipmentPosition.toLowerCase()].push(
@@ -192,14 +206,15 @@ define([
             }
         }
 
-        $.each(itemsByStation, function(stationName, equipmentItems) {
+        $.each(itemsByStation, function(stationName, item) {
             var selector = '.placeholder-' + stationName;
             var itemNames = [];
-            for (var i = 0; i < equipmentItems.length; i++) {
-                itemNames.push(equipmentItems[i].ItemDescription);
+            for (var i = 0; i < item.length; i++) {
+                itemNames.push(item[i].ItemDescription);
             }
             $(selector).html(itemNames.join('<br>'));
         });
+
     };
 
     /*******************************************************************************************************************
