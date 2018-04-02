@@ -13,6 +13,7 @@ define(['jquery',
      * @return void
      */
     var searchOption = ""; //This will be used to flag whichever search needs to be done
+    var assignmentRowCount = 0; //Keep an updated count of how many rows are in the table for storage reasons
     var init = function() {
 
         //These fields are now dragged in from access_token
@@ -181,71 +182,86 @@ define(['jquery',
             }
         });
 
+        $( "#assignmentTable" ).on("change", "select:not(.select2theme)", function() {
+            $('#assignmentTable > tbody > tr').each(function (i, item) {
+                $('#role' + i).on("change", function(){
+                    var empty = i;
+                    getTeamAssignmentList($("#role" + i).val(), empty);
+                });
+            });
+          });
+        
+
 
         //Prevent Having "Update" and "Delete" checked at the same time 
-        $('#updatePA').click(function() {
-            if(this.checked){
-                $('#deletePA').prop('checked', false); 
-            }
+        $( "#assignmentTable" ).on("change", "tr td input:checkbox", function() {
+            $('#assignmentTable > tbody > tr').each(function (i, item) {
+                $('#update' + i).click(function() {
+                    if(this.checked){
+                        $('#delete' + i).prop('checked', false); 
+                    }
+                });
+                $('#delete' + i).click(function() {
+                    if(this.checked){
+                        $('#update' + i).prop('checked', false); 
+                    }
+                });
+            });
         });
-        $('#deletePA').click(function() {
-            if(this.checked){
-                $('#updatePA').prop('checked', false); 
-            }
-        });
-        $('#updateCRNA').click(function() {
-            if(this.checked){
-                $('#deleteCRNA').prop('checked', false); 
-            }
-        });
-        $('#deleteCRNA').click(function() {
-            if(this.checked){
-                $('#updateCRNA').prop('checked', false); 
-            }
-        });
-        $('#updateREP').click(function() {
-            if(this.checked){
-                $('#deleteREP').prop('checked', false); 
-            }
-        });
-        $('#deleteREP').click(function() {
-            if(this.checked){
-                $('#updateREP').prop('checked', false); 
-            }
-        });
+        // $('#updateCRNA').click(function() {
+        //     if(this.checked){
+        //         $('#deleteCRNA').prop('checked', false); 
+        //     }
+        // });
+        // $('#deleteCRNA').click(function() {
+        //     if(this.checked){
+        //         $('#updateCRNA').prop('checked', false); 
+        //     }
+        // });
+        // $('#updateREP').click(function() {
+        //     if(this.checked){
+        //         $('#deleteREP').prop('checked', false); 
+        //     }
+        // });
+        // $('#deleteREP').click(function() {
+        //     if(this.checked){
+        //         $('#updateREP').prop('checked', false); 
+        //     }
+        // });
 
         $('#addNewRow').on('click', function() {
+            assignmentRowCount++;
             $('#assignmentTable').append(
             `<tr>
                 <td>
-                        <select class="form-control select2Theme" style="width:100%">
-                                <option>Surgeon</option>
-                                <option>Circulator</option>
-                                <option>Scrub Tech</option>
-                                <option>CRNA</option>
-                                <option>PA</option>
-                                <option>Front Desk</option>
-                                <option>Scheduler</option>
-                                <option>Administration</option>
-                                <option>Representative</option>
-                                <option>Anesthesiologist</option>
+                        <select class="form-control" style="width:100%" id="role`+ (assignmentRowCount) +`">
+                            <option value="1">Surgeon</option>
+                            <option value="2">Circulator</option>
+                            <option value="3">Scrub Tech</option>
+                            <option value="4">CRNA</option>
+                            <option value="5">PA</option>
+                            <option value="7">Front Desk</option>
+                            <option value="8">Scheduler</option>
+                            <option value="9">Administration</option>
+                            <option value="10">Representative</option>
+                            <option value="11">Anesthesiologist</option>
                             </select>
                     </td>
                 <td>
-                    <select class="form-control select2Theme" style="width:100%" id="pa">
+                    <select class="form-control select2Theme" style="width:100%" id="name`+ (assignmentRowCount) +`">
                         
                     </select>
 
                 </td>
                 <td>
                     <label class="switch switch-sm">
-                        <input name="updatePA" id="updatePA" type="checkbox">
+                        <input name="update` + (assignmentRowCount) +`" id="update` + (assignmentRowCount) +`" type="checkbox">
                         <span></span>
                     </label>
                 </td>
                 <td>
                     <label class="switch switch-sm">
-                        <input name="deletePA" id="deletePA" type="checkbox">
+                        <input name="delete` + (assignmentRowCount) +`" id="delete` + (assignmentRowCount) +`" type="checkbox">
                         <span></span>
                     </label>
                 </td>
@@ -399,7 +415,7 @@ define(['jquery',
         });
     }
 
-    function getTeamAssignmentList(role){
+    function getTeamAssignmentList(role, empty){
         //alert(locationId);
         //First we have to do another API call to get the patientInfo.
         var url = `/api/User/SearchUsers?roleId=${role}`;
@@ -412,15 +428,8 @@ define(['jquery',
                 "Authorization": "Bearer " + localStorage.access_token
             },
             success : function(data) {
-                if(role == 5){
-                    PopulatePAMembers(data);
-                }
-                else if(role == 4){
-                    PopulateCRNAMembers(data);
-                }
-                else if(role == 10){
-                    PopulateREPMembers(data);
-                }
+                $('#name' + empty).empty();
+                PopulateMembers(data);
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 var errMsg = '';
@@ -501,32 +510,17 @@ define(['jquery',
         });
     }
 
-    function PopulatePAMembers(data) {
-        $('#pa').empty();
-        $.each(data, function (i, item) {
-            $('#pa').append($('<option>', { 
-                value: item.UserID,
-                text : item.LastName
-            }));
-        });
-    }
-    function PopulateCRNAMembers(data) {
-        $('#crna').empty();
-        $.each(data, function (i, item) {
-            $('#crna').append($('<option>', { 
-                value: item.UserID,
-                text : item.LastName
-            }));
-        });
-    }
-    function PopulateREPMembers(data) {
-        $('#rep').empty();
-        $.each(data, function (i, item) {
-            $('#rep').append($('<option>', { 
-                value: item.UserID,
-                text : item.LastName
-            }));
-        });
+    function PopulateMembers(data) {
+        $('#assignmentTable > tbody > tr').each(function (i, item) {
+            $.each(data, function (j, nameItem) {
+                if(nameItem.RoleID == $('#role' + i).val()){
+                    $('#name' + i).append($('<option>', { 
+                        value: nameItem.UserID,
+                        text : nameItem.LastName
+                    }));
+                }
+            });
+        })
     }
 
     function PopulateRoomDropDown(data) {
@@ -553,87 +547,89 @@ define(['jquery',
 
     function updateTeamAssignmentsButtonClicked() {
 
-        if($('#updatePA').is(":checked")){
-            $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-                var id = $(this).attr("id");
-                surgery.updateTeamAssignments(
-                    id, //surgeryId
-                    $('#pa').val(), //userID
-                    1, //Set active to true
-                    function () {       //Success callback
-                        alert("Successfully added member");
-                    }
-                );
-            });
-        }
-        else if($('#updateCRNA').is(":checked")){
-            $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-                var id = $(this).attr("id");
-                surgery.updateTeamAssignments(
-                    id, //surgeryId
-                    $('#crna').val(), //userID
-                    1,
-                    function () {       //Success callback
-                        alert("Successfully added member");
-                    }
-                );
-            });
-        }
-        else if($('#updateREP').is(":checked")){
-            $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-                var id = $(this).attr("id");
-                surgery.updateTeamAssignments(
-                    id, //surgeryId
-                    $('#rep').val(), //userID
-                    1,
-                    function () {       //Success callback
-                        alert("Successfully added member");
-                    }
-                );
-            });
-        }
-        else if($('#deletePA').is(":checked")){
-            $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-                var id = $(this).attr("id");
-                surgery.updateTeamAssignments(
-                    id, //surgeryId
-                    $('#pa').val(), //userID
-                    0, //set active to false
-                    function () {       //Success callback
-                        alert("Successfully removed member");
-                    }
-                );
-            });
-        }
-        else if($('#deleteCRNA').is(":checked")){
-            $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-                var id = $(this).attr("id");
-                surgery.updateTeamAssignments(
-                    id, //surgeryId
-                    $('#crna').val(), //userID
-                    0, //set active to false
-                    function () {       //Success callback
-                        alert("Successfully removed member");
-                    }
-                );
-            });
-        }
-        else if($('#deleteREP').is(":checked")){
-            $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-                var id = $(this).attr("id");
-                surgery.updateTeamAssignments(
-                    id, //surgeryId
-                    $('#rep').val(), //userID
-                    0, //set active to false
-                    function () {       //Success callback
-                        alert("Successfully removed member");
-                    }
-                );
-            });
-        }
-        else{
-            alert("Please select at least one team member to assign")
-        }
+        $('#assignmentTable > tbody > tr').each(function (i, item) {
+            if($('#update' + i).is(":checked")){
+                $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
+                    var id = $(this).attr("id");
+                    surgery.updateTeamAssignments(
+                        id, //surgeryId
+                        $('#name' + i).val(), //userID
+                        1, //Set active to true
+                        function () {       //Success callback
+                            alert("Successfully added member");
+                        }
+                    );
+                });
+            }
+            else if($('#delete' + i).is(":checked")){
+                $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
+                    var id = $(this).attr("id");
+                    surgery.updateTeamAssignments(
+                        id, //surgeryId
+                        $('#name' + i).val(), //userID
+                        0, //set active to false
+                        function () {       //Success callback
+                            alert("Successfully removed member");
+                        }
+                    );
+                });
+            }
+            else{
+                alert("Please select at least one team member to assign")
+            }
+        });
+        // else if($('#updateCRNA').is(":checked")){
+        //     $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
+        //         var id = $(this).attr("id");
+        //         surgery.updateTeamAssignments(
+        //             id, //surgeryId
+        //             $('#crna').val(), //userID
+        //             1,
+        //             function () {       //Success callback
+        //                 alert("Successfully added member");
+        //             }
+        //         );
+        //     });
+        // }
+        // else if($('#updateREP').is(":checked")){
+        //     $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
+        //         var id = $(this).attr("id");
+        //         surgery.updateTeamAssignments(
+        //             id, //surgeryId
+        //             $('#rep').val(), //userID
+        //             1,
+        //             function () {       //Success callback
+        //                 alert("Successfully added member");
+        //             }
+        //         );
+        //     });
+        // }
+        // else if($('#deletePA').is(":checked")){
+        //     $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
+        //         var id = $(this).attr("id");
+        //         surgery.updateTeamAssignments(
+        //             id, //surgeryId
+        //             $('#pa').val(), //userID
+        //             0, //set active to false
+        //             function () {       //Success callback
+        //                 alert("Successfully removed member");
+        //             }
+        //         );
+        //     });
+        // }
+        // else if($('#deleteREP').is(":checked")){
+        //     $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
+        //         var id = $(this).attr("id");
+        //         surgery.updateTeamAssignments(
+        //             id, //surgeryId
+        //             $('#rep').val(), //userID
+        //             0, //set active to false
+        //             function () {       //Success callback
+        //                 alert("Successfully removed member");
+        //             }
+        //         );
+        //     });
+        // }
         
 
     }
