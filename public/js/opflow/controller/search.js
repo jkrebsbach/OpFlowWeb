@@ -183,12 +183,12 @@ define(['jquery',
         });
 
         $( "#assignmentTable" ).on("change", "select:not(.select2theme)", function() {
-            $('#assignmentTable > tbody > tr').each(function (i, item) {
-                $('#role' + i).on("change", function(){
-                    var empty = i;
-                    getTeamAssignmentList($("#role" + i).val(), empty);
-                });
-            });
+            var location = $(this).attr('id');
+            var val = $(this).val();
+            var associatedElement = $(this).attr('id').split("role");
+            document.getElementById("name" + associatedElement[1]).options.length = 0;
+            getTeamAssignmentList($(this).val());
+
           });
         
 
@@ -415,7 +415,7 @@ define(['jquery',
         });
     }
 
-    function getTeamAssignmentList(role, empty){
+    function getTeamAssignmentList(role){
         //alert(locationId);
         //First we have to do another API call to get the patientInfo.
         var url = `/api/User/SearchUsers?roleId=${role}`;
@@ -428,7 +428,6 @@ define(['jquery',
                 "Authorization": "Bearer " + localStorage.access_token
             },
             success : function(data) {
-                $('#name' + empty).empty();
                 PopulateMembers(data);
             },
             error: function (xhr, ajaxOptions, thrownError) {
@@ -554,7 +553,7 @@ define(['jquery',
                     surgery.updateTeamAssignments(
                         id, //surgeryId
                         $('#name' + i).val(), //userID
-                        1, //Set active to true
+                        true, //Set active to true
                         function () {       //Success callback
                             alert("Successfully added member");
                         }
@@ -567,15 +566,12 @@ define(['jquery',
                     surgery.updateTeamAssignments(
                         id, //surgeryId
                         $('#name' + i).val(), //userID
-                        0, //set active to false
+                        false, //set active to false
                         function () {       //Success callback
                             alert("Successfully removed member");
                         }
                     );
                 });
-            }
-            else{
-                alert("Please select at least one team member to assign")
             }
         });
         // else if($('#updateCRNA').is(":checked")){
