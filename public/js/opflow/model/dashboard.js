@@ -53,14 +53,27 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        
-
         /**
          * Advance to next step
          */
         startSurgery: function (surgeryId, successCallback) {
             opflowXhr.post(
                 '/api/surgery/start?' + $.param(
+                    {
+                        surgeryId: surgeryId
+                    }
+                ),
+                {},
+                successCallback
+            );
+        },
+
+        /**
+         * Finish the surgery
+         */
+        finishSurgery: function (surgeryId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/finish?' + $.param(
                     {
                         surgeryId: surgeryId
                     }

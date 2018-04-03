@@ -38,12 +38,12 @@
                 </td>
                 <td class="content-app-heading-table-label">Arm & Leg Position</td>
                 <td>
-                    <select name="armLegPosition" id="arm-leg-position" class="bg-info">
-                        <option value="arms_in.png">Arms In</option>
-                        <option value="both_arms_out.png">Both Arms Out</option>
-                        <option value="left_arm_out.png">Left Arm Out</option>
-                        <option value="lithotomy.png">Lithotomy</option>
-                        <option value="right_arm_out.png">Right Arm Out</option>
+                    <select name="armLegPosition" id="arm-leg-position">
+                        <option value="1" {{#ifvalue this.PatientExtremityPositionID value=1}}selected="selected"{{/ifvalue}}>Arms In</option>
+                        <option value="2" {{#ifvalue this.PatientExtremityPositionID value=2}}selected="selected"{{/ifvalue}}>Both Arms Out</option>
+                        <option value="3" {{#ifvalue this.PatientExtremityPositionID value=3}}selected="selected"{{/ifvalue}}>Left Arm Out</option>
+                        <option value="4" {{#ifvalue this.PatientExtremityPositionID value=4}}selected="selected"{{/ifvalue}}>Lithotomy</option>
+                        <option value="5" {{#ifvalue this.PatientExtremityPositionID value=5}}selected="selected"{{/ifvalue}}>Right Arm Out</option>
                     </select>
                 </td>
             </tr>

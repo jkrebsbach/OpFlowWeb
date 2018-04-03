@@ -652,7 +652,7 @@ define([
      * Adjust the needle/sharps count
      */
     var adjustCounts = function (countType, increment) {
-        var input = (countType == 'needle' ? '#needle-count-input' : '#sharp-count-input');
+        var input = '#' + countType + '-count-input';
         var newVal = parseInt($(input).val()) + increment;
 
         $(input).val(newVal < 0 ? 0 : newVal);
@@ -672,8 +672,7 @@ define([
 
         if (surgery.StepID == flowSteps.length) {
             dashboard.finishSurgery(surgeryId, function (data) {
-                loadSurgeryTimings();
-                alert('Surgery is finished');
+                window.location = '/schedule.html';
             });
             return;
         }

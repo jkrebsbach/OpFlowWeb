@@ -26,6 +26,7 @@ define([
         RoomSetupID: roomSetupId,
         RoomTypeID: 0,
         PatientPositionID: 0,
+        PatientExtremityPositionID: 0,
         RoomTypeDescription: "string",
         OwnerUserID: 0,
         SetupName: "string",
@@ -109,6 +110,15 @@ define([
     };
 
     /**
+     * Updates the Patient Position image based on the current selection of the Patient Position dropdown.
+     * @param patientPosition
+     * @private
+     */
+    var _updateArmLegPositionImage = function (patientExtremityPositionId) {
+        $('#arm-leg-position-image').prop('src', '/img/arm_leg_positions/' + patientExtremityPositionId + '.png');
+    };
+
+    /**
      * Return a populated RoomSetup object based on both initial parameters and changes to the UI.
      * @return {Object}
      * @private
@@ -130,6 +140,7 @@ define([
         // Update the model with values from the current state of the UI
         roomSetup.RoomTypeID = $('#room-type').val();
         roomSetup.PatientPositionID = $('#patient-position').val();
+        roomSetup.PatientExtremityPositionID = $('#arm-leg-position').val();
         roomSetup.PatientPosition = $('#patient-position:selected').text();
         roomSetup.BedOrientation = $('#bed-orientation').val();
 
@@ -305,6 +316,7 @@ define([
 
                                 _refreshPatientPositionPlaceholders();
                                 _updatePatientPositionImage(roomSetup.PatientPositionID);
+                                _updateArmLegPositionImage(roomSetup.PatientExtremityPositionID);
 
                                 successCallback(context);
                             });
@@ -320,6 +332,13 @@ define([
          * @return void
          */
         updatePatientPositionImage: _updatePatientPositionImage,
+
+        /**
+         * Expose the updatePatientPosition function to the public
+         * @param armLegPosition
+         * @return void
+         */
+        updateArmLegPositionImage: _updateArmLegPositionImage,
 
         /**
          * Expose the updateBedOrientationImage function to the public

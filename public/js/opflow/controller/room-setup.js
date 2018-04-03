@@ -186,7 +186,7 @@ define([
      */
     var updateArmLegPositionImage = function()
     {
-        $('#arm-leg-position-image').prop('src', '/img/arm_leg_positions/' + $('#arm-leg-position').val());
+        $('#arm-leg-position-image').prop('src', '/img/arm_leg_positions/' + $('#arm-leg-position').val() + '.png');
     };
 
     var updatePatientPositionImage = function()
