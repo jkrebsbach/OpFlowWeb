@@ -147,7 +147,7 @@ define([
             $('#debrief-insert-modal').modal('show');
 
             var type = actionElement.data('type');
-            var section = actionElement.data('section');
+            var categoryId = actionElement.data('category-id');
 
             var insertAction = 'Add action item for surgery';
             if (actionElement.data('type') === 'phrase') {
@@ -157,9 +157,11 @@ define([
                 insertAction = 'New surgeon note for flow';
             }
 
+            $('.debrief-item-title').val('');
+
             // preserve data to retrieve later
             $('.debrief-insert-button').data('type', type)
-                .data('section', section);
+                .data('category-id', categoryId);
 
             $('#debrief-insert-action').text(insertAction);
         };
@@ -179,16 +181,26 @@ define([
             $('#surgery-debrief-modal').modal('hide');
 
             var type = actionButton.data('type');
-            var section = actionButton.data('section');
+            var stepId = $('.debrief-flow-step-select').val();
+            var roleId = $('.debrief-flow-role-select').val();
 
             if (type === 'phrase') {
+                var categoryId = actionButton.data('category-id');
+
                 // insert new smart phrase
-                debrief.newSmartPhrase(section, itemText, function (data) {
+                debrief.newSmartPhrase(itemText, categoryId, stepId, roleId, function (data) {
+                    // refresh surgery debrief modal with new information
+                    showSurgeryDebriefModal();
+                });
+            } else if (type === 'surgeon') {
+
+                // insert new smart phrase
+                debrief.newSurgeonNote(itemText, surgery.FlowID, stepId, roleId, function (data) {
                     // refresh surgery debrief modal with new information
                     showSurgeryDebriefModal();
                 });
             } else {
-                // add action item to surgery
+            // add action item to surgery
                 debrief.newActionItem(surgery.FlowID, itemText, function (data) {
                     // refresh surgery debrief modal with new information
                     showSurgeryDebriefModal();

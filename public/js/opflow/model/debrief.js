@@ -39,15 +39,36 @@ define([
         /**
          * Create new smart phrase
          */
-        newSmartPhrase: function (category, phrase, successCallback) {
+        newSmartPhrase: function (phrase, categoryId, stepId, roleId, successCallback) {
             opflowXhr.post(
                 '/api/surgery/smartPhrase?' + $.param(
                     {
                     }
                 ),
                 {
-                    Category: category,
-                    Phrase: phrase
+                    Phrase: phrase,
+                    CategoryID: categoryId,
+                    StepID: stepId,
+                    RoleID: roleId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Create new smart phrase
+         */
+        newSurgeonNote: function (phrase, flowId, stepId, roleId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/surgeonNote?' + $.param(
+                    {
+                    }
+                ),
+                {
+                    Phrase: phrase,
+                    FlowID: flowId,
+                    StepID: stepId,
+                    RoleID: roleId
                 },
                 successCallback
             );
