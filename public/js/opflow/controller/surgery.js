@@ -50,13 +50,7 @@ define([
     ) {
 
     // Which card, flow, patient, and room are assigned to this surgery
-    var surgeryId = surgeryId = window.currentSurgeryId();
-
-    var cardId = null;
-    var flowId = null;
-    var patientId = null;
-    var roomId = null;
-    var roomSetupId = null;
+    var surgeryId = window.currentSurgeryId();
 
     var roomTabLoaded = false;
 
@@ -232,20 +226,13 @@ define([
 
             // Load surgery debrief tab
             debriefController.loadSurgeryDebriefData(surgery);
-
-            // IDs for objects associated with this surgery:
-            patientId = data.PatientID;
-            cardId = data.CardID;
-            flowId = data.FlowID;
-            roomId = data.RoomID;
-            roomSetupId = data.RoomSetupID;
-
+            
             // Update the Edit Room Setup button link
             var $editRoomSetupBtn = $('#edit-room-setup-btn');
-            if (roomSetupId == null) {
+            if (surgery.RoomSetupID == null) {
                 $editRoomSetupBtn.prop('href', '/room-setup.html');
             } else {
-                $editRoomSetupBtn.prop('href', $editRoomSetupBtn.attr('href') + roomSetupId);
+                $editRoomSetupBtn.prop('href', $editRoomSetupBtn.attr('href') + surgery.RoomSetupID);
             }
 
             // Compile handlebars templates while waiting for ajax response
@@ -253,7 +240,7 @@ define([
             var cardTemplate = hbr.compile($('#card-template').html());
 
             // Fetch patient data
-            patient.get(patientId, function (patientData) {
+            patient.get(surgery.PatientID, function (patientData) {
 
                 patientData.Age = moment().diff(patientData.BirthDate, 'years');
                 $('#patient').html(patientTemplate(patientData));
@@ -283,22 +270,22 @@ define([
             });
 
             // Fetch card data
-            cards.get(cardId, function(data) {
+            cards.get(surgery.CardID, function(data) {
                 var context = { cardData: data[0] };
-                cards.getCardItems(cardId, function(items) {
+                cards.getCardItems(surgery.CardID, function(items) {
                     context.items = items;
                     $('#card').html(cardTemplate(context));
                 });
             });
 
             // Fetch flow data
-            flowPartial.setFlowId(flowId);
+            flowPartial.setFlowId(surgery.FlowID);
             flowPartial.init();
             
             $('#room-setup-description').html(surgery.RoomSetupDescription);
 
             // Fetch Room Setup Data
-            rooms.get(roomId, function(data) {
+            rooms.get(surgery.RoomID, function(data) {
                 if (!(data instanceof Array)) {
                     return;
                 }
@@ -381,8 +368,8 @@ define([
         }
 
         // Fetch card data - Equipment on the card should be pre-populated on the Room Setup tab
-        if (cardId != null) {
-            cards.getCardItems(cardId, function(items) {
+        if (surgery.CardID != null) {
+            cards.getCardItems(surgery.CardID, function(items) {
                 var cardEquipmentItems = [];
                 // Filter the list by EQUIPMENT items only.
                 for (var i = 0; i < items.length; i++) {
@@ -399,10 +386,10 @@ define([
 
 
                 roomSetupPartial.injectAdditionalEquipmentItems(cardEquipmentItems);
-                roomSetupPartial.showRoomSetup(roomSetupId, true, function() {});
+                roomSetupPartial.showRoomSetup(surgery.RoomSetupID, true, function() {});
             });
         } else {
-            roomSetupPartial.showRoomSetup(roomSetupId, true, function() {});
+            roomSetupPartial.showRoomSetup(surgery.RoomSetupID, true, function() {});
         }
 
         roomTabLoaded = true;

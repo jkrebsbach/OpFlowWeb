@@ -482,7 +482,7 @@ define([
                 equipmentPanel.html(equipmentListTemplate(roomSetup.SetupEquipment));
 
                 // Render the room setup image in the Room tab
-                roomSetupPartial.showRoomSetup(1, true, function() {});
+                roomSetupPartial.showRoomSetup(surgery.RoomSetupID, true, function() {});
 
             });
     }
