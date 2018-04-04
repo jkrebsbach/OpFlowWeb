@@ -3,6 +3,8 @@
  */
 define([
     'jquery',
+    'moment',
+    'datepicker',
     'handlebars',
     'lodash',
     'text!opflow/view/surgery/app-content-header.html',
@@ -26,6 +28,8 @@ define([
     'opflow/model/bundles'
 ], function(
     $,
+    moment,
+    datepicker,
     hbr,
     lodash,
     headerTemplate,
@@ -59,6 +63,10 @@ define([
      * @return void
      */
     var init = function() {
+
+        $('.datepicker').datetimepicker({
+            format: 'MM/DD/YYYY'
+        });
 
         // Event handler for Select Card modal
         $('#surgery-tab-panels-container').on('click', '#select-card-modal-link', function(e) {
@@ -177,7 +185,7 @@ define([
 
         var startTime = moment(surgery.ScheduleDateTime).format('HH:mm');
         $('select.surgery-start-time').val(startTime);
-        var scheduleDate = moment(surgery.ScheduleDateTime).format('YYYY-MM-DD');
+        var scheduleDate = moment(surgery.ScheduleDateTime).format('MM/DD/YYYY');
         $('input.surgery-schedule-date').val(scheduleDate);
 
         // Only send broadcast messages to "Role 100" users
@@ -203,7 +211,7 @@ define([
         var scheduleDate = $('input.surgery-schedule-date').val();
         var notificationUser = $('select.surgery-edit-broadcast').val();
 
-        var surgeryDateTime = scheduleDate + 'T' + startTime;
+        var surgeryDateTime = scheduleDate + ' ' + startTime;
 
         surgery.updateSurgeryProperties(surgery.SurgeryID, roomId, surgeryDateTime, notificationUser, function(data) {
             window.location.reload();

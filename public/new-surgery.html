@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 
 <!--  -----------------------------------------------------------------------------------------------------------    -->
@@ -26,6 +26,8 @@
     <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
     <!-- WHIRL (spinners)-->
     <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
+    <!-- DATEPICKER -->
+    <link rel="stylesheet" href="vendor/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css">
     <!-- =============== PAGE VENDOR STYLES ===============-->
     <!-- WEATHER ICONS-->
     <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
@@ -39,7 +41,6 @@
 
 
     <!-- =============== VENDOR SCRIPTS ===============-->
-
     <!-- JQUERY-->
     <script src="../vendor/jquery/dist/jquery.js"></script>
     <!-- JQUERY UI-->
@@ -51,14 +52,14 @@
     <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
     <!-- SLIMSCROLL-->
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
-
+    
     <!-- Require.js -->
     <script src="js/require.js"></script>
     <script>
         var OpFlow = OpFlow || {};
         // Load global modules -- do not edit this line
         // Functionality that is common to all pages in the app is managed from the global.js module.
-        require(['js/global.js'], function() {
+        require(['js/global.js'], function () {
 
 
             // Load page-specific modules -- change this line to require the specific controller for this page.
@@ -220,8 +221,12 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                 <div class="form-row">
                                     <div class="col has-feedback">
                                         <label>DOB</label>
-                                        <input class="form-control" id="dateOfBirth" type="date">
-                                        <span class="fa fa-calendar form-control-feedback text-muted"></span>
+                                        <div class="input-group date datepicker">
+                                            <input class="form-control " id="dateOfBirth" type="text">
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar text-muted"></span>
+                                            </span>
+                                        </div>
                                     </div>
                                     <div class="col">
                                         <label>Gender</label>
@@ -243,7 +248,12 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                 </div>
                                 <div class="form-group">
                                     <label>Date</label>
-                                    <input class="form-control" id="dateofsurgery" type="date" autocomplete="off">
+                                    <div class="input-group date datepicker">
+                                        <input class="form-control" id="dateofsurgery" type="text" autocomplete="off">
+                                        <span class="input-group-addon">
+                                            <span class="fa fa-calendar text-muted"></span>
+                                        </span>
+                                    </div>
                                 </div>
                                 <div class="form-group">
                                     <label>Time</label>

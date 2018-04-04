@@ -6,9 +6,11 @@ define(['jquery',
         'opflow/model/surgery',
         'opflow/model/room',
         'opflow/model/cards',
+        'moment',
+        'datepicker',
         'handlebars',
         'text!opflow/view/new-surgery/app-content-header.html'],
-    function ($, newSurgery, surgery, room, card, hbr, template) {
+    function ($, newSurgery, surgery, room, card, moment, datepicker, hbr, template) {
 
     /**
      * Initialize the page.
@@ -28,6 +30,10 @@ define(['jquery',
         $('#defaultCard').attr('disabled', 'disabled');
         $('#defaultFlow').attr('disabled', 'disabled');
         $('#defaultRoom').attr('disabled', 'disabled');
+
+        $('.datepicker').datetimepicker({
+            format: 'MM/DD/YYYY'
+        });
 
         //Load list of specialtys on initialization
         initAPIcall(providerId, locationId);

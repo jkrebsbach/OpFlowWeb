@@ -18,6 +18,8 @@ requirejs.config({
     paths: {
         jquery: '../vendor/jquery/dist/jquery',
         jqueryUi: '../vendor/jquery-ui',
+        moment:'../vendor/moment/min/moment-with-locales.min',
+        datepicker:'../vendor/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min',
         handlebars: '../vendor/handlebars/handlebars',
         lodash: '../vendor/lodash/lodash.min',
         select2: '../vendor/select2/dist/js/select2',
@@ -31,7 +33,7 @@ requirejs.config({
 });
 
 // Start the main app logic.
-requirejs(['jquery', 'handlebars', 'bootstrap'], function($, hbr, bs) {
+requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, mom) {
 
     var loginPage = '/index.html';
 
