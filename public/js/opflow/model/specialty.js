@@ -52,6 +52,40 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        /**
+         * Pass a list of users for the surgery to the success callback
+         * @param id
+         * @param successCallback
+         */
+        loadBundle: function (specialtyId, successCallback) {
+            opflowXhr.get(
+                '/api/Bundle',
+                {
+                    specialtyId: specialtyId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Pass a list of users for the surgery to the success callback
+         * @param id
+         * @param successCallback
+         */
+        loadDefaults: function (cptCode, successCallback) {
+            opflowXhr.get(
+                '/api/card',
+                {
+                    cptCode: cptCode
+                },
+                successCallback
+            );
         }
+
+
+
+
     };
 });

@@ -6,11 +6,12 @@ define(['jquery',
         'opflow/model/surgery',
         'opflow/model/room',
         'opflow/model/cards',
+        'opflow/model/specialty',
         'moment',
         'datepicker',
         'handlebars',
         'text!opflow/view/new-surgery/app-content-header.html'],
-    function ($, newSurgery, surgery, room, card, moment, datepicker, hbr, template) {
+    function ($, newSurgery, surgery, room, card, specialty, moment, datepicker, hbr, template) {
 
     /**
      * Initialize the page.
@@ -36,7 +37,7 @@ define(['jquery',
         });
 
         //Load list of specialtys on initialization
-        initAPIcall(providerId, locationId);
+        initAPIcall();
         getRoomList();
 
         // Asynchronously load and compile the content-app-header template for this page.
@@ -53,8 +54,8 @@ define(['jquery',
             $('#Bundle').removeAttr('disabled');
             
             specialtyId = $('#Specialty').val();
-            APIcall('loadBundle', specialtyId, providerId, locationId);
-            APIcall('loadSurgeon', specialtyId, providerId, locationId);
+            APIcall('loadBundle', specialtyId);
+            APIcall('loadSurgeon', specialtyId);
             
 
         });
@@ -74,12 +75,12 @@ define(['jquery',
 
         //If you leave the CPT Code(s) section OR press enter inside of it, call API
         $('#CPTCodes').focusout(function(){
-            APIcall('loadDefaultCardFlowRoomFromCPT', specialtyId, providerId, locationId);
+            APIcall('loadDefaultCardFlowRoomFromCPT', specialtyId);
         });
 
         $('#CPTCodes').on("keypress", function(e) {
             if (e.keyCode == 13) {
-                APIcall('loadDefaultCardFlowRoomFromCPT', specialtyId, providerId, locationId);
+                APIcall('loadDefaultCardFlowRoomFromCPT', specialtyId);
             }
         });
 
@@ -98,27 +99,11 @@ define(['jquery',
     }
 
     function initAPIcall(providerId, locationId){
-        var url = `/api/Specialty?providerId=${providerId}&locationId=${locationId}`;
-    
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
+        specialty.get(
+            function(data){
                 PopulateSpecialtyDropDown(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
             }
-        });
+        );
     }
 
     function getRoomList(){
@@ -139,49 +124,41 @@ define(['jquery',
                 });
     }
 
-    function APIcall(option, specialtyId, providerId, locationId){
+    function APIcall(option, specialtyId){
         //debugger;
         var url = '';
         switch(option) {
             case 'loadBundle':
-                url = `/api/Bundle?specialtyId=${specialtyId}&providerId=${providerId}&locationId=${locationId}`;
+                specialty.loadBundle(
+                    specialtyId,
+                    function(data){
+                        PopulateOtherFields(data,option);
+                    }
+                );
                 break;
             case 'loadSurgeon':
-                url = `/api/Surgeon?specialtyId=${specialtyId}&providerId=${providerId}&locationId=${locationId}`;
+                specialty.getSurgeonBySpecialty(
+                    specialtyId,
+                    function(data){
+                        PopulateOtherFields(data,option);
+                    }
+                );
                 break;
             case 'loadDefaultCardFlowRoomFromCPT':
                 //Grab value from CPT code box for API call
                 var cptCode = $('#CPTCodes').val();
-                url = `/api/card/proceduredefault?providerId=${providerId}&locationId=${locationId}&cptCode=${cptCode}`;
+                specialty.loadDefaults(
+                    cptCode,
+                    function(data){
+                        PopulateOtherFields(data,option);
+                    }
+                );
                 break;
             default:
                 url = '';
                 console.log("An error has occured");
                 break;
         }
-
-
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                PopulateOtherFields(data,option);
-               
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-                //DisplayMessage(errMsg);
-           
-            }
-        });
     }
 
     function PopulateSpecialtyDropDown(data) {
