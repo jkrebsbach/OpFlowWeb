@@ -124,6 +124,26 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Pass a list of items for the card to the success callback
+         * @param id
+         * @param successCallback
+         */
+        searchCases: function (caseNbr, surgeonUserId, roomId, begDate, endDate, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/searchCases',
+                {
+                    caseNbr: caseNbr,
+                    surgeonUserId: surgeonUserId,
+                    roomId: roomId,
+                    begDate: begDate,
+                    endDate: endDate,
+                    successCallback: successCallback
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided surgery object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback

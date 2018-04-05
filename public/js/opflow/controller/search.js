@@ -4,10 +4,15 @@
 define(['jquery', 
         'handlebars', 
         'opflow/model/search',
-        'opflow/model/surgery', 
+        'opflow/model/surgery',
+        'opflow/model/users',
+        'opflow/model/room', 
+        'opflow/model/specialty', 
+        'moment',
+        'datepicker',
         'text!opflow/view/search/app-content-header.html', 
         'text!opflow/view/search/list.html' ], 
-    function($, hbr, search, surgery, template, listTemplate) {
+    function($, hbr, search, surgery, users, room, specialty, moment, datepicker, template, listTemplate) {
     /**
      * Initialize the page.
      * @return void
@@ -32,21 +37,18 @@ define(['jquery',
         $('#content-app-heading').html(compiledHeader(context));
         $('#search-list-target').html(compiledListTemplate);
 
+        $('.datepicker').datetimepicker({
+            format: 'MM/DD/YYYY'
+        });
+
 
         //hide endDate until needed
-        $('#endDate').hide();
-        $('#endDateLabel').hide();
+        $("#startDate").prop("disabled", true);
+        $("#endDate").prop("disabled", true);
         $("#surgeonName").prop("disabled", true);
-        getRoomList(1);
-        getSpecialtyList(1,1);
+        getRoomList();
+        getSpecialtyList();
 
-
-        //Get CRNA
-        getTeamAssignmentList(4);
-        //Get PA
-        getTeamAssignmentList(5);
-        //Get REP
-        getTeamAssignmentList(10);
 
         $('#updateTeam').click(function() {
             updateTeamAssignmentsButtonClicked(); 
@@ -60,8 +62,8 @@ define(['jquery',
             $("#specialtyName").prop("disabled", true);
             $("#startDate").prop('disabled', true);
             $("#endDate").prop('disabled', true);
-            $('#endDate').hide();
-            $('#endDateLabel').hide();
+            $("#startDate").prop("disabled", true);
+            $("#endDate").prop("disabled", true);
         });
 
         //if they click away, see if they emptied the caseNumber field, if they have, reenable everything
@@ -79,8 +81,9 @@ define(['jquery',
 
         $('#roomNumber').focusin(function (){
             searchOption = "searchUsingRoomNumber";
-            $('#endDate').show();
-            $('#endDateLabel').show();
+            $("#startDate").prop("disabled", false);$("#startDate").prop("disabled", false);
+            $("#endDate").prop("disabled", false);
+            $("#surgeonName").prop("disabled", false);
             $("#caseNumber").prop("disabled", true);
             $("#surgeonName").prop("disabled", true);
             $("#specialtyName").prop("disabled", true);
@@ -111,8 +114,9 @@ define(['jquery',
         });
 
         $('#searchButton').click(function() {
-            //console.log(caseNumber);
-            //alert(searchOption);
+            $('#assignmentTable tbody').empty();
+            $('#assignmentTable tbody').append('<tr><td><select class="form-control" style="width:100%" id="role0"><option value="1">Surgeon</option><option value="2">Circulator</option><option value="3">Scrub Tech</option><option value="4">CRNA</option><option value="5">PA</option><option value="7">Front Desk</option><option value="8">Scheduler</option><option value="9">Administration</option><option value="10">Representative</option><option value="11">Anesthesiologist</option></select></td><td><select class="form-control select2Theme" style="width:100%" id="name0"></select></td><td><label class="switch switch-sm"><input name="update0" id="update0" type="checkbox"><span></span></label></td><td><label class="switch switch-sm"><input name="delete0" id="delete0" type="checkbox"><span></span></label></td><td></td></tr>');
+            assignmentRowCount = 0;
             if(searchOption == "searchUsingCaseNumber"){
                 var caseNumber = $('#caseNumber').val();
                 APIcall(caseNumber , null, null, null, null);
@@ -130,17 +134,16 @@ define(['jquery',
         });
 
         $('#clearButton').click(function() {
-            $('input').val('');
-            $('select').val('');
-
+            $('.content-app-heading-table input').val('');
+            $('.content-app-heading-table select').val('');
             $('select').prop('disabled', false);
             $('input').prop('disabled', false);
         });
 
         $('#surgeonName').focusin(function (){
             searchOption = "searchUsingSurgeonName";
-            $('#endDate').show();
-            $('#endDateLabel').show();
+            $("#startDate").prop("disabled", false);
+            $("#endDate").prop("disabled", false);
             $("#caseNumber").prop("disabled", true);
             $("#roomNumber").prop("disabled", true);
             var now = new Date();
@@ -188,7 +191,6 @@ define(['jquery',
             var associatedElement = $(this).attr('id').split("role");
             document.getElementById("name" + associatedElement[1]).options.length = 0;
             getTeamAssignmentList($(this).val());
-
           });
         
 
@@ -208,66 +210,10 @@ define(['jquery',
                 });
             });
         });
-        // $('#updateCRNA').click(function() {
-        //     if(this.checked){
-        //         $('#deleteCRNA').prop('checked', false); 
-        //     }
-        // });
-        // $('#deleteCRNA').click(function() {
-        //     if(this.checked){
-        //         $('#updateCRNA').prop('checked', false); 
-        //     }
-        // });
-        // $('#updateREP').click(function() {
-        //     if(this.checked){
-        //         $('#deleteREP').prop('checked', false); 
-        //     }
-        // });
-        // $('#deleteREP').click(function() {
-        //     if(this.checked){
-        //         $('#updateREP').prop('checked', false); 
-        //     }
-        // });
 
         $('#addNewRow').on('click', function() {
             assignmentRowCount++;
-            $('#assignmentTable').append(
-            `<tr>
-                <td>
-                        <select class="form-control" style="width:100%" id="role`+ (assignmentRowCount) +`">
-                            <option value="1">Surgeon</option>
-                            <option value="2">Circulator</option>
-                            <option value="3">Scrub Tech</option>
-                            <option value="4">CRNA</option>
-                            <option value="5">PA</option>
-                            <option value="7">Front Desk</option>
-                            <option value="8">Scheduler</option>
-                            <option value="9">Administration</option>
-                            <option value="10">Representative</option>
-                            <option value="11">Anesthesiologist</option>
-                            </select>
-                    </td>
-                <td>
-                    <select class="form-control select2Theme" style="width:100%" id="name`+ (assignmentRowCount) +`">
-                        
-                    </select>
-
-                </td>
-                <td>
-                    <label class="switch switch-sm">
-                        <input name="update` + (assignmentRowCount) +`" id="update` + (assignmentRowCount) +`" type="checkbox">
-                        <span></span>
-                    </label>
-                </td>
-                <td>
-                    <label class="switch switch-sm">
-                        <input name="delete` + (assignmentRowCount) +`" id="delete` + (assignmentRowCount) +`" type="checkbox">
-                        <span></span>
-                    </label>
-                </td>
-                <td></td>
-            </tr>`
-        );
+            $('#assignmentTable').append('<tr><td><select class="form-control" style="width:100%" id="role'+ (assignmentRowCount) +'"><option value="1">Surgeon</option><option value="2">Circulator</option><option value="3">Scrub Tech</option><option value="4">CRNA</option><option value="5">PA</option><option value="7">Front Desk</option><option value="8">Scheduler</option><option value="9">Administration</option><option value="10">Representative</option><option value="11">Anesthesiologist</option></select></td><td><select class="form-control select2Theme" style="width:100%" id="name' + (assignmentRowCount) +'"></select></td><td><label class="switch switch-sm"><input name="update' + (assignmentRowCount) +'" id="update' + (assignmentRowCount) +'" type="checkbox"><span></span></label></td><td><label class="switch switch-sm"><input name="delete' + (assignmentRowCount) +'" id="delete' + (assignmentRowCount) +'" type="checkbox"><span></span></label></td><td></td></tr>');
         });
 
         
@@ -277,194 +223,80 @@ define(['jquery',
     function APIcall(caseNumber, surgeonUser, roomId, startDate, endDate){ //Toss in all parameters and only grab the necessary ones
         //URL for searchCaseNumberAPIcall(caseNumber){
         if(searchOption == "searchUsingCaseNumber"){
-            var url = `/api/Surgery/searchCases?caseNbr=${caseNumber}`;
+            surgery.searchCases(
+                caseNumber,
+                null,
+                null,
+                null,
+                null,
+                function(data){
+                    PopulateListFromAPI(data);
+                }
+            );
         }
-        //URL for searchRoomNumberAPIcall(roomId, startDate, endDate){
+
         else if(searchOption == "searchUsingRoomNumber"){
-            var url = `/api/Surgery/searchCases?roomId=${roomId}&begDate=${startDate}&endDate=${endDate}`;
+            surgery.searchCases(
+                null,
+                null,
+                roomId,
+                startDate,
+                endDate,
+                function(data){
+                    PopulateListFromAPI(data);
+                }
+            );
         }
-        //URL for searchSurgeonNameAPIcall(surgeonUser, startDate, endDate){
         else if(searchOption == "searchUsingSurgeonName"){
-            var url = `/api/Surgery/searchCases?surgeonUserId=${surgeonUser}&begDate=${startDate}&endDate=${endDate}`;
+            surgery.searchCases(
+                null,
+                surgeonUser,
+                null,
+                startDate,
+                endDate,
+                function(data){
+                    PopulateListFromAPI(data);
+                }
+            );
         }
         else{
             alert("Please Enter a Case Number, Room Number or Surgeon");
         }
-
-    
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                PopulateListFromAPI(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
-            }
-        });
     }
 
-
-    function getRoomList(locationId){
-        //alert(locationId);
-        //First we have to do another API call to get the patientInfo.
-        var url = `/api/Room?locationId=${locationId}`;
-        var result;
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                PopulateRoomDropDown(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
+    function getSurgeonList(specialtyId){
+        specialty.getSurgeonBySpecialty(
+            specialtyId,
+            function(data){
+                PopulateSurgeonDropDown(data);
             }
-        });
-   }
-
-   function getSurgeonList(specialtyId){
-    var url = `/api/Surgeon?specialtyId=${specialtyId}`;
-
-    $.ajax
-    ({
-        url : 'https://opflowservice.azurewebsites.net' + url,
-        type : 'GET',
-        dataType : 'json',
-        headers: {
-            "Authorization": "Bearer " + localStorage.access_token
-        },
-        success : function(data) {
-            PopulateSurgeonDropDown(data);
-           
-        },
-        error: function (xhr, ajaxOptions, thrownError) {
-            var errMsg = '';
-            var textReponse = JSON.parse(xhr.responseText);
-            var textReponseText = textReponse.Message;
-            errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-       
-        }
-    });
+        );
     }
 
-   function getSpecialtyList(providerId, locationId){
-        var url = `/api/Specialty`;
-
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
+   function getSpecialtyList(){
+       specialty.get(
+           function(data){
                 PopulateSpecialtyDropDown(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-        
-            }
-        });
+           }
+       );
     }
 
-   function getRoomList(locationId){
-        //alert(locationId);
-        //First we have to do another API call to get the patientInfo.
-        var url = `/api/Room?locationId=${locationId}`;
-        var result;
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
+   function getRoomList(){
+        room.get(
+            function(data){
                 PopulateRoomDropDown(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-        
             }
-        });
+        );
     }
 
     function getTeamAssignmentList(role){
-        //alert(locationId);
-        //First we have to do another API call to get the patientInfo.
-        var url = `/api/User/SearchUsers?roleId=${role}`;
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
+        users.searchUsers(
+            null, //nameSearchText 
+            role, //roleID
+            function (data) {       //Success callback
                 PopulateMembers(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
             }
-        });
-    }
-
-    function  getInfoFromSurgeryID(surgeryId){
-        //First we have to do another API call to get the patientInfo.
-        var url = `/api/Surgery?surgeryId=${surgeryId}`;
-        var result;
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            async: false,
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                result = data;
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
-            }
-        });
-        return result;
+        );
     }
 
     function PopulateListFromAPI(data) {
@@ -474,27 +306,61 @@ define(['jquery',
         });
         $("#listBody td").remove(); 
         $.each(data, function (i, item) {
-            console.log()
-            var surgeryInfo =  getInfoFromSurgeryID(item.SurgeryID);
-            var patientFName = new Option(surgeryInfo.Patient.FirstName).innerHTML;
-            var patientLName = new Option(surgeryInfo.Patient.LastName).innerHTML;
-            var surgeonFName = new Option(surgeryInfo.SurgeonFirstName).innerHTML;
-            var surgeonLName = new Option(surgeryInfo.SurgeonLastName).innerHTML;
-            var cardId = new Option(item.CardID).innerHTML;
-            var bundle = new Option(item.BundleDescription).innerHTML;
-            var dateOfCard = new Option(item.ScheduleDate).innerHTML;
-            var timeOfCard = new Option(item.ScheduleTime).innerHTML;
-            var roomDesc = new Option(item.RoomDescription).innerHTML;
-            var teamPA = new Option(item.RoleID5Name).innerHTML;
-            var teamCRNA = new Option(item.RoleID4Name).innerHTML;
-            var teamREP = new Option(item.RoleID7Name).innerHTML;
-            var surgeryId = new Option(item.SurgeryID).innerHTML;
-
-            var dateOfCardSubstring = dateOfCard.substring(0, 10);
-
-
-            $('#listBody').append($('<tr><td><a style="color: #000000; text-decoration: none;" href="/surgery.html?surgeryId=' + surgeryId + '"><div class="row"><div class="col col-1 col-lg-1">' + cardId + '</div><div class="col col-1 col-lg-1">' + surgeonLName + '</div><div class="col col-1 col-lg-1">' + bundle + '</div><div class="col col-1 col-lg-1">' + patientLName + ', ' + patientFName + '</div><div class="col col-2 col-lg-2">' + dateOfCardSubstring + ' @ ' + timeOfCard + '</div><div class="col col-2 col-lg-2">' + roomDesc + '</div><div class="col col-1 col-lg-1">PA:' + teamPA + ',\nCRNA:' + teamCRNA + ',\nREP:' + teamREP + '</div><div class="col col-2 col-lg-2"><label class="switch switch-sm"><input type="checkbox" name="surgeryCheckbox" id="' + surgeryId + '"><span></span></label></div></div></a></td></tr>'));
-    
+            surgery.get(
+                item.SurgeryID, 
+                function(data){
+                    var team = "";
+                    var surgeryInfo = data;
+                    var patientFName = new Option(surgeryInfo.Patient.FirstName).innerHTML;
+                    var patientLName = new Option(surgeryInfo.Patient.LastName).innerHTML;
+                    var surgeonFName = new Option(surgeryInfo.SurgeonFirstName).innerHTML;
+                    var surgeonLName = new Option(surgeryInfo.SurgeonLastName).innerHTML;
+                    var cardId = new Option(item.CardID).innerHTML;
+                    var bundle = new Option(item.BundleDescription).innerHTML;
+                    var dateOfCard = new Option(item.ScheduleDate).innerHTML;
+                    var timeOfCard = new Option(item.ScheduleTime).innerHTML;
+                    var roomDesc = new Option(item.RoomDescription).innerHTML;
+                    var dateOfCardSubstring = dateOfCard.substring(0, 10);
+                    $.each(item.SurgeryUsers, function (i, userData) {
+                        console.log(userData.RoleID);
+                        if(userData.RoleID == "1"){
+                            roleName = "Surgeon";
+                        }
+                        else if(userData.RoleID == "2"){
+                            roleName = "Circulator";
+                        }
+                        else if(userData.RoleID == "3"){
+                            roleName = "Scrub Tech";
+                        }
+                        else if(userData.RoleID == "4"){
+                            roleName = "CRNA";
+                        }
+                        else if(userData.RoleID == "5"){
+                            roleName = "PA";
+                        }
+                        else if(userData.RoleID == "7"){
+                            roleName = "Front Desk";
+                        }
+                        else if(userData.RoleID == "8"){
+                            roleName = "Scheduler";
+                        }
+                        else if(userData.RoleID == "9"){
+                            roleName = "Administration";
+                        }
+                        else if(userData.RoleID == "10"){
+                            roleName = "Vendor Rep";
+                        }
+                        else if(userData.RoleID == "11"){
+                            roleName = "Anesthesiologist";
+                        }
+                        else{
+                            roleName = "";
+                        }
+                        team += (roleName + ": " + userData.LastName + "<br>");
+                    });
+                    $('#listBody').append($('<tr><td><a style="color: #000000; text-decoration: none;" href="/surgery.html?surgeryId=' + item.SurgeryID + '"><div class="row"><div class="col col-1 col-lg-1">' + cardId + '</div><div class="col col-1 col-lg-1">' + surgeonLName + '</div><div class="col col-1 col-lg-1">' + bundle + '</div><div class="col col-1 col-lg-1">' + patientLName + ', ' + patientFName + '</div><div class="col col-2 col-lg-2">' + dateOfCardSubstring + ' @ ' + timeOfCard + '</div><div class="col col-2 col-lg-2">' + roomDesc + '</div><div class="col col-1 col-lg-1">' + team + '</div><div class="col col-2 col-lg-2"><label class="switch switch-sm"><input type="checkbox" name="surgeryCheckbox" id="' + item.SurgeryID + '"><span></span></label></div></div></a></td></tr>'));
+                }
+            );
         });
     }
 
@@ -574,59 +440,6 @@ define(['jquery',
                 });
             }
         });
-        // else if($('#updateCRNA').is(":checked")){
-        //     $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-        //         var id = $(this).attr("id");
-        //         surgery.updateTeamAssignments(
-        //             id, //surgeryId
-        //             $('#crna').val(), //userID
-        //             1,
-        //             function () {       //Success callback
-        //                 alert("Successfully added member");
-        //             }
-        //         );
-        //     });
-        // }
-        // else if($('#updateREP').is(":checked")){
-        //     $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-        //         var id = $(this).attr("id");
-        //         surgery.updateTeamAssignments(
-        //             id, //surgeryId
-        //             $('#rep').val(), //userID
-        //             1,
-        //             function () {       //Success callback
-        //                 alert("Successfully added member");
-        //             }
-        //         );
-        //     });
-        // }
-        // else if($('#deletePA').is(":checked")){
-        //     $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-        //         var id = $(this).attr("id");
-        //         surgery.updateTeamAssignments(
-        //             id, //surgeryId
-        //             $('#pa').val(), //userID
-        //             0, //set active to false
-        //             function () {       //Success callback
-        //                 alert("Successfully removed member");
-        //             }
-        //         );
-        //     });
-        // }
-        // else if($('#deleteREP').is(":checked")){
-        //     $("input:checkbox[name^='surgeryCheckbox']:checked").each( function () {
-        //         var id = $(this).attr("id");
-        //         surgery.updateTeamAssignments(
-        //             id, //surgeryId
-        //             $('#rep').val(), //userID
-        //             0, //set active to false
-        //             function () {       //Success callback
-        //                 alert("Successfully removed member");
-        //             }
-        //         );
-        //     });
-        // }
-        
 
     }
 

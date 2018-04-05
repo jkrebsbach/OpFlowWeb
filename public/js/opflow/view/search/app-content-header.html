@@ -21,15 +21,17 @@
                         </select>
                     </td>
                     <td class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Start Date</td>
-                    <td><input id="startDate" type="date"></td>
                     <td>
-                        <button class="btn btn-default" id="searchButton" type="button" style="min-width: 100px;padding-left: 15px">
-                            Search Cases
-                        </button>
+                        <div style="min-width: 200px" class="input-group date datepicker">
+                            <input class="form-control" id="startDate" type="text">
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar text-muted"></span>
+                            </span>
+                        </div>
                     </td>
                     <td style="padding-left: 20px;">
-                        <button class="btn btn-default" id="clearButton" type="button" style="min-width: 100px;padding-left: 15px">
-                            Clear
+                        <button class="btn btn-default" id="searchButton" type="button" style="min-width: 100px;">
+                            Search Cases
                         </button>
                     </td>
                 </tr>
@@ -45,7 +47,19 @@
                 <td></td>
                 <td></td>
                 <td id="endDateLabel" class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">End Date</td>
-                <td><input id="endDate" type="date"></td>
+                <td>
+                    <div style="min-width: 150px" class="input-group date datepicker">
+                        <input class="form-control" id="endDate" type="text">
+                        <span class="input-group-addon">
+                            <span class="fa fa-calendar text-muted"></span>
+                        </span>
+                    </div>
+                </td>
+                <td style="padding-left: 20px;">
+                    <button class="btn btn-default" id="clearButton" type="button" style="min-width: 100px;">
+                        Clear
+                    </button>
+                </td>
             </tr>
             </tbody>
         </table>
