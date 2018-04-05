@@ -222,7 +222,7 @@ define(['jquery',
         surgery.newSurgery(
             $('#EHRCase').val(),                        //caseNbr (string)
             $('#patientID').val(),                      //ptAcctNbr (string)
-            $('#dateOfBirth').val() + 'T00:00:00.000Z', //ptDOB (dateTime) "2018-03-13T22:14:34.303Z"
+            $('#dateOfBirth').val() + ' 00:00:00.000Z', //ptDOB (dateTime) "03/12/2018 22:14:34.303Z"
             $('#initials').val(),                       //PtInitials (string)
             $('#gender').val(),                         //ptGender (string)
             $('#fname').val(),                          //ptFirstName (string)
@@ -233,7 +233,7 @@ define(['jquery',
             $('#roomList').val(),                       //roomID (int)
             $('#Bundle').val(),                         //BundleID (int)
             $('#CPTCodes').val(),                       //CptCode (string)
-            $('#dateofsurgery').val() + 'T' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "2018-03-13T22:14:34.303Z"
+            $('#dateofsurgery').val() + ' ' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
             function (data) {       //Success callback
                 var surgeryId = data;
                 window.location.href = "/surgery.html?surgeryId=" + surgeryId; //Go to new surgery page for done button
@@ -245,7 +245,7 @@ define(['jquery',
         surgery.newSurgery(
             $('#EHRCase').val(),                        //caseNbr (string)
             $('#patientID').val(),                      //ptAcctNbr (string)
-            $('#dateOfBirth').val() + 'T00:00:00.000Z', //ptDOB (dateTime) "2018-03-13T22:14:34.303Z"
+            $('#dateOfBirth').val() + ' 00:00:00.000Z', //ptDOB (dateTime) "03/12/2018 22:14:34.303Z"
             $('#initials').val(),                       //PtInitials (string)
             $('#gender').val(),                         //ptGender (string)
             $('#fname').val(),                          //ptFirstName (string)
@@ -256,7 +256,7 @@ define(['jquery',
             $('#roomList').val(),                       //roomID (int)
             $('#Bundle').val(),                         //BundleID (int)
             $('#CPTCodes').val(),                       //CptCode (string)
-            $('#dateofsurgery').val() + 'T' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "2018-03-13T22:14:34.303Z"
+            $('#dateofsurgery').val() + ' ' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "03/12/2018 22:14:34.303Z"
             function () {       //Success callback
                 location.reload(true);
             });
