@@ -1,9 +1,9 @@
 <div class="container">
     <div class="row">
         <div class="col col-6 col-lg-6 p-lg">
-            <h3 class="text-center">
+            <p class="text-center">
                 Card Name: {{this.Surgery.CardDescription}}
-            </h3>
+            </p>
         </div>
         <div class="col col-6 col-lg-6 p-lg">
             <p>
@@ -55,7 +55,15 @@
                                         type="checkbox">
                                     <span></span>
                                 </label>
-                                {{this.Phrase}}
+                                <span class="phrase-comment">
+                                    {{this.Phrase}}
+                                </span>
+                                <span class="icon edit-phrase-button" data-type="phrase" data-id="{{this.SmartPhraseID}}">
+                                    <em class="icon-note"></em>
+                                </span>
+                                <span class="icon delete-phrase-button" data-type="phrase" data-id="{{this.SmartPhraseID}}">
+                                    <em class="icon-trash"></em>
+                                </span>
                             </div>
                         </div>
                         <div class="col col-2 col-lg-2">
@@ -83,13 +91,15 @@
                 </div>
                 <div class="border-div surgeon-note-container">
                     {{#each this.SurgeonNotes}}
-                    <div class="row" data-smart-phrase="{{this.SurgeonNoteID}}">
+                    <div class="row">
                         <div class="col col-6 col-lg-6">
                             <div>
-                                <span class="icon delete-surgeon-note" data-type="delete">
+                                <span class="phrase-comment">
+                                    {{this.SurgeonComment}}
+                                </span>
+                                <span class="icon delete-phrase-button" data-type="surgeon" data-id="{{this.FlowSurgeonNoteID}}">
                                     <em class="icon-trash"></em>
                                 </span>
-                                {{this.SurgeonComment}}
                             </div>
                         </div>
                         <div class="col col-2 col-lg-2">
@@ -130,7 +140,7 @@
                 Action Items:
                 <div style="float: right">
                     <div style="float: right">
-                        <span class="icon create-action-item" data-type="action">
+                        <span class="icon debrief-append-button" data-type="action">
                             <em class="icon-plus"></em>
                         </span>
                     </div>

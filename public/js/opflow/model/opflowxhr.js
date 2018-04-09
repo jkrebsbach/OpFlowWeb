@@ -102,8 +102,18 @@ define(['jquery'], function($) {
             });
         },
 
-        delete: function(apiEndpoint, params, data, successCallback) {
-
+        delete: function(apiEndpoint, params, successCallback) {
+            $.ajax({
+                type: 'DELETE',
+                url: apiBaseUrl + apiEndpoint,
+                data: JSON.stringify(params),
+                contentType: 'application/json',
+                headers: {
+                    "Authorization": "Bearer " + localStorage.access_token
+                },
+                success: successCallback,
+                error: authenticationErrorHandler
+            });
         }
     };
 });

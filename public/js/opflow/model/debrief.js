@@ -40,7 +40,7 @@ define([
          * Create new smart phrase
          */
         newSmartPhrase: function (phrase, categoryId, stepId, roleId, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/surgery/smartPhrase?' + $.param(
                     {
                     }
@@ -58,8 +58,41 @@ define([
         /**
          * Create new smart phrase
          */
-        newSurgeonNote: function (phrase, flowId, stepId, roleId, successCallback) {
+        editSmartPhrase: function (smartPhraseId, phrase, successCallback) {
             opflowXhr.post(
+                '/api/surgery/smartPhrase?' + $.param(
+                    {
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                    Phrase: phrase
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Create new smart phrase
+         */
+        deleteSmartPhrase: function (smartPhraseId, successCallback) {
+            opflowXhr.delete(
+                '/api/surgery/smartPhrase?' + $.param(
+                    {
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Create new smart phrase
+         */
+        newSurgeonNote: function (phrase, flowId, stepId, roleId, successCallback) {
+            opflowXhr.put(
                 '/api/surgery/surgeonNote?' + $.param(
                     {
                     }
@@ -69,6 +102,22 @@ define([
                     FlowID: flowId,
                     StepID: stepId,
                     RoleID: roleId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Create new smart phrase
+         */
+        deleteSurgeonNote: function (surgeonNoteId, successCallback) {
+            opflowXhr.delete(
+                '/api/surgery/surgeonNote?' + $.param(
+                    {
+                        surgeonNoteId: surgeonNoteId
+                    }
+                ),
+                {
                 },
                 successCallback
             );

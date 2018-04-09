@@ -39,13 +39,28 @@ define([
             });
 
             // Event handler for add item to debrief configuration modal dialog button
-            $('#debrief-modal-container').on('click', 'span.icon', function (e) {
+            $('#debrief-modal-container').on('click', 'span.debrief-append-button', function (e) {
                 showDebriefInsertModal($(this));
+            });
+
+            // Event handler for delete phrase button
+            $('#debrief-modal-container').on('click', 'span.delete-phrase-button', function (e) {
+                showDeletePhraseModal($(this));
+            });
+
+            // Event handler for edit phrase button
+            $('#debrief-modal-container').on('click', 'span.edit-phrase-button', function (e) {
+                showEditPhraseModal($(this));
             });
 
             // Event handler for add item to debrief configuration button
             $('#debrief-modal-container').on('click', 'button.debrief-insert-button', function (e) {
                 insertDebriefItem($(this));
+            });
+
+            // Event handler for add item to debrief configuration button
+            $('#debrief-modal-container').on('click', 'button.debrief-update-button', function (e) {
+                updateDebriefItem($(this));
             });
         };
 
@@ -99,6 +114,63 @@ define([
                 });
         }
 
+        var showDeletePhraseModal = function (actionElement) {
+            var deleteAction = '';
+            var comment = $.trim(actionElement.prevAll('.phrase-comment').text());
+            if (actionElement.data('type') === 'phrase') {
+                deleteAction = 'Delete smart phrase - ' + comment + '?';
+            } else if (actionElement.data('type') === 'surgeon') {
+                deleteAction = 'Delete surgeon note - ' + comment + '?';
+            }
+
+            var deleteConfirm = confirm(deleteAction);
+
+            if (!deleteConfirm)
+                return;
+
+            var phraseId = actionElement.data('id');
+
+            if (actionElement.data('type') === 'phrase') {
+                debrief.deleteSmartPhrase(phraseId,
+                    function (data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            } else {
+                debrief.deleteSurgeonNote(phraseId,
+                    function (data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            }
+        }
+
+        var showEditPhraseModal = function(actionElement) {
+            $('#debrief-insert-modal').modal('show');
+
+            var type = actionElement.data('type');
+            var id = actionElement.data('id');
+            $('.insert-phrase-filters').hide();
+            var comment = $.trim(actionElement.prevAll('.phrase-comment').text());
+            var insertAction = '';
+            if (type === 'phrase') {
+                insertAction = 'Edit smart phrase: ';
+            } else if (type === 'surgeon') {
+                insertAction = 'Edit surgeon note: ';
+            }
+
+            $('.debrief-insert-button').hide();
+            $('.debrief-update-button').show();
+
+            $('.debrief-item-title').val(comment);
+
+            // preserve data to retrieve later
+            $('.debrief-update-button').data('type', type)
+                .data('id', id);
+
+            $('#debrief-insert-action').text(insertAction);
+        }
+
         /**
          * Commit changes to surgery debrief properties
          */
@@ -141,7 +213,7 @@ define([
         }
 
         /*
-         * Allow user to provider context for item being added
+         * Allow user to provide context for item being added
          */
         var showDebriefInsertModal = function (actionElement) {
             $('#debrief-insert-modal').modal('show');
@@ -150,11 +222,17 @@ define([
             var categoryId = actionElement.data('category-id');
 
             var insertAction = 'Add action item for surgery';
-            if (actionElement.data('type') === 'phrase') {
+
+            $('.debrief-insert-button').show();
+            $('.debrief-update-button').hide();
+
+            $('.insert-phrase-filters').show();
+            if (type === 'phrase') {
                 insertAction = 'New smart phrase for category: ' + actionElement.data('section');
-            } else
-            if (actionElement.data('type') === 'surgeon') {
+            } else if (type === 'surgeon') {
                 insertAction = 'New surgeon note for flow';
+            } else {
+                $('.insert-phrase-filters').hide();
             }
 
             $('.debrief-item-title').val('');
@@ -188,23 +266,64 @@ define([
                 var categoryId = actionButton.data('category-id');
 
                 // insert new smart phrase
-                debrief.newSmartPhrase(itemText, categoryId, stepId, roleId, function (data) {
-                    // refresh surgery debrief modal with new information
-                    showSurgeryDebriefModal();
-                });
+                debrief.newSmartPhrase(itemText,
+                    categoryId,
+                    stepId,
+                    roleId,
+                    function(data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
             } else if (type === 'surgeon') {
 
                 // insert new smart phrase
-                debrief.newSurgeonNote(itemText, surgery.FlowID, stepId, roleId, function (data) {
-                    // refresh surgery debrief modal with new information
-                    showSurgeryDebriefModal();
-                });
+                debrief.newSurgeonNote(itemText,
+                    surgery.FlowID,
+                    stepId,
+                    roleId,
+                    function(data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
             } else {
-            // add action item to surgery
-                debrief.newActionItem(surgery.FlowID, itemText, function (data) {
-                    // refresh surgery debrief modal with new information
-                    showSurgeryDebriefModal();
-                });
+                // add action item to surgery
+                debrief.newActionItem(surgery.FlowID,
+                    itemText,
+                    function(data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            }
+        }
+
+        /**
+         * Update debrief configuration for flow
+         */
+        var updateDebriefItem = function (actionButton) {
+            var itemText = $('.debrief-item-title').val();
+
+            if (itemText == '') {
+                alert('Please provide a description');
+                return;
+            }
+
+            $('#debrief-insert-modal').modal('hide');
+            $('#surgery-debrief-modal').modal('hide');
+
+            var type = actionButton.data('type');
+            var stepId = $('.debrief-flow-step-select').val();
+            var roleId = $('.debrief-flow-role-select').val();
+
+            if (type === 'phrase') {
+                var smartPhraseId = actionButton.data('id');
+
+                // insert new smart phrase
+                debrief.editSmartPhrase(smartPhraseId,
+                    itemText,
+                    function (data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
             }
         }
 
