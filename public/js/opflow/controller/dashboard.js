@@ -111,12 +111,12 @@ define([
             showSelectSurgeryCountsModal();
         });
         
-        // Event handler for Next Step button
+        // Event handler for Increase Count button
         $('#content-app-heading').on('click', '.count-increase', function (e) {
             adjustCounts($(this).data('type'), +1);
         });
 
-        // Event handler for Next Step button
+        // Event handler for Decrease Count button
         $('#content-app-heading').on('click', '.count-decrease', function (e) {
             adjustCounts($(this).data('type'), -1);
         });
@@ -571,12 +571,13 @@ define([
     var loadStepToDashboard = function (stepId) {
         $('#flowStepButtons .btn').removeClass('btn-info');
 
-
         if (stepId == null) {
             $('#next-flow-step-link').text('START');
         } else if (stepId == _.last(flowSteps).StepID) {
             $('#next-flow-step-link').text('FINISH');
         } else {
+            $('#next-flow-step-link').text('NEXT');
+
             $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
         }
 

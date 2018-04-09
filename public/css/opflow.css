@@ -430,3 +430,9 @@ thead.fixedHeader th {
 .content-app-heading-table a {
     color: #B3E5F1;
 }
+
+.scrollable-cell {
+    padding-right: 15px;
+    overflow: auto;
+    max-height: 300px;
+}

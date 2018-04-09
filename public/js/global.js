@@ -81,7 +81,7 @@ requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, 
         });
 
         // If we are on sign-on page, no further action needed
-        if (window.location.pathname.includes(loginPage))
+        if (window.location.pathname.indexOf(loginPage) >= 0)
             return;
 
         // If there is no authenticated user, return to sign on page
@@ -104,7 +104,11 @@ requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, 
 
                 $('#current-user-name').append(authenticationToken);
             },
-            error: function() {}
+            error: function(data) {
+                if (data.status === 401) {
+                    window.location = loginPage;
+                }
+            }
         });
 
     };
