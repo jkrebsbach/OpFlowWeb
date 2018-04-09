@@ -488,15 +488,21 @@ define([
     }
 
     var loadInstructions = function (stepId) {
-        var instructions = _.filter(surgeryInstructions, { StepID: stepId });
+        var roleInstructions = new Array();
+
+        var stepInstructions = _.find(surgeryInstructions, { StepID: stepId });
+        if (stepInstructions != null) {
+            roleInstructions = stepInstructions.FlowRoleInstructions;
+        }
 
         var stepInstructionTemplate = hbr.compile($('#flow-step-instruction-template').html());
-        $.each(instructions,
-            function(index, instruction) {
-                instruction.RoleColor = window.APP_ROLE_COLORS[instruction.RoleID];
+        $.each(roleInstructions,
+            function(index, roleInstruction) {
+                roleInstruction.RoleColor = window.APP_ROLE_COLORS[roleInstruction.RoleID];
+                roleInstruction.RoleDescription = _.find(window.APP_ROLES_NAMES, { RoleID: roleInstruction.RoleID }).RoleName;
             });
 
-        $('.flow-step-instructions').html(stepInstructionTemplate(instructions));
+        $('.flow-step-instructions').html(stepInstructionTemplate(roleInstructions));
     }
 
     var procedureCountdownDiv = null;
