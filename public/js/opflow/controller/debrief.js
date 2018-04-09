@@ -29,7 +29,7 @@ define([
             $('#debrief-modal-container').html(debriefModals({}));
 
             // Event handler for Debrief modal dialog button
-            $('#content-app-heading').on('click', '#surgery-debrief-modal-link', function (e) {
+            $('.content-wrapper').on('click', '#surgery-debrief-modal-link', function (e) {
                 showSurgeryDebriefModal();
             });
 

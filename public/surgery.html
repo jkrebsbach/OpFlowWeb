@@ -187,35 +187,29 @@
                             <li><a data-toggle="tab" href="#flow">Flow</a></li>
                             <li><a data-toggle="tab" href="#room" id="room-tab-btn">Room</a></li>
                             <li><a data-toggle="tab" href="#communication">Communication</a></li>
-                            <li><a data-toggle="tab" href="#debrief">Debrief</a></li>
                         </ul>
 
                         <div class="tab-content" id="surgery-tab-panels-container">
                             <div id="patient" class="tab-pane fade in active">
-
                             </div>
-
-
 
                             <div id="card" class="tab-pane fade in">
-
                             </div>
 
-
-
                             <div id="flow" class="tab-pane fade in">
-
-
                                 <div class="row">
-                                    <div class="col col-6 col-lg-6 pull-left">
+                                    <div class="col col-7 col-lg-7 pull-left">
                                         <h3>
                                             Flow: <span id="flow-description"></span>
                                             <button type="button" class="btn btn-primary" id="select-flow-modal-link">
                                                 Select Flow
                                             </button>
+                                            <button id="surgery-debrief-modal-link" class="btn btn-warning" type="button">
+                                                Edit Surgery
+                                            </button>
                                         </h3>
                                     </div>
-                                    <div class="col col-6 col-lg-6 pull-right">
+                                    <div class="col col-5 col-lg-5 pull-right">
                                         <div class="input-group">
                                             <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
                                             <div class="input-group-btn">
@@ -458,32 +452,6 @@
 
 
                             </div>
-
-
-                            <div id="debrief" class="tab-pane fade in">
-                                <div class="row">
-                                    <div class="col col-6 col-lg-6 pull-left">
-                                        <h3>
-                                            Debrief
-                                        </h3>
-                                    </div>
-                                    <div class="col col-6 col-lg-6 pull-right">
-                                        <div class="input-group">
-                                            <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                                            <div class="input-group-btn">
-                                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row surgery-debrief-element">
-                                    </div>
-
-                                    <div id="debrief-modal-container">
-    
-                                    </div>
-                                </div>
-                            </div>
-
 
                         </div>
 
@@ -868,7 +836,11 @@
         </div>
     </script>
 
-
+    
+    <!-- Debrief Modal -->
+    <div id="debrief-modal-container">
+    
+    </div>
 
 
     <!-- Card tab template -->
