@@ -392,7 +392,6 @@ define([
                     }
                 }
 
-
                 roomSetupPartial.injectAdditionalEquipmentItems(cardEquipmentItems);
                 roomSetupPartial.showRoomSetup(surgery.RoomSetupID, true, function() {});
             });
