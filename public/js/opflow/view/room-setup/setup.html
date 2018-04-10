@@ -97,7 +97,7 @@
                 {{#each SetupItems}}
                     <tr class="room-setup-item" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
-                        <td>{{this.ItemCost}}</td>
+                        <td>${{this.ItemCost}}</td>
                         <td class="setup-item-quantity">{{this.ItemQuantity}}</td>
                         <td>
                             <a class="remove-setup-item" href="#"><em class="icon-close {{#if readOnly}}hidden{{/if}}"></em></a>
