@@ -4,9 +4,11 @@
 define(['jquery', 
         'opflow/model/communicator',
         'opflow/model/surgery',
+        'opflow/model/users',
+        'opflow/model/communicator',
         'handlebars', 
         'text!opflow/view/communicator/app-content-header.html'], 
-        function($, communicator, surgery, hbr, template) {
+        function($, communicator, surgery, users, communicator, hbr, template) {
 
     var refreshFlag = false; //Set refresh to differentiate first call vs 20 second refreshes
     var numberOfConversations; //Number of conversations, used to check if a new conversation came across on refresh
@@ -95,19 +97,9 @@ define(['jquery',
     };
 
     function getListOfSurgeryConversations(){
-        //alert(locationId);
-        //First we have to do another API call to get the patientInfo.
-        var url = `/api/message/groups`;
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                console.log(data);
+        communicator.findMessageGroups(
+            null,
+            function(data){
                 if(refreshFlag == true){ //This only happens on refreshes
                     console.log("refreshed");
                     if(numberOfConversations != data.length){
@@ -127,67 +119,31 @@ define(['jquery',
                     arrayOfLatestInsertTimestamps = new Array(data.length); //create the array to store timestamps
                     populatePrivateConversations(data);
                 }
-                
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
             }
-        });
+        )
     }
 
     function whoAmI(){
-        //alert(locationId);
-        //First we have to do another API call to get the patientInfo.
-        var url = `/api/user/authorizedUser`;
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
+        console.log("here");
+        users.authorizedUser(
+            null,
+            function(data){
                 currentUser = data.UserID;
-                
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
             }
-        });
+        )
     }
 
     function getListOfUsers(){
         //alert(locationId);
         //First we have to do another API call to get the patientInfo.
         var url = `/api/User/SearchUsers`;
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
+        users.searchUsers(
+            null,
+            null,
+            function(data){
                 populateListOfUsers(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
             }
-        });
+        )
     }
 
     function populatePrivateConversations(data){
