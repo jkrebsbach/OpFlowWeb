@@ -143,6 +143,38 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+
+        /**
+         * Pass a list of items for the card to the success callback
+         * @param id
+         * @param successCallback
+         */
+        roomSchedule: function (roomId, scheduleDate, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/RoomSchedule',
+                {
+                    roomId: roomId,
+                    scheduleDate: scheduleDate
+                },
+                successCallback
+            );
+        },
+
+         /**
+         * Pass a list of items for the card to the success callback
+         * @param id
+         * @param successCallback
+         */
+        getCases: function (scheduleDate, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/cases',
+                {
+                    scheduleDate: scheduleDate
+                },
+                successCallback
+            );
+        },
+
         /**
          * Saves the provided surgery object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
@@ -313,5 +345,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     successCallback
                 );
             }
+
+
+        
     };
 });

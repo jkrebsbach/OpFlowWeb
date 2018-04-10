@@ -1,7 +1,14 @@
 /**
  * /schedule.html page.
  */
-define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/schedule/app-content-header.html'], function($, schedule, hbr, template) {
+define(['jquery', 
+        'opflow/model/schedule',
+        'opflow/model/room', 
+        'opflow/model/patient',
+        'opflow/model/surgery',
+        'handlebars', 
+        'text!opflow/view/schedule/app-content-header.html'], 
+        function($, schedule, room, patient, surgery, hbr, template) {
 
     //will be used to trace the date along
     var showDate = new Date();
@@ -25,7 +32,7 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
         $('#roomChecked').click(function(event) {   
             if(this.checked) {
                 $('#roomList').show();
-                getRoomList(1);
+                getRoomList();
             }
         });
 
@@ -501,38 +508,26 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
 
      function APIcall(roomId, scheduleDate){
         //Have to format into datetime for db: YYYY-MM-DDT00:00:00
-        var dateParm = scheduleDate.getFullYear() + '-' + (scheduleDate.getMonth()+1) + '-' + scheduleDate.getDate() + 'T00:00:00';
+        var dateParm = scheduleDate.getFullYear() + '-' + (scheduleDate.getMonth()+1) + '-' + scheduleDate.getDate() + ' 00:00:00';
         
         //alert(dateParm);
         if($('#' + 'roomChecked').is(":checked")){
-            var url = `/api/Surgery/RoomSchedule?roomId=${roomId}&scheduleDate=${dateParm}`;
+            surgery.roomSchedule(
+                roomId,
+                dateParm,
+                function(data){
+                    populateSchedule(data);
+                }
+            );
         }
         else{
-            var url = `/api/Surgery/cases?scheduleDate=${dateParm}`;
+            surgery.getCases(
+                dateParm,
+                function(data){
+                    populateSchedule(data);
+                }
+            );
         }
-
-        
-    
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
-                console.log(data);
-                populateSchedule(data);
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
-            }
-        });
     }
 
     function populateSchedule(data){
@@ -541,88 +536,54 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
          
         //run through and check if active, and write that out, or inactive, and write that out
         $.each(data, function (i, item) {
-            var patientInfo = getPatientInfo(item.PatientID);
-            if(item.SurgeryStatus == "A"){
-                var ALastName = new Option(patientInfo.LastName).innerHTML;
-                var AFirstName  = new Option(patientInfo.FirstName).innerHTML;
-                var ATime = new Option(item.ScheduleTime).innerHTML;
-                var ALocation = new Option(item.LocationID).innerHTML;
-                var ARoom = new Option(item.RoomDescription).innerHTML;
-                var AAge = calculateAge(new Option(patientInfo.BirthDate).innerHTML);
-                var AGender = new Option(patientInfo.Gender).innerHTML;
-                var AFlow = new Option(item.FlowStepDescription).innerHTML;
-                var ABundle = new Option(item.BundleDescription).innerHTML;
-                var ADescription = new Option(item.ProcedureDescription).innerHTML;
-                var surgeryId = new Option(item.SurgeryID).innerHTML;
-
-
-                $("#activeTable").append("<tr class='gradeX' style='background-color:lightgray;'><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ALastName + ", " + AFirstName + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ATime + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ALocation + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ARoom + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AAge + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AGender + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AFlow + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ABundle + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ADescription + "</a></td><td> <a href='debrief.html?surgeryId=" + surgeryId + "' class='btn btn-warning' role='button'>DEBRIEF</a></td></tr>");
-
-            }
-            else if(item.SurgeryStatus == "O"){ 
-                var OLastName = new Option(patientInfo.LastName).innerHTML;
-                var OFirstName  = new Option(patientInfo.FirstName).innerHTML;
-                var OTime = new Option(item.ScheduleTime).innerHTML;
-                var OLocation = new Option(item.LocationID).innerHTML;
-                var ORoom = new Option(item.RoomDescription).innerHTML;
-                var OAge = calculateAge(new Option(patientInfo.BirthDate).innerHTML);
-                var OGender = new Option(patientInfo.Gender).innerHTML;
-                var OPrefCard = "<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>";
-                var OAlerts = "<i class='fa fa-exclamation' style='font-size:20px;color:red'></i>";
-                //var ODelays = "Delayed: " + item.EstDelayMinutes + " minutes";
-                var ODelays = "<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>"
-                var OBundleDescription = new Option(item.BundleDescription).innerHTML;
-                var ODescription = new Option(item.ProcedureDescription).innerHTML;
-                var surgeryId = new Option(item.SurgeryID).innerHTML;
-
-                $("#openTable").append("<tr class='clickable'><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OLastName + ", " + OFirstName + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OTime + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OLocation + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ORoom + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OAge + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OGender + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OPrefCard + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OAlerts + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ODelays + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OBundleDescription + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ODescription + "</a></td>");
-
-            }
+            patient.get(
+                item.PatientID,
+                function(data){
+                    var patientInfo = data;
+                    if(item.SurgeryStatus == "A"){
+                        var ALastName = new Option(patientInfo.LastName).innerHTML;
+                        var AFirstName  = new Option(patientInfo.FirstName).innerHTML;
+                        var ATime = new Option(item.ScheduleTime).innerHTML;
+                        var ALocation = new Option(item.LocationID).innerHTML;
+                        var ARoom = new Option(item.RoomDescription).innerHTML;
+                        var AAge = calculateAge(new Option(patientInfo.BirthDate).innerHTML);
+                        var AGender = new Option(patientInfo.Gender).innerHTML;
+                        var AFlow = new Option(item.FlowStepDescription).innerHTML;
+                        var ABundle = new Option(item.BundleDescription).innerHTML;
+                        var ADescription = new Option(item.ProcedureDescription).innerHTML;
+                        var surgeryId = new Option(item.SurgeryID).innerHTML;
+        
+        
+                        $("#activeTable").append("<tr class='gradeX' style='background-color:lightgray;'><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ALastName + ", " + AFirstName + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ATime + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ALocation + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ARoom + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AAge + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AGender + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AFlow + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ABundle + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ADescription + "</a></td><td> <a href='debrief.html?surgeryId=" + surgeryId + "' class='btn btn-warning' role='button'>DEBRIEF</a></td></tr>");
+        
+                    }
+                    else if(item.SurgeryStatus == "O"){ 
+                        var OLastName = new Option(patientInfo.LastName).innerHTML;
+                        var OFirstName  = new Option(patientInfo.FirstName).innerHTML;
+                        var OTime = new Option(item.ScheduleTime).innerHTML;
+                        var OLocation = new Option(item.LocationID).innerHTML;
+                        var ORoom = new Option(item.RoomDescription).innerHTML;
+                        var OAge = calculateAge(new Option(patientInfo.BirthDate).innerHTML);
+                        var OGender = new Option(patientInfo.Gender).innerHTML;
+                        var OPrefCard = "<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>";
+                        var OAlerts = "<i class='fa fa-exclamation' style='font-size:20px;color:red'></i>";
+                        //var ODelays = "Delayed: " + item.EstDelayMinutes + " minutes";
+                        var ODelays = "<i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>"
+                        var OBundleDescription = new Option(item.BundleDescription).innerHTML;
+                        var ODescription = new Option(item.ProcedureDescription).innerHTML;
+                        var surgeryId = new Option(item.SurgeryID).innerHTML;
+        
+                        $("#openTable").append("<tr class='clickable'><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OLastName + ", " + OFirstName + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OTime + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OLocation + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ORoom + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OAge + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OGender + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OPrefCard + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OAlerts + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ODelays + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + OBundleDescription + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ODescription + "</a></td>");
+        
+                    } 
+                })
         });
     }
 
-    function getPatientInfo(patientId){
-         //First we have to do another API call to get the patientInfo.
-         var url = `/api/Patient?patientId=${patientId}`;
-         var result;
-         $.ajax
-         ({
-             url : 'https://opflowservice.azurewebsites.net' + url,
-             async: false,
-             type : 'GET',
-             dataType : 'json',
-             headers: {
-                 "Authorization": "Bearer " + localStorage.access_token
-             },
-             success : function(data) {
-                 result = data;
-             },
-             error: function (xhr, ajaxOptions, thrownError) {
-                 var errMsg = '';
-                 var textReponse = JSON.parse(xhr.responseText);
-                 var textReponseText = textReponse.Message;
-                 errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-            
-             }
-         });
-         return result;
-    }
 
-
-    function getRoomList(locationId){
-        //alert(locationId);
-        //First we have to do another API call to get the patientInfo.
-        var url = `/api/Room?locationId=${locationId}`;
-        var result;
-        $.ajax
-        ({
-            url : 'https://opflowservice.azurewebsites.net' + url,
-            type : 'GET',
-            dataType : 'json',
-            headers: {
-                "Authorization": "Bearer " + localStorage.access_token
-            },
-            success : function(data) {
+    function getRoomList(){
+        room.get(
+            function(data){
                 PopulateRoomDropDown(data);
                 console.log(selectedDay);
                 if(selectedDay == "sunday"){
@@ -646,16 +607,9 @@ define(['jquery', 'opflow/model/schedule', 'handlebars', 'text!opflow/view/sched
                 if(selectedDay == "saturday"){
                     $("#saturday").click()
                 }
-            },
-            error: function (xhr, ajaxOptions, thrownError) {
-                var errMsg = '';
-                var textReponse = JSON.parse(xhr.responseText);
-                var textReponseText = textReponse.Message;
-                errMsg = xhr.status + ' ' + textReponseText + ' ' + thrownError + ' ' + ajaxOptions;
-           
             }
-        });
-   }
+        );
+    }
 
 
 
