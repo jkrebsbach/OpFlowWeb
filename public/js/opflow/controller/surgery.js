@@ -121,6 +121,13 @@ define([
 
         // Populate the page with data
         refreshPage();
+
+        // Routing
+        var hash = window.location.hash.substr(1);
+        if (hash == 'card') {
+            $('#card-tab-btn').click();
+        }
+        window.location.hash = '';
     };
 
     /**
@@ -334,7 +341,15 @@ define([
      */
     var assignCardToSurgery = function(cardId) {
         surgery.assignCard(surgeryId, cardId, function(data) {
-            window.location.reload();
+
+            var newUrl;
+            if (window.location.href.indexOf('#') > -1) {
+                newUrl = window.location.href + 'card';
+            } else {
+                newUrl = window.location.href + '#card';
+            }
+            window.location.href = newUrl;
+            window.location.reload(true);
         });
     };
 
