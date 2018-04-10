@@ -788,7 +788,7 @@ define([
         communicator.sendSurgeryMessage(surgeryId, message, function (data) {
             loadChatPanels();
         });
-    }
+    };
 
     /*
      * 
