@@ -124,7 +124,6 @@ define(['jquery',
     }
 
     function whoAmI(){
-        console.log("here");
         users.authorizedUser(
             null,
             function(data){
@@ -134,9 +133,6 @@ define(['jquery',
     }
 
     function getListOfUsers(){
-        //alert(locationId);
-        //First we have to do another API call to get the patientInfo.
-        var url = `/api/User/SearchUsers`;
         users.searchUsers(
             null,
             null,
