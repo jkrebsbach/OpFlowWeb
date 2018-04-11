@@ -26,21 +26,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
-         * Passes the Surgery object having the specified id to the success callback.
-         * @param id
-         * @param function successCallback
-         */
-        get: function (id, successCallback) {
-            opflowXhr.get(
-                '/api/Surgery',
-                {
-                    surgeryId: id
-                },
-                successCallback
-            );
-        },
-
-        /**
          * Pass a list of surgery delay reasons to the success callback
          * @param successCallback
          */
@@ -56,11 +41,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         /**
          * Advance to next step
          */
-        startSurgery: function (surgeryId, successCallback) {
+        startSurgery: function (surgeryId, startTime, successCallback) {
             opflowXhr.post(
                 '/api/surgery/start?' + $.param(
                     {
-                        surgeryId: surgeryId
+                        surgeryId: surgeryId,
+                        startTime: startTime
                     }
                 ),
                 {},
@@ -71,11 +57,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         /**
          * Finish the surgery
          */
-        finishSurgery: function (surgeryId, successCallback) {
+        finishSurgery: function (surgeryId, finishTime, successCallback) {
             opflowXhr.post(
                 '/api/surgery/finish?' + $.param(
                     {
-                        surgeryId: surgeryId
+                        surgeryId: surgeryId,
+                        finishTime: finishTime
                     }
                 ),
                 {},
@@ -86,11 +73,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         /**
          * Advance to next step
          */
-        moveNextStep: function (surgeryId, successCallback) {
+        moveNextStep: function (surgeryId, stepTime, successCallback) {
             opflowXhr.post(
                 '/api/surgery/nextStep?' + $.param(
                     {
-                        surgeryId: surgeryId
+                        surgeryId: surgeryId,
+                        stepTime: stepTime
                     }
                 ),
                 {},

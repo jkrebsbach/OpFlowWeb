@@ -73,7 +73,12 @@ define([
             renderSurgeryDebriefData();
         };
 
-        var renderSurgeryDebriefData = function() {
+        var renderSurgeryDebriefData = function () {
+            if (surgery.FlowID == null) {
+                $('.surgery-debrief-element').html('No flow selected for surgery');
+                return;
+            }
+
             debrief.getDebriefPhrases(surgery.FlowID,
                 function (data) {
                     var context = data;

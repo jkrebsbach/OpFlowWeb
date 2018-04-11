@@ -26,6 +26,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             ScheduleDate: null,
             ScheduleTime: null,
             ScheduleDateTime: null,
+            ActualStartDateTime: null,
             TotalMinutes: null,
             Title: null
         };
@@ -58,6 +59,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.ScheduleDate = source.ScheduleDate;
             this.ScheduleTime = source.ScheduleTime;
             this.ScheduleDateTime = source.ScheduleDateTime;
+            this.ActualStartDateTime = source.ActualStartDateTime;
             this.TotalMinutes = source.TotalMinutes;
             this.Title = source.Title;
         },

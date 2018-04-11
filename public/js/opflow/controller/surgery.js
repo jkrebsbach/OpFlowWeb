@@ -273,25 +273,31 @@ define([
                 // load surgeon list & colored user name grid
                 loadSurgeryUsers();
 
+
+                if (surgery.BundleID == null) {
+                    $('#flow-procedure-list').html('No bundle assigned to surgery');
+                    return;
+                }
                 // Populate the Flow Procedures List
                 bundles.getProcedures(surgery.BundleID,
                     function (data) {
-                        var procedures = data;
-
                         var procedureTemplate = hbr.compile(flowProcedureListTemplate);
-                        var procedurePanel = $('#flow-procedure-list');
-                        procedurePanel.html(procedureTemplate(data));
+                        $('#flow-procedure-list').html(procedureTemplate(data));
                     });
             });
 
-            // Fetch card data
-            cards.get(surgery.CardID, function(data) {
-                var context = { cardData: data[0] };
-                cards.getCardItems(surgery.CardID, function(items) {
-                    context.items = items;
-                    $('#card').html(cardTemplate(context));
+            if (surgery.CardID == null) {
+                $('#card').html('No card assigned to surgery');
+            } else {
+                // Fetch card data
+                cards.get(surgery.CardID, function (data) {
+                    var context = { cardData: data[0] };
+                    cards.getCardItems(surgery.CardID, function (items) {
+                        context.items = items;
+                        $('#card').html(cardTemplate(context));
+                    });
                 });
-            });
+            }
 
             // Fetch flow data
             flowPartial.setFlowId(surgery.FlowID);

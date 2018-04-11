@@ -20,6 +20,11 @@ define([
      */
     var init = function() {
 
+        if (flowId == null) {
+            $('#flow-description').html('No flow assigned to surgery');
+            return;
+        }
+
         flows.getInstructions(flowId, function(instructions) {
             flows.getNotifications(flowId, 1, 1, 1, function(notifications) {
                 flows.getFeedback(flowId, 1, 1, 1, function(feedbacks) {

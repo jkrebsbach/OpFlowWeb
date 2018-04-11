@@ -408,12 +408,16 @@ define([
     }
 
     var loadSurgeryProcedures = function () {
+        if (surgery.BundleID == null) {
+            $('#flow-procedure-list').html('No bundle assigned to surgery');
+            return;
+        }
+
         bundles.getProcedures(surgery.BundleID,
             function (data) {
                 procedures = data;
                 var procedureTemplate = hbr.compile(flowProcedureListTemplate);
-                var procedurePanel = $('#flow-procedure-list');
-                procedurePanel.html(procedureTemplate(data));
+                $('#flow-procedure-list').html(procedureTemplate(data));
             });
     }
 
@@ -446,7 +450,11 @@ define([
             });
     }
 
-    var loadCardItems = function() {
+    var loadCardItems = function () {
+        if (surgery.CardID == null) {
+            return;
+        }
+
         cards.getCardItems(surgery.CardID,
             function (data) {
                 var instrumentItems = _.filter(data, { ItemType: 'INSTRUMENT' });
@@ -546,11 +554,10 @@ define([
 
         delayCountdownDiv.text(delayDuration);
 
-        var surgeryStart = (surgery.ScheduleDateTime == null ? moment() : moment(surgery.ScheduleDateTime));
-        var stepStart = moment(surgeryStart.format('YYYY-MM-DD') + ' ' + curStep.StartTime,
-            'YYYY-MM-DD HH:mm:ss');
+        var surgeryStart = (surgery.ActualStartDateTime == null ? moment() : moment(surgery.ActualStartDateTime));
+        var stepStart = moment(surgeryStart.format('YYYY-MM-DD') + ' ' + curStep.StartTime);
         
-        var surgeryFinish = surgeryStart.add(surgery.TotalMinutes, 'minutes');
+        var surgeryFinish = surgeryStart.clone().add(surgery.TotalMinutes, 'minutes');
         var stepFinish = stepStart.add(curStep.StepDuration, 'minutes');
         
         var surgerySpan = Math.floor(surgeryFinish.diff(moment()) / 1000);
@@ -602,6 +609,10 @@ define([
 
 
         if (surgeryInstructions == null) {
+            if (surgery.FlowID == null) {
+                return;
+            }
+
             // Populate page header
             flows.getInstructions(surgery.FlowID, function (data) {
                 surgeryInstructions = data;
@@ -669,8 +680,10 @@ define([
      * Advance to the next step
      */
     var nextFlowStep = function () {
+        var curTime = moment().format('YYYY-MM-DDTHH:mm:ss');
+
         if (surgery.StepID == null) {
-            dashboard.startSurgery(surgeryId, function (data) {
+            dashboard.startSurgery(surgeryId, curTime, function (data) {
                 loadSurgeryTimings();
                 alert('Surgery is started');
             });
@@ -678,13 +691,13 @@ define([
         }
 
         if (surgery.StepID == flowSteps.length) {
-            dashboard.finishSurgery(surgeryId, function (data) {
+            dashboard.finishSurgery(surgeryId, curTime, function (data) {
                 window.location = '/schedule.html';
             });
             return;
         }
 
-        dashboard.moveNextStep(surgeryId, function (data) {
+        dashboard.moveNextStep(surgeryId, curTime, function (data) {
             loadSurgeryTimings();
             alert('Moved to next step');
         });
