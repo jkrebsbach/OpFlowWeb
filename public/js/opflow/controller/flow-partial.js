@@ -19,7 +19,7 @@ define([
 
     var flowId = null;
     var Flow = null;
-    var Instructions = null;
+    var Steps = null;
     var Contents = null;
     var Notifications = null;
     var Feedback = null;
@@ -38,21 +38,27 @@ define([
 
         flows.getDetails(flowId, function(data) {
             var flowTemplate = hbr.compile(tabsTemplate);
+
             var context = {
                 flow: data.Flow,
-                items: data.Instructions,
+                steps: data.Steps,
                 contents: data.Contents,
                 notifications: data.Notifications,
                 feedbacks: data.Feedback
             };
 
             Flow = data.Flow;
-            Instructions = data.Instructions;
+            Steps = data.Steps;
             Contents = data.Contents;
             Notifications = data.Notifications;
             Feedback = data.Feedback;
 
-            $('#flow-target').html(flowTemplate(context));
+            var tabContent = flowTemplate(context);
+            $('#flow-target').html(tabContent);
+
+            // activate first tab
+            $('#flow-target ul.nav-tabs li:first').addClass('active');
+            $('#flow-target div.tab-content div.tab-pane:first').addClass('active');
 
             $('#flow-description').html(data.Flow.FlowDescription);
 
@@ -78,8 +84,8 @@ define([
             return Flow;
         },
 
-        getInstructions: function () {
-            return Instructions;
+        getSteps: function () {
+            return Steps;
         },
 
         getNotifications: function () {

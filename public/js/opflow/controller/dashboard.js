@@ -539,16 +539,16 @@ define([
     }
 
     var loadInstructions = function (stepId) {
-        var instructions = flowPartial.getInstructions();
+        var steps = flowPartial.getSteps();
         
-        if (instructions == null)
+        if (steps == null)
             return;
 
         var roleInstructions = new Array();
 
-        var stepInstructions = _.find(instructions, { StepID: stepId });
-        if (stepInstructions != null) {
-            roleInstructions = stepInstructions.FlowRoleInstructions;
+        var step = _.find(steps, { StepID: stepId });
+        if (step != null) {
+            roleInstructions = step.FlowRoleInstructions;
         }
 
         var stepInstructionTemplate = hbr.compile($('#flow-step-instruction-template').html());

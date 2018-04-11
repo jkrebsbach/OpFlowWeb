@@ -2,13 +2,25 @@
  * /cards.html page.
  */
 define(['jquery', 
+        'handlebars',
+        'lodash',
         'opflow/model/communicator',
         'opflow/model/surgery',
         'opflow/model/users',
         'opflow/model/communicator',
-        'handlebars', 
+        'text!opflow/view/partials/communication-group-template.html',
+        'text!opflow/view/partials/communication-chat-template.html', 
         'text!opflow/view/communicator/app-content-header.html'], 
-        function($, communicator, surgery, users, communicator, hbr, template) {
+    function ($,
+        hbr,
+        lodash,
+        communicator,
+        surgery,
+        users,
+        communicator,
+        communicationGroupTemplate,
+        communicationChatTemplate,
+        appHeaderTemplate) {
 
     var refreshFlag = false; //Set refresh to differentiate first call vs 20 second refreshes
     var numberOfConversations; //Number of conversations, used to check if a new conversation came across on refresh
@@ -22,7 +34,7 @@ define(['jquery',
     var init = function() {
 
         // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(template);
+        var compiledHeader = hbr.compile(appHeaderTemplate);
 
         // Insert the compiled app-header-template into the DOM.
         $('#content-app-heading').html(compiledHeader);
@@ -132,41 +144,55 @@ define(['jquery',
         )
     }
 
-    function getListOfUsers(){
+    function getListOfUsers() {
         users.searchUsers(
             null,
             null,
-            function(data){
+            function(data) {
                 populateListOfUsers(data);
             }
-        )
+        );
     }
 
     function populatePrivateConversations(data){
+        var groupTemplate = hbr.compile(communicationGroupTemplate);
+        var chatTemplate = hbr.compile(communicationChatTemplate);
+
+        $.each(data, function(i, item) {
+            item.BackgroundColor = (item.SurgeryID == null ? '#5ab39f' : '#7fb4e1');
+        });
+
+        var surgeryChats = _.filter(data,
+            function (group) {
+                return group.SurgeryID != null;
+            });
+
+        var privateChats = _.filter(data,
+            function (group) {
+                return group.SurgeryID == null;
+            });
+
+        $('#listOfSurgeryConversations').html(groupTemplate(surgeryChats));
+        $('#listOfPrivateConversations').html(groupTemplate(privateChats));
+
         $.each(data, function (i, item) {
             arrayOfLatestInsertTimestamps[i] = item.LatestInsertTimestamp;
             if(item.SurgeryID != null){
                 arrayOfCommunicationIDs[i] = item.SurgeryID;
                 //Get the name of the room, don't even lookup unless it's a Surgery Conversation
-                surgery.get(item.SurgeryID, 
-                    function (data) { 
-                        $('#listOfSurgeryConversations').append($('<div class="list-group-item" data-surgery-id="' + item.SurgeryID + '" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ item.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none; max-height: 150px; overflow: auto"></div>'));
-                        communicator.findSurgeryMessages(item.SurgeryID,function(data){
-                            $.each(data, function (j, item) {
-                                $('#' + i).append($('<span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span class="fa fa-stack-1x">' + item.UserName + '</span></span><span style="text-align:center">' + item.Message + '</span><br>'));
-                            });
-                            $('#' + i).append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
-                        });
+                communicator.findSurgeryMessages(item.SurgeryID, function (data) {
+                    var chatPanel = $('.panelly[data-surgery-id="' + item.SurgeryID + '"]');
+
+                    chatPanel.html(chatTemplate(data));
+                    chatPanel.append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
                 });
-                }
-            else{
+            }else{
                 arrayOfCommunicationIDs[i] = item.CommunicationUserID;
-                $('#listOfPrivateConversations').append($('<div class="list-group-item" data-communication-user-id="' + item.CommunicationUserID + '" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ item.CommunicationTargetName +'</i></b></div></div><div id="' + i + '" class="panelly" style="display: none; max-height: 150px; overflow: auto"> </div>'));
-                communicator.findPersonalMessages(currentUser, item.CommunicationUserID, function(data){
-                    $.each(data, function (j, item) {
-                        $('#' + i).append($('<span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span class="fa fa-stack-1x">' + item.UserName + '</span></span><span style="text-align:center">' + item.Message + '</span><br>'));
-                    });
-                    $('#' + i).append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
+                communicator.findPersonalMessages(currentUser, item.CommunicationUserID, function (data) {
+                    var chatPanel = $('.panelly[data-communication-user-id="' + item.CommunicationUserID + '"]');
+
+                    chatPanel.html(chatTemplate(data));
+                    chatPanel.append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
                 });
             }
         });
