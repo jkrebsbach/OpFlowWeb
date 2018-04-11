@@ -122,6 +122,8 @@ define([
         // Populate the page with data
         refreshPage();
 
+        debriefController.assignRefreshCommand(refreshPage);
+
         // Routing
         var hash = window.location.hash.substr(1);
         if (hash == 'card') {

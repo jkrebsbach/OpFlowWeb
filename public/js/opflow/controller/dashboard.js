@@ -155,6 +155,8 @@ define([
         // Populate the page with data
         refreshPage();
 
+        debriefController.assignRefreshCommand(refreshPage);
+
         // Refresh chat dialog every 20 seconds
         setInterval(loadChatPanels, 20 * 1000);
 
@@ -323,7 +325,7 @@ define([
                 debriefController.loadDebriefSurgery(surgery);
 
                 flowPartial.setFlowId(surgery.FlowID);
-                flowPartial.init(loadStepToDashboard(surgery.StepID));
+                flowPartial.init(loadStepToDashboard);
 
                 loadSurgeryTimings();
                 loadCardItems();
@@ -357,8 +359,6 @@ define([
             var compiledHeader = hbr.compile(headerTemplate);
             $('#content-app-heading').html(compiledHeader(context));
 
-            loadStepToDashboard(surgery.StepID);
-            
             // Additional header details go here...
             loadSurgeryUsers();
             loadSurgeryProcedures();
@@ -561,16 +561,16 @@ define([
         $('.flow-step-instructions').html(stepInstructionTemplate(roleInstructions));
     }
 
-    var loadStepToDashboard = function (stepId) {
-        if (stepId == null) {
+    var loadStepToDashboard = function () {
+        if (surgery.StepID == null) {
             $('#next-flow-step-link').text('START');
-        } else if (stepId == _.last(flowSteps).StepID) {
+        } else if (surgery.StepID == _.last(flowSteps).StepID) {
             $('#next-flow-step-link').text('FINISH');
         } else {
             $('#next-flow-step-link').text('NEXT');
         }
 
-        loadStepDetails(stepId);
+        loadStepDetails(surgery.StepID);
     };
 
     var procedureCountdownDiv = null;

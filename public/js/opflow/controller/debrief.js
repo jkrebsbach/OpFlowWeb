@@ -17,6 +17,7 @@ define([
 
         var surgery;
         var surgeryCommunication;
+        var refreshCommand;
 
         /**
         * Initialize the page.
@@ -212,8 +213,12 @@ define([
 
             debrief.updateDebrief(surgery.SurgeryID, surgery.FlowID,
                 caseNotes, revisedPhrases, function (data) {
-                $('#surgery-debrief-modal').modal('hide');
-            });
+                    $('#surgery-debrief-modal').modal('hide');
+
+
+                    if (refreshCommand != null)
+                        refreshCommand();
+                });
         }
 
         /*
@@ -347,6 +352,10 @@ define([
 
             loadDebriefCommunication: function (communicationParam) {
                 surgeryCommunication = communicationParam;
+            },
+
+            assignRefreshCommand: function (refreshCommandParam) {
+                refreshCommand = refreshCommandParam;
             }
         };
 
