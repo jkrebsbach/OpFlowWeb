@@ -108,7 +108,7 @@ define([
 
         // Event handler for Select Flow Step button
         $('#content-app-heading').on('click', 'button.flow-step', function (e) {
-            loadStepToDashboard($(this).data('step-id'));
+            loadStepDetails($(this).data('step-id'));
         });
 
         // Event handler for Counts modal dialog button
@@ -322,6 +322,9 @@ define([
 
                 debriefController.loadDebriefSurgery(surgery);
 
+                flowPartial.setFlowId(surgery.FlowID);
+                flowPartial.init(loadStepToDashboard(surgery.StepID));
+
                 loadSurgeryTimings();
                 loadCardItems();
                 loadRoomSetup();
@@ -512,6 +515,13 @@ define([
 
         $('.start-notification-content').text(getStepNotification(stepId, 1));
         $('.end-notification-content').text(getStepNotification(stepId, 2));
+
+
+        $('#flowStepButtons .btn').removeClass('btn-info');
+
+        if (stepId != null) {
+            $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
+        }
     }
 
     var getStepNotification = function(stepId, typeId) {
@@ -551,6 +561,18 @@ define([
 
         $('.flow-step-instructions').html(stepInstructionTemplate(roleInstructions));
     }
+
+    var loadStepToDashboard = function (stepId) {
+        if (stepId == null) {
+            $('#next-flow-step-link').text('START');
+        } else if (stepId == _.last(flowSteps).StepID) {
+            $('#next-flow-step-link').text('FINISH');
+        } else {
+            $('#next-flow-step-link').text('NEXT');
+        }
+
+        loadStepDetails(stepId);
+    };
 
     var procedureCountdownDiv = null;
     var stepCountdownDiv = null;
@@ -619,43 +641,6 @@ define([
             .removeClass('step-countdown-error')
             .addClass(surgerySpan > 0 ? 'step-countdown-valid' : 'step-countdown-error');
     }
-
-    var loadStepToDashboard = function (stepId) {
-        $('#flowStepButtons .btn').removeClass('btn-info');
-
-        if (stepId == null) {
-            $('#next-flow-step-link').text('START');
-        } else if (stepId == _.last(flowSteps).StepID) {
-            $('#next-flow-step-link').text('FINISH');
-        } else {
-            $('#next-flow-step-link').text('NEXT');
-
-            $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
-        }
-
-        var stepDuration = 0;
-        var procedureDuration = 0;
-        $.each(flowSteps,
-            function (index, flowStep) {
-                if (flowStep.StepID == stepId) {
-                    //startTime = Date.parse(flowStep.StartTime);
-                    stepDuration += flowStep.StepDuration;
-                }
-                if (flowStep.StepID >= stepId) {
-                    procedureDuration += flowStep.StepDuration;
-                }
-            });
-
-        // If flow controller not loaded, initialize now
-        if (flowPartial.getFlow() == null) {
-            flowPartial.setFlowId(surgery.FlowID);
-            flowPartial.init(loadStepDetails(stepId));
-
-            return;
-        }
-
-        loadStepDetails(stepId);
-    };
 
     /**
      * Displays the Select Surgery Counts modal
