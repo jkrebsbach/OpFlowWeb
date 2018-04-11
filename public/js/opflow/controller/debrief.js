@@ -16,7 +16,6 @@ define([
         surgeryDebriefTemplate) {
 
         var surgery;
-        var flowSteps;
         var surgeryCommunication;
 
         /**
@@ -101,7 +100,7 @@ define([
                     });
 
                     // flow step dropdowns
-                    $.each(flowSteps, function (index, flowStep) {
+                    $.each(data.FlowSteps, function (index, flowStep) {
                         $('select.debrief-flow-step-select').append($('<option>',
                             {
                                 value: flowStep.StepID,
@@ -344,10 +343,6 @@ define([
 
             loadDebriefSurgery: function (surgeryParam) {
                 surgery = surgeryParam;
-            },
-
-            loadDebriefFlowSteps: function (flowParam) {
-                flowSteps = flowParam;
             },
 
             loadDebriefCommunication: function (communicationParam) {

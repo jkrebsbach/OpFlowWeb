@@ -338,8 +338,7 @@ define([
 
         flows.getSurgeryTimings(surgery.FlowID, surgeryId, function(data) {
             flowSteps = data;
-            debriefController.loadDebriefFlowSteps(data);
-
+            
             $.each(flowSteps,
                 function(index, flowStep) {
                     flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
