@@ -23,6 +23,8 @@ define([
     'text!opflow/view/partials/surgery-list.html',
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
+    'text!opflow/view/partials/communication-group-template.html',
+    'text!opflow/view/partials/communication-chat-template.html',
     'opflow/controller/room-setup-partial'
 ],  function (
     $,
@@ -46,6 +48,8 @@ define([
     surgeryListTemplate,
     surgeryUserGridTemplate,
     flowProcedureListTemplate,
+    communicationGroupTemplate,
+    communicationChatTemplate,
     roomSetupPartial
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
@@ -365,25 +369,37 @@ define([
                 surgeryCommunication = data;
                 debriefController.loadDebriefCommunication(data);
 
-                var surgeryChatTemplate = hbr.compile($('#surgery-chat-template').html());
+                var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
                 var chatPanel = $('#surgery-chat-panel');
                 chatPanel.html(surgeryChatTemplate(data))
                     .scrollTop(chatPanel[0].scrollHeight);
             });
 
         if (users != null) {
+            // return any other messages for the primary surgeon
             var primarySurgeon = _.first(users, { RoleID: 1, OrderNbr: 1 });
+
+            // filter messages to day of surgery
+            var surgeryDate = surgery.ActualStartDateTime;
+            if (surgeryDate == null) // if surgery hasn't started, use scheduled date to start
+                surgeryDate = surgery.ScheduleDateTime;
+
             if (primarySurgeon != null) {
-                communicator.findMessageGroups(primarySurgeon.UserID,
-                    function (data) {
-                        // exclude current surgery from the list
+                communicator.findDailyMessageGroups(primarySurgeon.UserID, surgeryDate,
+                    function(data) {
+                        // exclude current surgery from the list, filter to only surgery communications
                         var groups = _.filter(data,
                             function(group) {
                                 return group.SurgeryID != null && group.SurgeryID !== surgeryId;
                             });
 
-                        var surgeryChatTemplate = hbr.compile($('#communication-group-template').html());
+                        var surgeryChatTemplate = hbr.compile(communicationGroupTemplate);
                         var communicationGroupPanel = $('#communication-group-panel');
+
+                        if (groups.length == 0) {
+                            communicationGroupPanel.html('No other daily surgeon communication found');
+                            return;
+                        }
                         communicationGroupPanel.html(surgeryChatTemplate(groups));
 
                         $.each(groups,
@@ -391,16 +407,11 @@ define([
                                 communicator.findSurgeryMessages(group.SurgeryID,
                                     function (chatData) {
                                         if (chatData.length > 0) {
-                                            var surgeryId = chatData[0].SurgeryID;
-
-                                            var surgeryChatTemplate = hbr.compile($('#surgery-chat-template').html());
-                                            var surgeryChatPanel = $('#communication-group-panel .panelly[data-surgery-id="' + surgeryId + '"]');
+                                            var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
+                                            var surgeryChatPanel = $('#communication-group-panel .panelly[data-surgery-id="' + chatData[0].SurgeryID + '"]');
                                             surgeryChatPanel.html(surgeryChatTemplate(chatData));
                                         }
-                                        
                                     });
-
-
                             });
                     });
             }

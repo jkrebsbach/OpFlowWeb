@@ -601,19 +601,6 @@
         {{/each}}
     </script>
 
-    <!-- Surgery Chat template -->
-    <script id="surgery-chat-template" type="text/x-handlebars-template">
-        {{#each this}}
-        <div>
-            <span class="fa-stack fa-1x">
-                <i class="fa fa-comment-o fa-stack-2x"></i>
-                <span class="fa fa-stack-1x">{{UserName}}</span>
-            </span>
-            <span style="text-align: center">{{Message}}</span>
-        </div>
-        {{/each}}
-    </script>
-
     <!-- Room Setup template -->
     <script id="room-setup-template" type="text/x-handlebars-template">
         <div class="col col-12 col-lg-12">
@@ -679,19 +666,6 @@
             </tbody>
         </table>
     </script>
-
-    <!-- Communication Group template-->
-    <script id="communication-group-template" type="text/x-handlebars=template">
-        {{#each this}}
-        <div class="list-group-item" href="" style="background-color: #7fb4e1; height: 60px">
-            <span class="pull-right icon-arrow-right"></span>
-            <div><b><i>{{CommunicationTargetName}}</i></b></div>
-        </div>
-        <div class="panelly" style="display: none;" data-surgery-id="{{SurgeryID}}">
-        </div>
-        {{/each}}
-    </script>
-
 
     <!-- Item Count Table template -->
     <script id="equipment-list-template" type="text/x-handlebars-template">

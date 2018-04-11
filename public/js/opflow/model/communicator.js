@@ -68,6 +68,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Returns all active communications for a particular user
+         * @param function successCallback
+         */
+        findDailyMessageGroups: function (userId, surgeryDate, successCallback) {
+            opflowXhr.get(
+                '/api/message/groups',
+                {
+                    userId: userId,
+                    surgeryDate: surgeryDate
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Passes the Card object having the specified id to the success callback.
          * @param id
          * @param function successCallback
