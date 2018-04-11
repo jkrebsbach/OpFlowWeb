@@ -57,22 +57,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Passes the flow instructions for various roles to the success callback.
-         * @param flowId
-         * @param successCallback
-         */
-        getInstructions: function(flowId, successCallback)
-        {
-            opflowXhr.get(
-                '/api/flow/instructions',
-                {
-                    flowId: flowId
-                },
-                successCallback
-            );
-        },
-
-        /**
          * Passes the flow timings for flow steps of current surgery to the success callback.
          * @param flowId
          * @param successCallback
@@ -89,66 +73,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Passes the flow notifications to the success callback.
+         * Passes the flow instructions for various roles to the success callback.
          * @param flowId
-         * @param stepId
-         * @param providerId
-         * @param locationId
          * @param successCallback
          */
-        getNotifications: function(flowId, stepId, providerId, locationId, successCallback)
-        {
+        getDetails: function (flowId, successCallback) {
             opflowXhr.get(
-                '/api/flow/notifications',
+                '/api/flow/details',
                 {
-                    flowId: flowId,
-                    stepId: stepId,
-                    providerId: providerId,
-                    locationId: locationId
-                },
-                successCallback
-            );
-        },
-
-        /**
-         * Passes the feedback for the specified flow and step to the success callback.
-         * @param flowId
-         * @param stepId
-         * @param providerId
-         * @param locationId
-         * @param successCallback
-         */
-        getFeedback: function(flowId, stepId, providerId, locationId, successCallback)
-        {
-            opflowXhr.get(
-                '/api/flow/feedback',
-                {
-                    flowId: flowId,
-                    stepId: stepId,
-                    providerId: providerId,
-                    locationId: locationId
-                },
-                successCallback
-            );
-        },
-
-        /**
-         * Passes content to the success callback.
-         * @param flowId
-         * @param surgeryId
-         * @param providerId
-         * @param locationId
-         * @param successCallback
-         */
-        getContent: function(flowId, surgeryId, providerId, locationId, successCallback)
-        {
-            opflowXhr.get(
-                '/api/flow/content',
-                {
-                    flowId: flowId,
-                    surgeryId: surgeryId,
-                    providerId: providerId,
-                    locationId: locationId
+                    flowId: flowId
                 },
                 successCallback
             );

@@ -21,28 +21,28 @@ define([
         var flowId = 1;
 
         flowPartial.setFlowId(flowId);
-        flowPartial.init();
+        flowPartial.init(initializeScreen);
+
+    };
+
+    var initializeScreen = function () {
+        var context = {};
 
         // Populate page header
-        flows.get(flowId, function(data) {
+        bundles.findBySpecialtyId(4, function (bundles) {
+            context.bundles = bundles;
 
-            bundles.findBySpecialtyId(4, function(bundles) {
-                data.bundles = bundles;
-
-                procedures.findBySpecialtyId(4, function(procedures) {
-                    data.procedures = procedures;
-                    data.opflow = OpFlow;
+            procedures.findBySpecialtyId(4, function (procedures) {
+                context.procedures = procedures;
+                context.opflow = OpFlow;
 
 
-                    // Asynchronously load, compile, and display the content-app-header template for this page.
-                    var compiledHeader = hbr.compile(headerTemplate);
-                    $('#content-app-heading').html(compiledHeader(data));
-                });
+                // Asynchronously load, compile, and display the content-app-header template for this page.
+                var compiledHeader = hbr.compile(headerTemplate);
+                $('#content-app-heading').html(compiledHeader(context));
             });
-
-
         });
-    };
+    }
 
     // Initialize the page.
     init();

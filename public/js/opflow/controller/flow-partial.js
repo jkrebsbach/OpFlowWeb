@@ -11,42 +11,57 @@ define([
     'text!opflow/view/flow/tabs.html'
 ], function($, flows, bundles, procedures, hbr, headerTemplate, tabsTemplate) {
 
-    var flowId = 1;
+    function flowPartial() {
+        return {
+            Instructions: null
+        };
+    }
+
+    var flowId = null;
+    var Flow = null;
+    var Instructions = null;
+    var Contents = null;
+    var Notifications = null;
+    var Feedback = null;
 
 
     /**
      * Initialize the page.
      * @return void
      */
-    var init = function() {
+    var init = function(successCallback) {
 
         if (flowId == null) {
             $('#flow-description').html('No flow assigned to surgery');
             return;
         }
 
-        flows.getInstructions(flowId, function(instructions) {
-            flows.getNotifications(flowId, 1, 1, 1, function(notifications) {
-                flows.getFeedback(flowId, 1, 1, 1, function(feedbacks) {
-                    flows.getContent(flowId, 1, 1, 1, function(contents) {
-                        var flowTemplate = hbr.compile(tabsTemplate);
-                        var context = {
-                            items: instructions,
-                            contents: contents,
-                            notifications: notifications,
-                            feedbacks: feedbacks
-                        };
-                        $('#flow-target').html(flowTemplate(context));
+        flows.getDetails(flowId, function(data) {
+            var flowTemplate = hbr.compile(tabsTemplate);
+            var context = {
+                flow: data.Flow,
+                items: data.Instructions,
+                contents: data.Contents,
+                notifications: data.Notifications,
+                feedbacks: data.Feedback
+            };
 
-                        flows.get(flowId, function(data) {
-                            $('#flow-description').html(data.FlowDescription);
-                        });
+            Flow = data.Flow;
+            Instructions = data.Instructions;
+            Contents = data.Contents;
+            Notifications = data.Notifications;
+            Feedback = data.Feedback;
 
-                    });
-                });
-            });
+            $('#flow-target').html(flowTemplate(context));
+
+            $('#flow-description').html(data.Flow.FlowDescription);
+
+            if (successCallback != null) {
+                successCallback();
+            }
         });
     };
+
     // Public API
     return {
         init: init,
@@ -57,6 +72,18 @@ define([
          */
         setFlowId: function(actualFlowId) {
             flowId = actualFlowId;
+        },
+
+        getFlow: function() {
+            return Flow;
+        },
+
+        getInstructions: function () {
+            return Instructions;
+        },
+
+        getNotifications: function () {
+            return Notifications;
         }
     };
 });

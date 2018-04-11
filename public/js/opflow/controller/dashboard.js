@@ -20,6 +20,7 @@ define([
     'opflow/model/item',
     'opflow/model/rooms',
     'opflow/model/surgery',
+    'opflow/controller/flow-partial',
     'text!opflow/view/partials/surgery-list.html',
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
@@ -45,6 +46,7 @@ define([
     item,
     rooms,
     surgery,
+    flowPartial,
     surgeryListTemplate,
     surgeryUserGridTemplate,
     flowProcedureListTemplate,
@@ -59,7 +61,6 @@ define([
     var users;
     var roomSetup;
 
-    var surgeryInstructions = null;
     var flowSteps = null;
     var curStep = null;
     var surgeryItemCounts = null;
@@ -105,7 +106,7 @@ define([
             calculateTotals();
         });
 
-        // Event handler for Select Flow button
+        // Event handler for Select Flow Step button
         $('#content-app-heading').on('click', 'button.flow-step', function (e) {
             loadStepToDashboard($(this).data('step-id'));
         });
@@ -506,10 +507,37 @@ define([
             });
     }
 
+    var loadStepDetails = function(stepId) {
+        loadInstructions(stepId);
+
+        $('.start-notification-content').text(getStepNotification(stepId, 1));
+        $('.end-notification-content').text(getStepNotification(stepId, 2));
+    }
+
+    var getStepNotification = function(stepId, typeId) {
+        var notifications = flowPartial.getNotifications();
+
+        if (notifications == null)
+            return 'No notifications defined';
+
+        var stepNotifications = _.filter(notifications, { StepID: stepId });
+        var phaseNotification = _.filter(stepNotifications, { NotificationType: typeId });
+
+        if (phaseNotification.length == 0)
+            return 'No notification defined';
+
+        return phaseNotification[0].FlowMessage;
+    }
+
     var loadInstructions = function (stepId) {
+        var instructions = flowPartial.getInstructions();
+        
+        if (instructions == null)
+            return;
+
         var roleInstructions = new Array();
 
-        var stepInstructions = _.find(surgeryInstructions, { StepID: stepId });
+        var stepInstructions = _.find(instructions, { StepID: stepId });
         if (stepInstructions != null) {
             roleInstructions = stepInstructions.FlowRoleInstructions;
         }
@@ -618,22 +646,15 @@ define([
                 }
             });
 
-
-        if (surgeryInstructions == null) {
-            if (surgery.FlowID == null) {
-                return;
-            }
-
-            // Populate page header
-            flows.getInstructions(surgery.FlowID, function (data) {
-                surgeryInstructions = data;
-                loadInstructions(stepId);
-            });
+        // If flow controller not loaded, initialize now
+        if (flowPartial.getFlow() == null) {
+            flowPartial.setFlowId(surgery.FlowID);
+            flowPartial.init(loadStepDetails(stepId));
 
             return;
         }
 
-        loadInstructions(stepId);
+        loadStepDetails(stepId);
     };
 
     /**
