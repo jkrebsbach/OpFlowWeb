@@ -548,7 +548,7 @@ define([
 
         var step = _.find(steps, { StepID: stepId });
         if (step != null) {
-            roleInstructions = step.FlowRoleInstructions;
+            roleInstructions = step.RoleInstructions;
         }
 
         var stepInstructionTemplate = hbr.compile($('#flow-step-instruction-template').html());
