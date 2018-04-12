@@ -396,6 +396,10 @@ define([
                                 return group.SurgeryID != null && group.SurgeryID !== surgeryId;
                             });
 
+                        $.each(data, function (i, item) {
+                            item.BackgroundColor = (item.SurgeryID == null ? '#5ab39f' : '#7fb4e1');
+                        });
+
                         var surgeryChatTemplate = hbr.compile(communicationGroupTemplate);
                         var communicationGroupPanel = $('#communication-group-panel');
 

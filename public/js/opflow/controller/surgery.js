@@ -152,8 +152,7 @@ define([
     var showSelectRoomSetupModal = function() {
         $('#select-room-setup-modal').modal('show');
 
-        // TODO: Remove the hard-coded locationId
-        rooms.getSetups(1, function(data) {
+        rooms.getSetups(function(data) {
             var context = { roomSetups: data };
             var compiledListTemplate = hbr.compile(roomSetupsListTemplate);
             $('#room-list-target').html(compiledListTemplate(context));
@@ -165,7 +164,7 @@ define([
      */
     var showSelectFlowModal = function() {
         $('#select-flow-modal').modal('show');
-        flows.find(cardId, 1, 1, function(data) {
+        flows.find(surgery.CardID, function(data) {
             var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
             $('#flow-list-app-header-target').html(compiledHeaderTemplate);
             var context = { flows: data };
@@ -347,7 +346,11 @@ define([
      * Assigns a card to this surgery.
      * @param cardId
      */
-    var assignCardToSurgery = function(cardId) {
+    var assignCardToSurgery = function (cardId) {
+        // Take no action if the same card was selected
+        if (surgery.CardID === cardId)
+            return;
+
         surgery.assignCard(surgeryId, cardId, function(data) {
 
             var newUrl;

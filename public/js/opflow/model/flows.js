@@ -24,14 +24,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param int locationId
          * @param function successCallback
          */
-        find: function(cardId, providerId, locationId, successCallback)
+        find: function(cardId, successCallback)
         {
             opflowXhr.get(
                 '/api/flow/cardFlowList',
                 {
-                    cardId: cardId,
-                    providerId: providerId,
-                    locationId: locationId
+                    cardId: cardId
                 },
                 successCallback
            );

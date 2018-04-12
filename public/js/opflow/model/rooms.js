@@ -56,12 +56,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param locationId
          * @param successCallback
          */
-        getSetups: function(locationId, successCallback)
+        getSetups: function(successCallback)
         {
             opflowXhr.get(
                 '/api/room/setups',
                 {
-                    locationId: locationId
                 },
                 successCallback
             );
