@@ -8,7 +8,6 @@ define([
     'select2',
     'slider',
     'text!opflow/view/dashboard/app-content-header.html',
-    'text!opflow/view/dashboard/use-counts.html',
     'text!opflow/view/dashboard/card-items.html',
     'opflow/controller/debrief',
     'opflow/model/bundles',
@@ -26,7 +25,8 @@ define([
     'text!opflow/view/partials/flow-procedure-list.html',
     'text!opflow/view/partials/communication-group-template.html',
     'text!opflow/view/partials/communication-chat-template.html',
-    'opflow/controller/room-setup-partial'
+    'opflow/controller/room-setup-partial',
+    'text!opflow/view/card/shared-card-template.html'
 ],  function (
     $,
     hbr,
@@ -34,7 +34,6 @@ define([
     select2,
     slider,
     headerTemplate,
-    cardItemUseCountTemplate,
     cardItemCountTemplate,
     debriefController,
     bundles,
@@ -52,7 +51,8 @@ define([
     flowProcedureListTemplate,
     communicationGroupTemplate,
     communicationChatTemplate,
-    roomSetupPartial
+    roomSetupPartial,
+    cardTemplate
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
     var surgeryId = window.currentSurgeryId();
@@ -423,7 +423,7 @@ define([
                     });
             }
         }
-    }
+    };
 
     var loadSurgeryProcedures = function () {
         if (surgery.BundleID == null) {
@@ -473,27 +473,20 @@ define([
             return;
         }
 
-        cards.getCardItems(surgery.CardID,
-            function (data) {
-                var instrumentItems = _.filter(data, { ItemType: 'INSTRUMENT' });
-                var disposableItems = _.filter(data, { ItemType: 'SUPPLY' });
+        console.log('here');
 
-                var instruments = {
-                    ItemType: 'INSTRUMENTS',
-                    Items: instrumentItems,
-                    ItemTotal: _.sumBy(instrumentItems, 'QtyOpen')
-                };
-                var disposables = {
-                    ItemType: 'DISPOSABLES',
-                    Items: disposableItems,
-                    ItemTotal: _.sumBy(disposableItems, 'QtyOpen')
-                };
+        var compiledCardTemplate = hbr.compile(cardTemplate);
 
-                var itemCountTemplate = hbr.compile(cardItemCountTemplate);
-                $('.card-item-table-instrument').html(itemCountTemplate(instruments));
-                $('.card-item-table-disposable').html(itemCountTemplate(disposables));
+        cards.get(surgery.CardID, function (data) {
+            var context = { cardData: data[0] };
+            cards.getCardItems(surgery.CardID, function (items) {
+                context.items = items;
+                $('.card-target').each(function() {
+                    $(this).html(compiledCardTemplate(context));
+                });
             });
-    }
+        });
+    };
 
     var loadRoomSetup = function () {
         rooms.getSetup(surgery.RoomSetupID,
@@ -799,7 +792,6 @@ define([
                 // make the first tab active
                 $('#tray-tab-list a:first').tab('show');
 
-
                 $('#select-counts-modal').on('shown.bs.tab', function (e) {
                     // https://github.com/seiyria/bootstrap-slider/issues/396 - seiyria ticks not rendering in modal properly
                     initSliders();
@@ -868,14 +860,12 @@ define([
                 var added = item.Usage - item.Quantity;
                 if (added > 0)
                     addedTotal += added;
-            });
-
-        var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
-        currentTab.html(itemCountsTemplate(context));
+            }
+        );
 
         currentTab.find('.usage-count-custom').text(usageTotal);
         currentTab.find('.usage-count-added').text(addedTotal);
-    }
+    };
 
     // Initialize the page.
     init();
