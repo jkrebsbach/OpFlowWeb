@@ -16,6 +16,7 @@ define([
         surgeryDebriefTemplate) {
 
         var surgery;
+        var flow;
         var refreshCommand;
 
         /**
@@ -61,6 +62,11 @@ define([
             $('#debrief-modal-container').on('click', 'button.debrief-update-button', function (e) {
                 updateDebriefItem($(this));
             });
+
+            // Event handler for add item to debrief configuration button
+            $('#debrief-modal-container').on('click', 'input.smart-phrase-filter', function (e) {
+                updateSmartPhraseFilter($(this).is(':checked'));
+            });
         };
 
         /**
@@ -83,6 +89,7 @@ define([
                     var context = data;
 
                     context.Surgery = surgery;
+                    flow = context.Flow;
 
                     $.each(data.FlowImages, function (index, flowImage) {
                         flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
@@ -119,6 +126,8 @@ define([
                         if (initialValue != '')
                             select.val(initialValue);
                     });
+
+                    updateSmartPhraseFilter($('input.smart-phrase-filter').is(':checked'));
                 });
         }
 
@@ -375,6 +384,25 @@ define([
                         showSurgeryDebriefModal();
                     });
             }
+        }
+
+        /**
+         * Toggle filter on smart phrases between all users & current user
+         */
+        var updateSmartPhraseFilter = function(filterSwitchEnabled) {
+            $.each($('div.category-phrase'), function(index, phraseCategoryElement) {
+                var phraseCategory = $(phraseCategoryElement);
+                var userId = phraseCategory.data('user-id');
+                var selected = phraseCategory.find('input').is(':checked');
+
+                // If show all items, or item selected, or current user's phrase - then show
+                var visibility = (!filterSwitchEnabled || selected || userId == flow.OwnerUserID);
+
+                if (visibility)
+                    phraseCategory.show();
+                else
+                    phraseCategory.hide();
+            });
         }
 
         // Initialize the page.

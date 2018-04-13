@@ -28,7 +28,18 @@
                 </div>
             </div>
 
+            <div>
+                Flow Phrases:
+                <div style="float: right; padding-right: 10px;">
+                    Only my phrases
+                    <label class="switch switch-sm">
+                        <input checked="" type="checkbox" class="smart-phrase-filter">
+                        <span></span>
+                    </label>
+                </div>
+            </div>
             <div class="border-div category-phases scrollable-cell">
+                
                 {{#each this.Categories}}
                 <div class="row">
                     <div class="col col-6 col-lg-6">Category: {{this.CategoryName}}</div>
@@ -44,7 +55,7 @@
                     </div>
                 </div>
                 {{#each this.FlowPhrases}}
-                <div class="row category-phrase" data-smart-phrase="{{this.SmartPhraseID}}">
+                <div class="row category-phrase" data-smart-phrase="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
                     <div class="col col-6 col-lg-6">
                         <div>
                             <label class="switch switch-sm">
@@ -66,13 +77,13 @@
                         </div>
                     </div>
                     <div class="col col-2 col-lg-2">
-                        <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
+                        <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}"/>
                     </div>
                     <div class="col col-2 col-lg-2">
-                        <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
+                        <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}"/>
                     </div>
                     <div class="col col-2 col-lg-2">
-                        <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
+                        <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}"/>
                     </div>
                 </div>
                 {{/each}}
