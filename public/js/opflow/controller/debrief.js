@@ -120,7 +120,7 @@ define([
                     });
 
                     // wire up select boxes to their appropriate initial values
-                    $.each($('div.category-phases select'), function (index, element) {
+                    $.each($('div.category-phases select, div.flow-image-container select'), function (index, element) {
                         var select = $(element);
                         var initialValue = select.data('initial-value');
                         if (initialValue != '')

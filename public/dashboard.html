@@ -232,8 +232,7 @@
                                             </div>
                                             <div class="col col-4 col-lg-4">
                                                 <h2>Media</h2>
-                                                <div class="bounding-cell">
-                                                    <img src="http://via.placeholder.com/200x100" class="img-thumbnail">
+                                                <div class="media-images bounding-cell">
                                                 </div>
                                             </div>
                                         </div>
@@ -266,29 +265,7 @@
                             <div id="media" class="tab-pane fade in">
                                 <span class="add-sign"><em class="icon-plus"></em></span>
 
-                                <div class="row p-lg">
-                                    <div class="col col-6 col-lg-6 p-lg">
-                                        <img src="http://via.placeholder.com/400x200">
-                                    </div>
-                                    <div class="col col-6 col-lg-6 p-lg">
-                                        <img src="http://via.placeholder.com/400x200">
-                                    </div>
-                                </div>
-                                <div class="row p-lg">
-                                    <div class="col col-6 col-lg-6 p-lg">
-                                        <img src="http://via.placeholder.com/400x200">
-                                    </div>
-                                    <div class="col col-6 col-lg-6 p-lg">
-                                        <img src="http://via.placeholder.com/400x200">
-                                    </div>
-                                </div>
-                                <div class="row p-lg">
-                                    <div class="col col-6 col-lg-6 p-lg">
-                                        <img src="http://via.placeholder.com/400x200">
-                                    </div>
-                                    <div class="col col-6 col-lg-6 p-lg">
-                                        <img src="http://via.placeholder.com/400x200">
-                                    </div>
+                                <div class="media-images bounding-cell">
                                 </div>
 
 
@@ -643,6 +620,17 @@
                 {{/each}}
             </tbody>
         </table>
+    </script>
+    
+    <!-- Flow Image template -->
+    <script id="media-image-template" type="text/x-handlebars-template">
+        <div class="row p-lg">
+            {{#each this}}
+            <div class="col col-6 col-lg-6 p-lg">
+                <img src="{{this.FlowImagePath}}" class="img-thumbnail">
+            </div>
+            {{/each}}
+        </div>
     </script>
 
     <!-- Item Count Table template -->

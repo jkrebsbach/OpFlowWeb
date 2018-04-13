@@ -69,8 +69,15 @@
                 <table class="app-data-table">
                     <thead>
                     <tr>
-                        <th class="app-data-table-header"><em class="icon-plus bg-info"></em> Media</th>
+                        <th class="app-data-table-header">Media</th>
                     </tr>
+                    {{#each this.FlowImages}}
+                        <tr>
+                            <td>
+                                <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail"/>
+                            </td>
+                        </tr>
+                    {{/each}}
                     </thead>
                 </table>
             </div>

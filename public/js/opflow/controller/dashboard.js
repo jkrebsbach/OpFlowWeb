@@ -434,6 +434,7 @@ define([
 
     var loadStepDetails = function(stepId) {
         loadInstructions(stepId);
+        loadMediaImages(stepId);
 
         $('.start-notification-content').text(getStepNotification(stepId, 1));
         $('.end-notification-content').text(getStepNotification(stepId, 2));
@@ -459,6 +460,19 @@ define([
             return 'No notification defined';
 
         return phaseNotification[0].FlowMessage;
+    }
+
+    var loadMediaImages = function(stepId) {
+        var steps = flowPartial.getSteps();
+
+        if (steps == null || stepId == null)
+            return;
+
+        var step = _.find(steps, { StepID: stepId });
+
+        var imageContent = hbr.compile($('#media-image-template').html());
+        $('.media-images').html(imageContent(step.FlowImages));
+
     }
 
     var loadInstructions = function (stepId) {
