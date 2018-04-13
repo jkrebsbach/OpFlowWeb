@@ -12,19 +12,17 @@ define([
     'opflow/controller/debrief',
     'opflow/model/bundles',
     'opflow/model/cards',
-    'opflow/model/communicator',
     'opflow/model/dashboard',
     'opflow/model/flows',
     'opflow/model/image',
     'opflow/model/item',
     'opflow/model/rooms',
     'opflow/model/surgery',
+    'opflow/controller/communicator-partial',
     'opflow/controller/flow-partial',
     'text!opflow/view/partials/surgery-list.html',
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
-    'text!opflow/view/partials/communication-group-template.html',
-    'text!opflow/view/partials/communication-chat-template.html',
     'opflow/controller/room-setup-partial',
     'text!opflow/view/card/shared-card-template.html'
 ],  function (
@@ -38,19 +36,17 @@ define([
     debriefController,
     bundles,
     cards,
-    communicator,
     dashboard,
     flows,
     image,
     item,
     rooms,
     surgery,
+    communicatorPartial,
     flowPartial,
     surgeryListTemplate,
     surgeryUserGridTemplate,
     flowProcedureListTemplate,
-    communicationGroupTemplate,
-    communicationChatTemplate,
     roomSetupPartial,
     cardTemplate
 ) {
@@ -58,14 +54,12 @@ define([
     var surgeryId = window.currentSurgeryId();
 
     var procedures;
-    var users;
     var roomSetup;
 
     var flowSteps = null;
     var curStep = null;
     var surgeryItemCounts = null;
-    var surgeryCommunication = null;
-
+    
     /**
      * Initialize the page.
      * @return void
@@ -143,22 +137,11 @@ define([
 
         $('.select2Theme').select2({ width: '300px' });
 
-        // Event handler for Next Step button
-        $('.chat-panel').on('click', '.dashboard-chat-panel-send', function (e) {
-            sendCommunication($(this).data('chat-section'));
-        });
-
-        $('#communication-group-panel').on('click', '.list-group-item', function(e) {
-            toggleSurgeonCommunicationPanel($(this));
-        });
 
         // Populate the page with data
         refreshPage();
 
         debriefController.assignRefreshCommand(refreshPage);
-
-        // Refresh chat dialog every 20 seconds
-        setInterval(loadChatPanels, 20 * 1000);
 
         // Refresh countdown timers every 1 seconds
         setInterval(updateStepTimings, 1 * 1000);
@@ -366,64 +349,6 @@ define([
         });
     };
 
-    var loadChatPanels = function() {
-        communicator.findSurgeryMessages(surgeryId,
-            function (data) {
-                surgeryCommunication = data;
-                debriefController.loadDebriefCommunication(data);
-
-                var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
-                var chatPanel = $('#surgery-chat-panel');
-                chatPanel.html(surgeryChatTemplate(data))
-                    .scrollTop(chatPanel[0].scrollHeight);
-            });
-
-        if (users != null) {
-            // return any other messages for the primary surgeon
-            var primarySurgeon = _.first(users, { RoleID: 1, OrderNbr: 1 });
-
-            // filter messages to day of surgery
-            var surgeryDate = surgery.ActualStartDateTime;
-            if (surgeryDate == null) // if surgery hasn't started, use scheduled date to start
-                surgeryDate = surgery.ScheduleDateTime;
-
-            if (primarySurgeon != null) {
-                communicator.findDailyMessageGroups(primarySurgeon.UserID, surgeryDate,
-                    function(data) {
-                        // exclude current surgery from the list, filter to only surgery communications
-                        var groups = _.filter(data,
-                            function(group) {
-                                return group.SurgeryID != null && group.SurgeryID !== surgeryId;
-                            });
-
-                        $.each(data, function (i, item) {
-                            item.BackgroundColor = (item.SurgeryID == null ? '#5ab39f' : '#7fb4e1');
-                        });
-
-                        var surgeryChatTemplate = hbr.compile(communicationGroupTemplate);
-                        var communicationGroupPanel = $('#communication-group-panel');
-
-                        if (groups.length == 0) {
-                            communicationGroupPanel.html('No other daily surgeon communication found');
-                            return;
-                        }
-                        communicationGroupPanel.html(surgeryChatTemplate(groups));
-
-                        $.each(groups,
-                            function(index, group) {
-                                communicator.findSurgeryMessages(group.SurgeryID,
-                                    function (chatData) {
-                                        if (chatData.length > 0) {
-                                            var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
-                                            var surgeryChatPanel = $('#communication-group-panel .panelly[data-surgery-id="' + chatData[0].SurgeryID + '"]');
-                                            surgeryChatPanel.html(surgeryChatTemplate(chatData));
-                                        }
-                                    });
-                            });
-                    });
-            }
-        }
-    };
 
     var loadSurgeryProcedures = function () {
         if (surgery.BundleID == null) {
@@ -442,21 +367,19 @@ define([
     var loadSurgeryUsers = function () {
         surgery.getUsers(surgery.CaseID,
             function (data) {
-                users = data;
-
                 roomSetupPartial.injectSurgeryUsers(data);
 
-                $.each(users, function (index, user) {
+                $.each(data, function (index, user) {
                     user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
                 });
 
-                var surgeons = _.filter(users, { RoleID: 1 });
+                var surgeons = _.filter(data, { RoleID: 1 });
 
                 var surgeonTemplate = hbr.compile(surgeryListTemplate);
                 var surgeonPanel = $('#flow-surgeon-list');
                 surgeonPanel.html(surgeonTemplate(surgeons));
 
-                var nonSurgeons = _.filter(users,
+                var nonSurgeons = _.filter(data,
                     function (user) {
                         return user.RoleID != 1;
                     });
@@ -464,7 +387,10 @@ define([
                 var userGridPanel = $('#surgery-user-grid');
                 userGridPanel.html(userGridTemplate(nonSurgeons));
 
-                loadChatPanels();
+                // return any other messages for the primary surgeon
+                var primarySurgeon = _.first(surgeons, { RoleID: 1, OrderNbr: 1 });
+
+                communicatorPartial.init(surgeryId, primarySurgeon, null);
             });
     }
 
@@ -798,42 +724,6 @@ define([
                 });
         });
     };
-
-    /*
-     * Send chat message to server
-     * */
-    var sendCommunication = function (chatSection) {
-        var chatMessage = $('#' + chatSection + '-chat-text');
-
-        var message = chatMessage.val();
-        if (message == '')
-            return;
-    
-        chatMessage.val('');
-        communicator.sendSurgeryMessage(surgeryId, message, function (data) {
-            loadChatPanels();
-        });
-    };
-
-    /*
-     * 
-     * */
-    var toggleSurgeonCommunicationPanel = function(sectionHeader) {
-        if (sectionHeader.children("span").hasClass("pull-right icon-arrow-right")) {
-            sectionHeader.children("span").removeClass("pull-right icon-arrow-right").addClass("pull-right icon-arrow-down");
-        }
-        else {
-            sectionHeader.children("span").removeClass("pull-right icon-arrow-down").addClass("pull-right icon-arrow-right");
-        }
-        sectionHeader.next(".panelly").slideToggle(function () {
-            var check = $(this).is(':hidden');
-            if (check) {
-                console.log('up');
-            } else {
-                console.log('down');
-            }
-        });
-    }
 
     /*
      * Traverse tabs recursively, populate item table with data

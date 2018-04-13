@@ -11,12 +11,6 @@ define([
     'text!opflow/view/flow/tabs.html'
 ], function($, flows, bundles, procedures, hbr, headerTemplate, tabsTemplate) {
 
-    function flowPartial() {
-        return {
-            Instructions: null
-        };
-    }
-
     var flowId = null;
     var Flow = null;
     var Steps = null;

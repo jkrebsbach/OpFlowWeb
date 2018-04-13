@@ -450,3 +450,14 @@ thead.fixedHeader th {
     margin-left: .1rem;
     margin-right: .1rem;
 }
+
+.chat-panel {
+    background: white;
+    border: 1px solid black;
+}
+
+.chat-scroller {
+    height: 100px;
+    max-height: 100px;
+    overflow: auto;
+}

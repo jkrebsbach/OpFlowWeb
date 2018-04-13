@@ -20,14 +20,13 @@ define([
     'opflow/model/surgery',
     'opflow/model/patient',
     'opflow/model/users',
+    'opflow/controller/communicator-partial',
     'opflow/controller/flow-partial',
     'opflow/controller/room-setup-partial',
     'text!opflow/view/partials/surgery-list.html',
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
     'opflow/model/bundles',
-    'text!opflow/view/partials/communication-group-template.html',
-    'text!opflow/view/partials/communication-chat-template.html',
     'text!opflow/view/card/shared-card-template.html'
 ], function(
     $,
@@ -48,14 +47,13 @@ define([
     surgery,
     patient,
     users,
+    communicatorPartial,
     flowPartial,
     roomSetupPartial,
     surgeryListTemplate,
     surgeryUserGridTemplate,
     flowProcedureListTemplate,
     bundles,
-    communicationGroupTemplate,
-    communicationChatTemplate,
     cardTemplate
     ) {
 
@@ -141,9 +139,6 @@ define([
             $('#card-tab-btn').click();
         }
         window.location.hash = '';
-
-        // Refresh chat dialog every 20 seconds
-        setInterval(loadChatPanels, 20 * 1000);
     };
 
     /**
@@ -357,7 +352,10 @@ define([
                 var userGridPanel = $('#surgery-user-grid');
                 userGridPanel.html(userGridTemplate(nonSurgeons));
 
-                loadChatPanels();
+                // return any other messages for the primary surgeon
+                var primarySurgeon = _.first(surgeons, { RoleID: 1, OrderNbr: 1 });
+
+                communicatorPartial.init(surgeryId, primarySurgeon, null);
             }
         );
     }
@@ -447,86 +445,6 @@ define([
 
         roomTabLoaded = true;
     };
-
-    /*
-     * TODO: Refactor this into a common component.
-     * Send chat message to server
-     * */
-    var sendCommunication = function (chatSection) {
-        var chatMessage = $('#' + chatSection + '-chat-text');
-
-        var message = chatMessage.val();
-        if (message == '')
-            return;
-
-        chatMessage.val('');
-        communicator.sendSurgeryMessage(surgeryId, message, function (data) {
-            loadChatPanels();
-        });
-    };
-
-    /**
-     * TODO: Factor this out into a common component.
-     */
-    var loadChatPanels = function() {
-        communicator.findSurgeryMessages(surgeryId,
-            function (data) {
-                surgeryCommunication = data;
-                debriefController.loadDebriefCommunication(data);
-
-                var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
-                var chatPanel = $('#surgery-chat-panel');
-                chatPanel.html(surgeryChatTemplate(data))
-                    .scrollTop(chatPanel[0].scrollHeight);
-            });
-
-        if (users != null) {
-            // return any other messages for the primary surgeon
-            var primarySurgeon = _.first(users, { RoleID: 1, OrderNbr: 1 });
-
-            // filter messages to day of surgery
-            var surgeryDate = surgery.ActualStartDateTime;
-            if (surgeryDate == null) // if surgery hasn't started, use scheduled date to start
-                surgeryDate = surgery.ScheduleDateTime;
-
-            if (primarySurgeon != null) {
-                communicator.findDailyMessageGroups(primarySurgeon.UserID, surgeryDate,
-                    function(data) {
-                        // exclude current surgery from the list, filter to only surgery communications
-                        var groups = _.filter(data,
-                            function(group) {
-                                return group.SurgeryID != null && group.SurgeryID !== surgeryId;
-                            });
-
-                        $.each(data, function (i, item) {
-                            item.BackgroundColor = (item.SurgeryID == null ? '#5ab39f' : '#7fb4e1');
-                        });
-
-                        var surgeryChatTemplate = hbr.compile(communicationGroupTemplate);
-                        var communicationGroupPanel = $('#communication-group-panel');
-
-                        if (groups.length == 0) {
-                            communicationGroupPanel.html('No other daily surgeon communication found');
-                            return;
-                        }
-                        communicationGroupPanel.html(surgeryChatTemplate(groups));
-
-                        $.each(groups,
-                            function(index, group) {
-                                communicator.findSurgeryMessages(group.SurgeryID,
-                                    function (chatData) {
-                                        if (chatData.length > 0) {
-                                            var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
-                                            var surgeryChatPanel = $('#communication-group-panel .panelly[data-surgery-id="' + chatData[0].SurgeryID + '"]');
-                                            surgeryChatPanel.html(surgeryChatTemplate(chatData));
-                                        }
-                                    });
-                            });
-                    });
-            }
-        }
-    };
-
 
     // Initialize the page.
     init();
