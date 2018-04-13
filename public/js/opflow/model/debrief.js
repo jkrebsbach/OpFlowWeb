@@ -26,11 +26,12 @@ define([
         /**
          * Load data necessary for debrief workflow
          */
-        getDebriefPhrases: function (flowId, successCallback) {
+        getDebriefPhrases: function (flowId, surgeryId, successCallback) {
             opflowXhr.get(
                 '/api/surgery/debriefScreen',
                 {
-                    flowId: flowId
+                    flowId: flowId,
+                    surgeryId: surgeryId
                 },
                 successCallback
             );
@@ -41,7 +42,7 @@ define([
          */
         newSmartPhrase: function (phrase, categoryId, stepId, roleId, successCallback) {
             opflowXhr.put(
-                '/api/surgery/smartPhrase?' + $.param(
+                '/api/flow/smartPhrase?' + $.param(
                     {
                     }
                 ),
@@ -56,11 +57,11 @@ define([
         },
 
         /**
-         * Create new smart phrase
+         * Edit smart phrase
          */
         editSmartPhrase: function (smartPhraseId, phrase, successCallback) {
             opflowXhr.post(
-                '/api/surgery/smartPhrase?' + $.param(
+                '/api/flow/smartPhrase?' + $.param(
                     {
                         smartPhraseId: smartPhraseId
                     }
@@ -73,13 +74,63 @@ define([
         },
 
         /**
-         * Create new smart phrase
+         * Delete smart phrase
          */
         deleteSmartPhrase: function (smartPhraseId, successCallback) {
             opflowXhr.delete(
-                '/api/surgery/smartPhrase?' + $.param(
+                '/api/flow/smartPhrase?' + $.param(
                     {
                         smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Create new smart phrase
+         */
+        newFlowImage: function (flowId, stepId, roleId, filePayload, successCallback) {
+            opflowXhr.putFile(
+                '/api/flow/flowImage?' + $.param(
+                    {
+                        FlowID: flowId,
+                        StepID: stepId,
+                        RoleID: roleId
+                    }),
+                filePayload,
+                successCallback
+            );
+        },
+
+        /**
+         * Edit smart phrase
+         */
+        editFlowImage: function (flowImageId, flowImage, successCallback) {
+            opflowXhr.post(
+                '/api/flow/flowImage?' + $.param(
+                    {
+                        flowImageId: flowImageId
+                    }
+                ),
+                {
+                    FlowImage: flowImage
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Delete smart phrase
+         */
+        deleteFlowImage: function (flowImageId, flowId, successCallback) {
+            opflowXhr.delete(
+                '/api/flow/flowImage?' + $.param(
+                    {
+                        flowImageId: flowImageId,
+                        flowId: flowId
                     }
                 ),
                 {
@@ -93,7 +144,7 @@ define([
          */
         newSurgeonNote: function (phrase, flowId, stepId, roleId, successCallback) {
             opflowXhr.put(
-                '/api/surgery/surgeonNote?' + $.param(
+                '/api/flow/surgeonNote?' + $.param(
                     {
                     }
                 ),
@@ -112,7 +163,7 @@ define([
          */
         deleteSurgeonNote: function (surgeonNoteId, successCallback) {
             opflowXhr.delete(
-                '/api/surgery/surgeonNote?' + $.param(
+                '/api/flow/surgeonNote?' + $.param(
                     {
                         surgeonNoteId: surgeonNoteId
                     }
@@ -128,7 +179,7 @@ define([
          */
         newActionItem: function (flowId, feedback, successCallback) {
             opflowXhr.post(
-                '/api/surgery/flowFeedback?' + $.param(
+                '/api/flow/flowFeedback?' + $.param(
                     {
                         flowId: flowId
                     }

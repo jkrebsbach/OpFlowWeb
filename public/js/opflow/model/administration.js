@@ -51,14 +51,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          * @param id
          * @param function successCallback
          */
-        postFile: function (importTypeId, filePayload, successCallback) {
-            opflowXhr.postFile(
+        putFile: function (importTypeId, filePayload, successCallback) {
+            opflowXhr.putFile(
                 '/api/administration/importFile?' + $.param(
                     {
                         importTypeId: importTypeId
                     }),
-                filePayload
-                ,
+                filePayload,
                 successCallback
             );
         }

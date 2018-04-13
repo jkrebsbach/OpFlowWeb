@@ -61,12 +61,12 @@ define(['jquery'], function($) {
          * @param params
          * @param successCallback
          */
-        postFile: function (apiEndpoint, file, successCallback) {
+        putFile: function (apiEndpoint, file, successCallback) {
             $.ajax({
-                type: 'POST',
+                type: 'PUT',
                 processData: false,
                 contentType: false,
-                url: 'http://localhost:53429' + apiEndpoint,
+                url: apiBaseUrl + apiEndpoint,
                 data: file,
                 headers: {
                     "Authorization": "Bearer " + localStorage.access_token

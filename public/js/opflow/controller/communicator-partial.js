@@ -72,8 +72,6 @@ define([
         var loadChatPanels = function () {
             communicator.findSurgeryMessages(_surgery.SurgeryID,
                 function (data) {
-                    // TODO:  Move this into Debrief partial
-                    //debriefController.loadDebriefCommunication(data);
 
                     var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
                     var chatPanel = $('#surgery-chat-panel');

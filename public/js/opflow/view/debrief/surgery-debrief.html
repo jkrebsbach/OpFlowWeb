@@ -27,7 +27,7 @@
                     {{this.Surgery.PositionNotes}} Don't do XYZ
                 </div>
             </div>
-            
+
             <div class="border-div category-phases scrollable-cell">
                 {{#each this.Categories}}
                 <div class="row">
@@ -43,40 +43,39 @@
                         </div>
                     </div>
                 </div>
-                    {{#each this.FlowPhrases}}
-                    <div class="row category-phrase" data-smart-phrase="{{this.SmartPhraseID}}">
-                        <div class="col col-6 col-lg-6">
-                            <div>
-                                <label class="switch switch-sm">
-                                    <input
-                                        {{#if this.PhraseActive}}
-                                        checked=""
-                                        {{/if}}
-                                        type="checkbox">
-                                    <span></span>
-                                </label>
-                                <span class="phrase-comment">
-                                    {{this.Phrase}}
-                                </span>
-                                <span class="icon edit-phrase-button" data-type="phrase" data-id="{{this.SmartPhraseID}}">
-                                    <em class="icon-note"></em>
-                                </span>
-                                <span class="icon delete-phrase-button" data-type="phrase" data-id="{{this.SmartPhraseID}}">
-                                    <em class="icon-trash"></em>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
+                {{#each this.FlowPhrases}}
+                <div class="row category-phrase" data-smart-phrase="{{this.SmartPhraseID}}">
+                    <div class="col col-6 col-lg-6">
+                        <div>
+                            <label class="switch switch-sm">
+                                <input {{#if this.PhraseActive}}
+                                       checked=""
+                                       {{/if}}
+                                       type="checkbox">
+                                <span></span>
+                            </label>
+                            <span class="phrase-comment">
+                                {{this.Phrase}}
+                            </span>
+                            <span class="icon edit-phrase-button" data-type="phrase" data-id="{{this.SmartPhraseID}}">
+                                <em class="icon-note"></em>
+                            </span>
+                            <span class="icon delete-phrase-button" data-type="phrase" data-id="{{this.SmartPhraseID}}">
+                                <em class="icon-trash"></em>
+                            </span>
                         </div>
                     </div>
-                        {{/each}}
+                    <div class="col col-2 col-lg-2">
+                        <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
+                    </div>
+                </div>
+                {{/each}}
                 {{/each}}
 
             </div>
@@ -104,6 +103,37 @@
                         </div>
                         <div class="col col-2 col-lg-2">
                             <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+
+            <div class="flow-images">
+                <div>
+                    Flow Images
+                    <div style="float: right">
+                        <span class="icon debrief-append-button" data-type="image">
+                            <em class="icon-plus"></em>
+                        </span>
+                    </div>
+                </div>
+                <div class="border-div flow-image-container">
+                    {{#each this.FlowImages}}
+                    <div class="row">
+                        <div class="col col-6 col-lg-6">
+                            <div>
+                                <img src="{{this.FlowImagePath}}" alt="Flow Image"/>
+                                <span class="icon delete-phrase-button" data-type="image" data-id="{{this.FlowImageID}}">
+                                    <em class="icon-trash"></em>
+                                </span>
+                            </div>
                         </div>
                         <div class="col col-2 col-lg-2">
                             <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />

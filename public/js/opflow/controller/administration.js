@@ -75,7 +75,7 @@ define([
         var formData = new FormData();
         formData.append('filename', file, file.name);
 
-        administration.postFile(importId, formData, function(data) {
+        administration.putFile(importId, formData, function(data) {
                 var tmpInt = 0;
             });
     }

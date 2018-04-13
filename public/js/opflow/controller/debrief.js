@@ -16,7 +16,6 @@ define([
         surgeryDebriefTemplate) {
 
         var surgery;
-        var surgeryCommunication;
         var refreshCommand;
 
         /**
@@ -79,13 +78,17 @@ define([
                 return;
             }
 
-            debrief.getDebriefPhrases(surgery.FlowID,
+            debrief.getDebriefPhrases(surgery.FlowID, surgery.SurgeryID,
                 function (data) {
                     var context = data;
 
                     context.Surgery = surgery;
-                    context.Messaging = surgeryCommunication;
 
+                    $.each(data.FlowImages, function (index, flowImage) {
+                        flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
+                            surgery.FlowID + '&flowImageId=' + flowImage.FlowImageID;
+                    });
+                    
                     var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
                     $('.surgery-debrief-element').html(debriefTemplate(context));
 
@@ -121,11 +124,14 @@ define([
 
         var showDeletePhraseModal = function (actionElement) {
             var deleteAction = '';
+            var type = actionElement.data('type');
             var comment = $.trim(actionElement.prevAll('.phrase-comment').text());
-            if (actionElement.data('type') === 'phrase') {
+            if (type === 'phrase') {
                 deleteAction = 'Delete smart phrase - ' + comment + '?';
-            } else if (actionElement.data('type') === 'surgeon') {
+            } else if (type === 'surgeon') {
                 deleteAction = 'Delete surgeon note - ' + comment + '?';
+            } else if (type === 'image') {
+                deleteAction = 'Delete flow image?';
             }
 
             var deleteConfirm = confirm(deleteAction);
@@ -135,13 +141,19 @@ define([
 
             var phraseId = actionElement.data('id');
 
-            if (actionElement.data('type') === 'phrase') {
+            if (type === 'phrase') {
                 debrief.deleteSmartPhrase(phraseId,
                     function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
-            } else {
+            } else if (type == 'image') {
+                debrief.deleteFlowImage(phraseId, surgery.FlowID,
+                    function (data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            } else if (type == 'surgeon') {
                 debrief.deleteSurgeonNote(phraseId,
                     function (data) {
                         // refresh surgery debrief modal with new information
@@ -235,11 +247,17 @@ define([
             $('.debrief-insert-button').show();
             $('.debrief-update-button').hide();
 
+            $('.insert-phrase-text').show();
             $('.insert-phrase-filters').show();
+            $('.insert-image-file').hide();
             if (type === 'phrase') {
                 insertAction = 'New smart phrase for category: ' + actionElement.data('section');
             } else if (type === 'surgeon') {
                 insertAction = 'New surgeon note for flow';
+            } else if (type === 'image') {
+                insertAction = 'New flow image';
+                $('.insert-phrase-text').hide();
+                $('.insert-image-file').show();
             } else {
                 $('.insert-phrase-filters').hide();
             }
@@ -258,16 +276,23 @@ define([
          */
         var insertDebriefItem = function (actionButton) {
             var itemText = $('.debrief-item-title').val();
+            var type = actionButton.data('type');
 
-            if (itemText == '') {
+            if (itemText == '' && type != 'image') {
                 alert('Please provide a description');
+                return;
+            }
+
+            var fileSource = $('#import-file-source')[0];
+
+            if (type == 'image' && fileSource.files.length == 0) {
+                alert('Please select an image to attach');
                 return;
             }
 
             $('#debrief-insert-modal').modal('hide');
             $('#surgery-debrief-modal').modal('hide');
 
-            var type = actionButton.data('type');
             var stepId = $('.debrief-flow-step-select').val();
             var roleId = $('.debrief-flow-role-select').val();
 
@@ -279,7 +304,7 @@ define([
                     categoryId,
                     stepId,
                     roleId,
-                    function(data) {
+                    function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
@@ -290,7 +315,23 @@ define([
                     surgery.FlowID,
                     stepId,
                     roleId,
-                    function(data) {
+                    function (data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            } else if (type === 'image') {
+                
+                var file = fileSource.files[0];
+
+                var formData = new FormData();
+                formData.append('filename', file, file.name);
+
+                // insert new smart phrase
+                debrief.newFlowImage(surgery.FlowID,
+                    stepId,
+                    roleId,
+                    formData,
+                    function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
@@ -348,10 +389,6 @@ define([
 
             loadDebriefSurgery: function (surgeryParam) {
                 surgery = surgeryParam;
-            },
-
-            loadDebriefCommunication: function (communicationParam) {
-                surgeryCommunication = communicationParam;
             },
 
             assignRefreshCommand: function (refreshCommandParam) {
