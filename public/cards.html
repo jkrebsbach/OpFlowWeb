@@ -121,21 +121,36 @@
                     </div>
                 </div>
                 <div class="col col-1 col-lg-1">
-                    <div class="nav navbar-nav pull-right dropdown">
-                        <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                        <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <em class="fa fa-navicon"></em>
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="app-main-nav">
-                            <a class="dropdown-item" href="/home.html">Home</a>
-                            <a class="dropdown-item" href="/administration.html">Administration</a>
-                            <a class="dropdown-item" href="/schedule.html">Schedule</a>
-                            <a class="dropdown-item" href="/new-surgery.html">New Surgery</a>
-                            <a class="dropdown-item" href="/analytics.html">Analytics</a>
-                            <a class="dropdown-item" href="/search.html">Search Case</a>
-                            <a class="dropdown-item" href="/communicator.html">Communicator</a>
-                        </div>
-                    </div>
+                    <ul>
+                        <li class="nav navbar-nav pull-right dropdown">
+                            <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                            <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <em class="fa fa-navicon"></em>
+                            </a>
+
+
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                <li><a class="dropdown-item" href="/home.html">Home</a></li>
+                                <li><a class="dropdown-item" href="/schedule.html">Schedule</a></li>
+                                <li><a class="dropdown-item" href="/new-surgery.html">New Surgery</a></li>
+                                <li><a class="dropdown-item" href="/analytics.html">Analytics</a></li>
+                                <li><a class="dropdown-item" href="/search.html">Search Case</a></li>
+                                <li><a class="dropdown-item" href="/cards.html">Card List</a></li>
+                                <li><a class="dropdown-item" href="/communicator.html">Communicator</a></li>
+                                <li class="dropdown-submenu"><a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="/administration.html">Administration</a></li>
+                                        <li><a class="dropdown-item" href="#">User Admin</a></li>
+                                        <li><a class="dropdown-item" href="#">Item Admin</a></li>
+                                        <li><a class="dropdown-item" href="#">Tray Admin</a></li>
+                                        <li><a class="dropdown-item" href="#">Room Admin</a></li>
+                                        <li><a class="dropdown-item" href="#">Specialty Admin</a></li>
+                                        <li><a class="dropdown-item" href="#">Reports</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
                 </div>
         </div>
     </nav>

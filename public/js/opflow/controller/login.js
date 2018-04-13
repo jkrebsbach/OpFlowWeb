@@ -71,7 +71,7 @@ define(['jquery'], function($) {
          * Alerts the user that the login was unsuccessful.
          */
             .error(function(data) {
-                alert('Login failed.  Please try again.');
+                alert('Please enter a valid username and password.');
             });
     };
 
