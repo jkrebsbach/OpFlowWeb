@@ -146,7 +146,7 @@ define([
      */
     var showSelectCardModal = function() {
         $('#select-card-modal').modal('show');
-        cards.find(function(data) {
+        cards.findBySurgery(surgeryId, function(data) {
             var compiledHeaderTemplate = hbr.compile(cardHeaderTemplate);
             $('#card-list-app-header-target').html(compiledHeaderTemplate);
             var context = { cards: data, userSelect: true };

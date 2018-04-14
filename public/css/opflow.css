@@ -461,3 +461,7 @@ thead.fixedHeader th {
     max-height: 100px;
     overflow: auto;
 }
+
+.dashboard-instructions {
+    min-height: 300px;
+}

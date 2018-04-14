@@ -39,6 +39,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Passes an array of Card objects valid for the specified surgery to the success callback function.
+         * The API returns the currently selected card for the surgery first, followed by the others.
+         * @param successCallback
+         */
+        findBySurgery: function(surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/cards',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Passes the Card object having the specified id to the success callback.
          * @param id
          * @param function successCallback

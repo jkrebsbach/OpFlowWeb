@@ -3,7 +3,7 @@
         <tr>
             <th>
                 <div class="row">
-                    <div class="col col-3 col-lg-3">
+                    <div class="col col-2 col-lg-2">
                         Card Number
                     </div>
                     <div class="col col-3 col-lg-3">
@@ -14,6 +14,9 @@
                     </div>
                     <div class="col col-1 col-lg-1">
                         Used
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        Cost
                     </div>
                     <div class="col col-1 col-lg-1">
                         Flow
@@ -33,7 +36,7 @@
             <tr class="select-card-row" data-card-id="{{this.CardID}}">
                 <td>
                     <div class="row card-list-item">
-                        <div class="col col-3 col-lg-3">
+                        <div class="col col-2 col-lg-2">
                             {{this.CardID}}
                         </div>
                         <div class="col col-3 col-lg-3">
@@ -44,6 +47,9 @@
                         </div>
                         <div class="col col-1 col-lg-1">
                             {{this.TimesUsed}}
+                        </div>
+                        <div class="col col-1 col-lg-1">
+                            ${{this.Cost}}
                         </div>
                         <div class="col col-1 col-lg-1">
                             <em class="fa fa-check text-success"></em>
