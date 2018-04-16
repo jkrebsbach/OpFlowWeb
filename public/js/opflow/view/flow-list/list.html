@@ -46,7 +46,7 @@
                                 {{this.FlowDescription}}
                             </div>
                             <div class="col col-2 col-lg-2">
-                                {{this.OwnerLastName}}
+                                {{this.OwnerLastName}}, {{this.OwnerFirstName}}
                             </div>
                             <div class="col col-1 col-lg-1">
                                 {{this.TimesUsed}}
@@ -66,12 +66,12 @@
                         </div>
                         <div class="row">
                             <div class="col col-12 col-lg-12">
-                                Avg Time: {{this.AvgMinutes}}  Average Cost: <span class="bg-info">$8,100</span>
+                                Avg Time: {{this.AvgMinutes}}  Average Cost: {{this.TimeCost}}
                             </div>
                         </div>
                         <div class="row">
                             <div class="col col-12 col-lg-12">
-                                Flow Cost: <span class="bg-info">$1,003</span> Total: <span class="bg-info">$9,203</span> Difference: <span class="text-danger">-$163</span>
+                                Card Cost: {{this.CardCost}} Total: {{this.TotalCost}} Difference: <span class="text-danger">{{this.CurrentCostDelta}}</span>
                             </div>
                         </div>
                     </td>

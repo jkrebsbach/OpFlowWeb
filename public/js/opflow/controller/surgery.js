@@ -173,7 +173,7 @@ define([
      */
     var showSelectFlowModal = function() {
         $('#select-flow-modal').modal('show');
-        flows.find(surgery.CardID, function(data) {
+        flows.findBySurgery(surgery.SurgeryID, function(data) {
             var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
             $('#flow-list-app-header-target').html(compiledHeaderTemplate);
             var context = { flows: data };
@@ -283,6 +283,8 @@ define([
                 // load surgeon list & colored user name grid
                 loadSurgeryUsers();
 
+                // Wire up send message buttons
+                $('button.chat-panel-send').attr('data-surgery-id', surgeryId);
 
                 if (surgery.BundleID == null) {
                     $('#flow-procedure-list').html('No bundle assigned to surgery');
