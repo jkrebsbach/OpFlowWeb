@@ -4,8 +4,8 @@
 }
 
 .large-table .bounding-cell, .debrief-summary-zone {
-    height: 200px;
-    max-height: 200px;
+    height: 300px;
+    max-height: 300px;
     overflow: auto;
 }
 
@@ -71,4 +71,9 @@
 
 .rightCol h2 {
     padding-left: 20px;
+}
+
+.dashboard-header-table-container {
+    width: 80%;
+    height: 75px;
 }

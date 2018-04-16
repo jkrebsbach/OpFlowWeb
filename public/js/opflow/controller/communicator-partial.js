@@ -25,9 +25,9 @@ define([
                 toggleSurgeonCommunicationPanel($(this));
             });
 
-            // Event handler for Next Step button
-            $('.chat-panel').on('click', '.dashboard-chat-panel-send', function (e) {
-                sendCommunication($(this).data('chat-section'));
+            // Event handler for Send communication button
+            $(document).on('click', '.chat-panel-send', function (e) {
+                sendCommunication($(this));
             });
 
             // Refresh chat dialog every 20 seconds
@@ -39,14 +39,15 @@ define([
         /*
          * Expand and collapse communication group
          * */
-        var toggleSurgeonCommunicationPanel = function (sectionHeader) {
+        var toggleSurgeonCommunicationPanel = function(sectionHeader) {
             if (sectionHeader.children("span").hasClass("pull-right icon-arrow-right")) {
-                sectionHeader.children("span").removeClass("pull-right icon-arrow-right").addClass("pull-right icon-arrow-down");
+                sectionHeader.children("span").removeClass("pull-right icon-arrow-right")
+                    .addClass("pull-right icon-arrow-down");
+            } else {
+                sectionHeader.children("span").removeClass("pull-right icon-arrow-down")
+                    .addClass("pull-right icon-arrow-right");
             }
-            else {
-                sectionHeader.children("span").removeClass("pull-right icon-arrow-down").addClass("pull-right icon-arrow-right");
-            }
-            sectionHeader.next(".panelly").slideToggle(function () {
+            sectionHeader.next(".panelly").slideToggle(function() {
                 var check = $(this).is(':hidden');
                 if (check) {
                     console.log('up');
@@ -54,33 +55,22 @@ define([
                     console.log('down');
                 }
             });
-        }
-
-        var sendCommunication = function (chatSection) {
-            var chatMessage = $('#' + chatSection + '-chat-text');
-
-            var message = chatMessage.val();
-            if (message == '')
-                return;
-
-            chatMessage.val('');
-            communicator.sendSurgeryMessage(_surgery.SurgeryID, message, function (data) {
-                loadChatPanels();
-            });
         };
 
         var loadChatPanels = function () {
+            var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
+            var surgeryGroupTemplate = hbr.compile(communicationGroupTemplate);
             communicator.findSurgeryMessages(_surgery.SurgeryID,
                 function (data) {
+                    var surgeryGroup = { SurgeryID: _surgery.SurgeryID };
 
-                    var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
                     var chatPanel = $('#surgery-chat-panel');
-                    chatPanel.html(surgeryChatTemplate(data))
+                    chatPanel.html(surgeryChatTemplate({ Group: surgeryGroup, Messages: data }))
                         .scrollTop(chatPanel[0].scrollHeight);
                 });
 
             if (_primarySurgeon != null) {
-            
+
                 // filter messages to day of surgery
                 var surgeryDate = _surgery.ActualStartDateTime;
                 if (surgeryDate == null) // if surgery hasn't started, use scheduled date to start
@@ -98,27 +88,44 @@ define([
                             item.BackgroundColor = (item.SurgeryID == null ? '#5ab39f' : '#7fb4e1');
                         });
 
-                        var surgeryChatTemplate = hbr.compile(communicationGroupTemplate);
                         var communicationGroupPanel = $('#communication-group-panel');
 
                         if (groups.length === 0) {
                             communicationGroupPanel.html('No other daily surgeon communication found');
                             return;
                         }
-                        communicationGroupPanel.html(surgeryChatTemplate(groups));
+                        communicationGroupPanel.html(surgeryGroupTemplate(groups));
 
                         $.each(groups,
                             function (index, group) {
                                 communicator.findSurgeryMessages(group.SurgeryID,
-                                    function (chatData) {
-                                        if (chatData.length > 0) {
-                                            var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
-                                            var surgeryChatPanel = $('#communication-group-panel .panelly[data-surgery-id="' + chatData[0].SurgeryID + '"]');
-                                            surgeryChatPanel.html(surgeryChatTemplate(chatData));
+                                    function (messages) {
+                                        if (messages.length > 0) {
+                                            var surgeryChatPanel = $('#communication-group-panel .panelly[data-surgery-id="' + messages[0].SurgeryID + '"]');
+                                            surgeryChatPanel.html(surgeryChatTemplate({ Group: group, Messages: messages }));
                                         }
                                     });
                             });
                     });
+            }
+        };
+
+        var sendCommunication = function (chatButton) {
+            var inputGroup = chatButton.closest('div.input-group');
+            var chatMessage = inputGroup.find('input');
+            
+            var message = chatMessage.val();
+            if (message == '')
+                return;
+
+            var surgeryId = chatButton.data('surgery-id');
+            var communicationUserId = chatButton.data('communication-user-id');
+
+            chatMessage.val('');
+            if (surgeryId != '') {
+                communicator.sendSurgeryMessage(surgeryId, message, loadChatPanels);
+            } else {
+                communicator.sendPricateMessage(communicationUserId, message, loadChatPanels);
             }
         };
 
