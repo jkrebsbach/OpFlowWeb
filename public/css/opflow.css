@@ -465,3 +465,8 @@ thead.fixedHeader th {
 .dashboard-instructions {
     min-height: 300px;
 }
+
+.icon-plus, .icon-close {
+    vertical-align: middle;
+    cursor: pointer;
+}

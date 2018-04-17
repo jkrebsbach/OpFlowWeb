@@ -317,7 +317,11 @@ define([
             // Fetch flow data
             flowPartial.setFlowId(surgery.FlowID);
             flowPartial.init();
-            
+
+            users.searchUsers(null, null, function (users) {
+                flowPartial.setUsers(users);
+            });
+
             $('#room-setup-description').html(surgery.RoomSetupDescription);
 
             // Fetch Room Setup Data

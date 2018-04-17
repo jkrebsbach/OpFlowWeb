@@ -70,8 +70,8 @@ define([
         };
 
         /**
-     * Displays the Select Surgery Counts modal
-     */
+         * Displays the Select Surgery Counts modal
+         */
         var showSurgeryDebriefModal = function () {
             $('#surgery-debrief-modal').modal('show');
 

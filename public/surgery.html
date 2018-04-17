@@ -133,7 +133,8 @@
                                     <li><a class="dropdown-item" href="/search.html">Search Case</a></li>
                                     <li><a class="dropdown-item" href="/cards.html">Card List</a></li>
                                     <li><a class="dropdown-item" href="/communicator.html">Communicator</a></li>
-                                    <li class="dropdown-submenu"><a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
                                         <ul class="dropdown-menu">
                                             <li><a class="dropdown-item" href="/administration.html">Administration</a></li>
                                             <li><a class="dropdown-item" href="#">User Admin</a></li>
@@ -326,14 +327,14 @@
                                             <div class="app-header-table-container">
                                                 <table class="app-header-table">
                                                     <thead>
-                                                    <tr>
-                                                        <th class="content-app-footer-table-label">Start Notifications</th>
-                                                    </tr>
+                                                        <tr>
+                                                            <th class="content-app-footer-table-label">Start Notifications</th>
+                                                        </tr>
                                                     </thead>
                                                     <tbody>
-                                                    <tr>
-                                                        <td class="start-notification-content"></td>
-                                                    </tr>
+                                                        <tr>
+                                                            <td class="start-notification-content"></td>
+                                                        </tr>
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -342,14 +343,14 @@
                                             <div class="app-header-table-container">
                                                 <table class="app-header-table">
                                                     <thead>
-                                                    <tr>
-                                                        <th class="content-app-footer-table-label">End Notifications</th>
-                                                    </tr>
+                                                        <tr>
+                                                            <th class="content-app-footer-table-label">End Notifications</th>
+                                                        </tr>
                                                     </thead>
                                                     <tbody>
-                                                    <tr>
-                                                        <td class="end-notification-content"></td>
-                                                    </tr>
+                                                        <tr>
+                                                            <td class="end-notification-content"></td>
+                                                        </tr>
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -443,10 +444,6 @@
 
     </div>
 
-
-
-
-
     <!-- Select Card Modal -->
     <div class="modal" id="select-card-modal" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
@@ -472,6 +469,27 @@
         </div>
     </div>
 
+    <!-- Edit Flow Message Modal -->
+    <div class="modal" id="edit-notification-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Flow Message</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="edit-flow-message-target"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Select Room Setup Modal -->
     <div class="modal" id="select-room-setup-modal" role="dialog" aria-hidden="true">
@@ -747,10 +765,10 @@
         </div>
     </script>
 
-    
+
     <!-- Debrief Modal -->
     <div id="debrief-modal-container">
-    
+
     </div>
 
 

@@ -31,10 +31,6 @@
 .header-counter {
     padding-top: 10px;
 }
-.header-counter span.icon, .surgery-debrief-element span.icon {
-    vertical-align: middle;
-    cursor: pointer;
-}
 .header-counter input {
     width: 50px;
     color: black;
@@ -54,15 +50,6 @@
     overflow: auto;
     width: 100%;
     border: 1px solid #000;
-}
-
-
-.flow-step-instructions {
-    
-}
-
-.card-item-table-instrument, .card-item-table-disposable {
-    
 }
 
 .img-thumbnail {
