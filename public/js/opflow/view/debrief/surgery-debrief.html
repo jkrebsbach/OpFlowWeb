@@ -1,37 +1,42 @@
 <div class="container">
     <div class="row">
-        <div class="col col-6 col-lg-6 p-lg">
+        <div class="col col-4 col-lg-4 p-lg">
             <p class="text-center">
                 Card Name: {{this.Surgery.CardDescription}}
             </p>
         </div>
-        <div class="col col-6 col-lg-6 p-lg">
+        <div class="col col-4 col-lg-4 p-lg">
             <p>
                 Flow Name: {{this.Surgery.FlowDescription}}
+            </p>
+        </div>
+        <div class="col col-4 col-lg-4 p-lg">
+            <p>
+                Room Setup: {{this.Surgery.RoomSetupDescription}}
             </p>
         </div>
     </div>
     <div class="row">
         <div class="col col-9 col-lg-9 p-lg">
-            <div>
-                <div>
-                    Room Setup: {{this.Surgery.RoomSetupDescription}}
+            <div class="row">
+                <div class="col col-3 col-lg-3">
+                    Flow Phrases:
                 </div>
-                <div class="border-div">
-                    {{this.Surgery.PatientPosition}}
+                <div class="col col-6 col-lg-6">
+                    <select class="select-smart-phrase" data-category="flow">
+                        <option value=""></option>
+                        {{#each this.SmartPhrases}}
+                        <option value="{{this.SmartPhraseID}}">{{this.Phrase}}</option>
+                        {{/each}}
+                    </select>
                 </div>
-                <div>
-                    Position Notes:
-                </div>
-                <div class="border-div">
-                    {{this.Surgery.PositionNotes}} Don't do XYZ
-                </div>
-            </div>
-
-            <div>
-                Flow Phrases:
-                <div style="float: right; padding-right: 10px;">
-                    Only my phrases
+                <div class="col col-3 col-lg-3" style="text-align: right;">
+                    <div style="float: left">
+                        <span class="icon debrief-append-button" data-type="phrase">
+                            <em class="icon-plus"></em>
+                        </span>
+                    </div>
+                    Include Specialty Phrases
                     <label class="switch switch-sm">
                         <input checked="" type="checkbox" class="smart-phrase-filter">
                         <span></span>
@@ -39,32 +44,20 @@
                 </div>
             </div>
             <div class="border-div category-phases scrollable-cell">
-                
-                {{#each this.Categories}}
+
                 <div class="row">
-                    <div class="col col-6 col-lg-6">Category: {{this.CategoryName}}</div>
+                    <div class="col col-4 col-lg-4">Phrase</div>
+                    <div class="col col-2 col-lg-2">Category</div>
                     <div class="col col-2 col-lg-2">Comments</div>
                     <div class="col col-2 col-lg-2">Step</div>
                     <div class="col col-2 col-lg-2">
                         Role
-                        <div style="float: right">
-                            <span class="icon debrief-append-button" data-type="phrase" data-section="{{this.CategoryName}}" data-category-id="{{this.CategoryID}}">
-                                <em class="icon-plus"></em>
-                            </span>
-                        </div>
                     </div>
                 </div>
                 {{#each this.FlowPhrases}}
-                <div class="row category-phrase" data-smart-phrase="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
-                    <div class="col col-6 col-lg-6">
+                <div class="row category-phrase row-striped" data-smart-phrase="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
+                    <div class="col col-4 col-lg-4">
                         <div>
-                            <label class="switch switch-sm">
-                                <input {{#if this.PhraseActive}}
-                                       checked=""
-                                       {{/if}}
-                                       type="checkbox">
-                                <span></span>
-                            </label>
                             <span class="phrase-comment">
                                 {{this.Phrase}}
                             </span>
@@ -77,19 +70,90 @@
                         </div>
                     </div>
                     <div class="col col-2 col-lg-2">
-                        <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}"/>
+                        <input type="text" class="form-control flow-category" value="{{this.CategoryName}}" />
                     </div>
                     <div class="col col-2 col-lg-2">
-                        <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}"/>
+                        <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
                     </div>
                     <div class="col col-2 col-lg-2">
-                        <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}"/>
+                        <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
                     </div>
                 </div>
                 {{/each}}
-                {{/each}}
-
             </div>
+
+
+            <div class="row">
+                <div class="col col-3 col-lg-3">
+                    Case Specific Instruction:
+                </div>
+                <div class="col col-6 col-lg-6">
+                    <select class="form-control select-smart-phrase" data-category="surgery">
+                        <option value=""></option>
+                        {{#each this.SmartPhrases}}
+                        <option value="{{this.SmartPhraseID}}">{{this.Phrase}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col col-3 col-lg-3">
+
+                    <div style="float: left">
+                        <span class="icon debrief-append-button" data-type="phrase">
+                            <em class="icon-plus"></em>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-div category-phases scrollable-cell">
+
+                <div class="row">
+                    <div class="col col-4 col-lg-4">Phrase</div>
+                    <div class="col col-2 col-lg-2">Category</div>
+                    <div class="col col-2 col-lg-2">Comments</div>
+                    <div class="col col-2 col-lg-2">Step</div>
+                    <div class="col col-2 col-lg-2">
+                        Role
+                        <div style="float: right">
+                            <span class="icon debrief-append-button" data-type="phrase" data-section="{{this.CategoryName}}" data-category-id="{{this.CategoryID}}">
+                                <em class="icon-plus"></em>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                {{#each this.SurgeryPhrases}}
+                <div class="row category-phrase row-striped" data-smart-phrase="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
+                    <div class="col col-4 col-lg-4">
+                        <div>
+                            <span class="phrase-comment">
+                                {{this.Phrase}}
+                            </span>
+                            <span class="icon edit-phrase-button" data-type="phrase" data-id="{{this.SmartPhraseID}}">
+                                <em class="icon-note"></em>
+                            </span>
+                            <span class="icon delete-phrase-button" data-type="phrase" data-id="{{this.SmartPhraseID}}">
+                                <em class="icon-trash"></em>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <input type="text" class="form-control flow-category" value="{{this.CategoryName}}" />
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+
             <div class="surgeon-notes">
                 <div>
                     Surgeon Notes
@@ -140,7 +204,7 @@
                     <div class="row">
                         <div class="col col-6 col-lg-6">
                             <div>
-                                <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail"/>
+                                <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail" />
                                 <span class="icon delete-phrase-button" data-type="image" data-id="{{this.FlowImageID}}">
                                     <em class="icon-trash"></em>
                                 </span>

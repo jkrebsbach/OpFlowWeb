@@ -27,10 +27,6 @@
 .count-body {
     clear:both;
 }
-
-.header-counter {
-    padding-top: 10px;
-}
 .header-counter input {
     width: 50px;
     color: black;
@@ -56,11 +52,4 @@
     margin: 15px;
 }
 
-.rightCol h2 {
-    padding-left: 20px;
-}
-
-.dashboard-header-table-container {
-    width: 80%;
-    height: 75px;
-}
+.rightCol h2 { padding-left: 20px; }

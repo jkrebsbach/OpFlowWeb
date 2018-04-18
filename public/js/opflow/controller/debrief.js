@@ -99,6 +99,8 @@ define([
                     var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
                     $('.surgery-debrief-element').html(debriefTemplate(context));
 
+                    $('.select-smart-phrase').select2();
+
                     $('select.flow-room-setup').val(surgery.RoomSetupID);
 
                     // role dropdowns
