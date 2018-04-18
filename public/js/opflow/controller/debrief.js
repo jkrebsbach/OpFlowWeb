@@ -17,6 +17,7 @@ define([
 
         var surgery;
         var flow;
+        var smartPhrases;
         var refreshCommand;
 
         /**
@@ -65,7 +66,17 @@ define([
 
             // Event handler for add item to debrief configuration button
             $('#debrief-modal-container').on('click', 'input.smart-phrase-filter', function (e) {
-                updateSmartPhraseFilter($(this).is(':checked'));
+                updateSmartPhraseFilter($(this).data('category'));
+            });
+
+            // Event handler for smart phrase category filter change
+            $('#debrief-modal-container').on('change', 'select.select-smart-phrase-category', function (e) {
+                updateSmartPhraseFilter($(this).data('category'));
+            });
+
+            // Event handler for add smart phrase category 
+            $('#debrief-modal-container').on('change', 'select.select-smart-phrase', function (e) {
+                selectSmartPhrase($(this));
             });
         };
 
@@ -90,6 +101,7 @@ define([
 
                     context.Surgery = surgery;
                     flow = context.Flow;
+                    smartPhrases = context.SmartPhrases;
 
                     $.each(data.FlowImages, function (index, flowImage) {
                         flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
@@ -103,7 +115,12 @@ define([
                     var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
                     $('.surgery-debrief-element').html(debriefTemplate(context));
 
-                    $('.select-smart-phrase').select2();
+                    // hack to make select2 width correct
+                    $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                        $('select:not(.select2-hidden-accessible,:hidden)').select2();
+                    });
+
+                    $('.select-smart-phrase:not(:hidden)').select2();
 
                     $('select.flow-room-setup').val(surgery.RoomSetupID);
 
@@ -393,22 +410,37 @@ define([
         }
 
         /**
-         * Toggle filter on smart phrases between all users & current user
+         * Toggle smart phrase filter on selected category
          */
-        var updateSmartPhraseFilter = function(filterSwitchEnabled) {
-            $.each($('div.category-phrase'), function(index, phraseCategoryElement) {
-                var phraseCategory = $(phraseCategoryElement);
-                var userId = phraseCategory.data('user-id');
-                var selected = phraseCategory.find('input').is(':checked');
+        var updateSmartPhraseFilter = function (phraseType) {
+            var specialtyPhrases = $('.smart-phrase-filter[data-category="' + phraseType + '"]').is(':checked');
+            var category = $('select.select-smart-phrase-category[data-category="' + phraseType + '"]').val();
+            var smartPhrase = $('select.select-smart-phrase[data-category="' + phraseType + '"]');
 
-                // If show all items, or item selected, or current user's phrase - then show
-                var visibility = (!filterSwitchEnabled || selected || userId == flow.OwnerUserID);
+            var filteredPhrases = new Array();
+            filteredPhrases.push({ id: '', text: ''});
 
-                if (visibility)
-                    phraseCategory.show();
-                else
-                    phraseCategory.hide();
+            $.each(smartPhrases, function(index, smartPhrase) {
+                if ((category == '' || smartPhrase.CategoryID == category) &&
+                    (specialtyPhrases || smartPhrase.UserID == flow.OwnerUserID)) {
+                    filteredPhrases.push({ id: smartPhrase.SmartPhraseID, text: smartPhrase.Phrase });
+                }
             });
+
+            smartPhrase.html('');
+            smartPhrase.select2({ data: filteredPhrases });
+        }
+
+        /**
+         * Add smart phrase as selected
+         */
+        var selectSmartPhrase = function (smartPhrase) {
+            var newVal = smartPhrase.val();
+
+            if (newVal != '') {
+                alert('Add Smart Phrase ID: ' + smartPhrase.val());
+                smartPhrase.val('').trigger('change');
+            }
         }
 
         // Initialize the page.
