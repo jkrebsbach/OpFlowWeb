@@ -9,6 +9,7 @@ define([
     'slider',
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/dashboard/card-items.html',
+    'text!opflow/view/dashboard/use-counts.html',
     'opflow/controller/debrief',
     'opflow/model/bundles',
     'opflow/model/cards',
@@ -33,6 +34,7 @@ define([
     slider,
     headerTemplate,
     cardItemCountTemplate,
+    cardItemUseCountTemplate,
     debriefController,
     bundles,
     cards,
@@ -766,6 +768,9 @@ define([
                     addedTotal += added;
             }
         );
+
+        var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+        currentTab.html(itemCountsTemplate(context));
 
         currentTab.find('.usage-count-custom').text(usageTotal);
         currentTab.find('.usage-count-added').text(addedTotal);
