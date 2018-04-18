@@ -1,5 +1,5 @@
 <div class="row">
-    <div id="flow-header-overview" class="col col-4 col-lg-4">
+    <div id="flow-header-overview" class="col col-2 col-lg-2">
         <div class="content-app-heading-table">
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">Patient</div>
@@ -23,10 +23,12 @@
             </div>
         </div>
     </div>
-    <div class="col col-4 col-lg-4">
+    <div class="col col-3 col-lg-3">
         <div class="dashboard-header-table-container">
             <div id="flow-procedure-list"></div>
         </div>
+    </div>
+    <div class="col col-3 col-lg-3">
         <div class="dashboard-header-table-container">
             <div id="flow-surgeon-list"></div>
         </div>
@@ -39,7 +41,7 @@
             Sharps Count
             <div>
                 <span class="icon count-decrease" data-type="sharps"><em class="icon-minus"></em></span>
-                <input id="sharps-count-input" type="number" value="0" />
+                <input id="sharps-count-input" type="number" value="0"/>
                 <span class="icon count-increase" data-type="sharps"><em class="icon-plus"></em></span>
             </div>
         </div>
@@ -47,7 +49,7 @@
             Needle Count
             <div>
                 <span class="icon count-decrease" data-type="needle"><em class="icon-minus"></em></span>
-                <input id="needle-count-input" type="number" value="0" />
+                <input id="needle-count-input" type="number" value="0"/>
                 <span class="icon count-increase" data-type="needle"><em class="icon-plus"></em></span>
             </div>
         </div>
@@ -55,7 +57,7 @@
             Lap Count
             <div>
                 <span class="icon count-decrease" data-type="lap"><em class="icon-minus"></em></span>
-                <input id="lap-count-input" type="number" value="0" />
+                <input id="lap-count-input" type="number" value="0"/>
                 <span class="icon count-increase" data-type="lap"><em class="icon-plus"></em></span>
             </div>
         </div>
@@ -80,7 +82,7 @@
 </div>
 <div class="row">
     
-    <div class="col col-12 col-lg-12">
+    <div class="col col-7 col-lg-7">
         <div id="flowStepButtons">
             {{#each this.FlowSteps}}
             <button class="btn {{this.ButtonCss}} flow-step" data-step-id="{{this.StepID}}" type="button">
@@ -88,5 +90,31 @@
             </button>
             {{/each}}
         </div>
+    </div>
+    
+    <div class="col col-5 col-lg-5">
+        <table class="action-buttons-table">
+            <tr>
+                <td>
+                    <button id="next-flow-step-link" class="btn btn-success" type="button">
+                        NEXT
+                    </button>
+                </td>
+                <td>
+                    <button id="delay-toggle-button" class="btn">
+                        <span class="text-danger">Delay </span> 
+                        <em id="delay-countdown-icon" class="icon-control-pause"></em>
+                    </button>
+                    <span id="delay-countdown" style="padding-left: 20px;" class="step-countdown-error"></span>
+                </td>
+                <td>Step Countdown</td>
+                <td>Procedure Countdown</td>
+            </tr>
+            <tr>
+                <td colspan="2"></td>
+                <td id="step-countdown" ></td>
+                <td id="procedure-countdown" ></td>
+            </tr>
+        </table>
     </div>
 </div>

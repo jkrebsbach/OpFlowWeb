@@ -3,7 +3,25 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Debrief</h5>
+                <div id="surgery-debrief-modal-title" class="modal-title">
+                    <div class="row">
+                        <div class="col col-4 col-lg-4 p-lg">
+                            <p class="text-center">
+                                Card Name: <span id="debrief-modal-card-description"></span>
+                            </p>
+                        </div>
+                        <div class="col col-4 col-lg-4 p-lg">
+                            <p>
+                                Flow Name: <span id="debrief-modal-flow-description"></span>
+                            </p>
+                        </div>
+                        <div class="col col-4 col-lg-4 p-lg">
+                            <p>
+                                Room Setup: <span id="debrief-modal-room-setup"></span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>

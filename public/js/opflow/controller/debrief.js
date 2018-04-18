@@ -95,7 +95,11 @@ define([
                         flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
                             surgery.FlowID + '&flowImageId=' + flowImage.FlowImageID;
                     });
-                    
+
+                    $('#debrief-modal-card-description').text(surgery.CardDescription);
+                    $('#debrief-modal-flow-description').text(surgery.FlowDescription);
+                    $('#debrief-modal-room-setup').text(surgery.RoomSetupDescription);
+
                     var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
                     $('.surgery-debrief-element').html(debriefTemplate(context));
 

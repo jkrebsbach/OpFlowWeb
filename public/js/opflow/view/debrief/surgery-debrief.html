@@ -1,26 +1,15 @@
 <div class="container">
     <div class="row">
-        <div class="col col-4 col-lg-4 p-lg">
-            <p class="text-center">
-                Card Name: {{this.Surgery.CardDescription}}
-            </p>
-        </div>
-        <div class="col col-4 col-lg-4 p-lg">
-            <p>
-                Flow Name: {{this.Surgery.FlowDescription}}
-            </p>
-        </div>
-        <div class="col col-4 col-lg-4 p-lg">
-            <p>
-                Room Setup: {{this.Surgery.RoomSetupDescription}}
-            </p>
-        </div>
-    </div>
-    <div class="row">
         <div class="col col-9 col-lg-9 p-lg">
             <div class="row">
-                <div class="col col-3 col-lg-3">
+                <div class="col col-4 col-lg-4">
                     Flow Phrases:
+                    <select class="select-smart-phrase-category" data-category="flow">
+                        <option value="">ALL</option>
+                        {{#each this.PhraseCategories}}
+                        <option value="{{this.CategoryID}}">{{this.CategoryName}}</option>
+                        {{/each}}
+                    </select>
                 </div>
                 <div class="col col-6 col-lg-6">
                     <select class="select-smart-phrase" data-category="flow">
@@ -30,7 +19,7 @@
                         {{/each}}
                     </select>
                 </div>
-                <div class="col col-3 col-lg-3" style="text-align: right;">
+                <div class="col col-2 col-lg-2" style="text-align: right;">
                     <div style="float: left">
                         <span class="icon debrief-append-button" data-type="phrase">
                             <em class="icon-plus"></em>
@@ -69,10 +58,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="col col-2 col-lg-2">
-                        <input type="text" class="form-control flow-category" value="{{this.CategoryName}}" />
-                    </div>
-                    <div class="col col-2 col-lg-2">
+                    <div class="col col-4 col-lg-4">
                         <input type="text" class="form-control flow-surgery-comments" value="{{this.PhraseComment}}" />
                     </div>
                     <div class="col col-2 col-lg-2">
@@ -87,8 +73,14 @@
 
 
             <div class="row">
-                <div class="col col-3 col-lg-3">
+                <div class="col col-4 col-lg-4">
                     Case Specific Instruction:
+                    <select class="select-smart-phrase-category" data-category="flow">
+                        <option value="">ALL</option>
+                        {{#each this.PhraseCategories}}
+                        <option value="{{this.CategoryID}}">{{this.CategoryName}}</option>
+                        {{/each}}
+                    </select>
                 </div>
                 <div class="col col-6 col-lg-6">
                     <select class="form-control select-smart-phrase" data-category="surgery">
@@ -98,7 +90,7 @@
                         {{/each}}
                     </select>
                 </div>
-                <div class="col col-3 col-lg-3">
+                <div class="col col-2 col-lg-2">
 
                     <div style="float: left">
                         <span class="icon debrief-append-button" data-type="phrase">

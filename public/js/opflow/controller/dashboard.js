@@ -142,9 +142,6 @@ define([
         refreshPage();
 
         debriefController.assignRefreshCommand(refreshPage);
-
-        // Refresh countdown timers every 1 seconds
-        setInterval(updateStepTimings, 1 * 1000);
     };
 
     var stepStatusClass = function(statusName) {
@@ -341,6 +338,9 @@ define([
 
             var compiledHeader = hbr.compile(headerTemplate);
             $('#content-app-heading').html(compiledHeader(context));
+            
+            // Refresh countdown timers every 1 seconds
+            setInterval(updateStepTimings, 1 * 1000);
 
             // Additional header details go here...
             loadSurgeryUsers();

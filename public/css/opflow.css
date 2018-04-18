@@ -138,9 +138,9 @@ body { padding-top: 50px; }
 }
 
 .action-buttons-table {
-    width: 50%;
-    text-align:center;
-    margin-bottom: 40px;
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
 }
 
 .action-buttons-table button {
@@ -227,11 +227,6 @@ body { padding-top: 50px; }
     border: 2px solid black;
     background-color: #ffffff;
     padding-top: 20px;
-}
-
-.dashboard-footer .action-buttons-table {
-    width: 100%;
-    margin: 20px;
 }
 
 .step-countdown, .procedure-countdown {
