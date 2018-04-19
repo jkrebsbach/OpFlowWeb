@@ -1881,22 +1881,14 @@
 
     window.currentSurgeryId = function() {
         var surgeryId = getParameterByName('surgeryId');
-
-        console.log(surgeryId);
-
         if (surgeryId != null) {
             $.localStorage.set('surgeryId', surgeryId);
         } else {
             surgeryId = $.localStorage.get('surgeryId');
         }
-
-        console.log(surgeryId);
-
         // Error condition
         if (surgeryId == null)
             surgeryId = 1;
-
-        console.log(surgeryId);
 
         return surgeryId;
     };

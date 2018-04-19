@@ -1,9 +1,32 @@
 <div class="surgery-user-container">
     <div class="row">
-        {{#each this}}
-        <div class="surgery-user-element" style="border: 3px solid {{this.RoleColor}};">
-            {{this.FirstName}} {{this.LastName}}
+
+        {{!-- Four required boxes --}}
+        <div class="surgery-user-element" style="border: 3px solid blue">
+            Circulator<br>
+            {{userByRoleDescription 'Circulator'}}
         </div>
+        <div class="surgery-user-element" style="border: 3px solid black">
+            Scrub Tech<br>
+            {{userByRoleDescription 'Scrub Tech'}}
+        </div>
+        <div class="surgery-user-element" style="border: 3px solid black">
+            CRNA<br>
+            {{userByRoleDescription 'CRNA'}}
+        </div>
+        <div class="surgery-user-element" style="border: 3px solid red">
+            Representative<br>
+            {{userByRoleDescription 'Representative'}}
+        </div>
+
+
+        {{#each this}}
+            {{#ifNotDefaultRole this.RoleDescription}}
+                <div class="surgery-user-element" style="border: 3px solid {{this.RoleColor}};">
+                    {{this.RoleDescription}}<br>
+                    {{this.FirstName}} {{this.LastName}}
+                </div>
+            {{/ifNotDefaultRole}}
         {{/each}}
     </div>
 </div>

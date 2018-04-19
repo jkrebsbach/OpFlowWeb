@@ -356,14 +356,19 @@ body { padding-top: 50px; }
 }
 
 .surgery-user-container {
-    width: 200px;
+    width: 90%;
+    padding-left: 10px;
 }
 
 .surgery-user-element {
     margin: 5px;
     padding: 5px;
-    height: 30px;
-    text-align: center
+    text-align: center;
+    width: 40%;
+    float: left;
+    border-width: 3px;
+    border-style: solid;
+    border-color: black; /* To be overridden at the element level */
 }
 
 thead.fixedHeader tr {
