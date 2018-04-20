@@ -150,7 +150,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         save: function(cardObject, successCallback) {
-
+            opflowXhr.post(
+                '/api/Card',
+                cardObject,
+                successCallback
+            );
         },
 
         /**

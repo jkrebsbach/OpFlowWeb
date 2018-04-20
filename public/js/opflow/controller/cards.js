@@ -6,6 +6,7 @@ define([
     'opflow/model/cards',
     'opflow/model/bundles',
     'opflow/model/flows',
+    'opflow/model/procedures',
     'handlebars',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html',
@@ -17,6 +18,7 @@ define([
     cards,
     bundles,
     flows,
+    procedures,
     hbr,
     headerTemplate,
     tabsTemplate,
@@ -43,17 +45,36 @@ define([
      */
     var init = function() {
 
+        initializeUpdateCardModal();
+
         cardId = window.getParameterByName('cardId');
 
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
-
+        var compiledHeaderTemplateContext = {
+            cardData: {},
+            cardUsers: [],
+            bundles: [],
+            opflow: OpFlow
+        };
         var compiledCardTemplate = hbr.compile(tabsTemplate);
         var compiledCardTemplateContext = {items: []};
 
         if (cardId == null) {
             // If the request is for a new card, display a blank page.
             $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
+
+            // Get a list of bundles outside of the context of a particular card.
+            bundles.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(bundles) {
+                compiledHeaderTemplateContext.bundles = bundles;
+                // Insert the compiled app-header-template into the DOM.
+                $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
+
+                populateUpdateModalBundlesDropdown(bundles);
+
+                // Display the modal allowing users to enter new card data.
+                $('#update-card-modal').modal('show');
+            });
         } else {
 
             // If the request is for an existing card, fetch card data
@@ -65,14 +86,15 @@ define([
             cards.get(cardId, function(cardData) {
                 flowId = cardData[0].TemplateFlowID;
                 cards.getUsers(cardId, 1, 1, 1, function(cardUsers) {
-                    // TODO: Remove hard-coded specialtyId
-                    bundles.findBySpecialtyId(4, function(bundles) {
-                        var context = {
+                    bundles.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(bundles) {
+                        compiledHeaderTemplateContext = {
                             cardData: cardData[0],
                             cardUsers: cardUsers,
                             bundles: bundles,
                             opflow: OpFlow
                         };
+
+                        populateUpdateModalBundlesDropdown(bundles);
 
                         // Fetch flow data
                         if (flowId != null && flowId != 0) {
@@ -81,8 +103,10 @@ define([
                         }
 
                         // Insert the compiled app-header-template into the DOM.
-                        $('#content-app-heading').html(compiledHeaderTemplate(context));
+                        $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
 
+                        // TODO: Implement "edit existing card" functionality
+                        $('#update-card-btn').addClass('hidden');
                     });
                 });
             });
@@ -96,6 +120,11 @@ define([
         // Event handler for Select Flow button
         $('#select-flow-modal').on('click', '.select-flow-button', function(e) {
             assignFlowToCard($(this).data('flow-id'));
+        });
+
+        $('#content-app-heading').on('click', '#update-card-btn', function(e) {
+            e.preventDefault();
+            $('#update-card-modal').modal('show');
         });
     };
 
@@ -123,8 +152,78 @@ define([
         });
     };
 
-    // Initialize the page.
-    init();
+    /**
+     * Register event listeners for the Update Card modal.
+     */
+    var initializeUpdateCardModal = function() {
+
+        var $cardName = $('#card-name');
+        var $procedure = $('#procedure');
+        var $bundle = $('#bundle');
+        var $default = $('#default');
+
+        // Populate the procedures dropdown
+        procedures.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(procedures) {
+            $.each(procedures, function() {
+                $procedure.append('<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>');
+            });
+        });
+
+        /**
+         * Enable the additional fields only after the user has entered values for cardName and procedure.
+         */
+        var toggleDisabledFields = function() {
+            var additionalFields = [$bundle, $default];
+            if ($cardName.val() == '' && $procedure.val() == 0) {
+                $.each(additionalFields, function() { this.prop('disabled', true); });
+            } else {
+                $.each(additionalFields, function() { this.prop('disabled', false); });
+            }
+        };
+        $cardName.on('change', toggleDisabledFields);
+        $procedure.on('change', toggleDisabledFields);
+
+        // Persist changes to the database
+        $('#save-card-btn').on('click', function() {
+
+            if (cardId == null) {
+                // Create a new card
+                cards.save(
+                    {
+                        Description: $cardName.val(),
+                        ProcedureId: $procedure.val(),
+                        BundleID: $bundle.val(),
+                        DefaultFlag: $default.is(':checked') ? 1 : 0,
+                        OwnerUserID: OpFlow.AuthorizedUser.UserID
+                    },
+                    function(newCardId) {
+                        window.setTimeout(function() {
+                            window.location = '/card.html?cardId=' + newCardId;
+                        }, 200);
+                    }
+                );
+            } else {
+                // TODO: Update an existing card
+            }
+        });
+
+        toggleDisabledFields();
+    };
+
+    /**
+     * Populate the Bundles dropdown on the Update Card modal with previously-fetched bundles data.
+     * @param bundles
+     */
+    var populateUpdateModalBundlesDropdown = function(bundles) {
+        var $bundle = $('#bundle');
+        $.each(bundles, function() {
+             $bundle.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
+        });
+    };
+
+    // Initialize the page.  Wait until after the global.js scripts have all ran, because those scripts are
+    // what populate the OpFlow.AuthorizedUser global.
+    window.setTimeout(init, 2000);
 
     // Public API
     return {};

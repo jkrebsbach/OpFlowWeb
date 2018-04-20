@@ -33,7 +33,7 @@ requirejs.config({
 });
 
 // Start the main app logic.
-requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, mom) {
+requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs) {
 
     var loginPage = '/index.html';
 
