@@ -42,6 +42,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          * @param roleId - optional - filter by user Role ID
          * @param successCallback - returns list of user filtered by any search criteria
          */
+        searchUsersByOption: function (nameSearchText, roleId, specialtyId, successCallback) {
+            opflowXhr.get(
+                '/api/user/searchUsers',
+                {
+                    nameSearchText: nameSearchText,
+                    roleId: roleId,
+                    specialtyId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes a list of bundles belonging to the specified specialtyId to the success callback.
+         * @param nameSearchText - optional - filter with portion of username string
+         * @param roleId - optional - filter by user Role ID
+         * @param successCallback - returns list of user filtered by any search criteria
+         */
         authorizedUser: function (currentUser, successCallback) {
             opflowXhr.get(
                 '/api/user/authorizedUser',
