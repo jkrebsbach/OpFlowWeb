@@ -57,6 +57,23 @@ define([
         },
 
         /**
+         * add smart phrase to surgery
+         */
+        addSurgerySmartPhrase: function (surgeryId, smartPhraseId, successCallback) {
+            opflowXhr.put(
+                '/api/flow/surgerySmartPhrase?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Edit smart phrase
          */
         editSmartPhrase: function (smartPhraseId, phrase, successCallback) {
@@ -92,13 +109,14 @@ define([
         /**
          * Create new smart phrase
          */
-        newFlowImage: function (flowId, stepId, roleId, filePayload, successCallback) {
+        newFlowImage: function (flowId, stepId, roleId, comment, filePayload, successCallback) {
             opflowXhr.putFile(
                 '/api/flow/flowImage?' + $.param(
                     {
                         FlowID: flowId,
                         StepID: stepId,
-                        RoleID: roleId
+                        RoleID: roleId,
+                        Comment: comment
                     }),
                 filePayload,
                 successCallback
