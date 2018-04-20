@@ -279,7 +279,6 @@ define([
             $('.debrief-insert-button').show();
             $('.debrief-update-button').hide();
 
-            $('.insert-phrase-text').show();
             $('.insert-phrase-filters').show();
             $('.insert-image-file').hide();
             if (type === 'phrase') {
@@ -288,7 +287,6 @@ define([
                 insertAction = 'New surgeon note for flow';
             } else if (type === 'image') {
                 insertAction = 'New flow image';
-                $('.insert-phrase-text').hide();
                 $('.insert-image-file').show();
             } else {
                 $('.insert-phrase-filters').hide();
@@ -363,6 +361,7 @@ define([
                     stepId,
                     roleId,
                     formData,
+                    itemText,
                     function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();

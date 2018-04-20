@@ -57,6 +57,37 @@ requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, 
             return new hbr.SafeString(window.getStaffRoleNameByStaffRoleId(roleId));
         });
 
+        /**
+         * Handlebars helper to find the name of the user having the given role
+         * from a list of users.
+         */
+        hbr.registerHelper('userByRoleDescription', function (roleDescription) {
+            for (var i = 0; i < this.length; i++) {
+                if (this[i].RoleDescription == roleDescription) {
+                    return this[i].FirstName + ' ' + this[i].LastName;
+                }
+            }
+            return 'Unassigned';
+        });
+
+        /**
+         * Renders the block only if the provided role description is NOT in the hard-coded list of
+         * default role descriptions.
+         */
+        hbr.registerHelper('ifNotDefaultRole', function (roleDescription, options) {
+            var whichDefaultRole = $.inArray(roleDescription, [
+                'Circulator',
+                'Scrub Tech',
+                'CRNA',
+                'Representative'
+            ]);
+
+            // Only render the block if the provided roleDescription is NOT in the list of default roles.
+            if (whichDefaultRole == -1) {
+                return options.fn(this);
+            }
+        });
+
         hbr.registerHelper('formatDate',
             function(datetime, format) {
                 var currentDate = moment(datetime);
