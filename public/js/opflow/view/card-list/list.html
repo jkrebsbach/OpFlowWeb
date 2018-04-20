@@ -1,5 +1,12 @@
 <table class="table table-hover mb-mails">
     <thead>
+        {{#if newCardButton}}
+            <tr>
+                <th>
+                    <a class="btn btn-success" href="/card.html">New Card</a>
+                </th>
+            </tr>
+        {{/if}}
         <tr>
             <th>
                 <div class="row">
@@ -59,7 +66,9 @@
                         </div>
                         <div class="col col-1 col-lg-1">
                             <a class="btn btn-default" type="button" href="/card.html?cardId={{this.CardID}}">View Card</a>
-                            <button class="btn btn-success select-card-button" type="button" data-card-id="{{this.CardID}}">Use This Card</button>
+                            {{#if userSelect}}
+                                <button class="btn btn-success select-card-button" type="button" data-card-id="{{this.CardID}}">Use This Card</button>
+                            {{/if}}
                         </div>
                     </div>
                     <div class="row">

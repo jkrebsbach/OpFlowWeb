@@ -28,11 +28,6 @@ define([
      */
     var init = function(successCallback) {
 
-        if (flowId == null) {
-            $('#flow-description').html('No flow assigned to surgery');
-            return;
-        }
-
         // Event handler for add notification to flow step modal dialog button
         $('#flow-target').on('click', '.add-message-button', function (e) {
             showCreateNotificationModal($(this));
@@ -48,43 +43,47 @@ define([
             saveNotification($(this));
         });
 
-        flows.getDetails(flowId, function(data) {
-            var flowTemplate = hbr.compile(tabsTemplate);
+        if (flowId == null) {
+            successCallback();
+        } else {
+            flows.getDetails(flowId, function(data) {
+                var flowTemplate = hbr.compile(tabsTemplate);
 
-            var context = {
-                flow: data.Flow,
-                steps: data.Steps,
-                contents: data.Contents,
-                notifications: data.Notifications,
-                feedbacks: data.Feedback
-            };
+                var context = {
+                    flow: data.Flow,
+                    steps: data.Steps,
+                    contents: data.Contents,
+                    notifications: data.Notifications,
+                    feedbacks: data.Feedback
+                };
 
-            $.each(data.Steps, function(index, step) {
-                $.each(step.FlowImages, function (index, flowImage) {
-                    flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
-                        flowId + '&flowImageId=' + flowImage.FlowImageID;
+                $.each(data.Steps, function(index, step) {
+                    $.each(step.FlowImages, function (index, flowImage) {
+                        flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
+                            flowId + '&flowImageId=' + flowImage.FlowImageID;
+                    });
                 });
+
+                Flow = data.Flow;
+                Steps = data.Steps;
+                Contents = data.Contents;
+                Notifications = data.Notifications;
+                Feedback = data.Feedback;
+
+                var tabContent = flowTemplate(context);
+                $('#flow-target').html(tabContent);
+
+                // activate first tab
+                $('#flow-target ul.nav-tabs li:first').addClass('active');
+                $('#flow-target div.tab-content div.tab-pane:first').addClass('active');
+
+                $('#flow-description').html(data.Flow.FlowDescription);
+
+                if (successCallback != null) {
+                    successCallback();
+                }
             });
-
-            Flow = data.Flow;
-            Steps = data.Steps;
-            Contents = data.Contents;
-            Notifications = data.Notifications;
-            Feedback = data.Feedback;
-
-            var tabContent = flowTemplate(context);
-            $('#flow-target').html(tabContent);
-
-            // activate first tab
-            $('#flow-target ul.nav-tabs li:first').addClass('active');
-            $('#flow-target div.tab-content div.tab-pane:first').addClass('active');
-
-            $('#flow-description').html(data.Flow.FlowDescription);
-
-            if (successCallback != null) {
-                successCallback();
-            }
-        });
+        }
     };
 
     var renderEditFlowNotificationModal = function (flowNotification) {

@@ -17,8 +17,7 @@ define([
      */
     var init = function() {
 
-        // TODO: Replace test data with actual data
-        var flowId = 1;
+        var flowId = window.getParameterByName('flowId');
 
         flowPartial.setFlowId(flowId);
         flowPartial.init(initializeScreen);
@@ -42,7 +41,7 @@ define([
                 $('#content-app-heading').html(compiledHeader(context));
             });
         });
-    }
+    };
 
     // Initialize the page.
     init();

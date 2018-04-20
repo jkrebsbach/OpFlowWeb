@@ -183,7 +183,7 @@ define([
         cards.findBySurgery(surgeryId, function(data) {
             var compiledHeaderTemplate = hbr.compile(cardHeaderTemplate);
             $('#card-list-app-header-target').html(compiledHeaderTemplate);
-            var context = { cards: data, userSelect: true };
+            var context = { cards: data, userSelect: true, newCardButton: false };
             var compiledListTemplate = hbr.compile(cardListTemplate);
             $('#card-list-target').html(compiledListTemplate(context));
         });

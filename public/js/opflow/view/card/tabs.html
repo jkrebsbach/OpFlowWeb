@@ -6,231 +6,203 @@
     <li><a data-toggle="tab" href="#flow">Flow</a></li>
 </ul>
 
-
-
 <div class="tab-content">
 
+    <div id="equipment" class="tab-pane fade in active">
+        <table class="app-data-table">
+            <thead>
+            <tr>
+                <th class="description">Description</th>
+                <th class="quantity text-right">Open</th>
+                <th class="hold text-right">Hold</th>
+                <th class="cost text-right">Cost</th>
+                <th class="average-used text-right">Average Used</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{#each items}}
+                {{#ifvalue this.ItemType value="EQUIPMENT"}}
+                    <tr>
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right">{{this.QtyOpen}}</td>
+                        <td class="text-right">{{this.QtyHold}}</td>
+                        <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right">2</td>
+                    </tr>
+                {{/ifvalue}}
+            {{/each}}
+            </tbody>
+        </table>
+        <div class="panel panel-default">
+            <div class="panel-heading">Items Used but Not on Card</div>
+            <div class="panel-body">
+
+                <div class="row used-not-on-card">
+                    <div class="col col-11 col-lg-11">
+                        <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
+                        <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
+                    </div>
+                    <div class="col col-1 col-lg-1 pull-right">
+                        2
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
 
 
-<div id="equipment" class="tab-pane fade in active">
-    <table class="app-data-table">
-        <thead>
-        <tr>
-            <th class="cpt-code">CPT Code</th>
-            <th class="description">Description</th>
-            <th class="quantity text-right">Open</th>
-            <th class="hold text-right">Hold</th>
-            <th class="cost text-right">Cost</th>
-            <th class="average-used text-right">Average Used</th>
-        </tr>
-        </thead>
-        <tbody>
-        {{#each items}}
-            {{#ifvalue this.ItemType value="EQUIPMENT"}}
+    <div id="instruments" class="tab-pane fade in">
+        <table class="app-data-table">
+            <thead>
+            <tr>
+                <th class="description">Description</th>
+                <th class="quantity text-right">Open</th>
+                <th class="hold text-right">Hold</th>
+                <th class="cost text-right">Cost</th>
+                <th class="average-used text-right">Average Used</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{#each items}}
+                {{#ifvalue this.ItemType value="INSTRUMENT"}}
                 <tr>
-                    <td class="bg-info"></td>
                     <td>{{this.ItemDescription}}</td>
                     <td class="text-right">{{this.QtyOpen}}</td>
                     <td class="text-right">{{this.QtyHold}}</td>
                     <td class="text-right">${{this.UnitCost}}</td>
                     <td class="text-right">2</td>
                 </tr>
-            {{/ifvalue}}
-        {{/each}}
-        </tbody>
-    </table>
-    <div class="panel panel-default">
-        <div class="panel-heading">Items Used but Not on Card</div>
-        <div class="panel-body">
+                {{/ifvalue}}
+            {{/each}}
+            </tbody>
+        </table>
+        <div class="panel panel-default">
+            <div class="panel-heading">Items Used but Not on Card</div>
+            <div class="panel-body">
 
-            <div class="row used-not-on-card">
-                <div class="col col-11 col-lg-11">
-                    <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
-                    <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
-                </div>
-                <div class="col col-1 col-lg-1 pull-right">
-                    2
+                <div class="row used-not-on-card">
+                    <div class="col col-11 col-lg-11">
+                        <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
+                        <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
+                    </div>
+                    <div class="col col-1 col-lg-1 pull-right">
+                        2
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-</div>
 
-
-<div id="instruments" class="tab-pane fade in">
-    <table class="app-data-table">
-        <thead>
-        <tr>
-            <th class="cpt-code">CPT Code</th>
-            <th class="description">Description</th>
-            <th class="quantity text-right">Open</th>
-            <th class="hold text-right">Hold</th>
-            <th class="cost text-right">Cost</th>
-            <th class="average-used text-right">Average Used</th>
-        </tr>
-        </thead>
-        <tbody>
-        {{#each items}}
-            {{#ifvalue this.ItemType value="INSTRUMENT"}}
+    <div id="supplies" class="tab-pane fade in">
+        <table class="app-data-table">
+            <thead>
             <tr>
-                <td class="bg-info"></td>
-                <td>{{this.ItemDescription}}</td>
-                <td class="text-right">{{this.QtyOpen}}</td>
-                <td class="text-right">{{this.QtyHold}}</td>
-                <td class="text-right">${{this.UnitCost}}</td>
-                <td class="text-right">2</td>
+                <th class="description">Description</th>
+                <th class="quantity text-right">Open</th>
+                <th class="hold text-right">Hold</th>
+                <th class="cost text-right">Cost</th>
+                <th class="average-used text-right">Average Used</th>
             </tr>
-            {{/ifvalue}}
-        {{/each}}
-        </tbody>
-    </table>
-    <div class="panel panel-default">
-        <div class="panel-heading">Items Used but Not on Card</div>
-        <div class="panel-body">
+            </thead>
+            <tbody>
+            {{#each items}}
+                {{#ifvalue this.ItemType value="SUPPLY"}}
+                <tr>
+                    <td>{{this.ItemDescription}}</td>
+                    <td class="text-right">{{this.QtyOpen}}</td>
+                    <td class="text-right">{{this.QtyHold}}</td>
+                    <td class="text-right">${{this.UnitCost}}</td>
+                    <td class="text-right">2</td>
+                </tr>
+                {{/ifvalue}}
+            {{/each}}
+            </tbody>
+        </table>
+        <div class="panel panel-default">
+            <div class="panel-heading">Items Used but Not on Card</div>
+            <div class="panel-body">
 
-            <div class="row used-not-on-card">
-                <div class="col col-11 col-lg-11">
-                    <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
-                    <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
-                </div>
-                <div class="col col-1 col-lg-1 pull-right">
-                    2
+                <div class="row used-not-on-card">
+                    <div class="col col-11 col-lg-11">
+                        <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
+                        <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
+                    </div>
+                    <div class="col col-1 col-lg-1 pull-right">
+                        2
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
 
-<div id="supplies" class="tab-pane fade in">
-    <table class="app-data-table">
-        <thead>
-        <tr>
-            <th class="cpt-code">CPT Code</th>
-            <th class="description">Description</th>
-            <th class="quantity text-right">Open</th>
-            <th class="hold text-right">Hold</th>
-            <th class="cost text-right">Cost</th>
-            <th class="average-used text-right">Average Used</th>
-        </tr>
-        </thead>
-        <tbody>
-        {{#each items}}
-            {{#ifvalue this.ItemType value="SUPPLY"}}
+    <div id="medications" class="tab-pane fade in">
+        <table class="app-data-table">
+            <thead>
             <tr>
-                <td class="bg-info"></td>
-                <td>{{this.ItemDescription}}</td>
-                <td class="text-right">{{this.QtyOpen}}</td>
-                <td class="text-right">{{this.QtyHold}}</td>
-                <td class="text-right">${{this.UnitCost}}</td>
-                <td class="text-right">2</td>
+                <th class="description">Description</th>
+                <th class="quantity text-right">Open</th>
+                <th class="hold text-right">Hold</th>
+                <th class="cost text-right">Cost</th>
+                <th class="average-used text-right">Average Used</th>
             </tr>
-            {{/ifvalue}}
-        {{/each}}
-        </tbody>
-    </table>
-    <div class="panel panel-default">
-        <div class="panel-heading">Items Used but Not on Card</div>
-        <div class="panel-body">
+            </thead>
+            <tbody>
+            {{#each items}}
+                {{#ifvalue this.ItemType value="MEDICATION"}}
+                <tr>
+                    <td>{{this.ItemDescription}}</td>
+                    <td class="text-right">{{this.QtyOpen}}</td>
+                    <td class="text-right">{{this.QtyHold}}</td>
+                    <td class="text-right">${{this.UnitCost}}</td>
+                    <td class="text-right">2</td>
+                </tr>
+                {{/ifvalue}}
+            {{/each}}
+            </tbody>
+        </table>
+        <div class="panel panel-default">
+            <div class="panel-heading">Items Used but Not on Card</div>
+            <div class="panel-body">
 
-            <div class="row used-not-on-card">
-                <div class="col col-11 col-lg-11">
-                    <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
-                    <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
-                </div>
-                <div class="col col-1 col-lg-1 pull-right">
-                    2
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<div id="medications" class="tab-pane fade in">
-    <table class="app-data-table">
-        <thead>
-        <tr>
-            <th class="cpt-code">CPT Code</th>
-            <th class="description">Description</th>
-            <th class="quantity text-right">Open</th>
-            <th class="hold text-right">Hold</th>
-            <th class="cost text-right">Cost</th>
-            <th class="average-used text-right">Average Used</th>
-        </tr>
-        </thead>
-        <tbody>
-        {{#each items}}
-            {{#ifvalue this.ItemType value="MEDICATION"}}
-            <tr>
-                <td class="bg-info"></td>
-                <td>{{this.ItemDescription}}</td>
-                <td class="text-right">{{this.QtyOpen}}</td>
-                <td class="text-right">{{this.QtyHold}}</td>
-                <td class="text-right">${{this.UnitCost}}</td>
-                <td class="text-right">2</td>
-            </tr>
-            {{/ifvalue}}
-        {{/each}}
-        </tbody>
-    </table>
-    <div class="panel panel-default">
-        <div class="panel-heading">Items Used but Not on Card</div>
-        <div class="panel-body">
-
-            <div class="row used-not-on-card">
-                <div class="col col-11 col-lg-11">
-                    <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
-                    <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
-                </div>
-                <div class="col col-1 col-lg-1 pull-right">
-                    2
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-
-
-<div id="flow" class="tab-pane fade in">
-
-
-    <div class="row">
-        <div class="col col-6 col-lg-6 pull-left">
-            <h3>
-                Flow: <span id="flow-description"></span>
-                <button type="button" class="btn btn-primary" id="select-flow-modal-link">
-                    Select Flow
-                </button>
-            </h3>
-        </div>
-        <div class="col col-6 col-lg-6 pull-right">
-            <div class="input-group">
-                <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
-                <div class="input-group-btn">
-                    <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                <div class="row used-not-on-card">
+                    <div class="col col-11 col-lg-11">
+                        <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
+                        <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
+                    </div>
+                    <div class="col col-1 col-lg-1 pull-right">
+                        2
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="flow-target">
+    <div id="flow" class="tab-pane fade in">
 
+        <div class="row">
+            <div class="col col-6 col-lg-6 pull-left">
+                <h3>
+                    Flow: <span id="flow-description"></span>
+                    <button type="button" class="btn btn-primary" id="select-flow-modal-link">
+                        Select Flow
+                    </button>
+                </h3>
+            </div>
+            <div class="col col-6 col-lg-6 pull-right">
+                <div class="input-group">
+                    <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
+                    <div class="input-group-btn">
+                        <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="flow-target"></div>
 
     </div>
-
-
-
-</div>
-
-
-
-
-
-
-
 
 </div>

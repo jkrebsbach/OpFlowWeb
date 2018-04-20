@@ -29,7 +29,7 @@ define([
      * Set the default cardId.
      * @type {Number}
      */
-    var cardId = 1;
+    var cardId = null;
 
     /**
      * Default flow id
@@ -44,38 +44,35 @@ define([
     var init = function() {
 
         cardId = window.getParameterByName('cardId');
-        if (cardId == null) {
-            cardId = 1;
-        }
 
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
 
-        // Get surgery items for this card
-        cards.getCardItems(cardId, function(data) {
-            var context = {items: data};
-            var compiledCardTemplate = hbr.compile(tabsTemplate);
-            $('#tabs-target').html(compiledCardTemplate(context));
-        });
+        var compiledCardTemplate = hbr.compile(tabsTemplate);
+        var compiledCardTemplateContext = {items: []};
 
-        // TODO: Get all data for the page header - this requires multiple requests.  Callback fun!
+        if (cardId == null) {
+            // If the request is for a new card, display a blank page.
+            $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
+        } else {
 
-        // TODO: Get surgeons associated with the card
+            // If the request is for an existing card, fetch card data
+            cards.getCardItems(cardId, function(data) {
+                compiledCardTemplateContext.items = data;
+                $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
+            });
 
-        cards.get(cardId, function(cardData) {
-
-            flowId = cardData[0].TemplateFlowID;
-
-            cards.getUsers(cardId, 1, 1, 1, function(cardUsers) {
-
-                // TODO: Remove hard-coded specialtyId
-                bundles.findBySpecialtyId(4, function(bundles) {
-                       var context = {
-                           cardData: cardData[0],
-                           cardUsers: cardUsers,
-                           bundles: bundles,
-                           opflow: OpFlow
-                       };
+            cards.get(cardId, function(cardData) {
+                flowId = cardData[0].TemplateFlowID;
+                cards.getUsers(cardId, 1, 1, 1, function(cardUsers) {
+                    // TODO: Remove hard-coded specialtyId
+                    bundles.findBySpecialtyId(4, function(bundles) {
+                        var context = {
+                            cardData: cardData[0],
+                            cardUsers: cardUsers,
+                            bundles: bundles,
+                            opflow: OpFlow
+                        };
 
                         // Fetch flow data
                         if (flowId != null && flowId != 0) {
@@ -83,12 +80,13 @@ define([
                             flowPartial.init();
                         }
 
-                       // Insert the compiled app-header-template into the DOM.
-                       $('#content-app-heading').html(compiledHeaderTemplate(context));
+                        // Insert the compiled app-header-template into the DOM.
+                        $('#content-app-heading').html(compiledHeaderTemplate(context));
 
-                   });
+                    });
+                });
             });
-        });
+        }
 
         // Event handler for Select Flow modal
         $('#tabs-target').on('click', '#select-flow-modal-link', function(e) {
