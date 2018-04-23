@@ -285,7 +285,7 @@ define([
                 $('#content-app-heading').html(compiledHeaderTemplate(context));
 
                 // load surgeon list & colored user name grid
-                loadSurgeryUsers(surgeryId);
+                loadSurgeryUsers();
 
                 // Wire up send message buttons
                 $('button.chat-panel-send').attr('data-surgery-id', surgeryId);
@@ -338,8 +338,8 @@ define([
         });
     };
 
-    var loadSurgeryUsers = function (surgeryId) {
-        surgery.getUsers(surgeryId,
+    var loadSurgeryUsers = function () {
+        surgery.getUsers(surgery.CaseID,
             function (data) {
 
                 roomSetupPartial.injectSurgeryUsers(data);

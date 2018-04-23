@@ -12,7 +12,7 @@
             OP Flow User: (Optional)
         </div>
         <div class="col col-9 col-lg-9">
-            <select id="flow-notification-user" class="form-control" default-value="{{this.Notification.MessagingUser}}">
+            <select id="flow-notification-user" class="form-control" default-value="{{this.Notification.MessagingUserID}}">
                 <option value="">[None]</option>
                 {{#each this.Users}}
                 <option value="{{this.UserID}}">{{roleName this.RoleID}} - {{this.LastName}}, {{this.FirstName}}</option>
@@ -25,7 +25,7 @@
             SMS Number: (Optional)
         </div>
         <div class="col col-9 col-lg-9">
-            <input id="flow-notification-sms" type="text" class="form-control" value="{{this.Notification.SMSNumber}}" />
+            <input id="flow-notification-sms" type="text" class="form-control" value="{{this.Notification.CellPhone}}" />
         </div>
     </div>
     <div class="row">
@@ -33,13 +33,13 @@
             Email Address: (Optional)
         </div>
         <div class="col col-9 col-lg-9">
-            <input id="flow-notification-email" type="text" class="form-control" value="{{this.Notification.SMSNumber}}" />
+            <input id="flow-notification-email" type="text" class="form-control" value="{{this.Notification.EmailAddress}}" />
         </div>
     </div>
     <div class="row">
-        {{#if this.Notification.FlowMessageID}}
-        <button id="delete-notification-button" style="float: left" class="btn btn-warning">DELETE</button>
-        {{/if}}
-        <button id="save-notification-button" style="float: right" class="btn btn-primary">SAVE</button>
+        <button id="save-notification-button" style="float: right" class="btn btn-primary"
+                data-id="{{this.Notification.FlowMessageID}}" data-type="{{this.Notification.NotificationType}}" data-step="{{this.Notification.StepID}}">
+            SAVE
+        </button>
     </div>
 </div>

@@ -118,16 +118,20 @@
                             <thead>
                             <tr>
                                 <th>
-                                    <em class="add-message-button icon-plus" data-type="begin"></em> <span class="app-data-table-header">Messages: Begin</span>
+                                    <em class="add-message-button icon-plus" data-type="1" data-step="{{this.StepID}}"></em> <span class="app-data-table-header">Messages: Begin</span>
                                 </th>
                             </tr>
                             </thead>
                             <tbody>
                             {{#each StepNotifications}}
                             {{#ifvalue this.NotificationType value=1}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.FlowMessage}}</td>
-                            </tr>
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">
+                                        {{this.FlowMessage}}
+                                        <em class="edit-message-button icon-note" data-type="1" data-id="{{this.FlowMessageID}}" data-step="{{this.StepID}}"></em>
+                                        <em class="delete-message-button icon-close" data-type="1" data-id="{{this.FlowMessageID}}"></em>
+                                    </td>
+                                </tr>
                             {{/ifvalue}}
                             {{/each}}
                             </tbody>
@@ -137,16 +141,19 @@
                         <table class="app-data-table">
                             <thead>
                             <tr>
-                                <th><em class="add-message-button icon-plus" data-type="end"></em><span class="app-data-table-header">Messages: End</span></th>
+                                <th><em class="add-message-button icon-plus" data-type="2" data-step="{{this.StepID}}"></em><span class="app-data-table-header">Messages: End</span></th>
                             </tr>
                             </thead>
                             <tbody>
                             {{#each StepNotifications}}
                             {{#ifvalue this.NotificationType value=2}}
-                            <tr>
-                                <td class="flow-notes-box flow-notes-box-black">{{this.FlowMessage}}</td>
-                                <td><em class="delete-message-button icon-close" data-type="end" data-message-id="{{this.FlowMessageID}}"></em></td>
-                            </tr>
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">
+                                        {{this.FlowMessage}}
+                                        <em class="edit-message-button icon-note" data-type="2" data-id="{{this.FlowMessageID}}" data-step="{{this.StepID}}"></em>
+                                        <em class="delete-message-button icon-close" data-type="2" data-id="{{this.FlowMessageID}}"></em>
+                                    </td>
+                                </tr>
                             {{/ifvalue}}
                             {{/each}}
                             </tbody>
