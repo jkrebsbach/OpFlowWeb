@@ -124,6 +124,9 @@ define([
 
                     $('select.flow-room-setup').val(surgery.RoomSetupID);
 
+                    // Cannot modify flow phrases through the associated surgery debrief screen
+                    $('.flow-phrase-edit').hide();
+
                     // role dropdowns
                     $.each(window.APP_ROLES_NAMES, function(index, role) {
                         $('select.debrief-flow-role-select').append($('<option>',
@@ -436,9 +439,12 @@ define([
         var selectSmartPhrase = function (smartPhrase) {
             var newVal = smartPhrase.val();
 
-            if (newVal != '') {
-                alert('Add Smart Phrase ID: ' + smartPhrase.val());
-                smartPhrase.val('').trigger('change');
+            if (newVal !== '') {
+                //smartPhrase.val('').trigger('change');
+                debrief.addSurgerySmartPhrase(surgery.SurgeryID, newVal, function (data) {
+                    // refresh surgery debrief modal with new information
+                    showSurgeryDebriefModal();
+                });
             }
         }
 
