@@ -17,7 +17,7 @@
                     <div class="col col-2 col-lg-2">
                         Flow Phrases:
                     </div>
-                    <div class="col col-2 col-lg-2">
+                    <div class="col col-2 col-lg-2 flow-phrase-edit">
                         <select class="form-control select-smart-phrase-category" data-category="flow">
                             <option value="">---</option>
                             {{#each this.PhraseCategories}}
@@ -25,7 +25,7 @@
                             {{/each}}
                         </select>
                     </div>
-                    <div class="col col-6 col-lg-6">
+                    <div class="col col-6 col-lg-6 flow-phrase-edit">
                         <select class="select-smart-phrase" data-category="flow">
                             <option value=""></option>
                             {{#each this.SmartPhrases}}
@@ -33,7 +33,7 @@
                             {{/each}}
                         </select>
                     </div>
-                    <div class="col col-2 col-lg-2" style="text-align: right;">
+                    <div class="col col-2 col-lg-2 flow-phrase-edit" style="text-align: right;">
                         <div style="float: left">
                             <span class="icon debrief-append-button" data-type="phrase">
                                 <em class="icon-plus"></em>
@@ -41,7 +41,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row flow-phrase-edit">
                     <div class="col col-12 col-lg-12">
                         Include Specialty Phrases
                         <label class="switch switch-sm">
@@ -264,7 +264,50 @@
             </div>
         </div>
         <div id="debrief-debrief" class="tab-pane fade in">
-            
+            <div class="row">
+                <div class="col col-3 col-lg-3">
+                    Debrief:
+                </div>
+            </div>
+            <div class="border-div category-phases scrollable-cell">
+
+                <div class="row">
+                    <div class="col col-4 col-lg-4">Phrase</div>
+                    <div class="col col-2 col-lg-2">Step</div>
+                    <div class="col col-2 col-lg-2">Role</div>
+                    <div class="col col-2 col-lg-2">Case Specific</div>
+                    <div class="col col-2 col-lg-2">Update Flow</div>
+                </div>
+                {{#each this.DebriefPhrases}}
+                <div class="row category-phrase row-striped" data-smart-phrase="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
+                    <div class="col col-4 col-lg-4">
+                        <div>
+                            <span class="phrase-comment">
+                                {{this.Phrase}}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox" class="smart-phrase-filter" data-category="surgery">
+                            <span></span>
+                        </label>
+                    </div>
+                    <div class="col col-2 col-lg-2">
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox" class="smart-phrase-filter" data-category="flow">
+                            <span></span>
+                        </label>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
         </div>
         </div>
     </div>
@@ -272,7 +315,7 @@
         <div>
             Last Case: Messaging
         </div>
-        <div class="border-div debrief-summary-zone">
+        <div class="border-div debrief-text-zone">
             {{#each Messaging}}
             <div>
                 <span class="fa-stack fa-1x">
@@ -297,7 +340,7 @@
                 </div>
             </div>
         </div>
-        <div class="border-div debrief-summary-zone">
+        <div class="border-div debrief-text-zone">
             {{#each this.FlowFeedback}}
             <div>
                 {{Feedback}}

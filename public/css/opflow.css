@@ -236,7 +236,7 @@ body { padding-top: 50px; }
 }
 
 .step-countdown-valid, .procedure-countdown-valid {
-    color: green;
+    color: #FFF;
 }
 
 .step-countdown-error, .procedure-countdown-error {
