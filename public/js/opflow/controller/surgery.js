@@ -154,6 +154,7 @@ define([
             var compiledHeaderTemplate = hbr.compile(cardHeaderTemplate);
             $('#card-list-app-header-target').html(compiledHeaderTemplate);
             var context = { cards: data, userSelect: true, newCardButton: false };
+            console.log(context);
             var compiledListTemplate = hbr.compile(cardListTemplate);
             $('#card-list-target').html(compiledListTemplate(context));
         });
@@ -376,8 +377,10 @@ define([
      */
     var assignCardToSurgery = function (cardId) {
         // Take no action if the same card was selected
-        if (surgery.CardID === cardId)
+        if (surgery.CardID === cardId) {
+            alert('You are already using this card.');
             return;
+        }
 
         surgery.assignCard(surgeryId, cardId, function(data) {
 
