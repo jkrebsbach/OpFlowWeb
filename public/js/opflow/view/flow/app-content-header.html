@@ -1,74 +1,95 @@
 <div class="row">
-    <div class="col col-4 col-lg-4">
-        <table class="content-app-heading-table">
-            <tbody>
-            <tr>
-                <td class="content-app-heading-table-label">Flow Name</td>
-                <td>{{FlowDescription}}</td>
-                <td class="content-app-heading-table-label">Flow Number</td>
-                <td>{{FlowID}}</td>
-                <td class="content-app-heading-table-label">Used</td>
-                <td>{{TimesUsed}}</td>
-                <td class="content-app-heading-table-label">Default</td>
-                <td>
+    <div class="col col-3 col-lg-3">
+        <div class="content-app-heading-table">
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Flow Name</div>
+                <div class="col col-9 col-lg-9">{{FlowDescription}}</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Flow Number</div>
+                <div class="col col-9 col-lg-9">{{FlowID}}</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Used</div>
+                <div class="col col-9 col-lg-9">{{TimesUsed}}</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Default</div>
+                <div class="col col-9 col-lg-9 bg-info">
                     <label class="switch switch-sm">
                         <input checked="" type="checkbox">
                         <span></span>
                     </label>
-                </td>
-            </tr>
-            <tr>
-                <td class="content-app-heading-table-label">Bundle</td>
-                <td>
+                </div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Bundle</div>
+                <div class="col col-9 col-lg-9">
                     <select>
                         {{#each bundles}}
-                            <option value=""{{this.BundleID}}">{{this.BundleDescription}}</option>
+                        <option value="{{this.BundleID}}">{{this.BundleDescription}}</option>
                         {{/each}}
                     </select>
-                </td>
-                <td class="content-app-heading-table-label">Owner</td>
-                <td>{{OwnerLastName}}</td>
-                <td class="content-app-heading-table-label">Card Number</td>
-                <td>{{CardID}}</td>
-                <td class="content-app-heading-table-label"></td>
-                </td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-    <div class="col col-2 col-lg-2">
-        <div class="pull-left">
-            <span class="add-sign"><em class="icon-plus"></em></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Owner</div>
+                <div class="col col-9 col-lg-9">{{OwnerLastName}}</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Card Number</div>
+                <div class="col col-9 col-lg-9">{{CardID}}</div>
+            </div>
         </div>
     </div>
 
-    <div class="col col-2 col-lg-2">
+    <div class="col col-1 col-lg-1">
+        <a href="#" class="btn btn-info" id="update-flow-btn">Edit</a>
+    </div>
+
+    <div class="col col-3 col-lg-3">
         <div class="pull-left">
             <span class="add-sign"><em class="icon-plus"></em></span>
         </div>
+
+        <!-- Flow Procedure List -->
         <div class="pull-left app-header-table-container">
             <table class="app-header-table">
                 <thead>
-                <tr>
-                    <th class="content-app-heading-table-label">Surgeon(s)</th>
-                    <th></th>
+                <tr class="bg-info">
+                    <th class="content-app-heading-table-label">Procedure(s)</th>
+                    <th class="content-app-heading-table-label">Status</th>
+                    <th class="content-app-heading-table-label">Card</th>
                     <th></th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr>
-                    <td>Knowles</td>
-                    <td>Primary</td>
+                    <td>Angiogram</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                    <td>B1324</td>
                     <td class="remove-sign"><em class="icon-close"></em></td>
                 </tr>
                 <tr>
-                    <td>Wood</td>
-                    <td>2</td>
+                    <td>FEMPOP</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                    <td>B1324</td>
                     <td class="remove-sign"><em class="icon-close"></em></td>
                 </tr>
                 <tr>
-                    <td>Rowe</td>
-                    <td>3</td>
+                    <td>TIBIAL</td>
+                    <td>R</td>
+                    <td>B1324</td>
                     <td class="remove-sign"><em class="icon-close"></em></td>
                 </tr>
                 </tbody>
@@ -76,7 +97,12 @@
         </div>
     </div>
 
+
     <div class="col col-3 col-lg-3">
+        <div class="pull-left">
+            <span class="add-sign"><em class="icon-plus"></em></span>
+        </div>
+
         <div class="pull-left app-header-table-container">
             <table class="app-header-table">
                 <thead>
@@ -102,10 +128,27 @@
         </div>
     </div>
 
-
-
-    <div class="col col-1 col-lg-1 text-center">
-        <span class="content-app-heading-table-label">Room Setup</span><br>
-        <a href="#"><em class="fa fa-cog cog-icon"></em></a>
+    <div class="col col-2 col-lg-2">
+        <div>
+            <button class="btn btn-success" type="button">
+                Save
+            </button>
+        </div>
+        <div style="padding-top: 10px;">
+            <button class="btn btn-primary" type="button">
+                Save For Case
+            </button>
+        </div>
+        <div style="padding-top: 10px;">
+            <button class="btn btn-info" type="button">
+                Select
+            </button>
+        </div>
+        <div style="padding-top:10px;">
+            <button class="btn btn-warning" type="button">
+                Co-Surgeon Review
+            </button>
+        </div>
     </div>
+
 </div>

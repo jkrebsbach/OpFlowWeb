@@ -230,37 +230,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
 
         <div class="col col-8 col-lg-8">
-
-            <table class="action-buttons-table">
-                <tr>
-                    <td class="app-back-button">
-                        <a href="#" id="app-back-button">
-                            <em class="fa fa-chevron-circle-left"></em>
-                        </a>
-                    </td>
-                    <td>
-                        <button class="btn btn-success" type="button">
-                            Save
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-primary" type="button">
-                            Save For Case
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-info" type="button">
-                            Select
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-warning" type="button">
-                            Co-Surgeon Review
-                        </button>
-                    </td>
-
-                </tr>
-            </table>
+            <!-- Action buttons table -->
         </div>
         <div class="col col-4 col-lg-4">
             <h3>Total Flow Time: 90 min</h3>
@@ -285,6 +255,34 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 </footer>
 </div>
 
+
+<!-- Update Flow Modal -->
+<div class="modal" id="update-flow-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Flow</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">Flow Name</label>
+                        <div class="col-lg-10">
+                            <input id="flow-name" name="name" class="form-control" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAPhJREFUOBHlU70KgzAQPlMhEvoQTg6OPoOjT+JWOnRqkUKHgqWP4OQbOPokTk6OTkVULNSLVc62oJmbIdzd95NcuGjX2/3YVI/Ts+t0WLE2ut5xsQ0O+90F6UxFjAI8qNcEGONia08e6MNONYwCS7EQAizLmtGUDEzTBNd1fxsYhjEBnHPQNG3KKTYV34F8ec/zwHEciOMYyrIE3/ehKAqIoggo9inGXKmFXwbyBkmSQJqmUNe15IRhCG3byphitm1/eUzDM4qR0TTNjEixGdAnSi3keS5vSk2UDKqqgizLqB4YzvassiKhGtZ/jDMtLOnHz7TE+yf8BaDZXA509yeBAAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%; cursor: auto;" autocomplete="off" type="text">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="save-card-btn" type="button" class="btn btn-success" data-dismiss="modal">Save</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>

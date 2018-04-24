@@ -475,6 +475,6 @@ thead.fixedHeader th {
     background-color: #efefef;
 }
 
-#update-card-btn {
+#update-card-btn, #update-flow-btn {
     margin-top: 40px;
 }
