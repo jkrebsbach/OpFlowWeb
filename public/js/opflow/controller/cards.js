@@ -49,6 +49,8 @@ define([
 
         cardId = window.getParameterByName('cardId');
 
+        var $tabsTarget = $('#tabs-target');
+
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
         var compiledHeaderTemplateContext = {
@@ -113,9 +115,12 @@ define([
         }
 
         // Event handler for Select Flow modal
-        $('#tabs-target').on('click', '#select-flow-modal-link', function(e) {
+        $tabsTarget.on('click', '#select-flow-modal-link', function(e) {
             showSelectFlowModal();
         });
+
+        // Event handler to edit card items
+        $tabsTarget.on('click', '.show-edit-item', showEditItem);
 
         // Event handler for Select Flow button
         $('#select-flow-modal').on('click', '.select-flow-button', function(e) {
@@ -126,6 +131,34 @@ define([
             e.preventDefault();
             $('#update-card-modal').modal('show');
         });
+    };
+
+    /**
+     * Allow users to edit a card item.
+     * @param e
+     */
+    var showEditItem = function(e) {
+        e.preventDefault();
+        var $this = $(this);
+        var $readRow = $this.parent().parent();
+        var $editRow = $readRow.next();
+        $readRow.addClass('hidden');
+        $editRow
+            .removeClass('hidden')
+
+            // Save Item button clicked
+            .on('click', '.item-save', function(e) {
+                e.preventDefault();
+                $editRow.addClass('hidden');
+                $readRow.removeClass('hidden');
+            })
+
+            // Discard Edits button clicked
+            .on('click', '.item-cancel', function(e) {
+                e.preventDefault();
+                $editRow.addClass('hidden');
+                $readRow.removeClass('hidden');
+            });
     };
 
     /**
