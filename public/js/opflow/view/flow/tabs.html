@@ -12,146 +12,156 @@
     
     {{#each this.steps}}
 
-<div id="step{{StepID}}" class="tab-pane fade in">
+    <div id="step{{StepID}}" class="tab-pane fade in">
 
-    <div  class="row">
-    <div class="col col-8 col-lg-8 border-right">
+        <div  class="row">
+            <div class="col col-8 col-lg-8 border-right">
         
-        {{#each RoleInstructions}}
-        <div class="row flow-content-row">
-            <div class="col col-12 col-lg-12">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th class="cpt-code app-data-table-header">{{roleName RoleID}}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-circulator">
-                            {{#each FlowInstructions}}
-                            {{this.StepInstruction}} <hr/>
+                {{#each RoleInstructions}}
+                <div class="row flow-content-row">
+                    <div class="col col-12 col-lg-12">
+                        <table class="app-data-table">
+                            <thead>
+                            <tr>
+                                <th class="cpt-code app-data-table-header">{{roleName RoleID}}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-circulator">
+                                    {{#each FlowInstructions}}
+                                    {{this.StepInstruction}} <hr/>
+                                    {{/each}}
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {{/each}}
+
+            </div>
+            <div class="col col-4 col-lg-4">
+                <!-- Right Side -->
+
+
+
+                <div class="row p-t-lg flow-content-row">
+                    <div class="col col-8 col-lg-8">
+                        <table class="app-data-table">
+                            <thead>
+                            <tr>
+                                <th class="cpt-code app-data-table-header">Feedback</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {{#each feedbacks}}
+                            {{#ifvalue this.RoleID value=11}}
+                            <tr>
+                                <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
+                            </tr>
+                            {{/ifvalue}}
                             {{/each}}
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col col-4 col-lg-4">
+                        <table class="app-data-table">
+                            <thead>
+                            <tr>
+                                <th class="app-data-table-header">Media</th>
+                            </tr>
+                            {{#each this.FlowImages}}
+                            <tr>
+                                <td>
+                                    <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail"/>
+                                </td>
+                            </tr>
+                            {{/each}}
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row flow-content-row border-bottom p-t-lg">
+                    <div class="col col-8 col-lg-8">
+                        <table class="app-data-table">
+                            <thead>
+                            <tr>
+                                <th class="cpt-code app-data-table-header">Rep</th>
+                                <th class="bg-info"><em class="icon-plus"></em> <span class="app-data-table-header">Rep Name:</span> Linda Jones</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td colspan="2">
+                                    NO DATA
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col col-4 col-lg-4">
+                        <table class="app-data-table">
+                            <thead>
+                            <tr>
+                                <th class="app-data-table-header"><em class="icon-plus bg-info"></em> Media</th>
+                            </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row p-t-lg flow-content-row">
+                    <div class="col col-6 col-lg-6">
+                        <table class="app-data-table">
+                            <thead>
+                            <tr>
+                                <th>
+                                    <em class="add-message-button icon-plus" data-type="1" data-step="{{this.StepID}}"></em> <span class="app-data-table-header">Messages: Begin</span>
+                                </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {{#each StepNotifications}}
+                            {{#ifvalue this.NotificationType value=1}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">
+                                        {{this.FlowMessage}}
+                                        <em class="edit-message-button icon-note" data-type="1" data-id="{{this.FlowMessageID}}" data-step="{{this.StepID}}"></em>
+                                        <em class="delete-message-button icon-close" data-type="1" data-id="{{this.FlowMessageID}}"></em>
+                                    </td>
+                                </tr>
+                            {{/ifvalue}}
+                            {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col col-6 col-lg-6">
+                        <table class="app-data-table">
+                            <thead>
+                            <tr>
+                                <th><em class="add-message-button icon-plus" data-type="2" data-step="{{this.StepID}}"></em><span class="app-data-table-header">Messages: End</span></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {{#each StepNotifications}}
+                            {{#ifvalue this.NotificationType value=2}}
+                                <tr>
+                                    <td class="flow-notes-box flow-notes-box-black">
+                                        {{this.FlowMessage}}
+                                        <em class="edit-message-button icon-note" data-type="2" data-id="{{this.FlowMessageID}}" data-step="{{this.StepID}}"></em>
+                                        <em class="delete-message-button icon-close" data-type="2" data-id="{{this.FlowMessageID}}"></em>
+                                    </td>
+                                </tr>
+                            {{/ifvalue}}
+                            {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
-        {{/each}}
-
-    </div>
-    <div class="col col-4 col-lg-4">
-        <!-- Right Side -->
-
-
-
-        <div class="row p-t-lg flow-content-row">
-            <div class="col col-8 col-lg-8">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th class="cpt-code app-data-table-header">Feedback</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {{#each feedbacks}}
-                    {{#ifvalue this.RoleID value=11}}
-                    <tr>
-                        <td class="flow-notes-box flow-notes-box-black">{{this.Feedback}}</td>
-                    </tr>
-                    {{/ifvalue}}
-                    {{/each}}
-                    </tbody>
-                </table>
-            </div>
-            <div class="col col-4 col-lg-4">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th class="app-data-table-header">Media</th>
-                    </tr>
-                    {{#each this.FlowImages}}
-                        <tr>
-                            <td>
-                                <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail"/>
-                            </td>
-                        </tr>
-                    {{/each}}
-                    </thead>
-                </table>
-            </div>
-        </div>
-
-        <div class="row flow-content-row border-bottom p-t-lg">
-            <div class="col col-8 col-lg-8">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th class="cpt-code app-data-table-header">Rep</th>
-                        <th class="bg-info"><em class="icon-plus"></em> <span class="app-data-table-header">Rep Name:</span> Linda Jones</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td colspan="2">
-                            NO DATA
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="col col-4 col-lg-4">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th class="app-data-table-header"><em class="icon-plus bg-info"></em> Media</th>
-                    </tr>
-                    </thead>
-                </table>
-            </div>
-        </div>
-
-        <div class="row p-t-lg flow-content-row">
-            <div class="col col-6 col-lg-6">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th><em class="icon-plus"></em> <em class="icon-close"></em> <span class="app-data-table-header">Messages: Begin</span></th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                        {{#each StepNotifications}}
-                        {{#ifvalue this.NotificationType value=1}}
-                        <tr>
-                            <td class="flow-notes-box flow-notes-box-black">{{this.FlowMessage}}</td>
-                        </tr>
-                        {{/ifvalue}}
-                        {{/each}}
-                    </tbody>
-                </table>
-            </div>
-            <div class="col col-6 col-lg-6">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th><em class="icon-plus"></em> <em class="icon-close"></em> <span class="app-data-table-header">Messages: End</span></th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                        {{#each StepNotifications}}
-                        {{#ifvalue this.NotificationType value=2}}
-                        <tr>
-                            <td class="flow-notes-box flow-notes-box-black">{{this.FlowMessage}}</td>
-                        </tr>
-                        {{/ifvalue}}
-                        {{/each}}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    </div>
     </div>
 
     {{/each}}
@@ -161,3 +171,4 @@
 
 
 </div>
+

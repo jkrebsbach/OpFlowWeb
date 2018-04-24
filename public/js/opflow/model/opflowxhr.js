@@ -8,10 +8,6 @@ define(['jquery'], function($) {
 //        window.location = '/';
     };
 
-    var ajaxParams = {
-
-    };
-
     // Public API
     return {
 

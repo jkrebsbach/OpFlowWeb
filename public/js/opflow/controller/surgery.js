@@ -7,6 +7,7 @@ define([
     'datepicker',
     'handlebars',
     'lodash',
+    'select2',
     'text!opflow/view/surgery/app-content-header.html',
     'text!opflow/view/card-list/app-content-header.html',
     'text!opflow/view/card-list/list.html',
@@ -34,6 +35,7 @@ define([
     datepicker,
     hbr,
     lodash,
+    select2,
     headerTemplate,
     cardHeaderTemplate,
     cardListTemplate,
@@ -61,6 +63,8 @@ define([
     var surgeryId = window.currentSurgeryId();
 
     var roomTabLoaded = false;
+
+
 
     /**
      * Initialize the page.
@@ -149,7 +153,8 @@ define([
         cards.findBySurgery(surgeryId, function(data) {
             var compiledHeaderTemplate = hbr.compile(cardHeaderTemplate);
             $('#card-list-app-header-target').html(compiledHeaderTemplate);
-            var context = { cards: data, userSelect: true };
+            var context = { cards: data, userSelect: true, newCardButton: false };
+            console.log(context);
             var compiledListTemplate = hbr.compile(cardListTemplate);
             $('#card-list-target').html(compiledListTemplate(context));
         });
@@ -173,7 +178,7 @@ define([
      */
     var showSelectFlowModal = function() {
         $('#select-flow-modal').modal('show');
-        flows.find(surgery.CardID, function(data) {
+        flows.findBySurgery(surgery.SurgeryID, function(data) {
             var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
             $('#flow-list-app-header-target').html(compiledHeaderTemplate);
             var context = { flows: data };
@@ -283,6 +288,8 @@ define([
                 // load surgeon list & colored user name grid
                 loadSurgeryUsers();
 
+                // Wire up send message buttons
+                $('button.chat-panel-send').attr('data-surgery-id', surgeryId);
 
                 if (surgery.BundleID == null) {
                     $('#flow-procedure-list').html('No bundle assigned to surgery');
@@ -315,7 +322,11 @@ define([
             // Fetch flow data
             flowPartial.setFlowId(surgery.FlowID);
             flowPartial.init();
-            
+
+            users.searchUsers(null, null, function (users) {
+                flowPartial.setUsers(users);
+            });
+
             $('#room-setup-description').html(surgery.RoomSetupDescription);
 
             // Fetch Room Setup Data
@@ -355,7 +366,7 @@ define([
                 // return any other messages for the primary surgeon
                 var primarySurgeon = _.first(surgeons, { RoleID: 1, OrderNbr: 1 });
 
-                communicatorPartial.init(surgeryId, primarySurgeon, null);
+                communicatorPartial.init(surgery, primarySurgeon, null);
             }
         );
     }
@@ -366,8 +377,10 @@ define([
      */
     var assignCardToSurgery = function (cardId) {
         // Take no action if the same card was selected
-        if (surgery.CardID === cardId)
+        if (surgery.CardID === cardId) {
+            alert('You are already using this card.');
             return;
+        }
 
         surgery.assignCard(surgeryId, cardId, function(data) {
 

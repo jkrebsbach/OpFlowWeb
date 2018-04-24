@@ -1,9 +1,19 @@
-{{#each this}}
-<div>
-    <span class="fa-stack fa-1x">
-        <i class="fa fa-comment-o fa-stack-2x"></i>
-        <span class="fa fa-stack-1x">{{UserName}}</span>
-    </span>
-    <span style="text-align: center">{{formatDate InsertTimestamp 'HH:mm'}} {{Message}}</span>
+<div class="chat-scroller">
+    {{#each this.Messages}}
+    <div>
+        <span class="fa-stack fa-1x">
+            <i class="fa fa-comment-o fa-stack-2x"></i>
+            <span class="fa fa-stack-1x">{{UserName}}</span>
+        </span>
+        <span style="text-align: center">{{formatDate InsertTimestamp 'HH:mm'}} {{Message}}</span>
+    </div>
+    {{/each}}
 </div>
-{{/each}}
+<div class="input-group">
+    <input class="form-control" type="text" placeholder="Send Message...">
+    <span class="input-group-btn">
+        <button id="sendMessageButton" class="chat-panel-send btn btn-default" type="button"
+                data-surgery-id="{{this.Group.SurgeryID}}"
+                data-communication-user-id="{{this.Group.CommunicationUserID}}">SEND</button>
+    </span>
+</div>

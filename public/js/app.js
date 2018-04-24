@@ -1881,13 +1881,11 @@
 
     window.currentSurgeryId = function() {
         var surgeryId = getParameterByName('surgeryId');
-
         if (surgeryId != null) {
             $.localStorage.set('surgeryId', surgeryId);
         } else {
             surgeryId = $.localStorage.get('surgeryId');
         }
-
         // Error condition
         if (surgeryId == null)
             surgeryId = 1;

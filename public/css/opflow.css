@@ -138,9 +138,9 @@ body { padding-top: 50px; }
 }
 
 .action-buttons-table {
-    width: 50%;
-    text-align:center;
-    margin-bottom: 40px;
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
 }
 
 .action-buttons-table button {
@@ -229,11 +229,6 @@ body { padding-top: 50px; }
     padding-top: 20px;
 }
 
-.dashboard-footer .action-buttons-table {
-    width: 100%;
-    margin: 20px;
-}
-
 .step-countdown, .procedure-countdown {
     text-align: center;
     font-size: 14pt;
@@ -241,7 +236,7 @@ body { padding-top: 50px; }
 }
 
 .step-countdown-valid, .procedure-countdown-valid {
-    color: green;
+    color: #FFF;
 }
 
 .step-countdown-error, .procedure-countdown-error {
@@ -361,14 +356,19 @@ body { padding-top: 50px; }
 }
 
 .surgery-user-container {
-    width: 200px;
+    width: 90%;
+    padding-left: 10px;
 }
 
 .surgery-user-element {
     margin: 5px;
     padding: 5px;
-    height: 30px;
-    text-align: center
+    text-align: center;
+    width: 40%;
+    float: left;
+    border-width: 3px;
+    border-style: solid;
+    border-color: black; /* To be overridden at the element level */
 }
 
 thead.fixedHeader tr {
@@ -464,4 +464,17 @@ thead.fixedHeader th {
 
 .dashboard-instructions {
     min-height: 300px;
+}
+
+.icon-plus, .icon-close {
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.row-striped:nth-of-type(odd) {
+    background-color: #efefef;
+}
+
+#update-card-btn, #update-flow-btn {
+    margin-top: 40px;
 }

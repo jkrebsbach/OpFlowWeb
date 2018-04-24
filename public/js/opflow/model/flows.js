@@ -36,6 +36,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Passes an array of Flow objects valid for the specified surgery to the success callback function.
+         * The API returns the currently selected flow for the surgery first, followed by the others.
+         * @param successCallback
+         */
+        findBySurgery: function (surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/flows',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Passes the Flow object having the specified id to the success callback.
          * @param flowId
          * @param cardId
@@ -90,8 +105,95 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param cardObject
          * @param function successCallback
          */
-        save: function(cardObject, successCallback) {
+        createNotification: function (flowId, stepId, notificationType,
+            messageText, messageUser, messageSms, messageEmail, successCallback) {
+            opflowXhr.post(
+                '/api/flow/notification?' +
+                $.param(
+                    {
+                        flowId: flowId
+                    }
+                ),
+                {
+                    StepID: stepId,
+                    NotificationType: notificationType,
+                    Message: messageText,
+                    SmsNumber: messageSms,
+                    EmailAddress: messageEmail,
+                    MessagingUserID: messageUser
+                },
+                successCallback
+            );
+        },
 
+        /**
+         * Saves the provided Flow object.  If id is provided, updates; otherwise creates new.
+         * @param cardObject
+         * @param function successCallback
+         */
+        editNotification: function (flowNotificationId,
+            messageText, messageUser, messageSms, messageEmail, successCallback) {
+            opflowXhr.put(
+                '/api/flow/notification?' +
+                $.param(
+                    {
+                        flowNotificationId: flowNotificationId
+                    }
+                ),
+                {
+                    Message: messageText,
+                    SmsNumber: messageSms,
+                    EmailAddress: messageEmail,
+                    MessagingUserID: messageUser
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Saves the provided Flow object.  If id is provided, updates; otherwise creates new.
+         * @param cardObject
+         * @param function successCallback
+         */
+        deleteNotification: function (flowNotificationId, successCallback) {
+            opflowXhr.delete(
+                '/api/flow/notification?' +
+                $.param(
+                    {
+                        flowNotificationId: flowNotificationId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Creates a new flow object.
+         * @param flowObject
+         * @param function successCallback
+         */
+        save: function(flowObject, successCallback) {
+            opflowXhr.post(
+                '/api/Flow',
+                flowObject,
+                successCallback
+            );
+        },
+
+        /**
+         * Updates an existing card.  Include cardID as a property of the cardObject.
+         * @param flowId
+         * @param flowObject
+         * @param successCallback
+         */
+        update: function(flowId, flowObject, successCallback) {
+            opflowXhr.put(
+                '/api/Flow/' + flowId,
+                flowObject,
+                successCallback
+            );
         },
 
         /**

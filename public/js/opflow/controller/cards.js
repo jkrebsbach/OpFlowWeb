@@ -29,7 +29,9 @@ define([
      * Set the default cardId.
      * @type {Number}
      */
-    var cardId = 1;
+    var cardId = null;
+
+    var loadedCard = {};
 
     /**
      * Default flow id
@@ -43,39 +45,61 @@ define([
      */
     var init = function() {
 
+        initializeUpdateCardModal();
+
         cardId = window.getParameterByName('cardId');
-        if (cardId == null) {
-            cardId = 1;
-        }
+
+        var $tabsTarget = $('#tabs-target');
 
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
+        var compiledHeaderTemplateContext = {
+            cardData: {},
+            cardUsers: [],
+            bundles: [],
+            opflow: OpFlow
+        };
+        var compiledCardTemplate = hbr.compile(tabsTemplate);
+        var compiledCardTemplateContext = {items: []};
 
-        // Get surgery items for this card
-        cards.getCardItems(cardId, function(data) {
-            var context = {items: data};
-            var compiledCardTemplate = hbr.compile(tabsTemplate);
-            $('#tabs-target').html(compiledCardTemplate(context));
-        });
+        if (cardId == null) {
+            // If the request is for a new card, display a blank page.
+            $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
 
-        // TODO: Get all data for the page header - this requires multiple requests.  Callback fun!
+            // Get a list of bundles outside of the context of a particular card.
+            bundles.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(bundles) {
+                compiledHeaderTemplateContext.bundles = bundles;
+                // Insert the compiled app-header-template into the DOM.
+                $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
 
-        // TODO: Get surgeons associated with the card
+                populateUpdateModalBundlesDropdown(bundles);
 
-        cards.get(cardId, function(cardData) {
+                // Display the modal allowing users to enter new card data.
+                $('#update-card-modal').modal('show');
+            });
+        } else {
 
-            flowId = cardData[0].TemplateFlowID;
+            // If the request is for an existing card, fetch card data
+            cards.getCardItems(cardId, function(data) {
+                compiledCardTemplateContext.items = data;
+                $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
+            });
 
-            cards.getUsers(cardId, 1, 1, 1, function(cardUsers) {
+            cards.get(cardId, function(cardData) {
 
-                // TODO: Remove hard-coded specialtyId
-                bundles.findBySpecialtyId(4, function(bundles) {
-                       var context = {
-                           cardData: cardData[0],
-                           cardUsers: cardUsers,
-                           bundles: bundles,
-                           opflow: OpFlow
-                       };
+                loadedCard = cardData[0];
+
+                flowId = cardData[0].TemplateFlowID;
+                cards.getUsers(cardId, 1, 1, 1, function(cardUsers) {
+                    bundles.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(bundles) {
+                        compiledHeaderTemplateContext = {
+                            cardData: cardData[0],
+                            cardUsers: cardUsers,
+                            bundles: bundles,
+                            opflow: OpFlow
+                        };
+
+                        populateUpdateModalBundlesDropdown(bundles);
 
                         // Fetch flow data
                         if (flowId != null && flowId != 0) {
@@ -83,22 +107,58 @@ define([
                             flowPartial.init();
                         }
 
-                       // Insert the compiled app-header-template into the DOM.
-                       $('#content-app-heading').html(compiledHeaderTemplate(context));
-
-                   });
+                        // Insert the compiled app-header-template into the DOM.
+                        $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
+                    });
+                });
             });
-        });
+        }
 
         // Event handler for Select Flow modal
-        $('#tabs-target').on('click', '#select-flow-modal-link', function(e) {
+        $tabsTarget.on('click', '#select-flow-modal-link', function(e) {
             showSelectFlowModal();
         });
+
+        // Event handler to edit card items
+        $tabsTarget.on('click', '.show-edit-item', showEditItem);
 
         // Event handler for Select Flow button
         $('#select-flow-modal').on('click', '.select-flow-button', function(e) {
             assignFlowToCard($(this).data('flow-id'));
         });
+
+        $('#content-app-heading').on('click', '#update-card-btn', function(e) {
+            e.preventDefault();
+            $('#update-card-modal').modal('show');
+        });
+    };
+
+    /**
+     * Allow users to edit a card item.
+     * @param e
+     */
+    var showEditItem = function(e) {
+        e.preventDefault();
+        var $this = $(this);
+        var $readRow = $this.parent().parent();
+        var $editRow = $readRow.next();
+        $readRow.addClass('hidden');
+        $editRow
+            .removeClass('hidden')
+
+            // Save Item button clicked
+            .on('click', '.item-save', function(e) {
+                e.preventDefault();
+                $editRow.addClass('hidden');
+                $readRow.removeClass('hidden');
+            })
+
+            // Discard Edits button clicked
+            .on('click', '.item-cancel', function(e) {
+                e.preventDefault();
+                $editRow.addClass('hidden');
+                $readRow.removeClass('hidden');
+            });
     };
 
     /**
@@ -125,8 +185,90 @@ define([
         });
     };
 
-    // Initialize the page.
-    init();
+    /**
+     * Register event listeners for the Update Card modal.
+     */
+    var initializeUpdateCardModal = function() {
+
+        var $cardName = $('#card-name');
+        var $bundle = $('#bundle');
+        var $default = $('#default');
+
+        /**
+         * Enable the additional fields only after the user has entered values for cardName and bundle.
+         */
+        var toggleDisabledFields = function() {
+            var additionalFields = [$default];
+            if ($cardName.val() == '' && $bundle.val() == 0) {
+                $.each(additionalFields, function() { this.prop('disabled', true); });
+            } else {
+                $.each(additionalFields, function() { this.prop('disabled', false); });
+            }
+        };
+
+        // Persist changes to the database
+        $('#save-card-btn').on('click', function() {
+
+            var cardObject = {
+                Description: $cardName.val(),
+                BundleID: $bundle.val(),
+                DefaultFlag: $default.is(':checked') ? 1 : 0,
+                OwnerUserID: OpFlow.AuthorizedUser.UserID
+            };
+
+            /**
+             * Reloads the page for the specified cardId.
+             * @param newCardId
+             */
+            var reloadPage = function(newCardId) {
+                window.setTimeout(function() {
+                    window.location = '/card.html?cardId=' + newCardId;
+                }, 200);
+            };
+
+            if (cardId != null) {
+                cardObject.CardId = cardId;
+                cards.update(cardId, cardObject, reloadPage);
+            } else {
+                cards.save(cardObject, reloadPage);
+            }
+        });
+
+        toggleDisabledFields();
+        $cardName.on('change', toggleDisabledFields);
+        $bundle.on('change', toggleDisabledFields);
+    };
+
+    /**
+     * Populate the Bundles dropdown on the Update Card modal with previously-fetched bundles data.
+     * @param bundles
+     */
+    var populateUpdateModalBundlesDropdown = function(bundles) {
+        var $bundle = $('#bundle');
+        $.each(bundles, function() {
+             $bundle.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
+        });
+
+        // If a card is loaded, pre-select that card.
+        if (
+            typeof(loadedCard.CardDescription) != 'undefined'   &&
+            typeof(loadedCard.BundleID) != 'undefined' &&
+            typeof(loadedCard.SpecialtyDefaultFlag != 'undefined')
+        ) {
+            $('#card-name').val(loadedCard.CardDescription);
+            $('#bundle').val(loadedCard.BundleID);
+            if (loadedCard.SpecialtyDefaultFlag) {
+                $('#default').prop('checked', true);
+            } else {
+                $('#default').prop('checked', false);
+            }
+        }
+
+    };
+
+    // Initialize the page.  Wait until after the global.js scripts have all ran, because those scripts are
+    // what populate the OpFlow.AuthorizedUser global.
+    window.setTimeout(init, 2000);
 
     // Public API
     return {};

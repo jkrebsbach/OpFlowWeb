@@ -1,53 +1,81 @@
-<div class="row" style="padding:10px;">
-    <div class="col col-4 col-lg-4">
-        <table class="content-app-heading-table">
-            <tbody>
-                <tr>
-                    <td class="content-app-heading-table-label">Patient Name</td>
-                    <td>{{patient.FirstName}} {{patient.LastName}}</td>
-                    <td class="content-app-heading-table-label">Flow Step</td>
-                    <td>Close</td>
-                    <td class="content-app-heading-table-label">Location</td>
-                    <td>REX</td>
-                </tr>
-            <tr>
-                <td class="content-app-heading-table-label">Age / Sex</td>
-                <td>{{patient.Age}} {{patient.Gender}}</td>
-                <td class="content-app-heading-table-label" style="border-width: 1px 0 0 1px; border-style: solid; border-color: black;">Time</td>
-                <td style="border-width: 1px 0 0 0; border-style: solid; border-color: black;">{{formatDate surgery.ScheduleDateTime 'HH:mm'}}</td>
-                <td class="content-app-heading-table-label" style="border-width: 1px 0 0 0; border-style: solid; border-color: black;">Room</td>
-                <td style="border-width: 1px 1px 0 0; border-style: solid; border-color: black;">{{surgery.RoomDescription}}</td>
-            </tr>
-            <tr>
-                <td colspan="2"></td>
-                <td colspan="4" align="center" style="border-width: 0 1px 1px 1px; border-style: solid;">
-                    <button class="modal-edit-surgery btn btn-success">Edit</button>    
-                </td>
-            </tr>
-            </tbody>
-        </table>
+<div class="row">
+    <div id="flow-header-overview" class="col col-4 col-lg-4">
+        <div class="content-app-heading-table">
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Patient</div>
+                <div class="col col-9 col-lg-9">{{patient.LastName}}, {{patient.FirstName}}</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">DOB</div>
+                <div class="col col-9 col-lg-9">{{formatDate patient.BirthDate 'M-D-YYYY'}} ({{patient.PatientAge}} {{patient.Gender}})</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">MRN</div>
+                <div class="col col-9 col-lg-9">{{patient.PatientAcctNbr}}</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Surg Start</div>
+                <div class="col col-9 col-lg-9">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Duration</div>
+                <div class="col col-9 col-lg-9">{{this.Header.TotalMinutes}}</div>
+            </div>
+            <div class="row">
+                <div class="col col-12 col-lg-12">
+                    <table class="content-app-heading-table">
+                        <tbody>
+                        <tr>
+                            <td class="content-app-heading-table-label">Flow Step</td>
+                            <td class="bg-info">Close</td>
+                            <td class="content-app-heading-table-label">Location</td>
+                            <td class="bg-info">REX</td>
+                        </tr>
+                        <tr>
+                            <td class="content-app-heading-table-label" style="border-width: 1px 0 0 1px; border-style: solid; border-color: black;">Time</td>
+                            <td style="border-width: 1px 0 0 0; border-style: solid; border-color: black;">{{formatDate surgery.ScheduleDateTime 'HH:mm'}}</td>
+                            <td class="content-app-heading-table-label" style="border-width: 1px 0 0 0; border-style: solid; border-color: black;">Room</td>
+                            <td style="border-width: 1px 1px 0 0; border-style: solid; border-color: black;">{{surgery.RoomDescription}}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" align="center" style="border-width: 0 1px 1px 1px; border-style: solid;">
+                                <button class="modal-edit-surgery btn btn-success">Edit</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
     <div class="col col-3 col-lg-3">
-        <div id="surgery-user-grid">
-            
+        <div class="dashboard-header-table-container">
+            <div id="flow-procedure-list"></div>
+        </div>
+    </div>
+    <div class="col col-3 col-lg-3">
+        <div class="dashboard-header-table-container">
+            <div id="flow-surgeon-list"></div>
+        </div>
+        <div id="surgery-user-grid" style="margin-top:30px;">
+        </div>
+    </div>
+
+    <div class="col col-2 col-lg-2">
+        <div>
+            <a class="btn btn-success" href="/schedule.html">Schedule</a>
         </div>
         <div style="padding-top: 10px;">
+            <a class="btn btn-success" href="/search.html">Team Assignment</a>
+        </div>
+        <div style="padding-top: 10px;">
+            <a class="btn btn-info" href="/dashboard.html">Dashboard</a>
+        </div>
+        <div style="padding-top:10px;">
             <button id="surgery-debrief-modal-link" class="btn btn-warning" type="button">
                 Debrief
             </button>
         </div>
     </div>
-    <div class="col col-2 col-lg-2">
-        <div class="pull-left app-header-table-container">
-            <div id="flow-procedure-list"></div>
-        </div>
-    </div>
-
-    <div class="col col-2 col-lg-2">
-        <div class="pull-left app-header-table-container">
-            <div id="flow-surgeon-list">
-
-            </div>
-        </div>
-    </div>
 </div>
+

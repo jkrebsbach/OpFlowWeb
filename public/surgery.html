@@ -29,6 +29,9 @@
     <!-- =============== PAGE VENDOR STYLES ===============-->
     <!-- WEATHER ICONS-->
     <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- SELECT2-->
+    <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
+    <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
     <!-- DATEPICKER -->
     <link rel="stylesheet" href="vendor/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css">
     <!-- =============== BOOTSTRAP STYLES ===============-->
@@ -133,15 +136,16 @@
                                     <li><a class="dropdown-item" href="/search.html">Search Case</a></li>
                                     <li><a class="dropdown-item" href="/cards.html">Card List</a></li>
                                     <li><a class="dropdown-item" href="/communicator.html">Communicator</a></li>
-                                    <li class="dropdown-submenu"><a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
                                         <ul class="dropdown-menu">
                                             <li><a class="dropdown-item" href="/administration.html">Administration</a></li>
-                                            <li><a class="dropdown-item" href="#">User Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Item Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Tray Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Room Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Specialty Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Reports</a></li>
+                                            <li><a class="dropdown-item" href="/useradmin.html">User Admin</a></li>
+                                            <li><a class="dropdown-item" href="/item-admin.html">Item Admin</a></li>
+                                            <li><a class="dropdown-item" href="/tray-admin.html">Tray Admin</a></li>
+                                            <li><a class="dropdown-item" href="/room-admin.html">Room Admin</a></li>
+                                            <li><a class="dropdown-item" href="/specialty-admin.html">Specialty Admin</a></li>
+                                            <li><a class="dropdown-item" href="/analytics.html">Reports</a></li>
                                         </ul>
                                     </li>
                                 </ul>
@@ -221,7 +225,7 @@
                                         <div class="input-group">
                                             <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
                                             <div class="input-group-btn">
-                                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                                                <button class="chat-panel-send btn btn-success" type="button" tabindex="-1">Send</button>
                                             </div>
                                         </div>
                                     </div>
@@ -246,7 +250,7 @@
                                         <div class="input-group">
                                             <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
                                             <div class="input-group-btn">
-                                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                                                <button class="chat-panel-send btn btn-success" type="button" tabindex="-1">Send</button>
                                             </div>
                                         </div>
                                     </div>
@@ -280,7 +284,7 @@
                                         <div class="input-group">
                                             <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
                                             <div class="input-group-btn">
-                                                <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                                                <button class="chat-panel-send btn btn-success" type="button" tabindex="-1">Send</button>
                                             </div>
                                         </div>
                                     </div>
@@ -305,15 +309,7 @@
                                                     <h5>Surgery Communication</h5>
                                                 </div>
                                                 <div>
-                                                    <div class="chat-panel">
-                                                        <div id="surgery-chat-panel" class="chat-scroller">
-                                                        </div>
-                                                        <div class="input-group">
-                                                            <input id="surgery-chat-text" class="form-control" type="text" placeholder="Send Message...">
-                                                            <span class="input-group-btn">
-                                                                <button id="surgery-chat-send" class="dashboard-chat-panel-send btn btn-default" data-chat-section="surgery" type="button">SEND</button>
-                                                            </span>
-                                                        </div>
+                                                    <div id="surgery-chat-panel" class="chat-panel">
                                                     </div>
                                                 </div>
                                             </div>
@@ -334,14 +330,14 @@
                                             <div class="app-header-table-container">
                                                 <table class="app-header-table">
                                                     <thead>
-                                                    <tr>
-                                                        <th class="content-app-footer-table-label">Start Notifications</th>
-                                                    </tr>
+                                                        <tr>
+                                                            <th class="content-app-footer-table-label">Start Notifications</th>
+                                                        </tr>
                                                     </thead>
                                                     <tbody>
-                                                    <tr>
-                                                        <td class="start-notification-content"></td>
-                                                    </tr>
+                                                        <tr>
+                                                            <td class="start-notification-content"></td>
+                                                        </tr>
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -350,14 +346,14 @@
                                             <div class="app-header-table-container">
                                                 <table class="app-header-table">
                                                     <thead>
-                                                    <tr>
-                                                        <th class="content-app-footer-table-label">End Notifications</th>
-                                                    </tr>
+                                                        <tr>
+                                                            <th class="content-app-footer-table-label">End Notifications</th>
+                                                        </tr>
                                                     </thead>
                                                     <tbody>
-                                                    <tr>
-                                                        <td class="end-notification-content"></td>
-                                                    </tr>
+                                                        <tr>
+                                                            <td class="end-notification-content"></td>
+                                                        </tr>
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -397,35 +393,7 @@
 
                         <div class="col col-8 col-lg-8">
 
-                            <table class="action-buttons-table">
-                                <tr>
-                                    <td class="app-back-button">
-                                        <a href="#" id="app-back-button">
-                                            <em class="fa fa-chevron-circle-left"></em>
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-success" href="schedule.html">
-                                            Schedule
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-info" href="dashboard.html">
-                                            Dashboard
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-primary" href="home.html">
-                                            Home
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-info" type="search.html">
-                                            Search
-                                        </a>
-                                    </td>
-                                </tr>
-                            </table>
+
 
 
                         </div>
@@ -450,10 +418,6 @@
 
 
     </div>
-
-
-
-
 
     <!-- Select Card Modal -->
     <div class="modal" id="select-card-modal" role="dialog" aria-hidden="true">
@@ -480,6 +444,27 @@
         </div>
     </div>
 
+    <!-- Edit Flow Message Modal -->
+    <div class="modal" id="edit-notification-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Flow Message</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-12 col-lg-12" id="edit-flow-message-target"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Select Room Setup Modal -->
     <div class="modal" id="select-room-setup-modal" role="dialog" aria-hidden="true">
@@ -658,7 +643,7 @@
                 <div class="input-group">
                     <input class="form-control input-lg" placeholder="Send text to surgery team" type="text">
                     <div class="input-group-btn">
-                        <button class="btn btn-success" type="button" tabindex="-1">Send</button>
+                        <button class="chat-panel-send btn btn-success" type="button" tabindex="-1">Send</button>
                     </div>
                 </div>
             </div>
@@ -755,10 +740,10 @@
         </div>
     </script>
 
-    
+
     <!-- Debrief Modal -->
     <div id="debrief-modal-container">
-    
+
     </div>
 
 

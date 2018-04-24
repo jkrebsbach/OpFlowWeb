@@ -145,12 +145,30 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Saves the provided card object.  If id is provided, updates; otherwise creates new.
+         * Creates a new card object.
          * @param cardObject
          * @param function successCallback
          */
         save: function(cardObject, successCallback) {
+            opflowXhr.post(
+                '/api/Card',
+                cardObject,
+                successCallback
+            );
+        },
 
+        /**
+         * Updates an existing card.  Include cardID as a property of the cardObject.
+         * @param cardId
+         * @param cardObject
+         * @param successCallback
+         */
+        update: function(cardId, cardObject, successCallback) {
+            opflowXhr.put(
+                '/api/Card/' + cardId,
+                cardObject,
+                successCallback
+            );
         },
 
         /**

@@ -173,24 +173,22 @@ define(['jquery',
         $('#listOfSurgeryConversations').html(groupTemplate(surgeryChats));
         $('#listOfPrivateConversations').html(groupTemplate(privateChats));
 
-        $.each(data, function (i, item) {
-            arrayOfLatestInsertTimestamps[i] = item.LatestInsertTimestamp;
-            if(item.SurgeryID != null){
-                arrayOfCommunicationIDs[i] = item.SurgeryID;
+        $.each(data, function (i, communicationGroup) {
+            arrayOfLatestInsertTimestamps[i] = communicationGroup.LatestInsertTimestamp;
+            if (communicationGroup.SurgeryID != null){
+                arrayOfCommunicationIDs[i] = communicationGroup.SurgeryID;
                 //Get the name of the room, don't even lookup unless it's a Surgery Conversation
-                communicator.findSurgeryMessages(item.SurgeryID, function (data) {
-                    var chatPanel = $('.panelly[data-surgery-id="' + item.SurgeryID + '"]');
+                communicator.findSurgeryMessages(communicationGroup.SurgeryID, function (messages) {
+                    var chatPanel = $('.panelly[data-surgery-id="' + communicationGroup.SurgeryID + '"]');
 
-                    chatPanel.html(chatTemplate(data));
-                    chatPanel.append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
+                    chatPanel.html(chatTemplate({ Group: communicationGroup , Messages: messages}));
                 });
             }else{
-                arrayOfCommunicationIDs[i] = item.CommunicationUserID;
-                communicator.findPersonalMessages(currentUser, item.CommunicationUserID, function (data) {
-                    var chatPanel = $('.panelly[data-communication-user-id="' + item.CommunicationUserID + '"]');
+                arrayOfCommunicationIDs[i] = communicationGroup.CommunicationUserID;
+                communicator.findPersonalMessages(currentUser, communicationGroup.CommunicationUserID, function (messages) {
+                    var chatPanel = $('.panelly[data-communication-user-id="' + communicationGroup.CommunicationUserID + '"]');
 
-                    chatPanel.html(chatTemplate(data));
-                    chatPanel.append($('<div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div>'));
+                    chatPanel.html(chatTemplate({ Group: communicationGroup, Messages: messages}));
                 });
             }
         });

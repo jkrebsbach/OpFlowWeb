@@ -8,10 +8,13 @@ define([
     'opflow/model/procedures',
     'handlebars',
     'text!opflow/view/flow/app-content-header.html',
-    'text!opflow/view/flow/tabs.html'
-], function($, flows, bundles, procedures, hbr, headerTemplate, tabsTemplate) {
+    'text!opflow/view/flow/tabs.html',
+    'text!opflow/view/flow/flow-notification-template.html'
+], function($, flows, bundles, procedures, hbr, headerTemplate, tabsTemplate, flowNotificationTemplate) {
 
     var flowId = null;
+    var users = null;
+
     var Flow = null;
     var Steps = null;
     var Contents = null;
@@ -25,12 +28,35 @@ define([
      */
     var init = function(successCallback) {
 
-        if (flowId == null) {
-            $('#flow-description').html('No flow assigned to surgery');
-            return;
-        }
+        // Event handler for add notification to flow step modal dialog button
+        $('#flow-target').on('click', '.add-message-button', function (e) {
+            showCreateNotificationModal($(this));
+        });
 
-        flows.getDetails(flowId, function(data) {
+        // Event handler for delete notification to flow step modal dialog button
+        $('#flow-target').on('click', '.edit-message-button', function (e) {
+            showEditNotificationModal($(this));
+        });
+
+        // Event handler for delete notification to flow step modal dialog button
+        $('#flow-target').on('click', '.delete-message-button', function (e) {
+            showDeleteNotificationModal($(this));
+        });
+
+        // Event handler for add notification to flow step modal dialog button
+        $('#edit-notification-modal').on('click', '#save-notification-button', function (e) {
+            saveNotification($(this));
+        });
+
+        if (flowId == null) {
+            successCallback();
+        } else {
+            refreshPage(successCallback);
+        }
+    };
+
+    var refreshPage = function(successCallback) {
+        flows.getDetails(flowId, function (data) {
             var flowTemplate = hbr.compile(tabsTemplate);
 
             var context = {
@@ -41,7 +67,7 @@ define([
                 feedbacks: data.Feedback
             };
 
-            $.each(data.Steps, function(index, step) {
+            $.each(data.Steps, function (index, step) {
                 $.each(step.FlowImages, function (index, flowImage) {
                     flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
                         flowId + '&flowImageId=' + flowImage.FlowImageID;
@@ -69,6 +95,96 @@ define([
         });
     };
 
+    var renderEditFlowNotificationModal = function (flowNotification) {
+        var editTemplate = hbr.compile(flowNotificationTemplate);
+
+        $('#edit-flow-message-target').html(editTemplate({
+            Notification: flowNotification,
+            Users: users
+        }));
+
+        if (flowNotification.MessagingUserID != null) {
+            // select messaging user ID if appropriate
+            $('#flow-notification-user').val(flowNotification.MessagingUserID);
+        }
+    };
+
+    /**
+     * Displays the Add Notification modal
+     */
+    var showCreateNotificationModal = function (button) {
+        $('#edit-notification-modal').modal('show');
+
+        var notificationType = button.data('type');
+        var stepId = button.data('step');
+
+        renderEditFlowNotificationModal({
+            NotificationType: notificationType,
+            StepID: stepId
+        });
+    };
+
+    /**
+     * Displays the Edit Notification modal
+     */
+    var showEditNotificationModal = function (button) {
+        $('#edit-notification-modal').modal('show');
+
+        var notificationId = button.data('id');
+        var notification = _.find(Notifications, { FlowMessageID: notificationId });
+
+        renderEditFlowNotificationModal(notification);
+    };
+
+    /**
+     * Displays the Add Notification modal
+     */
+    var saveNotification = function (button) {
+        var messageText = $('#flow-notification-message').val();
+        var messageUser = $('#flow-notification-user').val();
+        var messageSms = $('#flow-notification-sms').val();
+        var messageEmail = $('#flow-notification-email').val();
+
+        var notificationId = button.data('id');
+
+        if (notificationId == '') {
+            var notificationType = button.data('type');
+            var stepId = button.data('step');
+
+            flows.createNotification(flowId, notificationType, stepId,
+                messageText,messageUser, messageSms,messageEmail,
+                function() {
+                    $('#edit-notification-modal').modal('hide');
+                    refreshPage();
+                });
+        } else {
+            flows.editNotification(notificationId,
+                messageText,messageUser,messageSms,messageEmail,
+                function() {
+                    $('#edit-notification-modal').modal('hide');
+                    refreshPage();
+                });
+        }
+
+    };
+
+    /**
+     * Displays the Delete Notification modal
+     */
+    var showDeleteNotificationModal = function (button) {
+        var deleteNotification = confirm('Delete message?');
+
+        var flowNotificationId = button.data('id');
+
+        if (deleteNotification) {
+            flows.deleteNotification(flowNotificationId,
+                function () {
+                    $('#edit-notification-modal').modal('hide');
+                    refreshPage();
+                });
+        }
+    };
+
     // Public API
     return {
         init: init,
@@ -79,6 +195,15 @@ define([
          */
         setFlowId: function(actualFlowId) {
             flowId = actualFlowId;
+        },
+
+        /**
+         * List of users for various dropdowns
+         * @param {} actualUsers 
+         * @returns {} 
+         */
+        setUsers: function (actualUsers) {
+            users = actualUsers;
         },
 
         getFlow: function() {

@@ -139,12 +139,12 @@
                                     <li class="dropdown-submenu"><a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
                                         <ul class="dropdown-menu">
                                             <li><a class="dropdown-item" href="/administration.html">Administration</a></li>
-                                            <li><a class="dropdown-item" href="#">User Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Item Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Tray Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Room Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Specialty Admin</a></li>
-                                            <li><a class="dropdown-item" href="#">Reports</a></li>
+                                            <li><a class="dropdown-item" href="/useradmin.html">User Admin</a></li>
+                                            <li><a class="dropdown-item" href="/item-admin.html">Item Admin</a></li>
+                                            <li><a class="dropdown-item" href="/tray-admin.html">Tray Admin</a></li>
+                                            <li><a class="dropdown-item" href="/room-admin.html">Room Admin</a></li>
+                                            <li><a class="dropdown-item" href="/specialty-admin.html">Specialty Admin</a></li>
+                                            <li><a class="dropdown-item" href="/analytics.html">Reports</a></li>
                                         </ul>
                                     </li>
                                 </ul>
@@ -212,22 +212,17 @@
                             <div id="main" class="tab-pane fade in active">
                                 <!-- START MAIN TAB -->
                                 <div class="row">
-                                    <div class="col col-12 col-lg-12">
+                                    <div class="col col-6 col-lg-6" style="border-right: 2px solid black;">
                                         <h2 style="padding-top:0;margin-top:0;">Instructions</h2>
 
-                                        <div class="flow-step-instructions small-table dashboard-instructions"></div>
-                                        <div class="row border-bottom">
-                                            &nbsp;
-                                        </div>
+                                        <div class="flow-step-instructions large-table dashboard-instructions"></div>
 
-                                        <div class="row">
-                                            <div class="col col-12 col-lg-12">
-                                                <h2>Media</h2>
-                                                <div class="media-images bounding-cell">
-                                                </div>
-                                            </div>
+                                    </div>
+                                    <div class="col col-6 col-lg-6" >
+                                        <h2>Media</h2>
+                                        <div class="media-images bounding-cell">
                                         </div>
-
+                                        
                                     </div>
                                 </div>
 
@@ -291,15 +286,7 @@
                                     <h5>Surgery Communication</h5>
                                 </div>
                                 <div>
-                                    <div class="chat-panel">
-                                        <div id="surgery-chat-panel" class="chat-scroller">
-                                        </div>
-                                        <div class="input-group">
-                                            <input id="surgery-chat-text" class="form-control" type="text" placeholder="Send Message...">
-                                            <span class="input-group-btn">
-                                                <button id="surgery-chat-send" class="dashboard-chat-panel-send btn btn-default" data-chat-section="surgery" type="button">SEND</button>
-                                            </span>
-                                        </div>
+                                    <div id="surgery-chat-panel" class="chat-panel">
                                     </div>
                                 </div>
                             </div>
@@ -369,49 +356,15 @@
 
                     <div class="row dashboard-footer">
                         <div class="col col-1 col-lg-1">
-                            <table class="action-buttons-table">
-                                <tr>
-                                    <td class="app-back-button">
-                                        <a href="#" id="app-back-button">
-                                            <em class="fa fa-chevron-circle-left"></em>
-                                        </a>
-                                    </td>
-                                </tr>
-                            </table>
+                            <div class="app-back-button">
+                                <a href="#" id="app-back-button">
+                                    <em class="fa fa-chevron-circle-left"></em>
+                                </a>
+                            </div>
                         </div>
 
                         <div class="col col-11 col-lg-11">
-                            <table class="action-buttons-table">
-                                <tr>
-                                    <td>
-                                        <button id="next-flow-step-link" class="btn btn-success" type="button">
-                                            NEXT
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <button id="delay-toggle-button" class="btn">
-                                            <span class="text-danger">Delay </span> 
-                                            <em id="delay-countdown-icon" class="icon-control-pause"></em>
-                                        </button>
-                                        <span id="delay-countdown" style="padding-left: 20px;" class="step-countdown-error"></span>
-                                    </td>
-                                    <td class="content-app-heading-table-label">
-                                        Required Equipment
-                                    </td>
-                                    <td>
-                                        <select>
-                                            <option value="1">Equipment</option>
-                                        </select>
-                                    </td>
-                                    <td>Step Countdown</td>
-                                    <td>Procedure Countdown</td>
-                                </tr>
-                                <tr>
-                                    <td colspan="4"></td>
-                                    <td id="step-countdown" ></td>
-                                    <td id="procedure-countdown" ></td>
-                                </tr>
-                            </table>
+                           
                         </div>
                     </div>
 
@@ -536,7 +489,7 @@
                         <td style="border: 1px solid {{this.RoleColor}};">
                             <div class="bounding-cell">
                                 {{#each this.FlowInstructions}}
-                                    {{this.StepInstruction}}<hr />
+                                    {{this.StepInstruction}}<hr style="margin:5px;" />
                                 {{/each}}
                             </div>
                         </td>

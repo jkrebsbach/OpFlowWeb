@@ -1,5 +1,12 @@
 <table class="table table-hover mb-mails">
     <thead>
+        {{#if newCardButton}}
+            <tr>
+                <th>
+                    <a class="btn btn-success" href="/card.html">New Card</a>
+                </th>
+            </tr>
+        {{/if}}
         <tr>
             <th>
                 <div class="row">
@@ -43,7 +50,7 @@
                             {{this.CardDescription}}
                         </div>
                         <div class="col col-2 col-lg-2">
-                            <span class="bg-info">{{this.OwnerFirstName}} {{this.OwnerLastName}}</span>
+                            <span>{{this.OwnerLastName}}, {{this.OwnerFirstName}}</span>
                         </div>
                         <div class="col col-1 col-lg-1">
                             {{this.TimesUsed}}
@@ -59,17 +66,14 @@
                         </div>
                         <div class="col col-1 col-lg-1">
                             <a class="btn btn-default" type="button" href="/card.html?cardId={{this.CardID}}">View Card</a>
-                            <button class="btn btn-success select-card-button" type="button" data-card-id="{{this.CardID}}">Use This Card</button>
+                            {{#if ../userSelect}}
+                                <button class="btn btn-success select-card-button" type="button" data-card-id="{{this.CardID}}">Use This Card</button>
+                            {{/if}}
                         </div>
                     </div>
                     <div class="row">
                         <div class="col col-12 col-lg-12">
-                            Avg Time: {{this.AvgMinutes}}min Time Cost: <span class="bg-info">$8,100</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col col-12 col-lg-12">
-                            <span class="bg-info">Card Cost: $1,003 Total: $9,203 Difference: <span class="text-danger">-$163</span></span>
+                            Card Cost: ${{this.Cost}} Difference: <span class="text-danger">${{this.CurrentCostDelta}}</span>
                         </div>
                     </div>
                 </td>

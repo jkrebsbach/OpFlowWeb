@@ -140,12 +140,12 @@
                                 <li class="dropdown-submenu"><a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
                                     <ul class="dropdown-menu">
                                         <li><a class="dropdown-item" href="/administration.html">Administration</a></li>
-                                        <li><a class="dropdown-item" href="#">User Admin</a></li>
-                                        <li><a class="dropdown-item" href="#">Item Admin</a></li>
-                                        <li><a class="dropdown-item" href="#">Tray Admin</a></li>
-                                        <li><a class="dropdown-item" href="#">Room Admin</a></li>
-                                        <li><a class="dropdown-item" href="#">Specialty Admin</a></li>
-                                        <li><a class="dropdown-item" href="#">Reports</a></li>
+                                        <li><a class="dropdown-item" href="/useradmin.html">User Admin</a></li>
+                                        <li><a class="dropdown-item" href="/item-admin.html">Item Admin</a></li>
+                                        <li><a class="dropdown-item" href="/tray-admin.html">Tray Admin</a></li>
+                                        <li><a class="dropdown-item" href="/room-admin.html">Room Admin</a></li>
+                                        <li><a class="dropdown-item" href="/specialty-admin.html">Specialty Admin</a></li>
+                                        <li><a class="dropdown-item" href="/analytics.html">Reports</a></li>
                                     </ul>
                                 </li>
                             </ul>
@@ -234,27 +234,6 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             <em class="fa fa-chevron-circle-left"></em>
                         </a>
                     </td>
-                    <td>
-                        <button class="btn btn-success" type="button">
-                            Save
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-primary" type="button">
-                            Save For Case
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-info" type="button">
-                            Select
-                        </button>
-                    </td>
-                    <td>
-                        <button class="btn btn-warning" type="button">
-                            Co-Surgeon Review
-                        </button>
-                    </td>
-
                 </tr>
             </table>
 
@@ -306,6 +285,52 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                 </div>
             </div>
             <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Card Modal -->
+<div class="modal" id="update-card-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Card</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">Card Name</label>
+                        <div class="col-lg-10">
+                            <input id="card-name" name="name" class="form-control" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAPhJREFUOBHlU70KgzAQPlMhEvoQTg6OPoOjT+JWOnRqkUKHgqWP4OQbOPokTk6OTkVULNSLVc62oJmbIdzd95NcuGjX2/3YVI/Ts+t0WLE2ut5xsQ0O+90F6UxFjAI8qNcEGONia08e6MNONYwCS7EQAizLmtGUDEzTBNd1fxsYhjEBnHPQNG3KKTYV34F8ec/zwHEciOMYyrIE3/ehKAqIoggo9inGXKmFXwbyBkmSQJqmUNe15IRhCG3byphitm1/eUzDM4qR0TTNjEixGdAnSi3keS5vSk2UDKqqgizLqB4YzvassiKhGtZ/jDMtLOnHz7TE+yf8BaDZXA509yeBAAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%; cursor: auto;" autocomplete="off" type="text">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">Bundle</label>
+                        <div class="col-lg-10">
+                            <select name="bundle" id="bundle">
+                                <option>Select One</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-lg-offset-2 col-lg-10">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" id="default" name="default">
+                                    <span class="fa fa-check"></span>Default
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="save-card-btn" type="button" class="btn btn-success" data-dismiss="modal">Save</button>
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
             </div>
         </div>

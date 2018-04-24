@@ -9,6 +9,7 @@ define([
     'slider',
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/dashboard/card-items.html',
+    'text!opflow/view/dashboard/use-counts.html',
     'opflow/controller/debrief',
     'opflow/model/bundles',
     'opflow/model/cards',
@@ -33,6 +34,7 @@ define([
     slider,
     headerTemplate,
     cardItemCountTemplate,
+    cardItemUseCountTemplate,
     debriefController,
     bundles,
     cards,
@@ -121,7 +123,7 @@ define([
         });
 
         // Event handler for Next Step button
-        $('.dashboard-footer').on('click', '#next-flow-step-link', function (e) {
+        $('#content-app-heading').on('click', '#next-flow-step-link', function (e) {
             nextFlowStep();
         });
 
@@ -142,9 +144,6 @@ define([
         refreshPage();
 
         debriefController.assignRefreshCommand(refreshPage);
-
-        // Refresh countdown timers every 1 seconds
-        setInterval(updateStepTimings, 1 * 1000);
     };
 
     var stepStatusClass = function(statusName) {
@@ -341,6 +340,9 @@ define([
 
             var compiledHeader = hbr.compile(headerTemplate);
             $('#content-app-heading').html(compiledHeader(context));
+            
+            // Refresh countdown timers every 1 seconds
+            setInterval(updateStepTimings, 1 * 1000);
 
             // Additional header details go here...
             loadSurgeryUsers();
@@ -390,7 +392,7 @@ define([
                 // return any other messages for the primary surgeon
                 var primarySurgeon = _.first(surgeons, { RoleID: 1, OrderNbr: 1 });
 
-                communicatorPartial.init(surgeryId, primarySurgeon, null);
+                communicatorPartial.init(surgery, primarySurgeon, null);
             });
     }
 
@@ -525,8 +527,8 @@ define([
 
 
         if (surgery == null || surgery.StepID == null || curStep == null) {
-            stepCountdownDiv.text('N/A');
-            procedureCountdownDiv.text('N/A');
+            stepCountdownDiv.html('N/A');
+            procedureCountdownDiv.html('N/A');
             return;
         }
 
@@ -566,8 +568,8 @@ define([
         var surgerySecs = ('00' + Math.abs(surgerySpan % 60)).slice(-2);
         var stepSecs = ('00' + Math.abs(stepSpan % 60)).slice(-2);
 
-        procedureCountdownDiv.text(surgeryMins + ':' + surgerySecs);
-        stepCountdownDiv.text(stepMins + ':' + stepSecs);
+        procedureCountdownDiv.html(surgeryMins + ':' + surgerySecs);
+        stepCountdownDiv.html(stepMins + ':' + stepSecs);
 
         procedureCountdownDiv.removeClass('procedure-countdown-valid')
             .removeClass('procedure-countdown-error')
@@ -637,6 +639,7 @@ define([
 
         if (surgery.StepID == null) {
             dashboard.startSurgery(surgeryId, curTime, function (data) {
+                surgery.ActualStartDateTime = moment().format("YYYY-MM-DDTHH:mm:ss");
                 loadSurgeryTimings();
                 alert('Surgery is started');
             });
@@ -652,7 +655,6 @@ define([
 
         dashboard.moveNextStep(surgeryId, curTime, function (data) {
             loadSurgeryTimings();
-            alert('Moved to next step');
         });
     }
 
@@ -766,6 +768,9 @@ define([
                     addedTotal += added;
             }
         );
+
+        var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+        currentTab.html(itemCountsTemplate(context));
 
         currentTab.find('.usage-count-custom').text(usageTotal);
         currentTab.find('.usage-count-added').text(addedTotal);
