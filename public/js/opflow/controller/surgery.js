@@ -64,36 +64,6 @@ define([
 
     var roomTabLoaded = false;
 
-    /**
-     * Handlebars helper to find the name of the user having the given role
-     * from a list of users.
-     */
-    hbr.registerHelper('userByRoleDescription', function(roleDescription) {
-        for (var i = 0; i < this.length; i++) {
-            if (this[i].RoleDescription == roleDescription) {
-                return this[i].FirstName + ' ' + this[i].LastName;
-            }
-        }
-        return 'Unassigned';
-    });
-
-    /**
-     * Renders the block only if the provided role description is NOT in the hard-coded list of
-     * default role descriptions.
-     */
-    hbr.registerHelper('ifNotDefaultRole', function (roleDescription, options) {
-        var whichDefaultRole = $.inArray(roleDescription, [
-            'Circulator',
-            'Scrub Tech',
-            'CRNA',
-            'Representative'
-        ]);
-
-        // Only render the block if the provided roleDescription is NOT in the list of default roles.
-        if (whichDefaultRole == -1) {
-            return options.fn(this);
-        }
-    });
 
 
     /**
@@ -184,6 +154,7 @@ define([
             var compiledHeaderTemplate = hbr.compile(cardHeaderTemplate);
             $('#card-list-app-header-target').html(compiledHeaderTemplate);
             var context = { cards: data, userSelect: true, newCardButton: false };
+            console.log(context);
             var compiledListTemplate = hbr.compile(cardListTemplate);
             $('#card-list-target').html(compiledListTemplate(context));
         });
@@ -315,7 +286,7 @@ define([
                 $('#content-app-heading').html(compiledHeaderTemplate(context));
 
                 // load surgeon list & colored user name grid
-                loadSurgeryUsers(surgeryId);
+                loadSurgeryUsers();
 
                 // Wire up send message buttons
                 $('button.chat-panel-send').attr('data-surgery-id', surgeryId);
@@ -368,8 +339,8 @@ define([
         });
     };
 
-    var loadSurgeryUsers = function (surgeryId) {
-        surgery.getUsers(surgeryId,
+    var loadSurgeryUsers = function () {
+        surgery.getUsers(surgery.CaseID,
             function (data) {
 
                 roomSetupPartial.injectSurgeryUsers(data);
@@ -406,8 +377,10 @@ define([
      */
     var assignCardToSurgery = function (cardId) {
         // Take no action if the same card was selected
-        if (surgery.CardID === cardId)
+        if (surgery.CardID === cardId) {
+            alert('You are already using this card.');
             return;
+        }
 
         surgery.assignCard(surgeryId, cardId, function(data) {
 

@@ -17,17 +17,36 @@
                 <th class="hold text-right">Hold</th>
                 <th class="cost text-right">Cost</th>
                 <th class="average-used text-right">Average Used</th>
+                <th></th>
             </tr>
             </thead>
             <tbody>
             {{#each items}}
                 {{#ifvalue this.ItemType value="EQUIPMENT"}}
-                    <tr>
+                    <tr class="read-row" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
                         <td class="text-right">{{this.QtyOpen}}</td>
                         <td class="text-right">{{this.QtyHold}}</td>
                         <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right bg-info">2</td>
+                        <td>
+                            <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                        </td>
+                    </tr>
+                    <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-open" value="{{this.QtyOpen}}">
+                        </td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
+                        </td>
+                        <td class="text-right">${{this.UnitCost}}</td>
                         <td class="text-right">2</td>
+                        <td>
+                            <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                            <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
                     </tr>
                 {{/ifvalue}}
             {{/each}}
@@ -61,17 +80,36 @@
                 <th class="hold text-right">Hold</th>
                 <th class="cost text-right">Cost</th>
                 <th class="average-used text-right">Average Used</th>
+                <th></th>
             </tr>
             </thead>
             <tbody>
             {{#each items}}
                 {{#ifvalue this.ItemType value="INSTRUMENT"}}
-                <tr>
+                <tr class="read-row" data-item-id="{{this.ItemID}}">
                     <td>{{this.ItemDescription}}</td>
                     <td class="text-right">{{this.QtyOpen}}</td>
                     <td class="text-right">{{this.QtyHold}}</td>
                     <td class="text-right">${{this.UnitCost}}</td>
+                    <td class="text-right bg-info">2</td>
+                    <td>
+                        <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                    </td>
+                </tr>
+                <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
+                    <td>{{this.ItemDescription}}</td>
+                    <td class="text-right">
+                        <input type="text" class="form-control item-edit-open" value="{{this.QtyOpen}}">
+                    </td>
+                    <td class="text-right">
+                        <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
+                    </td>
+                    <td class="text-right">${{this.UnitCost}}</td>
                     <td class="text-right">2</td>
+                    <td>
+                        <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                        <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                    </td>
                 </tr>
                 {{/ifvalue}}
             {{/each}}
@@ -104,17 +142,36 @@
                 <th class="hold text-right">Hold</th>
                 <th class="cost text-right">Cost</th>
                 <th class="average-used text-right">Average Used</th>
+                <th></th>
             </tr>
             </thead>
             <tbody>
             {{#each items}}
                 {{#ifvalue this.ItemType value="SUPPLY"}}
-                <tr>
+                <tr class="read-row" data-item-id="{{this.ItemID}}">
                     <td>{{this.ItemDescription}}</td>
                     <td class="text-right">{{this.QtyOpen}}</td>
                     <td class="text-right">{{this.QtyHold}}</td>
                     <td class="text-right">${{this.UnitCost}}</td>
+                    <td class="text-right bg-info">2</td>
+                    <td>
+                        <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                    </td>
+                </tr>
+                <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
+                    <td>{{this.ItemDescription}}</td>
+                    <td class="text-right">
+                        <input type="text" class="form-control item-edit-open" value="{{this.QtyOpen}}">
+                    </td>
+                    <td class="text-right">
+                        <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
+                    </td>
+                    <td class="text-right">${{this.UnitCost}}</td>
                     <td class="text-right">2</td>
+                    <td>
+                        <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                        <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                    </td>
                 </tr>
                 {{/ifvalue}}
             {{/each}}
@@ -147,6 +204,7 @@
                 <th class="hold text-right">Hold</th>
                 <th class="cost text-right">Cost</th>
                 <th class="average-used text-right">Average Used</th>
+                <td></td>
             </tr>
             </thead>
             <tbody>
@@ -157,7 +215,25 @@
                     <td class="text-right">{{this.QtyOpen}}</td>
                     <td class="text-right">{{this.QtyHold}}</td>
                     <td class="text-right">${{this.UnitCost}}</td>
+                    <td class="text-right bg-info">2</td>
+                    <td>
+                        <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                    </td>
+                </tr>
+                <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
+                    <td>{{this.ItemDescription}}</td>
+                    <td class="text-right">
+                        <input type="text" class="form-control item-edit-open" value="{{this.QtyOpen}}">
+                    </td>
+                    <td class="text-right">
+                        <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
+                    </td>
+                    <td class="text-right">${{this.UnitCost}}</td>
                     <td class="text-right">2</td>
+                    <td>
+                        <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                        <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                    </td>
                 </tr>
                 {{/ifvalue}}
             {{/each}}

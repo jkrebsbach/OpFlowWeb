@@ -123,7 +123,7 @@ define([
         });
 
         // Event handler for Next Step button
-        $('.dashboard-footer').on('click', '#next-flow-step-link', function (e) {
+        $('#content-app-heading').on('click', '#next-flow-step-link', function (e) {
             nextFlowStep();
         });
 
@@ -527,8 +527,8 @@ define([
 
 
         if (surgery == null || surgery.StepID == null || curStep == null) {
-            stepCountdownDiv.text('N/A');
-            procedureCountdownDiv.text('N/A');
+            stepCountdownDiv.html('N/A');
+            procedureCountdownDiv.html('N/A');
             return;
         }
 
@@ -568,8 +568,8 @@ define([
         var surgerySecs = ('00' + Math.abs(surgerySpan % 60)).slice(-2);
         var stepSecs = ('00' + Math.abs(stepSpan % 60)).slice(-2);
 
-        procedureCountdownDiv.text(surgeryMins + ':' + surgerySecs);
-        stepCountdownDiv.text(stepMins + ':' + stepSecs);
+        procedureCountdownDiv.html(surgeryMins + ':' + surgerySecs);
+        stepCountdownDiv.html(stepMins + ':' + stepSecs);
 
         procedureCountdownDiv.removeClass('procedure-countdown-valid')
             .removeClass('procedure-countdown-error')
@@ -639,6 +639,7 @@ define([
 
         if (surgery.StepID == null) {
             dashboard.startSurgery(surgeryId, curTime, function (data) {
+                surgery.ActualStartDateTime = moment().format("YYYY-MM-DDTHH:mm:ss");
                 loadSurgeryTimings();
                 alert('Surgery is started');
             });
@@ -654,7 +655,6 @@ define([
 
         dashboard.moveNextStep(surgeryId, curTime, function (data) {
             loadSurgeryTimings();
-            alert('Moved to next step');
         });
     }
 

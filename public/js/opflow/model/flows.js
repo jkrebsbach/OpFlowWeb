@@ -105,6 +105,75 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param cardObject
          * @param function successCallback
          */
+        createNotification: function (flowId, stepId, notificationType,
+            messageText, messageUser, messageSms, messageEmail, successCallback) {
+            opflowXhr.post(
+                '/api/flow/notification?' +
+                $.param(
+                    {
+                        flowId: flowId
+                    }
+                ),
+                {
+                    StepID: stepId,
+                    NotificationType: notificationType,
+                    Message: messageText,
+                    SmsNumber: messageSms,
+                    EmailAddress: messageEmail,
+                    MessagingUserID: messageUser
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Saves the provided Flow object.  If id is provided, updates; otherwise creates new.
+         * @param cardObject
+         * @param function successCallback
+         */
+        editNotification: function (flowNotificationId,
+            messageText, messageUser, messageSms, messageEmail, successCallback) {
+            opflowXhr.put(
+                '/api/flow/notification?' +
+                $.param(
+                    {
+                        flowNotificationId: flowNotificationId
+                    }
+                ),
+                {
+                    Message: messageText,
+                    SmsNumber: messageSms,
+                    EmailAddress: messageEmail,
+                    MessagingUserID: messageUser
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Saves the provided Flow object.  If id is provided, updates; otherwise creates new.
+         * @param cardObject
+         * @param function successCallback
+         */
+        deleteNotification: function (flowNotificationId, successCallback) {
+            opflowXhr.delete(
+                '/api/flow/notification?' +
+                $.param(
+                    {
+                        flowNotificationId: flowNotificationId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Saves the provided Flow object.  If id is provided, updates; otherwise creates new.
+         * @param cardObject
+         * @param function successCallback
+         */
         save: function(cardObject, successCallback) {
 
         },

@@ -6,7 +6,6 @@ define([
     'opflow/model/cards',
     'opflow/model/bundles',
     'opflow/model/flows',
-    'opflow/model/procedures',
     'handlebars',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html',
@@ -18,7 +17,6 @@ define([
     cards,
     bundles,
     flows,
-    procedures,
     hbr,
     headerTemplate,
     tabsTemplate,
@@ -32,6 +30,8 @@ define([
      * @type {Number}
      */
     var cardId = null;
+
+    var loadedCard = {};
 
     /**
      * Default flow id
@@ -48,6 +48,8 @@ define([
         initializeUpdateCardModal();
 
         cardId = window.getParameterByName('cardId');
+
+        var $tabsTarget = $('#tabs-target');
 
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
@@ -84,6 +86,9 @@ define([
             });
 
             cards.get(cardId, function(cardData) {
+
+                loadedCard = cardData[0];
+
                 flowId = cardData[0].TemplateFlowID;
                 cards.getUsers(cardId, 1, 1, 1, function(cardUsers) {
                     bundles.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(bundles) {
@@ -104,18 +109,18 @@ define([
 
                         // Insert the compiled app-header-template into the DOM.
                         $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
-
-                        // TODO: Implement "edit existing card" functionality
-                        $('#update-card-btn').addClass('hidden');
                     });
                 });
             });
         }
 
         // Event handler for Select Flow modal
-        $('#tabs-target').on('click', '#select-flow-modal-link', function(e) {
+        $tabsTarget.on('click', '#select-flow-modal-link', function(e) {
             showSelectFlowModal();
         });
+
+        // Event handler to edit card items
+        $tabsTarget.on('click', '.show-edit-item', showEditItem);
 
         // Event handler for Select Flow button
         $('#select-flow-modal').on('click', '.select-flow-button', function(e) {
@@ -126,6 +131,34 @@ define([
             e.preventDefault();
             $('#update-card-modal').modal('show');
         });
+    };
+
+    /**
+     * Allow users to edit a card item.
+     * @param e
+     */
+    var showEditItem = function(e) {
+        e.preventDefault();
+        var $this = $(this);
+        var $readRow = $this.parent().parent();
+        var $editRow = $readRow.next();
+        $readRow.addClass('hidden');
+        $editRow
+            .removeClass('hidden')
+
+            // Save Item button clicked
+            .on('click', '.item-save', function(e) {
+                e.preventDefault();
+                $editRow.addClass('hidden');
+                $readRow.removeClass('hidden');
+            })
+
+            // Discard Edits button clicked
+            .on('click', '.item-cancel', function(e) {
+                e.preventDefault();
+                $editRow.addClass('hidden');
+                $readRow.removeClass('hidden');
+            });
     };
 
     /**
@@ -158,56 +191,52 @@ define([
     var initializeUpdateCardModal = function() {
 
         var $cardName = $('#card-name');
-        var $procedure = $('#procedure');
         var $bundle = $('#bundle');
         var $default = $('#default');
 
-        // Populate the procedures dropdown
-        procedures.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(procedures) {
-            $.each(procedures, function() {
-                $procedure.append('<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>');
-            });
-        });
-
         /**
-         * Enable the additional fields only after the user has entered values for cardName and procedure.
+         * Enable the additional fields only after the user has entered values for cardName and bundle.
          */
         var toggleDisabledFields = function() {
-            var additionalFields = [$bundle, $default];
-            if ($cardName.val() == '' && $procedure.val() == 0) {
+            var additionalFields = [$default];
+            if ($cardName.val() == '' && $bundle.val() == 0) {
                 $.each(additionalFields, function() { this.prop('disabled', true); });
             } else {
                 $.each(additionalFields, function() { this.prop('disabled', false); });
             }
         };
-        $cardName.on('change', toggleDisabledFields);
-        $procedure.on('change', toggleDisabledFields);
 
         // Persist changes to the database
         $('#save-card-btn').on('click', function() {
 
-            if (cardId == null) {
-                // Create a new card
-                cards.save(
-                    {
-                        Description: $cardName.val(),
-                        ProcedureId: $procedure.val(),
-                        BundleID: $bundle.val(),
-                        DefaultFlag: $default.is(':checked') ? 1 : 0,
-                        OwnerUserID: OpFlow.AuthorizedUser.UserID
-                    },
-                    function(newCardId) {
-                        window.setTimeout(function() {
-                            window.location = '/card.html?cardId=' + newCardId;
-                        }, 200);
-                    }
-                );
+            var cardObject = {
+                Description: $cardName.val(),
+                BundleID: $bundle.val(),
+                DefaultFlag: $default.is(':checked') ? 1 : 0,
+                OwnerUserID: OpFlow.AuthorizedUser.UserID
+            };
+
+            /**
+             * Reloads the page for the specified cardId.
+             * @param newCardId
+             */
+            var reloadPage = function(newCardId) {
+                window.setTimeout(function() {
+                    window.location = '/card.html?cardId=' + newCardId;
+                }, 200);
+            };
+
+            if (cardId != null) {
+                cardObject.CardId = cardId;
+                cards.update(cardId, cardObject, reloadPage);
             } else {
-                // TODO: Update an existing card
+                cards.save(cardObject, reloadPage);
             }
         });
 
         toggleDisabledFields();
+        $cardName.on('change', toggleDisabledFields);
+        $bundle.on('change', toggleDisabledFields);
     };
 
     /**
@@ -219,6 +248,22 @@ define([
         $.each(bundles, function() {
              $bundle.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
         });
+
+        // If a card is loaded, pre-select that card.
+        if (
+            typeof(loadedCard.CardDescription) != 'undefined'   &&
+            typeof(loadedCard.BundleID) != 'undefined' &&
+            typeof(loadedCard.SpecialtyDefaultFlag != 'undefined')
+        ) {
+            $('#card-name').val(loadedCard.CardDescription);
+            $('#bundle').val(loadedCard.BundleID);
+            if (loadedCard.SpecialtyDefaultFlag) {
+                $('#default').prop('checked', true);
+            } else {
+                $('#default').prop('checked', false);
+            }
+        }
+
     };
 
     // Initialize the page.  Wait until after the global.js scripts have all ran, because those scripts are

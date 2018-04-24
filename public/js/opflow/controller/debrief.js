@@ -124,6 +124,9 @@ define([
 
                     $('select.flow-room-setup').val(surgery.RoomSetupID);
 
+                    // Cannot modify flow phrases through the associated surgery debrief screen
+                    $('.flow-phrase-edit').hide();
+
                     // role dropdowns
                     $.each(window.APP_ROLES_NAMES, function(index, role) {
                         $('select.debrief-flow-role-select').append($('<option>',
@@ -279,7 +282,6 @@ define([
             $('.debrief-insert-button').show();
             $('.debrief-update-button').hide();
 
-            $('.insert-phrase-text').show();
             $('.insert-phrase-filters').show();
             $('.insert-image-file').hide();
             if (type === 'phrase') {
@@ -288,7 +290,6 @@ define([
                 insertAction = 'New surgeon note for flow';
             } else if (type === 'image') {
                 insertAction = 'New flow image';
-                $('.insert-phrase-text').hide();
                 $('.insert-image-file').show();
             } else {
                 $('.insert-phrase-filters').hide();
@@ -363,6 +364,7 @@ define([
                     stepId,
                     roleId,
                     formData,
+                    itemText,
                     function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
@@ -437,9 +439,12 @@ define([
         var selectSmartPhrase = function (smartPhrase) {
             var newVal = smartPhrase.val();
 
-            if (newVal != '') {
-                alert('Add Smart Phrase ID: ' + smartPhrase.val());
-                smartPhrase.val('').trigger('change');
+            if (newVal !== '') {
+                //smartPhrase.val('').trigger('change');
+                debrief.addSurgerySmartPhrase(surgery.SurgeryID, newVal, function (data) {
+                    // refresh surgery debrief modal with new information
+                    showSurgeryDebriefModal();
+                });
             }
         }
 
