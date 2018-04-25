@@ -75,11 +75,11 @@ define([
 
         // Event handler for New Item For Use button
         $('#select-counts-modal').on('click', '.new-item-button', function (e) {
-            showNewItemSurgeryUseModel($(this).data('item-type'));
+            showNewItemSurgeryUseModel($(this));
         });
 
         $('#new-item-modal').on('click', '.add-new-item-button', function(e) {
-            addNewItemSurgeryUse();
+            addNewItemSurgeryUse($(this));
         });
 
         // Event handler for select-all switch command
@@ -603,8 +603,12 @@ define([
     /**
      * Displays the New Item For Surgery Use modal
      */
-    var showNewItemSurgeryUseModel = function(itemType) {
+    var showNewItemSurgeryUseModel = function (button) {
+        var itemType = button.data('item-type');
+        var trayId = button.closest('.tab-pane').data('tray-id');
+
         $('#new-item-modal').modal('show');
+        $('.add-new-item-button').attr('data-tray-id', trayId);
 
         item.find(itemType, null, null, function (items) {
             items = _.sortBy(items, 'ItemDescription');
@@ -622,13 +626,25 @@ define([
     /***
      * Add new item to surgery for use
      */
-    var addNewItemSurgeryUse = function() {
+    var addNewItemSurgeryUse = function(button) {
         var quantity = $('.new-item-quantity').val();
+        var itemId = $('.new-item-select').val();
+
+        var trayId = button.data('tray-id');
+        if (trayId == '')
+            trayId = null;
 
         if (quantity == '') {
             alert('Please enter quantity');
             return;
         }
+
+        surgery.addSurgeryItemUse(surgeryId, trayId, itemId, quantity, function () {
+            $('#new-item-modal').modal('hide');
+
+            $('.tray-data').remove();
+            setupItemCountTabs();
+        });
     }
 
     /**
@@ -723,14 +739,14 @@ define([
 
                 $.each(data.Trays, function (trayItemID, trayItems) {
                     // create the tab
-                    $('<li><a href="#tab' +
+                    $('<li class="tray-data"><a href="#tab' +
                         trayItemID +
                         '" data-toggle="tab">' +
                         trayItems[0].ItemType +
                         '</a></li>').prependTo('#tray-tab-list');
 
                     // create the tab content
-                    $('<div class="tab-pane" id="tab' +
+                    $('<div class="tab-pane tray-data" id="tab' +
                         trayItemID +
                         '" data-type="tray" data-tray-id="' +
                         trayItemID +
