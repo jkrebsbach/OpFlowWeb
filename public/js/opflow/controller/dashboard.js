@@ -316,6 +316,7 @@ define([
             });
     };
 
+    var stepTimingRefresh = null;
     var loadSurgeryTimings = function () {
         // Populate page header
         curStep = null;
@@ -340,9 +341,13 @@ define([
 
             var compiledHeader = hbr.compile(headerTemplate);
             $('#content-app-heading').html(compiledHeader(context));
-            
-            // Refresh countdown timers every 1 seconds
-            setInterval(updateStepTimings, 1 * 1000);
+
+            refreshCountdownElements();
+
+            if (stepTimingRefresh == null) {
+                // Refresh countdown timers every 1 seconds
+                stepTimingRefresh = setInterval(updateStepTimings, 1 * 1000);
+            }
 
             // Additional header details go here...
             loadSurgeryUsers();
@@ -517,12 +522,17 @@ define([
     var delayCountdownDiv = null;
     var delayCountdownIcon = null;
 
+    var refreshCountdownElements = function () {
+        procedureCountdownDiv = $('#procedure-countdown');
+        stepCountdownDiv = $('#step-countdown');
+        delayCountdownDiv = $('#delay-countdown');
+        delayCountdownIcon = $('#delay-countdown-icon');
+        
+    }
+
     var updateStepTimings = function () {
         if (procedureCountdownDiv == null) {
-            procedureCountdownDiv = $('#procedure-countdown');
-            stepCountdownDiv = $('#step-countdown');
-            delayCountdownDiv = $('#delay-countdown');
-            delayCountdownIcon = $('#delay-countdown-icon');
+            return; // error condition
         }
 
 

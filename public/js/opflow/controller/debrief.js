@@ -34,6 +34,11 @@ define([
                 showSurgeryDebriefModal();
             });
 
+            // Event handler for Debrief modal dialog button
+            $('.content-wrapper').on('click', '#edit-flow-modal-link', function (e) {
+                showSurgeryDebriefModal();
+            });
+
             // Event handler for update debrief configuration button
             $('#debrief-modal-container').on('click', 'button.surgery-debrief-update', function (e) {
                 updateSurgeryDebrief();
