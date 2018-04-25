@@ -474,7 +474,7 @@
     </div>
 
     <!-- Step Instruction template -->
-    <script id="flow-step-instruction-template" type="text/x-handlebars-template">
+<script id="flow-step-instruction-template" type="text/x-handlebars-template">
         {{#each this}}
 
         <div class="col col-6 col-lg-6">
@@ -486,10 +486,12 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td style="border: 1px solid {{this.RoleColor}};">
+                        <td style="border: 1px solid {{this.RoleColor}}; padding: 0px;">
                             <div class="bounding-cell">
                                 {{#each this.FlowInstructions}}
-                                    {{this.StepInstruction}}<hr style="margin:5px;" />
+                                <div class="row-striped" style="padding: 5px;">
+                                        {{this.StepInstruction}}
+                                </div>
                                 {{/each}}
                             </div>
                         </td>

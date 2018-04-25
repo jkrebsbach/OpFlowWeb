@@ -212,13 +212,13 @@ define([
 
         // Only send broadcast messages to "Role 100" users
         users.searchUsers(null, 100, function (data) {
-            data.unshift({ UserID: '', LastName: 'No Message' });
+            data.unshift({ UserID: '', FirstName:'', LastName: 'No Message' });
 
             $('select.surgery-edit-broadcast').empty();
             $.each(data, function (i, item) {
                 $('select.surgery-edit-broadcast').append($('<option>', {
                     value: item.UserID,
-                    text: item.LastName
+                    text: item.FirstName + ' ' + item.LastName
                 }));
             });
         });
