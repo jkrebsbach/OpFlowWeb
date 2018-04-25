@@ -217,7 +217,7 @@ define([
             $.each(data, function (i, item) {
                 $('select.surgery-edit-broadcast').append($('<option>', {
                     value: item.UserID,
-                    text: item.LastName
+                    text: item.FirstName + ' ' + item.LastName
                 }));
             });
         });
