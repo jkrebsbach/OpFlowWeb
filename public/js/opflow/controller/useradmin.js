@@ -20,6 +20,7 @@ define(['jquery',
 
 
     var option = "";
+    var roleList = new Array();
     var init = function() {
 
         // Asynchronously load and compile the content-app-header template for this page.
@@ -41,6 +42,14 @@ define(['jquery',
 
         //Get list of Roles
         populateRoleDropdown(window.APP_ROLES_NAMES);
+
+        //Place them in a table to be grabbed later
+        $.each(window.APP_ROLES_NAMES, function(i, item){
+            var id = item.RoleID;
+            var name = item.RoleName;
+            roleList[i] = [ id, name ];
+            console.log(roleList[i]);
+        });
 
 
 
@@ -122,8 +131,14 @@ define(['jquery',
                 null,
                 function(data){
                     $('#listBody').empty();
+                    var roleName;
                     $.each(data, function(i, item){
-                        $('#listBody').append('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + item.FirstName + '</div><div class="col col-1 col-lg-1">' + item.LastName + '</div><div class="col col-1 col-lg-1">' + item.Initials + '</div><div class="col col-1 col-lg-1"><select><option>' + item.Title + '</option></select></div><div class="col col-2 col-lg-2">' + item.Email + '</div><div class="col col-2 col-lg-2">' + item.CellPhone + '</div><div class="col col-1 col-lg-1"><select><option>' + item.RoleID + '</option></select></div><div class="col col-1 col-lg-1">NEED_SPECIALTY_API</div><div class="col col-1 col-lg-1">NEED_PASSWORD_API</div><div class="col col-1 col-lg-1"><i class="fa fa-trash-o" style="font-size: 20px"></i></div></div></td></tr>');
+                        $.each(roleList, function(j, item2){
+                            if(item.RoleID == roleList[j][0]){
+                                roleName = roleList[j][1];
+                            }
+                        });
+                        $('#listBody').append('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + item.FirstName + '</div><div class="col col-1 col-lg-1">' + item.LastName + '</div><div class="col col-1 col-lg-1">' + item.Initials + '</div><div class="col col-1 col-lg-1"><select><option>' + item.Title + '</option></select></div><div class="col col-2 col-lg-2">' + item.Email + '</div><div class="col col-1 col-lg-1">' + item.CellPhone + '</div><div class="col col-1 col-lg-1"><select><option>' + roleName + '</option></select></div><div class="col col-1 col-lg-1">' + item.Specialty + '</div><div class="col col-1 col-lg-1"><button class="btn btn-info" id="reset-id-' + item.UserID + '">Reset</button></div><div class="col col-1 col-lg-1"><i id="delete-id-' + item.UserID + '" class="fa fa-trash-o" style="font-size: 20px"></i></div></div></td></tr>');
                     });
                 }
             );
@@ -136,8 +151,14 @@ define(['jquery',
                 null,
                 function(data){
                     $('#listBody').empty();
+                    var roleName;
                     $.each(data, function(i, item){
-                        $('#listBody').append('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + item.FirstName + '</div><div class="col col-1 col-lg-1">' + item.LastName + '</div><div class="col col-1 col-lg-1">' + item.Initials + '</div><div class="col col-1 col-lg-1"><select><option>' + item.Title + '</option></select></div><div class="col col-2 col-lg-2">' + item.Email + '</div><div class="col col-2 col-lg-2">' + item.CellPhone + '</div><div class="col col-1 col-lg-1"><select><option>' + item.RoleID + '</option></select></div><div class="col col-1 col-lg-1">NEED_SPECIALTY_API</div><div class="col col-1 col-lg-1">NEED_PASSWORD_API</div><div class="col col-1 col-lg-1"><i class="fa fa-trash-o" style="font-size: 20px"></i></div></div></td></tr>');
+                        $.each(roleList, function(j, item2){
+                            if(item.RoleID == roleList[j][0]){
+                                roleName = roleList[j][1];
+                            }
+                        });
+                        $('#listBody').append('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + item.FirstName + '</div><div class="col col-1 col-lg-1">' + item.LastName + '</div><div class="col col-1 col-lg-1">' + item.Initials + '</div><div class="col col-1 col-lg-1"><select><option>' + item.Title + '</option></select></div><div class="col col-2 col-lg-2">' + item.Email + '</div><div class="col col-1 col-lg-1">' + item.CellPhone + '</div><div class="col col-1 col-lg-1"><select><option>' + roleName + '</option></select></div><div class="col col-1 col-lg-1">' + item.Specialty + '</div><div class="col col-1 col-lg-1"><button class="btn btn-info" id="reset-id-' + item.UserID + '">Reset</button></div><div class="col col-1 col-lg-1"><i id="delete-id-' + item.UserID + '" class="fa fa-trash-o" style="font-size: 20px"></i></div></div></td></tr>');
                     });
                 }
             );
@@ -149,8 +170,14 @@ define(['jquery',
                 specialtyId,
                 function(data){
                     $('#listBody').empty();
+                    var roleName;
                     $.each(data, function(i, item){
-                        $('#listBody').append('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + item.FirstName + '</div><div class="col col-1 col-lg-1">' + item.LastName + '</div><div class="col col-1 col-lg-1">' + item.Initials + '</div><div class="col col-1 col-lg-1"><select><option>' + item.Title + '</option></select></div><div class="col col-2 col-lg-2">' + item.Email + '</div><div class="col col-2 col-lg-2">' + item.CellPhone + '</div><div class="col col-1 col-lg-1"><select><option>' + item.RoleID + '</option></select></div><div class="col col-1 col-lg-1">NEED_SPECIALTY_API</div><div class="col col-1 col-lg-1">NEED_PASSWORD_API</div><div class="col col-1 col-lg-1"><i class="fa fa-trash-o" style="font-size: 20px"></i></div></div></td></tr>');
+                        $.each(roleList, function(j, item2){
+                            if(item.RoleID == roleList[j][0]){
+                                roleName = roleList[j][1];
+                            }
+                        });
+                        $('#listBody').append('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + item.FirstName + '</div><div class="col col-1 col-lg-1">' + item.LastName + '</div><div class="col col-1 col-lg-1">' + item.Initials + '</div><div class="col col-1 col-lg-1"><select><option>' + item.Title + '</option></select></div><div class="col col-2 col-lg-2">' + item.Email + '</div><div class="col col-1 col-lg-1">' + item.CellPhone + '</div><div class="col col-1 col-lg-1"><select><option>' + roleName + '</option></select></div><div class="col col-1 col-lg-1">' + item.Specialty + '</div><div class="col col-1 col-lg-1"><button class="btn btn-info" id="reset-id-' + item.UserID + '">Reset</button></div><div class="col col-1 col-lg-1"><i id="delete-id-' + item.UserID + '" class="fa fa-trash-o" style="font-size: 20px"></i></div></div></td></tr>');
                     });
                 }
             );
