@@ -292,7 +292,7 @@ define([
                 $('button.chat-panel-send').attr('data-surgery-id', surgeryId);
 
                 // Populate the Flow Procedures List
-                bundles.getProcedures(surgery.BundleID,
+                surgery.getProcedures(surgery.SurgeryID,
                     function (data) {
                         if (data.length == 0) {
                             $('#flow-procedure-list').html('No bundle assigned to surgery');
