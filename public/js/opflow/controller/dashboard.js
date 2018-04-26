@@ -55,7 +55,6 @@ define([
     // Which card, flow, patient, and room are assigned to this surgery
     var surgeryId = window.currentSurgeryId();
 
-    var procedures;
     var roomSetup;
 
     var flowSteps = null;
@@ -358,16 +357,14 @@ define([
 
 
     var loadSurgeryProcedures = function () {
-        if (surgery.BundleID == null) {
-            $('#flow-procedure-list').html('No bundle assigned to surgery');
-            return;
-        }
-
-        bundles.getProcedures(surgery.BundleID,
+        surgery.getProcedures(surgery.SurgeryID,
             function (data) {
-                procedures = data;
-                var procedureTemplate = hbr.compile(flowProcedureListTemplate);
-                $('#flow-procedure-list').html(procedureTemplate(data));
+                if (data.length == 0) {
+                    $('#flow-procedure-list').html('No bundle assigned to surgery');
+                } else {
+                    var procedureTemplate = hbr.compile(flowProcedureListTemplate);
+                    $('#flow-procedure-list').html(procedureTemplate(data));
+                }
             });
     }
 

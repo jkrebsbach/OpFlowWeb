@@ -291,15 +291,15 @@ define([
                 // Wire up send message buttons
                 $('button.chat-panel-send').attr('data-surgery-id', surgeryId);
 
-                if (surgery.BundleID == null) {
-                    $('#flow-procedure-list').html('No bundle assigned to surgery');
-                    return;
-                }
                 // Populate the Flow Procedures List
                 bundles.getProcedures(surgery.BundleID,
                     function (data) {
-                        var procedureTemplate = hbr.compile(flowProcedureListTemplate);
-                        $('#flow-procedure-list').html(procedureTemplate(data));
+                        if (data.length == 0) {
+                            $('#flow-procedure-list').html('No bundle assigned to surgery');
+                        } else {
+                            var procedureTemplate = hbr.compile(flowProcedureListTemplate);
+                            $('#flow-procedure-list').html(procedureTemplate(data));
+                        }
                     });
             });
 

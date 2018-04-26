@@ -178,6 +178,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Passes a list of procedures associated to the specified surgery to the success callback.
+         * @param surgeryId
+         * @param successCallback
+         */
+        getProcedures: function (surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/Procedures',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided surgery object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback
