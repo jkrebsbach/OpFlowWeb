@@ -172,6 +172,26 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Updates the open and hold quantities for the specified card item on the specified card.
+         * @param cardId
+         * @param itemId
+         * @param openQuantity
+         * @param holdQuantity
+         * @param successCallback
+         */
+        updateQuantity: function(cardId, itemId, openQuantity, holdQuantity, successCallback) {
+            opflowXhr.put(
+                'api/card/updateQuantity?cardId=' + cardId,
+                {
+                    ItemID: itemId,
+                    OpenQty: openQuantity,
+                    HoldQty: holdQuantity
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Deletes the card having the specified id and calls the success callback.
          * @param id
          * @param function successCallback

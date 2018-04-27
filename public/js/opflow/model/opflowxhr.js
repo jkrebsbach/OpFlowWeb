@@ -3,6 +3,10 @@ define(['jquery'], function($) {
     var apiBaseUrl = OpFlow.ApiBaseUrl;
 
     var authenticationErrorHandler = function(data) {
+
+        // DEBUGGING CODE
+        console.log(data);
+
         alert('An error occurred.');
         // TODO: Redirect to login page.
 //        window.location = '/';
