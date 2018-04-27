@@ -181,7 +181,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         updateQuantity: function(cardId, itemId, openQuantity, holdQuantity, successCallback) {
             opflowXhr.put(
-                'api/card/updateQuantity?cardId=' + cardId,
+                '/api/card/updateQuantity?cardId=' + cardId,
                 {
                     ItemID: itemId,
                     OpenQty: openQuantity,
