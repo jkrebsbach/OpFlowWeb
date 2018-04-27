@@ -1,16 +1,18 @@
 <table class="app-header-table">
     <thead>
-    <tr class="content-app-heading-table-label">
-        <th>Procedure(s)</th>
-        <th>Status</th>
-        <th>CPT</th>
-        <th class="procedure-add-sign"><em class="icon-plus"></em></th>
-    </tr>
+        <tr class="content-app-heading-table-label">
+            <th>Procedure(s)</th>
+            <th>Status</th>
+            <th>Performed</th>
+            <th>CPT</th>
+            <th class="procedure-add-sign"><em class="icon-plus"></em></th>
+        </tr>
     </thead>
     <tbody>
     {{#each this}}
     <tr>
         <td>{{ProcedureDescription}}</td>
+        <td>{{ProcedureStatus}}</td>
         <td>
             <label class="switch switch-sm">
                 <input 

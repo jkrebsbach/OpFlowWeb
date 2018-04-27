@@ -15,6 +15,7 @@ define([
     'text!opflow/view/flow-list/app-content-header.html',
     'text!opflow/view/flow-list/list.html',
     'opflow/controller/debrief',
+    'opflow/controller/surgery-procedure',
     'opflow/model/cards',
     'opflow/model/rooms',
     'opflow/model/flows',
@@ -43,6 +44,7 @@ define([
     flowHeaderTemplate,
     flowListTemplate,
     debriefController,
+    surgeryProcedureController,
     cards,
     rooms,
     flows,
@@ -104,24 +106,6 @@ define([
         $('#edit-surgery-modal').on('click', '.update-surgery-properties-button', function (e) {
             updateSurgeryProperties();
         });
-
-        // Event handler for Add Procedure Button
-        $('#content-app-heading').on('click', '.procedure-add-sign', function (e) {
-            showAddProcedureModal();
-        });
-
-        $('#add-procedure-modal').on('click', '.add-procedure-button', function (e) {
-            addSurgeryProcedure();
-        });
-
-        $('#content-app-heading').on('click', '.switch-procedure-active', function (e) {
-            updateSurgeryProcedure($(this));
-        });
-
-        $('#content-app-heading').on('click', '.procedure-remove-sign', function (e) {
-            deleteSurgeryProcedure();
-        });
-
         // Event handler for Select Card button
         $('#select-card-modal').on('click', '.select-card-button', function(e) {
              assignCardToSurgery($(this).data('card-id'));
@@ -204,51 +188,7 @@ define([
         });
     };
 
-    /**
-     * Displays the Add procedure modal
-     */
-    var showAddProcedureModal = function () {
-        $('#new-procedure-cpt').val('');
-
-        $('#add-procedure-modal').modal('show');
-    };
-
-    /**
-     * Update room / start time properties for a surgery
-     */
-    var addSurgeryProcedure = function () {
-        var cptCode = $('#new-procedure-cpt').val();
-
-        if (cptCode == '' || cptCode.length < 5) {
-            alert('Please provide a valid CPT code');
-            return;
-        }
-
-        surgery.addSurgeryProcedure(surgery.SurgeryID, cptCode, function (data) {
-            window.location.reload();
-        });
-    };
-
-    /**
-     * Update surgery procedure attributes
-     */
-    var updateSurgeryProcedure = function (procedureSwitch) {
-        var isPerformed = procedureSwitch.is(':checked');
-        var cptCode = procedureSwitch.data('cpt-code');
-
-
-        surgery.updateSurgeryProcedure(surgery.SurgeryID, cptCode, isPerformed, function (data) {
-            // No action needed
-        });
-    };
-
-    /**
-     * Remove procedure from surgery
-     */
-    var deleteSurgeryProcedure = function() {
-        var deletion = confirm('Remove CPT from procedure?');
-    };
-
+   
     /**
      * Displays the Edit Surgery modal
      */
@@ -318,6 +258,7 @@ define([
 
             // Load surgery debrief tab
             debriefController.loadSurgeryDebriefData(surgery);
+            surgeryProcedureController.loadProcedureEditSurgery(surgery);
             
             // Update the Edit Room Setup button link
             var $editRoomSetupBtn = $('#edit-room-setup-btn');
