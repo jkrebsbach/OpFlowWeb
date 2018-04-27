@@ -11,6 +11,7 @@ define([
     'text!opflow/view/dashboard/card-items.html',
     'text!opflow/view/dashboard/use-counts.html',
     'opflow/controller/debrief',
+    'opflow/controller/surgery-procedure',
     'opflow/model/bundles',
     'opflow/model/cards',
     'opflow/model/dashboard',
@@ -36,6 +37,7 @@ define([
     cardItemCountTemplate,
     cardItemUseCountTemplate,
     debriefController,
+    surgeryProcedureController,
     bundles,
     cards,
     dashboard,
@@ -304,6 +306,7 @@ define([
                 surgery.map(data);
 
                 debriefController.loadDebriefSurgery(surgery);
+                surgeryProcedureController.loadProcedureEditSurgery(surgery);
 
                 flowPartial.setFlowId(surgery.FlowID);
                 flowPartial.init(loadStepToDashboard);

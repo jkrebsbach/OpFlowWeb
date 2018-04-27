@@ -15,7 +15,7 @@
                     <div class="col col-1 col-lg-1">
                         Title
                     </div>
-                    <div class="col col-2 col-lg-2">
+                    <div class="col col-1 col-lg-1">
                         Email
                     </div>
                     <div class="col col-1 col-lg-1">
@@ -35,40 +35,37 @@
         </tr>
     </thead>
     <tbody id="listBody">
-        <!-- Here is the layout of what the table looks like -->
+    <!-- Here is the layout of what the table looks like -->
+        {{#each this}}
             <tr>
                 <td>
                     <div class="row">
                         <div class="col col-1 col-lg-1">
-                            Hanson
+                            {{this.FirstName}}
                         </div>
                         <div class="col col-1 col-lg-1">
-                            Tim
+                            {{this.LastName}}
                         </div>
                         <div class="col col-1 col-lg-1">
-                            TH
+                            {{this.Initials}}
                         </div>
                         <div class="col col-1 col-lg-1">
-                            <select>
-                                <option>Dr.</option>
-                            </select>
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            ddd@gmail.com
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            612-666-3432
+                            {{this.Title}}
                         </div>
                         <div class="col col-1 col-lg-1">
-                            <select>
-                                <option>Surgeon</option>
-                            </select>
+                            {{this.Email}}
                         </div>
                         <div class="col col-1 col-lg-1">
-                            Plastics
+                            {{this.CellPhone}}
                         </div>
                         <div class="col col-1 col-lg-1">
-                            Plastics
+                            {{this.RoleName}}
+                        </div>
+                        <div class="col col-1 col-lg-1">
+                            {{this.Specialty}}
+                        </div>
+                        <div class="col col-1 col-lg-1">
+                            ******
                         </div>
                         <div class="col col-1 col-lg-1">
                             <i class="fa fa-trash-o" style="font-size: 20px"></i>
@@ -76,86 +73,7 @@
                     </div>
                 </td>
             </tr>
-            <tr>
-                <td>
-                    <div class="row">
-                        <div class="col col-1 col-lg-1">
-                            Hanson
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            Tim
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            TH
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            <select>
-                                <option>Dr.</option>
-                            </select>
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            ddd@gmail.com
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            612-666-3432
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            <select>
-                                <option>Surgeon</option>
-                            </select>
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            Plastics
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            Plastics
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            <i class="fa fa-trash-o" style="font-size: 20px"></i>
-                        </div>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <div class="row">
-                        <div class="col col-1 col-lg-1">
-                            Hanson
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            Tim
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            TH
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            <select>
-                                <option>Dr.</option>
-                            </select>
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            ddd@gmail.com
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            612-666-3432
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            <select>
-                                <option>Surgeon</option>
-                            </select>
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            Plastics
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            Plastics
-                        </div>
-                        <div class="col col-1 col-lg-1">
-                            <i class="fa fa-trash-o" style="font-size: 20px"></i>
-                        </div>
-                    </div>
-                </td>
-            </tr>
+        {{/each}}
       <!--  -->
     </tbody>
 </table>
