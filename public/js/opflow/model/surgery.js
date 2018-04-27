@@ -325,20 +325,60 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Add new item for use tracking to a specific surgery
+         * Add new procedure to a specific surgery
          * @param surgeryId
          * @param cptCode
          * @param successCallback
          */
         addSurgeryProcedure: function (surgeryId, cptCode, successCallback) {
             opflowXhr.post(
-                '/api/surgery/addSurgeryProcedure?' + $.param(
+                '/api/surgery/surgeryProcedure?' + $.param(
                     {
                         surgeryId: surgeryId,
                         cptCode: cptCode
                     }),
                 {
                     
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Toggle performed flag to a specific surgery procedure
+         * @param surgeryId
+         * @param cptCode
+         * @param successCallback
+         */
+        updateSurgeryProcedure: function (surgeryId, cptCode, isPerformed, successCallback) {
+            opflowXhr.put(
+                '/api/surgery/surgeryProcedure?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        cptCode: cptCode
+                    }),
+                {
+                    IsPerformed: isPerformed
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Remove procedure flag from a specific surgery
+         * @param surgeryId
+         * @param cptCode
+         * @param successCallback
+         */
+        deleteSurgeryProcedure: function (surgeryId, cptCode, successCallback) {
+            opflowXhr.delete(
+                '/api/surgery/surgeryProcedure?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        cptCode: cptCode
+                    }),
+                {
+
                 },
                 successCallback
             );

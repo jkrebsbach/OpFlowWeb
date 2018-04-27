@@ -114,6 +114,10 @@ define([
             addSurgeryProcedure();
         });
 
+        $('#content-app-heading').on('click', '.switch-procedure-active', function (e) {
+            updateSurgeryProcedure($(this));
+        });
+
         $('#content-app-heading').on('click', '.procedure-remove-sign', function (e) {
             deleteSurgeryProcedure();
         });
@@ -222,6 +226,19 @@ define([
 
         surgery.addSurgeryProcedure(surgery.SurgeryID, cptCode, function (data) {
             window.location.reload();
+        });
+    };
+
+    /**
+     * Update surgery procedure attributes
+     */
+    var updateSurgeryProcedure = function (procedureSwitch) {
+        var isPerformed = procedureSwitch.is(':checked');
+        var cptCode = procedureSwitch.data('cpt-code');
+
+
+        surgery.updateSurgeryProcedure(surgery.SurgeryID, cptCode, isPerformed, function (data) {
+            // No action needed
         });
     };
 
