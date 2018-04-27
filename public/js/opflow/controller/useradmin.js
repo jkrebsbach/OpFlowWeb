@@ -18,11 +18,12 @@ define(['jquery',
      * @return void
      */
 
+        var specialties = null;
 
     var init = function() {
 
         $("#content-app-heading").on("click", '#searchButton', function () {
-            searchUsersByOption($('#lastName').val(), $('#role').val(), $('#specialty').val());
+            searchUsersByOption();
         });
 
         $("#content-app-heading").on("click", '#clearButton', function(){
@@ -32,11 +33,11 @@ define(['jquery',
         });
 
         $('.action-buttons-table').on("click", '#new-user-button', function () {
-            saveNewUser();
+            showNewUserModal();
         });
 
-        $('#add-user-modal').on("click", '#add-user-button', function () {
-            showNewUserModal();
+        $('#add-user-modal').on("click", '#save-user-button', function () {
+            saveNewUser();
         });
 
         refreshPage();
@@ -52,52 +53,81 @@ define(['jquery',
         //Get list of specialties
         specialty.get(
             function (data) {
-                populateSpecialtyDropdown(data);
+                specialties = data;
+                populateSpecialtyDropdowns();
             }
         );
 
         //Get list of Roles
-        populateRoleDropdown(window.APP_ROLES_NAMES);
-    };
+        populateRoleDropdowns();
+        };
 
-        var showNewUserModal = function () {
-            $('#add-user-modal').modal('show');
-    };
-
-    var searchUsersByOption = function(nameSearchText, roleId, specialtyId){ //Toss in all parameters and only grab the necessary ones
-        users.searchUsersByOption(
-            nameSearchText, roleId, specialtyId, function (data) {
-                var compiledListTemplate = hbr.compile(listTemplate);
-
-                // Insert the compiled app-header-template into the DOM.
-                $('#search-list-target').html(compiledListTemplate(data));
-            }
-        );
-    };
-
-    var populateSpecialtyDropdown = function(data) {
-        $('#specialty').empty();
-        $('#specialty').append($('<option value=""></option'));
-        $.each(data,
-            function(i, item) {
-                $('#specialty').append($('<option>',
+        var populateSpecialtyDropdowns = function () {
+            $('.specialty-select').empty();
+            $('.specialty-select').append($('<option value=""></option'));
+            $.each(specialties, function (i, specialty) {
+                $('.specialty-select').append($('<option>',
                     {
-                        value: item.SpecialtyID,
-                        text: item.SpecialtyDescription
+                        value: specialty.SpecialtyID,
+                        text: specialty.SpecialtyDescription
                     }));
             });
-    };
+        };
 
-    var populateRoleDropdown = function (data){
-        $('#role').empty();
-        $('#role').append($('<option value=""></option'));
-        $.each(data, function (i, item) {
-            $('#role').append($('<option>', { 
-                value: item.RoleID,
-                text : item.RoleName
-            }));
-        });
-    }
+        var populateRoleDropdowns = function () {
+            var roles = window.APP_ROLES_NAMES;
+            $('.role-select').empty();
+            $('.role-select').append($('<option value=""></option'));
+            $.each(roles,
+                function (i, role) {
+                    $('.role-select').append($('<option>',
+                        {
+                            value: role.RoleID,
+                            text: role.RoleName
+                        }));
+                });
+        };
+
+        var showNewUserModal = function () {
+            $('#new-user-fname').val('');
+            $('#new-user-lname').val('');
+            $('#new-user-initials').val('');
+            $('#new-user-title').val('');
+            $('#new-user-email').val('');
+            $('#new-user-phone').val('');
+            $('#new-user-role').val('');
+            $('#new-user-specialty').val('');
+            $('#new-user-password').val('');
+
+            $('#add-user-modal').modal('show');
+        };
+
+        var searchUsersByOption = function () { //Toss in all parameters and only grab the necessary ones
+            var nameSearchText = $('#lastName').val();
+            var roleId = $('#role').val();
+            var specialtyId = $('#specialty').val();
+
+            users.searchUsersByOption(
+                nameSearchText, roleId, specialtyId, function (data) {
+                    var compiledListTemplate = hbr.compile(listTemplate);
+
+                    // Insert the compiled app-header-template into the DOM.
+                    $('#search-list-target').html(compiledListTemplate(data));
+                }
+            );
+        };
+
+        var checkPassword = function(str) {
+            // at least one number, one lowercase and one uppercase letter
+            // at least six characters
+            var re = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^0-9a-zA-Z]).{6,}/;
+            return re.test(str);
+        };
+
+        var checkEmail = function(email) {
+            var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        }
 
     var saveNewUser = function() {
         var fname = $('#new-user-fname').val();
@@ -106,13 +136,28 @@ define(['jquery',
         var title = $('#new-user-title').val();
         var email = $('#new-user-email').val();
         var phone = $('#new-user-phone').val();
-        var role = $('#new-user-role').val();
-        var specialty = $('#new-user-specialty').val();
+        var roleId = $('#new-user-role').val();
+        var specialtyId = $('#new-user-specialty').val();
         var password = $('#new-user-password').val();
 
-        users.createUser(fname, lname, initials, title, email, phone, role, specialty, password,function(data) {
+        if (!checkPassword(password)) {
+            alert(
+                'Password must be at least 6 characters, contain one number, one lowercase letter, one uppercase letter, and one special character');
+            return;
+        }
 
-            });
+        if (!checkEmail(email)) {
+            alert(
+                'Email is invalid');
+            return;
+        }
+
+        users.createUser(fname, lname, initials, title, email, phone, roleId, specialtyId, password, function (data) {
+            $('#add-user-modal').modal('hide');
+
+            // refresh user table as appropriate
+            searchUsersByOption();
+        });
     }
 
     // Initialize the page.
