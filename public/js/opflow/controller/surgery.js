@@ -105,6 +105,19 @@ define([
             updateSurgeryProperties();
         });
 
+        // Event handler for Add Procedure Button
+        $('#content-app-heading').on('click', '.procedure-add-sign', function (e) {
+            showAddProcedureModal();
+        });
+
+        $('#add-procedure-modal').on('click', '.add-procedure-button', function (e) {
+            addSurgeryProcedure();
+        });
+
+        $('#content-app-heading').on('click', '.procedure-remove-sign', function (e) {
+            deleteSurgeryProcedure();
+        });
+
         // Event handler for Select Card button
         $('#select-card-modal').on('click', '.select-card-button', function(e) {
              assignCardToSurgery($(this).data('card-id'));
@@ -185,6 +198,38 @@ define([
             var compiledListTemplate = hbr.compile(flowListTemplate);
             $('#flow-list-target').html(compiledListTemplate(context));
         });
+    };
+
+    /**
+     * Displays the Add procedure modal
+     */
+    var showAddProcedureModal = function () {
+        $('#new-procedure-cpt').val('');
+
+        $('#add-procedure-modal').modal('show');
+    };
+
+    /**
+     * Update room / start time properties for a surgery
+     */
+    var addSurgeryProcedure = function () {
+        var cptCode = $('#new-procedure-cpt').val();
+
+        if (cptCode == '' || cptCode.length < 5) {
+            alert('Please provide a valid CPT code');
+            return;
+        }
+
+        surgery.addSurgeryProcedure(surgery.SurgeryID, cptCode, function (data) {
+            window.location.reload();
+        });
+    };
+
+    /**
+     * Remove procedure from surgery
+     */
+    var deleteSurgeryProcedure = function() {
+        var deletion = confirm('Remove CPT from procedure?');
     };
 
     /**

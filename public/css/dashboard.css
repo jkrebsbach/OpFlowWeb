@@ -48,6 +48,10 @@
     border: 1px solid #000;
 }
 
+.procedure-add-sign {
+    visibility: hidden;
+}
+
 .img-thumbnail {
     margin: 15px;
 }

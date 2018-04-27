@@ -325,6 +325,26 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Add new item for use tracking to a specific surgery
+         * @param surgeryId
+         * @param cptCode
+         * @param successCallback
+         */
+        addSurgeryProcedure: function (surgeryId, cptCode, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/addSurgeryProcedure?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        cptCode: cptCode
+                    }),
+                {
+                    
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Update item usage counts for this surgery.
          * @param surgeryId
          * @param updatedCounts
