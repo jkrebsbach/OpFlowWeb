@@ -31,6 +31,14 @@ define(['jquery',
             $("#lastName").val(null);
         });
 
+        $('.action-buttons-table').on("click", '#new-user-button', function () {
+            saveNewUser();
+        });
+
+        $('#add-user-modal').on("click", '#add-user-button', function () {
+            showNewUserModal();
+        });
+
         refreshPage();
     }
 
@@ -52,7 +60,11 @@ define(['jquery',
         populateRoleDropdown(window.APP_ROLES_NAMES);
     };
 
-    function searchUsersByOption(nameSearchText, roleId, specialtyId){ //Toss in all parameters and only grab the necessary ones
+        var showNewUserModal = function () {
+            $('#add-user-modal').modal('show');
+    };
+
+    var searchUsersByOption = function(nameSearchText, roleId, specialtyId){ //Toss in all parameters and only grab the necessary ones
         users.searchUsersByOption(
             nameSearchText, roleId, specialtyId, function (data) {
                 var compiledListTemplate = hbr.compile(listTemplate);
@@ -63,18 +75,20 @@ define(['jquery',
         );
     };
 
-    function populateSpecialtyDropdown(data){
+    var populateSpecialtyDropdown = function(data) {
         $('#specialty').empty();
         $('#specialty').append($('<option value=""></option'));
-        $.each(data, function (i, item) {
-            $('#specialty').append($('<option>', { 
-                value: item.SpecialtyID,
-                text : item.SpecialtyDescription
-            }));
-        });
-    }
+        $.each(data,
+            function(i, item) {
+                $('#specialty').append($('<option>',
+                    {
+                        value: item.SpecialtyID,
+                        text: item.SpecialtyDescription
+                    }));
+            });
+    };
 
-    function populateRoleDropdown(data){
+    var populateRoleDropdown = function (data){
         $('#role').empty();
         $('#role').append($('<option value=""></option'));
         $.each(data, function (i, item) {
@@ -83,6 +97,22 @@ define(['jquery',
                 text : item.RoleName
             }));
         });
+    }
+
+    var saveNewUser = function() {
+        var fname = $('#new-user-fname').val();
+        var lname = $('#new-user-lname').val();
+        var initials = $('#new-user-initials').val();
+        var title = $('#new-user-title').val();
+        var email = $('#new-user-email').val();
+        var phone = $('#new-user-phone').val();
+        var role = $('#new-user-role').val();
+        var specialty = $('#new-user-specialty').val();
+        var password = $('#new-user-password').val();
+
+        users.createUser(fname, lname, initials, title, email, phone, role, specialty, password,function(data) {
+
+            });
     }
 
     // Initialize the page.
