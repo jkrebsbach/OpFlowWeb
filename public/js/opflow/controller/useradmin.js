@@ -20,54 +20,65 @@ define(['jquery',
 
         var specialties = null;
 
-    var init = function() {
+        var init = function() {
 
-        $("#content-app-heading").on("click", '#searchButton', function () {
-            searchUsersByOption();
-        });
+            $("#content-app-heading").on("click", '#searchButton', function () {
+                searchUsersByOption();
+            });
 
-        $("#content-app-heading").on("click", '#clearButton', function(){
-            $("#specialty").val(null);
-            $("#role").val(null);
-            $("#lastName").val(null);
-        });
+            $("#content-app-heading").on("click", '#clearButton', function(){
+                $("#specialty").val(null);
+                $("#role").val(null);
+                $("#lastName").val(null);
+            });
 
-        $('.action-buttons-table').on("click", '#new-user-button', function () {
-            showNewUserModal();
-        });
+            $('.action-buttons-table').on("click", '#new-user-button', function () {
+                showNewUserModal();
+            });
 
-        $('#add-user-modal').on("click", '#save-user-button', function () {
-            saveNewUser();
-        });
+            $('#add-user-modal').on("click", '#save-user-button', function () {
+                saveNewUser();
+            });
 
-        $('#search-list-target').on("click", 'i.delete-user-button', function () {
-            var userId = $(this).data('user-id');
-            users.deleteUser(userId, function(){
-                refreshPage();
-            })
-        });
+            $('#search-list-target').on("click", 'i.delete-user-button', function () {
+                deleteUser($(this));
+            });
         
-        refreshPage();
-    }
+            refreshPage();
+        }
 
-    var refreshPage = function () {
-        // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(template);
-        var context = { opflow: OpFlow };
-        $('#content-app-heading').html(compiledHeader(context));
+        var refreshPage = function () {
+            // Asynchronously load and compile the content-app-header template for this page.
+            var compiledHeader = hbr.compile(template);
+            var context = { opflow: OpFlow };
+            $('#content-app-heading').html(compiledHeader(context));
 
 
-        //Get list of specialties
-        specialty.get(
-            function (data) {
-                specialties = data;
-                populateSpecialtyDropdowns();
-            }
-        );
+            //Get list of specialties
+            specialty.get(
+                function (data) {
+                    specialties = data;
+                    populateSpecialtyDropdowns();
+                }
+            );
 
-        //Get list of Roles
-        populateRoleDropdowns();
+            //Get list of Roles
+            populateRoleDropdowns();
         };
+
+        var deleteUser = function (deleteButton) {
+            var confirmDelete = confirm('Delete this user?');
+
+            if (!confirmDelete)
+                return;
+
+            var userId = deleteButton.data('user-id');
+
+            users.deleteUser(userId, function () {
+                searchUsersByOption();
+            });
+            
+        }
 
         var populateSpecialtyDropdowns = function () {
             $('.specialty-select').empty();

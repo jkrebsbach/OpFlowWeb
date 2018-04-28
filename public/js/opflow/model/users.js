@@ -88,6 +88,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     {
                         id: id
                     }),
+                {},
                 successCallback
             );
         },
