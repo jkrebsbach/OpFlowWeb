@@ -79,6 +79,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
+         * Deletes a User
+         * @param id - optional - filter with portion of username string
+         */
+        deleteUser: function (id, successCallback) {
+            opflowXhr.delete(
+                '/api/user?' + $.param(
+                    {
+                        id: id
+                    }),
+                successCallback
+            );
+        },
+
+        /**
          * Passes a list of bundles belonging to the specified specialtyId to the success callback.
          * @param nameSearchText - optional - filter with portion of username string
          * @param roleId - optional - filter by user Role ID

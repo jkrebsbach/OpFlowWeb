@@ -40,6 +40,13 @@ define(['jquery',
             saveNewUser();
         });
 
+        $('#search-list-target').on("click", 'i.delete-user-button', function () {
+            var userId = $(this).data('user-id');
+            users.deleteUser(userId, function(){
+                refreshPage();
+            })
+        });
+        
         refreshPage();
     }
 
