@@ -59,6 +59,9 @@ define([
         flows.getDetails(flowId, function (data) {
             var flowTemplate = hbr.compile(tabsTemplate);
 
+            console.log(flowId);
+            console.log(data);
+
             var context = {
                 flow: data.Flow,
                 steps: data.Steps,
@@ -73,12 +76,6 @@ define([
                         flowId + '&flowImageId=' + flowImage.FlowImageID;
                 });
             });
-
-            Flow = data.Flow;
-            Steps = data.Steps;
-            Contents = data.Contents;
-            Notifications = data.Notifications;
-            Feedback = data.Feedback;
 
             var tabContent = flowTemplate(context);
             $('#flow-target').html(tabContent);

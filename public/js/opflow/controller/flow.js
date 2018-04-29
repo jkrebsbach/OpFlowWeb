@@ -6,10 +6,11 @@ define([
     'opflow/model/flows',
     'opflow/model/bundles',
     'opflow/model/procedures',
+    'opflow/model/rooms',
     'handlebars',
     'text!opflow/view/flow/app-content-header.html',
     'opflow/controller/flow-partial'
-], function($, flows, bundles, procedures, hbr, headerTemplate, flowPartial) {
+], function($, flows, bundles, procedures, rooms, hbr, headerTemplate, flowPartial) {
 
     var flowId = null;
 
@@ -61,15 +62,30 @@ define([
      */
     var initializeUpdateFlowModal = function() {
 
-        // Persist changes to the database
+        // Load existing room setups
+        rooms.getSetups(function(data) {
+            $.each(data, function() {
+                var html = '<option value="' + this.RoomSetupID + '">' + this.SetupName + '</option>';
+                $('#room-setup-id').append(html);
+            });
+        });
+
+        // Persist changes to the database when save button is clicked
         $('#save-flow-btn').on('click', function() {
+
+            var cardId = window.getParameterByName('cardId');
+            if (cardId == null) {
+                alert('Unable to create a new new flow outside of the context of a card.');
+                return;
+            }
 
             var $flowName = $('#flow-name');
             var $flowDuration = $('#flow-duration');
 
             var flowObject = {
                 FlowDescription: $flowName.val(),
-                TotalMinutes: $flowDuration.val()
+                TotalMinutes: $flowDuration.val(),
+                CardID: 6
             };
 
             /**
