@@ -209,6 +209,8 @@ define(['jquery',
             users.resetPassword(userId, password, confirm, function () {
                 $('#reset-password-modal').modal('hide');
 
+                alert('Password changed successfully.');
+
                 // refresh user table as appropriate
                 searchUsersByOption();
             });
