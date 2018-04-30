@@ -61,6 +61,28 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
+         * Resets password of user based on userID
+         * @param userId - required - ID of user
+         * @param NewPassword - required - new password
+         * @param ConfirmPassword - required - confirmation of new password
+         * @param successCallback - refreshes the search
+         */
+        resetPassword: function (userId, NewPassword, ConfirmPassword, successCallback) {
+            opflowXhr.post(
+                '/api/user/ResetPassword?' + $.param(
+                    {
+                        userId: userId
+                    }
+                ),
+                {
+                    NewPassword: NewPassword,
+                    ConfirmPassword: ConfirmPassword
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Passes a list of bundles belonging to the specified specialtyId to the success callback.
          * @param nameSearchText - optional - filter with portion of username string
          * @param roleId - optional - filter by user Role ID

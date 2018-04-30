@@ -19,6 +19,7 @@ define(['jquery',
      */
 
         var specialties = null;
+        var resetPasswordId = null;
 
         var init = function() {
 
@@ -40,8 +41,17 @@ define(['jquery',
                 saveNewUser();
             });
 
+            $('#reset-password-modal').on("click", '#change-password-button', function () {
+                changePassword(resetPasswordId);
+            });
+
             $('#search-list-target').on("click", 'i.delete-user-button', function () {
                 deleteUser($(this));
+            });
+
+            $('#search-list-target').on("click", 'button.reset-password-button', function () {
+                resetPasswordId = $(this).data('user-id'); //Have to store this as global for now...
+                showResetPasswordModal();
             });
         
             refreshPage();
@@ -120,6 +130,14 @@ define(['jquery',
             $('#add-user-modal').modal('show');
         };
 
+        var showResetPasswordModal = function () {
+            $('#new-password').val('');
+            $('#confirm-password').val('');
+
+            $('#reset-password-modal').modal('show');
+
+        };
+
         var searchUsersByOption = function () { //Toss in all parameters and only grab the necessary ones
             var nameSearchText = $('#lastName').val();
             var roleId = $('#role').val();
@@ -147,36 +165,54 @@ define(['jquery',
             return re.test(String(email).toLowerCase());
         }
 
-    var saveNewUser = function() {
-        var fname = $('#new-user-fname').val();
-        var lname = $('#new-user-lname').val();
-        var initials = $('#new-user-initials').val();
-        var title = $('#new-user-title').val();
-        var email = $('#new-user-email').val();
-        var phone = $('#new-user-phone').val();
-        var roleId = $('#new-user-role').val();
-        var specialtyId = $('#new-user-specialty').val();
-        var password = $('#new-user-password').val();
+        var saveNewUser = function() {
+            var fname = $('#new-user-fname').val();
+            var lname = $('#new-user-lname').val();
+            var initials = $('#new-user-initials').val();
+            var title = $('#new-user-title').val();
+            var email = $('#new-user-email').val();
+            var phone = $('#new-user-phone').val();
+            var roleId = $('#new-user-role').val();
+            var specialtyId = $('#new-user-specialty').val();
+            var password = $('#new-user-password').val();
 
-        if (!checkPassword(password)) {
-            alert(
-                'Password must be at least 6 characters, contain one number, one lowercase letter, one uppercase letter, and one special character');
-            return;
+            if (!checkPassword(password)) {
+                alert(
+                    'Password must be at least 6 characters, contain one number, one lowercase letter, one uppercase letter, and one special character');
+                return;
+            }
+
+            if (!checkEmail(email)) {
+                alert(
+                    'Email is invalid');
+                return;
+            }
+
+            users.createUser(fname, lname, initials, title, email, phone, roleId, specialtyId, password, function (data) {
+                $('#add-user-modal').modal('hide');
+
+                // refresh user table as appropriate
+                searchUsersByOption();
+            });
         }
 
-        if (!checkEmail(email)) {
-            alert(
-                'Email is invalid');
-            return;
+        var changePassword = function(userId) {
+            var password = $('#new-password').val();
+            var confirm = $('#confirm-password').val();
+
+            if (!checkPassword(password)) {
+                alert(
+                    'Password must be at least 6 characters, contain one number, one lowercase letter, one uppercase letter, and one special character');
+                return;
+            }
+
+            users.resetPassword(userId, password, confirm, function () {
+                $('#reset-password-modal').modal('hide');
+
+                // refresh user table as appropriate
+                searchUsersByOption();
+            });
         }
-
-        users.createUser(fname, lname, initials, title, email, phone, roleId, specialtyId, password, function (data) {
-            $('#add-user-modal').modal('hide');
-
-            // refresh user table as appropriate
-            searchUsersByOption();
-        });
-    }
 
     // Initialize the page.
     init();
