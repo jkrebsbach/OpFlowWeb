@@ -70,6 +70,13 @@ define([
             });
         });
 
+        // Event handler for Add Step button
+        $('#add-step-btn').on('click', function(e) {
+            e.preventDefault();
+            var html = '<tr><td><input type="text" class="flow-step-name"></td><td><input type="text" class="flow-step-duration"></td></tr>';
+            $('#flow-steps-list').append(html);
+        });
+
         // Persist changes to the database when save button is clicked
         $('#save-flow-btn').on('click', function() {
 
@@ -85,7 +92,28 @@ define([
             var flowObject = {
                 FlowDescription: $flowName.val(),
                 TotalMinutes: $flowDuration.val(),
-                CardID: 6
+                CardID: cardId
+            };
+
+            /**
+             * Create new steps for the flow
+             * @param flowId
+             */
+            var createSteps = function(flowId) {
+                var steps = [];
+                var stepId = 1;
+                $('#flow-steps-list').find('tr').each(function() {
+                    var $this = $(this);
+                    var step = {
+                        StepDuration: $this.find('.flow-step-duration').val(),
+                        StepDescription: $this.find('.flow-step-name').val(),
+                        StepID: stepId++
+                    };
+                    steps.push(step);
+                });
+                flows.createFlowSteps(flowId, steps, function() {
+                    reloadPage(flowId);
+                });
             };
 
             /**
@@ -102,7 +130,7 @@ define([
                 flowObject.FlowID = flowId;
                 flows.update(flowId, flowObject, reloadPage);
             } else {
-                flows.save(flowObject, reloadPage);
+                flows.save(flowObject, createSteps);
             }
         });
     };

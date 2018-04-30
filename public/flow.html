@@ -274,6 +274,36 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                             </select>
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label class="col col-2 col-lg-2 control-label">Flow Steps</label>
+                        <div class="col col-10 col-lg-10">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Step Name</th>
+                                        <th>Step Duration (Minutes)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="flow-steps-list">
+                                    <tr>
+                                        <td>
+                                            <input type="text" class="flow-step-name">
+                                        </td>
+                                        <td>
+                                            <input type="text" class="flow-step-duration">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="2">
+                                            <button class="btn btn-default" id="add-step-btn">Add Step</button>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
                 </form>
             </div>
             <div class="modal-footer">

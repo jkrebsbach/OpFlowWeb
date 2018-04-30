@@ -170,6 +170,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Add flow steps to an existing flow.
+         * @param flowId
+         * @param steps
+         * @param successCallback
+         */
+        createFlowSteps: function(flowId, steps, successCallback) {
+            opflowXhr.put(
+                '/api/flow/steps?flowId=' + flowId,
+                steps,
+                successCallback
+            );
+        },
+
+        /**
          * Creates a new flow object.
          * @param flowObject
          * @param function successCallback

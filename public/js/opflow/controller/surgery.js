@@ -155,7 +155,6 @@ define([
             var compiledHeaderTemplate = hbr.compile(cardHeaderTemplate);
             $('#card-list-app-header-target').html(compiledHeaderTemplate);
             var context = { cards: data, userSelect: true, newCardButton: false };
-            console.log(context);
             var compiledListTemplate = hbr.compile(cardListTemplate);
             $('#card-list-target').html(compiledListTemplate(context));
         });
