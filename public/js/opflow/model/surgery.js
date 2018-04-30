@@ -178,6 +178,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Passes a list of procedures associated to the specified surgery to the success callback.
+         * @param surgeryId
+         * @param successCallback
+         */
+        getProcedures: function (surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/Procedures',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided surgery object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback
@@ -281,6 +296,90 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                         roomSetupId: roomSetupId
                     }),
                 {},
+                successCallback
+            );
+        },
+
+        /**
+         * Add new item for use tracking to a specific surgery
+         * @param surgeryId
+         * @param itemType
+         * @param itemId
+         * @param quantity
+         * @param successCallback
+         */
+        addSurgeryItemUse: function (surgeryId, trayId, itemId, quantity, successCallback)
+        {
+            opflowXhr.post(
+                '/api/surgery/addSurgeryItemUse?' + $.param(
+                    {
+                        surgeryId: surgeryId
+                    }),
+                {
+                    TrayID: trayId,
+                    ItemID: itemId,
+                    Quantity: quantity
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Add new procedure to a specific surgery
+         * @param surgeryId
+         * @param cptCode
+         * @param successCallback
+         */
+        addSurgeryProcedure: function (surgeryId, cptCode, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/surgeryProcedure?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        cptCode: cptCode
+                    }),
+                {
+                    
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Toggle performed flag to a specific surgery procedure
+         * @param surgeryId
+         * @param cptCode
+         * @param successCallback
+         */
+        updateSurgeryProcedure: function (surgeryId, cptCode, isPerformed, successCallback) {
+            opflowXhr.put(
+                '/api/surgery/surgeryProcedure?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        cptCode: cptCode
+                    }),
+                {
+                    IsPerformed: isPerformed
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Remove procedure flag from a specific surgery
+         * @param surgeryId
+         * @param cptCode
+         * @param successCallback
+         */
+        deleteSurgeryProcedure: function (surgeryId, cptCode, successCallback) {
+            opflowXhr.delete(
+                '/api/surgery/surgeryProcedure?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        cptCode: cptCode
+                    }),
+                {
+
+                },
                 successCallback
             );
         },

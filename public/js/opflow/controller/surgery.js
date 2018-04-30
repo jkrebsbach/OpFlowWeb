@@ -15,6 +15,7 @@ define([
     'text!opflow/view/flow-list/app-content-header.html',
     'text!opflow/view/flow-list/list.html',
     'opflow/controller/debrief',
+    'opflow/controller/surgery-procedure',
     'opflow/model/cards',
     'opflow/model/rooms',
     'opflow/model/flows',
@@ -43,6 +44,7 @@ define([
     flowHeaderTemplate,
     flowListTemplate,
     debriefController,
+    surgeryProcedureController,
     cards,
     rooms,
     flows,
@@ -104,7 +106,6 @@ define([
         $('#edit-surgery-modal').on('click', '.update-surgery-properties-button', function (e) {
             updateSurgeryProperties();
         });
-
         // Event handler for Select Card button
         $('#select-card-modal').on('click', '.select-card-button', function(e) {
              assignCardToSurgery($(this).data('card-id'));
@@ -187,6 +188,7 @@ define([
         });
     };
 
+   
     /**
      * Displays the Edit Surgery modal
      */
@@ -212,13 +214,13 @@ define([
 
         // Only send broadcast messages to "Role 100" users
         users.searchUsers(null, 100, function (data) {
-            data.unshift({ UserID: '', LastName: 'No Message' });
+            data.unshift({ UserID: '', FirstName:'', LastName: 'No Message' });
 
             $('select.surgery-edit-broadcast').empty();
             $.each(data, function (i, item) {
                 $('select.surgery-edit-broadcast').append($('<option>', {
                     value: item.UserID,
-                    text: item.LastName
+                    text: item.FirstName + ' ' + item.LastName
                 }));
             });
         });
@@ -256,6 +258,7 @@ define([
 
             // Load surgery debrief tab
             debriefController.loadSurgeryDebriefData(surgery);
+            surgeryProcedureController.loadProcedureEditSurgery(surgery);
             
             // Update the Edit Room Setup button link
             var $editRoomSetupBtn = $('#edit-room-setup-btn');
@@ -291,15 +294,15 @@ define([
                 // Wire up send message buttons
                 $('button.chat-panel-send').attr('data-surgery-id', surgeryId);
 
-                if (surgery.BundleID == null) {
-                    $('#flow-procedure-list').html('No bundle assigned to surgery');
-                    return;
-                }
                 // Populate the Flow Procedures List
-                bundles.getProcedures(surgery.BundleID,
+                surgery.getProcedures(surgery.SurgeryID,
                     function (data) {
-                        var procedureTemplate = hbr.compile(flowProcedureListTemplate);
-                        $('#flow-procedure-list').html(procedureTemplate(data));
+                        if (data.length == 0) {
+                            $('#flow-procedure-list').html('No bundle assigned to surgery');
+                        } else {
+                            var procedureTemplate = hbr.compile(flowProcedureListTemplate);
+                            $('#flow-procedure-list').html(procedureTemplate(data));
+                        }
                     });
             });
 

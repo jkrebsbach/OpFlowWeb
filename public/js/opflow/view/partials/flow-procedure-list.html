@@ -1,24 +1,30 @@
 <table class="app-header-table">
     <thead>
-    <tr>
-        <th class="content-app-heading-table-label">Procedure(s)</th>
-        <th class="content-app-heading-table-label">Status</th>
-        <th class="content-app-heading-table-label">CPT</th>
-        <th></th>
-    </tr>
+        <tr class="content-app-heading-table-label">
+            <th>Procedure(s)</th>
+            <th>Status</th>
+            <th>Performed</th>
+            <th>CPT</th>
+            <th class="procedure-add-sign"><em class="icon-plus"></em></th>
+        </tr>
     </thead>
     <tbody>
     {{#each this}}
     <tr>
         <td>{{ProcedureDescription}}</td>
+        <td>{{ProcedureStatus}}</td>
         <td>
             <label class="switch switch-sm">
-                <input checked="" type="checkbox">
+                <input 
+                    {{#if ProcedurePerformed}}
+                    checked="" 
+                    {{/if}}
+                    type="checkbox" class="switch-procedure-active" data-cpt-code="{{CPTCode}}">
                 <span></span>
             </label>
         </td>
         <td>{{CPTCode}}</td>
-        <td class="remove-sign"><em class="icon-close"></em></td>
+        <td class="procedure-remove-sign remove-sign"><em class="icon-close"></em></td>
     </tr>
     {{/each}}
     </tbody>

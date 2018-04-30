@@ -427,9 +427,13 @@
             </div>
         </div>
     </div>
+
+    <!-- Debrief modals-->    
+    <div id="debrief-modal-container" class="dashboard-debrief">
+    </div>
     
-    <div id="debrief-modal-container">
-    
+    <!-- Surgery procedure edit modals -->
+    <div id="surgery-procedure-edit-modal-container">
     </div>
 
     <!-- New Item - add to use count modal -->
@@ -458,7 +462,7 @@
                                 <select class="form-control select2Theme new-item-select"></select>
                             </div>
                             <div class="col col-5 col-lg-5">
-                                <input type="number" class="new-item-quantity" />
+                                <input type="number" class="form-control new-item-quantity" />
                             </div>
                         </div>
                         <div class="row">
@@ -486,10 +490,12 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td style="border: 1px solid {{this.RoleColor}};">
+                        <td style="border: 1px solid {{this.RoleColor}}; padding: 0px;">
                             <div class="bounding-cell">
                                 {{#each this.FlowInstructions}}
-                                    {{this.StepInstruction}}<hr style="margin:5px;" />
+                                <div class="row-striped" style="padding: 5px;">
+                                        {{this.StepInstruction}}
+                                </div>
                                 {{/each}}
                             </div>
                         </td>

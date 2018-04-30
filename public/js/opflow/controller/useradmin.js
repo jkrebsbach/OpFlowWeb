@@ -18,193 +18,203 @@ define(['jquery',
      * @return void
      */
 
+        var specialties = null;
+        var resetPasswordId = null;
 
-    var option = "";
-    var roleList = new Array();
-    var init = function() {
+        var init = function() {
 
-        // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(template);
-        var context = { opflow: OpFlow };
-        var compiledListTemplate = hbr.compile(listTemplate);
+            $("#content-app-heading").on("click", '#searchButton', function () {
+                searchUsersByOption();
+            });
 
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader(context));
-        $('#search-list-target').html(compiledListTemplate);
+            $("#content-app-heading").on("click", '#clearButton', function(){
+                $("#specialty").val(null);
+                $("#role").val(null);
+                $("#lastName").val(null);
+            });
 
+            $('.action-buttons-table').on("click", '#new-user-button', function () {
+                showNewUserModal();
+            });
+
+            $('#add-user-modal').on("click", '#save-user-button', function () {
+                saveNewUser();
+            });
+
+            $('#reset-password-modal').on("click", '#change-password-button', function () {
+                changePassword(resetPasswordId);
+            });
+
+            $('#search-list-target').on("click", 'i.delete-user-button', function () {
+                deleteUser($(this));
+            });
+
+            $('#search-list-target').on("click", 'button.reset-password-button', function () {
+                resetPasswordId = $(this).data('user-id'); //Have to store this as global for now...
+                showResetPasswordModal();
+            });
         
-        //Get list of specialties
-        specialty.get(
-            function(data){
-                populateSpecialtyDropdown(data);
-            }
-        );
-
-        //Get list of Roles
-        populateRoleDropdown(window.APP_ROLES_NAMES);
-
-        //Place them in a table to be grabbed later
-        $.each(window.APP_ROLES_NAMES, function(i, item){
-            var id = item.RoleID;
-            var name = item.RoleName;
-            roleList[i] = [ id, name ];
-            console.log(roleList[i]);
-        });
-
-
-
-
-        $('#specialty').focusin(function (){
-            option = "searchSpecialty";
-            $("#lastName").prop("disabled", true);
-            $("#role").prop("disabled", true);
-        });
-
-        $('#specialty').focusout(function (){
-            //if surgeonName is set to blank (or first element), reenable
-            if($("select[id='specialty']")[0].selectedIndex == 0){
-                searchOption = "searchName";
-                $("#lastName").prop("disabled", false);
-                $("#role").prop("disabled", false);
-            }
-        });
-
-        $('#role').focusin(function (){
-            option = "searchRole";
-            $("#lastName").prop("disabled", true);
-            $("#specialty").prop("disabled", true);
-        });
-
-        $('#role').focusout(function (){
-            //if surgeonName is set to blank (or first element), reenable
-            if($("select[id='role']")[0].selectedIndex == 0){
-                searchOption = "searchName";
-                $("#lastName").prop("disabled", false);
-                $("#specialty").prop("disabled", false);
-            }
-        });
-
-        $('#lastName').focusin(function (){
-            option = "searchName";
-            $("#role").prop("disabled", true);
-            $("#specialty").prop("disabled", true);
-        });
-
-        $('#lastName').focusout(function (){
-            //if surgeonName is set to blank (or first element), reenable
-            if( $(this).val().length === 0 ) {
-                searchOption = "searchName";
-                $("#role").prop("disabled", false);
-                $("#specialty").prop("disabled", false);
-            }
-        });
-
-        
-        $( "#searchButton" ).on( "click", function(){
-            if(option = "searchName"){
-                searchUsersByOption($('#lastName').val(),null,null);
-            }
-            else if(option = "searchRole"){
-                searchUsersByOption(null,$('#role').val(),null);
-            }
-            else if(option = "searchSpecialty"){
-                searchUsersByOption(null,null,$('#specialty').val())
-            }
-        });
-
-        $( "#clearButton" ).on( "click", function(){
-            $("#specialty").val(null);
-            $("#role").val(null);
-            $("#lastName").val(null);
-            $("#role").prop("disabled", false);
-            $("#specialty").prop("disabled", false);
-            $("#lastName").prop("disabled", false);
-        });
-
-    }
-
-    function searchUsersByOption(nameSearchText, roleId, specialtyId){ //Toss in all parameters and only grab the necessary ones
-        if(option == "searchName"){
-            users.searchUsersByOption(
-                nameSearchText,
-                null,
-                null,
-                function(data){
-                    $('#listBody').empty();
-                    var roleName;
-                    $.each(data, function(i, item){
-                        $.each(roleList, function(j, item2){
-                            if(item.RoleID == roleList[j][0]){
-                                roleName = roleList[j][1];
-                            }
-                        });
-                        $('#listBody').append('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + item.FirstName + '</div><div class="col col-1 col-lg-1">' + item.LastName + '</div><div class="col col-1 col-lg-1">' + item.Initials + '</div><div class="col col-1 col-lg-1"><select><option>' + item.Title + '</option></select></div><div class="col col-2 col-lg-2">' + item.Email + '</div><div class="col col-1 col-lg-1">' + item.CellPhone + '</div><div class="col col-1 col-lg-1"><select><option>' + roleName + '</option></select></div><div class="col col-1 col-lg-1">' + item.Specialty + '</div><div class="col col-1 col-lg-1"><button class="btn btn-info" id="reset-id-' + item.UserID + '">Reset</button></div><div class="col col-1 col-lg-1"><i id="delete-id-' + item.UserID + '" class="fa fa-trash-o" style="font-size: 20px"></i></div></div></td></tr>');
-                    });
-                }
-            );
+            refreshPage();
         }
 
-        else if(option == "searchRole"){
-            users.searchUsersByOption(
-                null,
-                roleId,
-                null,
-                function(data){
-                    $('#listBody').empty();
-                    var roleName;
-                    $.each(data, function(i, item){
-                        $.each(roleList, function(j, item2){
-                            if(item.RoleID == roleList[j][0]){
-                                roleName = roleList[j][1];
-                            }
-                        });
-                        $('#listBody').append('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + item.FirstName + '</div><div class="col col-1 col-lg-1">' + item.LastName + '</div><div class="col col-1 col-lg-1">' + item.Initials + '</div><div class="col col-1 col-lg-1"><select><option>' + item.Title + '</option></select></div><div class="col col-2 col-lg-2">' + item.Email + '</div><div class="col col-1 col-lg-1">' + item.CellPhone + '</div><div class="col col-1 col-lg-1"><select><option>' + roleName + '</option></select></div><div class="col col-1 col-lg-1">' + item.Specialty + '</div><div class="col col-1 col-lg-1"><button class="btn btn-info" id="reset-id-' + item.UserID + '">Reset</button></div><div class="col col-1 col-lg-1"><i id="delete-id-' + item.UserID + '" class="fa fa-trash-o" style="font-size: 20px"></i></div></div></td></tr>');
-                    });
+        var refreshPage = function () {
+            // Asynchronously load and compile the content-app-header template for this page.
+            var compiledHeader = hbr.compile(template);
+            var context = { opflow: OpFlow };
+            $('#content-app-heading').html(compiledHeader(context));
+
+
+            //Get list of specialties
+            specialty.get(
+                function (data) {
+                    specialties = data;
+                    populateSpecialtyDropdowns();
                 }
             );
+
+            //Get list of Roles
+            populateRoleDropdowns();
+        };
+
+        var deleteUser = function (deleteButton) {
+            var confirmDelete = confirm('Delete this user?');
+
+            if (!confirmDelete)
+                return;
+
+            var userId = deleteButton.data('user-id');
+
+            users.deleteUser(userId, function () {
+                searchUsersByOption();
+            });
+            
         }
-        else if(option == "searchSpecialty"){
+
+        var populateSpecialtyDropdowns = function () {
+            $('.specialty-select').empty();
+            $('.specialty-select').append($('<option value=""></option'));
+            $.each(specialties, function (i, specialty) {
+                $('.specialty-select').append($('<option>',
+                    {
+                        value: specialty.SpecialtyID,
+                        text: specialty.SpecialtyDescription
+                    }));
+            });
+        };
+
+        var populateRoleDropdowns = function () {
+            var roles = window.APP_ROLES_NAMES;
+            $('.role-select').empty();
+            $('.role-select').append($('<option value=""></option'));
+            $.each(roles,
+                function (i, role) {
+                    $('.role-select').append($('<option>',
+                        {
+                            value: role.RoleID,
+                            text: role.RoleName
+                        }));
+                });
+        };
+
+        var showNewUserModal = function () {
+            $('#new-user-fname').val('');
+            $('#new-user-lname').val('');
+            $('#new-user-initials').val('');
+            $('#new-user-title').val('');
+            $('#new-user-email').val('');
+            $('#new-user-phone').val('');
+            $('#new-user-role').val('');
+            $('#new-user-specialty').val('');
+            $('#new-user-password').val('');
+
+            $('#add-user-modal').modal('show');
+        };
+
+        var showResetPasswordModal = function () {
+            $('#new-password').val('');
+            $('#confirm-password').val('');
+
+            $('#reset-password-modal').modal('show');
+
+        };
+
+        var searchUsersByOption = function () { //Toss in all parameters and only grab the necessary ones
+            var nameSearchText = $('#lastName').val();
+            var roleId = $('#role').val();
+            var specialtyId = $('#specialty').val();
+
             users.searchUsersByOption(
-                null,
-                null,
-                specialtyId,
-                function(data){
-                    $('#listBody').empty();
-                    var roleName;
-                    $.each(data, function(i, item){
-                        $.each(roleList, function(j, item2){
-                            if(item.RoleID == roleList[j][0]){
-                                roleName = roleList[j][1];
-                            }
-                        });
-                        $('#listBody').append('<tr><td><div class="row"><div class="col col-1 col-lg-1">' + item.FirstName + '</div><div class="col col-1 col-lg-1">' + item.LastName + '</div><div class="col col-1 col-lg-1">' + item.Initials + '</div><div class="col col-1 col-lg-1"><select><option>' + item.Title + '</option></select></div><div class="col col-2 col-lg-2">' + item.Email + '</div><div class="col col-1 col-lg-1">' + item.CellPhone + '</div><div class="col col-1 col-lg-1"><select><option>' + roleName + '</option></select></div><div class="col col-1 col-lg-1">' + item.Specialty + '</div><div class="col col-1 col-lg-1"><button class="btn btn-info" id="reset-id-' + item.UserID + '">Reset</button></div><div class="col col-1 col-lg-1"><i id="delete-id-' + item.UserID + '" class="fa fa-trash-o" style="font-size: 20px"></i></div></div></td></tr>');
-                    });
+                nameSearchText, roleId, specialtyId, function (data) {
+                    var compiledListTemplate = hbr.compile(listTemplate);
+
+                    // Insert the compiled app-header-template into the DOM.
+                    $('#search-list-target').html(compiledListTemplate(data));
                 }
             );
+        };
+
+        var checkPassword = function(str) {
+            // at least one number, one lowercase and one uppercase letter
+            // at least six characters
+            var re = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^0-9a-zA-Z]).{6,}/;
+            return re.test(str);
+        };
+
+        var checkEmail = function(email) {
+            var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
         }
-    }
 
-    function populateSpecialtyDropdown(data){
-        $('#specialty').empty();
-        $('#specialty').append($('<option value=""></option'));
-        $.each(data, function (i, item) {
-            $('#specialty').append($('<option>', { 
-                value: item.SpecialtyID,
-                text : item.SpecialtyDescription
-            }));
-        });
-    }
+        var saveNewUser = function() {
+            var fname = $('#new-user-fname').val();
+            var lname = $('#new-user-lname').val();
+            var initials = $('#new-user-initials').val();
+            var title = $('#new-user-title').val();
+            var email = $('#new-user-email').val();
+            var phone = $('#new-user-phone').val();
+            var roleId = $('#new-user-role').val();
+            var specialtyId = $('#new-user-specialty').val();
+            var password = $('#new-user-password').val();
 
-    function populateRoleDropdown(data){
-        $('#role').empty();
-        $('#role').append($('<option value=""></option'));
-        $.each(data, function (i, item) {
-            $('#role').append($('<option>', { 
-                value: item.RoleID,
-                text : item.RoleName
-            }));
-        });
-    }
+            if (!checkPassword(password)) {
+                alert(
+                    'Password must be at least 6 characters, contain one number, one lowercase letter, one uppercase letter, and one special character');
+                return;
+            }
+
+            if (!checkEmail(email)) {
+                alert(
+                    'Email is invalid');
+                return;
+            }
+
+            users.createUser(fname, lname, initials, title, email, phone, roleId, specialtyId, password, function (data) {
+                $('#add-user-modal').modal('hide');
+
+                // refresh user table as appropriate
+                searchUsersByOption();
+            });
+        }
+
+        var changePassword = function(userId) {
+            var password = $('#new-password').val();
+            var confirm = $('#confirm-password').val();
+
+            if (!checkPassword(password)) {
+                alert(
+                    'Password must be at least 6 characters, contain one number, one lowercase letter, one uppercase letter, and one special character');
+                return;
+            }
+
+            users.resetPassword(userId, password, confirm, function () {
+                $('#reset-password-modal').modal('hide');
+
+                alert('Password changed successfully.');
+
+                // refresh user table as appropriate
+                searchUsersByOption();
+            });
+        }
 
     // Initialize the page.
     init();

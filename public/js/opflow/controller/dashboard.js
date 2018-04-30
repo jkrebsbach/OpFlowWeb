@@ -11,6 +11,7 @@ define([
     'text!opflow/view/dashboard/card-items.html',
     'text!opflow/view/dashboard/use-counts.html',
     'opflow/controller/debrief',
+    'opflow/controller/surgery-procedure',
     'opflow/model/bundles',
     'opflow/model/cards',
     'opflow/model/dashboard',
@@ -36,6 +37,7 @@ define([
     cardItemCountTemplate,
     cardItemUseCountTemplate,
     debriefController,
+    surgeryProcedureController,
     bundles,
     cards,
     dashboard,
@@ -55,7 +57,6 @@ define([
     // Which card, flow, patient, and room are assigned to this surgery
     var surgeryId = window.currentSurgeryId();
 
-    var procedures;
     var roomSetup;
 
     var flowSteps = null;
@@ -75,11 +76,11 @@ define([
 
         // Event handler for New Item For Use button
         $('#select-counts-modal').on('click', '.new-item-button', function (e) {
-            showNewItemSurgeryUseModel($(this).data('item-type'));
+            showNewItemSurgeryUseModel($(this));
         });
 
         $('#new-item-modal').on('click', '.add-new-item-button', function(e) {
-            addNewItemSurgeryUse();
+            addNewItemSurgeryUse($(this));
         });
 
         // Event handler for select-all switch command
@@ -305,6 +306,7 @@ define([
                 surgery.map(data);
 
                 debriefController.loadDebriefSurgery(surgery);
+                surgeryProcedureController.loadProcedureEditSurgery(surgery);
 
                 flowPartial.setFlowId(surgery.FlowID);
                 flowPartial.init(loadStepToDashboard);
@@ -316,6 +318,7 @@ define([
             });
     };
 
+    var stepTimingRefresh = null;
     var loadSurgeryTimings = function () {
         // Populate page header
         curStep = null;
@@ -340,9 +343,13 @@ define([
 
             var compiledHeader = hbr.compile(headerTemplate);
             $('#content-app-heading').html(compiledHeader(context));
-            
-            // Refresh countdown timers every 1 seconds
-            setInterval(updateStepTimings, 1 * 1000);
+
+            refreshCountdownElements();
+
+            if (stepTimingRefresh == null) {
+                // Refresh countdown timers every 1 seconds
+                stepTimingRefresh = setInterval(updateStepTimings, 1 * 1000);
+            }
 
             // Additional header details go here...
             loadSurgeryUsers();
@@ -353,16 +360,14 @@ define([
 
 
     var loadSurgeryProcedures = function () {
-        if (surgery.BundleID == null) {
-            $('#flow-procedure-list').html('No bundle assigned to surgery');
-            return;
-        }
-
-        bundles.getProcedures(surgery.BundleID,
+        surgery.getProcedures(surgery.SurgeryID,
             function (data) {
-                procedures = data;
-                var procedureTemplate = hbr.compile(flowProcedureListTemplate);
-                $('#flow-procedure-list').html(procedureTemplate(data));
+                if (data.length == 0) {
+                    $('#flow-procedure-list').html('No bundle assigned to surgery');
+                } else {
+                    var procedureTemplate = hbr.compile(flowProcedureListTemplate);
+                    $('#flow-procedure-list').html(procedureTemplate(data));
+                }
             });
     }
 
@@ -517,12 +522,17 @@ define([
     var delayCountdownDiv = null;
     var delayCountdownIcon = null;
 
+    var refreshCountdownElements = function () {
+        procedureCountdownDiv = $('#procedure-countdown');
+        stepCountdownDiv = $('#step-countdown');
+        delayCountdownDiv = $('#delay-countdown');
+        delayCountdownIcon = $('#delay-countdown-icon');
+        
+    }
+
     var updateStepTimings = function () {
         if (procedureCountdownDiv == null) {
-            procedureCountdownDiv = $('#procedure-countdown');
-            stepCountdownDiv = $('#step-countdown');
-            delayCountdownDiv = $('#delay-countdown');
-            delayCountdownIcon = $('#delay-countdown-icon');
+            return; // error condition
         }
 
 
@@ -593,8 +603,12 @@ define([
     /**
      * Displays the New Item For Surgery Use modal
      */
-    var showNewItemSurgeryUseModel = function(itemType) {
+    var showNewItemSurgeryUseModel = function (button) {
+        var itemType = button.data('item-type');
+        var trayId = button.closest('.tab-pane').data('tray-id');
+
         $('#new-item-modal').modal('show');
+        $('.add-new-item-button').attr('data-tray-id', trayId);
 
         item.find(itemType, null, null, function (items) {
             items = _.sortBy(items, 'ItemDescription');
@@ -612,13 +626,25 @@ define([
     /***
      * Add new item to surgery for use
      */
-    var addNewItemSurgeryUse = function() {
+    var addNewItemSurgeryUse = function(button) {
         var quantity = $('.new-item-quantity').val();
+        var itemId = $('.new-item-select').val();
+
+        var trayId = button.data('tray-id');
+        if (trayId == '')
+            trayId = null;
 
         if (quantity == '') {
             alert('Please enter quantity');
             return;
         }
+
+        surgery.addSurgeryItemUse(surgeryId, trayId, itemId, quantity, function () {
+            $('#new-item-modal').modal('hide');
+
+            $('.tray-data').remove();
+            setupItemCountTabs();
+        });
     }
 
     /**
@@ -713,14 +739,14 @@ define([
 
                 $.each(data.Trays, function (trayItemID, trayItems) {
                     // create the tab
-                    $('<li><a href="#tab' +
+                    $('<li class="tray-data"><a href="#tab' +
                         trayItemID +
                         '" data-toggle="tab">' +
                         trayItems[0].ItemType +
                         '</a></li>').prependTo('#tray-tab-list');
 
                     // create the tab content
-                    $('<div class="tab-pane" id="tab' +
+                    $('<div class="tab-pane tray-data" id="tab' +
                         trayItemID +
                         '" data-type="tray" data-tray-id="' +
                         trayItemID +

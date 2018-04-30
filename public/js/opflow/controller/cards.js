@@ -142,15 +142,26 @@ define([
         var $this = $(this);
         var $readRow = $this.parent().parent();
         var $editRow = $readRow.next();
+        var itemId = $editRow.data('item-id');
         $readRow.addClass('hidden');
         $editRow
             .removeClass('hidden')
 
             // Save Item button clicked
             .on('click', '.item-save', function(e) {
+
+                // Update the user interface
                 e.preventDefault();
                 $editRow.addClass('hidden');
                 $readRow.removeClass('hidden');
+
+                // Persist the changes to the database.
+                var openQuantity = $editRow.find('.item-edit-open').val();
+                var holdQuantity = $editRow.find('.item-edit-hold').val();
+                cards.updateQuantity(cardId, itemId, openQuantity, holdQuantity, function(data) {
+                    $readRow.find('.read-qty-open').text(openQuantity);
+                    $readRow.find('.read-qty-hold').text(holdQuantity);
+                });
             })
 
             // Discard Edits button clicked
@@ -228,7 +239,9 @@ define([
 
             if (cardId != null) {
                 cardObject.CardId = cardId;
-                cards.update(cardId, cardObject, reloadPage);
+                cards.update(cardId, cardObject, function(data) {
+                    reloadPage(cardId);
+                });
             } else {
                 cards.save(cardObject, reloadPage);
             }

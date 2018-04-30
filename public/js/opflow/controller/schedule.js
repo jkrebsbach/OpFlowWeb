@@ -1,14 +1,16 @@
 /**
  * /schedule.html page.
  */
-define(['jquery', 
-        'opflow/model/schedule',
-        'opflow/model/room', 
-        'opflow/model/patient',
-        'opflow/model/surgery',
-        'handlebars', 
-        'text!opflow/view/schedule/app-content-header.html'], 
-        function($, schedule, room, patient, surgery, hbr, template) {
+define(['jquery',
+    'handlebars',
+    'select2',
+    'opflow/controller/debrief',
+    'opflow/model/schedule',
+    'opflow/model/room', 
+    'opflow/model/patient',
+    'opflow/model/surgery',
+    'text!opflow/view/schedule/app-content-header.html'], 
+    function ($, hbr, select2, debriefController, schedule, room, patient, surgery, template) {
 
     //will be used to trace the date along
     var showDate = new Date();
@@ -40,29 +42,33 @@ define(['jquery',
             APIcall($('#roomList').val(), showDate);
         });
 
+        $('#activeTable').on('click', '.debrief-button', function(e) {
+            loadDebriefDialog($(this));
+        });
+
         $('#userChecked').click(function(event) {   
             if(this.checked) {
                 $('#roomList').hide();
-                if(selectedDay == "sunday"){
-                    $("#sunday").click()
+                if(selectedDay == "sunday") {
+                    $("#sunday").click();
                 }
-                if(selectedDay == "monday"){
-                    $("#monday").click()
+                if(selectedDay == "monday") {
+                    $("#monday").click();
                 }
-                if(selectedDay == "tuesday"){
-                    $("#tuesday").click()
+                if(selectedDay == "tuesday") {
+                    $("#tuesday").click();
                 }
-                if(selectedDay == "wednesday"){
-                    $("#wednesday").click()
+                if(selectedDay == "wednesday") {
+                    $("#wednesday").click();
                 }
-                if(selectedDay == "thursday"){
-                    $("#thursday").click()
+                if(selectedDay == "thursday") {
+                    $("#thursday").click();
                 }
-                if(selectedDay == "friday"){
-                    $("#friday").click()
+                if(selectedDay == "friday") {
+                    $("#friday").click();
                 }
-                if(selectedDay == "saturday"){
-                    $("#saturday").click()
+                if(selectedDay == "saturday") {
+                    $("#saturday").click();
                 }
             }
         });
@@ -71,6 +77,16 @@ define(['jquery',
         showDate.loadDates();
         APIcall($('#roomList').val(),showDate);
 
+    };
+
+    var loadDebriefDialog = function(button) {
+        var surgeryId = button.data('surgery-id');
+        surgery.get(surgeryId, function (data) {
+            surgery.map(data);
+
+            debriefController.loadSurgeryDebriefData(surgery);
+            $('#surgery-debrief-modal').modal('show');
+        });
     };
 
     //When you click on a date, turn all others white, then active yellow
@@ -554,7 +570,17 @@ define(['jquery',
                         var surgeryId = new Option(item.SurgeryID).innerHTML;
         
         
-                        $("#activeTable").append("<tr class='gradeX' style='background-color:lightgray;'><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ALastName + ", " + AFirstName + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ATime + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ALocation + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ARoom + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AAge + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AGender + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + AFlow + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ABundle + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" + ADescription + "</a></td><td> <a href='debrief.html?surgeryId=" + surgeryId + "' class='btn btn-warning' role='button'>DEBRIEF</a></td></tr>");
+                        $("#activeTable").append(
+                            "<tr class='gradeX' style='background-color:lightgray;'><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" +
+                            ALastName + ", " + AFirstName + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" +
+                            ATime + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" +
+                            ALocation + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" +
+                            ARoom + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" +
+                            AAge + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" +
+                            AGender + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" +
+                            AFlow + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" +
+                            ABundle + "</a></td><td><a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId=" + surgeryId + "'>" +
+                            ADescription + "</a></td><td> <button class='btn btn-warning debrief-button' role='button' data-surgery-id='" + surgeryId + "'>DEBRIEF</button></td></tr>");
         
                     }
                     else if(item.SurgeryStatus == "O"){ 

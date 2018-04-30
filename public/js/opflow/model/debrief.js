@@ -57,6 +57,23 @@ define([
         },
 
         /**
+         * add smart phrase to flow
+         */
+        addFlowSmartPhrase: function (flowId, smartPhraseId, successCallback) {
+            opflowXhr.put(
+                '/api/flow/flowSmartPhrase?' + $.param(
+                    {
+                        flowId: flowId,
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * add smart phrase to surgery
          */
         addSurgerySmartPhrase: function (surgeryId, smartPhraseId, successCallback) {
