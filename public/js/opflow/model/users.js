@@ -61,6 +61,33 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
+         * Passes a list of bundles belonging to the specified specialtyId to the success callback.
+         * @param nameSearchText - optional - filter with portion of username string
+         * @param roleId - optional - filter by user Role ID
+         * @param successCallback - returns list of user filtered by any search criteria
+         */
+        updateUser: function (userId, fname, lname, initials, title, email, phone, roleId, specialtyId, successCallback) {
+            opflowXhr.put(
+                '/api/user?' + $.param(
+                    {
+                        userId: userId
+                    }
+                ),
+                {
+                    RoleID: roleId,
+                    SpecialtyID: specialtyId,
+                    Initials: initials,
+                    FirstName: fname,
+                    LastName: lname,
+                    Email: email,
+                    Title: title,
+                    CellPhone: phone
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Resets password of user based on userID
          * @param userId - required - ID of user
          * @param NewPassword - required - new password
@@ -108,7 +135,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             opflowXhr.delete(
                 '/api/user?' + $.param(
                     {
-                        id: id
+                        userId: userId
                     }),
                 {},
                 successCallback

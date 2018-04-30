@@ -49,31 +49,82 @@ define(['jquery',
                 deleteUser($(this));
             });
 
+            // Event handler to edit card items
+            $('#search-list-target').on('click', '.show-edit-item', showEditItem);
+
             $('#search-list-target').on("click", 'button.reset-password-button', function () {
                 resetPasswordId = $(this).data('user-id'); //Have to store this as global for now...
                 showResetPasswordModal();
             });
-        
-            refreshPage();
-        }
 
-        var refreshPage = function () {
             // Asynchronously load and compile the content-app-header template for this page.
             var compiledHeader = hbr.compile(template);
             var context = { opflow: OpFlow };
             $('#content-app-heading').html(compiledHeader(context));
 
+            refreshPage();
+        }
 
-            //Get list of specialties
-            specialty.get(
-                function (data) {
-                    specialties = data;
-                    populateSpecialtyDropdowns();
-                }
-            );
+        var refreshPage = function () {
+
+            if (specialties == null) {
+                //Get list of specialties
+                specialty.get(
+                    function(data) {
+                        specialties = data;
+                        populateSpecialtyDropdowns();
+                    }
+                );
+            } else {
+                populateSpecialtyDropdowns();
+            }
 
             //Get list of Roles
             populateRoleDropdowns();
+        };
+
+        /**
+         * Allow administrators to edit a user.
+         * @param e
+         */
+        var showEditItem = function (e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $readRow = $this.parent().parent();
+            var $editRow = $readRow.next();
+            var userId = $editRow.data('item-id');
+            $readRow.addClass('hidden');
+            $editRow
+                .removeClass('hidden')
+
+                // Save Item button clicked
+                .on('click', '.item-save', function (e) {
+
+                    // Update the user interface
+                    e.preventDefault();
+                    $editRow.addClass('hidden');
+                    $readRow.removeClass('hidden');
+
+                    // Persist the changes to the database.
+                    var fname = $editRow.find('.item-edit-fname').val();
+                    var lname = $editRow.find('.item-edit-lname').val();
+                    var initials = $editRow.find('.item-edit-initials').val();
+                    var title = $editRow.find('.item-edit-title').val();
+                    var email = $editRow.find('.item-edit-email').val();
+                    var cell = $editRow.find('.item-edit-cell').val();
+                    var role = $editRow.find('.item-edit-role').val();
+                    var specialty = $editRow.find('.item-edit-specialty').val();
+                    users.updateUser(userId, fname, lname, initials, title, email, cell, role, specialty, function (data) {
+                        searchUsersByOption();
+                    });
+                })
+
+                // Discard Edits button clicked
+                .on('click', '.item-cancel', function (e) {
+                    e.preventDefault();
+                    $editRow.addClass('hidden');
+                    $readRow.removeClass('hidden');
+                });
         };
 
         var deleteUser = function (deleteButton) {
@@ -91,29 +142,47 @@ define(['jquery',
         }
 
         var populateSpecialtyDropdowns = function () {
-            $('.specialty-select').empty();
-            $('.specialty-select').append($('<option value=""></option'));
+            var $specialtySelects = $('.specialty-select');
+
+            $specialtySelects.empty();
+            $specialtySelects.append($('<option value=""></option'));
             $.each(specialties, function (i, specialty) {
-                $('.specialty-select').append($('<option>',
+                $specialtySelects.append($('<option>',
                     {
                         value: specialty.SpecialtyID,
                         text: specialty.SpecialtyDescription
                     }));
             });
+
+            $.each($specialtySelects, function (i, specialtySelect) {
+                var originalValue = $(specialtySelect).data('original-value');
+                if (originalValue != '') {
+                    $(specialtySelect).val(originalValue);
+                }
+            });
         };
 
         var populateRoleDropdowns = function () {
             var roles = window.APP_ROLES_NAMES;
-            $('.role-select').empty();
-            $('.role-select').append($('<option value=""></option'));
+            var $roleSelects = $('.role-select');
+
+            $roleSelects.empty();
+            $roleSelects.append($('<option value=""></option'));
             $.each(roles,
                 function (i, role) {
-                    $('.role-select').append($('<option>',
+                    $roleSelects.append($('<option>',
                         {
                             value: role.RoleID,
                             text: role.RoleName
                         }));
                 });
+
+            $.each($roleSelects, function(i, roleSelect) {
+                var originalValue = $(roleSelect).data('original-value');
+                if (originalValue != '') {
+                    $(roleSelect).val(originalValue);
+                }
+            });
         };
 
         var showNewUserModal = function () {
@@ -149,6 +218,9 @@ define(['jquery',
 
                     // Insert the compiled app-header-template into the DOM.
                     $('#search-list-target').html(compiledListTemplate(data));
+
+                    // load role & specialty dropdowns in grid
+                    refreshPage();
                 }
             );
         };
