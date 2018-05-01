@@ -177,7 +177,8 @@ define([
      */
     var showSelectFlowModal = function() {
         $('#select-flow-modal').modal('show');
-        flows.find(cardId, 1, 1, function(data) {
+        flows.find(cardId, function(data) {
+
             var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
             $('#flow-list-app-header-target').html(compiledHeaderTemplate);
             var context = { flows: data, cardId: cardId };

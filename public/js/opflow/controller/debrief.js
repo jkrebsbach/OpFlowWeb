@@ -91,7 +91,11 @@ define([
         var showSurgeryDebriefModal = function () {
             $('#surgery-debrief-modal').modal('show');
 
-            renderSurgeryDebriefData();
+            if (surgern != null) {
+                renderSurgeryDebriefData();
+            } else if (flow != null) {
+                renderFlowData();
+            }
         };
 
         var renderSurgeryDebriefData = function () {
@@ -160,7 +164,20 @@ define([
 
                     updateSmartPhraseFilter($('input.smart-phrase-filter').is(':checked'));
                 });
-        }
+        };
+
+        /**
+         * Renders the modal outside of the context of a surgery.
+         * @return void
+         */
+        var renderFlowData = function() {
+            if (flowId == null) {
+                $('.surgery-debrief-element').html('No flow selected for surgery');
+                return;
+            }
+
+            // TODO: Implement
+        };
 
         var showDeletePhraseModal = function (actionElement) {
             var deleteAction = '';
@@ -472,6 +489,10 @@ define([
 
             loadDebriefSurgery: function (surgeryParam) {
                 surgery = surgeryParam;
+            },
+
+            loadFlow: function(flowParam) {
+                flow = flowParam;
             },
 
             assignRefreshCommand: function (refreshCommandParam) {

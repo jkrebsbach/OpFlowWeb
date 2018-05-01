@@ -29,10 +29,12 @@ define([
         flowPartial.setFlowId(flowId);
         flowPartial.init(initializeScreen);
 
-        // Initialize the "Edit Flow" button
-        flows.get(flowId, function(data) {
-            debriefController.loadDebriefSurgery({flow: data});
-        });
+        // For existing flows, initialize the "Edit Flow" button
+        if (flowId != null) {
+            flows.get(flowId, function(data) {
+                debriefController.loadDebriefSurgery({flow: data});
+            });
+        }
 
         $('#content-app-heading').on('click', '#update-flow-btn', function(e) {
             e.preventDefault();

@@ -59,9 +59,6 @@ define([
         flows.getDetails(flowId, function (data) {
             var flowTemplate = hbr.compile(tabsTemplate);
 
-            console.log(flowId);
-            console.log(data);
-
             var context = {
                 flow: data.Flow,
                 steps: data.Steps,
