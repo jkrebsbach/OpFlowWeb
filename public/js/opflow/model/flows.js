@@ -178,7 +178,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         createFlowSteps: function(flowId, steps, successCallback) {
             opflowXhr.put(
                 '/api/flow/steps?flowId=' + flowId,
-                steps,
+                { FlowSteps: steps },
                 successCallback
             );
         },

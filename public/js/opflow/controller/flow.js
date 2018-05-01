@@ -87,11 +87,11 @@ define([
             }
 
             var $flowName = $('#flow-name');
-            var $flowDuration = $('#flow-duration');
+            var $roomSetup = $('#room-setup-id');
 
             var flowObject = {
                 FlowDescription: $flowName.val(),
-                TotalMinutes: $flowDuration.val(),
+                RoomSetupID: $roomSetup.val(),
                 CardID: cardId
             };
 
@@ -101,13 +101,11 @@ define([
              */
             var createSteps = function(flowId) {
                 var steps = [];
-                var stepId = 1;
                 $('#flow-steps-list').find('tr').each(function() {
                     var $this = $(this);
                     var step = {
                         StepDuration: $this.find('.flow-step-duration').val(),
                         StepDescription: $this.find('.flow-step-name').val(),
-                        StepID: stepId++
                     };
                     steps.push(step);
                 });
