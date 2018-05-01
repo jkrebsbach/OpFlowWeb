@@ -66,7 +66,7 @@ define([
 
     var roomTabLoaded = false;
 
-
+    var cardId = null;
 
     /**
      * Initialize the page.
@@ -181,7 +181,7 @@ define([
         flows.findBySurgery(surgery.SurgeryID, function(data) {
             var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
             $('#flow-list-app-header-target').html(compiledHeaderTemplate);
-            var context = { flows: data };
+            var context = { flows: data, cardId: cardId };
             var compiledListTemplate = hbr.compile(flowListTemplate);
             $('#flow-list-target').html(compiledListTemplate(context));
         });
@@ -308,6 +308,7 @@ define([
             if (surgery.CardID == null) {
                 $('#card').html('No card assigned to surgery');
             } else {
+                cardId = surgery.CardID;
                 // Fetch card data
                 cards.get(surgery.CardID, function (data) {
                     var context = { cardData: data[0] };

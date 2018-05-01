@@ -180,7 +180,7 @@ define([
         flows.find(cardId, 1, 1, function(data) {
             var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
             $('#flow-list-app-header-target').html(compiledHeaderTemplate);
-            var context = { flows: data };
+            var context = { flows: data, cardId: cardId };
             var compiledListTemplate = hbr.compile(flowListTemplate);
             $('#flow-list-target').html(compiledListTemplate(context));
         });

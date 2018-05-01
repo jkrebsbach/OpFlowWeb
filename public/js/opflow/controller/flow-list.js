@@ -26,7 +26,7 @@ define([
 
         // TODO: Replace actual parameter data stubs with real data
         flows.find(1, 1, 1, function(data) {
-            var context = { flows: data };
+            var context = { flows: data, cardId: null };
             var compiledListTemplate = hbr.compile(listTemplate);
             $('#flow-list-target').html(compiledListTemplate(context));
 
