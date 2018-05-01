@@ -267,102 +267,140 @@
     
 <!-- Add Procedure Modal -->
 <div class="modal" id="add-user-modal" role="dialog" aria-hidden="true">
-<div class="modal-dialog modal-lg" role="document">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h5 class="modal-title">Add User</h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        <div class="modal-body">
-            <div class="new-user-properties">
-                <div class="row">
-                    <div class="col col-3 col-lg-3">
-                        First Name
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add User</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="new-user-properties">
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            First Name
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <input class="form-control" id="new-user-fname" type="text" autocomplete="off">
+                        </div>
                     </div>
-                    <div class="col col-9 col-lg-9">
-                        <input class="form-control" id="new-user-fname" type="text" autocomplete="off">
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Last Name
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <input class="form-control" id="new-user-lname" type="text" autocomplete="off">
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col col-3 col-lg-3">
-                        Last Name
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Initials
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <input class="form-control" id="new-user-initials" type="text" autocomplete="off">
+                        </div>
                     </div>
-                    <div class="col col-9 col-lg-9">
-                        <input class="form-control" id="new-user-lname" type="text" autocomplete="off">
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Title
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <input class="form-control" id="new-user-title" type="text" autocomplete="off">
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col col-3 col-lg-3">
-                        Initials
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Email
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <input class="form-control" id="new-user-email" type="text" autocomplete="new-password">
+                        </div>
                     </div>
-                    <div class="col col-9 col-lg-9">
-                        <input class="form-control" id="new-user-initials" type="text" autocomplete="off">
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Phone
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <input class="form-control" id="new-user-phone" type="text" autocomplete="new-password">
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col col-3 col-lg-3">
-                        Title
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Role
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <select class="form-control role-select" id="new-user-role" style="width:100%;min-width: 100px;">
+                                <option></option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="col col-9 col-lg-9">
-                        <input class="form-control" id="new-user-title" type="text" autocomplete="off">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-3 col-lg-3">
-                        Email
-                    </div>
-                    <div class="col col-9 col-lg-9">
-                        <input class="form-control" id="new-user-email" type="text" autocomplete="new-password">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-3 col-lg-3">
-                        Phone
-                    </div>
-                    <div class="col col-9 col-lg-9">
-                        <input class="form-control" id="new-user-phone" type="text" autocomplete="new-password">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-3 col-lg-3">
-                        Role
-                    </div>
-                    <div class="col col-9 col-lg-9">
-                        <select class="form-control role-select" id="new-user-role" style="width:100%;min-width: 100px;">
-                            <option></option>
-                        </select>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-3 col-lg-3">
-                        Specialty
-                    </div>
-                    <div class="col col-9 col-lg-9">
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Specialty
+                        </div>
+                        <div class="col col-9 col-lg-9">
 
-                        <select class="form-control specialty-select" id="new-user-specialty" style="width:100%;min-width: 100px;">
-                            <option></option>
-                        </select>
+                            <select class="form-control specialty-select" id="new-user-specialty" style="width:100%;min-width: 100px;">
+                                <option></option>
+                            </select>
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col col-3 col-lg-3">
-                        Password
-                    </div>
-                    <div class="col col-9 col-lg-9">
-                        <input class="form-control" id="new-user-password" type="password" autocomplete="new-password">
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Password
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <input class="form-control" id="new-user-password" type="password" autocomplete="new-password">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-            <button type="button" id="save-user-button" class="btn btn-success">Create</button>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="save-user-button" class="btn btn-success">Create</button>
+            </div>
         </div>
     </div>
 </div>
+<!-- Add Procedure Modal -->
+<div class="modal" id="reset-password-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Change Password</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="new-user-properties">
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            New Password
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <input class="form-control" id="new-password" type="password" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-3 col-lg-3">
+                            Confirm Password
+                        </div>
+                        <div class="col col-9 col-lg-9">
+                            <input class="form-control" id="confirm-password" type="password" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cancel-button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="change-password-button" class="btn btn-success">Change Password</button>
+            </div>
+        </div>
+    </div>
 </div>
+
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
 
