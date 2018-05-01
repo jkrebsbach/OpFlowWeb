@@ -383,7 +383,7 @@ define([
                         showSurgeryDebriefModal();
                     });
             }
-        }
+        };
 
         /**
          * Update debrief configuration for flow

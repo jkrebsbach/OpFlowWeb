@@ -9,8 +9,9 @@ define([
     'opflow/model/rooms',
     'handlebars',
     'text!opflow/view/flow/app-content-header.html',
-    'opflow/controller/flow-partial'
-], function($, flows, bundles, procedures, rooms, hbr, headerTemplate, flowPartial) {
+    'opflow/controller/flow-partial',
+    'opflow/controller/debrief'
+], function($, flows, bundles, procedures, rooms, hbr, headerTemplate, flowPartial, debriefController) {
 
     var flowId = null;
 
@@ -20,12 +21,18 @@ define([
      */
     var init = function() {
 
-        initializeUpdateFlowModal();
-
         flowId = window.getParameterByName('flowId');
 
+        initializeUpdateFlowModal();
+
+        // Update common flow partial
         flowPartial.setFlowId(flowId);
         flowPartial.init(initializeScreen);
+
+        // Initialize the "Edit Flow" button
+        flows.get(flowId, function(data) {
+            debriefController.loadDebriefSurgery({flow: data});
+        });
 
         $('#content-app-heading').on('click', '#update-flow-btn', function(e) {
             e.preventDefault();
@@ -61,6 +68,10 @@ define([
      * Register event listeners for the Update Flow modal.
      */
     var initializeUpdateFlowModal = function() {
+
+        if (flowId != null) {
+            $('.flow-steps-container').addClass('hidden');
+        }
 
         // Load existing room setups
         rooms.getSetups(function(data) {
@@ -105,10 +116,15 @@ define([
                     var $this = $(this);
                     var step = {
                         StepDuration: $this.find('.flow-step-duration').val(),
-                        StepDescription: $this.find('.flow-step-name').val(),
+                        StepDescription: $this.find('.flow-step-name').val()
                     };
                     steps.push(step);
                 });
+
+                if (steps.length == 0) {
+                    reloadPage(flowId);
+                }
+
                 flows.createFlowSteps(flowId, steps, function() {
                     reloadPage(flowId);
                 });
