@@ -655,6 +655,12 @@ define([
         var newVal = parseInt($(input).val()) + increment;
 
         $(input).val(newVal < 0 ? 0 : newVal);
+
+        var sharpCount = $('#sharps-count-input').val();
+        var needleCount = $('#needle-count-input').val();
+        var lapCount = $('#lap-count-input').val();
+
+        dashboard.updateHeaderCounts(surgeryId, sharpCount, needleCount, lapCount, null);
     };
 
     /*

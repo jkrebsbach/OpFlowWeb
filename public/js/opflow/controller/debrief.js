@@ -153,6 +153,9 @@ define([
                     // Cannot modify flow phrases through the associated surgery debrief screen
                     $('.dashboard-debrief .flow-phrase-edit').hide();
 
+                    $('select.debrief-flow-role-select').empty();
+                    $('select.debrief-flow-step-select').empty();
+
                     // role dropdowns
                     $.each(window.APP_ROLES_NAMES, function(index, role) {
                         $('select.debrief-flow-role-select').append($('<option>',
@@ -198,7 +201,7 @@ define([
 
         var showDeletePhraseModal = function(actionElement) {
             var deleteAction = '';
-            var element = actionElement.closest('div.row');
+            var element = actionElement.closest('div.action-element');
 
             var type = element.data('type');
             var comment = $.trim(element.find('.phrase-text').text());
@@ -213,6 +216,8 @@ define([
                 deleteAction = 'Delete surgeon note - ' + comment + '?';
             } else if (type === 'image') {
                 deleteAction = 'Delete flow image?';
+            } else if (type === 'action-item') {
+                deleteAction = 'Delete action item?';
             }
 
             var deleteConfirm = confirm(deleteAction);
@@ -250,6 +255,12 @@ define([
             } else if (type == 'surgeon') {
                 debrief.deleteSurgeonNote(phraseId,
                     function(data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            } else if (type == 'action-item') {
+                debrief.deleteActionItem(phraseId,
+                    function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });

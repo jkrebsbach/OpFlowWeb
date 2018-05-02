@@ -244,6 +244,22 @@ define([
         },
 
         /**
+         * Delete flow feedback
+         */
+        deleteActionItem: function (flowFeedbackId, successCallback) {
+            opflowXhr.delete(
+                '/api/flow/flowfeedback?' + $.param(
+                    {
+                        flowFeedbackId: flowFeedbackId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Post revisions to debrief
          */
         updateFlowPhrase: function (flowId, smartPhraseId, comment, stepId, roleId, successCallback) {

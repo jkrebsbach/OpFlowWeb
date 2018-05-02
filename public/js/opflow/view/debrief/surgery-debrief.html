@@ -4,10 +4,11 @@
     <div class="col col-9 col-lg-9 p-lg">
 
         <ul class="nav nav-tabs">
-            <li ><a data-toggle="tab" href="#debrief-flow-phrases">Flow Instructions</a></li>
+            <li><a data-toggle="tab" href="#debrief-flow-phrases">Flow Instructions</a></li>
             <li><a data-toggle="tab" href="#debrief-surgery-phrases">Case Specific Instructions</a></li>
             <li><a data-toggle="tab" href="#debrief-surgeon-notes">Surgeon Notes</a></li>
             <li><a data-toggle="tab" href="#debrief-flow-images">Flow Images</a></li>
+            <li><a data-toggle="tab" href="#debrief-case-images">Case Images</a></li>
             <li class="active"><a data-toggle="tab" href="#debrief-debrief">Debrief</a></li>
         </ul>
 
@@ -60,7 +61,7 @@
                         <div class="col col-1 col-lg-1"></div>
                     </div>
                     {{#each this.FlowPhrases}}
-                    <div class="row category-phrase row-striped" data-type="flow" data-id="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
+                    <div class="row action-element row-striped" data-type="flow" data-id="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
                         <div class="col col-4 col-lg-4">
                             <span class="phrase-text">
                                 {{this.Phrase}}
@@ -151,7 +152,7 @@
                         <div class="col col-1 col-lg-1"></div>
                     </div>
                     {{#each this.SurgeryPhrases}}
-                    <div class="row category-phrase row-striped" data-type="surgery" data-id="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
+                    <div class="row action-element row-striped" data-type="surgery" data-id="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
                         <div class="col col-4 col-lg-4">
                             <span class="phrase-text">
                                 {{this.Phrase}}
@@ -204,7 +205,7 @@
                             <div class="col col-2 col-lg-2">Role</div>
                         </div>
                         {{#each this.SurgeonNotes}}
-                        <div class="row" data-type="surgeon" data-id="{{this.FlowSurgeonNoteID}}">
+                        <div class="row action-element" data-type="surgeon" data-id="{{this.FlowSurgeonNoteID}}">
                             <div class="col col-4 col-lg-4">
                                 <span class="phrase-text">
                                     {{this.SurgeonComment}}
@@ -237,71 +238,83 @@
                     </div>
                 </div>
             </div>
-            <div id="debrief-flow-images" class="tab-pane fade in">
-                <div class="flow-images">
-                    <div>
-                        Flow Images
-                        <div class="flow-phrase-edit" style="float: right">
-                            <span class="icon debrief-append-button" data-type="image">
-                                <em class="icon-plus"></em>
-                            </span>
+        <div id="debrief-flow-images" class="tab-pane fade in">
+            <div class="flow-images">
+                <div>
+                    Flow Images
+                    <div class="flow-phrase-edit" style="float: right">
+                        <span class="icon debrief-append-button" data-type="image">
+                            <em class="icon-plus"></em>
+                        </span>
+                    </div>
+                </div>
+                <div class="border-div flow-image-container scrollable-cell">
+                    <div class="row">
+                        <div class="col col-4 col-lg-4">
+                            Image
+                        </div>
+                        <div class="col col-3 col-lg-3">
+                            Comment
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            Step
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            Role
+                        </div>
+                        <div class="col col-1 col-lg-1"></div>
+                    </div>
+                    {{#each this.FlowImages}}
+                    <div class="row action-element" data-type="image" data-id="{{this.FlowImageID}}">
+                        <div class="col col-4 col-lg-4">
+                            <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail" />
+                        </div>
+                        <div class="col col-3 col-lg-3">
+                            <span class="view-control phrase-comment">{{this.Comment}}</span>
+                            <input class="form-control flow-surgery-comments edit-control" data-initial-value="{{this.Comment}}"/>
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <span class="view-control flow-step">{{this.FlowStep}}</span>
+                            <select class="form-control debrief-flow-step-select edit-control" data-initial-value="{{this.FlowStepID}}"/>
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <span class="view-control role-name">{{this.RoleName}}</span>
+                            <select class="form-control debrief-flow-role-select edit-control" data-initial-value="{{this.RoleID}}"/>
+                        </div>
+                        <div class="col col-1 col-lg-1 flow-phrase-edit">
+                            <a href="#" class="icon edit-phrase-attributes-button view-control">
+                                <em class="fa fa-edit"></em>
+                            </a>
+                            <a href="#" class="icon delete-phrase-button view-control">
+                                <em class="icon-trash"></em>
+                            </a>
+                            <a href="#" class="btn btn-xs btn-success item-save edit-control">Save</a>
+                            <a href="#" class="btn btn-xs btn-danger item-cancel edit-control">Discard</a>
                         </div>
                     </div>
-                    <div class="border-div flow-image-container scrollable-cell">
-                        <div class="row">
-                            <div class="col col-4 col-lg-4">
-                                Image
-                            </div>
-                            <div class="col col-3 col-lg-3">
-                                Comment
-                            </div>
-                            <div class="col col-2 col-lg-2">
-                                Step
-                            </div>
-                            <div class="col col-2 col-lg-2">
-                                Role
-                            </div>
-                            <div class="col col-1 col-lg-1"></div>
-                        </div>
-                        {{#each this.FlowImages}}
-                        <div class="row" data-type="image" data-id="{{this.FlowImageID}}">
-                            <div class="col col-4 col-lg-4">
-                                <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail" />
-                            </div>
-                            <div class="col col-3 col-lg-3">
-                                <span class="view-control phrase-comment">{{this.Comment}}</span>
-                                <input class="form-control flow-surgery-comments edit-control" data-initial-value="{{this.Comment}}"/>
-                            </div>
-                            <div class="col col-2 col-lg-2">
-                                <span class="view-control flow-step">{{this.FlowStep}}</span>
-                                <select class="form-control debrief-flow-step-select edit-control" data-initial-value="{{this.FlowStepID}}"/>
-                            </div>
-                            <div class="col col-2 col-lg-2">
-                                <span class="view-control role-name">{{this.RoleName}}</span>
-                                <select class="form-control debrief-flow-role-select edit-control" data-initial-value="{{this.RoleID}}"/>
-                            </div>
-                            <div class="col col-1 col-lg-1 flow-phrase-edit">
-                                <a href="#" class="icon edit-phrase-attributes-button view-control">
-                                    <em class="fa fa-edit"></em>
-                                </a>
-                                <a href="#" class="icon delete-phrase-button view-control">
-                                    <em class="icon-trash"></em>
-                                </a>
-                                <a href="#" class="btn btn-xs btn-success item-save edit-control">Save</a>
-                                <a href="#" class="btn btn-xs btn-danger item-cancel edit-control">Discard</a>
-                            </div>
-                        </div>
-                        {{/each}}
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+        <div id="debrief-case-images" class="tab-pane fade in">
+            <div class="case-images">
+                <div>
+                    Case Images
+                    <div class="flow-phrase-edit" style="float: right">
+                        <span class="icon debrief-append-button" data-type="case-image">
+                            <em class="icon-plus"></em>
+                        </span>
                     </div>
                 </div>
             </div>
+        </div>
             <div id="debrief-debrief" class="tab-pane fade in active">
                 <div class="row">
                     <div class="col col-3 col-lg-3">
                         Debrief:
                     </div>
                 </div>
-                <div class="border-div category-phases scrollable-cell">
+                <div class="border-div category-phrases scrollable-cell">
 
                     <div class="row">
                         <div class="col col-4 col-lg-4">Phrase</div>
@@ -376,11 +389,14 @@
             </div>
         </div>
         <div class="border-div debrief-text-zone">
-            {{#each this.FlowFeedback}}
-            <div>
-                {{Feedback}}
-            </div>
-            {{/each}}
+                {{#each this.FlowFeedback}}
+                <div class="action-element row-striped" data-type="action-item" data-id="{{this.FlowFeedbackID}}">
+                    {{Feedback}}
+                    <a href="#" class="icon delete-phrase-button view-control">
+                        <em class="icon-trash"></em>
+                    </a>
+                </div>
+                {{/each}}
         </div>
     </div>
 </div>

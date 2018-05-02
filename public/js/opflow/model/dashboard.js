@@ -57,6 +57,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         /**
          * Finish the surgery
          */
+        updateHeaderCounts: function (surgeryId, sharpCount, needleCount, lapCount, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/updateCounts?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        sharpCount: sharpCount,
+                        needleCount: needleCount,
+                        lapCount: lapCount
+                    }
+                ),
+                {},
+                successCallback
+            );
+        },
+
+        /**
+         * Finish the surgery
+         */
         finishSurgery: function (surgeryId, finishTime, successCallback) {
             opflowXhr.post(
                 '/api/surgery/finish?' + $.param(

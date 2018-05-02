@@ -28,7 +28,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             ScheduleDateTime: null,
             ActualStartDateTime: null,
             TotalMinutes: null,
-            Title: null
+            Title: null,
+            SharpCount: null,
+            NeedleCount: null,
+            LapCount: null
         };
     }
 
@@ -62,6 +65,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.ActualStartDateTime = source.ActualStartDateTime;
             this.TotalMinutes = source.TotalMinutes;
             this.Title = source.Title;
+            this.SharpCount = source.SharpCount;
+            this.NeedleCount = source.NeedleCount;
+            this.LapCount = source.LapCount;
         },
 
         /**
