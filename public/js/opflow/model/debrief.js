@@ -40,7 +40,7 @@ define([
         /**
          * Create new smart phrase
          */
-        newSmartPhrase: function (phrase, categoryId, stepId, roleId, successCallback) {
+        newSmartPhrase: function (phrase, categoryId, userId, stepId, roleId, successCallback) {
             opflowXhr.put(
                 '/api/flow/smartPhrase?' + $.param(
                     {
@@ -49,6 +49,7 @@ define([
                 {
                     Phrase: phrase,
                     CategoryID: categoryId,
+                    UserID: userId,
                     StepID: stepId,
                     RoleID: roleId
                 },

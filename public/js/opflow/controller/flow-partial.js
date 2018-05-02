@@ -67,6 +67,9 @@ define([
                 feedbacks: data.Feedback
             };
 
+            Steps = data.Steps;
+            Flow = data.Flow;
+
             $.each(data.Steps, function (index, step) {
                 $.each(step.FlowImages, function (index, flowImage) {
                     flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +

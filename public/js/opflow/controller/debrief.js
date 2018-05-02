@@ -91,7 +91,7 @@ define([
         var showSurgeryDebriefModal = function () {
             $('#surgery-debrief-modal').modal('show');
 
-            if (surgern != null) {
+            if (surgery != null) {
                 renderSurgeryDebriefData();
             } else if (flow != null) {
                 renderFlowData();
@@ -235,6 +235,7 @@ define([
 
             $('.debrief-insert-button').hide();
             $('.debrief-update-button').show();
+            $('.insert-image-file').hide();
 
             $('.debrief-item-title').val(comment);
 
@@ -357,6 +358,7 @@ define([
                 // insert new smart phrase
                 debrief.newSmartPhrase(itemText,
                     categoryId,
+                    flow.UserID,
                     stepId,
                     roleId,
                     function (data) {
