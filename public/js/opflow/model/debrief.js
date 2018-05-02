@@ -58,40 +58,6 @@ define([
         },
 
         /**
-         * add smart phrase to flow
-         */
-        addFlowSmartPhrase: function (flowId, smartPhraseId, successCallback) {
-            opflowXhr.put(
-                '/api/flow/flowSmartPhrase?' + $.param(
-                    {
-                        flowId: flowId,
-                        smartPhraseId: smartPhraseId
-                    }
-                ),
-                {
-                },
-                successCallback
-            );
-        },
-
-        /**
-         * add smart phrase to surgery
-         */
-        addSurgerySmartPhrase: function (surgeryId, smartPhraseId, successCallback) {
-            opflowXhr.put(
-                '/api/flow/surgerySmartPhrase?' + $.param(
-                    {
-                        surgeryId: surgeryId,
-                        smartPhraseId: smartPhraseId
-                    }
-                ),
-                {
-                },
-                successCallback
-            );
-        },
-
-        /**
          * Edit smart phrase
          */
         editSmartPhrase: function (smartPhraseId, phrase, successCallback) {
@@ -125,6 +91,74 @@ define([
         },
 
         /**
+         * add smart phrase to flow
+         */
+        addFlowPhrase: function (flowId, smartPhraseId, successCallback) {
+            opflowXhr.put(
+                '/api/flow/flowPhrase?' + $.param(
+                    {
+                        flowId: flowId,
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * delete smart phrase from flow
+         */
+        deleteFlowPhrase: function (flowId, smartPhraseId, successCallback) {
+            opflowXhr.delete(
+                '/api/flow/flowPhrase?' + $.param(
+                    {
+                        flowId: flowId,
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * add smart phrase to surgery
+         */
+        addSurgeryPhrase: function (surgeryId, smartPhraseId, successCallback) {
+            opflowXhr.put(
+                '/api/surgery/surgeryPhrase?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * delete smart phrase from surgery
+         */
+        deleteSurgeryPhrase: function (surgeryId, smartPhraseId, successCallback) {
+            opflowXhr.delete(
+                '/api/surgery/surgeryPhrase?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Create new smart phrase
          */
         newFlowImage: function (flowId, stepId, roleId, comment, filePayload, successCallback) {
@@ -142,31 +176,13 @@ define([
         },
 
         /**
-         * Edit smart phrase
-         */
-        editFlowImage: function (flowImageId, flowImage, successCallback) {
-            opflowXhr.post(
-                '/api/flow/flowImage?' + $.param(
-                    {
-                        flowImageId: flowImageId
-                    }
-                ),
-                {
-                    FlowImage: flowImage
-                },
-                successCallback
-            );
-        },
-
-        /**
          * Delete smart phrase
          */
-        deleteFlowImage: function (flowImageId, flowId, successCallback) {
+        deleteFlowImage: function (flowImageId, successCallback) {
             opflowXhr.delete(
                 '/api/flow/flowImage?' + $.param(
                     {
-                        flowImageId: flowImageId,
-                        flowId: flowId
+                        flowImageId: flowImageId
                     }
                 ),
                 {
@@ -180,7 +196,7 @@ define([
          */
         newSurgeonNote: function (phrase, flowId, stepId, roleId, successCallback) {
             opflowXhr.put(
-                '/api/flow/surgeonNote?' + $.param(
+                '/api/surgery/surgeonNote?' + $.param(
                     {
                     }
                 ),
@@ -199,7 +215,7 @@ define([
          */
         deleteSurgeonNote: function (surgeonNoteId, successCallback) {
             opflowXhr.delete(
-                '/api/flow/surgeonNote?' + $.param(
+                '/api/surgery/surgeonNote?' + $.param(
                     {
                         surgeonNoteId: surgeonNoteId
                     }
@@ -222,6 +238,84 @@ define([
                 ),
                 {
                     Feedback: feedback
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Post revisions to debrief
+         */
+        updateFlowPhrase: function (flowId, smartPhraseId, comment, stepId, roleId, successCallback) {
+            opflowXhr.post(
+                '/api/flow/flowPhrase?' + $.param(
+                    {
+                        flowId: flowId,
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                    Comments: comment,
+                    StepID: stepId,
+                    RoleID: roleId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Post revisions to debrief
+         */
+        updateSurgeryPhrase: function (surgeryId, smartPhraseId, comment, stepId, roleId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/surgeryPhrase?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {
+                    Comments: comment,
+                    StepID: stepId,
+                    RoleID: roleId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Post revisions to debrief
+         */
+        updateSurgeonNote: function (surgeonNoteId, comment, stepId, roleId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/surgeonNote?' + $.param(
+                    {
+                        surgeonNoteId: surgeonNoteId
+                    }
+                ),
+                {
+                    Comments: comment,
+                    StepID: stepId,
+                    RoleID: roleId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Post revisions to debrief
+         */
+        updateFlowImage: function (flowImageId, comment, stepId, roleId, successCallback) {
+            opflowXhr.post(
+                '/api/flow/flowImage?' + $.param(
+                    {
+                        flowImageId: flowImageId
+                    }
+                ),
+                {
+                    Comments: comment,
+                    StepID: stepId,
+                    RoleID: roleId
                 },
                 successCallback
             );

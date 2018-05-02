@@ -50,12 +50,27 @@ define([
             });
 
             // Event handler for delete phrase button
-            $('#debrief-modal-container').on('click', 'span.delete-phrase-button', function (e) {
+            $('#debrief-modal-container').on('click', '.delete-phrase-button', function (e) {
                 showDeletePhraseModal($(this));
             });
 
             // Event handler for edit phrase button
-            $('#debrief-modal-container').on('click', 'span.edit-phrase-button', function (e) {
+            $('#debrief-modal-container').on('click', '.edit-phrase-attributes-button', function (e) {
+                showEditPhraseAttributes($(this));
+            });
+
+            // Event handler for edit phrase button
+            $('#debrief-modal-container').on('click', '.item-save', function (e) {
+                updatePhraseAttributes($(this));
+            });
+
+            // Event handler for edit phrase button
+            $('#debrief-modal-container').on('click', '.item-cancel', function (e) {
+                cancelEditPhraseAttributes($(this));
+            });
+
+            // Event handler for edit phrase button
+            $('#debrief-modal-container').on('click', '.edit-phrase-button', function (e) {
                 showEditPhraseModal($(this));
             });
 
@@ -124,6 +139,8 @@ define([
                     var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
                     $('.surgery-debrief-element').html(debriefTemplate(context));
 
+                    $('.surgery-debrief-element .edit-control').hide();
+
                     // hack to make select2 width correct
                     $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
                         $('select:not(.select2-hidden-accessible,:hidden)').select2();
@@ -179,12 +196,19 @@ define([
             // TODO: Implement
         };
 
-        var showDeletePhraseModal = function (actionElement) {
+        var showDeletePhraseModal = function(actionElement) {
             var deleteAction = '';
-            var type = actionElement.data('type');
-            var comment = $.trim(actionElement.prevAll('.phrase-comment').text());
+            var element = actionElement.closest('div.row');
+
+            var type = element.data('type');
+            var comment = $.trim(element.find('.phrase-text').text());
+
             if (type === 'phrase') {
                 deleteAction = 'Delete smart phrase - ' + comment + '?';
+            } if (type === 'flow') {
+                deleteAction = 'Delete flow instruction - ' + comment + '?';
+            } if (type === 'phrase') {
+                deleteAction = 'Delete case instruction - ' + comment + '?';
             } else if (type === 'surgeon') {
                 deleteAction = 'Delete surgeon note - ' + comment + '?';
             } else if (type === 'image') {
@@ -196,27 +220,82 @@ define([
             if (!deleteConfirm)
                 return;
 
-            var phraseId = actionElement.data('id');
+            var phraseId = element.data('id');
 
             if (type === 'phrase') {
                 debrief.deleteSmartPhrase(phraseId,
+                    function(data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            } else if (type === 'flow') {
+                debrief.deleteFlowPhrase(flow.FlowID, phraseId,
+                    function (data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            } else if (type === 'surgery') {
+                debrief.deleteSurgeryPhrase(surgery.SurgeryID, phraseId,
                     function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
             } else if (type == 'image') {
-                debrief.deleteFlowImage(phraseId, surgery.FlowID,
-                    function (data) {
+                debrief.deleteFlowImage(phraseId,
+                    surgery.FlowID,
+                    function(data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
             } else if (type == 'surgeon') {
                 debrief.deleteSurgeonNote(phraseId,
-                    function (data) {
+                    function(data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
             }
+        };
+
+        var showEditPhraseAttributes = function(actionElement) {
+            var currentItem = actionElement.closest('div.row');
+
+            currentItem.find('.view-control').hide();
+            currentItem.find('.edit-control').show();
+        };
+
+        var cancelEditPhraseAttributes = function (actionElement) {
+            var currentItem = actionElement.closest('div.row');
+
+            currentItem.find('.view-control').show();
+            currentItem.find('.edit-control').hide();
+        };
+
+        var updatePhraseAttributes = function(actionElement) {
+            var currentItem = actionElement.closest('div.row');
+
+            var itemType = currentItem.data('type');
+            var itemId = currentItem.data('id');
+            var stepId = currentItem.find('select.debrief-flow-step-select').val();
+            var roleId = currentItem.find('select.debrief-flow-role-select').val();
+            var comments = currentItem.find('input.flow-surgery-comments').val();
+
+
+
+            currentItem.find('.phrase-comment').text(currentItem.find('.flow-surgery-comments').val());
+            currentItem.find('.flow-step').text(currentItem.find('.debrief-flow-step-select option:selected').text());
+            currentItem.find('.role-name').text(currentItem.find('.debrief-flow-role-select option:selected').text());
+
+            currentItem.find('.edit-control').hide();
+            currentItem.find('.view-control').show();
+
+            if (itemType == 'flow')
+                debrief.updateFlowPhrase(flow.FlowID, itemId, comments, stepId, roleId, null);
+            if (itemType == 'surgery')
+                debrief.updateSurgeryPhrase(surgery.SurgeryID, itemId, comments, stepId, roleId, null);
+            else if (itemType == 'surgeon')
+                debrief.updateSurgeonNote(itemId, comments, stepId, roleId, null);
+            else if (itemType == 'image')
+                debrief.updateFlowImage(itemId, comments, stepId, roleId, null);
         }
 
         var showEditPhraseModal = function(actionElement) {
@@ -244,52 +323,54 @@ define([
                 .data('id', id);
 
             $('#debrief-insert-action').text(insertAction);
-        }
+        };
 
         /**
          * Commit changes to surgery debrief properties
          */
-        var updateSurgeryDebrief = function () {
+        var updateSurgeryDebrief = function() {
             var caseNotes = $('#case-notes').val();
             var revisedPhrases = new Array();
 
             // make sure all active phrases have step & role assigned
-            $.each($('div.category-phrase'), function (index, flowPhraseElement) {
-                var flowPhrase = $(flowPhraseElement);
-                var phraseActive = flowPhrase.find('input').is(':checked');
-                var stepId = flowPhrase.find('select.debrief-flow-step-select').val();
-                var roleId = flowPhrase.find('select.debrief-flow-role-select').val();
-                var comments = flowPhrase.find('input.flow-surgery-comments').val();
+            $.each($('#debrief-debrief div.category-phrase'),
+                function(index, flowPhraseElement) {
+                    var flowPhrase = $(flowPhraseElement);
 
-                if (phraseActive) {
+                    var stepId = flowPhrase.find('select.debrief-flow-step-select').val();
+                    var roleId = flowPhrase.find('select.debrief-flow-role-select').val();
+                    var comments = flowPhrase.find('input.flow-surgery-comments').val();
 
                     if (stepId === '' || roleId === '') {
                         alert('Must provide step & role for all active phrases');
                         revisedPhrases = null;
                         return false;
                     }
-                }
-                revisedPhrases.push({
-                    SmartPhraseID: flowPhrase.data('smart-phrase'),
-                    PhraseActive: phraseActive,
-                    FlowStepID: stepId,
-                    RoleID: roleId,
-                    PhraseComment: comments
+
+                    revisedPhrases.push({
+                        SmartPhraseID: flowPhrase.data('smart-phrase'),
+                        PhraseActive: phraseActive,
+                        FlowStepID: stepId,
+                        RoleID: roleId,
+                        PhraseComment: comments
+                    });
                 });
-            });
 
             if (revisedPhrases == null)
                 return;
 
-            debrief.updateDebrief(surgery.SurgeryID, surgery.FlowID,
-                caseNotes, revisedPhrases, function (data) {
+            debrief.updateDebrief(surgery.SurgeryID,
+                surgery.FlowID,
+                caseNotes,
+                revisedPhrases,
+                function(data) {
                     $('#surgery-debrief-modal').modal('hide');
 
 
                     if (refreshCommand != null)
                         refreshCommand();
                 });
-        }
+        };
 
         /*
          * Allow user to provide context for item being added
@@ -466,12 +547,12 @@ define([
 
             if (newVal !== '') {
                 if (categoryType == 'surgery') {
-                    debrief.addSurgerySmartPhrase(surgery.SurgeryID, newVal, function(data) {
+                    debrief.addSurgeryPhrase(surgery.SurgeryID, newVal, function(data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
                 } else {
-                    debrief.addFlowSmartPhrase(surgery.FlowID, newVal, function (data) {
+                    debrief.addFlowPhrase(surgery.FlowID, newVal, function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
