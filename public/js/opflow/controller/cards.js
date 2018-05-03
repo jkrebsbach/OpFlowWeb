@@ -7,6 +7,7 @@ define([
     'opflow/model/bundles',
     'opflow/model/flows',
     'opflow/model/item',
+    'opflow/model/users',
     'handlebars',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html',
@@ -19,6 +20,7 @@ define([
     bundles,
     flows,
     item,
+    users,
     hbr,
     headerTemplate,
     tabsTemplate,
@@ -96,6 +98,15 @@ define([
             item.find('supply', null, null, function(data) { availableItems.supplies = data; });
             item.find('medication', null, null, function(data) { availableItems.medication= data; });
 
+            // Fetch a list of available users
+            users.searchUsers(null, null, function(data) {
+                var $userIdSelect = $('#new-user-id');
+                $.each(data, function() {
+                    var $option = $('<option value="' + this.UserID + '">' + this.LastName + ', ' + this.FirstName + '</option>');
+                    $userIdSelect.append($option);
+                });
+            });
+
             // If the request is for an existing card, fetch card data
             cards.getCardItems(cardId, function(data) {
                 compiledCardTemplateContext.items = data;
@@ -108,6 +119,9 @@ define([
 
                 flowId = cardData[0].TemplateFlowID;
                 cards.getUsers(cardId, 1, 1, 1, function(cardUsers) {
+
+                    console.log(cardUsers);
+
                     bundles.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(bundles) {
                         compiledHeaderTemplateContext = {
                             cardData: cardData[0],
@@ -169,6 +183,19 @@ define([
                     alert('Item successfully saved.');
                     window.location.reload();
                 });
+        });
+
+        // Event handler for Save New Item button
+        $('#content-app-heading').on('click', '#add-surgeon-btn', function(e) {
+            console.log('here');
+            e.preventDefault();
+            $('#add-surgeon-modal').modal('show');
+        });
+
+        $('#save-surgeon-btn').on('click', function(e) {
+            cards.addUser(cardId, $('#new-user-id').val(), function(data) {
+                window.location.reload();
+            });
         });
     };
 

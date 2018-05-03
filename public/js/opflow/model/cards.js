@@ -192,6 +192,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Adds the specified user to the specified card.
+         * @param cardId
+         * @param userId
+         * @param successCallback
+         */
+        addUser: function(cardId, userId, successCallback) {
+            opflowXhr.post(
+                '/api/card/cardUsers?cardId=' + cardId + '&userId=' + userId,
+                {},
+                successCallback
+            )
+        },
+
+        /**
          * Deletes the card having the specified id and calls the success callback.
          * @param id
          * @param function successCallback

@@ -109,14 +109,16 @@
 
     <div class="col col-3 col-lg-3">
         <div class="pull-left">
-            <span class="add-sign"><em class="icon-plus"></em></span>
+            <a href="#" id="add-surgeon-btn">
+                <span class="add-sign"><em class="icon-plus"></em></span>
+            </a>
         </div>
 
         <!-- Surgery User Grid -->
         <div class="pull-left app-header-table-container">
             <table class="app-header-table">
                 <thead>
-                <tr class="bg-info">
+                <tr>
                     <th class="content-app-heading-table-label">Surgeon(s)</th>
                     <th></th>
                     <th></th>
@@ -128,16 +130,13 @@
                         <td>Primary</td>
                         <td class="remove-sign"><em class="icon-close"></em></td>
                     </tr>
+                    {{#each cardUsers}}
                     <tr>
-                        <td>{{cardData.SecondSurgeonLastName}}</td>
-                        <td>2</td>
+                        <td>{{this.LastName}}, {{this.FirstName}}</td>
+                        <td>-</td>
                         <td class="remove-sign"><em class="icon-close"></em></td>
                     </tr>
-                    <tr>
-                        <td>{{cardData.ThirdSurgeonLastName}}</td>
-                        <td>3</td>
-                        <td class="remove-sign"><em class="icon-close"></em></td>
-                    </tr>
+                    {{/each}}
                 </tbody>
             </table>
         </div>

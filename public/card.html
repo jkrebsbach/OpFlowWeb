@@ -380,6 +380,36 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 </div>
 
 
+<!-- Add Surgeon Modal -->
+<div class="modal" id="add-surgeon-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add User To Card</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">User</label>
+                        <div class="col-lg-10">
+                            <select id="new-user-id">
+
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="save-surgeon-btn" type="button" class="btn btn-success" data-dismiss="modal">Add User</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
 </body>
