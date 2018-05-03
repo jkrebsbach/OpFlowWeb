@@ -6,25 +6,30 @@ define([
         'opflow/model/debrief',
         'handlebars',
         'text!opflow/view/debrief/debrief-modals.html',
-        'text!opflow/view/debrief/surgery-debrief.html'
+        'text!opflow/view/debrief/surgery-debrief.html',
+        'select2'
     ],
     function (
         $,
         debrief,
         hbr,
         debriefModalsTemplate,
-        surgeryDebriefTemplate) {
+        surgeryDebriefTemplate,
+        select2) {
 
         var surgery;
         var flow;
         var smartPhrases;
         var refreshCommand;
+        var flowOnly = false;
 
         /**
         * Initialize the page.
         * @return void
         */
         var init = function () {
+
+            $('.select2Theme').select2({ width: '300px' });
 
             var debriefModals = hbr.compile(debriefModalsTemplate);
             $('#debrief-modal-container').html(debriefModals({}));
@@ -98,6 +103,14 @@ define([
             $('#debrief-modal-container').on('change', 'select.select-smart-phrase', function (e) {
                 selectSmartPhrase($(this));
             });
+
+            // Prevent users from clicking on disabled tabs.
+            $(".nav-tabs a[data-toggle=tab]").on("click", function(e) {
+                if ($(this).hasClass("disabled")) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
         };
 
         /**
@@ -113,15 +126,11 @@ define([
             }
         };
 
-        var renderSurgeryDebriefData = function () {
-            if (surgery.FlowID == null) {
-                $('.surgery-debrief-element').html('No flow selected for surgery');
-                return;
-            }
-
-            debrief.getDebriefPhrases(surgery.FlowID, surgery.SurgeryID,
+        var _render = function(flowId, surgeryId, cardDescription, flowDescription, roomSetupDescription) {
+            debrief.getDebriefPhrases(flowId, surgeryId,
                 function (data) {
                     var context = data;
+                    context.notFlowOnly = !flowOnly;        // Because handlebars.
 
                     context.Surgery = surgery;
                     flow = context.Flow;
@@ -132,9 +141,9 @@ define([
                             surgery.FlowID + '&flowImageId=' + flowImage.FlowImageID;
                     });
 
-                    $('#debrief-modal-card-description').text(surgery.CardDescription);
-                    $('#debrief-modal-flow-description').text(surgery.FlowDescription);
-                    $('#debrief-modal-room-setup').text(surgery.RoomSetupDescription);
+                    $('#debrief-modal-card-description').text(cardDescription);
+                    $('#debrief-modal-flow-description').text(flowDescription);
+                    $('#debrief-modal-room-setup').text(roomSetupDescription);
 
                     var debriefTemplate = hbr.compile(surgeryDebriefTemplate);
                     $('.surgery-debrief-element').html(debriefTemplate(context));
@@ -148,7 +157,9 @@ define([
 
                     $('.select-smart-phrase:not(:hidden)').select2();
 
-                    $('select.flow-room-setup').val(surgery.RoomSetupID);
+                    if (typeof(surgery) != 'undefined') {
+                        $('select.flow-room-setup').val(surgery.RoomSetupID);
+                    }
 
                     // Cannot modify flow phrases through the associated surgery debrief screen
                     $('.dashboard-debrief .flow-phrase-edit').hide();
@@ -186,17 +197,20 @@ define([
                 });
         };
 
+        var renderSurgeryDebriefData = function () {
+            if (surgery.FlowID == null) {
+                $('.surgery-debrief-element').html('No flow selected for surgery');
+                return;
+            }
+            _render(surgery.FlowID, surgery.SurgeryID, surgery.CardDescription, surgery.FlowDescription, surgery.RoomSetupDescription);
+        };
+
         /**
          * Renders the modal outside of the context of a surgery.
          * @return void
          */
         var renderFlowData = function() {
-            if (flowId == null) {
-                $('.surgery-debrief-element').html('No flow selected for surgery');
-                return;
-            }
-
-            // TODO: Implement
+            _render(flow.FlowID, null, flow.CardDescription, flow.FlowDescription, 'N/A');
         };
 
         var showDeletePhraseModal = function(actionElement) {
@@ -307,7 +321,7 @@ define([
                 debrief.updateSurgeonNote(itemId, comments, stepId, roleId, null);
             else if (itemType == 'image')
                 debrief.updateFlowImage(itemId, comments, stepId, roleId, null);
-        }
+        };
 
         var showEditPhraseModal = function(actionElement) {
             $('#debrief-insert-modal').modal('show');
@@ -569,7 +583,7 @@ define([
                     });
                 }
             }
-        }
+        };
 
         // Initialize the page.
         init();
@@ -591,6 +605,10 @@ define([
 
             assignRefreshCommand: function (refreshCommandParam) {
                 refreshCommand = refreshCommandParam;
+            },
+
+            setFlowOnly: function(flowOnlyParam) {
+                flowOnly = flowOnlyParam;
             }
         };
 

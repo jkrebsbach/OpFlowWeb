@@ -22,8 +22,8 @@ define([
     var init = function() {
 
         flowId = window.getParameterByName('flowId');
-
         initializeUpdateFlowModal();
+        var $contentAppHeading = $('#content-app-heading');
 
         // Update common flow partial
         flowPartial.setFlowId(flowId);
@@ -32,11 +32,21 @@ define([
         // For existing flows, initialize the "Edit Flow" button
         if (flowId != null) {
             flows.get(flowId, function(data) {
-                debriefController.loadDebriefSurgery({flow: data});
+                debriefController.setFlowOnly(true);
+                debriefController.loadFlow(data);
+                debriefController.assignRefreshCommand(function() {
+                    reloadPage(flowId);
+                });
+
+                // On the Debrief modal, remove components for surgery-specific items.
+                $('#debrief-surgery-phrases').remove();
+                $('#debrief-surgeon-notes').remove();
+                $('#debrief-debrief').remove();
+                $('.js-surgery-specific').remove();
             });
         }
 
-        $('#content-app-heading').on('click', '#update-flow-btn', function(e) {
+        $contentAppHeading.on('click', '#update-flow-btn', function(e) {
             e.preventDefault();
             $('#update-flow-modal').modal('show');
         });
@@ -44,20 +54,19 @@ define([
         if (flowId == null) {
             $('#update-flow-modal').modal('show');
         }
-
     };
 
     var initializeScreen = function () {
         var context = {};
 
         // Populate page header
+        // TODO: Replace hard-coded SpecialtyID with the SpecialtyID of the currently logged in user.
         bundles.findBySpecialtyId(4, function (bundles) {
             context.bundles = bundles;
 
             procedures.findBySpecialtyId(4, function (procedures) {
                 context.procedures = procedures;
                 context.opflow = OpFlow;
-
 
                 // Asynchronously load, compile, and display the content-app-header template for this page.
                 var compiledHeader = hbr.compile(headerTemplate);
@@ -132,16 +141,6 @@ define([
                 });
             };
 
-            /**
-             * Reloads the page for the specified cardId.
-             * @param newFlowId
-             */
-            var reloadPage = function(newFlowId) {
-                window.setTimeout(function() {
-                    window.location = '/flow.html?flowId=' + newFlowId;
-                }, 200);
-            };
-
             if (flowId != null) {
                 flowObject.FlowID = flowId;
                 flows.update(flowId, flowObject, reloadPage);
@@ -149,6 +148,16 @@ define([
                 flows.save(flowObject, createSteps);
             }
         });
+    };
+
+    /**
+     * Reloads the page for the specified flowId.
+     * @param newFlowId
+     */
+    var reloadPage = function(newFlowId) {
+        window.setTimeout(function() {
+            window.location = '/flow.html?flowId=' + newFlowId;
+        }, 200);
     };
 
     // Initialize the page.
