@@ -80,10 +80,6 @@ define(['jquery'], function($) {
          * @param successCallback
          */
         put: function(apiEndpoint, params, successCallback) {
-
-            console.log('opflowxhr::put');
-            console.log(params);
-
             var xhr = $.ajax({
                 type: 'PUT',
                 url: apiBaseUrl + apiEndpoint,

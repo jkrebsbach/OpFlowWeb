@@ -6,6 +6,7 @@ define([
     'opflow/model/cards',
     'opflow/model/bundles',
     'opflow/model/flows',
+    'opflow/model/item',
     'handlebars',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html',
@@ -17,6 +18,7 @@ define([
     cards,
     bundles,
     flows,
+    item,
     hbr,
     headerTemplate,
     tabsTemplate,
@@ -30,6 +32,15 @@ define([
      * @type {Number}
      */
     var cardId = null;
+
+    var availableItems = {
+        equipment: [],
+        instruments: [],
+        supplies: [],
+        medications: []
+    };
+
+    var $addItemModal = $('#add-item-modal');
 
     var loadedCard = {};
 
@@ -78,6 +89,12 @@ define([
                 $('#update-card-modal').modal('show');
             });
         } else {
+
+            // Fetch available card items from the API
+            item.find('equipment', null, null, function(data) { availableItems.equipment = data; });
+            item.find('instrument', null, null, function(data) { availableItems.instruments = data; });
+            item.find('supply', null, null, function(data) { availableItems.supplies = data; });
+            item.find('medication', null, null, function(data) { availableItems.medication= data; });
 
             // If the request is for an existing card, fetch card data
             cards.getCardItems(cardId, function(data) {
@@ -131,6 +148,38 @@ define([
             e.preventDefault();
             $('#update-card-modal').modal('show');
         });
+
+        // Event handler for Add Item buttons
+        $tabsTarget.on('click', '.new-item-btn', function(e) {
+            e.preventDefault();
+            showAddItemModal($(this).data('item-type'));
+        });
+
+        // Event handler for Save New Item button
+        $('#add-item-btn').on('click', function(e) {
+            e.preventDefault();
+            item.addToCard(
+                cardId,
+                $('#new-card-item-id').val(),
+                $('#new-card-item-open-qty').val(),
+                $('#new-card-item-hold-qty').val(),
+                function(data) {
+
+                    // TODO: Append to the table without reloading the page, once  the 500 error gets fixed.
+                    alert('Item successfully saved.');
+                    window.location.reload();
+                });
+        });
+    };
+
+    var showAddItemModal = function(itemType) {
+        var $newCardItemSelect = $('#new-card-item-id');
+        $newCardItemSelect.find('option').remove();
+        $.each(availableItems[itemType], function() {
+            var $option = $('<option value="' + this.ItemID + '">' + this.ItemDescription + '</option>');
+            $newCardItemSelect.append($option);
+        });
+        $addItemModal.modal('show');
     };
 
     /**

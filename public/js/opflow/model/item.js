@@ -54,6 +54,25 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
+         * Adds the specified item to the specified card and updates the open and hold quantities.
+         * @param cardId
+         * @param itemId
+         * @param openQty
+         * @param holdQty
+         * @param successCallback
+         */
+        addToCard: function(cardId, itemId, openQty, holdQty, successCallback) {
+            opflowXhr.put(
+                '/api/card/cardItem?cardId=' + cardId + '&itemId=' + itemId,
+                {
+                    OpenQty: openQty,
+                    HoldQty: holdQty
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided card object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback
