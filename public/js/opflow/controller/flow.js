@@ -3,15 +3,16 @@
  */
 define([
     'jquery',
+    'handlebars',
+    'select2',
     'opflow/model/flows',
     'opflow/model/bundles',
     'opflow/model/procedures',
     'opflow/model/rooms',
-    'handlebars',
     'text!opflow/view/flow/app-content-header.html',
     'opflow/controller/flow-partial',
     'opflow/controller/debrief'
-], function($, flows, bundles, procedures, rooms, hbr, headerTemplate, flowPartial, debriefController) {
+], function ($, hbr, select2, flows, bundles, procedures, rooms, headerTemplate, flowPartial, debriefController) {
 
     var flowId = null;
 

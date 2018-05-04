@@ -150,6 +150,12 @@ define([
 
                     $('.surgery-debrief-element .edit-control').hide();
 
+                    if (flowOnly) { // when flow only, default debrief tab is inaplicable
+                        $('#debrief-flow-phrases').tab('show');
+                    } else {
+                        $('#debrief-debrief').tab('show');
+                    }
+
                     // hack to make select2 width correct
                     $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
                         $('select:not(.select2-hidden-accessible,:hidden)').select2();
@@ -166,6 +172,16 @@ define([
 
                     $('select.debrief-flow-role-select').empty();
                     $('select.debrief-flow-step-select').empty();
+                    $('select.debrief-phrase-category-select').empty();
+
+                    // category dropdowns
+                    $.each(data.PhraseCategories, function (index, category) {
+                        $('select.debrief-phrase-category-select').append($('<option>',
+                            {
+                                value: category.CategoryID,
+                                text: category.CategoryName
+                            }));
+                    });
 
                     // role dropdowns
                     $.each(window.APP_ROLES_NAMES, function(index, role) {
@@ -404,7 +420,6 @@ define([
             $('#debrief-insert-modal').modal('show');
 
             var type = actionElement.data('type');
-            var categoryId = actionElement.data('category-id');
 
             var insertAction = 'Add action item for surgery';
 
@@ -413,8 +428,10 @@ define([
 
             $('.insert-phrase-filters').show();
             $('.insert-image-file').hide();
+            $('.insert-phrase-category').hide();
             if (type === 'phrase') {
                 insertAction = 'New smart phrase for category: ' + actionElement.data('section');
+                $('.insert-phrase-category').show();
             } else if (type === 'surgeon') {
                 insertAction = 'New surgeon note for flow';
             } else if (type === 'image') {
@@ -427,8 +444,7 @@ define([
             $('.debrief-item-title').val('');
 
             // preserve data to retrieve later
-            $('.debrief-insert-button').data('type', type)
-                .data('category-id', categoryId);
+            $('.debrief-insert-button').data('type', type);
 
             $('#debrief-insert-action').text(insertAction);
         };
@@ -459,12 +475,12 @@ define([
             var roleId = $('.debrief-flow-role-select').val();
 
             if (type === 'phrase') {
-                var categoryId = actionButton.data('category-id');
+                var categoryId = $('.debrief-phrase-category-select').val();
 
                 // insert new smart phrase
                 debrief.newSmartPhrase(itemText,
                     categoryId,
-                    flow.UserID,
+                    flow.OwnerUserID,
                     stepId,
                     roleId,
                     function (data) {

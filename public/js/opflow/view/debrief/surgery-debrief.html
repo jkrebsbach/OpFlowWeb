@@ -4,21 +4,27 @@
     <div class="col col-9 col-lg-9 p-lg">
 
         <ul class="nav nav-tabs">
-            <li><a data-toggle="tab" href="#debrief-flow-phrases">Flow Instructions</a></li>
             {{#if notFlowOnly}}
+                <li><a data-toggle="tab" href="#debrief-flow-phrases">FlowInstructions</a></li
                 <li><a data-toggle="tab" href="#debrief-surgery-phrases">Case Specific Instructions</a></li>
                 <li><a data-toggle="tab" href="#debrief-surgeon-notes">Surgeon Notes</a></li>
-            {{/if}}
             <li><a data-toggle="tab" href="#debrief-flow-images">Flow Images</a></li>
-
-            {{#if notFlowOnly}}
                 <li><a data-toggle="tab" href="#debrief-case-images">Case Images</a></li>
                 <li class="active"><a data-toggle="tab" href="#debrief-debrief">Debrief</a></li>
+           {{else}}
+                <li><a data-toggle="tab" href="#debrief-flow-phrases" class="active">FlowInstructions</a></li>
+                <li><a data-toggle="tab" href="#debrief-flow-images">Flow Images</a></li>
             {{/if}}
         </ul>
 
         <div class="tab-content">
-            <div id="debrief-flow-phrases" class="tab-pane fade in">
+            <div id="debrief-flow-phrases" 
+                 {{#if notFlowOnly}}
+                 class="tab-pane fade in"
+                 {{else}}
+                 class="tab-pane fade in active"
+                 {{/if}}
+            >
                 <div class="row">
                     <div class="col col-2 col-lg-2">
                         Flow Phrases:

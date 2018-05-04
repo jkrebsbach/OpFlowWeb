@@ -109,16 +109,22 @@
                         <input type="text" class="form-control debrief-item-title" />
                     </div>
                 </div>
+                <div class="row insert-phrase-category">
+                    <div class="col col-2 col-lg-2" style="text-align: right;">
+                        Category:
+                    </div>
+                    <div class="col col-5 col-lg-5">
+                        <select class="form-control debrief-phrase-category-select">
+                        </select>
+                    </div>
+                </div>
                 <div class="insert-phrase-filters">
                     <div class="row">
                         <div class="col col-2 col-lg-2" style="text-align: right;">
                             Step:
                         </div>
                         <div class="col col-5 col-lg-5">
-                            <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}">
-                                {{#each ../../FlowSteps}}
-                                <option value="{{this.StepID}}">{{this.StepDescription}}</option>
-                                {{/each}}
+                            <select class="form-control debrief-flow-step-select">
                             </select>
                         </div>
                     </div>
@@ -128,10 +134,7 @@
                                 Role:
                             </div>
                             <div class="col col-5 col-lg-5">
-                                <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}">
-                                    {{#each ../../Roles}}
-                                    <option value="{{this.RoleID}}">{{this.RoleName}}</option>
-                                    {{/each}}
+                                <select class="form-control debrief-flow-role-select">
                                 </select>
                             </div>
                         </div>
