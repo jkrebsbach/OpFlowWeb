@@ -59,15 +59,49 @@
             <div class="panel-heading">Items Used but Not on Card</div>
             <div class="panel-body">
 
-                <div class="row used-not-on-card">
-                    <div class="col col-11 col-lg-11">
-                        <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
-                        <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
-                    </div>
-                    <div class="col col-1 col-lg-1 pull-right">
-                        2
-                    </div>
-                </div>
+                <table class="app-data-table">
+                    <thead>
+                    <tr>
+                        <th class="description">Description</th>
+                        <th class="quantity text-right">Open</th>
+                        <th class="hold text-right">Hold</th>
+                        <th class="cost text-right">Cost</th>
+                        <th class="average-used text-right">Average Used</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {{#each surgeryAdditionalItems}}
+                    {{#ifvalue this.ItemType value="EQUIPMENT"}}
+                    <tr class="read-row" data-item-id="{{this.ItemID}}">
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right read-qty-open">{{this.QtyOpen}}</td>
+                        <td class="text-right read-qty-hold">{{this.QtyHold}}</td>
+                        <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right bg-info">2</td>
+                        <td>
+                            <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                        </td>
+                    </tr>
+                    <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-open" value="{{this.QtyOpen}}">
+                        </td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
+                        </td>
+                        <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right">2</td>
+                        <td>
+                            <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                            <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
+                    </tr>
+                    {{/ifvalue}}
+                    {{/each}}
+                    </tbody>
+                </table>
             </div>
         </div>
 
@@ -125,15 +159,49 @@
             <div class="panel-heading">Items Used but Not on Card</div>
             <div class="panel-body">
 
-                <div class="row used-not-on-card">
-                    <div class="col col-11 col-lg-11">
-                        <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
-                        <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
-                    </div>
-                    <div class="col col-1 col-lg-1 pull-right">
-                        2
-                    </div>
-                </div>
+                <table class="app-data-table">
+                    <thead>
+                    <tr>
+                        <th class="description">Description</th>
+                        <th class="quantity text-right">Open</th>
+                        <th class="hold text-right">Hold</th>
+                        <th class="cost text-right">Cost</th>
+                        <th class="average-used text-right">Average Used</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {{#each surgeryAdditionalItems}}
+                    {{#ifvalue this.ItemType value="INSTRUMENT"}}
+                    <tr class="read-row" data-item-id="{{this.ItemID}}">
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right">{{this.QtyOpen}}</td>
+                        <td class="text-right">{{this.QtyHold}}</td>
+                        <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right bg-info">2</td>
+                        <td>
+                            <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                        </td>
+                    </tr>
+                    <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-open" value="{{this.QtyOpen}}">
+                        </td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
+                        </td>
+                        <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right">2</td>
+                        <td>
+                            <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                            <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
+                    </tr>
+                    {{/ifvalue}}
+                    {{/each}}
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -190,15 +258,49 @@
             <div class="panel-heading">Items Used but Not on Card</div>
             <div class="panel-body">
 
-                <div class="row used-not-on-card">
-                    <div class="col col-11 col-lg-11">
-                        <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
-                        <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
-                    </div>
-                    <div class="col col-1 col-lg-1 pull-right">
-                        2
-                    </div>
-                </div>
+                <table class="app-data-table">
+                    <thead>
+                    <tr>
+                        <th class="description">Description</th>
+                        <th class="quantity text-right">Open</th>
+                        <th class="hold text-right">Hold</th>
+                        <th class="cost text-right">Cost</th>
+                        <th class="average-used text-right">Average Used</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {{#each items}}
+                    {{#ifvalue this.ItemType value="SUPPLY"}}
+                    <tr class="read-row" data-item-id="{{this.ItemID}}">
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right">{{this.QtyOpen}}</td>
+                        <td class="text-right">{{this.QtyHold}}</td>
+                        <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right bg-info">2</td>
+                        <td>
+                            <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                        </td>
+                    </tr>
+                    <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-open" value="{{this.QtyOpen}}">
+                        </td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
+                        </td>
+                        <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right">2</td>
+                        <td>
+                            <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                            <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
+                    </tr>
+                    {{/ifvalue}}
+                    {{/each}}
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -255,15 +357,49 @@
             <div class="panel-heading">Items Used but Not on Card</div>
             <div class="panel-body">
 
-                <div class="row used-not-on-card">
-                    <div class="col col-11 col-lg-11">
-                        <a href="#"><span class="add-sign"><em class="icon-plus"></em></span></a>
-                        <span class="text-dangerr bg-info">Forcep Bonney 9 in (PP)</span>
-                    </div>
-                    <div class="col col-1 col-lg-1 pull-right">
-                        2
-                    </div>
-                </div>
+                <table class="app-data-table">
+                    <thead>
+                    <tr>
+                        <th class="description">Description</th>
+                        <th class="quantity text-right">Open</th>
+                        <th class="hold text-right">Hold</th>
+                        <th class="cost text-right">Cost</th>
+                        <th class="average-used text-right">Average Used</th>
+                        <td></td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {{#each items}}
+                    {{#ifvalue this.ItemType value="MEDICATION"}}
+                    <tr>
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right">{{this.QtyOpen}}</td>
+                        <td class="text-right">{{this.QtyHold}}</td>
+                        <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right bg-info">2</td>
+                        <td>
+                            <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                        </td>
+                    </tr>
+                    <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
+                        <td>{{this.ItemDescription}}</td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-open" value="{{this.QtyOpen}}">
+                        </td>
+                        <td class="text-right">
+                            <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
+                        </td>
+                        <td class="text-right">${{this.UnitCost}}</td>
+                        <td class="text-right">2</td>
+                        <td>
+                            <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                            <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
+                    </tr>
+                    {{/ifvalue}}
+                    {{/each}}
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

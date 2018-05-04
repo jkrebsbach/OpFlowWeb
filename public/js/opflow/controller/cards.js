@@ -108,7 +108,13 @@ define([
             // If the request is for an existing card, fetch card data
             cards.getCardItems(cardId, function(data) {
                 compiledCardTemplateContext.items = data;
-                $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
+
+                // TODO: Refactor the page to do only a single cards.getDetails call.
+                cards.getDetails(cardId, function(details) {
+                    compiledCardTemplateContext.surgeryAdditionalItems = details.SurgeryAdditionalItems;
+                    console.log(compiledCardTemplateContext);
+                    $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
+                });
             });
 
             /**********************************************************************************************************/
