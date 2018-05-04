@@ -593,7 +593,7 @@ define([
                         showSurgeryDebriefModal();
                     });
                 } else {
-                    debrief.addFlowPhrase(surgery.FlowID, newVal, function (data) {
+                    debrief.addFlowPhrase(flow.FlowID, newVal, function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
