@@ -45,6 +45,7 @@ define([
                 $('#debrief-debrief').remove();
                 $('.js-surgery-specific').remove();
             });
+
         }
 
         $contentAppHeading.on('click', '#update-flow-btn', function(e) {
@@ -77,12 +78,19 @@ define([
                     context.OwnerLastName = data.OwnerLastName;
                     context.CardID = data.CardID;
 
-                    // Asynchronously load, compile, and display the content-app-header template for this page.
-                    var compiledHeader = hbr.compile(headerTemplate);
-                    $('#content-app-heading').html(compiledHeader(context));
+                    // TODO: Refactor this controller to use a single API call to getDetails.
+                    flows.getDetails(flowId, function(data) {
+                        console.log('Surgery Delays:');
+                        console.log(data.SurgeryDelays);
+                        context.delays = data.SurgeryDelays;
+                        console.log(context);
+
+
+                        // Asynchronously load, compile, and display the content-app-header template for this page.
+                        var compiledHeader = hbr.compile(headerTemplate);
+                        $('#content-app-heading').html(compiledHeader(context));
+                    });
                 });
-
-
             });
         });
     };

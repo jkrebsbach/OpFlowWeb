@@ -108,21 +108,18 @@
                 <thead>
                 <tr>
                     <th class="content-app-heading-table-label">Past Delays)</th>
-                    <th></th>
-                    <th></th>
+                    <th>Total Minutes</th>
+                    <th>Cost</th>
                 </tr>
                 </thead>
                 <tbody>
+                {{#each delays}}
                 <tr>
-                    <td>Equip</td>
-                    <td>Warm Up</td>
-                    <td>Ultrasound</td>
+                    <td>{{this.ReasonDescription}}</td>
+                    <td>{{this.TotalMinutes}}</td>
+                    <td>${{this.DelayCost}}</td>
                 </tr>
-                <tr>
-                    <td>Equip</td>
-                    <td>Warm Up</td>
-                    <td>Ultrasound</td>
-                </tr>
+                {{/each}}
                 </tbody>
             </table>
         </div>
