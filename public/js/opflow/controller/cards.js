@@ -59,9 +59,7 @@ define([
     var init = function() {
 
         initializeUpdateCardModal();
-
         cardId = window.getParameterByName('cardId');
-
         var $tabsTarget = $('#tabs-target');
 
         // Asynchronously load and compile the content-app-header template for this page.
@@ -113,14 +111,23 @@ define([
                 $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
             });
 
+            // If the request is for an existing card, fetch associated procedures
+            // TODO: Refactor the controller code so that ONLY the getDetails endpoint is used;
+            // the rest are now redundant
+            cards.getDetails(cardId, function(data) {
+
+                // TODO:  Add card procedures to the app-header-context.
+
+                // DEBUGGING CODE
+                console.log(data);
+            });
+
             cards.get(cardId, function(cardData) {
 
                 loadedCard = cardData[0];
 
                 flowId = cardData[0].TemplateFlowID;
                 cards.getUsers(cardId, 1, function(cardUsers) {
-
-                    console.log(cardUsers);
 
                     bundles.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(bundles) {
                         compiledHeaderTemplateContext = {
@@ -129,6 +136,8 @@ define([
                             bundles: bundles,
                             opflow: OpFlow
                         };
+
+                        console.log(compiledHeaderTemplateContext);
 
                         populateUpdateModalBundlesDropdown(bundles);
 
@@ -178,22 +187,31 @@ define([
                 $('#new-card-item-open-qty').val(),
                 $('#new-card-item-hold-qty').val(),
                 function(data) {
-
-                    // TODO: Append to the table without reloading the page, once  the 500 error gets fixed.
-                    alert('Item successfully saved.');
                     window.location.reload();
-                });
+                }
+            );
         });
 
-        // Event handler for Save New Item button
+        // Event handler for Add Surgeon button
         $('#content-app-heading').on('click', '#add-surgeon-btn', function(e) {
-            console.log('here');
             e.preventDefault();
             $('#add-surgeon-modal').modal('show');
         });
 
         $('#save-surgeon-btn').on('click', function(e) {
             cards.addUser(cardId, $('#new-user-id').val(), function(data) {
+                window.location.reload();
+            });
+        });
+
+        // Event handler for Add Procedure button
+        $('#content-app-heading').on('click', '#add-procedure-btn', function(e) {
+            e.preventDefault();
+            $('#add-procedure-modal').modal('show');
+        });
+
+        $('#save-procedure-btn').on('click', function(e) {
+            cards.addProcedure(cardId, $('#new-procedure').val(), function(data) {
                 window.location.reload();
             });
         });

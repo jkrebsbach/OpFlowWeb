@@ -67,6 +67,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Passes all details of the card object to the success callback.
+         * @param cardId
+         * @param successCallback
+         */
+        getDetails: function(cardId, successCallback) {
+            opflowXhr.get(
+                '/api/card/details?cardId=' + cardId,
+                {},
+                successCallback
+            );
+        },
+
+        /**
          * Pass a list of items for the card to the success callback
          * @param id
          * @param successCallback
@@ -197,6 +210,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 {},
                 successCallback
             )
+        },
+
+        /**
+         * Adds a CPT Code to the card.
+         * @param cardId
+         * @param cptCode
+         * @param successCallback
+         */
+        addProcedure: function(cardId, cptCode, successCallback) {
+            opflowXhr.put(
+                '/api/card/cardProcedure?cardId=' + cardId + '&cptCode=' + cptCode,
+                {},
+                successCallback
+            );
         },
 
         /**
