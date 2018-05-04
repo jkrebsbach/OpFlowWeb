@@ -111,16 +111,18 @@ define([
                 $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
             });
 
+            /**********************************************************************************************************/
+
             // If the request is for an existing card, fetch associated procedures
             // TODO: Refactor the controller code so that ONLY the getDetails endpoint is used;
             // the rest are now redundant
             cards.getDetails(cardId, function(data) {
-
                 // TODO:  Add card procedures to the app-header-context.
-
                 // DEBUGGING CODE
                 console.log(data);
             });
+
+            /**********************************************************************************************************/
 
             cards.get(cardId, function(cardData) {
 
@@ -136,8 +138,6 @@ define([
                             bundles: bundles,
                             opflow: OpFlow
                         };
-
-                        console.log(compiledHeaderTemplateContext);
 
                         populateUpdateModalBundlesDropdown(bundles);
 

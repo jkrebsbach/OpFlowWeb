@@ -69,9 +69,20 @@ define([
                 context.procedures = procedures;
                 context.opflow = OpFlow;
 
-                // Asynchronously load, compile, and display the content-app-header template for this page.
-                var compiledHeader = hbr.compile(headerTemplate);
-                $('#content-app-heading').html(compiledHeader(context));
+                // TODO: Refactor the entire render/initialize cycle so that this API call does not need to be made twice.
+                flows.get(flowId, function(data) {
+                    context.FlowDescription = data.FlowDescription;
+                    context.FlowID = data.FlowID;
+                    context.TimesUsed = data.TimesUsed;
+                    context.OwnerLastName = data.OwnerLastName;
+                    context.CardID = data.CardID;
+
+                    // Asynchronously load, compile, and display the content-app-header template for this page.
+                    var compiledHeader = hbr.compile(headerTemplate);
+                    $('#content-app-heading').html(compiledHeader(context));
+                });
+
+
             });
         });
     };
