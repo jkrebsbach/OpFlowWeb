@@ -118,7 +118,7 @@ define([
                 loadedCard = cardData[0];
 
                 flowId = cardData[0].TemplateFlowID;
-                cards.getUsers(cardId, 1, 1, 1, function(cardUsers) {
+                cards.getUsers(cardId, 1, function(cardUsers) {
 
                     console.log(cardUsers);
 

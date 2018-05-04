@@ -30,9 +30,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             opflowXhr.get(
                 '/api/card/list',
                 {
-                    userId: 1,
-                    providerId: 1,
-                    locationId: 1
+                    userId: 1
                 },
                 successCallback
             );
@@ -86,18 +84,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         /**
          * Pass a list of users assigned to the card to the success callback
          * @param cardId
-         * @param providerId
-         * @param locationId
          * @param typeId
          * @param successCallback
          */
-        getUsers: function(cardId, providerId, locationId, typeId, successCallback) {
+        getUsers: function(cardId, typeId, successCallback) {
             opflowXhr.get(
                 '/api/card/users',
                 {
                     cardId: cardId,
-                    providerId: providerId,
-                    locationId: locationId,
                     typeId: typeId
                 },
                 successCallback
@@ -199,7 +193,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         addUser: function(cardId, userId, successCallback) {
             opflowXhr.post(
-                '/api/card/cardUsers?cardId=' + cardId + '&userId=' + userId,
+                '/api/card/cardUser?cardId=' + cardId + '&userId=' + userId,
                 {},
                 successCallback
             )
