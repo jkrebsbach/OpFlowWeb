@@ -258,7 +258,7 @@
                 <div>
                     Flow Images
                     <div class="flow-phrase-edit" style="float: right">
-                        <span class="icon debrief-append-button" data-type="image">
+                        <span class="icon debrief-append-button" data-type="flow-image">
                             <em class="icon-plus"></em>
                         </span>
                     </div>
@@ -280,13 +280,13 @@
                         <div class="col col-1 col-lg-1"></div>
                     </div>
                     {{#each this.FlowImages}}
-                    <div class="row action-element" data-type="image" data-id="{{this.FlowImageID}}">
+                    <div class="row action-element" data-type="flow-image" data-id="{{this.FlowImageID}}">
                         <div class="col col-4 col-lg-4">
                             <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail" />
                         </div>
                         <div class="col col-3 col-lg-3">
-                            <span class="view-control phrase-comment">{{this.Comment}}</span>
-                            <input class="form-control flow-surgery-comments edit-control" data-initial-value="{{this.Comment}}"/>
+                            <span class="view-control phrase-comment">{{this.ImageComment}}</span>
+                            <input type="text" class="form-control flow-surgery-comments edit-control" value="{{this.ImageComment}}"/>
                         </div>
                         <div class="col col-2 col-lg-2">
                             <span class="view-control flow-step">{{this.FlowStep}}</span>
@@ -317,11 +317,57 @@
             <div class="case-images">
                 <div>
                     Case Images
-                    <div class="flow-phrase-edit" style="float: right">
+                    <div style="float: right">
                         <span class="icon debrief-append-button" data-type="case-image">
                             <em class="icon-plus"></em>
                         </span>
                     </div>
+                </div>
+                <div class="border-div flow-image-container scrollable-cell">
+                    <div class="row">
+                        <div class="col col-4 col-lg-4">
+                            Image
+                        </div>
+                        <div class="col col-3 col-lg-3">
+                            Comment
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            Step
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            Role
+                        </div>
+                        <div class="col col-1 col-lg-1"></div>
+                    </div>
+                    {{#each this.SurgeryImages}}
+                    <div class="row action-element" data-type="case-image" data-id="{{this.SurgeryImageID}}">
+                        <div class="col col-4 col-lg-4">
+                            <img src="{{this.SurgeryImagePath}}" alt="Case Image" class="img-thumbnail" />
+                        </div>
+                        <div class="col col-3 col-lg-3">
+                            <span class="view-control phrase-comment">{{this.ImageComment}}</span>
+                            <input type="text" class="form-control flow-surgery-comments edit-control" value="{{this.ImageComment}}" />
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <span class="view-control flow-step">{{this.FlowStep}}</span>
+                            <select class="form-control debrief-flow-step-select edit-control" data-initial-value="{{this.FlowStepID}}" />
+                        </div>
+                        <div class="col col-2 col-lg-2">
+                            <span class="view-control role-name">{{this.RoleName}}</span>
+                            <select class="form-control debrief-flow-role-select edit-control" data-initial-value="{{this.RoleID}}" />
+                        </div>
+                        <div class="col col-1 col-lg-1">
+                            <a href="#" class="icon edit-phrase-attributes-button view-control">
+                                <em class="fa fa-edit"></em>
+                            </a>
+                            <a href="#" class="icon delete-phrase-button view-control">
+                                <em class="icon-trash"></em>
+                            </a>
+                            <a href="#" class="btn btn-xs btn-success item-save edit-control">Save</a>
+                            <a href="#" class="btn btn-xs btn-danger item-cancel edit-control">Discard</a>
+                        </div>
+                    </div>
+                    {{/each}}
                 </div>
             </div>
         </div>

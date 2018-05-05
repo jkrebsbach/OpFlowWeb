@@ -75,6 +75,11 @@ define([
                     flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
                         flowId + '&flowImageId=' + flowImage.FlowImageID;
                 });
+
+                $.each(step.SurgeryImages, function (index, surgeryImage) {
+                    surgeryImage.SurgeryImagePath = OpFlow.ApiBaseUrl + '/api/image/surgeryImage?surgeryId=' +
+                        surgery.SurgeryID + '&surgeryImageId=' + surgeryImage.SurgeryImageID;
+                });
             });
 
             var tabContent = flowTemplate(context);

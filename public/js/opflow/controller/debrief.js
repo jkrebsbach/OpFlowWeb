@@ -140,6 +140,10 @@ define([
                         flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
                             surgery.FlowID + '&flowImageId=' + flowImage.FlowImageID;
                     });
+                    $.each(data.SurgeryImages, function (index, surgeryImage) {
+                        surgeryImage.SurgeryImagePath = OpFlow.ApiBaseUrl + '/api/image/surgeryImage?surgeryId=' +
+                            surgery.SurgeryID + '&surgeryImageId=' + surgeryImage.SurgeryImageID;
+                    });
 
                     $('#debrief-modal-card-description').text(cardDescription);
                     $('#debrief-modal-flow-description').text(flowDescription);
@@ -244,8 +248,10 @@ define([
                 deleteAction = 'Delete case instruction - ' + comment + '?';
             } else if (type === 'surgeon') {
                 deleteAction = 'Delete surgeon note - ' + comment + '?';
-            } else if (type === 'image') {
+            } else if (type === 'flow-image') {
                 deleteAction = 'Delete flow image?';
+            } else if (type === 'case-image') {
+                deleteAction = 'Delete case image?';
             } else if (type === 'action-item') {
                 deleteAction = 'Delete action item?';
             }
@@ -275,10 +281,17 @@ define([
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
-            } else if (type == 'image') {
+            } else if (type == 'flow-image') {
                 debrief.deleteFlowImage(phraseId,
                     surgery.FlowID,
                     function(data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            } else if (type == 'case-image') {
+                debrief.deleteCaseImage(phraseId,
+                    surgery.SurgeryID,
+                    function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
@@ -335,8 +348,10 @@ define([
                 debrief.updateSurgeryPhrase(surgery.SurgeryID, itemId, comments, stepId, roleId, null);
             else if (itemType == 'surgeon')
                 debrief.updateSurgeonNote(itemId, comments, stepId, roleId, null);
-            else if (itemType == 'image')
+            else if (itemType == 'flow-image')
                 debrief.updateFlowImage(itemId, comments, stepId, roleId, null);
+            else if (itemType == 'case-image')
+                debrief.updateCaseImage(itemId, comments, stepId, roleId, null);
         };
 
         var showEditPhraseModal = function(actionElement) {
@@ -434,8 +449,11 @@ define([
                 $('.insert-phrase-category').show();
             } else if (type === 'surgeon') {
                 insertAction = 'New surgeon note for flow';
-            } else if (type === 'image') {
+            } else if (type === 'flow-image') {
                 insertAction = 'New flow image';
+                $('.insert-image-file').show();
+            } else if (type === 'case-image') {
+                insertAction = 'New case image';
                 $('.insert-image-file').show();
             } else {
                 $('.insert-phrase-filters').hide();
@@ -456,14 +474,14 @@ define([
             var itemText = $('.debrief-item-title').val();
             var type = actionButton.data('type');
 
-            if (itemText == '' && type != 'image') {
+            if (itemText == '') {
                 alert('Please provide a description');
                 return;
             }
 
             var fileSource = $('#import-file-source')[0];
 
-            if (type == 'image' && fileSource.files.length == 0) {
+            if ((type == 'flow-image' || type == 'case-image') && fileSource.files.length == 0) {
                 alert('Please select an image to attach');
                 return;
             }
@@ -498,7 +516,7 @@ define([
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
                     });
-            } else if (type === 'image') {
+            } else if (type === 'flow-image') {
                 
                 var file = fileSource.files[0];
 
@@ -509,8 +527,25 @@ define([
                 debrief.newFlowImage(surgery.FlowID,
                     stepId,
                     roleId,
-                    formData,
                     itemText,
+                    formData,
+                    function (data) {
+                        // refresh surgery debrief modal with new information
+                        showSurgeryDebriefModal();
+                    });
+            } else if (type === 'case-image') {
+
+                var file = fileSource.files[0];
+
+                var formData = new FormData();
+                formData.append('filename', file, file.name);
+
+                // insert new smart phrase
+                debrief.newCaseImage(surgery.SurgeryID,
+                    stepId,
+                    roleId,
+                    itemText,
+                    formData,
                     function (data) {
                         // refresh surgery debrief modal with new information
                         showSurgeryDebriefModal();
