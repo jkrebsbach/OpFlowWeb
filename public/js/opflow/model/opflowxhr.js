@@ -2,14 +2,16 @@ define(['jquery'], function($) {
 
     var apiBaseUrl = OpFlow.ApiBaseUrl;
 
-    var authenticationErrorHandler = function(data) {
+    var errorHandler = function(data) {
         alert('An error occurred.');
-        // TODO: Redirect to login page.
-//        window.location = '/';
     };
 
-    // Public API
-    return {
+    /**
+     * API communication methods
+     * @type {Object}
+     * @private
+     */
+    var _methods = {
 
         /**
          * Perform an AJAX get request and call the successCallback on success.
@@ -17,7 +19,7 @@ define(['jquery'], function($) {
          * @param params
          * @param successCallback
          */
-        get: function(apiEndpoint, params, successCallback) {
+        get: function(apiEndpoint, params, successCallback, theErrorHandler) {
             $.ajax({
                 type: 'GET',
                 url: apiBaseUrl + apiEndpoint,
@@ -27,7 +29,7 @@ define(['jquery'], function($) {
                     "Authorization": "Bearer " + localStorage.access_token
                 },
                 success: successCallback,
-                error: authenticationErrorHandler
+                error: theErrorHandler
             });
         },
 
@@ -37,7 +39,7 @@ define(['jquery'], function($) {
          * @param params
          * @param successCallback
          */
-        post: function(apiEndpoint, params, successCallback) {
+        post: function(apiEndpoint, params, successCallback, theErrorHandler) {
             $.ajax({
                 type: 'POST',
                 url: apiBaseUrl + apiEndpoint,
@@ -47,7 +49,7 @@ define(['jquery'], function($) {
                     "Authorization": "Bearer " + localStorage.access_token
                 },
                 success: successCallback,
-                error: authenticationErrorHandler
+                error: theErrorHandler
             });
         },
 
@@ -57,7 +59,7 @@ define(['jquery'], function($) {
          * @param params
          * @param successCallback
          */
-        putFile: function (apiEndpoint, file, successCallback) {
+        putFile: function (apiEndpoint, file, successCallback, theErrorHandler) {
             $.ajax({
                 type: 'PUT',
                 processData: false,
@@ -68,7 +70,7 @@ define(['jquery'], function($) {
                     "Authorization": "Bearer " + localStorage.access_token
                 },
                 success: successCallback,
-                error: authenticationErrorHandler
+                error: theErrorHandler
             });
         },
 
@@ -79,7 +81,8 @@ define(['jquery'], function($) {
          * @param params
          * @param successCallback
          */
-        put: function(apiEndpoint, params, successCallback) {
+        put: function(apiEndpoint, params, successCallback, theErrorHandler) {
+
             var xhr = $.ajax({
                 type: 'PUT',
                 url: apiBaseUrl + apiEndpoint,
@@ -93,12 +96,12 @@ define(['jquery'], function($) {
                 if (data.status == 200 || data.status == 204) {
                     successCallback(data);
                 } else {
-                    authenticationErrorHandler(data);
+                    theErrorHandler(data);
                 }
             });
         },
 
-        delete: function(apiEndpoint, params, successCallback) {
+        delete: function(apiEndpoint, params, successCallback, theErrorHandler) {
             $.ajax({
                 type: 'DELETE',
                 url: apiBaseUrl + apiEndpoint,
@@ -108,8 +111,70 @@ define(['jquery'], function($) {
                     "Authorization": "Bearer " + localStorage.access_token
                 },
                 success: successCallback,
-                error: authenticationErrorHandler
+                error: theErrorHandler
             });
+        }
+    };
+
+    // Public API
+    return {
+
+        /**
+         * Execute an API method with a custom error callback.
+         * @param methodName
+         * @param apiEndpoint
+         * @param params
+         * @param successCallback
+         * @param errorCallback
+         */
+        withErrorHandler: function(methodName, apiEndpoint, params, successCallback, errorCallback) {
+            var method = _methods[methodName];
+            method(apiEndpoint, params, successCallback, errorCallback);
+        },
+
+        /**
+         * Perform an AJAX get request and call the successCallback on success.
+         * @param apiEndpoint
+         * @param params
+         * @param successCallback
+         */
+        get: function(apiEndpoint, params, successCallback) {
+            _methods.get(apiEndpoint, params, successCallback, errorHandler);
+        },
+
+        /**
+         * Perform an AJAX post request and call the successCallback on success.
+         * @param apiEndpoint
+         * @param params
+         * @param successCallback
+         */
+        post: function(apiEndpoint, params, successCallback) {
+            _methods.post(apiEndpoint, params, successCallback, errorHandler);
+        },
+
+        /**
+         * Perform an AJAX post request and call the successCallback on success.
+         * @param apiEndpoint
+         * @param params
+         * @param successCallback
+         */
+        putFile: function (apiEndpoint, file, successCallback) {
+            _methods.putFile(apiEndpoint, params, successCallback, errorHandler);
+        },
+
+
+        /**
+         * Perform an AJAX put request and call the successcallback on success.
+         * @param apiEndpoint
+         * @param params
+         * @param successCallback
+         */
+        put: function(apiEndpoint, params, successCallback) {
+            _methods.put(apiEndpoint, params, successCallback, errorHandler);
+        },
+
+        delete: function(apiEndpoint, params, successCallback) {
+            _methods.delete(apiEndpoint, params, successCallback, errorHandler);
         }
     };
 });

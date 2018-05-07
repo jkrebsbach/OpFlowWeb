@@ -87,9 +87,9 @@ define([
 
                 populateUpdateModalBundlesDropdown(bundles);
 
-//                specialties.get(function(specialties) {
-//                    populateUpdateModalSpecialtiesDropdown(specialties);
-//                });
+                specialties.get(function(specialties) {
+                    populateUpdateModalSpecialtiesDropdown(specialties);
+                });
                 // Display the modal allowing users to enter new card data.
                 $('#update-card-modal').modal('show');
             });
@@ -117,7 +117,6 @@ define([
                 // TODO: Refactor the page to do only a single cards.getDetails call.
                 cards.getDetails(cardId, function(details) {
                     compiledCardTemplateContext.surgeryAdditionalItems = details.SurgeryAdditionalItems;
-                    console.log(compiledCardTemplateContext);
                     $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
                 });
             });
@@ -216,9 +215,15 @@ define([
         });
 
         $('#save-procedure-btn').on('click', function(e) {
-            cards.addProcedure(cardId, $('#new-procedure').val(), function(data) {
-                window.location.reload();
-            });
+            cards.addProcedure(
+                cardId,
+                $('#new-procedure').val(),
+                function(data) {
+                    window.location.reload();
+                },
+                function(data) {
+                    alert('An invalid CPT code was entered.');
+                });
         });
     };
 
@@ -324,7 +329,8 @@ define([
                 Description: $cardName.val(),
                 BundleID: $bundle.val(),
                 DefaultFlag: $default.is(':checked') ? 1 : 0,
-                OwnerUserID: OpFlow.AuthorizedUser.UserID
+                OwnerUserID: OpFlow.AuthorizedUser.UserID,
+                SpecialtyID: $('#specialty').val()
             };
 
             /**
@@ -383,9 +389,9 @@ define([
      * @param specialties
      */
     var populateUpdateModalSpecialtiesDropdown = function(specialties) {
-        var $bundle = $('#bundle');
+        var $specialty = $('#specialty');
         $.each(specialties, function() {
-            $bundle.append('<option value="' + this.SpecialtyID + '">' + this.SpecialtyName + '</option>');
+            $specialty.append('<option value="' + this.SpecialtyID + '">' + this.SpecialtyName + '</option>');
         });
     };
 
