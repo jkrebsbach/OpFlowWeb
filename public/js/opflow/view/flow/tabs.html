@@ -68,16 +68,25 @@
                     <div class="col col-4 col-lg-4">
                         <table class="app-data-table">
                             <thead>
-                            <tr>
-                                <th class="app-data-table-header">Media</th>
-                            </tr>
-                            {{#each this.FlowImages}}
-                            <tr>
-                                <td>
-                                    <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail"/>
-                                </td>
-                            </tr>
-                            {{/each}}
+                                <tr>
+                                    <th class="app-data-table-header">Media</th>
+                                </tr>
+                                {{#each this.FlowImages}}
+                                <tr>
+                                    <td>
+                                        <img src="{{this.FlowImagePath}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" class="img-thumbnail" />
+                                        <div>{{this.ImageComment}}</div>
+                                    </td>
+                                </tr>
+                                {{/each}}
+                                {{#each this.SurgeryImages}}
+                                <tr>
+                                    <td>
+                                        <img src="{{this.SurgeryImagePath}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" class="img-thumbnail" />
+                                        <div>{{this.ImageComment}}</div>
+                                    </td>
+                                </tr>
+                                {{/each}}
                             </thead>
                         </table>
                     </div>

@@ -90,11 +90,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param flowId
          * @param successCallback
          */
-        getDetails: function (flowId, successCallback) {
+        getDetails: function (flowId, surgeryId, successCallback) {
             opflowXhr.get(
                 '/api/flow/details',
                 {
-                    flowId: flowId
+                    flowId: flowId,
+                    surgeryId: surgeryId
                 },
                 successCallback
             );

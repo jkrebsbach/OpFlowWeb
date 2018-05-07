@@ -41,7 +41,7 @@ define([
          * Create new smart phrase
          */
         newSmartPhrase: function (phrase, categoryId, userId, stepId, roleId, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/flow/smartPhrase?' + $.param(
                     {
                     }
@@ -61,7 +61,7 @@ define([
          * Edit smart phrase
          */
         editSmartPhrase: function (smartPhraseId, phrase, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/flow/smartPhrase?' + $.param(
                     {
                         smartPhraseId: smartPhraseId
@@ -94,7 +94,7 @@ define([
          * add smart phrase to flow
          */
         addFlowPhrase: function (flowId, smartPhraseId, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/flow/flowPhrase?' + $.param(
                     {
                         flowId: flowId,
@@ -128,7 +128,7 @@ define([
          * add smart phrase to surgery
          */
         addSurgeryPhrase: function (surgeryId, smartPhraseId, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/surgery/surgeryPhrase?' + $.param(
                     {
                         surgeryId: surgeryId,
@@ -196,7 +196,7 @@ define([
          * Post revisions to flow image
          */
         updateFlowImage: function (flowImageId, comment, stepId, roleId, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/flow/flowImage?' + $.param(
                     {
                         flowImageId: flowImageId
@@ -249,7 +249,7 @@ define([
          * Post revisions to case image
          */
         updateCaseImage: function (surgeryImageId, comment, stepId, roleId, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/surgery/surgeryImage?' + $.param(
                     {
                         surgeryImageId: surgeryImageId
@@ -268,7 +268,7 @@ define([
          * Create new smart phrase
          */
         newSurgeonNote: function (phrase, flowId, stepId, roleId, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/surgery/surgeonNote?' + $.param(
                     {
                     }
@@ -336,7 +336,7 @@ define([
          * Post revisions to debrief
          */
         updateFlowPhrase: function (flowId, smartPhraseId, comment, stepId, roleId, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/flow/flowPhrase?' + $.param(
                     {
                         flowId: flowId,
@@ -356,7 +356,7 @@ define([
          * Post revisions to debrief
          */
         updateSurgeryPhrase: function (surgeryId, smartPhraseId, comment, stepId, roleId, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/surgery/surgeryPhrase?' + $.param(
                     {
                         surgeryId: surgeryId,
@@ -376,7 +376,7 @@ define([
          * Post revisions to debrief
          */
         updateSurgeonNote: function (surgeonNoteId, comment, stepId, roleId, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/surgery/surgeonNote?' + $.param(
                     {
                         surgeonNoteId: surgeonNoteId
@@ -395,7 +395,7 @@ define([
          * Post revisions to debrief
          */
         updateDebrief: function (surgeryId, flowId, caseNotes, revisedPhrases, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/surgery/debrief?' + $.param(
                     {
                         surgeryId: surgeryId,

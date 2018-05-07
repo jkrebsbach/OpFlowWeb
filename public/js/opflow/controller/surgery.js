@@ -324,6 +324,7 @@ define([
 
             // Fetch flow data
             flowPartial.setFlowId(surgery.FlowID);
+            flowPartial.setSurgeryId(surgery.SurgeryID);
             flowPartial.init();
 
             users.searchUsers(null, null, function (users) {

@@ -309,6 +309,7 @@ define([
                 surgeryProcedureController.loadProcedureEditSurgery(surgery);
 
                 flowPartial.setFlowId(surgery.FlowID);
+                flowPartial.setSurgeryId(surgery.SurgeryID);
                 flowPartial.init(loadStepToDashboard);
 
                 loadSurgeryTimings();
