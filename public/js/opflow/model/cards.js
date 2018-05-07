@@ -217,12 +217,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param cardId
          * @param cptCode
          * @param successCallback
+         * @param errorCallback
          */
-        addProcedure: function(cardId, cptCode, successCallback) {
-            opflowXhr.put(
+        addProcedure: function(cardId, cptCode, successCallback, errorCallback) {
+            opflowXhr.withErrorHandler(
+                'put',
                 '/api/card/cardProcedure?cardId=' + cardId + '&cptCode=' + cptCode,
                 {},
-                successCallback
+                successCallback,
+                errorCallback
             );
         },
 
