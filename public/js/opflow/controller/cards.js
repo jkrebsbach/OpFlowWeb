@@ -117,7 +117,6 @@ define([
                 // TODO: Refactor the page to do only a single cards.getDetails call.
                 cards.getDetails(cardId, function(details) {
                     compiledCardTemplateContext.surgeryAdditionalItems = details.SurgeryAdditionalItems;
-                    console.log(compiledCardTemplateContext);
                     $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
                 });
             });
@@ -216,9 +215,15 @@ define([
         });
 
         $('#save-procedure-btn').on('click', function(e) {
-            cards.addProcedure(cardId, $('#new-procedure').val(), function(data) {
-                window.location.reload();
-            });
+            cards.addProcedure(
+                cardId,
+                $('#new-procedure').val(),
+                function(data) {
+                    window.location.reload();
+                },
+                function(data) {
+                    alert('An invalid CPT code was entered.');
+                });
         });
     };
 
