@@ -13,6 +13,7 @@ define([
 ], function($, flows, bundles, procedures, hbr, headerTemplate, tabsTemplate, flowNotificationTemplate) {
 
     var flowId = null;
+    var surgeryId = null;
     var users = null;
 
     var Flow = null;
@@ -56,7 +57,7 @@ define([
     };
 
     var refreshPage = function(successCallback) {
-        flows.getDetails(flowId, function (data) {
+        flows.getDetails(flowId, surgeryId, function (data) {
             var flowTemplate = hbr.compile(tabsTemplate);
 
             var context = {
@@ -78,7 +79,7 @@ define([
 
                 $.each(step.SurgeryImages, function (index, surgeryImage) {
                     surgeryImage.SurgeryImagePath = OpFlow.ApiBaseUrl + '/api/image/surgeryImage?surgeryId=' +
-                        surgery.SurgeryID + '&surgeryImageId=' + surgeryImage.SurgeryImageID;
+                        surgeryId + '&surgeryImageId=' + surgeryImage.SurgeryImageID;
                 });
             });
 
@@ -197,6 +198,14 @@ define([
          */
         setFlowId: function(actualFlowId) {
             flowId = actualFlowId;
+        },
+
+        /**
+         * Set the flowId to show in the partial.
+         * @param actualFlowId
+         */
+        setSurgeryId: function (actualSurgeryId) {
+            surgeryId = actualSurgeryId;
         },
 
         /**

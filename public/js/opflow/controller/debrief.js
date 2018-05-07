@@ -343,15 +343,15 @@ define([
             currentItem.find('.view-control').show();
 
             if (itemType == 'flow')
-                debrief.updateFlowPhrase(flow.FlowID, itemId, comments, stepId, roleId, null);
+                debrief.updateFlowPhrase(flow.FlowID, itemId, comments, stepId, roleId, function() {});
             if (itemType == 'surgery')
-                debrief.updateSurgeryPhrase(surgery.SurgeryID, itemId, comments, stepId, roleId, null);
+                debrief.updateSurgeryPhrase(surgery.SurgeryID, itemId, comments, stepId, roleId, function () { });
             else if (itemType == 'surgeon')
-                debrief.updateSurgeonNote(itemId, comments, stepId, roleId, null);
+                debrief.updateSurgeonNote(itemId, comments, stepId, roleId, function () { });
             else if (itemType == 'flow-image')
-                debrief.updateFlowImage(itemId, comments, stepId, roleId, null);
+                debrief.updateFlowImage(itemId, comments, stepId, roleId, function () { });
             else if (itemType == 'case-image')
-                debrief.updateCaseImage(itemId, comments, stepId, roleId, null);
+                debrief.updateCaseImage(itemId, comments, stepId, roleId, function () { });
         };
 
         var showEditPhraseModal = function(actionElement) {

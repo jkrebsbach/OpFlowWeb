@@ -71,7 +71,7 @@ define([
                 context.opflow = OpFlow;
 
                 // TODO: Refactor the entire render/initialize cycle so that this API call does not need to be made twice.
-                flows.get(flowId, function(data) {
+                flows.get(flowId, null, function(data) {
                     context.FlowDescription = data.FlowDescription;
                     context.FlowID = data.FlowID;
                     context.TimesUsed = data.TimesUsed;
