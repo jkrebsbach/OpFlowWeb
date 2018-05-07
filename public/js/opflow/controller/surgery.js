@@ -121,6 +121,18 @@ define([
             assignRoomToSurgery($(this).data('room-id'));
         });
 
+        $('#content-app-heading').on('click', '.surgeon-add-sign', function (e) {
+            showAddSurgeonModal();
+        });
+
+        $('#add-surgeon-modal').on('click', '#add-surgeon-btn', function (e) {
+            addSurgerySurgeon();
+        });
+
+        $('#content-app-heading').on('click', '.surgeon-remove-sign', function (e) {
+            showRemoveSurgeonModal($(this));
+        });
+
         // Event handler for Room tab
         $('a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
             if ($(e.target).attr('href') == '#room') {
@@ -423,6 +435,43 @@ define([
         surgery.assignRoom(surgeryId, roomId, function(data) {
             window.location.reload();
         });
+    };
+
+    /**
+     * Assigns a flow to this surgery.
+     * @param roomId
+     */
+    var showAddSurgeonModal = function () {
+        $('#new-surgeon-select').val('');
+
+        $('#add-surgeon-modal').modal('show');
+
+        users.searchUsers(null, 1, function (data) {
+            var $userIdSelect = $('#new-surgeon-select');
+            $.each(data, function () {
+                var $option = $('<option value="' + this.UserID + '">' + this.LastName + ', ' + this.FirstName + '</option>');
+                $userIdSelect.append($option);
+            });
+        });
+    };
+
+    /**
+     * Add surgeon to surgery
+     */
+    var addSurgerySurgeon = function () {
+        var surgeonId = $('#new-surgeon-select').val();
+
+        surgery.addSurgeon(surgery.SurgeryID, surgeonId, function(data) {
+            window.location.reload();
+        });
+    }
+
+    /**
+     * Assigns a flow to this surgery.
+     * @param roomId
+     */
+    var showRemoveSurgeonModal = function (removeAction) {
+        var deletion = confirm('Remove surgeon from surgery?');
     };
 
     /**
