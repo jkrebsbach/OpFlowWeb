@@ -36,7 +36,7 @@ define([
             });
 
             $('#content-app-heading').on('click', '.procedure-remove-sign', function (e) {
-                deleteSurgeryProcedure();
+                deleteSurgeryProcedure($(this));
             });
 
         };
@@ -85,8 +85,26 @@ define([
         /**
          * Remove procedure from surgery
          */
-        var deleteSurgeryProcedure = function () {
+        var deleteSurgeryProcedure = function (button) {
+            var cptCount = $('#flow-procedure-list tr.surgery-procedure').length;
+
+            if (cptCount <= 1) {
+                alert('Surgery only has one CPT assigned.  Cannot delete CPT.');
+                return;
+            }
+
+
             var deletion = confirm('Remove CPT from procedure?');
+
+            if (deletion) {
+                var cptCode = button.data('cpt-code');
+
+                surgery.deleteSurgeryProcedure(surgery.SurgeryID, cptCode, function (data) {
+                    // Refresh screen (and header)
+                    window.location.reload();
+                });
+                
+            }
         };
 
 

@@ -10,7 +10,7 @@
     </thead>
     <tbody>
     {{#each this}}
-    <tr>
+    <tr class="surgery-procedure">
         <td>{{ProcedureDescription}}</td>
         <td>{{ProcedureStatus}}</td>
         <td>
@@ -24,7 +24,7 @@
             </label>
         </td>
         <td>{{CPTCode}}</td>
-        <td class="procedure-remove-sign remove-sign"><em class="icon-close"></em></td>
+        <td class="procedure-remove-sign remove-sign" data-cpt-code="{{CPTCode}}"><em class="icon-close"></em></td>
     </tr>
     {{/each}}
     </tbody>
