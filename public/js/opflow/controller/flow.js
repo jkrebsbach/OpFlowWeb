@@ -9,10 +9,11 @@ define([
     'opflow/model/bundles',
     'opflow/model/procedures',
     'opflow/model/rooms',
+    'opflow/model/cards',
     'text!opflow/view/flow/app-content-header.html',
     'opflow/controller/flow-partial',
     'opflow/controller/debrief'
-], function ($, hbr, select2, flows, bundles, procedures, rooms, headerTemplate, flowPartial, debriefController) {
+], function ($, hbr, select2, flows, bundles, procedures, rooms, cards, headerTemplate, flowPartial, debriefController) {
 
     var flowId = null;
 
@@ -28,11 +29,12 @@ define([
 
         // Update common flow partial
         flowPartial.setFlowId(flowId);
-        flowPartial.init(initializeScreen);
+        flowPartial.init(function() {});
 
         // For existing flows, initialize the "Edit Flow" button
         if (flowId != null) {
             flows.get(flowId, function(data) {
+                initializeScreen();
                 debriefController.setFlowOnly(true);
                 debriefController.loadFlow(data);
                 debriefController.assignRefreshCommand(function() {
@@ -66,6 +68,7 @@ define([
         bundles.findBySpecialtyId(4, function (bundles) {
             context.bundles = bundles;
 
+            // TODO: Replace hard-coded specialty id with the specialty id of the currently logged in user.
             procedures.findBySpecialtyId(4, function (procedures) {
                 context.procedures = procedures;
                 context.opflow = OpFlow;
@@ -80,15 +83,18 @@ define([
 
                     // TODO: Refactor this controller to use a single API call to getDetails.
                     flows.getDetails(flowId, function(data) {
-                        console.log('Surgery Delays:');
-                        console.log(data.SurgeryDelays);
                         context.delays = data.SurgeryDelays;
-                        console.log(context);
+
+                        cards.getDetails(context.CardID, function(data) {
+
+                            context.cardProcedures = data.CardProcedures;
+
+                            // Asynchronously load, compile, and display the content-app-header template for this page.
+                            var compiledHeader = hbr.compile(headerTemplate);
+                            $('#content-app-heading').html(compiledHeader(context));
+                        });
 
 
-                        // Asynchronously load, compile, and display the content-app-header template for this page.
-                        var compiledHeader = hbr.compile(headerTemplate);
-                        $('#content-app-heading').html(compiledHeader(context));
                     });
                 });
             });

@@ -52,46 +52,21 @@
             <span class="add-sign"><em class="icon-plus"></em></span>
         </div>
 
-        <!-- Flow Procedure List -->
+        <!-- Card Procedure List -->
         <div class="pull-left app-header-table-container">
             <table class="app-header-table">
                 <thead>
                 <tr class="bg-info">
                     <th class="content-app-heading-table-label">Procedure(s)</th>
-                    <th class="content-app-heading-table-label">Status</th>
-                    <th class="content-app-heading-table-label">Card</th>
                     <th></th>
                 </tr>
                 </thead>
                 <tbody>
+                {{#each cardProcedures}}
                 <tr>
-                    <td>Angiogram</td>
-                    <td>
-                        <label class="switch switch-sm">
-                            <input checked="" type="checkbox">
-                            <span></span>
-                        </label>
-                    </td>
-                    <td>B1324</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
+                    <td>{{this.ProcedureDescription}}</td>
                 </tr>
-                <tr>
-                    <td>FEMPOP</td>
-                    <td>
-                        <label class="switch switch-sm">
-                            <input checked="" type="checkbox">
-                            <span></span>
-                        </label>
-                    </td>
-                    <td>B1324</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
-                <tr>
-                    <td>TIBIAL</td>
-                    <td>R</td>
-                    <td>B1324</td>
-                    <td class="remove-sign"><em class="icon-close"></em></td>
-                </tr>
+                {{/each}}
                 </tbody>
             </table>
         </div>
