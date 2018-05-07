@@ -26,7 +26,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
-         * Passes the specialty object having the specified id to the success callback.
+         * Passes an array of all specialties to the success callback.
+         *
+         * TODO: Remove hard-coded provider and location ids.
+         *
          * @param id
          * @param function successCallback
          */
@@ -34,6 +37,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             opflowXhr.get(
                 '/api/Specialty',
                 {
+                    providerId: 1,
+                    locationId: 1
                 },
                 successCallback
             );

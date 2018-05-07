@@ -8,6 +8,7 @@ define([
     'opflow/model/flows',
     'opflow/model/item',
     'opflow/model/users',
+    'opflow/model/specialty',
     'handlebars',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html',
@@ -21,6 +22,7 @@ define([
     flows,
     item,
     users,
+    specialties,
     hbr,
     headerTemplate,
     tabsTemplate,
@@ -85,6 +87,9 @@ define([
 
                 populateUpdateModalBundlesDropdown(bundles);
 
+//                specialties.get(function(specialties) {
+//                    populateUpdateModalSpecialtiesDropdown(specialties);
+//                });
                 // Display the modal allowing users to enter new card data.
                 $('#update-card-modal').modal('show');
             });
@@ -117,19 +122,6 @@ define([
                 });
             });
 
-            /**********************************************************************************************************/
-
-            // If the request is for an existing card, fetch associated procedures
-            // TODO: Refactor the controller code so that ONLY the getDetails endpoint is used;
-            // the rest are now redundant
-            cards.getDetails(cardId, function(data) {
-                // TODO:  Add card procedures to the app-header-context.
-                // DEBUGGING CODE
-                console.log(data);
-            });
-
-            /**********************************************************************************************************/
-
             cards.get(cardId, function(cardData) {
 
                 loadedCard = cardData[0];
@@ -153,8 +145,15 @@ define([
                             flowPartial.init();
                         }
 
-                        // Insert the compiled app-header-template into the DOM.
-                        $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
+                        // TODO: Use a single call to cards.getDetails instead of two calls.
+                        cards.getDetails(cardId, function(data) {
+                            compiledHeaderTemplateContext.cardProcedures = data.CardProcedures;
+
+                            // Insert the compiled app-header-template into the DOM.
+                            $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
+                        });
+
+
                     });
                 });
             });
@@ -363,7 +362,7 @@ define([
              $bundle.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
         });
 
-        // If a card is loaded, pre-select that card.
+        // If a card is loaded, pre-select that bundle.
         if (
             typeof(loadedCard.CardDescription) != 'undefined'   &&
             typeof(loadedCard.BundleID) != 'undefined' &&
@@ -377,7 +376,17 @@ define([
                 $('#default').prop('checked', false);
             }
         }
+    };
 
+    /**
+     * Populate the Specialties dropdown on the Update Card modal with previously-fetched specialties data.
+     * @param specialties
+     */
+    var populateUpdateModalSpecialtiesDropdown = function(specialties) {
+        var $bundle = $('#bundle');
+        $.each(specialties, function() {
+            $bundle.append('<option value="' + this.SpecialtyID + '">' + this.SpecialtyName + '</option>');
+        });
     };
 
     // Initialize the page.  Wait until after the global.js scripts have all ran, because those scripts are
