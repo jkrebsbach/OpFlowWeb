@@ -30,13 +30,80 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          * @param id
          * @param function successCallback
          */
-        get: function (successCallback) {
+        get: function (groupId, typeId, successCallback) {
             opflowXhr.get(
                 '/api/room',
+                {
+                    groupId: groupId,
+                    typeId: typeId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Calls for a list of room groups.
+         * @param function successCallback
+         */
+        getGroups: function (successCallback) {
+            opflowXhr.get(
+                '/api/room/groups',
                 {
                 },
                 successCallback
             );
-        }
+        },
+
+        /**
+         * Calls for a list of room types.
+         * @param function successCallback
+         */
+        getTypes: function (successCallback) {
+            opflowXhr.get(
+                '/api/room/types',
+                {
+                },
+                successCallback
+            );
+        },
+
+        createRoom: function (roomId,
+            Description, RoomTypeID, RoomGroupID, successCallback) {
+            opflowXhr.put(
+                '/api/room?' +
+                $.param(
+                    {
+                        roomId: roomId
+                    }
+                ),
+                {
+                    Description: Description,
+                    RoomTypeID: RoomTypeID,
+                    RoomGroupID: RoomGroupID
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Deletes the provided room object. 
+         * @param roomId
+         * @param function successCallback
+         */
+        deleteNotification: function (roomId, successCallback) {
+            opflowXhr.delete(
+                '/api/room?' +
+                $.param(
+                    {
+                        roomId: roomId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+
     };
 });
