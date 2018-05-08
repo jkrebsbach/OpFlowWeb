@@ -148,8 +148,21 @@ define([
                         cards.getDetails(cardId, function(data) {
                             compiledHeaderTemplateContext.cardProcedures = data.CardProcedures;
 
-                            // Insert the compiled app-header-template into the DOM.
-                            $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
+                            // TODO: Include Specialty Description with card details
+                            var specialtyId = compiledHeaderTemplateContext.cardData.SpecialtyID;
+                            compiledHeaderTemplateContext.SpecialtyName = '';
+                            specialties.get(function(data) {
+
+                                for (var i =0; i < data.length; i++) {
+                                    if (specialtyId == data[i].SpecialtyID) {
+                                        compiledHeaderTemplateContext.SpecialtyName = data[i].SpecialtyName;
+                                        break;
+                                    }
+                                }
+                                // Insert the compiled app-header-template into the DOM.
+                                $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
+
+                            });
                         });
 
 
@@ -283,8 +296,8 @@ define([
         $('#select-flow-modal').modal('show');
         flows.find(cardId, function(data) {
 
-            var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
-            $('#flow-list-app-header-target').html(compiledHeaderTemplate);
+//            var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
+//            $('#flow-list-app-header-target').html(compiledHeaderTemplate);
             var context = { flows: data, cardId: cardId };
             var compiledListTemplate = hbr.compile(flowListTemplate);
             $('#flow-list-target').html(compiledListTemplate(context));
