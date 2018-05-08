@@ -14,7 +14,8 @@ define([
     'text!opflow/view/card/tabs.html',
     'text!opflow/view/flow-list/app-content-header.html',
     'text!opflow/view/flow-list/list.html',
-    'opflow/controller/flow-partial'
+    'opflow/controller/flow-partial',
+    'opflow/controller/debrief'
 ], function(
     $,
     cards,
@@ -28,7 +29,8 @@ define([
     tabsTemplate,
     flowHeaderTemplate,
     flowListTemplate,
-    flowPartial
+    flowPartial,
+    debriefController
     ) {
 
     /**
@@ -142,6 +144,15 @@ define([
                         if (flowId != null && flowId != 0) {
                             flowPartial.setFlowId(flowId);
                             flowPartial.init();
+
+                            // TODO: Refactor so that an API call to get flow data is done only once.
+                            flows.get(flowId, function(data) {
+                                debriefController.setFlowOnly(true);
+                                debriefController.loadFlow(data);
+                                debriefController.assignRefreshCommand(function() {
+                                    window.location.href = window.location.href;
+                                });
+                            });
                         }
 
                         // TODO: Use a single call to cards.getDetails instead of two calls.

@@ -63,29 +63,43 @@ define([
     var initializeScreen = function () {
         var context = {};
 
+        console.log('a');
+
         // Populate page header
         // TODO: Replace hard-coded SpecialtyID with the SpecialtyID of the currently logged in user.
         bundles.findBySpecialtyId(4, function (bundles) {
             context.bundles = bundles;
+
+            console.log('b');
 
             // TODO: Replace hard-coded specialty id with the specialty id of the currently logged in user.
             procedures.findBySpecialtyId(4, function (procedures) {
                 context.procedures = procedures;
                 context.opflow = OpFlow;
 
+                console.log('c');
+
                 // TODO: Refactor the entire render/initialize cycle so that this API call does not need to be made twice.
-                flows.get(flowId, null, function(data) {
+                flows.get(flowId, function(data) {
                     context.FlowDescription = data.FlowDescription;
                     context.FlowID = data.FlowID;
                     context.TimesUsed = data.TimesUsed;
                     context.OwnerLastName = data.OwnerLastName;
                     context.CardID = data.CardID;
 
+                    console.log('d');
+
                     // TODO: Refactor this controller to use a single API call to getDetails.
-                    flows.getDetails(flowId, function(data) {
+                    flows.getDetails(flowId, null, function(data) {
                         context.delays = data.SurgeryDelays;
 
+                        console.log('e');
+
                         cards.getDetails(context.CardID, function(data) {
+
+                            console.log('f');
+
+
 
                             context.cardProcedures = data.CardProcedures;
 
