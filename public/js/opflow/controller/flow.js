@@ -12,8 +12,22 @@ define([
     'opflow/model/cards',
     'text!opflow/view/flow/app-content-header.html',
     'opflow/controller/flow-partial',
-    'opflow/controller/debrief'
-], function ($, hbr, select2, flows, bundles, procedures, rooms, cards, headerTemplate, flowPartial, debriefController) {
+    'opflow/controller/debrief',
+    'text!opflow/view/partials/edit-notification-modal.html'
+], function (
+    $,
+    hbr,
+    select2,
+    flows,
+    bundles,
+    procedures,
+    rooms,
+    cards,
+    headerTemplate,
+    flowPartial,
+    debriefController,
+    editNotificationModal
+    ) {
 
     var flowId = null;
 
@@ -22,6 +36,8 @@ define([
      * @return void
      */
     var init = function() {
+
+        $('#edit-notification-modal').html(editNotificationModal);
 
         flowId = window.getParameterByName('flowId');
         initializeUpdateFlowModal();

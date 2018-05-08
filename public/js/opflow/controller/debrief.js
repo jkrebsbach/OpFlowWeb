@@ -590,7 +590,7 @@ define([
                         showSurgeryDebriefModal();
                     });
             }
-        }
+        };
 
         /**
          * Toggle smart phrase filter on selected category

@@ -121,7 +121,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 {
                     nameSearchText: nameSearchText,
                     roleId: roleId,
-                    specialtyId
+                    specialtyId: specialtyId
                 },
                 successCallback
             );

@@ -29,7 +29,8 @@ define([
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
     'opflow/model/bundles',
-    'text!opflow/view/card/shared-card-template.html'
+    'text!opflow/view/card/shared-card-template.html',
+    'text!opflow/view/partials/edit-notification-modal.html'
 ], function(
     $,
     moment,
@@ -58,7 +59,8 @@ define([
     surgeryUserGridTemplate,
     flowProcedureListTemplate,
     bundles,
-    cardTemplate
+    cardTemplate,
+    editNotificationModal
     ) {
 
     // Which card, flow, patient, and room are assigned to this surgery
@@ -73,6 +75,8 @@ define([
      * @return void
      */
     var init = function() {
+
+        $('#edit-notification-modal').html(editNotificationModal);
 
         $('.datepicker').datetimepicker({
             format: 'MM/DD/YYYY'
