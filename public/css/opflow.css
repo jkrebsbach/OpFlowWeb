@@ -478,3 +478,8 @@ thead.fixedHeader th {
 #update-card-btn, #update-flow-btn {
     margin-top: 40px;
 }
+
+.schedule-dashboard-panel {
+    border: 1px solid #999999;
+    border-radius: 8px;
+}
