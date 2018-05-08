@@ -5,8 +5,10 @@
             <tr>
                 <td class="content-app-heading-table-label">Surgeon</td>
                 <td>
-                    <select class="bg-info">
-                        <option value="1">Wood</option>
+                    <select id="card-search-user-id">
+                        {{#each users}}
+                        <option value="{{this.UserID}}">{{this.LastName}}, {{this.FirstName}}</option>
+                        {{/each}}
                     </select>
                 </td>
                 <td class="content-app-heading-table-label">Procedure</td>
@@ -16,7 +18,7 @@
                     </select>
                 </td>
 
-                <td class="content-app-heading-table-label">Template Flow Only</td>
+                <td class="content-app-heading-table-label">Default Flow Only</td>
                 <td class="bg-info">
                     <label class="switch switch-sm">
                         <input checked="" type="checkbox">
@@ -44,5 +46,7 @@
             </tbody>
         </table>
     </div>
-    <div class="col col-6 col-lg-6"></div>
+    <div class="col col-6 col-lg-6">
+        <a href="#" class="btn btn-warning" id="search-cards">Search</a>
+    </div>
 </div>

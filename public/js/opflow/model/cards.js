@@ -1,4 +1,14 @@
-define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
+define([
+    'jquery',
+    'opflow/model/opflowxhr',
+    'opflow/model/users',
+    'opflow/model/procedures'
+], function(
+    $,
+    opflowXhr,
+    users,
+    procedures
+    ) {
 
     // Private members
     function card() {
@@ -13,6 +23,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
 
     // Public API
     return {
+
+        /**
+         * Returns an array of all items required for the card list header
+         * @param successCallback
+         */
+        fetchCardListHeaderDropdownsData: function(successCallback) {
+            users.searchUsers(null, null, successCallback);
+        },
 
         /**
          * Returns an empty Card object.
@@ -46,6 +64,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 '/api/surgery/cards',
                 {
                     surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Find a list of all cards with the non-null parameters
+         * @param userId
+         * @param successCallback
+         */
+        search: function(userId, successCallback) {
+            opflowXhr.get(
+                '/api/card/list',
+                {
+                    userId: userId
                 },
                 successCallback
             );

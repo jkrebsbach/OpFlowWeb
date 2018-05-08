@@ -98,7 +98,7 @@ define([
                         cards.getDetails(context.CardID, function(data) {
 
                             console.log('f');
-
+                            console.log(data);
 
 
                             context.cardProcedures = data.CardProcedures;

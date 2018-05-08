@@ -18,12 +18,13 @@ define([
         // Load and compile the content-app-header template for this page.
         var compiledHeader = hbr.compile(headerTeamplate);
 
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader);
+        cards.fetchCardListHeaderDropdownsData(function(data) {
+            var context = { users: data };
+            $('#content-app-heading').html(compiledHeader(context));
+        });
 
         // Asynchronouly load cards from the api
         cards.find(function(data) {
-
             var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: true };
             var compiledListTemplate = hbr.compile(listTemplate);
             $('#cards-list-target').html(compiledListTemplate(context));
@@ -32,6 +33,23 @@ define([
 
         $('#cards-list-target').on('click', '.select-card-row', function() {
             window.location.pathName = '/card.html?cardId=' + $(this).data('card-id');
+        });
+
+        // Event handler for Search Cards button
+        $('#content-app-heading').on('click', '#search-cards', function(e) {
+            e.preventDefault();
+            cards.search($('#card-search-user-id').val(), function(data) {
+
+                // Reload the list of cards.
+                var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: true };
+                var compiledListTemplate = hbr.compile(listTemplate);
+                console.log(context);
+                $('#cards-list-target').html(compiledListTemplate(context));
+
+                if (data.length == 0) {
+                    alert('No results for the provided criteria.');
+                }
+            });
         });
 
     };

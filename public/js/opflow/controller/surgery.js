@@ -145,6 +145,23 @@ define([
             sendCommunication($(this).data('chat-section'));
         });
 
+        // Event handler for Search Cards button
+        $('#search-card-modal').on('click', '#search-cards', function(e) {
+            e.preventDefault();
+            cards.search($('#card-search-user-id').val(), function(data) {
+
+                // Reload the list of cards.
+                var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: true };
+                var compiledListTemplate = hbr.compile(listTemplate);
+                console.log(context);
+                $('#cards-list-target').html(compiledListTemplate(context));
+
+                if (data.length == 0) {
+                    alert('No results for the provided criteria.');
+                }
+            });
+        });
+
         // Populate the page with data
         refreshPage();
 
@@ -165,7 +182,13 @@ define([
         $('#select-card-modal').modal('show');
         cards.findBySurgery(surgeryId, function(data) {
             var compiledHeaderTemplate = hbr.compile(cardHeaderTemplate);
-            $('#card-list-app-header-target').html(compiledHeaderTemplate);
+
+            cards.fetchCardListHeaderDropdownsData(function(data) {
+                var context = { users: data };
+                console.log(context);
+                $('#card-list-app-header-target').html(compiledHeaderTemplate(context));
+            });
+
             var context = { cards: data, userSelect: true, newCardButton: false };
             var compiledListTemplate = hbr.compile(cardListTemplate);
             $('#card-list-target').html(compiledListTemplate(context));
