@@ -53,7 +53,8 @@ define([
 
     var refreshPage = function (successCallback) {
         if (flowId == null) {
-            successCallback();
+            if (successCallback != null)
+                successCallback();
             return;
         } 
 
