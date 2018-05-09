@@ -25,15 +25,7 @@ define([
 
             // Default user search to authenticated user when applicable
             $('#card-search-user-id').val(OpFlow.AuthorizedUser.UserID);
-            refreshBundleList($('#card-search-user-id'));
-        });
-
-        // Asynchronouly load cards from the api
-        cards.find(function(data) {
-            var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: true };
-            var compiledListTemplate = hbr.compile(listTemplate);
-            $('#cards-list-target').html(compiledListTemplate(context));
-
+            refreshBundleList($('#card-search-user-id'), true);
         });
 
         $('#cards-list-target').on('click', '.select-card-row', function() {
@@ -41,33 +33,17 @@ define([
         });
 
         $('#content-app-heading').on('change', '#card-search-user-id', function(e) {
-            refreshBundleList($(this));
+            refreshBundleList($(this, false));
         });
 
         // Event handler for Search Cards button
         $('#content-app-heading').on('click', '#search-cards', function(e) {
             e.preventDefault();
-
-            cards.search(
-                $('#card-search-user-id').val(),
-                $('#card-search-bundle-id').val(),
-                function (data) {
-
-                // Reload the list of cards.
-                var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: true };
-                var compiledListTemplate = hbr.compile(listTemplate);
-                console.log(context);
-                $('#cards-list-target').html(compiledListTemplate(context));
-
-                if (data.length == 0) {
-                    alert('No results for the provided criteria.');
-                }
-            });
+            searchCards();
         });
-
     };
 
-    var refreshBundleList = function(surgeonSelect) {
+    var refreshBundleList = function(surgeonSelect, executeSearch) {
         var specialtyId = surgeonSelect.find('option:selected').data('specialty-id');
         var bundleSelect = $('#card-search-bundle-id');
 
@@ -78,7 +54,24 @@ define([
             $.each(bundles, function () {
                 bundleSelect.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
             });
+
+            if (executeSearch)
+                searchCards();
         });
+    }
+
+    var searchCards = function() {
+        cards.search(
+            $('#card-search-user-id').val(),
+            $('#card-search-bundle-id').val(),
+            function (data) {
+
+                // Reload the list of cards.
+                var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: true };
+                var compiledListTemplate = hbr.compile(listTemplate);
+                console.log(context);
+                $('#cards-list-target').html(compiledListTemplate(context));
+            });
     }
 
     // Initialize the page.
