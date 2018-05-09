@@ -169,10 +169,12 @@ define([
             }
 
             var $flowName = $('#flow-name');
+            var $defaultFlow = $('#default-flow-switch');
             var $roomSetup = $('#room-setup-id');
 
             var flowObject = {
                 FlowDescription: $flowName.val(),
+                DefaultFlow: $defaultFlow.is(':checked'),
                 RoomSetupID: $roomSetup.val(),
                 CardID: cardId
             };

@@ -269,10 +269,18 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                         </div>
                     </div>
                     <div class="form-group">
+                        <label class="col col-2 col-lg-2 control-label">Default Flow</label>
+                        <div class="col col-10 col-lg-10">
+                            <label class="switch">
+                                <input id="default-flow-switch" type="checkbox">
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
                         <label class="col col-2 col-lg-2 control-label">Room Setup</label>
                         <div class="col col-10 col-lg-10">
-                            <select name="roomSetupId" id="room-setup-id">
-                            </select>
+                            <select name="roomSetupId" id="room-setup-id"></select>
                         </div>
                     </div>
                     <div class="form-group flow-steps-container">
