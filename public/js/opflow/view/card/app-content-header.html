@@ -15,7 +15,7 @@
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">Specialty</div>
-                <div class="col col-9 col-lg-9">{{SpecialtyName}}</div>
+                <div class="col col-9 col-lg-9">{{cardData.SpecialtyDescription}}</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">Specialty Default</div>
@@ -29,11 +29,7 @@
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">Bundle</div>
                 <div class="col col-9 col-lg-9">
-                    <select>
-                        {{#each bundles}}
-                        <option value="{{this.BundleID}}">{{this.BundleDescription}}</option>
-                        {{/each}}
-                    </select>
+                    {{cardData.BundleDescription}}
                 </div>
             </div>
             <div class="row">

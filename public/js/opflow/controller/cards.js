@@ -112,64 +112,40 @@ define([
                 });
             });
 
-            cards.get(cardId, function(cardData) {
-
-                loadedCard = cardData[0];
+            cards.getDetails(cardId, function(cardData) {
 
 
-                flowId = cardData[0].TemplateFlowID;
-                cards.getUsers(cardId, 1, function(cardUsers) {
+                loadedCard = cardData;
 
-                    bundles.findBySpecialtyId(loadedCard.SpecialtyID, function(bundles) {
-                        compiledHeaderTemplateContext = {
-                            cardData: cardData[0],
-                            cardUsers: cardUsers,
-                            bundles: bundles,
-                            opflow: OpFlow
-                        };
 
-                        compiledHeaderTemplateContext.bundles = bundles;
+                flowId = cardData.TemplateFlowID;
+                    
+                compiledHeaderTemplateContext = {
+                    cardData: cardData,
+                    cardUsers: cardData.Users,
+                    bundles: cardData.Bundles,
+                    cardProcedures: cardData.Procedures,
+                    opflow: OpFlow
+                };
 
-                        
-                        // Fetch flow data
-                        if (flowId != null && flowId != 0) {
-                            flowPartial.setFlowId(flowId);
-                            flowPartial.refreshPage();
+                            
+                // Fetch flow data
+                if (flowId != null && flowId != 0) {
+                    flowPartial.setFlowId(flowId);
+                    flowPartial.refreshPage();
 
-                            // TODO: Refactor so that an API call to get flow data is done only once.
-                            flows.get(flowId, function(data) {
-                                debriefController.setFlowOnly(true);
-                                debriefController.loadFlow(data);
-                                debriefController.assignRefreshCommand(function() {
-                                    window.location.href = window.location.href;
-                                });
-                            });
-                        }
-
-                        // TODO: Use a single call to cards.getDetails instead of two calls.
-                        cards.getDetails(cardId, function(data) {
-                            compiledHeaderTemplateContext.cardProcedures = data.CardProcedures;
-
-                            // TODO: Include Specialty Description with card details
-                            var specialtyId = compiledHeaderTemplateContext.cardData.SpecialtyID;
-                            compiledHeaderTemplateContext.SpecialtyName = '';
-                            specialties.get(function(data) {
-
-                                for (var i =0; i < data.length; i++) {
-                                    if (specialtyId == data[i].SpecialtyID) {
-                                        compiledHeaderTemplateContext.SpecialtyName = data[i].SpecialtyName;
-                                        break;
-                                    }
-                                }
-                                // Insert the compiled app-header-template into the DOM.
-                                $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
-
-                            });
+                    // TODO: Refactor so that an API call to get flow data is done only once.
+                    flows.get(flowId, function (data) {
+                        debriefController.setFlowOnly(true);
+                        debriefController.loadFlow(data);
+                        debriefController.assignRefreshCommand(function () {
+                            window.location.href = window.location.href;
                         });
-
-
                     });
-                });
+                }
+
+                // Insert the compiled app-header-template into the DOM.
+                $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
             });
         }
 
@@ -193,6 +169,7 @@ define([
 
         $('#content-app-heading').on('click', '#update-card-btn', function(e) {
             e.preventDefault();
+            setupEditCardDialog();
             $('#update-card-modal').modal('show');
         });
 
@@ -393,6 +370,23 @@ define([
         $bundle.on('change', toggleDisabledFields);
     };
 
+    var setupEditCardDialog = function() {
+
+        // If a card is loaded, pre-select that bundle.
+        if (typeof (loadedCard.CardDescription) != 'undefined')
+        {
+            $('#card-name').val(loadedCard.CardDescription);
+            $('#specialty').val(loadedCard.SpecialtyID);
+            if (loadedCard.SpecialtyDefaultFlag) {
+                $('#default').prop('checked', true);
+            } else {
+                $('#default').prop('checked', false);
+            }
+
+            updateNewCardBundles();
+        }
+    }
+
     /**
      * Populate the Bundles dropdown on the Update Card modal with previously-fetched bundles data.
      * @param bundles
@@ -407,19 +401,8 @@ define([
              $bundle.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
         });
 
-        // If a card is loaded, pre-select that bundle.
-        if (
-            typeof(loadedCard.CardDescription) != 'undefined'   &&
-            typeof(loadedCard.BundleID) != 'undefined' &&
-            typeof(loadedCard.SpecialtyDefaultFlag != 'undefined')
-        ) {
-            $('#card-name').val(loadedCard.CardDescription);
+        if (loadedCard != null) {
             $('#bundle').val(loadedCard.BundleID);
-            if (loadedCard.SpecialtyDefaultFlag) {
-                $('#default').prop('checked', true);
-            } else {
-                $('#default').prop('checked', false);
-            }
         }
     };
 
