@@ -28,8 +28,9 @@ define([
          * Returns an array of all items required for the card list header
          * @param successCallback
          */
-        fetchCardListHeaderDropdownsData: function(successCallback) {
-            users.searchUsers(null, null, successCallback);
+        fetchCardListHeaderDropdownsData: function (successCallback) {
+            // only return surgeon role as users for dropdown
+            users.searchUsers(null, 1, successCallback);
         },
 
         /**
@@ -243,7 +244,7 @@ define([
                 '/api/card/cardUser?cardId=' + cardId + '&userId=' + userId,
                 {},
                 successCallback
-            )
+            );
         },
 
         /**
@@ -260,6 +261,21 @@ define([
                 {},
                 successCallback,
                 errorCallback
+            );
+        },
+
+        /**
+         * Remove a procedure from the card.
+         * @param cardId
+         * @param procedureId
+         * @param successCallback
+         * @param errorCallback
+         */
+        deleteProcedure: function (cardId, procedureId, successCallback) {
+            opflowXhr.delete(
+                '/api/card/cardProcedure?cardId=' + cardId + '&procedureId=' + procedureId,
+                {},
+                successCallback
             );
         },
 

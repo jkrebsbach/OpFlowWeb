@@ -217,6 +217,12 @@ define([
             $('#add-procedure-modal').modal('show');
         });
 
+        // Event handler for Delete Procedure button
+        $('#content-app-heading').on('click', '.procedure-remove-sign', function (e) {
+            e.preventDefault();
+            confirmDeleteProcedure($(this));
+        });
+
         $('#save-procedure-btn').on('click', function(e) {
             cards.addProcedure(
                 cardId,
@@ -287,6 +293,19 @@ define([
                 $editRow.addClass('hidden');
                 $readRow.removeClass('hidden');
             });
+    };
+
+    var confirmDeleteProcedure = function(deleteButton) {
+        var deleteConfirm = confirm('Delete selected procedure?');
+
+        if (!deleteConfirm)
+            return;
+
+        var procedureId = deleteButton.data('procedure-id');
+
+        cards.deleteProcedure(cardId, procedureId, function(data) {
+            window.location.reload();
+        })
     };
 
     /**

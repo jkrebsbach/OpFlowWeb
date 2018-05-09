@@ -76,6 +76,9 @@
                 {{#each cardProcedures}}
                     <tr>
                         <td>{{this.ProcedureDescription}}</td>
+                        <td class="remove-sign procedure-remove-sign" data-procedure-id="{{this.ProcedureID}}">
+                            <em class="icon-close"></em>
+                        </td>
                     </tr>
                 {{/each}}
                 </tbody>
@@ -111,7 +114,9 @@
                     <tr>
                         <td>{{this.LastName}}, {{this.FirstName}}</td>
                         <td>-</td>
-                        <td class="remove-sign"><em class="icon-close"></em></td>
+                        <td class="remove-sign surgeon-remove-sign" data-user-id="{{this.UserID}}">
+                            <em class="icon-close"></em>
+                        </td>
                     </tr>
                     {{/each}}
                 </tbody>
