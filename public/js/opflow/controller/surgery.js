@@ -366,9 +366,6 @@ define([
             flowPartial.setSurgeryId(surgery.SurgeryID);
             flowPartial.refreshPage();
 
-            users.searchUsers(null, null, function (users) {
-                flowPartial.setUsers(users);
-            });
 
             $('#room-setup-description').html(surgery.RoomSetupDescription);
 

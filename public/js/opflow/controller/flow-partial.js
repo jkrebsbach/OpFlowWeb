@@ -6,15 +6,16 @@ define([
     'opflow/model/flows',
     'opflow/model/bundles',
     'opflow/model/procedures',
+    'opflow/model/users',
     'handlebars',
     'text!opflow/view/flow/app-content-header.html',
     'text!opflow/view/flow/tabs.html',
     'text!opflow/view/flow/flow-notification-template.html'
-], function($, flows, bundles, procedures, hbr, headerTemplate, tabsTemplate, flowNotificationTemplate) {
+], function($, flows, bundles, procedures, users, hbr, headerTemplate, tabsTemplate, flowNotificationTemplate) {
 
     var flowId = null;
     var surgeryId = null;
-    var users = null;
+    var opflowUsers = null;
 
     var Flow = null;
     var Steps = null;
@@ -27,25 +28,25 @@ define([
      * Initialize the page.
      * @return void
      */
-    var init = function(successCallback) {
+    var init = function() {
 
         // Event handler for add notification to flow step modal dialog button
-        $('#flow-target').on('click', '.add-message-button', function (e) {
+        $(document).on('click', '.add-message-button', function (e) {
             showCreateNotificationModal($(this));
         });
 
         // Event handler for delete notification to flow step modal dialog button
-        $('#flow-target').on('click', '.edit-message-button', function (e) {
+        $(document).on('click', '.edit-message-button', function (e) {
             showEditNotificationModal($(this));
         });
 
         // Event handler for delete notification to flow step modal dialog button
-        $('#flow-target').on('click', '.delete-message-button', function (e) {
+        $(document).on('click', '.delete-message-button', function (e) {
             showDeleteNotificationModal($(this));
         });
 
         // Event handler for add notification to flow step modal dialog button
-        $('#edit-notification-modal').on('click', '#save-notification-button', function (e) {
+        $(document).on('click', '#save-notification-button', function (e) {
             saveNotification($(this));
         });
 
@@ -57,6 +58,10 @@ define([
                 successCallback();
             return;
         } 
+
+        users.searchUsers(null, null, function (data) {
+            opflowUsers = data;
+        });
 
         flows.getDetails(flowId, surgeryId, function (data) {
             var flowTemplate = hbr.compile(tabsTemplate);
@@ -104,7 +109,7 @@ define([
 
         $('#edit-flow-message-target').html(editTemplate({
             Notification: flowNotification,
-            Users: users
+            Users: opflowUsers
         }));
 
         if (flowNotification.MessagingUserID != null) {
@@ -210,15 +215,6 @@ define([
          */
         setSurgeryId: function (actualSurgeryId) {
             surgeryId = actualSurgeryId;
-        },
-
-        /**
-         * List of users for various dropdowns
-         * @param {} actualUsers 
-         * @returns {} 
-         */
-        setUsers: function (actualUsers) {
-            users = actualUsers;
         },
 
         getFlow: function() {

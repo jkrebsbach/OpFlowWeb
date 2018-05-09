@@ -16,7 +16,8 @@ define([
     'text!opflow/view/flow-list/app-content-header.html',
     'text!opflow/view/flow-list/list.html',
     'opflow/controller/flow-partial',
-    'opflow/controller/debrief'
+    'opflow/controller/debrief',
+    'text!opflow/view/partials/edit-notification-modal.html'
 ], function(
     $,
     hbr,
@@ -32,7 +33,8 @@ define([
     flowHeaderTemplate,
     flowListTemplate,
     flowPartial,
-    debriefController
+    debriefController,
+    editNotificationModal
     ) {
 
     /**
@@ -63,6 +65,8 @@ define([
      * @return void
      */
     var init = function() {
+
+        $('#edit-notification-modal').html(editNotificationModal);
 
         initializeUpdateCardModal();
         cardId = window.getParameterByName('cardId');
@@ -119,6 +123,20 @@ define([
                 cards.getDetails(cardId, function(details) {
                     compiledCardTemplateContext.surgeryAdditionalItems = details.SurgeryAdditionalItems;
                     $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
+
+
+                    // Fetch flow data
+                    if (flowId != null && flowId != 0) {
+                        flowPartial.setFlowId(flowId);
+                        flowPartial.refreshPage();
+
+                        // TODO: Refactor so that an API call to get flow data is done only once.
+                        flows.get(flowId, function (data) {
+                            debriefController.setFlowOnly(true);
+                            debriefController.loadFlow(data);
+                            debriefController.assignRefreshCommand(flowPartial.refreshPage);
+                        });
+                    }
                 });
             });
 
@@ -138,19 +156,6 @@ define([
                     opflow: OpFlow
                 };
 
-                            
-                // Fetch flow data
-                if (flowId != null && flowId != 0) {
-                    flowPartial.setFlowId(flowId);
-                    flowPartial.refreshPage();
-
-                    // TODO: Refactor so that an API call to get flow data is done only once.
-                    flows.get(flowId, function (data) {
-                        debriefController.setFlowOnly(true);
-                        debriefController.loadFlow(data);
-                        debriefController.assignRefreshCommand(flowPartial.refreshPage);
-                    });
-                }
 
                 // Insert the compiled app-header-template into the DOM.
                 $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
