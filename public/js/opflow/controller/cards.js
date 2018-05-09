@@ -3,13 +3,14 @@
  */
 define([
     'jquery',
+    'handlebars',
+    'select2',
     'opflow/model/cards',
     'opflow/model/bundles',
     'opflow/model/flows',
     'opflow/model/item',
     'opflow/model/users',
     'opflow/model/specialty',
-    'handlebars',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html',
     'text!opflow/view/flow-list/app-content-header.html',
@@ -18,13 +19,14 @@ define([
     'opflow/controller/debrief'
 ], function(
     $,
+    hbr,
+    select2,
     cards,
     bundles,
     flows,
     item,
     users,
     specialties,
-    hbr,
     headerTemplate,
     tabsTemplate,
     flowHeaderTemplate,

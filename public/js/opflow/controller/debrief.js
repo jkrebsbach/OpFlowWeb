@@ -421,7 +421,7 @@ define([
             $('.insert-image-file').hide();
             $('.insert-phrase-category').hide();
             if (type === 'phrase') {
-                insertAction = 'New smart phrase for category: ' + actionElement.data('section');
+                insertAction = 'New smart phrase';
                 $('.insert-phrase-category').show();
             } else if (type === 'surgeon') {
                 insertAction = 'New surgeon note for flow';
