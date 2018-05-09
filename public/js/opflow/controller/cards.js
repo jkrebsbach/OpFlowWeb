@@ -399,6 +399,10 @@ define([
      */
     var populateUpdateModalBundlesDropdown = function(bundles) {
         var $bundle = $('#bundle');
+
+        $bundle.empty();
+        $bundle.append('<option>Select One</option >');
+
         $.each(bundles, function() {
              $bundle.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
         });
