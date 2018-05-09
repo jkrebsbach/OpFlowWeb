@@ -79,6 +79,20 @@ define([
         var compiledCardTemplate = hbr.compile(tabsTemplate);
         var compiledCardTemplateContext = {items: []};
 
+        // Fetch a list of available users
+        users.searchUsers(null, null, function (users) {
+            var $userIdSelect = $('#new-user-id');
+            var $surgeonSelect = $('#surgeon');
+            $.each(users, function (i, user) {
+                var $option = $('<option value="' + user.UserID + '">' + user.LastName + ', ' + user.FirstName + '</option>');
+                $userIdSelect.append($option);
+
+                if (user.RoleID == 1) {
+                    $surgeonSelect.append($option);    
+                }
+            });
+        });
+
         if (cardId == null) {
             // If the request is for a new card, display a blank page.
             $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
@@ -88,20 +102,14 @@ define([
 
         } else {
 
+            $('.new-card-field').hide();
+
             // Fetch available card items from the API
             item.find('equipment', null, null, function(data) { availableItems.equipment = data; });
             item.find('instrument', null, null, function(data) { availableItems.instruments = data; });
             item.find('supply', null, null, function(data) { availableItems.supplies = data; });
             item.find('medication', null, null, function(data) { availableItems.medication= data; });
 
-            // Fetch a list of available users
-            users.searchUsers(null, null, function(data) {
-                var $userIdSelect = $('#new-user-id');
-                $.each(data, function() {
-                    var $option = $('<option value="' + this.UserID + '">' + this.LastName + ', ' + this.FirstName + '</option>');
-                    $userIdSelect.append($option);
-                });
-            });
 
             // If the request is for an existing card, fetch card data
             cards.getCardItems(cardId, function(data) {
@@ -140,9 +148,7 @@ define([
                     flows.get(flowId, function (data) {
                         debriefController.setFlowOnly(true);
                         debriefController.loadFlow(data);
-                        debriefController.assignRefreshCommand(function () {
-                            window.location.href = window.location.href;
-                        });
+                        debriefController.assignRefreshCommand(flowPartial.refreshPage);
                     });
                 }
 
@@ -341,6 +347,7 @@ define([
         var $cardName = $('#card-name');
         var $bundle = $('#bundle');
         var $specialty = $('#specialty');
+        var $surgeon = $('#surgeon');
         var $default = $('#default');
 
         /**
@@ -362,7 +369,7 @@ define([
                 Description: $cardName.val(),
                 BundleID: $bundle.val(),
                 DefaultFlag: $default.is(':checked') ? 1 : 0,
-                OwnerUserID: OpFlow.AuthorizedUser.UserID,
+                OwnerUserID: $surgeon.val(),
                 SpecialtyID: $specialty.val()
             };
 

@@ -25,7 +25,7 @@ define([
 
             // Default user search to authenticated user when applicable
             $('#card-search-user-id').val(OpFlow.AuthorizedUser.UserID);
-            refreshBundleList($('#card-search-user-id'), true);
+            refreshBundleList($('#card-search-user-id'));
         });
 
         $('#cards-list-target').on('click', '.select-card-row', function() {
@@ -33,7 +33,15 @@ define([
         });
 
         $('#content-app-heading').on('change', '#card-search-user-id', function(e) {
-            refreshBundleList($(this, false));
+            refreshBundleList($(this));
+        });
+
+        $('#content-app-heading').on('change', '#card-search-bundle-id', function (e) {
+            searchCards($(this));
+        });
+
+        $('#content-app-heading').on('change', 'input[type=checkbox]', function (e) {
+            searchCards($(this));
         });
 
         // Event handler for Search Cards button
@@ -47,6 +55,9 @@ define([
         var specialtyId = surgeonSelect.find('option:selected').data('specialty-id');
         var bundleSelect = $('#card-search-bundle-id');
 
+        if (specialtyId == null)
+            return;
+
         bundles.findBySpecialtyId(specialtyId, function(bundles) {
             bundleSelect.empty();
             bundleSelect.append('<option>Select One</option >');
@@ -55,8 +66,7 @@ define([
                 bundleSelect.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
             });
 
-            if (executeSearch)
-                searchCards();
+            searchCards();
         });
     }
 
@@ -67,7 +77,7 @@ define([
             function (data) {
 
                 // Reload the list of cards.
-                var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: true };
+                var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: false };
                 var compiledListTemplate = hbr.compile(listTemplate);
                 console.log(context);
                 $('#cards-list-target').html(compiledListTemplate(context));
