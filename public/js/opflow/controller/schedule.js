@@ -609,7 +609,7 @@ define(['jquery',
 
     function getRoomList(){
         room.get(
-            function(data){
+            null, null, function(data){
                 PopulateRoomDropDown(data);
                 console.log(selectedDay);
                 if(selectedDay == "sunday"){

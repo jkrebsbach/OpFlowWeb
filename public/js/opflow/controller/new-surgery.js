@@ -108,7 +108,7 @@ define(['jquery',
 
     function getRoomList(){
 
-        room.get(function(data) {
+        room.get(null, null, function(data) {
             PopulateRoomDropDown(data);
         });
     }
