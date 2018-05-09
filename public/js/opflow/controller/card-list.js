@@ -40,7 +40,7 @@ define([
             window.location.pathName = '/card.html?cardId=' + $(this).data('card-id');
         });
 
-        $('#content-app-header').on('#card-search-user-id', 'change', function(e) {
+        $('#content-app-heading').on('change', '#card-search-user-id', function(e) {
             refreshBundleList($(this));
         });
 

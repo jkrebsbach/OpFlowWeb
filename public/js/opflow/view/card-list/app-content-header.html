@@ -2,40 +2,30 @@
     <div class="col col-6 col-lg-6">
         <table class="content-app-heading-table">
             <tbody>
-            <tr>
-                <td class="content-app-heading-table-label">Surgeon</td>
-                <td>
-                    <select id="card-search-user-id">
-                        {{#each users}}
-                        <option value="{{this.UserID}}" data-specialty-id="{{this.SpecialtyID}}">{{this.LastName}}, {{this.FirstName}}</option>
-                        {{/each}}
-                    </select>
-                </td>
-                <td class="content-app-heading-table-label">Procedure</td>
-                <td>
-                    <select id="card-search-procedure-id" class="bg-info">
-                        <option value="1">Aneurysm/Ascending/Transverse Arch</option>
-                    </select>
-                </td>
+                <tr>
+                    <td class="content-app-heading-table-label">Surgeon</td>
+                    <td>
+                        <select id="card-search-user-id">
+                            {{#each users}}
+                            <option value="{{this.UserID}}" data-specialty-id="{{this.SpecialtyID}}">{{this.LastName}}, {{this.FirstName}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                    <td class="content-app-heading-table-label">Bundles</td>
+                    <td>
+                        <select id="card-search-bundle-id"></select>
+                    </td>
+                    <td class="content-app-heading-table-label"></td>
+                    <td></td>
 
-                <td class="content-app-heading-table-label">Default Card Only</td>
-                <td>
-                    <label class="switch switch-sm">
-                        <input checked="" type="checkbox">
-                        <span></span>
-                    </label>
-                </td>
-            </tr>
-            <tr>
-                <td class="content-app-heading-table-label">Bundles</td>
-                <td>
-                    <select  id="card-search-bundle-id" >
-                    </select>
-                </td>
-                <td class="content-app-heading-table-label"></td>
-                <td>
-                </td>
-            </tr>
+                    <td class="content-app-heading-table-label">Default Card Only</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input checked="" type="checkbox">
+                            <span></span>
+                        </label>
+                    </td>
+                </tr>
             </tbody>
         </table>
     </div>
