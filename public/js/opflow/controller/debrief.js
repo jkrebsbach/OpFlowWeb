@@ -126,6 +126,13 @@ define([
             }
         };
 
+        var debriefUpdateSuccess = function () {
+            showSurgeryDebriefModal();
+
+            if (refreshCommand != null)
+                refreshCommand();
+        }
+
         var _render = function(flowId, surgeryId, cardDescription, flowDescription, roomSetupDescription) {
             debrief.getDebriefPhrases(flowId, surgeryId,
                 function (data) {
@@ -138,7 +145,7 @@ define([
 
                     $.each(data.FlowImages, function (index, flowImage) {
                         flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
-                            surgery.FlowID + '&flowImageId=' + flowImage.FlowImageID;
+                            flow.FlowID + '&flowImageId=' + flowImage.FlowImageID;
                     });
                     $.each(data.SurgeryImages, function (index, surgeryImage) {
                         surgeryImage.SurgeryImagePath = OpFlow.ApiBaseUrl + '/api/image/surgeryImage?surgeryId=' +
@@ -264,49 +271,19 @@ define([
             var phraseId = element.data('id');
 
             if (type === 'phrase') {
-                debrief.deleteSmartPhrase(phraseId,
-                    function(data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                debrief.deleteSmartPhrase(phraseId, debriefUpdateSuccess);
             } else if (type === 'flow') {
-                debrief.deleteFlowPhrase(flow.FlowID, phraseId,
-                    function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                debrief.deleteFlowPhrase(flow.FlowID, phraseId, debriefUpdateSuccess);
             } else if (type === 'surgery') {
-                debrief.deleteSurgeryPhrase(surgery.SurgeryID, phraseId,
-                    function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                debrief.deleteSurgeryPhrase(surgery.SurgeryID, phraseId, debriefUpdateSuccess);
             } else if (type == 'flow-image') {
-                debrief.deleteFlowImage(phraseId,
-                    surgery.FlowID,
-                    function(data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                debrief.deleteFlowImage(phraseId, flow.FlowID, debriefUpdateSuccess);
             } else if (type == 'case-image') {
-                debrief.deleteCaseImage(phraseId,
-                    surgery.SurgeryID,
-                    function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                debrief.deleteCaseImage(phraseId, surgery.SurgeryID, debriefUpdateSuccess);
             } else if (type == 'surgeon') {
-                debrief.deleteSurgeonNote(phraseId,
-                    function(data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                debrief.deleteSurgeonNote(phraseId, debriefUpdateSuccess);
             } else if (type == 'action-item') {
-                debrief.deleteActionItem(phraseId,
-                    function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                debrief.deleteActionItem(phraseId, debriefUpdateSuccess);
             }
         };
 
@@ -415,13 +392,12 @@ define([
             if (revisedPhrases == null)
                 return;
 
-            debrief.updateDebrief(surgery.SurgeryID,
-                surgery.FlowID,
+            debrief.updateDebrief((surgery == null ? null: surgery.SurgeryID),
+                flow.FlowID,
                 caseNotes,
                 revisedPhrases,
                 function(data) {
                     $('#surgery-debrief-modal').modal('hide');
-
 
                     if (refreshCommand != null)
                         refreshCommand();
@@ -460,6 +436,7 @@ define([
             }
 
             $('.debrief-item-title').val('');
+            $("#import-file-source").val('');
 
             // preserve data to retrieve later
             $('.debrief-insert-button').data('type', type);
@@ -501,21 +478,15 @@ define([
                     flow.OwnerUserID,
                     stepId,
                     roleId,
-                    function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                    debriefUpdateSuccess);
             } else if (type === 'surgeon') {
 
                 // insert new smart phrase
                 debrief.newSurgeonNote(itemText,
-                    surgery.FlowID,
+                    flow.FlowID,
                     stepId,
                     roleId,
-                    function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                    debriefUpdateSuccess);
             } else if (type === 'flow-image') {
                 
                 var file = fileSource.files[0];
@@ -524,15 +495,12 @@ define([
                 formData.append('filename', file, file.name);
 
                 // insert new smart phrase
-                debrief.newFlowImage(surgery.FlowID,
+                debrief.newFlowImage(flow.FlowID,
                     stepId,
                     roleId,
                     itemText,
                     formData,
-                    function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                    debriefUpdateSuccess);
             } else if (type === 'case-image') {
 
                 var file = fileSource.files[0];
@@ -546,18 +514,12 @@ define([
                     roleId,
                     itemText,
                     formData,
-                    function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                    debriefUpdateSuccess);
             } else {
                 // add action item to surgery
-                debrief.newActionItem(surgery.FlowID,
+                debrief.newActionItem(flow.FlowID,
                     itemText,
-                    function(data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                    debriefUpdateSuccess);
             }
         };
 
@@ -585,10 +547,7 @@ define([
                 // insert new smart phrase
                 debrief.editSmartPhrase(smartPhraseId,
                     itemText,
-                    function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                    debriefUpdateSuccess);
             }
         };
 
@@ -623,15 +582,9 @@ define([
 
             if (newVal !== '') {
                 if (categoryType == 'surgery') {
-                    debrief.addSurgeryPhrase(surgery.SurgeryID, newVal, function(data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                    debrief.addSurgeryPhrase(surgery.SurgeryID, newVal, debriefUpdateSuccess);
                 } else {
-                    debrief.addFlowPhrase(flow.FlowID, newVal, function (data) {
-                        // refresh surgery debrief modal with new information
-                        showSurgeryDebriefModal();
-                    });
+                    debrief.addFlowPhrase(flow.FlowID, newVal, debriefUpdateSuccess);
                 }
             }
         };

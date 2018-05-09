@@ -159,7 +159,7 @@ define(['jquery'], function($) {
          * @param successCallback
          */
         putFile: function (apiEndpoint, file, successCallback) {
-            _methods.putFile(apiEndpoint, params, successCallback, errorHandler);
+            _methods.putFile(apiEndpoint, file, successCallback, errorHandler);
         },
 
 

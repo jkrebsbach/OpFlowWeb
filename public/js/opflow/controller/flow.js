@@ -45,7 +45,7 @@ define([
 
         // Update common flow partial
         flowPartial.setFlowId(flowId);
-        flowPartial.init(function() {});
+        flowPartial.refreshPage();
 
         // For existing flows, initialize the "Edit Flow" button
         if (flowId != null) {
@@ -53,9 +53,8 @@ define([
                 initializeScreen();
                 debriefController.setFlowOnly(true);
                 debriefController.loadFlow(data);
-                debriefController.assignRefreshCommand(function() {
-                    reloadPage(flowId);
-                });
+
+                debriefController.assignRefreshCommand(refreshPage);
 
                 // On the Debrief modal, remove components for surgery-specific items.
                 $('#debrief-surgery-phrases').remove();
@@ -76,32 +75,37 @@ define([
         }
     };
 
+    var refreshPage = function() {
+        flowPartial.refreshPage();
+    }
+
     var initializeScreen = function () {
         var context = {};
 
         console.log('a');
 
+
         // Populate page header
-        // TODO: Replace hard-coded SpecialtyID with the SpecialtyID of the currently logged in user.
-        bundles.findBySpecialtyId(4, function (bundles) {
-            context.bundles = bundles;
+        // TODO: Refactor the entire render/initialize cycle so that this API call does not need to be made twice.
+        flows.get(flowId, function (flow) {
 
             console.log('b');
+            context.FlowDescription = flow.FlowDescription;
+            context.FlowID = flow.FlowID;
+            context.SpecialtyID = flow.SpecialtyID;
+            context.TimesUsed = flow.TimesUsed;
+            context.OwnerLastName = flow.OwnerLastName;
+            context.CardID = flow.CardID;
 
-            // TODO: Replace hard-coded specialty id with the specialty id of the currently logged in user.
-            procedures.findBySpecialtyId(4, function (procedures) {
-                context.procedures = procedures;
-                context.opflow = OpFlow;
+            bundles.findBySpecialtyId(context.SpecialtyID, function (bundles) {
+                context.bundles = bundles;
 
                 console.log('c');
 
-                // TODO: Refactor the entire render/initialize cycle so that this API call does not need to be made twice.
-                flows.get(flowId, function(data) {
-                    context.FlowDescription = data.FlowDescription;
-                    context.FlowID = data.FlowID;
-                    context.TimesUsed = data.TimesUsed;
-                    context.OwnerLastName = data.OwnerLastName;
-                    context.CardID = data.CardID;
+                procedures.findBySpecialtyId(context.SpecialtyID, function (procedures) {
+                    context.procedures = procedures;
+                    context.opflow = OpFlow;
+
 
                     console.log('d');
 

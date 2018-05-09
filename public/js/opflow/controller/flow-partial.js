@@ -49,14 +49,14 @@ define([
             saveNotification($(this));
         });
 
-        if (flowId == null) {
-            successCallback();
-        } else {
-            refreshPage(successCallback);
-        }
     };
 
-    var refreshPage = function(successCallback) {
+    var refreshPage = function (successCallback) {
+        if (flowId == null) {
+            successCallback();
+            return;
+        } 
+
         flows.getDetails(flowId, surgeryId, function (data) {
             var flowTemplate = hbr.compile(tabsTemplate);
 
@@ -188,9 +188,12 @@ define([
         }
     };
 
+    // Initialize the page.
+    init();
+
     // Public API
     return {
-        init: init,
+        refreshPage: refreshPage,
 
         /**
          * Set the flowId to show in the partial.

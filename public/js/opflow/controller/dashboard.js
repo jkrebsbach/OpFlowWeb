@@ -310,7 +310,7 @@ define([
 
                 flowPartial.setFlowId(surgery.FlowID);
                 flowPartial.setSurgeryId(surgery.SurgeryID);
-                flowPartial.init(loadStepToDashboard);
+                flowPartial.refreshPage(loadStepToDashboard);
 
                 loadSurgeryTimings();
                 loadCardItems();

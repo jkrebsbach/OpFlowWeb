@@ -143,7 +143,7 @@ define([
                         // Fetch flow data
                         if (flowId != null && flowId != 0) {
                             flowPartial.setFlowId(flowId);
-                            flowPartial.init();
+                            flowPartial.refreshPage();
 
                             // TODO: Refactor so that an API call to get flow data is done only once.
                             flows.get(flowId, function(data) {
