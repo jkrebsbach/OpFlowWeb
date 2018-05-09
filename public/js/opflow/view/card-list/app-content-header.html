@@ -7,14 +7,14 @@
                 <td>
                     <select id="card-search-user-id">
                         {{#each users}}
-                        <option value="{{this.UserID}}">{{this.LastName}}, {{this.FirstName}}</option>
+                        <option value="{{this.UserID}}" data-specialty-id="{{this.SpecialtyID}}">{{this.LastName}}, {{this.FirstName}}</option>
                         {{/each}}
                     </select>
                 </td>
                 <td class="content-app-heading-table-label">Procedure</td>
                 <td>
-                    <select class="bg-info">
-                        <option value="1">Breast Augmentation</option>
+                    <select id="card-search-procedure-id" class="bg-info">
+                        <option value="1">Aneurysm/Ascending/Transverse Arch</option>
                     </select>
                 </td>
 
@@ -29,8 +29,7 @@
             <tr>
                 <td class="content-app-heading-table-label">Bundles</td>
                 <td>
-                    <select class="bg-info">
-                        <option value="1">Breast / Tummy Tuck</option>
+                    <select  id="card-search-bundle-id" >
                     </select>
                 </td>
                 <td class="content-app-heading-table-label"></td>

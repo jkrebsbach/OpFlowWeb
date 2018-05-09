@@ -74,11 +74,12 @@ define([
          * @param userId
          * @param successCallback
          */
-        search: function(userId, successCallback) {
+        search: function(userId, bundleId, successCallback) {
             opflowXhr.get(
                 '/api/card/list',
                 {
-                    userId: userId
+                    userId: userId,
+                    bundleId: bundleId
                 },
                 successCallback
             );

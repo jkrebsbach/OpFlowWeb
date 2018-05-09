@@ -4,10 +4,11 @@
 define([
     'jquery',
     'opflow/model/cards',
+    'opflow/model/bundles',
     'handlebars',
     'text!opflow/view/card-list/app-content-header.html',
     'text!opflow/view/card-list/list.html'
-], function($, cards, hbr, headerTeamplate, listTemplate) {
+], function($, cards, bundles, hbr, headerTeamplate, listTemplate) {
 
     /**
      * Initialize the page.
@@ -21,6 +22,10 @@ define([
         cards.fetchCardListHeaderDropdownsData(function(data) {
             var context = { users: data };
             $('#content-app-heading').html(compiledHeader(context));
+
+            // Default user search to authenticated user when applicable
+            $('#card-search-user-id').val(OpFlow.AuthorizedUser.UserID);
+            refreshBundleList($('#card-search-user-id'));
         });
 
         // Asynchronouly load cards from the api
@@ -35,10 +40,18 @@ define([
             window.location.pathName = '/card.html?cardId=' + $(this).data('card-id');
         });
 
+        $('#content-app-header').on('#card-search-user-id', 'change', function(e) {
+            refreshBundleList($(this));
+        });
+
         // Event handler for Search Cards button
         $('#content-app-heading').on('click', '#search-cards', function(e) {
             e.preventDefault();
-            cards.search($('#card-search-user-id').val(), function(data) {
+
+            cards.search(
+                $('#card-search-user-id').val(),
+                $('#card-search-bundle-id').val(),
+                function (data) {
 
                 // Reload the list of cards.
                 var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: true };
@@ -53,6 +66,20 @@ define([
         });
 
     };
+
+    var refreshBundleList = function(surgeonSelect) {
+        var specialtyId = surgeonSelect.find('option:selected').data('specialty-id');
+        var bundleSelect = $('#card-search-bundle-id');
+
+        bundles.findBySpecialtyId(specialtyId, function(bundles) {
+            bundleSelect.empty();
+            bundleSelect.append('<option>Select One</option >');
+
+            $.each(bundles, function () {
+                bundleSelect.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
+            });
+        });
+    }
 
     // Initialize the page.
     init();

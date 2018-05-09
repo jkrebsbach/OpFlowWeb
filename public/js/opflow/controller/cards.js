@@ -124,7 +124,7 @@ define([
                     cardData: cardData,
                     cardUsers: cardData.Users,
                     bundles: cardData.Bundles,
-                    cardProcedures: cardData.Procedures,
+                    cardProcedures: cardData.CardProcedures,
                     opflow: OpFlow
                 };
 
