@@ -81,20 +81,9 @@ define([
             // If the request is for a new card, display a blank page.
             $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
 
-            // Get a list of bundles outside of the context of a particular card.
-            bundles.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(bundles) {
-                compiledHeaderTemplateContext.bundles = bundles;
-                // Insert the compiled app-header-template into the DOM.
-                $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
+            // Display the modal allowing users to enter new card data.
+            $('#update-card-modal').modal('show');
 
-                populateUpdateModalBundlesDropdown(bundles);
-
-                specialties.get(function(specialties) {
-                    populateUpdateModalSpecialtiesDropdown(specialties);
-                });
-                // Display the modal allowing users to enter new card data.
-                $('#update-card-modal').modal('show');
-            });
         } else {
 
             // Fetch available card items from the API
@@ -127,10 +116,11 @@ define([
 
                 loadedCard = cardData[0];
 
+
                 flowId = cardData[0].TemplateFlowID;
                 cards.getUsers(cardId, 1, function(cardUsers) {
 
-                    bundles.findBySpecialtyId(OpFlow.AuthorizedUser.SpecialtyID, function(bundles) {
+                    bundles.findBySpecialtyId(loadedCard.SpecialtyID, function(bundles) {
                         compiledHeaderTemplateContext = {
                             cardData: cardData[0],
                             cardUsers: cardUsers,
@@ -138,8 +128,9 @@ define([
                             opflow: OpFlow
                         };
 
-                        populateUpdateModalBundlesDropdown(bundles);
+                        compiledHeaderTemplateContext.bundles = bundles;
 
+                        
                         // Fetch flow data
                         if (flowId != null && flowId != 0) {
                             flowPartial.setFlowId(flowId);
@@ -182,6 +173,11 @@ define([
             });
         }
 
+
+        specialties.get(function (specialties) {
+            populateUpdateModalSpecialtiesDropdown(specialties);
+        });
+
         // Event handler for Select Flow modal
         $tabsTarget.on('click', '#select-flow-modal-link', function(e) {
             showSelectFlowModal();
@@ -198,6 +194,10 @@ define([
         $('#content-app-heading').on('click', '#update-card-btn', function(e) {
             e.preventDefault();
             $('#update-card-modal').modal('show');
+        });
+
+        $('#specialty').on('change', function (e) {
+            updateNewCardBundles($(this));
         });
 
         // Event handler for Add Item buttons
@@ -260,6 +260,16 @@ define([
         });
         $addItemModal.modal('show');
     };
+
+    var updateNewCardBundles = function(specialtySelect) {
+        var specialtyId = $('#specialty').val();
+
+        // Get a list of bundles outside of the context of a particular card.
+        bundles.findBySpecialtyId(specialtyId, function (bundles) {
+            populateUpdateModalBundlesDropdown(bundles);
+
+        });
+    }
 
     /**
      * Allow users to edit a card item.
@@ -332,6 +342,7 @@ define([
 
         var $cardName = $('#card-name');
         var $bundle = $('#bundle');
+        var $specialty = $('#specialty');
         var $default = $('#default');
 
         /**
@@ -354,7 +365,7 @@ define([
                 BundleID: $bundle.val(),
                 DefaultFlag: $default.is(':checked') ? 1 : 0,
                 OwnerUserID: OpFlow.AuthorizedUser.UserID,
-                SpecialtyID: $('#specialty').val()
+                SpecialtyID: $specialty.val()
             };
 
             /**
