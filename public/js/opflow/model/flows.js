@@ -133,7 +133,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         editNotification: function (flowNotificationId,
-            messageText, messageUser, messageSms, messageEmail, successCallback) {
+            messageText, stepId,messageUser, messageSms, messageEmail, successCallback) {
             opflowXhr.put(
                 '/api/flow/notification?' +
                 $.param(
@@ -143,6 +143,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 ),
                 {
                     Message: messageText,
+                    StepID: stepId,
                     SmsNumber: messageSms,
                     EmailAddress: messageEmail,
                     MessagingUserID: messageUser

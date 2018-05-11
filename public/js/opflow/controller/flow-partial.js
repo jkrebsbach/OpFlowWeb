@@ -50,6 +50,10 @@ define([
             saveNotification($(this));
         });
 
+        users.searchUsers(null, null, function (data) {
+            opflowUsers = data;
+        });
+
     };
 
     var refreshPage = function (successCallback) {
@@ -58,10 +62,6 @@ define([
                 successCallback();
             return;
         } 
-
-        users.searchUsers(null, null, function (data) {
-            opflowUsers = data;
-        });
 
         flows.getDetails(flowId, surgeryId, function (data) {
             var flowTemplate = hbr.compile(tabsTemplate);
@@ -109,8 +109,11 @@ define([
 
         $('#edit-flow-message-target').html(editTemplate({
             Notification: flowNotification,
+            Steps: Steps,
             Users: opflowUsers
         }));
+
+        $('#flow-notification-step').val(flowNotification.StepID);
 
         if (flowNotification.MessagingUserID != null) {
             // select messaging user ID if appropriate
@@ -140,7 +143,10 @@ define([
         $('#edit-notification-modal').modal('show');
 
         var notificationId = button.data('id');
-        var notification = _.find(Notifications, { FlowMessageID: notificationId });
+        var stepId = button.data('step');
+
+        var step = _.find(Steps, { StepID: stepId });
+        var notification = _.find(step.StepNotifications, { FlowMessageID: notificationId });
 
         renderEditFlowNotificationModal(notification);
     };
@@ -153,22 +159,22 @@ define([
         var messageUser = $('#flow-notification-user').val();
         var messageSms = $('#flow-notification-sms').val();
         var messageEmail = $('#flow-notification-email').val();
+        var stepId = $('#flow-notification-step').val();
 
         var notificationId = button.data('id');
 
         if (notificationId == '') {
             var notificationType = button.data('type');
-            var stepId = button.data('step');
 
-            flows.createNotification(flowId, notificationType, stepId,
+            flows.createNotification(flowId, stepId, notificationType, 
                 messageText,messageUser, messageSms,messageEmail,
                 function() {
                     $('#edit-notification-modal').modal('hide');
                     refreshPage();
                 });
         } else {
-            flows.editNotification(notificationId,
-                messageText,messageUser,messageSms,messageEmail,
+            flows.editNotification(notificationId, 
+                messageText, stepId,messageUser,messageSms,messageEmail,
                 function() {
                     $('#edit-notification-modal').modal('hide');
                     refreshPage();

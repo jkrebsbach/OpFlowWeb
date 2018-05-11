@@ -58,6 +58,48 @@ define([
         },
 
         /**
+         * Create new smart phrase
+         */
+        newFlowSmartPhrase: function (phrase, categoryId, userId, stepId, roleId, flowId, successCallback) {
+            opflowXhr.post(
+                '/api/flow/smartPhrase?' + $.param(
+                    {
+                    }
+                ),
+                {
+                    Phrase: phrase,
+                    CategoryID: categoryId,
+                    UserID: userId,
+                    StepID: stepId,
+                    RoleID: roleId,
+                    FlowID: flowId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Create new smart phrase
+         */
+        newSurgerySmartPhrase: function (phrase, categoryId, userId, stepId, roleId, surgeryId, successCallback) {
+            opflowXhr.post(
+                '/api/flow/smartPhrase?' + $.param(
+                    {
+                    }
+                ),
+                {
+                    Phrase: phrase,
+                    CategoryID: categoryId,
+                    UserID: userId,
+                    StepID: stepId,
+                    RoleID: roleId,
+                    SurgeryID: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Edit smart phrase
          */
         editSmartPhrase: function (smartPhraseId, phrase, successCallback) {

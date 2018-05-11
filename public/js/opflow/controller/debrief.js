@@ -213,7 +213,7 @@ define([
                     });
 
                     // wire up select boxes to their appropriate initial values
-                    $.each($('div.category-phases select, div.flow-image-container select'), function (index, element) {
+                    $.each($('div.category-phrases select, div.flow-image-container select'), function (index, element) {
                         var select = $(element);
                         var initialValue = select.data('initial-value');
                         if (initialValue != '')
@@ -251,7 +251,7 @@ define([
                 deleteAction = 'Delete smart phrase - ' + comment + '?';
             } if (type === 'flow') {
                 deleteAction = 'Delete flow instruction - ' + comment + '?';
-            } if (type === 'phrase') {
+            } if (type === 'surgery') {
                 deleteAction = 'Delete case instruction - ' + comment + '?';
             } else if (type === 'surgeon') {
                 deleteAction = 'Delete surgeon note - ' + comment + '?';
@@ -420,7 +420,7 @@ define([
             $('.insert-phrase-filters').show();
             $('.insert-image-file').hide();
             $('.insert-phrase-category').hide();
-            if (type === 'phrase') {
+            if (type === 'flow-phrase' || type === 'surgery-phrase') {
                 insertAction = 'New smart phrase';
                 $('.insert-phrase-category').show();
             } else if (type === 'surgeon') {
@@ -466,18 +466,27 @@ define([
             $('#debrief-insert-modal').modal('hide');
             $('#surgery-debrief-modal').modal('hide');
 
-            var stepId = $('.debrief-flow-step-select').val();
-            var roleId = $('.debrief-flow-role-select').val();
+            var stepId = $('.new-item-step').val();
+            var roleId = $('.new-item-role').val();
+            var categoryId = $('.new-item-category').val();
 
-            if (type === 'phrase') {
-                var categoryId = $('.debrief-phrase-category-select').val();
-
+            if (type === 'flow-phrase') {
                 // insert new smart phrase
-                debrief.newSmartPhrase(itemText,
+                debrief.newFlowSmartPhrase(itemText,
                     categoryId,
                     flow.OwnerUserID,
                     stepId,
                     roleId,
+                    flow.FlowID,
+                    debriefUpdateSuccess);
+            } else if (type === 'surgery-phrase') {
+                // insert new smart phrase
+                debrief.newSurgerySmartPhrase(itemText,
+                    categoryId,
+                    flow.OwnerUserID,
+                    stepId,
+                    roleId,
+                    surgery.SurgeryID,
                     debriefUpdateSuccess);
             } else if (type === 'surgeon') {
 
@@ -488,7 +497,7 @@ define([
                     roleId,
                     debriefUpdateSuccess);
             } else if (type === 'flow-image') {
-                
+
                 var file = fileSource.files[0];
 
                 var formData = new FormData();
@@ -538,9 +547,7 @@ define([
             $('#surgery-debrief-modal').modal('hide');
 
             var type = actionButton.data('type');
-            var stepId = $('.debrief-flow-step-select').val();
-            var roleId = $('.debrief-flow-role-select').val();
-
+            
             if (type === 'phrase') {
                 var smartPhraseId = actionButton.data('id');
 
