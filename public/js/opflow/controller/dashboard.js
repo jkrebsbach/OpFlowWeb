@@ -7,6 +7,7 @@ define([
     'lodash',
     'select2',
     'slider',
+    'moment',
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/dashboard/card-items.html',
     'text!opflow/view/dashboard/use-counts.html',
@@ -33,6 +34,7 @@ define([
     lodash,
     select2,
     slider,
+    moment,
     headerTemplate,
     cardItemCountTemplate,
     cardItemUseCountTemplate,
@@ -68,6 +70,10 @@ define([
      * @return void
      */
     var init = function() {
+        
+        $('#exit').click(function () {
+            screenfull.exit();
+        });
 
         // Event handler for Update Item Use Count button
         $('#select-counts-modal').on('click', '.update-use-count-button', function (e) {

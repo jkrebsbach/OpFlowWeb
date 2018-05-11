@@ -3,15 +3,16 @@
  */
 define([
     'jquery',
+    'handlebars',
+    'lightbox',
     'opflow/model/flows',
     'opflow/model/bundles',
     'opflow/model/procedures',
     'opflow/model/users',
-    'handlebars',
     'text!opflow/view/flow/app-content-header.html',
     'text!opflow/view/flow/tabs.html',
     'text!opflow/view/flow/flow-notification-template.html'
-], function($, flows, bundles, procedures, users, hbr, headerTemplate, tabsTemplate, flowNotificationTemplate) {
+], function($, hbr, lightBox, flows, bundles, procedures, users, headerTemplate, tabsTemplate, flowNotificationTemplate) {
 
     var flowId = null;
     var surgeryId = null;
@@ -29,7 +30,7 @@ define([
      * @return void
      */
     var init = function() {
-
+        
         // Event handler for add notification to flow step modal dialog button
         $(document).on('click', '.add-message-button', function (e) {
             showCreateNotificationModal($(this));

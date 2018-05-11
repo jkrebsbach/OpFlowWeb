@@ -23,6 +23,7 @@ requirejs.config({
         handlebars: '../vendor/handlebars/handlebars',
         lodash: '../vendor/lodash/lodash.min',
         select2: '../vendor/select2/dist/js/select2',
+        lightbox: '../vendor/lightbox/js/lightbox.min',
         text: 'vendor/text/text',
         bootstrap: '../vendor/bootstrap/dist/js/bootstrap',
         slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'
@@ -33,7 +34,7 @@ requirejs.config({
 });
 
 // Start the main app logic.
-requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs) {
+requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, moment) {
 
     var loginPage = '/index.html';
 

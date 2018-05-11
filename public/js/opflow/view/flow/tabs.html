@@ -74,7 +74,9 @@
                                 {{#each this.FlowImages}}
                                 <tr>
                                     <td>
-                                        <img src="{{this.FlowImagePath}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" class="img-thumbnail" />
+                                        <a href="{{this.FlowImagePath}}" data-alt="{{this.ImageComment}}" data-title="{{this.ImageComment}}" data-lightbox="flow-{{this.FlowImageID}}">
+                                            <img src="{{this.FlowImagePath}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" class="img-thumbnail" />
+                                        </a>
                                         <div>{{this.ImageComment}}</div>
                                     </td>
                                 </tr>
@@ -82,9 +84,11 @@
                                 {{#each this.SurgeryImages}}
                                 <tr>
                                     <td>
-                                        <img src="{{this.SurgeryImagePath}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" class="img-thumbnail" />
+                                        <a href="{{this.SurgeryImagePath}}" data-alt="{{this.ImageComment}}" data-title="{{this.ImageComment}}" data-lightbox="flow-{{this.SurgeryImageID}}">
+                                            <img src="{{this.SurgeryImagePath}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" data-lightbox="surgery-{{this.SurgeryImageID}}" class="img-thumbnail" />
+                                        </a>
                                         <div>{{this.ImageComment}}</div>
-                                    </td>
+</td>
                                 </tr>
                                 {{/each}}
                             </thead>

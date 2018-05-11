@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="../vendor/seiyria-bootstrap-slider/dist/css/bootstrap-slider.min.css">
     <!-- WEATHER ICONS-->
     <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- LIGHTBOX -->
+    <link rel="stylesheet" href="../vendor/lightbox/css/lightbox.min.css">
     <!-- SELECT2-->
     <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
     <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
@@ -52,8 +54,6 @@
     <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
     <!-- SLIMSCROLL-->
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
-    <!-- MOMENT JS-->
-    <script src="../vendor/moment/min/moment-with-locales.min.js"></script>
 
 
 
@@ -574,11 +574,13 @@
     </script>
     
     <!-- Flow Image template -->
-    <script id="media-image-template" type="text/x-handlebars-template">
+<script id="media-image-template" type="text/x-handlebars-template">
         <div class="row p-lg">
             {{#each this}}
             <div class="col col-6 col-lg-6 p-lg">
-                <img src="{{this.FlowImagePath}}" class="img-thumbnail">
+                <a href="{{this.FlowImagePath}}" data-alt="{{this.ImageComment}}" data-title="{{this.ImageComment}}" data-lightbox="flow-{{this.FlowImageID}}">
+                    <img src="{{this.FlowImagePath}}" data-lightbox="media-{{this.FlowImageID}}" class="img-thumbnail">
+                </a>
             </div>
             {{/each}}
         </div>
