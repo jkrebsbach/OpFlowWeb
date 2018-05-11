@@ -39,7 +39,7 @@ define(['jquery',
         });
 
         $('#roomList').on('change', function () {
-            APIcall($('#roomList').val(), showDate);
+            APIcall($('#roomList').val());
         });
 
         $('#activeTable').on('click', '.debrief-button', function(e) {
@@ -75,7 +75,7 @@ define(['jquery',
 
         //Using showDate, we check the day of the week, and populate the calendar on initilization
         showDate.loadDates();
-        APIcall($('#roomList').val(),showDate);
+        APIcall($('#roomList').val());
 
     };
 
@@ -101,32 +101,9 @@ define(['jquery',
         $('#saturday').css('background', 'white');
         $(this).css('background', 'yellow');
         
+        showDate = showDate.findDay(showDate.getDay() * -1);
 
-
-        var tempDate = showDate;
-
-        if(showDate.getDay() == 0){
-            APIcall($('#roomList').val(),showDate.findDay(0));
-        }
-        else if(showDate.getDay() == 1){
-            APIcall($('#roomList').val(),showDate.findDay(-1));
-        }
-        else if(showDate.getDay() == 2){
-            APIcall($('#roomList').val(),showDate.findDay(-2));
-        }
-        else if(showDate.getDay() == 3){
-            APIcall($('#roomList').val(),showDate.findDay(-3));
-        }
-        else if(showDate.getDay() == 4){
-            APIcall($('#roomList').val(),showDate.findDay(-4));
-        }
-        else if(showDate.getDay() == 5){
-            APIcall($('#roomList').val(),showDate.findDay(-5));
-        }
-        else if(showDate.getDay() == 6){
-            APIcall($('#roomList').val(),showDate.findDay(-6));
-        }
-        
+        APIcall($('#roomList').val());
     });
 
     $('#monday').click(function() {
@@ -139,29 +116,9 @@ define(['jquery',
         $('#saturday').css('background', 'white');
         $(this).css('background', 'yellow');
 
-        var tempDate = showDate;
-        
-        if(showDate.getDay() == 0){
-            APIcall($('#roomList').val(),showDate.findDay(1));
-        }
-        else if(showDate.getDay() == 1){
-            APIcall($('#roomList').val(),showDate.findDay(0));
-        }
-        else if(showDate.getDay() == 2){
-            APIcall($('#roomList').val(),showDate.findDay(-1));
-        }
-        else if(showDate.getDay() == 3){
-            APIcall($('#roomList').val(),showDate.findDay(-2));
-        }
-        else if(showDate.getDay() == 4){
-            APIcall($('#roomList').val(),showDate.findDay(-3));
-        }
-        else if(showDate.getDay() == 5){
-            APIcall($('#roomList').val(),showDate.findDay(-4));
-        }
-        else if(showDate.getDay() == 6){
-            APIcall($('#roomList').val(),showDate.findDay(-5));
-        }
+        showDate = showDate.findDay(showDate.getDay() * -1 + 1); // revert to sunday, add 1 day
+
+        APIcall($('#roomList').val());
     });
 
     $('#tuesday').click(function() {
@@ -174,29 +131,9 @@ define(['jquery',
         $('#saturday').css('background', 'white');
         $(this).css('background', 'yellow');
 
-        var tempDate = showDate;
+        showDate = showDate.findDay(showDate.getDay() * -1 + 2); 
 
-        if(showDate.getDay() == 0){
-            APIcall($('#roomList').val(),showDate.findDay(2));
-        }
-        else if(showDate.getDay() == 1){
-            APIcall($('#roomList').val(),showDate.findDay(1));
-        }
-        else if(showDate.getDay() == 2){
-            APIcall($('#roomList').val(),showDate.findDay(0));
-        }
-        else if(showDate.getDay() == 3){
-            APIcall($('#roomList').val(),showDate.findDay(-1));
-        }
-        else if(showDate.getDay() == 4){
-            APIcall($('#roomList').val(),showDate.findDay(-2));
-        }
-        else if(showDate.getDay() == 5){
-            APIcall($('#roomList').val(),showDate.findDay(-3));
-        }
-        else if(showDate.getDay() == 6){
-            APIcall($('#roomList').val(),showDate.findDay(-4));
-        }
+        APIcall($('#roomList').val());
     });
 
     $('#wednesday').click(function() {
@@ -209,29 +146,9 @@ define(['jquery',
         $('#saturday').css('background', 'white');
         $(this).css('background', 'yellow');
 
-        var tempDate = showDate;
+        showDate = showDate.findDay(showDate.getDay() * -1 + 3);
 
-        if(showDate.getDay() == 0){
-            APIcall($('#roomList').val(),showDate.findDay(3));
-        }
-        else if(showDate.getDay() == 1){
-            APIcall($('#roomList').val(),showDate.findDay(2));
-        }
-        else if(showDate.getDay() == 2){
-            APIcall($('#roomList').val(),showDate.findDay(1));
-        }
-        else if(showDate.getDay() == 3){
-            APIcall($('#roomList').val(),showDate.findDay(0));
-        }
-        else if(showDate.getDay() == 4){
-            APIcall($('#roomList').val(),showDate.findDay(-1));
-        }
-        else if(showDate.getDay() == 5){
-            APIcall($('#roomList').val(),showDate.findDay(-2));
-        }
-        else if(showDate.getDay() == 6){
-            APIcall($('#roomList').val(),showDate.findDay(-3));
-        }
+        APIcall($('#roomList').val());
     });
 
     $('#thursday').click(function() {
@@ -244,29 +161,9 @@ define(['jquery',
         $('#saturday').css('background', 'white');
         $(this).css('background', 'yellow');
 
-        var tempDate = showDate;
+        showDate = showDate.findDay(showDate.getDay() * -1 + 4);
 
-        if(showDate.getDay() == 0){
-            APIcall($('#roomList').val(),showDate.findDay(4));
-        }
-        else if(showDate.getDay() == 1){
-            APIcall($('#roomList').val(),showDate.findDay(3));
-        }
-        else if(showDate.getDay() == 2){
-            APIcall($('#roomList').val(),showDate.findDay(2));
-        }
-        else if(showDate.getDay() == 3){
-            APIcall($('#roomList').val(),showDate.findDay(1));
-        }
-        else if(showDate.getDay() == 4){
-            APIcall($('#roomList').val(),showDate.findDay(0));
-        }
-        else if(showDate.getDay() == 5){
-            APIcall($('#roomList').val(),showDate.findDay(-1));
-        }
-        else if(showDate.getDay() == 6){
-            APIcall($('#roomList').val(),showDate.findDay(-2));
-        }
+        APIcall($('#roomList').val());
     });
 
     $('#friday').click(function() {
@@ -279,29 +176,9 @@ define(['jquery',
         $('#saturday').css('background', 'white');
         $(this).css('background', 'yellow');
 
-        var tempDate = showDate;
+        showDate = showDate.findDay(showDate.getDay() * -1 + 5);
 
-        if(showDate.getDay() == 0){
-            APIcall($('#roomList').val(),showDate.findDay(5));
-        }
-        else if(showDate.getDay() == 1){
-            APIcall($('#roomList').val(),showDate.findDay(4));
-        }
-        else if(showDate.getDay() == 2){
-            APIcall($('#roomList').val(),showDate.findDay(3));
-        }
-        else if(showDate.getDay() == 3){
-            APIcall($('#roomList').val(),showDate.findDay(2));
-        }
-        else if(showDate.getDay() == 4){
-            APIcall($('#roomList').val(),showDate.findDay(1));
-        }
-        else if(showDate.getDay() == 5){
-            APIcall($('#roomList').val(),showDate.findDay(0));
-        }
-        else if(showDate.getDay() == 6){
-            APIcall($('#roomList').val(),showDate.findDay(-1));
-        }
+        APIcall($('#roomList').val());
     });
 
     $('#saturday').click(function() {
@@ -314,29 +191,9 @@ define(['jquery',
         $('#friday').css('background', 'white');
         $(this).css('background', 'yellow');
 
-        var tempDate = showDate;
+        showDate = showDate.findDay(showDate.getDay() * -1 + 6);
 
-        if(showDate.getDay() == 0){
-            APIcall($('#roomList').val(),showDate.findDay(6));
-        }
-        else if(showDate.getDay() == 1){
-            APIcall($('#roomList').val(),showDate.findDay(5));
-        }
-        else if(showDate.getDay() == 2){
-            APIcall($('#roomList').val(),showDate.findDay(4));
-        }
-        else if(showDate.getDay() == 3){
-            APIcall($('#roomList').val(),showDate.findDay(3));
-        }
-        else if(showDate.getDay() == 4){
-            APIcall($('#roomList').val(),showDate.findDay(2));
-        }
-        else if(showDate.getDay() == 5){
-            APIcall($('#roomList').val(),showDate.findDay(1));
-        }
-        else if(showDate.getDay() == 6){
-            APIcall($('#roomList').val(),showDate.findDay(0));
-        }
+        APIcall($('#roomList').val());
     });
 
     $('#backWeek').click(function() {
@@ -522,9 +379,9 @@ define(['jquery',
 
      //API Calls below
 
-     function APIcall(roomId, scheduleDate){
+     function APIcall(roomId){
         //Have to format into datetime for db: YYYY-MM-DDT00:00:00
-        var dateParm = scheduleDate.getFullYear() + '-' + (scheduleDate.getMonth()+1) + '-' + scheduleDate.getDate() + ' 00:00:00';
+         var dateParm = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
         
         //alert(dateParm);
         if($('#' + 'roomChecked').is(":checked")){
