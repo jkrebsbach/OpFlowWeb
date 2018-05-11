@@ -54,6 +54,10 @@ define([
                 showDebriefInsertModal($(this));
             });
 
+            // Event handler for rotate image button
+            $('#debrief-modal-container').on('click', '.rotate-image-button', function (e) {
+                rotateImage($(this));
+            });
             // Event handler for delete phrase button
             $('#debrief-modal-container').on('click', '.delete-phrase-button', function (e) {
                 showDeletePhraseModal($(this));
@@ -240,6 +244,27 @@ define([
             _render(flow.FlowID, null, flow.CardDescription, flow.FlowDescription, 'N/A');
         };
 
+        var rotateImage = function(rotateButton) {
+            var confirmRotate = confirm('Rotate selected image?');
+
+            if (!confirmRotate)
+                return;
+
+            var type = rotateButton.data('type');
+            var itemId = rotateButton.data('id');
+            var direction = rotateButton.data('direction');
+
+            if (type == 'flow') {
+                debrief.rotateFlowImage(itemId, flow.FlowID, direction, function() {
+                    window.location.reload();
+                });
+            } else {
+                debrief.rotateSurgeryImage(itemId, surgery.SurgeryID, direction, function() {
+                    window.location.reload();
+                });
+            }
+        }
+
         var showDeletePhraseModal = function(actionElement) {
             var deleteAction = '';
             var element = actionElement.closest('div.action-element');
@@ -279,7 +304,7 @@ define([
             } else if (type == 'flow-image') {
                 debrief.deleteFlowImage(phraseId, flow.FlowID, debriefUpdateSuccess);
             } else if (type == 'case-image') {
-                debrief.deleteCaseImage(phraseId, surgery.SurgeryID, debriefUpdateSuccess);
+                debrief.deleteSurgeryImage(phraseId, surgery.SurgeryID, debriefUpdateSuccess);
             } else if (type == 'surgeon') {
                 debrief.deleteSurgeonNote(phraseId, debriefUpdateSuccess);
             } else if (type == 'action-item') {
@@ -328,7 +353,7 @@ define([
             else if (itemType == 'flow-image')
                 debrief.updateFlowImage(itemId, comments, stepId, roleId, function () { });
             else if (itemType == 'case-image')
-                debrief.updateCaseImage(itemId, comments, stepId, roleId, function () { });
+                debrief.updateSurgeryImage(itemId, comments, stepId, roleId, function () { });
         };
 
         var showEditPhraseModal = function(actionElement) {
@@ -518,7 +543,7 @@ define([
                 formData.append('filename', file, file.name);
 
                 // insert new smart phrase
-                debrief.newCaseImage(surgery.SurgeryID,
+                debrief.newSurgeryImage(surgery.SurgeryID,
                     stepId,
                     roleId,
                     itemText,

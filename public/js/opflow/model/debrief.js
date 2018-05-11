@@ -254,9 +254,28 @@ define([
         },
 
         /**
+         * Post revisions to flow image
+         */
+        rotateFlowImage: function (flowImageId, flowId, direction, successCallback) {
+            opflowXhr.put(
+                '/api/flow/rotateFlowImage?' +
+                $.param(
+                    {
+                        flowImageId: flowImageId,
+                        flowId: flowId,
+                        direction: direction
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Uplodate new case image
          */
-        newCaseImage: function (surgeryId, stepId, roleId, comment, filePayload, successCallback) {
+        newSurgeryImage: function (surgeryId, stepId, roleId, comment, filePayload, successCallback) {
             opflowXhr.putFile(
                 '/api/surgery/surgeryImage?' + $.param(
                     {
@@ -273,7 +292,7 @@ define([
         /**
          * Delete case image
          */
-        deleteCaseImage: function (surgeryImageId, surgeryId, successCallback) {
+        deleteSurgeryImage: function (surgeryImageId, surgeryId, successCallback) {
             opflowXhr.delete(
                 '/api/surgery/surgeryImage?' + $.param(
                     {
@@ -290,7 +309,7 @@ define([
         /**
          * Post revisions to case image
          */
-        updateCaseImage: function (surgeryImageId, comment, stepId, roleId, successCallback) {
+        updateSurgeryImage: function (surgeryImageId, comment, stepId, roleId, successCallback) {
             opflowXhr.put(
                 '/api/surgery/surgeryImage?' + $.param(
                     {
@@ -301,6 +320,24 @@ define([
                     Comment: comment,
                     StepID: stepId,
                     RoleID: roleId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Post revisions to case image
+         */
+        rotateSurgeryImage: function (surgeryImageId, surgeryId, direction, successCallback) {
+            opflowXhr.put(
+                '/api/surgery/rotateSurgeryImage?' + $.param(
+                    {
+                        surgeryImageId: surgeryImageId,
+                        surgeryId: surgeryId,
+                        direction: direction
+                    }
+                ),
+                {
                 },
                 successCallback
             );

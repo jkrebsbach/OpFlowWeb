@@ -283,6 +283,12 @@
                     <div class="row action-element" data-type="flow-image" data-id="{{this.FlowImageID}}">
                         <div class="col col-4 col-lg-4">
                             <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail" />
+                            <a href="#" class="icon rotate-image-button" data-direction="-1" data-type="flow" data-id="{{this.FlowImageID}}">
+                                <em class="fa fa-undo" style="float:left"></em>
+                            </a>
+                            <a href="#" class="icon rotate-image-button" data-direction="-1" data-type="flow" data-id="{{this.FlowImageID}}">
+                                <em class="fa fa-repeat" style="float:right"></em>
+                            </a>
                         </div>
                         <div class="col col-3 col-lg-3">
                             <span class="view-control phrase-comment">{{this.ImageComment}}</span>
@@ -343,6 +349,12 @@
                     <div class="row action-element" data-type="case-image" data-id="{{this.SurgeryImageID}}">
                         <div class="col col-4 col-lg-4">
                             <img src="{{this.SurgeryImagePath}}" alt="Case Image" class="img-thumbnail" />
+                            <a href="#" class="icon rotate-image-button" data-direction="-1" data-type="surgery" data-id="{{this.SurgeryImageID}}">
+                                <em class="fa fa-undo" style="float:left"></em>
+                            </a>
+                            <a href="#" class="icon rotate-image-button" data-direction="-1" data-type="surgery" data-id="{{this.SurgeryImageID}}">
+                                <em class="fa fa-repeat" style="float:right"></em>
+                            </a>
                         </div>
                         <div class="col col-3 col-lg-3">
                             <span class="view-control phrase-comment">{{this.ImageComment}}</span>
