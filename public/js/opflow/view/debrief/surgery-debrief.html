@@ -5,26 +5,20 @@
 
         <ul class="nav nav-tabs">
             {{#if notFlowOnly}}
-                <li><a data-toggle="tab" href="#debrief-flow-phrases">Flow Instructions</a></li>
-                <li><a data-toggle="tab" href="#debrief-surgery-phrases">Case Specific Instructions</a></li>
-                <li><a data-toggle="tab" href="#debrief-surgeon-notes">Surgeon Notes</a></li>
-                <li><a data-toggle="tab" href="#debrief-flow-images">Flow Images</a></li>
-                <li><a data-toggle="tab" href="#debrief-case-images">Case Images</a></li>
-                <li class="active"><a data-toggle="tab" href="#debrief-debrief">Debrief</a></li>
+                <li class="{{#if activeTab.flowInstructions}}active{{/if}}" data-tab-name="flowInstructions"><a data-toggle="tab" href="#debrief-flow-phrases">Flow Instructions</a></li>
+                <li class="{{#if activeTab.surgeryInstructions}}active{{/if}}" data-tab-name="surgeryInstructions"><a data-toggle="tab" href="#debrief-surgery-phrases">Case Specific Instructions</a></li>
+                <li class="{{#if activeTab.surgeonNotes}}active{{/if}}" data-tab-name="surgeonNotes"><a data-toggle="tab" href="#debrief-surgeon-notes">Surgeon Notes</a></li>
+                <li class="{{#if activeTab.flowImages}}active{{/if}}" data-tab-name="flowImages"><a data-toggle="tab" href="#debrief-flow-images">Flow Images</a></li>
+                <li class="{{#if activeTab.surgeryImages}}active{{/if}}" data-tab-name="surgeryImages"><a data-toggle="tab" href="#debrief-case-images">Case Images</a></li>
+                <li class="{{#if activeTab.debrief}}active{{/if}}" data-tab-name="debrief"><a data-toggle="tab" href="#debrief-debrief">Debrief</a></li>
            {{else}}
-                <li class="active"><a data-toggle="tab" href="#debrief-flow-phrases" class="active">Flow Instructions</a></li>
-                <li><a data-toggle="tab" href="#debrief-flow-images">Flow Images</a></li>
+                <li class="{{#if activeTab.flowInstructions}}active{{/if}}" data-tab-name="flowInstructions"><a data-toggle="tab" href="#debrief-flow-phrases" class="active">Flow Instructions</a></li>
+                <li class="{{#if activeTab.flowImages}}active{{/if}}" data-tab-name="flowImages"><a data-toggle="tab" href="#debrief-flow-images">Flow Images</a></li>
             {{/if}}
         </ul>
 
         <div class="tab-content">
-            <div id="debrief-flow-phrases"
-                 {{#if notFlowOnly}}
-                 class="tab-pane fade in"
-                 {{else}}
-                 class="tab-pane fade in active"
-                 {{/if}}
-            >
+            <div id="debrief-flow-phrases" class="tab-pane fade in {{#if activeTab.flowInstructions}}active{{/if}}" >
                 <div class="row">
                     <div class="col col-2 col-lg-2">
                         Flow Phrases:
@@ -109,7 +103,7 @@
             </div>
 
             {{#if notFlowOnly}}
-            <div id="debrief-surgery-phrases" class="tab-pane fade in">
+            <div id="debrief-surgery-phrases" class="tab-pane fade in {{#if activeTab.surgeryInstructions}}active{{/if}}">
                 <div class="row">
                     <div class="col col-3 col-lg-3">
                         Case Instructions:
@@ -200,7 +194,7 @@
                     {{/each}}
                 </div>
             </div>
-            <div id="debrief-surgeon-notes" class="tab-pane fade in">
+            <div id="debrief-surgeon-notes" class="tab-pane fade in {{#if activeTab.surgeonInstructions}}active{{/if}}">
                 <div class="surgeon-notes">
                     <div>
                         Surgeon Notes
@@ -253,73 +247,73 @@
             </div>
             {{/if}}
 
-        <div id="debrief-flow-images" class="tab-pane fade in">
-            <div class="flow-images">
-                <div>
-                    Flow Images
-                    <div class="flow-phrase-edit" style="float: right">
-                        <span class="icon debrief-append-button" data-type="flow-image">
-                            <em class="icon-plus"></em>
-                        </span>
-                    </div>
-                </div>
-                <div class="border-div flow-image-container scrollable-cell">
-                    <div class="row">
-                        <div class="col col-4 col-lg-4">
-                            Image
-                        </div>
-                        <div class="col col-3 col-lg-3">
-                            Comment
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            Step
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            Role
-                        </div>
-                        <div class="col col-1 col-lg-1"></div>
-                    </div>
-                    {{#each this.FlowImages}}
-                    <div class="row action-element" data-type="flow-image" data-id="{{this.FlowImageID}}">
-                        <div class="col col-4 col-lg-4">
-                            <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail" />
-                            <a href="#" class="icon rotate-image-button" data-direction="-1" data-type="flow" data-id="{{this.FlowImageID}}">
-                                <em class="fa fa-undo" style="float:left"></em>
-                            </a>
-                            <a href="#" class="icon rotate-image-button" data-direction="-1" data-type="flow" data-id="{{this.FlowImageID}}">
-                                <em class="fa fa-repeat" style="float:right"></em>
-                            </a>
-                        </div>
-                        <div class="col col-3 col-lg-3">
-                            <span class="view-control phrase-comment">{{this.ImageComment}}</span>
-                            <input type="text" class="form-control flow-surgery-comments edit-control" value="{{this.ImageComment}}"/>
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            <span class="view-control flow-step">{{this.FlowStep}}</span>
-                            <select class="form-control debrief-flow-step-select edit-control" data-initial-value="{{this.FlowStepID}}"/>
-                        </div>
-                        <div class="col col-2 col-lg-2">
-                            <span class="view-control role-name">{{this.RoleName}}</span>
-                            <select class="form-control debrief-flow-role-select edit-control" data-initial-value="{{this.RoleID}}"/>
-                        </div>
-                        <div class="col col-1 col-lg-1 flow-phrase-edit">
-                            <a href="#" class="icon edit-phrase-attributes-button view-control">
-                                <em class="fa fa-edit"></em>
-                            </a>
-                            <a href="#" class="icon delete-phrase-button view-control">
-                                <em class="icon-trash"></em>
-                            </a>
-                            <a href="#" class="btn btn-xs btn-success item-save edit-control">Save</a>
-                            <a href="#" class="btn btn-xs btn-danger item-cancel edit-control">Discard</a>
+            <div id="debrief-flow-images" class="tab-pane fade in {{#if activeTab.flowImages}}active{{/if}}">
+                <div class="flow-images">
+                    <div>
+                        Flow Images
+                        <div class="flow-phrase-edit" style="float: right">
+                            <span class="icon debrief-append-button" data-type="flow-image">
+                                <em class="icon-plus"></em>
+                            </span>
                         </div>
                     </div>
-                    {{/each}}
+                    <div class="border-div flow-image-container scrollable-cell">
+                        <div class="row">
+                            <div class="col col-4 col-lg-4">
+                                Image
+                            </div>
+                            <div class="col col-3 col-lg-3">
+                                Comment
+                            </div>
+                            <div class="col col-2 col-lg-2">
+                                Step
+                            </div>
+                            <div class="col col-2 col-lg-2">
+                                Role
+                            </div>
+                            <div class="col col-1 col-lg-1"></div>
+                        </div>
+                        {{#each this.FlowImages}}
+                        <div class="row action-element" data-type="flow-image" data-id="{{this.FlowImageID}}">
+                            <div class="col col-4 col-lg-4">
+                                <img src="{{this.FlowImagePath}}" alt="Flow Image" class="img-thumbnail" />
+                                <a href="#" class="icon rotate-image-button" data-direction="-1" data-type="flow" data-id="{{this.FlowImageID}}">
+                                    <em class="fa fa-undo" style="float:left"></em>
+                                </a>
+                                <a href="#" class="icon rotate-image-button" data-direction="-1" data-type="flow" data-id="{{this.FlowImageID}}">
+                                    <em class="fa fa-repeat" style="float:right"></em>
+                                </a>
+                            </div>
+                            <div class="col col-3 col-lg-3">
+                                <span class="view-control phrase-comment">{{this.ImageComment}}</span>
+                                <input type="text" class="form-control flow-surgery-comments edit-control" value="{{this.ImageComment}}"/>
+                            </div>
+                            <div class="col col-2 col-lg-2">
+                                <span class="view-control flow-step">{{this.FlowStep}}</span>
+                                <select class="form-control debrief-flow-step-select edit-control" data-initial-value="{{this.FlowStepID}}"/>
+                            </div>
+                            <div class="col col-2 col-lg-2">
+                                <span class="view-control role-name">{{this.RoleName}}</span>
+                                <select class="form-control debrief-flow-role-select edit-control" data-initial-value="{{this.RoleID}}"/>
+                            </div>
+                            <div class="col col-1 col-lg-1 flow-phrase-edit">
+                                <a href="#" class="icon edit-phrase-attributes-button view-control">
+                                    <em class="fa fa-edit"></em>
+                                </a>
+                                <a href="#" class="icon delete-phrase-button view-control">
+                                    <em class="icon-trash"></em>
+                                </a>
+                                <a href="#" class="btn btn-xs btn-success item-save edit-control">Save</a>
+                                <a href="#" class="btn btn-xs btn-danger item-cancel edit-control">Discard</a>
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
                 </div>
             </div>
-        </div>
 
-        {{#if notFlowOnly}}
-        <div id="debrief-case-images" class="tab-pane fade in">
+            {{#if notFlowOnly}}
+            <div id="debrief-case-images" class="tab-pane fade in {{#if activeTab.surgeryImages}}active{{/if}}">
             <div class="case-images">
                 <div>
                     Case Images
@@ -384,7 +378,7 @@
             </div>
         </div>
 
-            <div id="debrief-debrief" class="tab-pane fade in active">
+            <div id="debrief-debrief" class="tab-pane fade in {{#if activeTab.debrief}}active{{/if}}">
                 <div class="row">
                     <div class="col col-3 col-lg-3">
                         Debrief:

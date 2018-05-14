@@ -156,6 +156,17 @@ define([
                             surgery.SurgeryID + '&surgeryImageId=' + surgeryImage.SurgeryImageID;
                     });
 
+                    var selectedTab = $('.surgery-debrief-element li.active');
+                    var activeTabName = '';
+                    if (selectedTab.length == 0) {
+                        activeTabName = (flowOnly ? 'flowInstructions' : 'debrief');
+                    } else {
+                        activeTabName = selectedTab.data('tab-name');
+                    }
+
+                    context.activeTab = {};
+                    context.activeTab[activeTabName] = true;
+
                     $('#debrief-modal-card-description').text(cardDescription);
                     $('#debrief-modal-flow-description').text(flowDescription);
                     $('#debrief-modal-room-setup').text(roomSetupDescription);
@@ -165,11 +176,6 @@ define([
 
                     $('.surgery-debrief-element .edit-control').hide();
 
-                    if (flowOnly) { // when flow only, default debrief tab is inaplicable
-                        $('#debrief-flow-phrases').tab('show');
-                    } else {
-                        $('#debrief-debrief').tab('show');
-                    }
 
                     // hack to make select2 width correct
                     $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
