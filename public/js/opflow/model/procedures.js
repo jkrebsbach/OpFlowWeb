@@ -19,6 +19,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Passes a list of all procedures to the success callback.
+         * @param specialtyId
+         * @param successCallback
+         */
+        find: function (successCallback) {
+            opflowXhr.get(
+                '/api/Procedure',
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Passes a list of procedures belonging to the specified specialtyId to the success callback.
          * @param specialtyId
          * @param successCallback

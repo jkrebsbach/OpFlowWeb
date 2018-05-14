@@ -4,11 +4,13 @@
 define([
         'jquery',
         'handlebars',
+        'opflow/model/procedures',
         'text!opflow/view/partials/surgery-procedure-modals.html'
     ],
     function(
         $,
         hbr,
+        procedures,
         surgeryProcedureModalsTemplate) {
 
         var surgery;
@@ -18,16 +20,23 @@ define([
        * @return void
        */
         var init = function () {
-            var procedureEditModalTemplate = hbr.compile(surgeryProcedureModalsTemplate);
-            $('#surgery-procedure-edit-modal-container').html(procedureEditModalTemplate({}));
 
+            // Load procedures dropdown
+            procedures.find(function (data) {
+                var context = data;
+
+                var procedureEditModalTemplate = hbr.compile(surgeryProcedureModalsTemplate);
+                $('#surgery-procedure-edit-modal-container').html(procedureEditModalTemplate(context));
+
+                $('#new-procedure-cpt').select2({ width: '500px' });
+            });
 
             // Event handler for Add Procedure Button
             $('#content-app-heading').on('click', '.procedure-add-sign', function (e) {
                 showAddProcedureModal();
             });
 
-            $('#add-procedure-modal').on('click', '.add-procedure-button', function (e) {
+            $('#surgery-procedure-edit-modal-container').on('click', '.add-procedure-button', function (e) {
                 addSurgeryProcedure();
             });
 

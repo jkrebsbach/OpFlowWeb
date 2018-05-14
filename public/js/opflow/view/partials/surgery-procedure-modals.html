@@ -18,7 +18,12 @@
                             CPT Code
                         </div>
                         <div class="col col-9 col-lg-9">
-                            <input class="form-control" id="new-procedure-cpt" type="text" placeholder="CPT Code" autocomplete="off">
+                            <select class="form-control" id="new-procedure-cpt">
+                                <option value="">Please select...</option>
+                                {{#each this}}
+                                <option value="{{this.CPTCode}}">{{this.CPTCode}} - {{this.ProcedureDescription}}</option>
+                                {{/each}}
+                            </select>
                         </div>
                     </div>
                 </div>
