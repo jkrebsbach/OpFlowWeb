@@ -81,7 +81,36 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
-        }
+        },
+
+        createSpecialty: function (Name,
+            Description, successCallback) {
+                opflowXhr.post(
+                    '/api/specialty',
+                    {
+                        Name: Name,
+                        Description: Description
+                    },
+                    successCallback
+                );
+        },
+
+        editSpecialty: function (specialtyId, Name,
+            Description, successCallback) {
+                opflowXhr.put(
+                    '/api/specialty?' +
+                    $.param(
+                        {
+                            specialtyId: specialtyId
+                        }
+                    ),
+                    {
+                        Name: Name,
+                        Description: Description
+                    },
+                    successCallback
+                );
+        },
 
 
 
