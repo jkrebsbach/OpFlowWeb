@@ -1,0 +1,57 @@
+﻿<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>
+                Phrase
+            </th>
+            <th>
+                Category
+            </th>
+            <th>
+                Default Role
+            </th>
+        </tr>
+    </thead>
+    <tbody id="listBody">
+        <!-- Here is the layout of what the table looks like -->
+        {{#each Phrases}}
+        <tr class="read-row" data-item-id="{{this.SmartPhraseID}}">
+            <td class="col col-1 col-lg-1">
+                {{this.Phrase}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.CategoryName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.RoleName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+            </td>
+        </tr>
+        <tr class="edit-row hidden" data-item-id="{{this.SpecialtyID}}" data-step-id="{{this.DefaultStepID}}">
+            <td class="text-left">
+                <input type="text" class="form-control item-edit-phrase" value="{{this.Phrase}}">
+            </td>
+            <td class="text-right">
+                <select class="form-control item-edit-category list-select" data-original-value="{{this.CategoryID}}">
+                    {{#each ../Categories}}
+                        <option value="{{this.CategoryID}}">{{this.CategoryName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td class="text-right">
+                <select class="form-control item-edit-role list-select" data-original-value="{{this.DefaultRoleID}}">
+                    {{#each ../Roles}}
+                        <option value="{{this.RoleID}}">{{this.RoleName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

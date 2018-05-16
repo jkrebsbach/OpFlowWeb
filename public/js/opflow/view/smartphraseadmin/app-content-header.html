@@ -1,0 +1,25 @@
+﻿<div class="row">
+    <div class="col col-6 col-lg-6">
+        <table class="content-app-heading-table">
+            <tbody>
+            <tr>
+                <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">Category</td>
+                <td>
+                    <select id="group" class="category-select" style="min-width: 210px;">
+                        <option>Please select...</option>
+                        {{#each this.Categories}}
+                        <option value="{{this.CategoryID}}">{{this.CategoryName}}</option>
+                        {{/each}}
+                    </select>
+                </td>
+                <td></td>
+                <td>
+                    <button class="btn btn-default" id="searchButton" type="button" style="min-width: 100px;">
+                        Search Rooms
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

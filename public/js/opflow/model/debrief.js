@@ -37,6 +37,25 @@ define([
             );
         },
 
+        getSmartPhraseCategories: function(successCallback) {
+            opflowXhr.get(
+                '/api/flow/smartPhraseCategories',
+                {
+                },
+                successCallback
+            );
+        },
+
+        getSmartPhrases: function (categoryId, successCallback) {
+            opflowXhr.get(
+                '/api/flow/smartPhrases',
+                {
+                    categoryId: categoryId
+                },
+                successCallback
+            );
+        },
+
         /**
          * Create new smart phrase
          */
@@ -102,11 +121,13 @@ define([
         /**
          * Edit smart phrase
          */
-        editSmartPhrase: function (smartPhraseId, phrase, successCallback) {
+        editSmartPhrase: function (smartPhraseId, phrase, categoryId, roleId, successCallback) {
             opflowXhr.put(
                 '/api/flow/smartPhrase?' + $.param(
                     {
-                        smartPhraseId: smartPhraseId
+                        smartPhraseId: smartPhraseId,
+                        categoryId: categoryId,
+                        roleId: roleId
                     }
                 ),
                 {

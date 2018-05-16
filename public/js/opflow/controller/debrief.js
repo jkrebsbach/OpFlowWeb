@@ -585,6 +585,7 @@ define([
                 // insert new smart phrase
                 debrief.editSmartPhrase(smartPhraseId,
                     itemText,
+                    null, null,
                     debriefUpdateSuccess);
             }
         };
