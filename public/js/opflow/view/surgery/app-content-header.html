@@ -3,39 +3,39 @@
         <div class="content-app-heading-table">
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">Patient</div>
-                <div class="col col-9 col-lg-9">{{patient.LastName}}, {{patient.FirstName}}</div>
+                <div class="content-app-heading-table-content col col-9 col-lg-9">{{patient.LastName}}, {{patient.FirstName}}</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">DOB</div>
-                <div class="col col-9 col-lg-9">{{formatDate patient.BirthDate 'M-D-YYYY'}} ({{patient.PatientAge}} {{patient.Gender}})</div>
+                <div class="content-app-heading-table-content col col-9 col-lg-9">{{formatDate patient.BirthDate 'M-D-YYYY'}} ({{patient.PatientAge}} {{patient.Gender}})</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">MRN</div>
-                <div class="col col-9 col-lg-9">{{patient.PatientAcctNbr}}</div>
+                <div class="content-app-heading-table-content col col-9 col-lg-9">{{patient.PatientAcctNbr}}</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">Surg Start</div>
-                <div class="col col-9 col-lg-9">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}</div>
+                <div class="content-app-heading-table-content col col-9 col-lg-9">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">Duration</div>
-                <div class="col col-9 col-lg-9">{{this.Header.TotalMinutes}}</div>
+                <div class="content-app-heading-table-content col col-9 col-lg-9">{{this.Header.TotalMinutes}}&nbsp;</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Flow Step</div>
+                <div class="content-app-heading-table-content col col-3 col-lg-3">Close</div>
+                <div class="content-app-heading-table-label col col-3 col-lg-3">Location</div>
+                <div class="content-app-heading-table-content col col-3 col-lg-3">REX</div>
             </div>
             <div class="row">
                 <div class="col col-12 col-lg-12">
                     <table class="content-app-heading-table">
                         <tbody>
                         <tr>
-                            <td class="content-app-heading-table-label">Flow Step</td>
-                            <td class="bg-info">Close</td>
-                            <td class="content-app-heading-table-label">Location</td>
-                            <td class="bg-info">REX</td>
-                        </tr>
-                        <tr>
                             <td class="content-app-heading-table-label" style="border-width: 1px 0 0 1px; border-style: solid; border-color: black;">Time</td>
-                            <td style="border-width: 1px 0 0 0; border-style: solid; border-color: black;">{{formatDate surgery.ScheduleDateTime 'HH:mm'}}</td>
+                            <td class="content-app-heading-table-content" style="border-width: 1px 0 0 0; border-style: solid; border-color: black;">{{formatDate surgery.ScheduleDateTime 'HH:mm'}}</td>
                             <td class="content-app-heading-table-label" style="border-width: 1px 0 0 0; border-style: solid; border-color: black;">Room</td>
-                            <td style="border-width: 1px 1px 0 0; border-style: solid; border-color: black;">{{surgery.RoomDescription}}</td>
+                            <td class="content-app-heading-table-content" style="border-width: 1px 1px 0 0; border-style: solid; border-color: black;">{{surgery.RoomDescription}}</td>
                         </tr>
                         <tr>
                             <td colspan="4" align="center" style="border-width: 0 1px 1px 1px; border-style: solid;">

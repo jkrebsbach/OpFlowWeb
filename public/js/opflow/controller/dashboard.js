@@ -100,7 +100,7 @@ define([
         });
 
         // Event handler to update totals when custom usage changes
-        $('#select-counts-modal').on('input', 'input.custom-item-usage', function (e) {
+        $('#select-counts-modal').on('input', 'input.custom-item-added', function (e) {
             calculateTotals();
         });
 
@@ -230,9 +230,10 @@ define([
         var activeTab = $('#select-counts-modal div.tab-pane.active');
         var itemRows = activeTab.find('tr.item-usage-count');
 
-        var totalCount = 0;
+        var totalQuantity = 0;
         var usageCount = 0;
         var addedCount = 0;
+        var totalCount = 0;
 
         var count1 = 0;
         var count2 = 0;
@@ -241,49 +242,42 @@ define([
         $.each(itemRows,
             function(index, itemRowElement) {
                 var itemRow = $(itemRowElement);
-                var itemAdded = 0;
-
+                
                 var itemUsage = itemRow.find('input.slider').val();
                 var itemQuantity = itemRow.find('input.slider').data('slider-max');
-                var custom = itemRow.find('.custom-item-usage').val();
+                var itemAdded = itemRow.find('.custom-item-added').val();
 
                 var pass1 = itemRow.find('input[data-count-index="1"]').is(':checked');
                 var pass2 = itemRow.find('input[data-count-index="2"]').is(':checked');
                 var pass3 = itemRow.find('input[data-count-index="3"]').is(':checked');
 
-                var itemCount = itemQuantity;
-
-                if (custom != '')
-                    itemUsage = custom;
-
                 itemUsage = parseInt(itemUsage);
                 itemQuantity = parseInt(itemQuantity);
+                itemAdded = itemAdded === '' ? 0 : parseInt(itemAdded);
 
-                if (itemUsage > itemQuantity) {
-                    itemAdded += (itemUsage - itemQuantity);
-                    itemCount = itemUsage;
-                }
+                var itemTotal = itemUsage + itemAdded;
 
-                totalCount += itemCount;
+                totalQuantity += itemQuantity;
                 usageCount += itemUsage;
                 addedCount += itemAdded;
+                totalCount += itemTotal;
                 
-                count1 += (pass1 ? itemCount : 0);
-                count2 += (pass2 ? itemCount : 0);
-                count3 += (pass3 ? itemCount : 0);
+                count1 += (pass1 ? itemQuantity : 0);
+                count2 += (pass2 ? itemQuantity : 0);
+                count3 += (pass3 ? itemQuantity : 0);
 
-                itemRow.find('.item-count-added').text(itemAdded == 0 ? '' : itemAdded);
+                itemRow.find('.item-count-total').text(itemTotal == 0 ? '' : itemTotal);
             });
 
-        $('.item-count-total').text(totalCount);
+        $('.item-count-grand-total').text(totalQuantity);
 
         $('.item-count-pass[data-count-index="1"]').text(count1);
         $('.item-count-pass[data-count-index="2"]').text(count2);
         $('.item-count-pass[data-count-index="3"]').text(count3);
 
-        $('.usage-count-total').text(usageCount);
+        $('.usage-count-usage').text(usageCount);
         $('.usage-count-added').text(addedCount);
-        
+        $('.usage-count-total').text(totalCount);
     }
 
 

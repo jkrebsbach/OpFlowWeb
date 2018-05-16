@@ -58,6 +58,10 @@ requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, 
             return new hbr.SafeString(window.getStaffRoleNameByStaffRoleId(roleId));
         });
 
+        hbr.registerHelper('roleColor', function (roleId) {
+            return new hbr.SafeString(window.APP_ROLE_COLORS[roleId]);
+        });
+
         /**
          * Handlebars helper to find the name of the user having the given role
          * from a list of users.

@@ -2,24 +2,24 @@
     <div id="flow-header-overview" class="col col-2 col-lg-2">
         <div class="content-app-heading-table">
             <div class="row">
-                <div class="content-app-heading-table-label col col-3 col-lg-3">Patient</div>
-                <div class="col col-9 col-lg-9">{{this.Header.Patient.LastName}}, {{this.Header.Patient.FirstName}}</div>
+                <div class="content-app-heading-table-label col col-4 col-lg-4">Patient</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8">{{this.Header.Patient.LastName}}, {{this.Header.Patient.FirstName}}</div>
             </div>
             <div class="row">
-                <div class="content-app-heading-table-label col col-3 col-lg-3">DOB</div>
-                <div class="col col-9 col-lg-9">{{formatDate this.Header.Patient.BirthDate 'M-D-YYYY'}} ({{this.Header.Patient.PatientAge}} {{this.Header.Patient.Gender}})</div>
+                <div class="content-app-heading-table-label col col-4 col-lg-4">DOB</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8">{{formatDate this.Header.Patient.BirthDate 'M-D-YYYY'}} ({{this.Header.Patient.PatientAge}} {{this.Header.Patient.Gender}})</div>
             </div>
             <div class="row">
-                <div class="content-app-heading-table-label col col-3 col-lg-3">MRN</div>
-                <div class="col col-9 col-lg-9">{{this.Header.Patient.PatientAcctNbr}}</div>
+                <div class="content-app-heading-table-label col col-4 col-lg-4">MRN</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8">{{this.Header.Patient.PatientAcctNbr}}</div>
             </div>
             <div class="row">
-                <div class="content-app-heading-table-label col col-3 col-lg-3">Surg Start</div>
-                <div class="col col-9 col-lg-9">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}</div>
+                <div class="content-app-heading-table-label col col-4 col-lg-4">Surg Start</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
             </div>
             <div class="row">
-                <div class="content-app-heading-table-label col col-3 col-lg-3">Duration</div>
-                <div class="col col-9 col-lg-9">{{this.Header.TotalMinutes}}</div>
+                <div class="content-app-heading-table-label col col-4 col-lg-4">Duration</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8">{{this.Header.TotalMinutes}}&nbsp;</div>
             </div>
         </div>
     </div>

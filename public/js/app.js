@@ -996,7 +996,7 @@
     window.APP_ROLE_COLORS = {
         1: 'green', // Surgeon
         2: 'blue', // Circulator
-        3: 'black', // Scrub tech
+        3: 'yellow', // Scrub tech
         4: 'black', // CRNA
         5: 'black', // PA
         7: 'purple', // Front desk

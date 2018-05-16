@@ -31,6 +31,9 @@ body { padding-top: 50px; }
     color: white;
 }
 
+.content-app-heading-table-content {
+    background: white;
+}
 
 .app-header-table-container {
     width: 80%;
@@ -366,6 +369,7 @@ body { padding-top: 50px; }
     text-align: center;
     width: 40%;
     float: left;
+    background: white;
     border-width: 3px;
     border-style: solid;
     border-color: black; /* To be overridden at the element level */

@@ -2,8 +2,8 @@
     {{#each this.Messages}}
     <div>
         <span class="fa-stack fa-1x">
-            <i class="fa fa-comment-o fa-stack-2x"></i>
-            <span class="fa fa-stack-1x">{{UserName}}</span>
+            <i class="fa fa-comment-o fa-stack-2x" style="color:{{roleColor SenderRoleID}}"></i>
+            <span class="fa fa-stack-1x" style="color:{{roleColor SenderRoleID}}">{{UserName}}</span>
         </span>
         <span style="text-align: center">{{formatDate InsertTimestamp 'HH:mm'}} {{Message}}</span>
     </div>

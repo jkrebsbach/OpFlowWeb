@@ -331,14 +331,34 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Add new surgeon to a specific surgery
+         * Add new user to a specific surgery
          * @param surgeryId
-         * @param cptCode
+         * @param userId
          * @param successCallback
          */
-        addSurgeon: function (surgeryId, userId, successCallback) {
+        addUser: function (surgeryId, userId, successCallback) {
             opflowXhr.post(
-                '/api/surgery/surgeon?' + $.param(
+                '/api/surgery/user?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        userId: userId
+                    }),
+                {
+
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Remove user from a specific surgery
+         * @param surgeryId
+         * @param userId
+         * @param successCallback
+         */
+        removeUser: function (surgeryId, userId, successCallback) {
+            opflowXhr.delete(
+                '/api/surgery/user?' + $.param(
                     {
                         surgeryId: surgeryId,
                         userId: userId

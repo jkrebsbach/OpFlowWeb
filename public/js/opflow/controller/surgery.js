@@ -485,7 +485,7 @@ define([
     var addSurgerySurgeon = function () {
         var surgeonId = $('#new-surgeon-select').val();
 
-        surgery.addSurgeon(surgery.SurgeryID, surgeonId, function(data) {
+        surgery.addUser(surgery.SurgeryID, surgeonId, function(data) {
             window.location.reload();
         });
     }
@@ -496,6 +496,11 @@ define([
      */
     var showRemoveSurgeonModal = function (removeAction) {
         var deletion = confirm('Remove surgeon from surgery?');
+
+        var userId = removeAction.data('user-id');
+        surgery.removeUser(surgery.SurgeryID, userId, function (data) {
+            window.location.reload();
+        });
     };
 
     /**
