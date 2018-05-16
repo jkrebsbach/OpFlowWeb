@@ -7,11 +7,12 @@ define(['jquery',
     'datepicker',
     'opflow/model/debrief',
     'text!opflow/view/smartphraseadmin/app-content-header.html',
+    'text!opflow/view/smartphraseadmin/smart-phrase-modal.html',
     'text!opflow/view/smartphraseadmin/list.html'],
-    function ($, hbr, moment, datepicker, debrief, template, listTemplate) {
-
+    function ($, hbr, moment, datepicker, debrief, template, modalTemplate, listTemplate) {
 
         var categories = null;
+        var users = null;
 
         /**
          * Initialize the page.
@@ -23,7 +24,7 @@ define(['jquery',
                 showNewSmartPhraseModal();
             });
 
-            $('#add-specialty-modal').on("click", '#save-smart-phrase-button', function () {
+            $('#modal-target').on("click", '#save-smart-phrase-button', function () {
                 saveNewSmartPhrase();
             });
 
@@ -35,14 +36,20 @@ define(['jquery',
             $('#search-list-target').on('click', '.show-edit-item', showEditItem);
 
             
-            debrief.getSmartPhraseCategories(function (data) {
+            debrief.getSmartPhraseAdmin(function (data) {
 
-                categories = data;
+                var context = data;
+                categories = data.Categories;
+                users = data.Users;
+
+                context.Roles = APP_ROLES_NAMES;
 
                 // Asynchronously load and compile the content-app-header template for this page.
                 var compiledHeader = hbr.compile(template);
-                var context = { Categories: categories };
+                var compiledModalTemplate = hbr.compile(modalTemplate);
+
                 $('#content-app-heading').html(compiledHeader(context));
+                $('#modal-target').html(compiledModalTemplate(context));
 
                 searchPhrases();
             });
@@ -52,14 +59,17 @@ define(['jquery',
 
         var searchPhrases = function () {
             var categoryId = $('.category-select').val();
+            var specialtyId = $('.specialty-select').val();
+            var userId = $('.user-select').val();
             
-            debrief.getSmartPhrases(categoryId,
+            debrief.getSmartPhrases(categoryId, specialtyId, userId,
                 function (data) {
                     var compiledListTemplate = hbr.compile(listTemplate);
-
+                    
                     var context = {
                         Phrases: data,
                         Categories: categories,
+                        Users: users,
                         Roles: APP_ROLES_NAMES
                     };
 
@@ -98,8 +108,10 @@ define(['jquery',
                     // Persist the changes to the database.
                     var phrase = $editRow.find('.item-edit-phrase').val();
                     var categoryId = $editRow.find('.item-edit-category').val();
+                    var userId = $editRow.find('.item-edit-user').val();
+                    var stepId = $editRow.find('.item-edit-step').val();
                     var roleId = $editRow.find('.item-edit-role').val();
-                    debrief.editSmartPhrase(smartPhraseId, phrase, categoryId, roleId, function (data) {
+                    debrief.editSmartPhrase(smartPhraseId, phrase, categoryId, userId, stepId, roleId, function (data) {
                         searchPhrases();
                     });
                 })
@@ -123,6 +135,8 @@ define(['jquery',
         var saveNewSmartPhrase = function () {
             var phrase = $('#new-smart-phrase').val();
             var categoryId = $('#new-category-id').val();
+            var userId = $('#new-user-id').val();
+            var stepId = $('#new-step-id').val();
             var roleId = $('#new-role-id').val();
 
             if (phrase == '') {
@@ -130,7 +144,7 @@ define(['jquery',
                 return;
             }
 
-            debrief.newSmartPhrase(phrase, categoryId, roleId, function (data) {
+            debrief.newSmartPhrase(phrase, categoryId, userId, stepId, roleId, function (data) {
                 $('#add-smart-phrase-modal').modal('hide');
 
                 // refresh user table as appropriate

@@ -8,6 +8,12 @@
                 Category
             </th>
             <th>
+                User
+            </th>
+            <th>
+                Default Step #
+            </th>
+            <th>
                 Default Role
             </th>
         </tr>
@@ -23,6 +29,12 @@
                 {{this.CategoryName}}
             </td>
             <td class="col col-1 col-lg-1">
+                {{this.UserName}} - {{this.SpecialtyName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.DefaultStepID}}
+            </td>
+            <td class="col col-1 col-lg-1">
                 {{this.RoleName}}
             </td>
             <td class="col col-1 col-lg-1">
@@ -36,9 +48,19 @@
             <td class="text-right">
                 <select class="form-control item-edit-category list-select" data-original-value="{{this.CategoryID}}">
                     {{#each ../Categories}}
-                        <option value="{{this.CategoryID}}">{{this.CategoryName}}</option>
+                    <option value="{{this.CategoryID}}">{{this.CategoryName}}</option>
                     {{/each}}
                 </select>
+            </td>
+            <td>
+                <select class="form-control item-edit-user list-select" data-original-value="{{this.UserID}}">
+                    {{#each ../Users}}
+                    <option value="{{this.UserID}}">{{this.LastName}}, {{this.FirstName}} - {{this.Specialty}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <input type="number" class="form-control item-edit-step" value="{{this.DefaultStepID}}"/>
             </td>
             <td class="text-right">
                 <select class="form-control item-edit-role list-select" data-original-value="{{this.DefaultRoleID}}">
