@@ -13,6 +13,7 @@ define([
     'text!opflow/view/dashboard/use-counts.html',
     'opflow/controller/debrief',
     'opflow/controller/surgery-procedure',
+    'opflow/controller/surgery-surgeon',
     'opflow/model/bundles',
     'opflow/model/cards',
     'opflow/model/dashboard',
@@ -40,6 +41,7 @@ define([
     cardItemUseCountTemplate,
     debriefController,
     surgeryProcedureController,
+    surgerySurgeonController,
     bundles,
     cards,
     dashboard,
@@ -307,6 +309,7 @@ define([
 
                 debriefController.loadDebriefSurgery(surgery);
                 surgeryProcedureController.loadProcedureEditSurgery(surgery);
+                surgerySurgeonController.loadSurgeonEditSurgery(surgery);
 
                 flowPartial.setFlowId(surgery.FlowID);
                 flowPartial.setSurgeryId(surgery.SurgeryID);

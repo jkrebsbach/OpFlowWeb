@@ -16,6 +16,7 @@ define([
     'text!opflow/view/flow-list/list.html',
     'opflow/controller/debrief',
     'opflow/controller/surgery-procedure',
+    'opflow/controller/surgery-surgeon',
     'opflow/model/cards',
     'opflow/model/rooms',
     'opflow/model/flows',
@@ -46,6 +47,7 @@ define([
     flowListTemplate,
     debriefController,
     surgeryProcedureController,
+    surgerySurgeonController,
     cards,
     rooms,
     flows,
@@ -123,18 +125,6 @@ define([
         // Event handler for Select Room button
         $('#select-room-modal').on('click', '.select-room-button', function(e) {
             assignRoomToSurgery($(this).data('room-id'));
-        });
-
-        $('#content-app-heading').on('click', '.surgeon-add-sign', function (e) {
-            showAddSurgeonModal();
-        });
-
-        $('#add-surgeon-modal').on('click', '#add-surgeon-btn', function (e) {
-            addSurgerySurgeon();
-        });
-
-        $('#content-app-heading').on('click', '.surgeon-remove-sign', function (e) {
-            showRemoveSurgeonModal($(this));
         });
 
         // Event handler for Room tab
@@ -297,6 +287,7 @@ define([
             // Load surgery debrief tab
             debriefController.loadSurgeryDebriefData(surgery);
             surgeryProcedureController.loadProcedureEditSurgery(surgery);
+            surgerySurgeonController.loadSurgeonEditSurgery(surgery);
             
             // Update the Edit Room Setup button link
             var $editRoomSetupBtn = $('#edit-room-setup-btn');
@@ -460,48 +451,7 @@ define([
             window.location.reload();
         });
     };
-
-    /**
-     * Assigns a flow to this surgery.
-     * @param roomId
-     */
-    var showAddSurgeonModal = function () {
-        $('#new-surgeon-select').val('');
-
-        $('#add-surgeon-modal').modal('show');
-
-        users.searchUsers(null, 1, function (data) {
-            var $userIdSelect = $('#new-surgeon-select');
-            $.each(data, function () {
-                var $option = $('<option value="' + this.UserID + '">' + this.LastName + ', ' + this.FirstName + '</option>');
-                $userIdSelect.append($option);
-            });
-        });
-    };
-
-    /**
-     * Add surgeon to surgery
-     */
-    var addSurgerySurgeon = function () {
-        var surgeonId = $('#new-surgeon-select').val();
-
-        surgery.addUser(surgery.SurgeryID, surgeonId, function(data) {
-            window.location.reload();
-        });
-    }
-
-    /**
-     * Assigns a flow to this surgery.
-     * @param roomId
-     */
-    var showRemoveSurgeonModal = function (removeAction) {
-        var deletion = confirm('Remove surgeon from surgery?');
-
-        var userId = removeAction.data('user-id');
-        surgery.removeUser(surgery.SurgeryID, userId, function (data) {
-            window.location.reload();
-        });
-    };
+    
 
     /**
      * Insert the Room Setup view into the Room tab when it is clicked.
