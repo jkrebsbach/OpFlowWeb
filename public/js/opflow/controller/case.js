@@ -10,9 +10,13 @@ define(['jquery',
     'opflow/model/room',
     'opflow/model/patient',
     'opflow/model/surgery',
+    'opflow/model/specialty',
+        'moment',
+        'datepicker',
     'text!opflow/view/case/app-content-header.html',
     'text!opflow/view/case/surgery-list.html'],
-    function ($, hbr, lodash, select2, debriefController, schedule, room, patient, surgery, headerTemplate, surgeryTemplate) {
+    function ($, hbr, lodash, select2, debriefController, schedule, room, patient, surgery, specialty,
+        moment, datepicker, headerTemplate, surgeryTemplate) {
 
         //will be used to trace the date along
         var showDate = new Date();
@@ -21,26 +25,34 @@ define(['jquery',
          * @return void
          */
         var init = function () {
-
-            //PopulateDataTable();
-            // Asynchronously load and compile the content-app-header template for this page.
-            var compiledHeader = hbr.compile(headerTemplate);
-            var context = { opflow: OpFlow };
-
-            // Insert the compiled app-header-template into the DOM.
-            $('#content-app-heading').html(compiledHeader(context));
-
-            $('#roomList').hide();
-
-            $('#roomChecked').click(function (event) {
+            $('#content-app-heading').on('click', '#roomChecked', function (event) {
                 if (this.checked) {
-                    $('#roomList').show();
-                    getRoomList();
+                    $('#scheduleRoom').show();
+                    executeScheduleSearch();
                 }
             });
 
-            $('#roomList').on('change', function () {
-                executeSearch();
+            $('#content-app-heading').on('click', '#userChecked', function (event) {
+                if (this.checked) {
+                    $('#scheduleRoom').hide();
+                    executeScheduleSearch();
+                }
+            });
+
+            $('#content-app-heading').on('change', '#search-specialty', function () {
+                executeSurgeonSearch();
+            });
+
+            $('#content-app-heading').on('change', '#scheduleRoom', function () {
+                executeScheduleSearch();
+            });
+
+            $('#content-app-heading').on('click', '#searchCaseButton', function () {
+                executeCaseSearch();
+            });
+
+            $('#content-app-heading').on('click', '#clearSearchButton', function () {
+                clearCaseSearch();
             });
 
             $('#activeTable').on('click', '.debrief-button', function (e) {
@@ -51,17 +63,43 @@ define(['jquery',
                 selectDate($(this));
             });
 
-            $('#userChecked').click(function (event) {
-                if (this.checked) {
-                    $('#roomList').hide();
-                    executeSearch();
-                }
+            $(document).on('click', '.toggle-state-button', function () {
+                togglePageState($(this));
             });
+
+            initPage();
+        };
+
+        var initPage = function() {
 
             //Using showDate, we check the day of the week, and populate the calendar on initilization
             loadDates();
-            executeSearch();
+            executeScheduleSearch();
 
+            schedule.getHeader(function (data) {
+
+                //PopulateDataTable();
+                // Asynchronously load and compile the content-app-header template for this page.
+                var compiledHeader = hbr.compile(headerTemplate);
+
+                // Insert the compiled app-header-template into the DOM.
+                $('#content-app-heading').html(compiledHeader(data));
+
+                $('.datepicker').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
+
+                $('#scheduleRoom').hide();
+                $('.search-header').hide();
+            });
+        };
+
+        var togglePageState = function(button) {
+            var hideClass = button.data('hide-class');
+            var showClass = button.data('show-class');
+
+            $(hideClass).hide();
+            $(showClass).show();
         };
 
         var loadDebriefDialog = function (button) {
@@ -81,7 +119,7 @@ define(['jquery',
             var date = button.data('date');
             showDate = showDate.findDay(showDate.getDay() * -1 + date);
 
-            executeSearch();
+            executeScheduleSearch();
         };
 
         $('#backWeek').click(function () {
@@ -89,45 +127,48 @@ define(['jquery',
             showDate = showDate.subtractWeek();
             loadDates();
 
-            executeSearch();
+            executeScheduleSearch();
         });
 
         $('#nextWeek').click(function () {
             showDate = showDate.addWeek();
             loadDates();
 
-            executeSearch();
+            executeScheduleSearch();
         });
 
         //Grab the day and add days for next button
-        Date.prototype.addDays = function (daysToAdd) {
+        Date.prototype.addDays = function(daysToAdd) {
             var dat = new Date(this.valueOf());
             dat.setDate(dat.getDate() + daysToAdd);
             var dateNumber = dat.getDate();
             return dateNumber;
-        }
+        };
 
-        Date.prototype.addWeek = function () {
+        Date.prototype.addWeek = function() {
             var dat = new Date(this.valueOf());
             dat.setDate(dat.getDate() + 7);
             return dat;
-        }
+        };
 
-        Date.prototype.subtractWeek = function () {
+        Date.prototype.subtractWeek = function() {
             var dat = new Date(this.valueOf());
             dat.setDate(dat.getDate() - 7);
             return dat;
-        }
+        };
 
-        Date.prototype.findDay = function (daysToAdd) {
+        Date.prototype.findDay = function(daysToAdd) {
             var dat = new Date(this.valueOf());
             dat.setDate(dat.getDate() + daysToAdd);
             return dat;
-        }
+        };
 
-        var loadDates = function () {
+        var loadDates = function() {
             //Grab months and year automatically to apply to page, need to list them out in an array or they won't appear in words
-            var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            var months = [
+                "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                "November", "December"
+            ];
             $('#month').html(months[showDate.getMonth()]);
             $('#year').html(showDate.getFullYear());
 
@@ -140,18 +181,68 @@ define(['jquery',
                 .css('font-weight', 'Bold')
                 .css('background', 'yellow');
 
-            $('#sundayDay').html(showDate.addDays(0 - dayOfWeek)); 
+            $('#sundayDay').html(showDate.addDays(0 - dayOfWeek));
             $('#mondayDay').html(showDate.addDays(1 - dayOfWeek));
             $('#tuesdayDay').html(showDate.addDays(2 - dayOfWeek));
             $('#wednesdayDay').html(showDate.addDays(3 - dayOfWeek));
             $('#thursdayDay').html(showDate.addDays(4 - dayOfWeek));
             $('#fridayDay').html(showDate.addDays(5 - dayOfWeek));
             $('#saturdayDay').html(showDate.addDays(6 - dayOfWeek));
-        }
+        };
 
-        //API Calls below
-        var executeSearch = function () {
-            var roomId = $('#roomList').val();
+        var executeSurgeonSearch = function () {
+            $("#search-surgeon").prop("disabled", false);
+            var specialtyId = $('#search-specialty').val();
+
+            specialty.getSurgeonBySpecialty(specialtyId, function (data) {
+                var searchSurgeon = $('#search-surgeon');
+                searchSurgeon.empty();
+                searchSurgeon.append($('<option value=""></option'));
+                $.each(data, function (i, item) {
+                    searchSurgeon.append($('<option>', {
+                        value: item.UserID,
+                        text: item.LastName
+                    }));
+                });
+            });
+        };
+
+        var clearCaseSearch = function() {
+            $('#search-specialty').val('');
+            $('#search-room').val('');
+            $('#search-surgeon').val('');
+            $('#search-patient').val('');
+            $('#search-start').val('');
+            $('#search-end').val('');
+
+
+            $('#search-surgeon').empty();
+            $('#search-surgeon').append('<option value="">Select Specialty First</option');
+        };
+
+        var executeCaseSearch = function () {
+            var specialtyId = $('#search-specialty').val();
+            var roomId = $('#search-room').val();
+            var surgeonId = $('#search-surgeon').val();
+            var patientName = $('#search-patient').val();
+
+            var startDate = $('#search-start').val();
+            var endDate = $('#search-end').val();
+
+            surgery.searchCases(
+                null,
+                surgeonId,
+                roomId,
+                startDate,
+                endDate,
+                function (data) {
+                    populateSchedule(data);
+                }
+            );
+        };
+
+        var executeScheduleSearch = function () {
+            var roomId = $('#scheduleRoom').val();
 
             //Have to format into datetime for db: YYYY-MM-DDT00:00:00
             var dateParm = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
@@ -196,23 +287,6 @@ define(['jquery',
                 var compiledHeader = hbr.compile(surgeryTemplate);
                 $('#activeTable').html(compiledHeader(scheduleData));
             });
-        }
-
-
-        function getRoomList() {
-            room.get(
-                null, null, function (data) {
-                    $('#roomList').empty();
-                    $.each(data, function (i, item) {
-                        $('#roomList').append($('<option>', {
-                            value: item.RoomID,
-                            text: item.RoomDescription
-                        }));
-                    });
-
-                    executeSearch();
-                }
-            );
         }
 
         // Initialize the page.
