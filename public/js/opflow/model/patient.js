@@ -49,6 +49,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Passes the Patient object having the specified id to the success callback.
+         * @param id
+         * @param function successCallback
+         */
+        getList: function (patientIds, successCallback) {
+            opflowXhr.get(
+                '/api/Patient/array',
+                {
+                    patientIdArrayJson: patientIds
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided patient object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback

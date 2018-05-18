@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Bootstrap Admin App + jQuery">
+    <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
+    <title>Operative Flow Technologies</title>
+
+    <!-- =============== VENDOR STYLES ===============-->
+    <!-- FONT AWESOME-->
+    <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
+    <!-- SIMPLE LINE ICONS-->
+    <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
+    <!-- ANIMATE.CSS-->
+    <!--<link rel="stylesheet" href="../vendor/animate.css/animate.min.css">-->
+    <!-- WHIRL (spinners)-->
+    <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
+    <!-- =============== PAGE VENDOR STYLES ===============-->
+    <!-- WEATHER ICONS-->
+    <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- SELECT2-->
+    <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
+    <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
+    <!-- =============== BOOTSTRAP STYLES ===============-->
+    <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
+    <!-- =============== APP STYLES ===============-->
+    <link rel="stylesheet" href="css/app.css" id="maincss">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+
+
+    <!-- =============== OPFLOW STYLES ===============-->
+    <link rel="stylesheet" href="css/opflow.css">
+
+    <!-- =============== VENDOR SCRIPTS ===============-->
+    <!-- JQUERY-->
+    <script src="../vendor/jquery/dist/jquery.js"></script>
+    <!-- MODERNIZR-->
+    <script src="../vendor/modernizr/modernizr.custom.js"></script>
+    <!-- STORAGE API-->
+    <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
+    <!-- ANIMO-->
+    <!--<script src="../vendor/animo.js/animo.js"></script>-->
+    <!-- SLIMSCROLL-->
+    <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+    <!-- SCREENFULL-->
+    <!--<script src="../vendor/screenfull/dist/screenfull.js"></script>-->
+    <!-- LOCALIZE-->
+    <!--<script src="../vendor/jquery-localize-i18n/dist/jquery.localize.js"></script>-->
+    <!-- RTL demo-->
+    <!--<script src="js/demo/demo-rtl.js"></script>-->
+    <!-- ALEX'S IMPORTS, IN HERE FOR SAFE KEEPING FOR NOW -->
+    <!-- Grid jsgrid implementation Begin
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.css" />
+    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid-theme.min.css" />
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.js"></script> -->
+    <!-- Grid jsgrid implementation End-->
+    <!-- DATATABLES-->
+    <!-- <script src="../vendor/datatables/media/js/jquery.dataTables.min.js"></script>
+    <script src="../vendor/datatables-colvis/js/dataTables.colVis.js"></script>
+    <script src="../vendor/datatables/media/js/dataTables.bootstrap.js"></script>
+    <script src="../vendor/datatables-buttons/js/dataTables.buttons.js"></script>
+    <script src="../vendor/datatables-buttons/js/buttons.bootstrap.js"></script>
+    <script src="../vendor/datatables-buttons/js/buttons.colVis.js"></script>
+    <script src="../vendor/datatables-buttons/js/buttons.flash.js"></script>
+    <script src="../vendor/datatables-buttons/js/buttons.html5.js"></script>
+    <script src="../vendor/datatables-buttons/js/buttons.print.js"></script>
+    <script src="../vendor/datatables-responsive/js/dataTables.responsive.js"></script>
+    <script src="../vendor/datatables-responsive/js/responsive.bootstrap.js"></script>
+    <script src="js/demo/demo-datatable.js"></script> -->
+    <!-- Require.js -->
+    <script src="../js/require.js"></script>
+    <script>
+        var OpFlow = OpFlow || {};
+        // Load global modules
+        require(['../js/global.js'], function () {
+            // Load page-specific modules
+            require(['opflow/controller/case']);
+        });
+
+    </script>
+
+
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- top navbar-->
+        <header class="topnavbar-wrapper">
+
+
+
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+            <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
+
+            <nav class="navbar navbar-fixed-top">
+                <div class="app-navbar row">
+                    <div class="col col-2 col-lg-2">
+                        <div class="pull-left">
+                            <a href="/">
+                                <div class="app-logo">
+                                    <img class="img-responsive" src="img/logo_3.png" alt="App Logo">
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col col-3 col-lg-3 navbar-supplement">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td><strong></strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col col-4 col-lg-4 page-title">
+                        <h1>Case</h1>
+                    </div>
+                    <div class="col col-2 col-lg-2 navbar-supplement">
+                        <div class="pull-right">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td><strong><span id="current-user-name"></span></strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col col-1 col-lg-1">
+                        <ul>
+                            <li class="nav navbar-nav pull-right dropdown">
+                                <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                                <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <em class="fa fa-navicon"></em>
+                                </a>
+
+
+                                <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                    <li><a class="dropdown-item" href="/home.html">Home</a></li>
+                                    <li><a class="dropdown-item" href="/schedule.html">Schedule</a></li>
+                                    <li><a class="dropdown-item" href="/new-surgery.html">New Surgery</a></li>
+                                    <li><a class="dropdown-item" href="/analytics.html">Analytics</a></li>
+                                    <li><a class="dropdown-item" href="/search.html">Search Case</a></li>
+                                    <li><a class="dropdown-item" href="/cards.html">Card List</a></li>
+                                    <li><a class="dropdown-item" href="/communicator.html">Communicator</a></li>
+                                    <li><a class="dropdown-item" href="/schedule-dashboard.html">Schedule Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="/library.html">Learning Library</a></li>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="/administration.html">Administration</a></li>
+                                            <li><a class="dropdown-item" href="/useradmin.html">User Admin</a></li>
+                                            <li><a class="dropdown-item" href="/item-admin.html">Item Admin</a></li>
+                                            <li><a class="dropdown-item" href="/tray-admin.html">Tray Admin</a></li>
+                                            <li><a class="dropdown-item" href="/room-admin.html">Room Admin</a></li>
+                                            <li><a class="dropdown-item" href="/specialty-admin.html">Specialty Admin</a></li>
+                                            <li><a class="dropdown-item" href="/smart-phrase-admin.html">Smart Phrase Admin</a></li>
+                                            <li><a class="dropdown-item" href="/analytics.html">Reports</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+        </header>
+
+
+        <!-- Main section-->
+        <!-- Page content-->
+        <div class="content-wrapper">
+            <div class="content-app-heading" id="content-app-heading">
+
+            </div>
+        </div>
+
+        <section>
+            <span id="month" style="text-align:center; display: block;"></span>
+            <span id="year" style="text-align: center; display: block;"></span>
+            <ul class="list-inline row">
+                <li class="col-sm-4" style="padding:0px">
+                    <div id="backWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;"><i class="fa fa-arrow-left"></i><br>Back</p></div>
+                    <div data-date="0" class="date-button col-sm-4" style="border-style: groove; cursor: pointer; "><p style="text-align: center;">Sunday</p><p id="sundayDay" style="text-align: center"></p></div>
+                    <div data-date="1" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Monday</p><p id="mondayDay" style="text-align: center"></p></div>
+                </li>
+                <li class="col-sm-4" style="padding:0px">
+                    <div data-date="2" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Tuesday</p><p id="tuesdayDay" style="text-align: center"></p></div>
+                    <div data-date="3" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Wednesday</p><p id="wednesdayDay" style="text-align: center"></p></div>
+                    <div data-date="4" class="date-button col-sm-4" style="border-style: groove; cursor: pointer; "><p style="text-align: center;">Thursday</p><p id="thursdayDay" style="text-align: center"></p></div>
+                </li>
+                <li class="col-sm-4" style="padding:0px">
+                    <div data-date="5" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;"><p style="text-align: center;">Friday</p><p id="fridayDay" style="text-align: center"></p></div>
+                    <div data-date="6" class="date-button col-sm-4" style="border-style: groove; cursor: pointer; "><p style="text-align: center;">Saturday</p><p id="saturdayDay" style="text-align: center"></p></div>
+                    <div id="nextWeek" class="col-sm-4" style="border-style: groove; cursor: pointer; "><p style="text-align: center;"><i class="fa fa-arrow-right"></i><br>Next</p></div>
+                </li>
+            </ul>
+           
+            <!-- Page content-->
+            <div class="content-wrapper">
+                <div class="container-fluid">
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="panel panel-primary">
+                                <div class="panel-heading">Cases</div>
+                                <div class="panel-body">
+                                    <div class="table-responsive" style="background-color:lightgrey;">
+
+                                        <table class="table table-striped table-hover" id="datatable1">
+                                            <thead>
+                                                <tr>
+                                                    <th class="sort-alpha" style="width:150px;">Patient Name</th>
+                                                    <th style="width:30px;">Time</th>
+                                                    <th style="width:30px;">Room Descr</th>
+                                                    <th style="width:30px;">Age</th>
+                                                    <th style="width:30px;">Gender</th>
+                                                    <th style="width:160px;">Flow Step</th>
+                                                    <th style="width:100px;">CPT</th>
+                                                    <th item-width="500px;">Procedure</th>
+                                                    <th style="width: 50px;"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="activeTable"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END DATATABLE 1-->
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Page footer-->
+        <footer>
+            <span>&copy; 2018 Operative Flow Technologies</span>
+        </footer>
+    </div>
+
+    <div id="debrief-modal-container">
+
+    </div>
+
+    <!-- =============== APP SCRIPTS ===============-->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

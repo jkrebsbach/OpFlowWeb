@@ -1,0 +1,33 @@
+﻿<div class="row">
+    <div class="col col-2 col-lg-5">
+        <table class="content-app-heading-table">
+            <tbody>
+                <tr>
+                    <td class="content-app-heading-table-label">User</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input id="userChecked" type="radio" name="userRoom" checked="">
+                            <span></span>
+                        </label>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td class="content-app-heading-table-label">Room</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input id="roomChecked" type="radio" name="userRoom">
+                            <span id="roomDropdown"></span>
+                        </label>
+                    </td>
+                    <td style="width: 50px" id="roomDropdown">
+                        <select id="roomList">
+                            <!-- list of rooms to be populated by GET request -->
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
