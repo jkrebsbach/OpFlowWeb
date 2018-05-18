@@ -88,12 +88,10 @@
     <div id="search-tab" class="tab-pane fade in">
         <div class="container">
             <div class="row">
-                <div class="col content-app-heading-table-label" style="min-width: 100px;">Case Number</div>
-                <div class="col">
-                    <input id="caseNumber" type="number" style="width:100%;min-width: 100px;">
+                <div class="col col-1 col-lg-1">
+                    <div class="content-app-heading-table-label">Specialty</div>
                 </div>
-                <div class="col content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Specialty</div>
-                <div class="col">
+                <div class="col col-2 col-lg-2">
                     <select id="search-specialty" style="width:100%;min-width: 100px;">
                         <option value=""></option>
                         {{#each this.Specialties}}
@@ -101,30 +99,30 @@
                         {{/each}}
                     </select>
                 </div>
-                <div class="col content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Surgeon</div>
-                <div class="col">
+                <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Surgeon</div>
+                <div class="col col-2 col-lg-2">
                     <select id="search-surgeon" style="width:100%;min-width: 100px;">
                         <option value="" disabled selected>Select Specialty First</option>
                     </select>
                 </div>
-                <div class="col content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Start Date</div>
-                <div class="col">
-                    <div style="min-width: 200px" class="input-group date datepicker">
+                <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Start Date</div>
+                <div class="col col-2 col-lg-2">
+                    <div class="input-group date datepicker">
                         <input class="form-control" id="search-start" type="text">
                         <span class="input-group-addon">
                             <span class="fa fa-calendar text-muted"></span>
                         </span>
                     </div>
                 </div>
-                <div class="col" style="padding-left: 20px;">
+                <div class="col col-1 col-lg-1" style="padding-left: 20px;">
                     <button class="btn btn-default" id="searchCaseButton" type="button" style="min-width: 100px;">
                         Search Cases
                     </button>
                 </div>
             </div>
             <div class="row">
-                <div class="col content-app-heading-table-label" style="min-width: 100px;">Room</div>
-                <div class="col">
+                <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;">Room</div>
+                <div class="col col-2 col-lg-2">
                     <select id="search-room" style="width:100%;min-width: 100px;">
                         <option value=""></option>
                         {{#each this.Rooms}}
@@ -132,13 +130,11 @@
                         {{/each}}
                     </select>
                 </div>
-                <div class="col content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Patient</div>
-                <div class="col"><input id="search-patient" type="text" style="width:100%;min-width: 100px;"></div>
-                <div class="col"></div>
-                <div class="col"></div>
-                <div class="col" id="endDateLabel" class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">End Date</div>
-                <div class="col">
-                    <div style="min-width: 150px" class="input-group date datepicker">
+                <div class="col col-1 col-lg-1 content-app-heading-table-label">Patient</div>
+                <div class="col col-2 col-lg-2"><input id="search-patient" type="text" style="width:100%;min-width: 100px;"></div>
+                <div class="col col-1 col-lg-1 content-app-heading-table-label">End Date</div>
+                <div class="col col-2 col-lg-2">
+                    <div class="input-group date datepicker">
                         <input class="form-control" id="search-end" type="text">
                         <span class="input-group-addon">
                             <span class="fa fa-calendar text-muted"></span>

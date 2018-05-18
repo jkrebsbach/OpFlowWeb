@@ -1,0 +1,29 @@
+﻿<tr class="team-assignment-user">
+    <td>
+        <select class="form-control add-team-role" style="width: 100%">
+            {{#each this.Roles}}
+                <option value="{{RoleID}}">{{RoleName}}</option>
+            {{/each}}
+        </select>
+    </td>
+    <td>
+        <select class="form-control select2Theme add-team-user" style="width: 100%">
+            {{#each this.Users}}
+                <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </td>
+    <td>
+        <label class="switch switch-sm">
+            <input type="checkbox" class="add-team-assign">
+            <span></span>
+        </label>
+    </td>
+    <td>
+        <label class="switch switch-sm">
+            <input type="checkbox" class="add-team-remove">
+            <span></span>
+        </label>
+    </td>
+    <td></td>
+</tr>

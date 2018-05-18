@@ -11,15 +11,18 @@ define(['jquery',
     'opflow/model/patient',
     'opflow/model/surgery',
     'opflow/model/specialty',
-        'moment',
-        'datepicker',
+    'moment',
+    'datepicker',
     'text!opflow/view/cases/search-criteria-template.html',
+    'text!opflow/view/cases/team-assignment-template.html',
     'text!opflow/view/cases/surgery-list.html'],
     function ($, hbr, lodash, select2, debriefController, schedule, room, patient, surgery, specialty,
-        moment, datepicker, searchCriteriaTemplate, surgeryTemplate) {
+        moment, datepicker, searchCriteriaTemplate, teamAssignmentTemplate, surgeryTemplate) {
 
         //will be used to trace the date along
         var showDate = new Date();
+        var users = null;
+
         /**
          * Initialize the page.
          * @return void
@@ -78,6 +81,14 @@ define(['jquery',
                 executeScheduleSearch();
             });
 
+            $('#assignmentTable').on('click', '#addNewRow', function() {
+                addTeamAssignmentRow();
+            });
+
+            $('#assignmentTable').on('change', '.add-team-role', function () {
+                selectTeamUsers($(this));
+            });
+
             initPage();
         };
 
@@ -90,6 +101,8 @@ define(['jquery',
                 // Asynchronously load and compile the content-app-header template for this page.
                 var criteriaTemplate = hbr.compile(searchCriteriaTemplate);
 
+                users = data.Users;
+
                 // Insert the compiled app-header-template into the DOM.
                 $('.search-criteria').html(criteriaTemplate(data));
 
@@ -101,7 +114,32 @@ define(['jquery',
                     format: 'MM/DD/YYYY'
                 });
 
+                addTeamAssignmentRow();
+
                 $('#scheduleRoom').hide();
+            });
+        };
+
+        var addTeamAssignmentRow = function() {
+            var assignmentTemplate = hbr.compile(teamAssignmentTemplate);
+
+            var context = {
+                Roles: window.APP_ROLES_NAMES,
+                Users: _.filter(users, { 'RoleID': window.APP_ROLES_NAMES[0].RoleID })
+            };
+            $('#assignmentTable tbody').after(assignmentTemplate(context));
+        };
+
+        var selectTeamUsers = function (teamRole) {
+            var roleId = teamRole.val();
+            var userRow = teamRole.closest('tr.team-assignment-user');
+
+            var roleUsers = _.filter(users, { 'RoleID': parseInt(roleId) });
+
+            var userSelect = userRow.find('.add-team-user');
+            userSelect.empty();
+            $.each(roleUsers, function(i, roleUser) {
+                userSelect.append('<option value=' + roleUser.UserID + '>' + roleUser.LastName + ', ' + roleUser.FirstName + '</option>');
             });
         };
 
