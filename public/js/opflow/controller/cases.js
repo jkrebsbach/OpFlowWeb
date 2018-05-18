@@ -13,10 +13,10 @@ define(['jquery',
     'opflow/model/specialty',
         'moment',
         'datepicker',
-    'text!opflow/view/case/app-content-header.html',
-    'text!opflow/view/case/surgery-list.html'],
+    'text!opflow/view/cases/search-criteria-template.html',
+    'text!opflow/view/cases/surgery-list.html'],
     function ($, hbr, lodash, select2, debriefController, schedule, room, patient, surgery, specialty,
-        moment, datepicker, headerTemplate, surgeryTemplate) {
+        moment, datepicker, searchCriteriaTemplate, surgeryTemplate) {
 
         //will be used to trace the date along
         var showDate = new Date();
@@ -25,33 +25,33 @@ define(['jquery',
          * @return void
          */
         var init = function () {
-            $('#content-app-heading').on('click', '#roomChecked', function (event) {
+            $('.search-criteria').on('click', '#roomChecked', function (event) {
                 if (this.checked) {
                     $('#scheduleRoom').show();
                     executeScheduleSearch();
                 }
             });
 
-            $('#content-app-heading').on('click', '#userChecked', function (event) {
+            $('.search-criteria').on('click', '#userChecked', function (event) {
                 if (this.checked) {
                     $('#scheduleRoom').hide();
                     executeScheduleSearch();
                 }
             });
 
-            $('#content-app-heading').on('change', '#search-specialty', function () {
+            $('.search-criteria').on('change', '#search-specialty', function () {
                 executeSurgeonSearch();
             });
 
-            $('#content-app-heading').on('change', '#scheduleRoom', function () {
+            $('.search-criteria').on('change', '#scheduleRoom', function () {
                 executeScheduleSearch();
             });
 
-            $('#content-app-heading').on('click', '#searchCaseButton', function () {
+            $('.search-criteria').on('click', '#searchCaseButton', function () {
                 executeCaseSearch();
             });
 
-            $('#content-app-heading').on('click', '#clearSearchButton', function () {
+            $('.search-criteria').on('click', '#clearSearchButton', function () {
                 clearCaseSearch();
             });
 
@@ -59,12 +59,23 @@ define(['jquery',
                 loadDebriefDialog($(this));
             });
 
-            $('.date-button').on('click', function (e) {
+            $('.search-criteria').on('click', '.date-button', function (e) {
                 selectDate($(this));
             });
 
-            $(document).on('click', '.toggle-state-button', function () {
-                togglePageState($(this));
+            $('.search-criteria').on('click', '#backWeek', function () {
+
+                showDate = showDate.subtractWeek();
+                loadDates();
+
+                executeScheduleSearch();
+            });
+
+            $('.search-criteria').on('click', '#nextWeek', function () {
+                showDate = showDate.addWeek();
+                loadDates();
+
+                executeScheduleSearch();
             });
 
             initPage();
@@ -72,34 +83,26 @@ define(['jquery',
 
         var initPage = function() {
 
-            //Using showDate, we check the day of the week, and populate the calendar on initilization
-            loadDates();
-            executeScheduleSearch();
 
             schedule.getHeader(function (data) {
 
                 //PopulateDataTable();
                 // Asynchronously load and compile the content-app-header template for this page.
-                var compiledHeader = hbr.compile(headerTemplate);
+                var criteriaTemplate = hbr.compile(searchCriteriaTemplate);
 
                 // Insert the compiled app-header-template into the DOM.
-                $('#content-app-heading').html(compiledHeader(data));
+                $('.search-criteria').html(criteriaTemplate(data));
+
+                //Using showDate, we check the day of the week, and populate the calendar on initilization
+                loadDates();
+                executeScheduleSearch();
 
                 $('.datepicker').datetimepicker({
                     format: 'MM/DD/YYYY'
                 });
 
                 $('#scheduleRoom').hide();
-                $('.search-header').hide();
             });
-        };
-
-        var togglePageState = function(button) {
-            var hideClass = button.data('hide-class');
-            var showClass = button.data('show-class');
-
-            $(hideClass).hide();
-            $(showClass).show();
         };
 
         var loadDebriefDialog = function (button) {
@@ -122,20 +125,6 @@ define(['jquery',
             executeScheduleSearch();
         };
 
-        $('#backWeek').click(function () {
-
-            showDate = showDate.subtractWeek();
-            loadDates();
-
-            executeScheduleSearch();
-        });
-
-        $('#nextWeek').click(function () {
-            showDate = showDate.addWeek();
-            loadDates();
-
-            executeScheduleSearch();
-        });
 
         //Grab the day and add days for next button
         Date.prototype.addDays = function(daysToAdd) {
@@ -267,7 +256,7 @@ define(['jquery',
             }
         }
 
-        function populateSchedule(scheduleData) {
+        var populateSchedule = function (scheduleData) {
             $("#activeTable td").remove();
             $("#openTable td").remove();
 

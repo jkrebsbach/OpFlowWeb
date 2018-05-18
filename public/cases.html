@@ -80,7 +80,7 @@
         // Load global modules
         require(['../js/global.js'], function () {
             // Load page-specific modules
-            require(['opflow/controller/case']);
+            require(['opflow/controller/cases']);
         });
 
     </script>
@@ -126,7 +126,7 @@
                         </table>
                     </div>
                     <div class="col col-4 col-lg-4 page-title">
-                        <h1>Case</h1>
+                        <h1>Cases</h1>
                     </div>
                     <div class="col col-2 col-lg-2 navbar-supplement">
                         <div class="pull-right">
@@ -184,67 +184,20 @@
         <!-- Main section-->
         <!-- Page content-->
         <div class="content-wrapper">
-            <div class="content-app-heading" id="content-app-heading">
-
-            </div>
+            
         </div>
 
         <section>
-            <div class="schedule-header">
-                <span id="month" style="text-align: center; display: block;"></span>
-                <span id="year" style="text-align: center; display: block;"></span>
-                <ul class="list-inline row">
-                    <li class="col-sm-4" style="padding: 0px">
-                        <div id="backWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;">
-                            <p style="text-align: center;"><i class="fa fa-arrow-left"></i><br>Back
-                            </p>
-                        </div>
-                        <div data-date="0" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                            <p style="text-align: center;">Sunday</p>
-                            <p id="sundayDay" style="text-align: center"></p>
-                        </div>
-                        <div data-date="1" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                            <p style="text-align: center;">Monday</p>
-                            <p id="mondayDay" style="text-align: center"></p>
-                        </div>
-                    </li>
-                    <li class="col-sm-4" style="padding: 0px">
-                        <div data-date="2" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                            <p style="text-align: center;">Tuesday</p>
-                            <p id="tuesdayDay" style="text-align: center"></p>
-                        </div>
-                        <div data-date="3" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                            <p style="text-align: center;">Wednesday</p>
-                            <p id="wednesdayDay" style="text-align: center"></p>
-                        </div>
-                        <div data-date="4" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                            <p style="text-align: center;">Thursday</p>
-                            <p id="thursdayDay" style="text-align: center"></p>
-                        </div>
-                    </li>
-                    <li class="col-sm-4" style="padding: 0px">
-                        <div data-date="5" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                            <p style="text-align: center;">Friday</p>
-                            <p id="fridayDay" style="text-align: center"></p>
-                        </div>
-                        <div data-date="6" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                            <p style="text-align: center;">Saturday</p>
-                            <p id="saturdayDay" style="text-align: center"></p>
-                        </div>
-                        <div id="nextWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;">
-                            <p style="text-align: center;"><i class="fa fa-arrow-right"></i><br>Next
-                            </p>
-                        </div>
-                    </li>
-                </ul>
+
+
+            <div class="search-criteria">
+
             </div>
 
             <!-- Page content-->
             <div class="content-wrapper">
                 <div class="container-fluid">
 
-                    <button class="btn btn-default toggle-state-button schedule-header" data-hide-class=".schedule-header" data-show-class=".search-header">SEARCH</button>
-                    <button class="btn btn-default toggle-state-button search-header" data-hide-class=".search-header" data-show-class=".schedule-header">SCHEDULE</button>
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="panel panel-primary">
@@ -263,6 +216,8 @@
                                                     <th style="width: 160px;">Flow Step</th>
                                                     <th style="width: 100px;">CPT</th>
                                                     <th item-width="350px;">Procedure</th>
+                                                    <th>Team</th>
+                                                    <th>Select</th>
                                                     <th></th>
                                                 </tr>
                                             </thead>
@@ -274,6 +229,87 @@
                         </div>
                     </div>
                     <!-- END DATATABLE 1-->
+
+                </div>
+            </div>
+
+            <div class="content-app-heading content-app-footer">
+                <div class="row">
+
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  OPFLOW                                 -->
+                    <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+                    <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
+                    <!--  at your discretion.  -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
+                    <div class="col col-6 col-lg-6">
+                        <div class="app-header-table-container">
+                            <table class="app-header-table team-assignments-table" id="assignmentTable">
+                                <thead>
+                                    <tr>
+                                        <th>Role</th>
+                                        <th>Name</th>
+                                        <th>Assign To Case</th>
+                                        <th>Remove From Case</th>
+                                        <th class="pull-right icon-plus clickable" id="addNewRow"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <select class="form-control" style="width:100%" id="role0">
+                                                <option value="1">Surgeon</option>
+                                                <option value="2">Circulator</option>
+                                                <option value="3">Scrub Tech</option>
+                                                <option value="4">CRNA</option>
+                                                <option value="5">PA</option>
+                                                <option value="7">Front Desk</option>
+                                                <option value="8">Scheduler</option>
+                                                <option value="9">Administration</option>
+                                                <option value="10">Representative</option>
+                                                <option value="11">Anesthesiologist</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="form-control select2Theme" style="width:100%" id="name0"></select>
+
+                                        </td>
+                                        <td>
+                                            <label class="switch switch-sm">
+                                                <input name="update0" id="update0" type="checkbox">
+                                                <span></span>
+                                            </label>
+                                        </td>
+                                        <td>
+                                            <label class="switch switch-sm">
+                                                <input name="delete0" id="delete0" type="checkbox">
+                                                <span></span>
+                                            </label>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col col-1 col-lg-1">
+                        <table class="action-buttons-table">
+                            <tr>
+                                <td>
+                                    <button id="updateTeam" class="btn btn-success" type="button">
+                                        Update Team Assignments
+                                    </button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
 
                 </div>
             </div>

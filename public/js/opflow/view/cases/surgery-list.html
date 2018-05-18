@@ -51,6 +51,15 @@
         </a>
     </td>
     <td>
+        {{SurgeryTeam}}
+    </td>
+    <td>
+        <label class="switch switch-sm">
+            <input class="surgery-select" type="checkbox" data-surgery-id="{{SurgeryID}}">
+            <span></span>
+        </label>
+    </td>
+    <td>
         <a href="/surgery.html?surgeryId={{SurgeryID}}" class='btn btn-primary edit-button' role='button' data-surgery-id='" + surgeryId + "'>EDIT SURGERY</a>
         <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-success dashboard-button' role='button' data-surgery-id='" + surgeryId + "'>DASHBOARD</a>
         <button class='btn btn-warning debrief-button' role='button' data-surgery-id='{{SurgeryID}}'>DEBRIEF</button>
