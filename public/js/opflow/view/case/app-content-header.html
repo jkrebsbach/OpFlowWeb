@@ -1,0 +1,100 @@
+﻿<div class="row">
+    <div class="col col-2 col-lg-5">
+        <table class="content-app-heading-table">
+            <tbody>
+                <tr class="schedule-header">
+                    <td class="content-app-heading-table-label">User</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input id="userChecked" type="radio" name="userRoom" checked="">
+                            <span></span>
+                        </label>
+                    </td>
+
+                </tr>
+                <tr class="schedule-header">
+                    <td class="content-app-heading-table-label">Room</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input id="roomChecked" type="radio" name="userRoom">
+                            <span id="roomDropdown"></span>
+                        </label>
+                    </td>
+                    <td style="width: 50px" id="roomDropdown">
+                        <select id="scheduleRoom">
+                            {{#each this.Rooms}}
+                            <option value="{{RoomID}}">{{RoomDescription}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                </tr>
+
+                <tr class="search-header">
+                    <td class="content-app-heading-table-label" style="min-width: 100px;">Case Number</td>
+                    <td>
+                        <input id="caseNumber" type="number" style="width:100%;min-width: 100px;">
+                    </td>
+                    <td class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Specialty</td>
+                    <td>
+                        <select id="search-specialty" style="width:100%;min-width: 100px;">
+                            <option value=""></option>
+                            {{#each this.Specialties}}
+                            <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                    <td class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Surgeon</td>
+                    <td>
+                        <select id="search-surgeon" style="width:100%;min-width: 100px;">
+                            <option value="" disabled selected>Select Specialty First</option>
+                        </select>
+                    </td>
+                    <td class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Start Date</td>
+                    <td>
+                        <div style="min-width: 200px" class="input-group date datepicker">
+                            <input class="form-control" id="search-start" type="text">
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar text-muted"></span>
+                            </span>
+                        </div>
+                    </td>
+                    <td style="padding-left: 20px;">
+                        <button class="btn btn-default" id="searchCaseButton" type="button" style="min-width: 100px;">
+                            Search Cases
+                        </button>
+                    </td>
+                </tr>
+                <tr class="search-header">
+                    <td class="content-app-heading-table-label" style="min-width: 100px;">Room</td>
+                    <td>
+                        <select id="search-room" style="width:100%;min-width: 100px;">
+                            <option value=""></option>
+                            {{#each this.Rooms}}
+                            <option value="{{RoomID}}">{{RoomDescription}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                    <td class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Patient</td>
+                    <td><input id="search-patient" type="text" style="width:100%;min-width: 100px;"></td>
+                    <td></td>
+                    <td></td>
+                    <td id="endDateLabel" class="content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">End Date</td>
+                    <td>
+                        <div style="min-width: 150px" class="input-group date datepicker">
+                            <input class="form-control" id="search-end" type="text">
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar text-muted"></span>
+                            </span>
+                        </div>
+                    </td>
+                    <td style="padding-left: 20px;">
+                        <button class="btn btn-default" id="clearSearchButton" type="button" style="min-width: 100px;">
+                            Clear
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
