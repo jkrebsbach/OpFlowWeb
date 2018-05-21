@@ -60,7 +60,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-//            require(['opflow/controller/room'])
+            require(['opflow/controller/comparison'])
         });
     </script>
 
@@ -87,66 +87,66 @@
 
     <nav class="navbar navbar-fixed-top">
         <div class="app-navbar row">
-                <div class="col col-2 col-lg-2">
-                    <div class="pull-left">
-                        <a href="/">
-                            <div class="app-logo">
-                                <img class="img-responsive" src="img/logo_3.png" alt="App Logo">
-                            </div>
+            <div class="col col-2 col-lg-2">
+                <div class="pull-left">
+                    <a href="/">
+                        <div class="app-logo">
+                            <img class="img-responsive" src="img/logo_3.png" alt="App Logo">
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col col-3 col-lg-3 navbar-supplement">
+                <!-- Card Number -->
+            </div>
+            <div class="col col-4 col-lg-4 page-title">
+                <h1>Card Comparison</h1>
+            </div>
+            <div class="col col-2 col-lg-2 navbar-supplement">
+                <div class="pull-right">
+                    <table>
+                        <tbody>
+                        <tr>
+                            <td><strong><span id="current-user-name"></span></strong></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col col-1 col-lg-1">
+                <ul>
+                    <li class="nav navbar-nav pull-right dropdown">
+                        <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+                        <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <em class="fa fa-navicon"></em>
                         </a>
-                    </div>
-                </div>
-                <div class="col col-3 col-lg-3 navbar-supplement">
-                    <!-- Card Number -->
-                </div>
-                <div class="col col-4 col-lg-4 page-title">
-                    <h1>Learning Library</h1>
-                </div>
-                <div class="col col-2 col-lg-2 navbar-supplement">
-                    <div class="pull-right">
-                        <table>
-                            <tbody>
-                            <tr>
-                                <td><strong><span id="current-user-name"></span></strong></td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="col col-1 col-lg-1">
-                    <ul>
-                        <li class="nav navbar-nav pull-right dropdown">
-                            <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
-                            <a class="app-nav-icon dropdown-toggle" href="#" id="app-main-nav" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <em class="fa fa-navicon"></em>
-                            </a>
 
 
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                <li><a class="dropdown-item" href="/home.html">Home</a></li>
-                                <li><a class="dropdown-item" href="/schedule.html">Schedule</a></li>
-                                <li><a class="dropdown-item" href="/new-surgery.html">New Surgery</a></li>
-                                <li><a class="dropdown-item" href="/analytics.html">Analytics</a></li>
-                                <li><a class="dropdown-item" href="/search.html">Search Case</a></li>
-                                <li><a class="dropdown-item" href="/cards.html">Card List</a></li>
-                                <li><a class="dropdown-item" href="/communicator.html">Communicator</a></li>
-                                <li><a class="dropdown-item" href="/schedule-dashboard.html">Schedule Dashboard</a></li>
-                                <li class="dropdown-submenu"><a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="/administration.html">Administration</a></li>
-                                        <li><a class="dropdown-item" href="/useradmin.html">User Admin</a></li>
-                                        <li><a class="dropdown-item" href="/item-admin.html">Item Admin</a></li>
-                                        <li><a class="dropdown-item" href="/tray-admin.html">Tray Admin</a></li>
-                                        <li><a class="dropdown-item" href="/room-admin.html">Room Admin</a></li>
-                                        <li><a class="dropdown-item" href="/specialty-admin.html">Specialty Admin</a></li>
-                                        <li><a class="dropdown-item" href="/smart-phrase-admin.html">Smart Phrase Admin</a></li>
-                                        <li><a class="dropdown-item" href="/analytics.html">Reports</a></li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                            <li><a class="dropdown-item" href="/home.html">Home</a></li>
+                            <li><a class="dropdown-item" href="/schedule.html">Schedule</a></li>
+                            <li><a class="dropdown-item" href="/new-surgery.html">New Surgery</a></li>
+                            <li><a class="dropdown-item" href="/analytics.html">Analytics</a></li>
+                            <li><a class="dropdown-item" href="/search.html">Search Case</a></li>
+                            <li><a class="dropdown-item" href="/cards.html">Card List</a></li>
+                            <li><a class="dropdown-item" href="/communicator.html">Communicator</a></li>
+                            <li><a class="dropdown-item" href="/schedule-dashboard.html">Schedule Dashboard</a></li>
+                            <li class="dropdown-submenu"><a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/administration.html">Administration</a></li>
+                                    <li><a class="dropdown-item" href="/useradmin.html">User Admin</a></li>
+                                    <li><a class="dropdown-item" href="/item-admin.html">Item Admin</a></li>
+                                    <li><a class="dropdown-item" href="/tray-admin.html">Tray Admin</a></li>
+                                    <li><a class="dropdown-item" href="/room-admin.html">Room Admin</a></li>
+                                    <li><a class="dropdown-item" href="/specialty-admin.html">Specialty Admin</a></li>
+                                    <li><a class="dropdown-item" href="/smart-phrase-admin.html">Smart Phrase Admin</a></li>
+                                    <li><a class="dropdown-item" href="/analytics.html">Reports</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 
@@ -175,7 +175,10 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
     <!--  -----------------------------------------------------------------------------------------------------------    -->
     <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-
+    <div class="row">
+        <div class="col col-6 col-lg-6" id="card-1-selector-target"></div>
+        <div class="col col-6 col-lg-6" id="card-2-selector-target"></div>
+    </div>
 
 </div>
 
@@ -199,310 +202,52 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
 
-
-
-        <div class="container container-md">
-        <div class="row mb-lg">
-            <div class="col-md-8">
-                <div class="h1 text-bold">Learning Library</div>
-                <p class="text-muted">Documentation and how-to videos</p>
-            </div>
-            <div class="col-md-4">
-                <div class="panel">
-                    <div class="panel-body text-center">
-                        <p class="mb-lg">Not finding what you're looking for?</p>
-                        <button class="btn btn-info" type="button">Contact support</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <h4 class="mv-lg pv-lg text-dark">Admin</h4>
-        <div class="panel-group" id="accordion1">
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion1" href="#acc1collapse1" class="collapsed" aria-expanded="false">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 1</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc1collapse1" aria-expanded="false" style="height: 0px;">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion1" href="#acc1collapse2" class="collapsed" aria-expanded="false">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 2</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc1collapse2" aria-expanded="false" style="height: 0px;">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion1" href="#acc1collapse3" class="collapsed" aria-expanded="false">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 3</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc1collapse3" aria-expanded="false" style="height: 0px;">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion1" href="#acc1collapse4" class="collapsed" aria-expanded="false">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 4</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc1collapse4" aria-expanded="false" style="height: 0px;">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion1" href="#acc1collapse5" class="collapsed" aria-expanded="false">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 5</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc1collapse5" aria-expanded="false" style="height: 0px;">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <table class="table table-hover">
+                    <thead>
+                    <tr>
+                        <th colspan="2">Card: Bypass</th>
+                        <th colspan="3">Card: Bypass</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th>Description</th>
+                        <th>Qty</th>
+                        <th class="bg-primary-light">Description</th>
+                        <th class="bg-primary-light">Qty</th>
+                        <th class="bg-primary-light">Difference</th>
+                    </tr>
+                    <tr>
+                        <th colspan="5" class="bg-info-dark">Equipment</th>
+                    </tr>
+                    <tr>
+                        <td>Clamps 6 inch</td>
+                        <td>2</td>
+                        <td class="bg-primary-light"></td>
+                        <td class="bg-primary-light"></td>
+                        <td class="bg-primary-light">Missing</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="bg-primary-light">Clamps 8 inch</td>
+                        <td class="bg-primary-light">2</td>
+                        <td class="bg-primary-light">New</td>
+                    </tr>
+                    <tr>
+                        <td>Refractor 2</td>
+                        <td>2</td>
+                        <td class="bg-primary-light">Refractor 2</td>
+                        <td class="bg-primary-light">1</td>
+                        <td class="bg-primary-light">Missing</td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
-
-        <h4 class="mv-lg pv-lg text-dark">Surgeon</h4>
-        <div class="panel-group" id="accordion2">
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion2" href="#acc2collapse1">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 1</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc2collapse1">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion2" href="#acc2collapse2">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 2</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc2collapse2">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion2" href="#acc2collapse3">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 3</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc2collapse3">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion2" href="#acc2collapse4">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 4</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc2collapse4">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-        <h4 class="mv-lg pv-lg text-dark">OR Staff</h4>
-        <div class="panel-group" id="accordion3">
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion3" href="#acc3collapse1">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 1</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc3collapse1">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion3" href="#acc3collapse2">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 2</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc3collapse2">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion3" href="#acc3collapse3">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 3</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc3collapse3">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="panel panel-default b0">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-parent="#accordion3" href="#acc3collapse4">
-                            <small>
-                                <em class="fa fa-plus text-primary mr"></em>
-                            </small>
-                            <span>Topic 4</span>
-                        </a>
-                    </h4>
-                </div>
-                <div class="panel-collapse collapse" id="acc3collapse4">
-                    <div class="panel-body">
-                        <ul>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                            <li><a href="#">Link to document or video</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        </div>
 
 
 

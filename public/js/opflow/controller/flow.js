@@ -82,14 +82,10 @@ define([
     var initializeScreen = function () {
         var context = {};
 
-        console.log('a');
-
-
         // Populate page header
         // TODO: Refactor the entire render/initialize cycle so that this API call does not need to be made twice.
         flows.get(flowId, function (flow) {
 
-            console.log('b');
             context.FlowDescription = flow.FlowDescription;
             context.FlowID = flow.FlowID;
             context.SpecialtyID = flow.SpecialtyID;
@@ -100,27 +96,15 @@ define([
             bundles.findBySpecialtyId(context.SpecialtyID, function (bundles) {
                 context.bundles = bundles;
 
-                console.log('c');
-
                 procedures.findBySpecialtyId(context.SpecialtyID, function (procedures) {
                     context.procedures = procedures;
                     context.opflow = OpFlow;
-
-
-                    console.log('d');
 
                     // TODO: Refactor this controller to use a single API call to getDetails.
                     flows.getDetails(flowId, null, function(data) {
                         context.delays = data.SurgeryDelays;
 
-                        console.log('e');
-
                         cards.getDetails(context.CardID, function(data) {
-
-                            console.log('f');
-                            console.log(data);
-
-
                             context.cardProcedures = data.CardProcedures;
 
                             // Asynchronously load, compile, and display the content-app-header template for this page.
