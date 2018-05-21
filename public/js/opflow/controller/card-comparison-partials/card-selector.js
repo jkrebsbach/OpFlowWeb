@@ -7,14 +7,16 @@ define([
     'text!opflow/view/card-comparison/card-selector.html',
     'opflow/model/specialty',
     'opflow/model/users',
-    'opflow/model/cards'
+    'opflow/model/cards',
+    'opflow/model/card-comparator/comparator'
 ], function(
     $,
     hbr,
     cardSelectorTemplate,
     specialty,
     users,
-    cards
+    cards,
+    comparator
     ) {
 
     /**
@@ -57,6 +59,16 @@ define([
                 $container.on('change', '.selector-surgeon', function(e) {
                     e.preventDefault();
                     _refreshCardsDropdown($(this).val());
+                });
+
+                // Event handler for select card dropdown
+                $container.on('change', '.selector-card', function(e) {
+                    e.preventDefault();
+                    if ($container.data('card-side') == 'a') {
+                        comparator.loadCardA($(this).val());
+                    } else {
+                        comparator.loadCardB($(this).val());
+                    }
                 });
             };
 
