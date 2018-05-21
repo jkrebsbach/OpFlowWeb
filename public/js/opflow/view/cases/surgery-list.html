@@ -1,0 +1,54 @@
+{{#each this}}
+<tr class="surgery-event" style="cursor: pointer;" data-surgery-id="{{SurgeryID}}">
+    <td>
+        {{Patient.LastName}}, {{Patient.FirstName}}
+    </td>
+    <td>
+        {{ScheduleTime}}
+    </td>
+    <td>
+        {{ActualStartTime}}
+    </td>
+    <td>
+        {{CompletionTime}}
+    </td>
+    <td>
+        {{RoomDescription}}
+    </td>
+    <td>
+        {{Patient.PatientAge}}
+    </td>
+    <td>
+        {{Patient.Gender}}
+    </td>
+    {{#if openCase}}
+    {{else}}
+    {{/if}}
+    <td>
+        {{SurgeryStatus}}
+    </td>
+    <td>
+        {{FlowStepDescription}}
+    </td>
+    <td>
+        {{BundleDescription}}
+    </td>
+    <td>
+        {{ProcedureDescription}}
+    </td>
+    <td>
+        {{SurgeryTeam}}
+    </td>
+    <td>
+        <label class="switch switch-sm">
+            <input class="surgery-select" type="checkbox" data-surgery-id="{{SurgeryID}}">
+            <span></span>
+        </label>
+    </td>
+    <td>
+        <a href="/surgery.html?surgeryId={{SurgeryID}}" class='btn btn-primary edit-button' role='button' data-surgery-id='" + surgeryId + "'>EDIT SURGERY</a>
+        <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-success dashboard-button' role='button' data-surgery-id='" + surgeryId + "'>DASHBOARD</a>
+        <button class='btn btn-warning debrief-button' role='button' data-surgery-id='{{SurgeryID}}'>DEBRIEF</button>
+    </td>
+</tr>
+{{/each}}

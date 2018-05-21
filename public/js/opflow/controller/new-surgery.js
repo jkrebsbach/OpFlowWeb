@@ -220,7 +220,7 @@ define(['jquery',
     function saveDoneButtonClicked() { 
 
         surgery.newSurgery(
-            $('#EHRCase').val(),                        //caseNbr (string)
+            '',                        //caseNbr (string)
             $('#patientID').val(),                      //ptAcctNbr (string)
             $('#dateOfBirth').val() + ' 00:00:00.000Z', //ptDOB (dateTime) "03/12/2018 22:14:34.303Z"
             $('#initials').val(),                       //PtInitials (string)
@@ -243,7 +243,7 @@ define(['jquery',
     function saveNewButtonClicked() { 
 
         surgery.newSurgery(
-            $('#EHRCase').val(),                        //caseNbr (string)
+            '',                        //caseNbr (string)
             $('#patientID').val(),                      //ptAcctNbr (string)
             $('#dateOfBirth').val() + ' 00:00:00.000Z', //ptDOB (dateTime) "03/12/2018 22:14:34.303Z"
             $('#initials').val(),                       //PtInitials (string)

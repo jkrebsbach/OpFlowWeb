@@ -159,10 +159,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         roomSchedule: function (roomId, scheduleDate, successCallback) {
             opflowXhr.get(
-                '/api/surgery/RoomSchedule',
+                '/api/surgery/searchCases',
                 {
                     roomId: roomId,
-                    scheduleDate: scheduleDate
+                    begDate: scheduleDate,
+                    endDate: scheduleDate,
+                    successCallback: successCallback
                 },
                 successCallback
             );
@@ -175,9 +177,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         getCases: function (scheduleDate, successCallback) {
             opflowXhr.get(
-                '/api/surgery/cases',
+                '/api/surgery/searchCases',
                 {
-                    scheduleDate: scheduleDate
+                    surgeonUserId: OpFlow.AuthorizedUser.UserID,
+                    begDate: scheduleDate,
+                    endDate: scheduleDate,
+                    successCallback: successCallback
                 },
                 successCallback
             );

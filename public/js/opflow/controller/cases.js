@@ -1,0 +1,334 @@
+/**
+ * /schedule.html page.
+ */
+define(['jquery',
+    'handlebars',
+    'lodash',
+    'select2',
+    'opflow/controller/debrief',
+    'opflow/model/schedule',
+    'opflow/model/room',
+    'opflow/model/patient',
+    'opflow/model/surgery',
+    'opflow/model/specialty',
+    'moment',
+    'datepicker',
+    'text!opflow/view/cases/search-criteria-template.html',
+    'text!opflow/view/cases/team-assignment-template.html',
+    'text!opflow/view/cases/surgery-list.html'],
+    function ($, hbr, lodash, select2, debriefController, schedule, room, patient, surgery, specialty,
+        moment, datepicker, searchCriteriaTemplate, teamAssignmentTemplate, surgeryTemplate) {
+
+        //will be used to trace the date along
+        var showDate = new Date();
+        var users = null;
+
+        /**
+         * Initialize the page.
+         * @return void
+         */
+        var init = function () {
+            $('.search-criteria').on('click', '#roomChecked', function (event) {
+                if (this.checked) {
+                    $('#scheduleRoom').show();
+                    executeScheduleSearch();
+                }
+            });
+
+            $('.search-criteria').on('click', '#userChecked', function (event) {
+                if (this.checked) {
+                    $('#scheduleRoom').hide();
+                    executeScheduleSearch();
+                }
+            });
+
+            $('.search-criteria').on('change', '#search-specialty', function () {
+                executeSurgeonSearch();
+            });
+
+            $('.search-criteria').on('change', '#scheduleRoom', function () {
+                executeScheduleSearch();
+            });
+
+            $('.search-criteria').on('click', '#searchCaseButton', function () {
+                executeCaseSearch();
+            });
+
+            $('.search-criteria').on('click', '#clearSearchButton', function () {
+                clearCaseSearch();
+            });
+
+            $('#activeTable').on('click', '.debrief-button', function (e) {
+                loadDebriefDialog($(this));
+            });
+
+            $('#activeTable').on('click', '.surgery-event', function(e) {
+                openSurgery($(this));
+            });
+
+            $('.search-criteria').on('click', '.date-button', function (e) {
+                selectDate($(this));
+            });
+
+            $('.search-criteria').on('click', '#backWeek', function () {
+
+                showDate = showDate.subtractWeek();
+                loadDates();
+
+                executeScheduleSearch();
+            });
+
+            $('.search-criteria').on('click', '#nextWeek', function () {
+                showDate = showDate.addWeek();
+                loadDates();
+
+                executeScheduleSearch();
+            });
+
+            $('#assignmentTable').on('click', '#addNewRow', function() {
+                addTeamAssignmentRow();
+            });
+
+            $('#assignmentTable').on('change', '.add-team-role', function () {
+                selectTeamUsers($(this));
+            });
+
+            initPage();
+        };
+
+        var initPage = function() {
+
+
+            schedule.getHeader(function (data) {
+
+                //PopulateDataTable();
+                // Asynchronously load and compile the content-app-header template for this page.
+                var criteriaTemplate = hbr.compile(searchCriteriaTemplate);
+
+                users = data.Users;
+
+                // Insert the compiled app-header-template into the DOM.
+                $('.search-criteria').html(criteriaTemplate(data));
+
+                //Using showDate, we check the day of the week, and populate the calendar on initilization
+                loadDates();
+                executeScheduleSearch();
+
+                $('.datepicker').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
+
+                addTeamAssignmentRow();
+
+                $('#scheduleRoom').hide();
+            });
+        };
+
+        var addTeamAssignmentRow = function() {
+            var assignmentTemplate = hbr.compile(teamAssignmentTemplate);
+
+            var context = {
+                Roles: window.APP_ROLES_NAMES,
+                Users: _.filter(users, { 'RoleID': window.APP_ROLES_NAMES[0].RoleID })
+            };
+            $('#assignmentTable tbody').after(assignmentTemplate(context));
+        };
+
+        var selectTeamUsers = function (teamRole) {
+            var roleId = teamRole.val();
+            var userRow = teamRole.closest('tr.team-assignment-user');
+
+            var roleUsers = _.filter(users, { 'RoleID': parseInt(roleId) });
+
+            var userSelect = userRow.find('.add-team-user');
+            userSelect.empty();
+            $.each(roleUsers, function(i, roleUser) {
+                userSelect.append('<option value=' + roleUser.UserID + '>' + roleUser.LastName + ', ' + roleUser.FirstName + '</option>');
+            });
+        };
+
+        var openSurgery = function(surgeryRow) {
+            var surgeryId = surgeryRow.data('surgery-id');
+
+            window.location = '/dashboard.html?surgeryId=' + surgeryId;
+        }
+
+        var loadDebriefDialog = function (button) {
+            var surgeryId = button.data('surgery-id');
+            surgery.get(surgeryId, function (data) {
+                surgery.map(data);
+
+                debriefController.loadSurgeryDebriefData(surgery);
+                $('#surgery-debrief-modal').modal('show');
+            });
+        };
+
+        var selectDate = function (button) {
+            $('.date-button').css('background', 'white');
+            $(button).css('background', 'yellow');
+
+            var date = button.data('date');
+            showDate = showDate.findDay(showDate.getDay() * -1 + date);
+
+            executeScheduleSearch();
+        };
+
+
+        //Grab the day and add days for next button
+        Date.prototype.addDays = function(daysToAdd) {
+            var dat = new Date(this.valueOf());
+            dat.setDate(dat.getDate() + daysToAdd);
+            var dateNumber = dat.getDate();
+            return dateNumber;
+        };
+
+        Date.prototype.addWeek = function() {
+            var dat = new Date(this.valueOf());
+            dat.setDate(dat.getDate() + 7);
+            return dat;
+        };
+
+        Date.prototype.subtractWeek = function() {
+            var dat = new Date(this.valueOf());
+            dat.setDate(dat.getDate() - 7);
+            return dat;
+        };
+
+        Date.prototype.findDay = function(daysToAdd) {
+            var dat = new Date(this.valueOf());
+            dat.setDate(dat.getDate() + daysToAdd);
+            return dat;
+        };
+
+        var loadDates = function() {
+            //Grab months and year automatically to apply to page, need to list them out in an array or they won't appear in words
+            var months = [
+                "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                "November", "December"
+            ];
+            $('#month').html(months[showDate.getMonth()]);
+            $('#year').html(showDate.getFullYear());
+
+            //set all elements in table to not bold, just in case they were set to bold already
+            $('.date-button').css('font-weight', '');
+
+            var dayOfWeek = showDate.getDay();
+
+            $('.date-button[data-date=' + dayOfWeek + ']')
+                .css('font-weight', 'Bold')
+                .css('background', 'yellow');
+
+            $('#sundayDay').html(showDate.addDays(0 - dayOfWeek));
+            $('#mondayDay').html(showDate.addDays(1 - dayOfWeek));
+            $('#tuesdayDay').html(showDate.addDays(2 - dayOfWeek));
+            $('#wednesdayDay').html(showDate.addDays(3 - dayOfWeek));
+            $('#thursdayDay').html(showDate.addDays(4 - dayOfWeek));
+            $('#fridayDay').html(showDate.addDays(5 - dayOfWeek));
+            $('#saturdayDay').html(showDate.addDays(6 - dayOfWeek));
+        };
+
+        var executeSurgeonSearch = function () {
+            $("#search-surgeon").prop("disabled", false);
+            var specialtyId = $('#search-specialty').val();
+
+            specialty.getSurgeonBySpecialty(specialtyId, function (data) {
+                var searchSurgeon = $('#search-surgeon');
+                searchSurgeon.empty();
+                searchSurgeon.append($('<option value=""></option'));
+                $.each(data, function (i, item) {
+                    searchSurgeon.append($('<option>', {
+                        value: item.UserID,
+                        text: item.LastName
+                    }));
+                });
+            });
+        };
+
+        var clearCaseSearch = function() {
+            $('#search-specialty').val('');
+            $('#search-room').val('');
+            $('#search-surgeon').val('');
+            $('#search-patient').val('');
+            $('#search-start').val('');
+            $('#search-end').val('');
+
+
+            $('#search-surgeon').empty();
+            $('#search-surgeon').append('<option value="">Select Specialty First</option');
+        };
+
+        var executeCaseSearch = function () {
+            var specialtyId = $('#search-specialty').val();
+            var roomId = $('#search-room').val();
+            var surgeonId = $('#search-surgeon').val();
+            var patientName = $('#search-patient').val();
+
+            var startDate = $('#search-start').val();
+            var endDate = $('#search-end').val();
+
+            surgery.searchCases(
+                null,
+                surgeonId,
+                roomId,
+                startDate,
+                endDate,
+                function (data) {
+                    populateSchedule(data);
+                }
+            );
+        };
+
+        var executeScheduleSearch = function () {
+            var roomId = $('#scheduleRoom').val();
+
+            //Have to format into datetime for db: YYYY-MM-DDT00:00:00
+            var dateParm = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
+
+            //alert(dateParm);
+            if ($('#' + 'roomChecked').is(":checked")) {
+                surgery.roomSchedule(
+                    roomId,
+                    dateParm,
+                    function (data) {
+                        populateSchedule(data);
+                    }
+                );
+            }
+            else {
+                surgery.getCases(
+                    dateParm,
+                    function (data) {
+                        populateSchedule(data);
+                    }
+                );
+            }
+        }
+
+        var populateSchedule = function (scheduleData) {
+            $("#activeTable td").remove();
+            $("#openTable td").remove();
+
+            var patients = new Array();
+            $.each(scheduleData, function(i, schedule) {
+                patients.push(schedule.PatientID);
+            });
+
+            //run through and check if active, and write that out, or inactive, and write that out
+            patient.getList(JSON.stringify(patients), function (data) {
+
+                $.each(scheduleData, function (i, schedule) {
+                    schedule.openCase = schedule.SurgeryStatus == 'O';
+                    schedule.Patient = _.find(data, { 'PatientID': schedule.PatientID });
+                });
+
+                var compiledHeader = hbr.compile(surgeryTemplate);
+                $('#activeTable').html(compiledHeader(scheduleData));
+            });
+        }
+
+        // Initialize the page.
+        init();
+
+        // Public API
+        return {};
+    });

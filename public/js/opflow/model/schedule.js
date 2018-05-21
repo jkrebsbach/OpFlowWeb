@@ -42,6 +42,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Returns entities needed for various header entities.
+         * @return array
+         */
+        getHeader: function (successCallback) {
+
+            opflowXhr.get(
+                '/api/Surgery/searchScreen',
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Returns an array of schedule objects.
          * @return array
          */
