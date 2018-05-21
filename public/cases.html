@@ -207,22 +207,31 @@
 
                                         <table class="table table-striped">
                                             <thead>
-                                            <tr>
-                                                <th class="sort-alpha" style="width: 150px;">Patient Name</th>
-                                                <th style="width: 30px;">Scheduled</th>
-                                                <th>Started</th>
-                                                <th>Completion</th>
-                                                <th style="width: 30px;">Room Descr</th>
-                                                <th style="width: 30px;">Age</th>
-                                                <th style="width: 30px;">Gender</th>
-                                                <th style="">Status</th>
-                                                <th style="width: 160px;">Flow Step</th>
-                                                <th style="width: 100px;">CPT</th>
-                                                <th item-width="350px;">Procedure</th>
-                                                <th>Team</th>
-                                                <th>Select</th>
-                                                <th></th>
-                                            </tr>
+                                                <tr>
+                                                    <th class="sort-alpha" style="width: 150px;">Patient Name</th>
+                                                    <th style="width: 30px;">Scheduled</th>
+                                                    <th>Actual Start</th>
+                                                    <th>Estimated Completion</th>
+                                                    <th>Actual Completion</th>
+                                                    <th style="width: 30px;">Room Descr</th>
+                                                    <th style="width: 30px;">Age</th>
+                                                    <th style="width: 30px;">Gender</th>
+                                                    <th style="">Status</th>
+                                                    <th style="width: 160px;">Flow Step</th>
+                                                    <th style="width: 100px;">CPT</th>
+                                                    <th item-width="350px;">Procedure</th>
+                                                    <th>Team</th>
+                                                    <th>
+                                                        Select<br/>
+                                                        <label class="switch switch-sm">
+                                                            <input class="surgery-select-all" type="checkbox">
+                                                            <span></span>
+                                                        </label>
+                                                    </th>
+                                                    <th>
+                                                        <button class="btn btn-primary update-assignment-button">Update Team Assignments</button>
+                                                    </th>
+                                                </tr>
                                             </thead>
                                             <tbody id="activeTable"></tbody>
                                         </table>
@@ -230,9 +239,6 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <button class="btn btn-default update-assignment-button">Update Team Assignments</button>
                     </div>
                     <!-- END DATATABLE 1-->
 

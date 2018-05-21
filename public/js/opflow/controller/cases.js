@@ -66,6 +66,10 @@ define(['jquery',
                 openSurgery($(this));
             });
 
+            $('.surgery-select-all').on('click', function () {
+                toggleSelectAll($(this));
+            });
+
             $('.search-criteria').on('click', '.date-button', function (e) {
                 selectDate($(this));
             });
@@ -141,6 +145,12 @@ define(['jquery',
             var surgeryId = surgeryRow.closest('tr').data('surgery-id');
 
             window.location = '/dashboard.html?surgeryId=' + surgeryId;
+        }
+
+        var toggleSelectAll = function(selectAllToggle) {
+            var selected = selectAllToggle.is(':checked');
+
+            $('.surgery-select').prop('checked', selected);
         }
 
         var loadDebriefDialog = function (button) {

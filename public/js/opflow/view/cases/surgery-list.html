@@ -4,13 +4,16 @@
         {{Patient.LastName}}, {{Patient.FirstName}}
     </td>
     <td class="surgery-link" style="cursor: pointer;">
-        {{ScheduleTime}}
+        {{formatDate ScheduleTime 'M/d/YYYY HH:mm'}}
     </td>
     <td class="surgery-link" style="cursor: pointer;">
-        {{ActualStartTime}}
+        {{formatDate ActualStartTime 'M/d/YYYY HH:mm'}}
     </td>
     <td class="surgery-link" style="cursor: pointer;">
-        {{CompletionTime}}
+        {{formatDate EstimatedCompletionTime 'M/d/YYYY HH:mm'}}
+    </td>
+    <td class="surgery-link" style="cursor: pointer;">
+        {{formatDate ActualCompletionTime 'M/d/YYYY HH:mm'}}
     </td>
     <td class="surgery-link" style="cursor: pointer;">
         {{RoomDescription}}
@@ -46,8 +49,8 @@
         </label>
     </td>
     <td>
-        <a href="/surgery.html?surgeryId={{SurgeryID}}" class='btn btn-primary edit-button' role='button' data-surgery-id='" + surgeryId + "'>EDIT SURGERY</a>
-        <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-success dashboard-button' role='button' data-surgery-id='" + surgeryId + "'>DASHBOARD</a>
+        <a href="/surgery.html?surgeryId={{SurgeryID}}" class='btn btn-success edit-button' role='button' data-surgery-id='" + surgeryId + "'>EDIT SURGERY</a>
+        <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-primary dashboard-button' role='button' data-surgery-id='" + surgeryId + "'>DASHBOARD</a>
         <button class='btn btn-warning debrief-button' role='button' data-surgery-id='{{SurgeryID}}'>DEBRIEF</button>
     </td>
 </tr>
