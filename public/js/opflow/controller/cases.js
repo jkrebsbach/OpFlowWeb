@@ -6,6 +6,7 @@ define(['jquery',
     'lodash',
     'select2',
     'opflow/controller/debrief',
+    'opflow/controller/team-assignment-partial',
     'opflow/model/schedule',
     'opflow/model/room',
     'opflow/model/patient',
@@ -14,15 +15,14 @@ define(['jquery',
     'moment',
     'datepicker',
     'text!opflow/view/cases/search-criteria-template.html',
-    'text!opflow/view/cases/team-assignment-template.html',
     'text!opflow/view/cases/surgery-list.html'],
-    function ($, hbr, lodash, select2, debriefController, schedule, room, patient, surgery, specialty,
-        moment, datepicker, searchCriteriaTemplate, teamAssignmentTemplate, surgeryTemplate) {
+    function ($, hbr, lodash, select2, debriefController, teamAssignmentController,
+        schedule, room, patient, surgery, specialty,
+        moment, datepicker, searchCriteriaTemplate, surgeryTemplate) {
 
         //will be used to trace the date along
         var showDate = new Date();
-        var users = null;
-
+        
         /**
          * Initialize the page.
          * @return void
@@ -62,7 +62,7 @@ define(['jquery',
                 loadDebriefDialog($(this));
             });
 
-            $('#activeTable').on('click', '.surgery-event', function(e) {
+            $('#activeTable').on('click', '.surgery-link', function(e) {
                 openSurgery($(this));
             });
 
@@ -85,12 +85,8 @@ define(['jquery',
                 executeScheduleSearch();
             });
 
-            $('#assignmentTable').on('click', '#addNewRow', function() {
-                addTeamAssignmentRow();
-            });
-
-            $('#assignmentTable').on('change', '.add-team-role', function () {
-                selectTeamUsers($(this));
+            $('.update-assignment-button').on('click', function () {
+                showTeamAssignmentDialog();
             });
 
             initPage();
@@ -105,7 +101,7 @@ define(['jquery',
                 // Asynchronously load and compile the content-app-header template for this page.
                 var criteriaTemplate = hbr.compile(searchCriteriaTemplate);
 
-                users = data.Users;
+                teamAssignmentController.loadUsers(data.Users);
 
                 // Insert the compiled app-header-template into the DOM.
                 $('.search-criteria').html(criteriaTemplate(data));
@@ -118,37 +114,31 @@ define(['jquery',
                     format: 'MM/DD/YYYY'
                 });
 
-                addTeamAssignmentRow();
-
                 $('#scheduleRoom').hide();
             });
         };
 
-        var addTeamAssignmentRow = function() {
-            var assignmentTemplate = hbr.compile(teamAssignmentTemplate);
 
-            var context = {
-                Roles: window.APP_ROLES_NAMES,
-                Users: _.filter(users, { 'RoleID': window.APP_ROLES_NAMES[0].RoleID })
-            };
-            $('#assignmentTable tbody').after(assignmentTemplate(context));
-        };
-
-        var selectTeamUsers = function (teamRole) {
-            var roleId = teamRole.val();
-            var userRow = teamRole.closest('tr.team-assignment-user');
-
-            var roleUsers = _.filter(users, { 'RoleID': parseInt(roleId) });
-
-            var userSelect = userRow.find('.add-team-user');
-            userSelect.empty();
-            $.each(roleUsers, function(i, roleUser) {
-                userSelect.append('<option value=' + roleUser.UserID + '>' + roleUser.LastName + ', ' + roleUser.FirstName + '</option>');
+        
+        var showTeamAssignmentDialog = function() {
+            var selectedSurgeries = new Array();
+            $.each($('.surgery-event'), function(i, surgeryEvent) {
+                var selected = $(surgeryEvent).find('.surgery-select').is(':checked');
+                if (selected) {
+                    selectedSurgeries.push($(surgeryEvent).data('surgery-id'));
+                }
             });
-        };
+
+            if (selectedSurgeries.length === 0) {
+                alert('No surgeries selected');
+                return;
+            }
+
+            teamAssignmentController.loadSurgeries(selectedSurgeries);
+        }
 
         var openSurgery = function(surgeryRow) {
-            var surgeryId = surgeryRow.data('surgery-id');
+            var surgeryId = surgeryRow.closest('tr').data('surgery-id');
 
             window.location = '/dashboard.html?surgeryId=' + surgeryId;
         }

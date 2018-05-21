@@ -14,6 +14,7 @@ define([
     'opflow/controller/debrief',
     'opflow/controller/surgery-procedure',
     'opflow/controller/surgery-surgeon',
+    'opflow/controller/team-assignment-partial',
     'opflow/model/bundles',
     'opflow/model/cards',
     'opflow/model/dashboard',
@@ -42,6 +43,7 @@ define([
     debriefController,
     surgeryProcedureController,
     surgerySurgeonController,
+    teamAssignmentController,
     bundles,
     cards,
     dashboard,
@@ -310,6 +312,7 @@ define([
                 debriefController.loadDebriefSurgery(surgery);
                 surgeryProcedureController.loadProcedureEditSurgery(surgery);
                 surgerySurgeonController.loadSurgeonEditSurgery(surgery);
+                teamAssignmentController.loadSurgery(surgeryId);
 
                 flowPartial.setFlowId(surgery.FlowID);
                 flowPartial.setSurgeryId(surgery.SurgeryID);

@@ -1,42 +1,42 @@
 {{#each this}}
-<tr class="surgery-event" style="cursor: pointer;" data-surgery-id="{{SurgeryID}}">
-    <td>
+<tr class="surgery-event" data-surgery-id="{{SurgeryID}}">
+    <td class="surgery-link" style="cursor: pointer;">
         {{Patient.LastName}}, {{Patient.FirstName}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{ScheduleTime}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{ActualStartTime}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{CompletionTime}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{RoomDescription}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{Patient.PatientAge}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{Patient.Gender}}
     </td>
     {{#if openCase}}
     {{else}}
     {{/if}}
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{SurgeryStatus}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{FlowStepDescription}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{BundleDescription}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{ProcedureDescription}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{SurgeryTeam}}
     </td>
     <td>
