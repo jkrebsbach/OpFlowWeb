@@ -1,42 +1,45 @@
 {{#each this}}
-<tr class="surgery-event" style="cursor: pointer;" data-surgery-id="{{SurgeryID}}">
-    <td>
+<tr class="surgery-event" data-surgery-id="{{SurgeryID}}">
+    <td class="surgery-link" style="cursor: pointer;">
         {{Patient.LastName}}, {{Patient.FirstName}}
     </td>
-    <td>
-        {{ScheduleTime}}
+    <td class="surgery-link" style="cursor: pointer;">
+        {{formatDate ScheduleTime 'M/d/YYYY HH:mm'}}
     </td>
-    <td>
-        {{ActualStartTime}}
+    <td class="surgery-link" style="cursor: pointer;">
+        {{formatDate ActualStartTime 'M/d/YYYY HH:mm'}}
     </td>
-    <td>
-        {{CompletionTime}}
+    <td class="surgery-link" style="cursor: pointer;">
+        {{formatDate EstimatedCompletionTime 'M/d/YYYY HH:mm'}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
+        {{formatDate ActualCompletionTime 'M/d/YYYY HH:mm'}}
+    </td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{RoomDescription}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{Patient.PatientAge}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{Patient.Gender}}
     </td>
     {{#if openCase}}
     {{else}}
     {{/if}}
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{SurgeryStatus}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{FlowStepDescription}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{BundleDescription}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{ProcedureDescription}}
     </td>
-    <td>
+    <td class="surgery-link" style="cursor: pointer;">
         {{SurgeryTeam}}
     </td>
     <td>
@@ -46,8 +49,8 @@
         </label>
     </td>
     <td>
-        <a href="/surgery.html?surgeryId={{SurgeryID}}" class='btn btn-primary edit-button' role='button' data-surgery-id='" + surgeryId + "'>EDIT SURGERY</a>
-        <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-success dashboard-button' role='button' data-surgery-id='" + surgeryId + "'>DASHBOARD</a>
+        <a href="/surgery.html?surgeryId={{SurgeryID}}" class='btn btn-success edit-button' role='button' data-surgery-id='" + surgeryId + "'>EDIT SURGERY</a>
+        <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-primary dashboard-button' role='button' data-surgery-id='" + surgeryId + "'>DASHBOARD</a>
         <button class='btn btn-warning debrief-button' role='button' data-surgery-id='{{SurgeryID}}'>DEBRIEF</button>
     </td>
 </tr>

@@ -210,8 +210,9 @@
                                                 <tr>
                                                     <th class="sort-alpha" style="width: 150px;">Patient Name</th>
                                                     <th style="width: 30px;">Scheduled</th>
-                                                    <th>Started</th>
-                                                    <th>Completion</th>
+                                                    <th>Actual Start</th>
+                                                    <th>Estimated Completion</th>
+                                                    <th>Actual Completion</th>
                                                     <th style="width: 30px;">Room Descr</th>
                                                     <th style="width: 30px;">Age</th>
                                                     <th style="width: 30px;">Gender</th>
@@ -220,8 +221,16 @@
                                                     <th style="width: 100px;">CPT</th>
                                                     <th item-width="350px;">Procedure</th>
                                                     <th>Team</th>
-                                                    <th>Select</th>
-                                                    <th></th>
+                                                    <th>
+                                                        Select<br/>
+                                                        <label class="switch switch-sm">
+                                                            <input class="surgery-select-all" type="checkbox">
+                                                            <span></span>
+                                                        </label>
+                                                    </th>
+                                                    <th>
+                                                        <button class="btn btn-primary update-assignment-button">Update Team Assignments</button>
+                                                    </th>
                                                 </tr>
                                             </thead>
                                             <tbody id="activeTable"></tbody>
@@ -250,36 +259,6 @@
 
 
 
-                    <div class="col col-6 col-lg-6">
-                        <div class="app-header-table-container">
-                            <table class="app-header-table team-assignments-table" id="assignmentTable">
-                                <thead>
-                                    <tr>
-                                        <th>Role</th>
-                                        <th>Name</th>
-                                        <th>Assign To Case</th>
-                                        <th>Remove From Case</th>
-                                        <th class="pull-right icon-plus clickable" id="addNewRow"></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="col col-1 col-lg-1">
-                        <table class="action-buttons-table">
-                            <tr>
-                                <td>
-                                    <button id="updateTeam" class="btn btn-success" type="button">
-                                        Update Team Assignments
-                                    </button>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
 
 
                 </div>
@@ -293,11 +272,16 @@
         </footer>
     </div>
 
-    <div id="debrief-modal-container">
+<div id="debrief-modal-container">
 
-    </div>
+</div>
+    
+    
+<div id="team-assignment-modal-container">
+    
+</div>
 
-    <!-- =============== APP SCRIPTS ===============-->
+<!-- =============== APP SCRIPTS ===============-->
     <script src="js/app.js"></script>
 </body>
 

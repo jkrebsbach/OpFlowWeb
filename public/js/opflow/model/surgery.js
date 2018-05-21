@@ -376,6 +376,23 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Update team assignments in bulk
+         * @param surgeryList
+         * @param userEdits
+         * @param successCallback
+         */
+        updateTeamAssignments: function (surgeryList, userEdits, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/updateTeams',
+                {
+                    Surgeries: surgeryList,
+                    Edits: userEdits
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Add new procedure to a specific surgery
          * @param surgeryId
          * @param cptCode
@@ -476,27 +493,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 },
                 successCallback
             );
-        },
-
-        /**
-         * Update Role assignments for specific Surgery
-         * @param surgeryId
-         * @param userId
-         * @param successCallback
-         */
-        updateTeamAssignments: function (surgeryId, userId, active, successCallback) 
-            {
-                opflowXhr.post(
-                    '/api/User/Assign?' + $.param(
-                        {
-                            surgeryId: surgeryId,
-                            UserID: userId,
-                            active: active
-                        }),
-                    {},
-                    successCallback
-                );
-            }
+        }
 
 
         

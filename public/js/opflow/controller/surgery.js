@@ -17,6 +17,7 @@ define([
     'opflow/controller/debrief',
     'opflow/controller/surgery-procedure',
     'opflow/controller/surgery-surgeon',
+    'opflow/controller/team-assignment-partial',
     'opflow/model/cards',
     'opflow/model/rooms',
     'opflow/model/flows',
@@ -48,6 +49,7 @@ define([
     debriefController,
     surgeryProcedureController,
     surgerySurgeonController,
+    teamAssignmentController,
     cards,
     rooms,
     flows,
@@ -288,6 +290,7 @@ define([
             debriefController.loadSurgeryDebriefData(surgery);
             surgeryProcedureController.loadProcedureEditSurgery(surgery);
             surgerySurgeonController.loadSurgeonEditSurgery(surgery);
+            teamAssignmentController.loadSurgery(surgeryId);
             
             // Update the Edit Room Setup button link
             var $editRoomSetupBtn = $('#edit-room-setup-btn');

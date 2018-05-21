@@ -94,7 +94,10 @@ requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, 
         });
 
         hbr.registerHelper('formatDate',
-            function(datetime, format) {
+            function (datetime, format) {
+                if (datetime == null)
+                    return '';
+
                 var currentDate = moment(datetime);
 
                 return currentDate.format(format);
