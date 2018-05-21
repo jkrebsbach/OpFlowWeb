@@ -62,6 +62,10 @@ define(['jquery',
                 loadDebriefDialog($(this));
             });
 
+            $('#activeTable').on('click', '.surgery-event', function(e) {
+                openSurgery($(this));
+            });
+
             $('.search-criteria').on('click', '.date-button', function (e) {
                 selectDate($(this));
             });
@@ -142,6 +146,12 @@ define(['jquery',
                 userSelect.append('<option value=' + roleUser.UserID + '>' + roleUser.LastName + ', ' + roleUser.FirstName + '</option>');
             });
         };
+
+        var openSurgery = function(surgeryRow) {
+            var surgeryId = surgeryRow.data('surgery-id');
+
+            window.location = '/dashboard.html?surgeryId=' + surgeryId;
+        }
 
         var loadDebriefDialog = function (button) {
             var surgeryId = button.data('surgery-id');

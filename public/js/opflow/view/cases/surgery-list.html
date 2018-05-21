@@ -1,54 +1,40 @@
 {{#each this}}
-<tr class='gradeX' style='background-color:lightgray;'>
+<tr class="surgery-event" style="cursor: pointer;" data-surgery-id="{{SurgeryID}}">
     <td>
-        <a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId={{SurgeryID}}'>
-            {{Patient.LastName}}, {{Patient.FirstName}}
-        </a>
+        {{Patient.LastName}}, {{Patient.FirstName}}
     </td>
     <td>
-        <a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/surgery.html?surgeryId={{SurgeryID}}'>
-            {{ScheduleTime}}
-        </a>
+        {{ScheduleTime}}
     </td>
     <td>
-        <a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/dashboard.html?surgeryId={{SurgeryID}}'>
-            {{RoomDescription}}
-        </a>
+        {{ActualStartTime}}
     </td>
     <td>
-        <a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/dashboard.html?surgeryId={{SurgeryID}}'>
-            {{Patient.PatientAge}}
-        </a>
+        {{CompletionTime}}
     </td>
     <td>
-        <a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/dashboard.html?surgeryId={{SurgeryID}}'>
-            {{Patient.Gender}}
-        </a>
+        {{RoomDescription}}
+    </td>
+    <td>
+        {{Patient.PatientAge}}
+    </td>
+    <td>
+        {{Patient.Gender}}
     </td>
     {{#if openCase}}
-    <td>
-        <a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/dashboard.html?surgeryId={{SurgeryID}}'>
-            <i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>
-            <i class='fa fa-exclamation' style='font-size:20px;color:red'></i>
-            <i class='fa fa-check-square-o' style='font-size:20px;color:green'></i>
-        </a>
-    </td>
     {{else}}
-    <td>
-        <a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/dashboard.html?surgeryId={{SurgeryID}}'>
-            {{FlowDescription}}
-        </a>
-    </td>
     {{/if}}
     <td>
-        <a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/dashboard.html?surgeryId={{SurgeryID}}'>
-            {{BundleDescription}}
-        </a>
+        {{SurgeryStatus}}
     </td>
     <td>
-        <a style='display: block; height: 100%; width: 100%; color: #000000; text-decoration: none;' href='/dashboard.html?surgeryId={{SurgeryID}}'>
-            {{ProcedureDescription}}
-        </a>
+        {{FlowStepDescription}}
+    </td>
+    <td>
+        {{BundleDescription}}
+    </td>
+    <td>
+        {{ProcedureDescription}}
     </td>
     <td>
         {{SurgeryTeam}}
