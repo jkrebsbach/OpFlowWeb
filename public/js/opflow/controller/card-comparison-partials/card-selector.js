@@ -4,15 +4,24 @@
 define([
     'jquery',
     'handlebars',
-    'text!opflow/view/card-comparison/card-selector.html'
+    'text!opflow/view/card-comparison/card-selector.html',
+    'opflow/model/specialty',
+    'opflow/model/users',
+    'opflow/model/cards'
 ], function(
     $,
     hbr,
-    cardSelectorTemplate
+    cardSelectorTemplate,
+    specialty,
+    users,
+    cards
     ) {
 
-    // Common members for all card selectors
+    /**
+     * Common members for all card selectors
+     */
 
+    // Compiled handlebars template
     var compiledTemplate = hbr.compile(cardSelectorTemplate);
 
     // Public API
@@ -30,11 +39,83 @@ define([
 
             var cardNumber = theCardNumber;
 
+            /**
+             * Initialize the card selector instance.
+             * @private
+             */
+            var _init = function() {
+                // Load the surgeons having the default specialty on page load.
+                _refreshSurgeonsDropdown($container.find('.selector-specialty').first().val());
+
+                // Event handler for specialty dropdown
+                $container.on('change', '.selector-specialty', function(e) {
+                    e.preventDefault();
+                    _refreshSurgeonsDropdown($(this).val());
+                });
+
+                // Event handler for surgeon dropdown
+                $container.on('change', '.selector-surgeon', function(e) {
+                    e.preventDefault();
+                    _refreshCardsDropdown($(this).val());
+                });
+            };
+
+            /**
+             * Refresh the Surgeons dropdown for the specialty
+             * @param specialtyId
+             * @private
+             */
+            var _refreshSurgeonsDropdown = function(specialtyId) {
+
+                var $surgeonSelector = $container.find('.selector-surgeon');
+
+                // Empty the current list
+                $surgeonSelector.children().each(function() {
+                    $(this).remove();
+                });
+
+                // Load surgeons for the selected specialty from the API
+                users.searchUsersByOption(null, null, specialtyId, function(surgeons) {
+                    $.each(surgeons, function() {
+                        var $option = $('<option value="' + this.UserID + '">' + this.LastName + ', ' + this.FirstName + '</option>');
+                        $surgeonSelector.append($option);
+                    });
+                    _refreshCardsDropdown($surgeonSelector.val());
+                });
+            };
+
+            /**
+             * Refresh the Cards dropdown for the provided user.
+             * @param userId
+             * @private
+             */
+            var _refreshCardsDropdown = function(userId) {
+
+                var $cardsSelector = $container.find('.selector-card');
+
+                // Empty the current list
+                $cardsSelector.children().each(function() {
+                    $(this).remove();
+                });
+
+                // Load cards for the specified user from the API
+                cards.search(userId, null, function(cardsForSurgeon) {
+                    $.each(cardsForSurgeon, function() {
+                        var $option = $('<option value="' + this.CardID + '">' + this.CardDescription + '</option>');
+                        $cardsSelector.append($option);
+                    });
+                });
+            };
+
             // Public API for an instance of a card selector
 
             return {
                 renderTemplate: function() {
-                    $container.html(compiledTemplate({ cardNumber: cardNumber}));
+
+                    specialty.get(function(specialties) {
+                        $container.html(compiledTemplate({ cardNumber: cardNumber, specialties: specialties}));
+                        _init();
+                    });
                 }
             }
         }

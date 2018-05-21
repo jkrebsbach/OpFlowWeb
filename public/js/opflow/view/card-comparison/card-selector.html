@@ -9,18 +9,17 @@
                     <div class="form-group">
                         <label class="col-lg-2 control-label">Specialty</label>
                         <div class="col-lg-10">
-                            <select class="form-control m-b" name="account">
-                                <option>Option 1</option>
-                                <option>Option 2</option>
-                                <option>Option 3</option>
-                                <option>Option 4</option>
+                            <select class="form-control m-b selector-specialty">
+                                {{#each specialties}}
+                                    <option value="{{this.SpecialtyID}}">{{this.SpecialtyName}}</option>
+                                {{/each}}
                             </select>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="col-lg-2 control-label">Surgeon</label>
                         <div class="col-lg-10">
-                            <select class="form-control m-b" name="account">
+                            <select class="form-control m-b selector-surgeon">
                                 <option>Option 1</option>
                                 <option>Option 2</option>
                                 <option>Option 3</option>
@@ -31,7 +30,7 @@
                     <div class="form-group">
                         <label class="col-lg-2 control-label">Card</label>
                         <div class="col-lg-10">
-                            <select class="form-control m-b" name="account">
+                            <select class="form-control m-b selector-card">
                                 <option>Option 1</option>
                                 <option>Option 2</option>
                                 <option>Option 3</option>
