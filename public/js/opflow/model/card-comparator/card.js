@@ -81,6 +81,14 @@ define([
                  */
                 getDescription: function() {
                     return cardDescription;
+                },
+
+                /**
+                 * Returns the card id.
+                 * @return {*}
+                 */
+                getId: function() {
+                    return cardId;
                 }
 
             }

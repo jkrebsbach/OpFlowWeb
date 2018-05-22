@@ -1,36 +1,42 @@
-define(['jquery', 'opflow/model/card-comparator/card'], function ($, card) {
+define([
+    'jquery',
+    'handlebars',
+    'opflow/model/card-comparator/card',
+    'text!opflow/view/card-comparison/items.html'
+], function (
+    $,
+    hbr,
+    card,
+    itemsTemplate
+    ) {
 
     // Common members for all card comparators
 
     // Card A
     var a = card.newInstance();
 
+    // Card B
     var b = card.newInstance();
+
+    // Items template
+    var compiledItemsTemplate = hbr.compile(itemsTemplate);
 
     /**
      * Refresh the comparison
      * @private
      */
     var _refresh = function() {
-//        console.log('a');
-//        console.log(a.getDescription());
-//        console.log(a.getItems());
-//        console.log('b');
-//        console.log(b.getDescription());
-//        console.log(b.getItems());
 
-        console.log(_diff());
+        if (a.getId() == null || b.getId() == null) {
+            return;
+        }
+
+        $('#equipment-items-target').html(compiledItemsTemplate({ itemType: 'Equipment', items: _diffByType('EQUIPMENT')}));
+        $('#instrument-items-target').html(compiledItemsTemplate({ itemType: 'Instrument', items: _diffByType('INSTRUMENT')}));
+        $('#supply-items-target').html(compiledItemsTemplate({ itemType: 'Supply', items: _diffByType('SUPPLY')}));
+        $('#medication-items-target').html(compiledItemsTemplate({ itemType: 'Medication', items: _diffByType('MEDICATION')}));
     };
 
-    /**
-     * Return an array showing the difference between card items and counts
-     * @private
-     */
-    var _diff = function() {
-        var equipmentItems = _diffByType('EQUIPMENT');
-
-        return equipmentItems;
-    };
 
     /**
      * Diff items having the specified type
@@ -42,6 +48,10 @@ define(['jquery', 'opflow/model/card-comparator/card'], function ($, card) {
         var cardBItems = b.getItemsByType(itemType);
 
         var diff = [];
+
+        var cardAId = a.getId();
+
+        var cardBId = b.getId();
 
         // Compare Card A with Card B
 
@@ -63,6 +73,8 @@ define(['jquery', 'opflow/model/card-comparator/card'], function ($, card) {
                 var comparisonRow = {
                     itemId: itemId,
                     itemDescription: itemDescription,
+                    aCardId: cardAId,
+                    bCardId: cardBId,
                     aQuantity: aQuantity,
                     bQuantity: bQuantity,
                     existsInA: true,
@@ -95,6 +107,8 @@ define(['jquery', 'opflow/model/card-comparator/card'], function ($, card) {
                 var comparisonRow = {
                     itemId: itemId,
                     itemDescription: itemDescription,
+                    aCardId: cardAId,
+                    bCardId: cardBId,
                     aQuantity: aQuantity,
                     bQuantity: bQuantity,
                     existsInA: false,
@@ -109,7 +123,6 @@ define(['jquery', 'opflow/model/card-comparator/card'], function ($, card) {
         }
 
         return diff;
-
     };
 
     // Public API
