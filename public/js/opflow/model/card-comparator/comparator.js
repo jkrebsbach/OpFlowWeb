@@ -5,7 +5,7 @@ define(['jquery', 'opflow/model/card-comparator/card'], function ($, card) {
     // Card A
     var a = card.newInstance();
 
-    var b = card.newInstance();;
+    var b = card.newInstance();
 
     /**
      * Refresh the comparison
@@ -84,12 +84,14 @@ define(['jquery', 'opflow/model/card-comparator/card'], function ($, card) {
             var bQuantity = cardBItems[bCounter].QtyOpen;
             var existsInA = false;
             for (var aCounter = 0; aCounter < cardAItems.length; aCounter++) {
-                existsInA = true;
-                aQuantity = cardAItems[aCounter].QtyOpen;
-                break;
+                if (cardBItems[bCounter].ItemID == cardAItems[aCounter].ItemID) {
+                    existsInA = true;
+                    aQuantity = cardAItems[aCounter].QtyOpen;
+                    break;
+                }
             }
 
-            if (!existsInA) {
+            if (!existsInA && aQuantity != bQuantity) {
                 var comparisonRow = {
                     itemId: itemId,
                     itemDescription: itemDescription,
@@ -105,7 +107,6 @@ define(['jquery', 'opflow/model/card-comparator/card'], function ($, card) {
                 diff.push(comparisonRow);
             }
         }
-
 
         return diff;
 
