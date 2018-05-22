@@ -43,7 +43,6 @@ define([
                     cardDescription = null;
                     items = [];
 
-
                     cardModel.getDetails(theCardId, function(data) {
                         cardId = theCardId;
                         cardDescription = data.CardDescription;
@@ -90,7 +89,6 @@ define([
                 getId: function() {
                     return cardId;
                 }
-
             }
         }
     };

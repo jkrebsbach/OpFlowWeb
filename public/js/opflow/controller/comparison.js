@@ -5,12 +5,14 @@ define([
     'jquery',
     'handlebars',
     'opflow/controller/card-comparison-partials/card-selector',
-    'opflow/model/card-comparator/comparator'
+    'opflow/model/card-comparator/comparator',
+    'opflow/model/cards'
 ], function(
     $,
     hbr,
     cardSelectorController,
-    cardComparatorModel
+    cardComparatorModel,
+    cards
     ) {
 
 
@@ -40,6 +42,23 @@ define([
                 cardComparatorModel.loadCardB($this.val());
             }
         });
+
+        // Event handler for Update Card Quantity buttons
+        $('#card-items-target').on('click', '.update-item-quantity', function(e) {
+            updateItemQuantity($(this), e);
+        });
+    };
+
+    /**
+     * Respond to "Update card item quantity" button clicks.
+     * @param $button
+     * @param e
+     */
+    var updateItemQuantity = function($button, e) {
+        e.preventDefault();
+
+        // Persist changes through the API, then update the display.
+
     };
 
     init();

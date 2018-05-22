@@ -57,30 +57,36 @@ define([
         for (var aCounter = 0; aCounter < cardAItems.length; aCounter++) {
             var itemId = cardAItems[aCounter].ItemID;
             var itemDescription = cardAItems[aCounter].ItemDescription;
-            var aQuantity = cardAItems[aCounter].QtyOpen;
-            var bQuantity = 0;
+            var aOpenQuantity = cardAItems[aCounter].QtyOpen;
+            var aHoldQuantity = cardAItems[aCounter].QtyHold;
+            var bOpenQuantity = 0;
+            var bHoldQuantity = 0;
             var existsInB = false;
             for (var bCounter = 0; bCounter < cardBItems.length; bCounter++) {
                 if (cardAItems[aCounter].ItemID == cardBItems[bCounter].ItemID) {
                     existsInB = true;
-                    bQuantity = cardBItems[bCounter].QtyOpen;
+                    bOpenQuantity = cardBItems[bCounter].QtyOpen;
+                    bHoldQuantity = cardBItems[bCounter].QtyHold;
                     break;
                 }
             }
 
-            if (aQuantity != bQuantity) {
+            if (aOpenQuantity != bOpenQuantity || aHoldQuantity != bHoldQuantity) {
                 var comparisonRow = {
                     itemId: itemId,
                     itemDescription: itemDescription,
                     aCardId: cardAId,
                     bCardId: cardBId,
-                    aQuantity: aQuantity,
-                    bQuantity: bQuantity,
+                    aOpenQuantity: aOpenQuantity,
+                    bOpenQuantity: bOpenQuantity,
+                    aHoldQuantity: aHoldQuantity,
+                    bHoldQuantity: bHoldQuantity,
                     existsInA: true,
                     existsInB: existsInB,
                     showArrowSideA: (!existsInB),
                     showArrowSideB: false,
-                    showMatchQty: (existsInB && aQuantity != bQuantity)
+                    showMatchOpenQty: (existsInB && aOpenQuantity != bOpenQuantity),
+                    showMatchHoldQty: (existsInB && aHoldQuantity != bHoldQuantity)
                 };
                 diff.push(comparisonRow);
             }
@@ -91,30 +97,36 @@ define([
         for (var bCounter = 0; bCounter < cardBItems.length; bCounter++) {
             var itemId = cardBItems[bCounter].ItemID;
             var itemDescription = cardBItems[bCounter].ItemDescription;
-            var aQuantity = 0;
-            var bQuantity = cardBItems[bCounter].QtyOpen;
+            var aOpenQuantity = 0;
+            var bOpenQuantity = cardBItems[bCounter].QtyOpen;
+            var aHoldQuantity = 0;
+            var bHoldQuantity = cardBItems[bCounter].QtyHold;
             var existsInA = false;
             for (var aCounter = 0; aCounter < cardAItems.length; aCounter++) {
                 if (cardBItems[bCounter].ItemID == cardAItems[aCounter].ItemID) {
                     existsInA = true;
-                    aQuantity = cardAItems[aCounter].QtyOpen;
+                    aOpenQuantity = cardAItems[aCounter].QtyOpen;
+                    aHoldQuantity = cardAItems[aCounter].QtyHold;
                     break;
                 }
             }
 
-            if (!existsInA && aQuantity != bQuantity) {
+            if (!existsInA && aOpenQuantity != bOpenQuantity && bHoldQuantity != bOpenQuantity) {
                 var comparisonRow = {
                     itemId: itemId,
                     itemDescription: itemDescription,
                     aCardId: cardAId,
                     bCardId: cardBId,
-                    aQuantity: aQuantity,
-                    bQuantity: bQuantity,
+                    aOpenQuantity: aOpenQuantity,
+                    bOpenQuantity: bOpenQuantity,
+                    aHoldQuantity: aHoldQuantity,
+                    bHoldQuantity: bHoldQuantity,
                     existsInA: false,
                     existsInB: true,
                     showArrowSideA: false,
                     showArrowSideB: true,
-                    showMatchQty: false
+                    showMatchOpenQty: false,
+                    showMatchHoldQty: false
                 };
 
                 diff.push(comparisonRow);
