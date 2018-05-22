@@ -37,7 +37,6 @@ define([
         $('#medication-items-target').html(compiledItemsTemplate({ itemType: 'Medication', items: _diffByType('MEDICATION')}));
     };
 
-
     /**
      * Diff items having the specified type
      * @param itemType

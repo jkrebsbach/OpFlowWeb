@@ -6,40 +6,40 @@
         {{!-- Card A --}}
         <td>
             {{#if this.existsInA}}
-                {{this.itemDescription}}
+                <span class="item-description side-a" data-item-id="{{this.itemId}}">{{this.itemDescription}}</span>
             {{/if}}
         </td>
         <td>
             {{#if this.existsInA}}
                 {{#if this.existsInB}}
-                    <a href="#" class="btn btn-sm btn-default update-quantity" data-card-id="{{this.bCardId}}" data-item-id="{{itemId}}" data-quantity="{{this.aQuantity}}">Use This Quantity</a>
+                    <a href="#" class="btn btn-sm btn-default update-quantity" data-card-id="{{this.bCardId}}" data-item-id="{{itemId}}" data-quantity="{{this.aQuantity}}" data-update-side="b">Use This Quantity</a>
                 {{/if}}
-                {{this.aQuantity}}
+                <span class="item-quantity side-a" data-item-id="{{this.itemId}}">{{this.aQuantity}}</span>
             {{/if}}
         </td>
         <td>
             {{#if this.showArrowSideA}}
-                <a href="#" class="btn btn-sm btn-primary update-quantity" data-card-id="{{this.bCardId}}" data-item-id="{{itemtId}}" data-quantity="{{this.aQuantity}}">Copy To Other Card ==&gt;</a>
+                <a href="#" class="btn btn-sm btn-primary update-quantity" data-card-id="{{this.bCardId}}" data-item-id="{{itemtId}}" data-quantity="{{this.aQuantity}}" data-update-side="b">Copy To Other Card ==&gt;</a>
             {{/if}}
         </td>
 
         {{!-- Card B --}}
         <td>
             {{#if this.existsInB}}
-                {{this.itemDescription}}
+                <span class="item-description side-b" data-item-id="{{this.itemId}}">{{this.itemDescription}}</span>
             {{/if}}
         </td>
         <td>
             {{#if this.existsInB}}
                 {{#if this.existsInA}}
-                    <a href="#" class="btn btn-sm btn-default update-quantity" data-card-id="{{this.aCardId}}" data-item-id="{{itemId}}" data-quantity="{{this.bQuantity}}">Use This Quantity</a>
+                    <a href="#" class="btn btn-sm btn-default update-quantity" data-card-id="{{this.aCardId}}" data-item-id="{{itemId}}" data-quantity="{{this.bQuantity}}" data-update-side="a">Use This Quantity</a>
                 {{/if}}
-                {{this.bQuantity}}
+                <span class="item-description side-b" data-item-id="{{this.itemId}}">{{this.bQuantity}}</span>
             {{/if}}
         </td>
         <td>
             {{#if this.showArrowSideB}}
-                <a href="#" class="btn btn-sm btn-primary update-quantity" data-card-id="{{this.aCardId}}" data-item-id="{{itemId}}" data-quantity="{{this.bQuantity}}">&lt;== Copy To Other Card</a>
+                <a href="#" class="btn btn-sm btn-primary update-quantity" data-card-id="{{this.aCardId}}" data-item-id="{{itemId}}" data-quantity="{{this.bQuantity}}" data-update-side="a">&lt;== Copy To Other Card</a>
             {{/if}}
         </td>
     </tr>
