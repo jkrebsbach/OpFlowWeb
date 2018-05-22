@@ -130,6 +130,30 @@ define([
         },
 
         /**
+         * Adds an item to the specified card
+         * @param cardId
+         * @param itemId
+         * @param openQty
+         * @param holdQty
+         * @param successCallback
+         */
+        addCardItem: function(cardId, itemId, openQty, holdQty, successCallback) {
+            opflowXhr.put(
+                '/api/card/cardItem?' + $.param(
+                    {
+                        cardId: cardId,
+                        itemId: itemId
+                    }
+                ),
+                {
+                    OpenQty: openQty,
+                    HoldQty: holdQty
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Pass a list of users assigned to the card to the success callback
          * @param cardId
          * @param typeId
@@ -228,6 +252,42 @@ define([
                     ItemID: itemId,
                     OpenQty: openQuantity,
                     HoldQty: holdQuantity
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Updates the open and hold quantities for the specified card item on the specified card.
+         * @param cardId
+         * @param itemId
+         * @param holdQuantity
+         * @param successCallback
+         */
+        updateHoldQuantity: function(cardId, itemId, holdQuantity, successCallback) {
+            opflowXhr.put(
+                '/api/card/updateQuantity?cardId=' + cardId,
+                {
+                    ItemID: itemId,
+                    HoldQty: holdQuantity
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Updates the open and hold quantities for the specified card item on the specified card.
+         * @param cardId
+         * @param itemId
+         * @param openQuantity
+         * @param successCallback
+         */
+        updateOpenQuantity: function(cardId, itemId, openQuantity, successCallback) {
+            opflowXhr.put(
+                '/api/card/updateQuantity?cardId=' + cardId,
+                {
+                    ItemID: itemId,
+                    OpenQty: openQuantity
                 },
                 successCallback
             );
