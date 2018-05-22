@@ -176,8 +176,8 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
     <!--  -----------------------------------------------------------------------------------------------------------    -->
 
     <div class="row">
-        <div class="col col-6 col-lg-6" id="card-1-selector-target" data-card-side="a"></div>
-        <div class="col col-6 col-lg-6" id="card-2-selector-target" data-card-side="b"></div>
+        <div class="col col-6 col-lg-6 card-selector-target" id="card-1-selector-target" data-card-side="a"></div>
+        <div class="col col-6 col-lg-6 card-selector-target" id="card-2-selector-target" data-card-side="b"></div>
     </div>
 
 </div>
@@ -204,47 +204,10 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
         <div class="panel panel-default">
             <div class="panel-body">
-                <table class="table table-hover">
-                    <thead>
-                    <tr>
-                        <th colspan="2">Card: Bypass</th>
-                        <th colspan="3">Card: Bypass</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <th>Description</th>
-                        <th>Qty</th>
-                        <th class="bg-primary-light">Description</th>
-                        <th class="bg-primary-light">Qty</th>
-                        <th class="bg-primary-light">Difference</th>
-                    </tr>
-                    <tr>
-                        <th colspan="5" class="bg-info-dark">Equipment</th>
-                    </tr>
-                    <tr>
-                        <td>Clamps 6 inch</td>
-                        <td>2</td>
-                        <td class="bg-primary-light"></td>
-                        <td class="bg-primary-light"></td>
-                        <td class="bg-primary-light">Missing</td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td class="bg-primary-light">Clamps 8 inch</td>
-                        <td class="bg-primary-light">2</td>
-                        <td class="bg-primary-light">New</td>
-                    </tr>
-                    <tr>
-                        <td>Refractor 2</td>
-                        <td>2</td>
-                        <td class="bg-primary-light">Refractor 2</td>
-                        <td class="bg-primary-light">1</td>
-                        <td class="bg-primary-light">Missing</td>
-                    </tr>
-                    </tbody>
-                </table>
+                <div id="equipment-items-target"></div>
+                <div id="instrument-items-target"></div>
+                <div id="supply-items-target"></div>
+                <div id="medication-items-target"></div>
             </div>
         </div>
 
