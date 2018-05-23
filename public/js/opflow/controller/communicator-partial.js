@@ -94,7 +94,11 @@ define([
                             communicationGroupPanel.html('No other daily surgeon communication found');
                             return;
                         }
-                        communicationGroupPanel.html(surgeryGroupTemplate(groups));
+                        communicationGroupPanel.html(surgeryGroupTemplate(
+                            {
+                                Groups: groups,
+                                Deletable: 0
+                            }));
 
                         $.each(groups,
                             function (index, group) {

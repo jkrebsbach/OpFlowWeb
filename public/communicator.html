@@ -41,6 +41,8 @@
 
     <!-- =============== APP STYLES ===============-->
     <link rel="stylesheet" href="css/app.css" id="maincss">
+    <!-- DATEPICKER -->
+    <link rel="stylesheet" href="vendor/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css">
 
     <!-- =============== OPFLOW STYLES ===============-->
     <link rel="stylesheet" href="css/opflow.css">
@@ -218,8 +220,34 @@
                         <!-- Left Panel For Surgical Team -->
                         <div class="col-lg-6">
                             <div class="panel panel-default">
-                                <div class="panel-heading">
-                                    <div class="panel-title">Surgery Conversations</div>
+                                <div class="panel-heading row" style="margin: 0;">
+                                    <div class="panel-title col col-4 col-lg-4">Surgery Conversations</div>
+                                    <div class="col col-1 col-lg-1">
+                                        <div style="float:right">
+                                            Start
+                                        </div>
+                                    </div>
+                                    <div class="col col-3 col-lg-3">
+                                        <div class="input-group date datepicker" style="width: 150px;">
+                                            <input id="communication-start-date" class="communication-date-range form-control" type="text">
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar text-muted"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col col-1 col-lg-1">
+                                        <div style="float:right">
+                                            End
+                                        </div>
+                                    </div>
+                                    <div class="col col-3 col-lg-3">
+                                        <div class="input-group date datepicker" style="width: 150px;">
+                                            <input id="communication-end-date" class="communication-date-range form-control" type="text">
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar text-muted"></span>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                                 <!-- START list group-->
                             
@@ -243,27 +271,6 @@
                             <div class="panel panel-default">
                                 <div class="panel-heading"> 
                                     <div class="pull-right icon-plus clickable" id="createMessage"></div>
-                                    <!-- Modal -->
-                                    <div class="modal fade" id="addNewConversation" role="dialog">
-                                        <div class="modal-dialog">
-                                            <!-- Modal content-->
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                                    <h4 class="modal-title">Search For User</h4>
-                                                </div>
-                                                <div class="modal-body">
-                                                    <select class="form-control select2Theme" style="width: 100%" id="listOfAllUsers">
-                                            
-                                                    </select>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button id="appendConversation" type="button" class="btn btn-default" data-dismiss="modal">Create Conversation</button>
-                                                </div>
-                                            </div>
-                                    
-                                        </div>
-                                    </div>
                                     <div class="panel-title">Private Conversations</div>
                                 </div>
                                 <!-- START list group-->
@@ -276,6 +283,28 @@
                             </div>
                         </div>
                         <!-- End -->
+                    </div>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="addNewConversation" role="dialog">
+                        <div class="modal-dialog">
+                            <!-- Modal content-->
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    <h4 class="modal-title">Search For User</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <select class="form-control select2Theme" style="width: 100%" id="listOfAllUsers">
+                                            
+                                    </select>
+                                </div>
+                                <div class="modal-footer">
+                                    <button id="appendConversation" type="button" class="btn btn-default" data-dismiss="modal">Create Conversation</button>
+                                </div>
+                            </div>
+                                    
+                        </div>
                     </div>
 
                     <!-- START panel-->
