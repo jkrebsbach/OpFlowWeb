@@ -1,5 +1,5 @@
 /**
- * /schedule.html page.
+ * /cases.html page.
  */
 define(['jquery',
     'handlebars',

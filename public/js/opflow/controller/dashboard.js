@@ -687,7 +687,7 @@ define([
 
         if (surgery.StepID == flowSteps.length) {
             dashboard.finishSurgery(surgeryId, curTime, function (data) {
-                window.location = '/schedule.html';
+                window.location = '/cases.html';
             });
             return;
         }
