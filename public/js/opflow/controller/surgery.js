@@ -374,7 +374,7 @@ define([
     };
 
     var loadSurgeryUsers = function () {
-        surgery.getUsers(surgery.CaseID,
+        surgery.getUsers(surgery.SurgeryID,
             function (data) {
 
                 roomSetupPartial.injectSurgeryUsers(data);

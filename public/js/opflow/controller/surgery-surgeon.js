@@ -25,8 +25,8 @@ define([
             users.searchUsers(null, 1, function (data) {
                 var context = data;
 
-                var procedureEditModalTemplate = hbr.compile(surgerySurgeonModalsTemplate);
-                $('#surgery-surgeon-edit-modal-container').html(procedureEditModalTemplate(context));
+                var surgeonEditModalTemplate = hbr.compile(surgerySurgeonModalsTemplate);
+                $('#surgery-surgeon-edit-modal-container').html(surgeonEditModalTemplate(context));
             });
 
             // Event handler for Add Procedure Button
