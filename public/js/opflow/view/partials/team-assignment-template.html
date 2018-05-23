@@ -1,6 +1,7 @@
 ﻿<tr class="team-assignment-user" data-user-id="{{User.UserID}}">
     <td>
         {{#ifvalue UserStatus value="Assigned"}}
+            {{User.RoleDescription}}
         {{else}}
         <select class="form-control add-team-role" style="width: 100%">
             {{#each this.Roles}}
@@ -23,7 +24,7 @@
     </td>
     <td>
         {{#ifvalue UserStatus value="Assigned"}}
-        N/A
+        Assigned
         {{/ifvalue}}
         {{#ifvalue UserStatus value="NewUser"}}
         <label class="switch switch-sm">
@@ -40,7 +41,7 @@
     </td>
     <td>
         {{#ifvalue UserStatus value="NewUser"}}
-        N/A
+        
         {{else}}
         <label class="switch switch-sm">
             <input type="checkbox" class="team-assign-toggle" data-state="remove">
