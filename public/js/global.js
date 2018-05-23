@@ -124,8 +124,10 @@ requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, 
             return;
 
         // If there is no authenticated user, return to sign on page
-        if (localStorage.access_token == null || localStorage.access_token == 'null')
+        if (localStorage.access_token == null || localStorage.access_token == 'null') {
             window.location = loginPage;
+            return;
+        }
 
         // Get the logged in user
         $.ajax({

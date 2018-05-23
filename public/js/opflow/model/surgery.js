@@ -136,13 +136,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param id
          * @param successCallback
          */
-        searchCases: function (caseNbr, surgeonUserId, roomId, begDate, endDate, successCallback) {
+        searchCases: function (surgeonUserId, roomId, bundleId, procedureId, begDate, endDate, successCallback) {
             opflowXhr.get(
                 '/api/surgery/searchCases',
                 {
-                    caseNbr: caseNbr,
                     surgeonUserId: surgeonUserId,
                     roomId: roomId,
+                    bundleId: bundleId,
+                    procedureId: procedureId,
                     begDate: begDate,
                     endDate: endDate,
                     successCallback: successCallback
