@@ -38,7 +38,7 @@ define([
     		});
 
     		$('#team-assignment-modal-container').on('click', '.add-assignment-button', function (e) {
-		        addTeamAssignmentRow();
+		        addTeamAssignmentRow(null);
     		});
 
     		$('#team-assignment-modal-container').on('click', '.assignment-remove-button', function (e) {
@@ -62,14 +62,21 @@ define([
     	init();
 
 
-        var addTeamAssignmentRow = function () {
+        var addTeamAssignmentRow = function (user) {
         	var assignmentTemplate = hbr.compile(teamAssignmentUserTemplate);
+
+            var userStatus = surgeryList.length == 1 ? 'NewUser' : 'Batch';
+            if (user != null) {
+                userStatus = 'Assigned';
+            }
 
             var context = {
                 Roles: window.APP_ROLES_NAMES,
-                Users: _.filter(userList, { 'RoleID': window.APP_ROLES_NAMES[0].RoleID })
+                Users: _.filter(userList, { 'RoleID': window.APP_ROLES_NAMES[0].RoleID }),
+                User: user,
+                UserStatus: userStatus
             };
-            $('#assignmentTable tbody').after(assignmentTemplate(context));
+            $('#assignmentTable tbody').append(assignmentTemplate(context));
         };
 
         /**
@@ -78,7 +85,17 @@ define([
         var showEditTeamAssignmentModal = function () {
             // remove any added from previous modal interaction
             $('.team-assignment-user').remove();
-            addTeamAssignmentRow();
+
+            if (surgeryList.length == 1) {
+                surgery.getUsers(surgeryList[0], function(surgeryUsers) {
+                    $.each(surgeryUsers, function(i, surgeryUser) {
+                        addTeamAssignmentRow(surgeryUser);
+                    });
+                });
+            } else {
+                // default page setup
+                addTeamAssignmentRow(null);
+            }
 
             $('#team-assignment-modal').modal('show');
         };
@@ -137,6 +154,7 @@ define([
                 var assignment = $(assignmentRow);
                 var userId = parseInt(assignment.find('.add-team-user').val());
                 var assign = assignment.find('.team-assign-toggle[data-state="assign"]').is(':checked');
+                var remove = assignment.find('.team-assign-toggle[data-state="remove"]').is(':checked');
 
                 var match = _.find(edits, { UserID: userId });
                 if (match != null) {
@@ -145,10 +163,18 @@ define([
                     return false;
                 }
 
-                edits.push({
-                    UserID: userId,
-                    Assign: assign
-                });
+                if (assign) {
+                    edits.push({
+                        UserID: userId,
+                        Assign: true
+                    });
+                }
+                if (remove) {
+                    edits.push({
+                        UserID: userId,
+                        Assign: false
+                    });
+                }
                 return true;
             });
 
