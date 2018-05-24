@@ -48,8 +48,6 @@ define(['jquery','opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         find: function() {
 
-            console.log('opflow/model/new-surgery:find()');
-
             opflowXhr.get(
                 '/api/Surgery',
                 {

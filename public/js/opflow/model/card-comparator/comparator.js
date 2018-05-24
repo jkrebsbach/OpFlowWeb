@@ -27,14 +27,36 @@ define([
      */
     var _refresh = function() {
 
+        var $cardAFlowSelect = $('#card-a-flow');
+        $cardAFlowSelect.children().each(function() { $(this).remove(); });
+
+
+        var $cardBFlowSelect = $('#card-b-flow');
+        $cardBFlowSelect.children().each(function() { $(this).remove(); });
+
         if (a.getId() == null || b.getId() == null) {
             return;
         }
 
+        // Re-populate the card items for both cards.
         $('#equipment-items-target').html(compiledItemsTemplate({ itemType: 'Equipment', items: _diffByType('EQUIPMENT')}));
         $('#instrument-items-target').html(compiledItemsTemplate({ itemType: 'Instrument', items: _diffByType('INSTRUMENT')}));
         $('#supply-items-target').html(compiledItemsTemplate({ itemType: 'Supply', items: _diffByType('SUPPLY')}));
         $('#medication-items-target').html(compiledItemsTemplate({ itemType: 'Medication', items: _diffByType('MEDICATION')}));
+
+        // Re-populate the flow list for both cards.
+        var cardAFlows = a.getFlows();
+        for (var i = 0; i < cardAFlows.length; i++) {
+            var $option = $('<option value="' + cardAFlows[i].FlowID + '">' + cardAFlows[i].FlowDescription + '</option>');
+            $cardAFlowSelect.append($option);
+        }
+        $cardAFlowSelect.trigger('flow-selected');
+        var cardBFlows = a.getFlows();
+        for (var i = 0; i < cardBFlows.length; i++) {
+            var $option = $('<option value="' + cardBFlows[i].FlowID + '">' + cardBFlows[i].FlowDescription + '</option>');
+            $cardBFlowSelect.append($option);
+        }
+        $cardBFlowSelect.trigger('flow-selected');
     };
 
     /**

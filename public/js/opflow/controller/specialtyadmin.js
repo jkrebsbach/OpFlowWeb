@@ -17,9 +17,7 @@ define(['jquery',
      */
         var init = function() {
 
-            console.log("hello");
-
-            $('.action-buttons-table').on("click", '#new-specialty-button', function () {   
+            $('.action-buttons-table').on("click", '#new-specialty-button', function () {
                 showNewSpecialtyModal();
             });
 

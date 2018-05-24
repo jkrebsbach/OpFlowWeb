@@ -79,7 +79,6 @@ define([
                 // Reload the list of cards.
                 var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: false };
                 var compiledListTemplate = hbr.compile(listTemplate);
-                console.log(context);
                 $('#cards-list-target').html(compiledListTemplate(context));
             });
     }

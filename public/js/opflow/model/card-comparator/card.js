@@ -1,9 +1,11 @@
 define([
     'jquery',
-    'opflow/model/cards'
+    'opflow/model/cards',
+    'opflow/model/flows'
 ], function (
     $,
-    cardModel
+    cardModel,
+    flowModel
     ) {
 
     // Common members for all card comparators
@@ -27,6 +29,9 @@ define([
             // Items belonging to this card
             var items = [];
 
+            // Flows associated with this card.
+            var flows = [];
+
             // Public API for an instance of a card comparator object.
 
             return {
@@ -44,9 +49,15 @@ define([
                     items = [];
 
                     cardModel.getDetails(theCardId, function(data) {
+
                         cardId = theCardId;
                         cardDescription = data.CardDescription;
                         items = data.CardItems;
+
+                        flowModel.find(cardId, function(flowsForCard) {
+                            flows = flowsForCard;
+                        });
+
                         successCallback();
                     });
                 },
@@ -55,7 +66,7 @@ define([
                  * Returns the items array
                  * @return {Array}
                  */
-                getItems: function() {
+                getSteps: function() {
                     return items;
                 },
 
@@ -88,6 +99,14 @@ define([
                  */
                 getId: function() {
                     return cardId;
+                },
+
+                /**
+                 * Return an array of Flows associated with this card.
+                 * @return {Array}
+                 */
+                getFlows: function() {
+                    return flows;
                 }
             }
         }
