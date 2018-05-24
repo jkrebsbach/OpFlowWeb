@@ -67,15 +67,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        createRoom: function (roomId,
-            Description, RoomTypeID, RoomGroupID, successCallback) {
-            opflowXhr.put(
-                '/api/room?' +
-                $.param(
-                    {
-                        roomId: roomId
-                    }
-                ),
+        createRoom: function (Description, RoomTypeID, RoomGroupID, successCallback) {
+            opflowXhr.post(
+                '/api/room?',
                 {
                     Description: Description,
                     RoomTypeID: RoomTypeID,
@@ -99,6 +93,23 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     }
                 ),
                 {
+                },
+                successCallback
+            );
+        },
+
+        editRoom: function (roomId, Description, RoomTypeID, RoomGroupID, successCallback) {
+            opflowXhr.put(
+                '/api/room?' +
+                $.param(
+                    {
+                        roomId: roomId
+                    }
+                ),
+                {
+                    Description: Description,
+                    RoomTypeID: RoomTypeID,
+                    RoomGroupID, RoomGroupID
                 },
                 successCallback
             );
