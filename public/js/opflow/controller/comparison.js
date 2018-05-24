@@ -53,7 +53,6 @@ define([
             $(this).trigger('flow-selected');
         });
         $flowSelectors.on('flow-selected', function(e) {
-            console.log('flow-selected');
             var $this = $(this);
             if ($this.attr('id') == 'card-a-flow') {
                 // Load flow into side A

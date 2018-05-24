@@ -21,8 +21,8 @@ define([
      * @private
      */
     var _refresh = function() {
-        console.log(a.getInstructions());
-        console.log(b.getInstructions());
+//        console.log(a.getInstructions());
+//        console.log(b.getInstructions());
     };
 
     // Public API

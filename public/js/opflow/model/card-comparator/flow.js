@@ -46,13 +46,15 @@ define([
                     flowDescription = null;
                     steps = [];
 
-                    flowModel.getDetailsWithoutSurgery(theFlowId, function(data) {
+                    if (theFlowId == null) {
+                        return;
+                    }
 
+                    flowModel.getDetailsWithoutSurgery(theFlowId, function(data) {
                         flowId = theFlowId;
                         flowDescription = data.Flow.FlowDescription;
                         steps = data.Steps;
                         instructions = data.Instructions;
-
                         successCallback();
                     });
                 },

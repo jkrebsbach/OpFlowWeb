@@ -10,8 +10,6 @@ define([
 
     // Common members for all card comparators
 
-
-
     // Public API
     return {
 
@@ -47,6 +45,11 @@ define([
                     cardId = null;
                     cardDescription = null;
                     items = [];
+                    flows = [];
+
+                    if (theCardId == null) {
+                        return;
+                    }
 
                     cardModel.getDetails(theCardId, function(data) {
 
@@ -56,9 +59,8 @@ define([
 
                         flowModel.find(cardId, function(flowsForCard) {
                             flows = flowsForCard;
+                            successCallback();
                         });
-
-                        successCallback();
                     });
                 },
 

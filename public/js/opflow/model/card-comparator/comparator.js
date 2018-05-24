@@ -50,7 +50,7 @@ define([
             $cardAFlowSelect.append($option);
         }
         $cardAFlowSelect.trigger('flow-selected');
-        var cardBFlows = a.getFlows();
+        var cardBFlows = b.getFlows();
         for (var i = 0; i < cardBFlows.length; i++) {
             var $option = $('<option value="' + cardBFlows[i].FlowID + '">' + cardBFlows[i].FlowDescription + '</option>');
             $cardBFlowSelect.append($option);
@@ -165,7 +165,6 @@ define([
          * @param cardId
          */
         loadCardA: function(cardId) {
-            console.log('Loading Card A: ' + cardId);
             a.load(cardId, _refresh);
         },
 
@@ -174,7 +173,6 @@ define([
          * @param cardId
          */
         loadCardB: function(cardId) {
-            console.log('Loading Card B: ' + cardId);
             b.load(cardId, _refresh);
         }
     };
