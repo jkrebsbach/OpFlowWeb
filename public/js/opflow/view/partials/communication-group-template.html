@@ -1,10 +1,13 @@
 ﻿<!-- Communication Group template-->
-{{#each this}}
-<div class="list-group-item" 
-     data-surgery-id="{{SurgeryID}}" 
-     data-communiation-user-id="{{CommunicationUserID}}"
+{{#each this.Groups}}
+<div class="list-group-item"
+     data-surgery-id="{{SurgeryID}}"
+     data-communication-user-id="{{CommunicationUserID}}"
      href="" style="background-color: {{BackgroundColor}}; height: 60px">
     <span class="pull-right icon-arrow-right"></span>
+    {{#ifvalue ../Deletable value=1}}
+    <span class="pull-right icon-close remove-sign delete-conversation" style="padding-right: 10px;"></span>
+    {{/ifvalue}}
     <div><b><i>{{CommunicationTargetName}}</i></b></div>
 </div>
 <div class="panelly" style="display: none;" 

@@ -1,4 +1,4 @@
-@charset "UTF-8";
+﻿@charset "UTF-8";
 /*!
  *
  * Angle - Bootstrap Admin App + jQuery
@@ -5218,6 +5218,7 @@ x:-o-prefocus,
 .switch.switch-sm span {
   width: 30px;
   height: 15px;
+  border-color: #999;
 }
 .switch.switch-sm span:after {
   height: 13px;
@@ -5225,7 +5226,6 @@ x:-o-prefocus,
 }
 .switch input:checked + span {
   background-color: #5d9cec;
-  border-color: #5d9cec;
   transition: all .5s;
 }
 .switch input:checked + span:after {

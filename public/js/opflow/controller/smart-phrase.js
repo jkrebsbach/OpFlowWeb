@@ -32,6 +32,10 @@ define(['jquery',
                 searchPhrases();
             });
 
+            $('#content-app-heading').on("change", '.specialty-select', function () {
+                filterUsers();
+            });
+
             // Event handler to edit smart phrases items
             $('#search-list-target').on('click', '.show-edit-item', showEditItem);
 
@@ -53,19 +57,34 @@ define(['jquery',
 
                 searchPhrases();
             });
+        };
 
+        var filterUsers = function () {
+            var specialtyId = $('.specialty-select').val();
 
+            $.each($('.user-select option'), function(i, userSelectElement) {
+                var userSelect = $(userSelectElement);
+                var showUser = (specialtyId == '' || userSelect.data('specialty-id') == null
+                    || userSelect.data('specialty-id') == specialtyId);
+
+                if (showUser)
+                    userSelect.show();
+                else
+                    userSelect.hide();
+            });
         }
 
-        var searchPhrases = function () {
+        var searchPhrases = function() {
             var categoryId = $('.category-select').val();
             var specialtyId = $('.specialty-select').val();
             var userId = $('.user-select').val();
-            
-            debrief.getSmartPhrases(categoryId, specialtyId, userId,
-                function (data) {
+
+            debrief.getSmartPhrases(categoryId,
+                specialtyId,
+                userId,
+                function(data) {
                     var compiledListTemplate = hbr.compile(listTemplate);
-                    
+
                     var context = {
                         Phrases: data,
                         Categories: categories,
@@ -76,12 +95,13 @@ define(['jquery',
                     // Insert the compiled app-header-template into the DOM.
                     $('#search-list-target').html(compiledListTemplate(context));
 
-                    $.each($('.list-select'), function(index, select) {
-                        $(select).val($(select).data('original-value'));
-                    });
+                    $.each($('.list-select'),
+                        function(index, select) {
+                            $(select).val($(select).data('original-value'));
+                        });
                 }
             );
-        }
+        };
 
         /**
          * Allow administrators to edit a specialty.

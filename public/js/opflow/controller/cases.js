@@ -1,5 +1,5 @@
 /**
- * /schedule.html page.
+ * /cases.html page.
  */
 define(['jquery',
     'handlebars',
@@ -261,15 +261,17 @@ define(['jquery',
             var specialtyId = $('#search-specialty').val();
             var roomId = $('#search-room').val();
             var surgeonId = $('#search-surgeon').val();
-            var patientName = $('#search-patient').val();
+            var bundleId = $('#search-bundle').val();
+            var procedureId = $('#search-procedure').val();
 
             var startDate = $('#search-start').val();
             var endDate = $('#search-end').val();
 
             surgery.searchCases(
-                null,
                 surgeonId,
                 roomId,
+                bundleId,
+                procedureId,
                 startDate,
                 endDate,
                 function (data) {
@@ -279,6 +281,7 @@ define(['jquery',
         };
 
         var executeScheduleSearch = function () {
+            $('#search-patient').val(''); // would have unwanted effects if left populated
             var roomId = $('#scheduleRoom').val();
 
             //Have to format into datetime for db: YYYY-MM-DDT00:00:00
@@ -305,6 +308,9 @@ define(['jquery',
         }
 
         var populateSchedule = function (scheduleData) {
+            if (scheduleData == null)
+                return;
+
             $("#activeTable td").remove();
             $("#openTable td").remove();
 
@@ -315,10 +321,21 @@ define(['jquery',
 
             //run through and check if active, and write that out, or inactive, and write that out
             patient.getList(JSON.stringify(patients), function (data) {
+                var patientFilter = $('#search-patient').val().toLowerCase();
 
                 $.each(scheduleData, function (i, schedule) {
                     schedule.openCase = schedule.SurgeryStatus == 'O';
                     schedule.Patient = _.find(data, { 'PatientID': schedule.PatientID });
+
+                    var lastName = '';
+                    var firstName = '';
+                    if (schedule.Patient != null && schedule.Patient.LastName != null)
+                        lastName = schedule.Patient.LastName.toLowerCase();
+                    if (schedule.Patient != null && schedule.Patient.FirstName != null)
+                        firstName = schedule.Patient.FirstName.toLowerCase();
+
+                    schedule.showPatient = (patientFilter === '' || lastName.indexOf(patientFilter) !== -1
+                        || firstName.indexOf(patientFilter) !== -1) ? '' : 'display:none';
                 });
 
                 var compiledHeader = hbr.compile(surgeryTemplate);

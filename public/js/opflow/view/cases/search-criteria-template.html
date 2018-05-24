@@ -4,145 +4,163 @@
 </ul>
 <div class="tab-content">
     <div id="schedule-tab" class="tab-pane fade in active">
-            <div class="row">
-                <div class="col col-1 col-lg-1 content-app-heading-table-label">
-                    User
+        <div class="row">
+            <div class="col col-1 col-lg-1 content-app-heading-table-label">
+                User
+                <label class="switch switch-sm">
+                    <input id="userChecked" type="radio" name="userRoom" checked="">
+                    <span></span>
+                </label>
+            </div>
+
+            <div class="col col-1 col-lg-1  content-app-heading-table-label">
+                <div>
+                    Room
                     <label class="switch switch-sm">
-                        <input id="userChecked" type="radio" name="userRoom" checked="">
+                        <input id="roomChecked" type="radio" name="userRoom">
                         <span></span>
                     </label>
                 </div>
-
-                <div class="col col-2 col-lg-2  content-app-heading-table-label">
-                    <div>
-                        Room
-                        <label class="switch switch-sm">
-                            <input id="roomChecked" type="radio" name="userRoom">
-                            <span></span>
-                        </label>
-                    </div>
-                    <div id="roomDropdown" style="width: 50px">
-                        <select id="scheduleRoom">
-                            {{#each this.Rooms}}
-                            <option value="{{RoomID}}">{{RoomDescription}}</option>
-                            {{/each}}
-                        </select>
-                    </div>
-                </div>
-               
-                <div class="col col-8 col-lg-8 schedule-header">
-                    <span id="month" style="text-align: center; display: block;"></span>
-                    <span id="year" style="text-align: center; display: block;"></span>
-                    <ul class="list-inline row">
-                        <li class="col-sm-4" style="padding: 0px">
-                            <div id="backWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;">
-                                <p style="text-align: center;">
-                                    <i class="fa fa-arrow-left"></i><br>Back
-                                </p>
-                            </div>
-                            <div data-date="0" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                                <p style="text-align: center;">Sunday</p>
-                                <p id="sundayDay" style="text-align: center"></p>
-                            </div>
-                            <div data-date="1" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                                <p style="text-align: center;">Monday</p>
-                                <p id="mondayDay" style="text-align: center"></p>
-                            </div>
-                        </li>
-                        <li class="col-sm-4" style="padding: 0px">
-                            <div data-date="2" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                                <p style="text-align: center;">Tuesday</p>
-                                <p id="tuesdayDay" style="text-align: center"></p>
-                            </div>
-                            <div data-date="3" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                                <p style="text-align: center;">Wednesday</p>
-                                <p id="wednesdayDay" style="text-align: center"></p>
-                            </div>
-                            <div data-date="4" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                                <p style="text-align: center;">Thursday</p>
-                                <p id="thursdayDay" style="text-align: center"></p>
-                            </div>
-                        </li>
-                        <li class="col-sm-4" style="padding: 0px">
-                            <div data-date="5" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                                <p style="text-align: center;">Friday</p>
-                                <p id="fridayDay" style="text-align: center"></p>
-                            </div>
-                            <div data-date="6" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
-                                <p style="text-align: center;">Saturday</p>
-                                <p id="saturdayDay" style="text-align: center"></p>
-                            </div>
-                            <div id="nextWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;">
-                                <p style="text-align: center;">
-                                    <i class="fa fa-arrow-right"></i><br>Next
-                                </p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-    </div>
-    <div id="search-tab" class="tab-pane fade in">
-        <div class="container">
-            <div class="row">
-                <div class="col col-1 col-lg-1">
-                    <div class="content-app-heading-table-label">Specialty</div>
-                </div>
-                <div class="col col-2 col-lg-2">
-                    <select id="search-specialty" style="width:100%;min-width: 100px;">
-                        <option value=""></option>
-                        {{#each this.Specialties}}
-                        <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
-                        {{/each}}
-                    </select>
-                </div>
-                <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Surgeon</div>
-                <div class="col col-2 col-lg-2">
-                    <select id="search-surgeon" style="width:100%;min-width: 100px;">
-                        <option value="" disabled selected>Select Specialty First</option>
-                    </select>
-                </div>
-                <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Start Date</div>
-                <div class="col col-2 col-lg-2">
-                    <div class="input-group date datepicker">
-                        <input class="form-control" id="search-start" type="text">
-                        <span class="input-group-addon">
-                            <span class="fa fa-calendar text-muted"></span>
-                        </span>
-                    </div>
-                </div>
-                <div class="col col-1 col-lg-1" style="padding-left: 20px;">
-                    <button class="btn btn-default" id="searchCaseButton" type="button" style="min-width: 100px;">
-                        Search Cases
-                    </button>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;">Room</div>
-                <div class="col col-2 col-lg-2">
-                    <select id="search-room" style="width:100%;min-width: 100px;">
-                        <option value=""></option>
+                <div id="roomDropdown" style="width: 50px">
+                    <select id="scheduleRoom">
                         {{#each this.Rooms}}
                         <option value="{{RoomID}}">{{RoomDescription}}</option>
                         {{/each}}
                     </select>
                 </div>
-                <div class="col col-1 col-lg-1 content-app-heading-table-label">Patient</div>
-                <div class="col col-2 col-lg-2"><input id="search-patient" type="text" style="width:100%;min-width: 100px;"></div>
-                <div class="col col-1 col-lg-1 content-app-heading-table-label">End Date</div>
-                <div class="col col-2 col-lg-2">
-                    <div class="input-group date datepicker">
-                        <input class="form-control" id="search-end" type="text">
-                        <span class="input-group-addon">
-                            <span class="fa fa-calendar text-muted"></span>
-                        </span>
-                    </div>
+            </div>
+               
+            <div class="col col-10 col-lg-10 schedule-header">
+                <span id="month" style="text-align: center; display: block;"></span>
+                <span id="year" style="text-align: center; display: block;"></span>
+                <ul class="list-inline row">
+                    <li class="col-sm-4" style="padding: 0px">
+                        <div id="backWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;">
+                            <p style="text-align: center;">
+                                <i class="fa fa-arrow-left"></i><br>Back
+                            </p>
+                        </div>
+                        <div data-date="0" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                            <p style="text-align: center;">Sunday</p>
+                            <p id="sundayDay" style="text-align: center"></p>
+                        </div>
+                        <div data-date="1" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                            <p style="text-align: center;">Monday</p>
+                            <p id="mondayDay" style="text-align: center"></p>
+                        </div>
+                    </li>
+                    <li class="col-sm-4" style="padding: 0px">
+                        <div data-date="2" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                            <p style="text-align: center;">Tuesday</p>
+                            <p id="tuesdayDay" style="text-align: center"></p>
+                        </div>
+                        <div data-date="3" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                            <p style="text-align: center;">Wednesday</p>
+                            <p id="wednesdayDay" style="text-align: center"></p>
+                        </div>
+                        <div data-date="4" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                            <p style="text-align: center;">Thursday</p>
+                            <p id="thursdayDay" style="text-align: center"></p>
+                        </div>
+                    </li>
+                    <li class="col-sm-4" style="padding: 0px">
+                        <div data-date="5" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                            <p style="text-align: center;">Friday</p>
+                            <p id="fridayDay" style="text-align: center"></p>
+                        </div>
+                        <div data-date="6" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                            <p style="text-align: center;">Saturday</p>
+                            <p id="saturdayDay" style="text-align: center"></p>
+                        </div>
+                        <div id="nextWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;">
+                            <p style="text-align: center;">
+                                <i class="fa fa-arrow-right"></i><br>Next
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="search-tab" class="tab-pane fade in">
+        <div class="row">
+            <div class="col col-1 col-lg-1">
+                <div class="content-app-heading-table-label">Specialty</div>
+            </div>
+            <div class="col col-2 col-lg-2">
+                <select id="search-specialty" style="width:100%;min-width: 100px;">
+                    <option value=""></option>
+                    {{#each this.Specialties}}
+                    <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
+                    {{/each}}
+                </select>
+            </div>
+            <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Surgeon</div>
+            <div class="col col-2 col-lg-2">
+                <select id="search-surgeon" style="width:100%;min-width: 100px;">
+                    <option value="" disabled selected>Select Specialty First</option>
+                </select>
+            </div>
+            <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;padding-left: 15px">Start Date</div>
+            <div class="col col-2 col-lg-2">
+                <div class="input-group date datepicker">
+                    <input class="form-control" id="search-start" type="text">
+                    <span class="input-group-addon">
+                        <span class="fa fa-calendar text-muted"></span>
+                    </span>
                 </div>
-                <div class="col" style="padding-left: 20px;">
-                    <button class="btn btn-default" id="clearSearchButton" type="button" style="min-width: 100px;">
-                        Clear
-                    </button>
+            </div>
+            <div class="col col-1 col-lg-1" style="padding-left: 20px;">
+                <button class="btn btn-default" id="searchCaseButton" type="button" style="min-width: 100px;">
+                    Search Cases
+                </button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;">Room</div>
+            <div class="col col-2 col-lg-2">
+                <select id="search-room" style="width:100%;min-width: 100px;">
+                    <option value=""></option>
+                    {{#each this.Rooms}}
+                    <option value="{{RoomID}}">{{RoomDescription}}</option>
+                    {{/each}}
+                </select>
+            </div>
+            <div class="col col-1 col-lg-1 content-app-heading-table-label">Patient</div>
+            <div class="col col-2 col-lg-2"><input id="search-patient" type="text" style="width:100%;min-width: 100px;"></div>
+            <div class="col col-1 col-lg-1 content-app-heading-table-label">End Date</div>
+            <div class="col col-2 col-lg-2">
+                <div class="input-group date datepicker">
+                    <input class="form-control" id="search-end" type="text">
+                    <span class="input-group-addon">
+                        <span class="fa fa-calendar text-muted"></span>
+                    </span>
                 </div>
+            </div>
+            <div class="col" style="padding-left: 20px;">
+                <button class="btn btn-default" id="clearSearchButton" type="button" style="min-width: 100px;">
+                    Clear
+                </button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col col-1 col-lg-1 content-app-heading-table-label" style="min-width: 100px;">Bundle</div>
+            <div class="col col-2 col-lg-2">
+                <select id="search-bundle" style="width:100%;min-width: 100px;">
+                    <option value=""></option>
+                    {{#each this.Bundles}}
+                    <option value="{{BundleID}}">{{BundleDescription}}</option>
+                    {{/each}}
+                </select>
+            </div>
+            <div class="col col-1 col-lg-1 content-app-heading-table-label">Procedure</div>
+            <div class="col col-2 col-lg-2">
+                <select id="search-procedure" style="width:100%;min-width: 100px;">
+                    <option value=""></option>
+                    {{#each this.Procedures}}
+                    <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
+                    {{/each}}
+                </select>
             </div>
         </div>
     </div>

@@ -2,7 +2,12 @@ define(['jquery'], function($) {
 
     var apiBaseUrl = OpFlow.ApiBaseUrl;
 
-    var errorHandler = function(data) {
+    var errorHandler = function (data) {
+        if (data.status === 401 || data.status === 0) {
+            // authentication token issues, or interrupted xhr
+            return;
+        }
+
         alert('An error occurred.');
     };
 

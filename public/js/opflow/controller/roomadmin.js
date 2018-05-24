@@ -27,7 +27,7 @@ define(['jquery',
                 $("#group").val(null);
             });
 
-            $('.action-buttons-table').on("click", '#new-user-button', function () {
+            $('.action-buttons-table').on("click", '#new-room-button', function () {
                 showNewRoomModal();
             });
 
@@ -83,7 +83,7 @@ define(['jquery',
             var $this = $(this);
             var $readRow = $this.parent().parent();
             var $editRow = $readRow.next();
-            var userId = $editRow.data('item-id');
+            var roomId = $editRow.data('item-id');
             $readRow.addClass('hidden');
             $editRow
                 .removeClass('hidden')
@@ -97,12 +97,11 @@ define(['jquery',
                     $readRow.removeClass('hidden');
 
                     // Persist the changes to the database.
-                    var roomId = $editRow.find('.item-edit-roomType').val();
                     var roomType = $editRow.find('.item-edit-roomType').val();
                     var roomGroup = $editRow.find('.item-edit-roomGroup').val();
                     var roomDescription = $editRow.find('.item-edit-roomDescription').val();
-                    users.updateUser(userId, fname, lname, initials, title, email, cell, role, specialty, function (data) {
-                        searchUsersByOption();
+                    room.editRoom(roomId, roomDescription, roomType, roomGroup,function (data) {
+                        searchRoomsByGroupOrType();
                     });
                 })
 
@@ -147,6 +146,7 @@ define(['jquery',
 
         var populateGroupDropdown = function () {
             var $groupSelects = $('.group-select');
+
 
             $groupSelects.empty();
             $groupSelects.append($('<option value=""></option'));
@@ -198,16 +198,15 @@ define(['jquery',
         };
 
         var saveNewRoom = function() {
-            var roomId = $('#new-room-id').val();
             var roomDescription = $('#new-room-description').val();
             var roomType = $('#new-room-type').val();
             var roomGroup = $('#new-room-group').val();
 
-            room.createRoom(roomId, roomDescription, roomType, roomGroup, function (data) {
-                $('#add-user-modal').modal('hide');
+            room.createRoom(roomDescription, roomType, roomGroup, function (data) {
+                $('#add-room-modal').modal('hide');
 
                 // refresh user table as appropriate
-                searchUsersByOption();
+                searchRoomsByGroupOrType();
             });
         }
 

@@ -57,11 +57,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * Returns all active communications for a particular user
          * @param function successCallback
          */
-        findMessageGroups: function (userId, successCallback) {
+        findMessageGroups: function (startDate, endDate, successCallback) {
             opflowXhr.get(
                 '/api/message/groups',
                 {
-                    userId: userId
+                    startDate: startDate,
+                    endDate: endDate
                 },
                 successCallback
             );
@@ -134,8 +135,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param id
          * @param function successCallback
          */
-        delete: function(id, successCallback) {
-
+        deletePrivateConversation: function(communicationUserId, successCallback) {
+            opflowXhr.delete(
+                '/api/message/privateConversation?' + $.param(
+                    {
+                        communicationUserId: communicationUserId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
         }
     };
 });

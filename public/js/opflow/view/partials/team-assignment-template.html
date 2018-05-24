@@ -1,29 +1,59 @@
-﻿<tr class="team-assignment-user">
+﻿<tr class="team-assignment-user" data-user-id="{{User.UserID}}">
     <td>
+        {{#ifvalue UserStatus value="Assigned"}}
+            {{User.RoleDescription}}
+        {{else}}
         <select class="form-control add-team-role" style="width: 100%">
             {{#each this.Roles}}
-                <option value="{{RoleID}}">{{RoleName}}</option>
+            <option value="{{RoleID}}">{{RoleName}}</option>
             {{/each}}
         </select>
+        {{/ifvalue}}
     </td>
     <td>
+        {{#ifvalue UserStatus value="Assigned"}}
+            {{User.LastName}}, {{User.FirstName}}
+            <input type="hidden" class="add-team-user" value="{{User.UserID}}"/>
+        {{else}}
         <select class="form-control select2Theme add-team-user" style="width: 100%">
             {{#each this.Users}}
-                <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+            <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
             {{/each}}
         </select>
+        {{/ifvalue}}
     </td>
     <td>
+        {{#ifvalue UserStatus value="Assigned"}}
+        Assigned
+        {{/ifvalue}}
+        {{#ifvalue UserStatus value="NewUser"}}
+        <label class="switch switch-sm">
+            <input type="checkbox" class="team-assign-toggle" data-state="assign" checked="checked" readonly="readonly" disabled="disabled">
+            <span></span>
+        </label>
+        {{/ifvalue}}
+        {{#ifvalue UserStatus value="Batch"}}
         <label class="switch switch-sm">
             <input type="checkbox" class="team-assign-toggle" data-state="assign" checked="checked">
             <span></span>
         </label>
+        {{/ifvalue}}
     </td>
     <td>
+        {{#ifvalue UserStatus value="NewUser"}}
+        
+        {{else}}
         <label class="switch switch-sm">
             <input type="checkbox" class="team-assign-toggle" data-state="remove">
             <span></span>
         </label>
+        {{/ifvalue}}
     </td>
-    <td class="icon-close clickable assignment-remove-button remove-sign"></td>
+    <td>
+        {{#ifvalue UserStatus value="Assigned"}}
+
+        {{else}}
+        <span class="icon-close clickable assignment-remove-button remove-sign"></span>
+        {{/ifvalue}}
+    </td>
 </tr>
