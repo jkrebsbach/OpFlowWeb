@@ -1,11 +1,13 @@
 define([
     'jquery',
     'handlebars',
-    'opflow/model/card-comparator/flow'
+    'opflow/model/card-comparator/flow',
+    'text!opflow/view/card-comparison/steps.html'
 ], function (
     $,
     hbr,
-    flow
+    flow,
+    stepsTemplate
     ) {
 
     // Common members for all card comparators
@@ -16,13 +18,25 @@ define([
     // Card B
     var b = flow.newInstance();
 
+
+    // Steps template
+    var compiledStepsTemplate = hbr.compile(stepsTemplate);
+
     /**
      * Refresh the comparison
      * @private
      */
     var _refresh = function() {
-//        console.log(a.getInstructions());
-//        console.log(b.getInstructions());
+        console.log(a.getSteps());
+        console.log(b.getSteps());
+
+        if (a.getId() == null || b.getId() == null) {
+            return;
+        }
+
+        // Re-populate the flow steps for both flows.
+        $('#flow-a-details-target').html(compiledStepsTemplate({ steps: a.getSteps() }));
+        $('#flow-b-details-target').html(compiledStepsTemplate({ steps: b.getSteps() }));
     };
 
     // Public API

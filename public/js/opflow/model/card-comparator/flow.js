@@ -27,9 +27,6 @@ define([
             // Steps belonging to this flow.
             var steps = [];
 
-            // Instructions belonging to this flow.
-            var instructions = [];
-
             // Public API for an instance of a card comparator object.
 
             return {
@@ -54,7 +51,6 @@ define([
                         flowId = theFlowId;
                         flowDescription = data.Flow.FlowDescription;
                         steps = data.Steps;
-                        instructions = data.Instructions;
                         successCallback();
                     });
                 },
@@ -73,14 +69,6 @@ define([
                  */
                 getDescription: function() {
                     return flowDescription;
-                },
-
-                /**
-                 * Return an array of instructions for this flow, or null if none exist.
-                 * @return {Array}|{null}
-                 */
-                getInstructions: function() {
-                    return instructions;
                 },
 
                 /**

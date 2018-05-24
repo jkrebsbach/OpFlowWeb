@@ -1,0 +1,20 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Step</th>
+            <th>Instruction</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each steps}}
+            {{#each this.RoleInstructions}}
+                {{#each this.FlowInstructions}}
+                    <tr>
+                        <td>{{this.StepDescription}}</td>
+                        <td>{{this.StepInstruction}}</td>
+                    </tr>
+                {{/each}}
+            {{/each}}
+        {{/each}}
+    </tbody>
+</table>
