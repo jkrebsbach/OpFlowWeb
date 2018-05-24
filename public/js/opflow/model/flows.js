@@ -86,7 +86,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Passes the flow instructions for various roles to the success callback.
+         * Passes the flow details to the success callback.
          * @param flowId
          * @param successCallback
          */
@@ -96,6 +96,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 {
                     flowId: flowId,
                     surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes the flow details to the success callback.
+         * @param flowId
+         * @param successCallback
+         */
+        getDetailsWithoutSurgery: function(flowId, successCallback) {
+            opflowXhr.get(
+                '/api/flow/details',
+                {
+                    flowId: flowId
                 },
                 successCallback
             );

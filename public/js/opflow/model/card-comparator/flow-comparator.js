@@ -5,8 +5,7 @@ define([
 ], function (
     $,
     hbr,
-    flow,
-    itemsTemplate
+    flow
     ) {
 
     // Common members for all card comparators

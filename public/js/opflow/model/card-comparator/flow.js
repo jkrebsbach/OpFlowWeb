@@ -46,7 +46,7 @@ define([
                     flowDescription = null;
                     steps = [];
 
-                    flowModel.getDetails(theFlowId, null, function(data) {
+                    flowModel.getDetailsWithoutSurgery(theFlowId, function(data) {
 
                         flowId = theFlowId;
                         flowDescription = data.Flow.FlowDescription;

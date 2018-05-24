@@ -63,14 +63,6 @@ define([
                 },
 
                 /**
-                 * Returns the items array
-                 * @return {Array}
-                 */
-                getSteps: function() {
-                    return items;
-                },
-
-                /**
                  * Returns all items of the specified type.
                  * @param itemType
                  * @return {Array}

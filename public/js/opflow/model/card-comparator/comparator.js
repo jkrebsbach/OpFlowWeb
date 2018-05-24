@@ -30,7 +30,6 @@ define([
         var $cardAFlowSelect = $('#card-a-flow');
         $cardAFlowSelect.children().each(function() { $(this).remove(); });
 
-
         var $cardBFlowSelect = $('#card-b-flow');
         $cardBFlowSelect.children().each(function() { $(this).remove(); });
 
@@ -166,6 +165,7 @@ define([
          * @param cardId
          */
         loadCardA: function(cardId) {
+            console.log('Loading Card A: ' + cardId);
             a.load(cardId, _refresh);
         },
 
@@ -174,6 +174,7 @@ define([
          * @param cardId
          */
         loadCardB: function(cardId) {
+            console.log('Loading Card B: ' + cardId);
             b.load(cardId, _refresh);
         }
     };

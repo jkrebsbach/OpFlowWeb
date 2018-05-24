@@ -115,10 +115,10 @@ define([
                     $.each(cardsForSurgeon, function() {
                         var $option = $('<option value="' + this.CardID + '">' + this.CardDescription + '</option>');
                         $cardsSelector.append($option);
-
-                        // Trigger the "card-selected" event on this card selector
-                        $cardsSelector.trigger('card-selected');
                     });
+
+                    // Trigger the "card-selected" event on this card selector
+                    $cardsSelector.trigger('card-selected');
                 });
             };
 
