@@ -11,7 +11,11 @@
                 {{#each this.FlowInstructions}}
                     <tr>
                         <td>{{this.StepDescription}}</td>
-                        <td>{{this.StepInstruction}}</td>
+                        <td class="flow-step-instruction">{{this.StepInstruction}}</td>
+                        <td>
+                            <a class="btn btn-xs btn-danger delete-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Remove</a>
+                            <a class="btn btn-xs btn-primary copy-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Copy To Other Flow</a>
+                        </td>
                     </tr>
                 {{/each}}
             {{/each}}
