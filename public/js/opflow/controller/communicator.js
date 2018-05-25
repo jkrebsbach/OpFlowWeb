@@ -97,7 +97,7 @@ define(['jquery',
         window.setInterval(function(){
             refreshFlag = true;
             getListOfSurgeryConversations();
-          }, 20000);
+          }, 30000);
 
 
         $('.list-group').on('click', '.delete-conversation', function (e) {
@@ -119,7 +119,8 @@ define(['jquery',
                         //console.log('up');
                     } else {
                         //console.log('down')
-                        $(this).scrollTop($(this)[0].scrollHeight); //When a group is open, scroll to bottom of conversation
+
+                        scrollBottomOfChat($(this));
                     }
                 });
         });
@@ -157,11 +158,9 @@ define(['jquery',
                         console.log("refreshed");
                         if (numberOfConversations != data.length) {
                             numberOfConversations = data.length;
-                            //console.log(data[data.length-1]);
                             $('#listOfPrivateConversations').html($(''));
                             $('#listOfSurgeryConversations').html($(''));
                             populatePrivateConversations(data);
-                            //appendSingleNewConversation(data); //This will append the last conversation added to the array
                         } else {
                             populatePrivateConversationsRefresh(data);
                         }
@@ -220,18 +219,18 @@ define(['jquery',
                         communicator.findSurgeryMessages(communicationGroup.SurgeryID,
                             function(messages) {
                                 var chatPanel = $('.panelly[data-surgery-id="' + communicationGroup.SurgeryID + '"]');
-
                                 chatPanel.html(chatTemplate({ Group: communicationGroup, Messages: messages }));
+
+                                scrollBottomOfChat(chatPanel);
                             });
                     } else {
                         communicator.findPersonalMessages(OpFlow.AuthorizedUser,
                             communicationGroup.CommunicationUserID,
                             function(messages) {
-                                var chatPanel = $('.panelly[data-communication-user-id="' +
-                                    communicationGroup.CommunicationUserID +
-                                    '"]');
-
+                                var chatPanel = $('.panelly[data-communication-user-id="' + communicationGroup.CommunicationUserID + '"]');
                                 chatPanel.html(chatTemplate({ Group: communicationGroup, Messages: messages }));
+
+                                scrollBottomOfChat(chatPanel);
                             });
                     }
                 });
@@ -252,62 +251,36 @@ define(['jquery',
                         communicator.findSurgeryMessages(item.SurgeryID, function (messages) {
                             var chatPanel = $('.panelly[data-surgery-id="' + item.SurgeryID + '"]');
                             chatPanel.html(chatTemplate({ Group: item, Messages: messages }));
-                        
+
+                            scrollBottomOfChat(chatPanel);
                         });
                     }
                     else{
                         $('#' + i).html('');
                         communicator.findPersonalMessages(OpFlow.AuthorizedUser, item.CommunicationUserID, function (messages) {
                             var chatPanel = $('.panelly[data-communication-user-id="' + item.CommunicationUserID + '"]');
-
                             chatPanel.html(chatTemplate({ Group: item, Messages: messages }));
+
+                            scrollBottomOfChat(chatPanel);
                         });
                     
                     }
                 }
             });
-        }
+        };
+
+        function scrollBottomOfChat(chatPanel) {
+            var scroller = chatPanel.find('.chat-scroller');
+            scroller.scrollTop(scroller[0].scrollHeight);
+        };
 
     function populateListOfUsers(data) {
         var roleName;
         $('#listOfAllUsers').empty();
         $.each(data, function (i, item) {
-            if(item.RoleID == "1"){
-                roleName = "Surgeon";
-            }
-            else if(item.RoleID == "2"){
-                roleName = "Circulator";
-            }
-            else if(item.RoleID == "3"){
-                roleName = "Scrub Tech";
-            }
-            else if(item.RoleID == "4"){
-                roleName = "CRNA";
-            }
-            else if(item.RoleID == "5"){
-                roleName = "PA";
-            }
-            else if(item.RoleID == "7"){
-                roleName = "Front Desk";
-            }
-            else if(item.RoleID == "8"){
-                roleName = "Scheduler";
-            }
-            else if(item.RoleID == "9"){
-                roleName = "Administration";
-            }
-            else if(item.RoleID == "10"){
-                roleName = "Vendor Rep";
-            }
-            else if(item.RoleID == "11"){
-                roleName = "Anesthesiologist";
-            }
-            else{
-                roleName = "Error Finding Role";
-            }
             $('#listOfAllUsers').append($('<option>', { 
                 value: item.UserID,
-                text : roleName + ': ' + item.LastName + ', ' + item.FirstName
+                text: window.getStaffRoleNameByStaffRoleId(item.RoleID) + ': ' + item.LastName + ', ' + item.FirstName
             }));
         });
     }
@@ -316,7 +289,13 @@ define(['jquery',
         var allActivePrivateConversations = $("#listOfPrivateConversations").children().children().children().text(); //This will return text that exists in the titles of the private conversations
         if(!allActivePrivateConversations.includes(name)){
             arrayOfLatestInsertTimestamps.push("New conversation"); //push this so it will be able to grab new data
-            $('#listOfPrivateConversations').append($('<div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>'+ name +'</i></b></div></div><div id="' + numberOfConversations + '" class="panelly" style="display: none; max-height: 150px; overflow: auto"> <div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'))
+            $('#listOfPrivateConversations').append($(
+                '<div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>' +
+                name +
+                '</i></b></div></div><div id="' +
+                numberOfConversations +
+                '" class="panelly" style="display: none; max-height: 150px; overflow: auto"> <div class="input-group"><input class="form-control" type="text" placeholder="Send Message...">' +
+                '<span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'));
         }
         else{
             alert("Conversation has already been started with " + name);
