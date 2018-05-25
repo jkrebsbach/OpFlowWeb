@@ -1,13 +1,8 @@
-define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
+define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], function($, opflowXhr, opflowSocket) {
 
     // Private members
-    function card() {
+    function communicator() {
         return {
-            CardId: null,
-            ProcedureID: null,
-            SpecialtyID: null,
-            ProcedureDescription: null,
-            CardDescription: null
         };
     }
 
@@ -15,11 +10,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
     return {
 
         /**
-         * Returns an empty Card object.
-         * @return Card
+         * Returns an empty Communicator object.
+         * @return Communicator
          */
         new: function() {
-            return card();
+            return communicator();
         },
 
         /**
@@ -92,23 +87,29 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
 
         },
 
+        sendCommunication(value, message, successCallback) {
+            var socket = opflowSocket.getSocketChannel(true);
+
+            socket.server.send(value, message)
+                .done(successCallback);
+        },
+
+        attachToSocket(messageReceiveFunction) {
+            var socket = opflowSocket.getSocketChannel(false);
+
+            socket.client.broadcastMessage = messageReceiveFunction;
+        },
+
         /**
          * Send a message to the surgery communication group.
          * @param cardObject
          * @param function successCallback
          */
         sendSurgeryMessage: function(surgeryId, message, successCallback) {
-            opflowXhr.put(
-                '/api/message?' + $.param(
-                    {
-                        surgeryId: surgeryId
-                    }
-                ),
-                {
-                    message: message
-                },
-                successCallback
-            );
+            var socket = opflowSocket.getSocketChannel(true);
+
+            socket.server.sendSurgeryMessage(surgeryId, message)
+                .done(successCallback);
         },
 
         /**
@@ -117,17 +118,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         sendPrivateMessage: function (recipientId, message, successCallback) {
-            opflowXhr.put(
-                '/api/message?' + $.param(
-                    {
-                        communicationUserId: recipientId
-                    }
-                ),
-                {
-                    message: message
-                },
-                successCallback
-            );
+            var socket = opflowSocket.getSocketChannel(true);
+
+            socket.server.sendPrivateMessage(recipientId, message)
+                .done(successCallback);
         },
 
         /**
