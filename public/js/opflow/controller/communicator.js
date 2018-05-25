@@ -35,7 +35,9 @@ define(['jquery',
     var init = function() {
 
         $('#test-signalr').click(function () {
-            communicator.sendCommunication('MMM', 'NNN');
+            communicator.sendCommunication('MMM', 'NNN', function(data) {
+                var tmpInt = 0;
+            });
         });
 
         communicator.attachToSocket(function(name, message) {
@@ -235,31 +237,6 @@ define(['jquery',
                 });
         };
 
-        var appendSingleNewConversation =
-            function(data) { //This will be hit if a new conversation comes across in the 20 second refresh
-                if (data.SurgeryID != null) {
-                    //Get the name of the room, don't even lookup unless it's a Surgery Conversation
-                    surgery.get(data.SurgeryID,
-                        function(data) {
-                            $('#listOfSurgeryConversations').append($('<div class="list-group-item" data-surgery-id="' +
-                                item.SurgeryID +
-                                '" href="" style="background-color: #7fb4e1; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>' +
-                                data.CommunicationTargetName +
-                                '</i></b></div></div><div id="' +
-                                i +
-                                '" class="panelly" style="display: none; max-height: 150px; overflow: auto">  <span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span  class="fa fa-stack-1x">DR</span></span><span style="text-align:center">Yes, its at the front desk</span><br><br><div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class=" btn btn-default" type="button">SEND</button></span></div></div>'));
-
-                        });
-                } else {
-                    $('#listOfPrivateConversations').append($('<div class="list-group-item" data-surgery-id="' +
-                        item.SurgeryID +
-                        '" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>' +
-                        data.CommunicationTargetName +
-                        '</i></b></div></div><div id="' +
-                        i +
-                        '" class="panelly" style="display: none; max-height: 150px; overflow: auto">  <span class="fa-stack fa-1x"><i class="fa fa-comment-o fa-stack-2x"></i><span  class="fa fa-stack-1x">DR</span></span><span style="text-align:center">Yes, its at the front desk</span><br><br><div class="input-group"><input class="form-control" type="text" placeholder="Send Message..."><span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'));
-                }
-            };
 
     function populatePrivateConversationsRefresh(data){ //This is only hit on the 20 second page refresh
         $.each(data, function (i, item) {

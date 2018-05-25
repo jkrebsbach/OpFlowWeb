@@ -87,14 +87,15 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
 
         },
 
-        sendCommunication(value, message) {
-            var socket = opflowSocket.getSocketChannel();
+        sendCommunication(value, message, successCallback) {
+            var socket = opflowSocket.getSocketChannel(true);
 
-            socket.server.send(value, message);
+            socket.server.send(value, message)
+                .done(successCallback);
         },
 
         attachToSocket(messageReceiveFunction) {
-            var socket = opflowSocket.getSocketChannel();
+            var socket = opflowSocket.getSocketChannel(false);
 
             socket.client.broadcastMessage = messageReceiveFunction;
         },
