@@ -18,6 +18,8 @@ requirejs.config({
     paths: {
         jquery: '../vendor/jquery/dist/jquery',
         jqueryUi: '../vendor/jquery-ui',
+        signalr_core: '../vendor/signalr/jquery.signalR-2.2.3.min',
+        signalr_hubs: 'https://opflowservice.azurewebsites.net/signalr/hubs?',
         moment:'../vendor/moment/min/moment-with-locales.min',
         datepicker:'../vendor/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min',
         handlebars: '../vendor/handlebars/handlebars',
@@ -29,7 +31,9 @@ requirejs.config({
         slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'
     },
     shim: {
-        bootstrap: { deps: ['jquery']}
+        bootstrap: { deps: ['jquery'] },
+        signalr_core: { deps: ['jquery'], exports: '$.connection' },
+        signalr_hubs: { deps: ['signalr_core']}
     }
 });
 

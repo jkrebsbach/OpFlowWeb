@@ -34,7 +34,14 @@ define(['jquery',
      */
     var init = function() {
 
+        $('#test-signalr').click(function () {
+            communicator.sendCommunication('MMM', 'NNN');
+        });
 
+        communicator.attachToSocket(function(name, message) {
+            alert(name + ' - ' + message);
+        });
+        
         var today = moment().format('MM/DD/YYYY');
         $('#communication-start-date').val(today);
         $('#communication-end-date').val(today);

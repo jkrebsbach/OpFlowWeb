@@ -1,13 +1,8 @@
-define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
+define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], function($, opflowXhr, opflowSocket) {
 
     // Private members
-    function card() {
+    function communicator() {
         return {
-            CardId: null,
-            ProcedureID: null,
-            SpecialtyID: null,
-            ProcedureDescription: null,
-            CardDescription: null
         };
     }
 
@@ -15,11 +10,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
     return {
 
         /**
-         * Returns an empty Card object.
-         * @return Card
+         * Returns an empty Communicator object.
+         * @return Communicator
          */
         new: function() {
-            return card();
+            return communicator();
         },
 
         /**
@@ -90,6 +85,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         get: function(id, successCallback) {
 
+        },
+
+        sendCommunication(value, message) {
+            var socket = opflowSocket.getSocketChannel();
+
+            socket.server.send(value, message);
+        },
+
+        attachToSocket(messageReceiveFunction) {
+            var socket = opflowSocket.getSocketChannel();
+
+            socket.client.broadcastMessage = messageReceiveFunction;
         },
 
         /**
