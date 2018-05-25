@@ -174,7 +174,6 @@ define(['jquery',
         switch(option) {
             
             case 'loadSurgeon':
-            console.log(data);
                 $('#surgeonName').empty();
                 $.each(data, function (i, item) {
                     $('#surgeonName').append($('<option>', { 

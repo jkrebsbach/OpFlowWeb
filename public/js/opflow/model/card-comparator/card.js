@@ -1,14 +1,14 @@
 define([
     'jquery',
-    'opflow/model/cards'
+    'opflow/model/cards',
+    'opflow/model/flows'
 ], function (
     $,
-    cardModel
+    cardModel,
+    flowModel
     ) {
 
     // Common members for all card comparators
-
-
 
     // Public API
     return {
@@ -27,6 +27,9 @@ define([
             // Items belonging to this card
             var items = [];
 
+            // Flows associated with this card.
+            var flows = [];
+
             // Public API for an instance of a card comparator object.
 
             return {
@@ -42,21 +45,23 @@ define([
                     cardId = null;
                     cardDescription = null;
                     items = [];
+                    flows = [];
+
+                    if (theCardId == null) {
+                        return;
+                    }
 
                     cardModel.getDetails(theCardId, function(data) {
+
                         cardId = theCardId;
                         cardDescription = data.CardDescription;
                         items = data.CardItems;
-                        successCallback();
-                    });
-                },
 
-                /**
-                 * Returns the items array
-                 * @return {Array}
-                 */
-                getItems: function() {
-                    return items;
+                        flowModel.find(cardId, function(flowsForCard) {
+                            flows = flowsForCard;
+                            successCallback();
+                        });
+                    });
                 },
 
                 /**
@@ -88,6 +93,14 @@ define([
                  */
                 getId: function() {
                     return cardId;
+                },
+
+                /**
+                 * Return an array of Flows associated with this card.
+                 * @return {Array}
+                 */
+                getFlows: function() {
+                    return flows;
                 }
             }
         }

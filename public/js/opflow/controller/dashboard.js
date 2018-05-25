@@ -413,8 +413,6 @@ define([
             return;
         }
 
-        console.log('here');
-
         var compiledCardTemplate = hbr.compile(cardTemplate);
 
         cards.get(surgery.CardID, function (data) {

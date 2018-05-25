@@ -6,13 +6,15 @@ define([
     'handlebars',
     'opflow/controller/card-comparison-partials/card-selector',
     'opflow/model/card-comparator/comparator',
-    'opflow/model/cards'
+    'opflow/model/cards',
+    'opflow/model/card-comparator/flow-comparator'
 ], function(
     $,
     hbr,
     cardSelectorController,
     cardComparatorModel,
-    cards
+    cards,
+    flowComparator
     ) {
 
 
@@ -44,6 +46,23 @@ define([
                 cardComparatorModel.loadCardB($this.val());
             }
         });
+
+        // Refreshes the flow comparator when a new flow is selected.
+        var $flowSelectors = $('.selector-flow');
+        $flowSelectors.on('change', function(e) {
+            $(this).trigger('flow-selected');
+        });
+        $flowSelectors.on('flow-selected', function(e) {
+            var $this = $(this);
+            if ($this.attr('id') == 'card-a-flow') {
+                // Load flow into side A
+                flowComparator.loadFlowA($this.val());
+            } else {
+                // Load flow into side B
+                flowComparator.loadFlowB($this.val());
+            }
+        });
+
 
         // Event handler for Update Card Item Open Quantity buttons
         $cardItemsTarget.on('click', '.update-open-quantity', function(e) {
@@ -106,7 +125,6 @@ define([
     var updateHoldQuantity = function(cardId, itemId, newHoldQuantity, $elementToUpdate, $aLinkToRemove, $bLinkToRemove, $row) {
         // Persist the change to the API
         cards.updateHoldQuantity(cardId, itemId, newHoldQuantity, function(data) {
-            console.log(data);
             $elementToUpdate.text(newHoldQuantity);
             $aLinkToRemove.remove();
             $bLinkToRemove.remove();
