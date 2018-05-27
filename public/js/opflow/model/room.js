@@ -109,7 +109,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 {
                     Description: Description,
                     RoomTypeID: RoomTypeID,
-                    RoomGroupID, RoomGroupID
+                    RoomGroupID: RoomGroupID
                 },
                 successCallback
             );
