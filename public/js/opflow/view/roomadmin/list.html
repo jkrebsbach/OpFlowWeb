@@ -17,7 +17,7 @@
     </thead>
     <tbody id="listBody">
     <!-- Here is the layout of what the table looks like -->
-        {{#each this}}
+        {{#each Rooms}}
             <tr class="read-row" data-item-id="{{this.UserID}}">
                 <td class="col col-1 col-lg-1">
                     {{this.RoomID}}
@@ -41,10 +41,19 @@
                     {{this.RoomID}}
                 </td>
                 <td class="text-right">
-                    <input type="text" class="form-control item-edit-roomType" value="{{this.RoomType}}">
+                    <!--<input type="text" class="form-control item-edit-roomType" value="{{this.RoomType}}">-->
+                    <select class="form-control item-edit-roomType list-select" data-original-value="{{this.RoomTypeID}}">
+                        {{#each ../Types}}
+                        <option value="{{this.RoomTypeID}}">{{this.RoomTypeDescription}}</option>
+                        {{/each}}
+                    </select>
                 </td>
                 <td class="text-right">
-                    <input type="text" class="form-control item-edit-roomGroup" value="{{this.RoomGroup}}">
+                    <select class="form-control item-edit-roomGroup list-select" data-original-value="{{this.RoomTypeID}}">
+                        {{#each ../Groups}}
+                        <option value="{{this.RoomGroupID}}">{{this.RoomGroupDescription}}</option>
+                        {{/each}}
+                    </select>
                 </td>
                 <td class="text-right">
                     <input type="text" class="form-control item-edit-roomDescription" value="{{this.RoomDescription}}">

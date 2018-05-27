@@ -117,6 +117,46 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Adds a flow instruction to the specified flow and step.
+         * @param flowId
+         * @param smartPhraseId
+         * @param stepId
+         * @param successCallback
+         */
+        addInstruction: function(flowId, smartPhraseId, stepId, successCallback) {
+            opflowXhr.post(
+                '/api/flow/flowPhrase?' + $.param(
+                    {
+                        flowId: flowId,
+                        smartPhraseId: smartPhraseId,
+                        stepId: stepId
+                    }
+                ),
+                {},
+                successCallback
+            )
+        },
+
+        /**
+         * Removes an instruction from a flow.
+         * @param flowId
+         * @param smartPhraseId
+         * @param successCallback
+         */
+        removeInstruction: function(flowId, smartPhraseId, successCallback) {
+            opflowXhr.delete(
+                '/api/flow/flowPhrase?' + $.param(
+                    {
+                        flowId: flowId,
+                        smartPhraseId: smartPhraseId
+                    }
+                ),
+                {},
+                successCallback
+            );
+        },
+
+        /**
          * Saves the provided Flow object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
          * @param function successCallback

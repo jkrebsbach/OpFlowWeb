@@ -27,9 +27,6 @@ define([
      * @private
      */
     var _refresh = function() {
-        console.log(a.getSteps());
-        console.log(b.getSteps());
-
         if (a.getId() == null || b.getId() == null) {
             return;
         }
@@ -56,6 +53,14 @@ define([
          */
         loadFlowB: function(flowId) {
             b.load(flowId, _refresh);
+        },
+
+        getFlowA: function() {
+            return a;
+        },
+
+        getFlowB: function() {
+            return b;
         }
     };
 });

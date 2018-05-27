@@ -7,14 +7,16 @@ define([
     'opflow/controller/card-comparison-partials/card-selector',
     'opflow/model/card-comparator/comparator',
     'opflow/model/cards',
-    'opflow/model/card-comparator/flow-comparator'
+    'opflow/model/card-comparator/flow-comparator',
+    'opflow/model/flows'
 ], function(
     $,
     hbr,
     cardSelectorController,
     cardComparatorModel,
     cards,
-    flowComparator
+    flowComparator,
+    flowModel
     ) {
 
 
@@ -110,6 +112,80 @@ define([
                 $this.data('update-side'),
                 $this.data('item-description')
             );
+        });
+
+        // Event handler for Copy Instruction button
+        var $flowDetails = $('.flow-details');
+        $flowDetails.on('click', '.copy-instruction-btn', function(e) {
+            var $btn = $(e.target);
+            var $container = $(this).closest('.flow-details');
+            var $oppositeContainer;
+            var smartPhraseId = $btn.data('smartphrase-id');
+            var validFlowSteps = [];
+            var copyToFlowId;
+
+            var $copyToFlowBtn = $('#copy-to-flow-btn');
+            $copyToFlowBtn.off();
+
+            if ($container.attr('id') == 'flow-a-details-target') {
+                copyToFlowId = flowComparator.getFlowB().getId();
+                validFlowSteps = flowComparator.getFlowB().getSteps();
+                $oppositeContainer = $container.parent().parent().find('#flow-b-details-target');
+            } else {
+                copyToFlowId = flowComparator.getFlowA().getId();
+                validFlowSteps = flowComparator.getFlowA().getSteps();
+                $oppositeContainer = $container.parent().parent().find('#flow-a-details-target');
+            }
+
+            // Ask which step to apply the instruction to and display the modal.
+            var $flowStepsSelect = $('#flow-steps');
+            $flowStepsSelect.find('option').remove();
+            $.each(validFlowSteps, function() {
+                var html = '<option value="' + this.StepID + '">' + this.StepDescription + '</option>';
+                $flowStepsSelect.append(html);
+            });
+            $('#copy-instruction-modal').modal('show');
+
+            // Event handler for Copy To Flow button
+            $('#copy-to-flow-btn').on('click', function(e) {
+                e.preventDefault();
+                flowModel.addInstruction(copyToFlowId, smartPhraseId, $flowStepsSelect.val(), function() {
+                    // Add the new instruction to the bottom of the list..
+                    console.log($oppositeContainer.find('tbody').first());
+                    $oppositeContainer.find('tbody').first().append($(
+                        '<tr>' +
+                            '<td>' + $('#flow-steps option:selected').text() + '</td>' +
+                            '<td>' + $btn.parent().parent().find('.flow-step-instruction').text() + '</td>' +
+                        '</tr>')
+                    );
+
+                    // Notify user of a successful transaction
+                    alert('Instruction added successfully to bottom of list.');
+                });
+            });
+        });
+
+        $flowDetails.on('click', '.delete-instruction-btn', function(e) {
+            e.preventDefault();
+            var $btn = $(e.target);
+            var $container = $(this).closest('.flow-details');
+            var flowId;
+
+            if ($container.attr('id') == 'flow-a-details-target') {
+                flowId = flowComparator.getFlowA().getId();
+            } else {
+                flowId = flowComparator.getFlowB().getId();
+            }
+
+            var reallyDelete = window.confirm('Are you sure you want to remove this instruction?');
+            if (!reallyDelete) {
+                return;
+            }
+
+            flowModel.removeInstruction(flowId, $btn.data('smartphrase-id'), function(data) {
+                $btn.closest('tr').remove();
+                alert('Instruction removed successfully.');
+            });
         });
     };
 

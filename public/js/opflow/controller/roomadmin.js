@@ -100,7 +100,7 @@ define(['jquery',
                     var roomType = $editRow.find('.item-edit-roomType').val();
                     var roomGroup = $editRow.find('.item-edit-roomGroup').val();
                     var roomDescription = $editRow.find('.item-edit-roomDescription').val();
-                    room.editRoom(roomId, roomDescription, roomType, roomGroup,function (data) {
+                    room.editRoom(roomId, roomDescription, roomType, roomGroup, function (data) {
                         searchRoomsByGroupOrType();
                     });
                 })
@@ -131,12 +131,23 @@ define(['jquery',
             var groupId = $('#group').val();
             var typeId = $('#group').val();
 
+            // console.log(types);
+            // console.log(groups);
+
             room.get(
                 groupId, typeId, function (data) {
+                    console.log(data);
+                    console.log(groups);
+                    console.log(types);
+                    var context = {
+                        Rooms: data,
+                        Groups: groups,
+                        Types: types
+                    };
                     var compiledListTemplate = hbr.compile(listTemplate);
 
                     // Insert the compiled app-header-template into the DOM.
-                    $('#search-list-target').html(compiledListTemplate(data));
+                    $('#search-list-target').html(compiledListTemplate(context));
 
                     // load role & specialty dropdowns in grid
                     refreshPage();
@@ -146,7 +157,6 @@ define(['jquery',
 
         var populateGroupDropdown = function () {
             var $groupSelects = $('.group-select');
-
 
             $groupSelects.empty();
             $groupSelects.append($('<option value=""></option'));
