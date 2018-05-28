@@ -38,7 +38,12 @@ requirejs.config({
 });
 
 // Start the main app logic.
-requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, moment) {
+requirejs(['jquery',
+    'handlebars',
+    'bootstrap',
+    'moment',
+    'text!opflow/view/partials/app-navbar-template.html'],
+    function ($, hbr, bs, moment, navigationTemplate) {
 
     var loginPage = '/index.html';
 
@@ -144,6 +149,13 @@ requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, 
             success: function(data) {
                 OpFlow.AuthorizedUser = data;
 
+                // Setup navigation bar per user permissions
+                var context = { IsAdmin: (data.RoleType == 'Admin' ? 'Y' : 'N') };
+
+                var procedureEditModalTemplate = hbr.compile(navigationTemplate);
+                $('#application-navbar').html(procedureEditModalTemplate(context));
+
+                // Display logout prompt
                 var authenticationToken = '<p>' + data.Title + ' ' + data.LastName +
                     ' <a href="#" id="sign-out-button">[SignOut]</a>' + '</p>';
 
@@ -156,8 +168,10 @@ requirejs(['jquery', 'handlebars', 'bootstrap', 'moment'], function($, hbr, bs, 
             }
         });
 
+
+
         // Enable submenus on the global navigation menu
-        $('.dropdown-menu a.dropdown-toggle').on('click', function(e) {
+        $('#application-navbar').on('click', '.dropdown-menu a.dropdown-toggle', function(e) {
             if (!$(this).next().hasClass('show')) {
                 $(this).parents('.dropdown-menu').first().find('.show').removeClass("show");
             }

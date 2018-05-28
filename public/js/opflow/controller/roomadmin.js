@@ -18,7 +18,12 @@ define(['jquery',
      * Initialize the page.
      * @return void
      */
-        var init = function() {
+        var init = function () {
+
+            // Admin users only
+            if (OpFlow.AuthorizedUser.RoleType != 'Admin')
+                window.location = '/Home.html';
+
             $("#content-app-heading").on("click", '#searchButton', function () {
                 searchRoomsByGroupOrType();
             });
