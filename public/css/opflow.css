@@ -456,11 +456,11 @@ thead.fixedHeader th {
 }
 
 .chat-panel {
-    background: white;
     border: 1px solid black;
 }
 
 .chat-scroller {
+    background: white;
     height: 100px;
     max-height: 100px;
     overflow: auto;

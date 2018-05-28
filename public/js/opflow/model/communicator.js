@@ -91,6 +91,9 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
             var socket = opflowSocket.getSocketChannel(false);
 
             socket.client.broadcastMessage = messageReceiveFunction;
+
+            // Must register listeners before we can start the socket
+            opflowSocket.startConnection();
         },
 
         /**

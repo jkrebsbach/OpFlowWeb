@@ -1,5 +1,19 @@
 ﻿<!-- Communication Group template-->
 {{#each this.Groups}}
+
+{{#ifvalue ../HideToggle value="Y"}}
+<div class="chat-scroller">
+</div>
+    
+<div class="input-group communication-send-panel">
+    <input class="form-control" type="text" placeholder="Send Message...">
+    <span class="input-group-btn">
+        <button class="chat-panel-send btn btn-default send-message-button" type="button"
+                data-surgery-id="{{SurgeryID}}"
+                data-communication-user-id="{{CommunicationUserID}}">SEND</button>
+    </span>
+</div>
+{{else}}
 <div class="list-group-item"
      data-surgery-id="{{SurgeryID}}"
      data-communication-user-id="{{CommunicationUserID}}"
@@ -10,8 +24,22 @@
     {{/ifvalue}}
     <div><b><i class="communication-target">{{CommunicationTargetName}}</i></b></div>
 </div>
-<div class="panelly" style="display: none;" 
+<div class="panelly" style="display: none;"
      data-surgery-id="{{SurgeryID}}"
      data-communication-user-id="{{CommunicationUserID}}">
+    
+    <div class="chat-scroller">
+    </div>
+    
+    <div class="input-group communication-send-panel">
+        <input class="form-control" type="text" placeholder="Send Message...">
+        <span class="input-group-btn">
+            <button class="chat-panel-send btn btn-default send-message-button" type="button"
+                    data-surgery-id="{{SurgeryID}}"
+                    data-communication-user-id="{{CommunicationUserID}}">SEND</button>
+        </span>
+    </div>
 </div>
+{{/ifvalue}}
+
 {{/each}}

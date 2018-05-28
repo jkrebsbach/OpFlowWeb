@@ -31,9 +31,6 @@ define(['jquery',
             errorHandler();
         };
 
-        $.connection.hub.start({ withCredentials: false }).done(function () {
-            // TODO: do some validation, raise some events
-        });
     };
 
     // Initialize socket communication
@@ -62,6 +59,13 @@ define(['jquery',
             } else {
                 return appHub;
             }
+        },
+
+        startConnection: function() {
+
+            $.connection.hub.start({ withCredentials: false }).done(function () {
+                // TODO: do some validation, raise some events
+            });
         }
     };
 });

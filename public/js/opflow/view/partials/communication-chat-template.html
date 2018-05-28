@@ -1,19 +1,9 @@
-<div class="chat-scroller">
-    {{#each this.Messages}}
-    <div>
-        <span class="fa-stack fa-1x">
-            <i class="fa fa-comment-o fa-stack-2x" style="color:{{roleColor SenderRoleID}}"></i>
-            <span class="fa fa-stack-1x" style="color:{{roleColor SenderRoleID}}">{{UserName}}</span>
-        </span>
-        <span style="text-align: center">{{formatDate InsertTimestamp 'HH:mm'}} {{Message}}</span>
-    </div>
-    {{/each}}
-</div>
-<div class="input-group communication-send-panel">
-    <input class="form-control" type="text" placeholder="Send Message...">
-    <span class="input-group-btn">
-        <button class="chat-panel-send btn btn-default send-message-button" type="button"
-                data-surgery-id="{{this.Group.SurgeryID}}"
-                data-communication-user-id="{{this.Group.CommunicationUserID}}">SEND</button>
+{{#each this.Messages}}
+<div>
+    <span class="fa-stack fa-1x">
+        <i class="fa fa-comment-o fa-stack-2x" style="color:{{roleColor SenderRoleID}}"></i>
+        <span class="fa fa-stack-1x" style="color:{{roleColor SenderRoleID}}">{{UserName}}</span>
     </span>
+    <span style="text-align: center">{{formatDate InsertTimestamp 'HH:mm'}} {{Message}}</span>
 </div>
+{{/each}}
