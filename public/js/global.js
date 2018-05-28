@@ -150,7 +150,13 @@ requirejs(['jquery',
                 OpFlow.AuthorizedUser = data;
 
                 // Setup navigation bar per user permissions
-                var context = { IsAdmin: (data.RoleType == 'Admin' ? 'Y' : 'N') };
+                var context =
+                {
+                    IsAdmin: (data.RoleType == 'Admin' ? 'Y' : 'N'),
+                        IsCardUser: (data.RoleID == 1 ||
+                            data.RoleID == 5 ||
+                            data.RoleID == 9 ? 'Y' : 'N') // Surgeon, PA, or Admin
+                };
 
                 var procedureEditModalTemplate = hbr.compile(navigationTemplate);
                 $('#application-navbar').html(procedureEditModalTemplate(context));
