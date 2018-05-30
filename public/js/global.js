@@ -149,13 +149,15 @@ requirejs(['jquery',
             success: function(data) {
                 OpFlow.AuthorizedUser = data;
 
+                var isAdmin = data.RoleType == 'Admin';
+                var isCardUser = // Surgeon, PA, or Admin
+                    (data.RoleID == 1 || data.RoleID == 5 || data.RoleID == 9);
+
                 // Setup navigation bar per user permissions
                 var context =
                 {
-                    IsAdmin: (data.RoleType == 'Admin' ? 'Y' : 'N'),
-                        IsCardUser: (data.RoleID == 1 ||
-                            data.RoleID == 5 ||
-                            data.RoleID == 9 ? 'Y' : 'N') // Surgeon, PA, or Admin
+                    IsAdmin: isAdmin ? 'Y' : 'N',
+                    IsCardUser: isCardUser ? 'Y' : 'N'
                 };
 
                 var procedureEditModalTemplate = hbr.compile(navigationTemplate);
@@ -166,6 +168,14 @@ requirejs(['jquery',
                     ' <a href="#" id="sign-out-button">[SignOut]</a>' + '</p>';
 
                 $('#current-user-name').append(authenticationToken);
+
+                // Check for element decoration indicating a restricted page
+                if (!isAdmin && $('.admin-restricted-page').length > 0) {
+                    window.location = '/Home.html';
+                }
+                if (!isCardUser && $('.card-user-retricted-page').length > 0) {
+                    window.location = '/Home.html';
+                }
             },
             error: function(data) {
                 if (data.status === 401) {

@@ -23,10 +23,6 @@ define(['jquery',
 
         var init = function() {
 
-            // Admin users only
-            if (OpFlow.AuthorizedUser.RoleType != 'Admin')
-                window.location = '/Home.html';
-
             $("#content-app-heading").on("click", '#searchButton', function () {
                 searchUsersByOption();
             });
