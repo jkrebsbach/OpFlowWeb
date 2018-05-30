@@ -30,11 +30,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          * @param id
          * @param function successCallback
          */
-        get: function (groupId, typeId, successCallback) {
+        get: function (roomGroupId, typeId, successCallback) {
             opflowXhr.get(
                 '/api/room',
                 {
-                    groupId: groupId,
+                    roomGroupId: roomGroupId,
                     typeId: typeId
                 },
                 successCallback
@@ -63,6 +63,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 '/api/room/types',
                 {
                 },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes a list of room groups to the success callback.
+         * @param successCallback
+         */
+        getGroups: function(successCallback) {
+            opflowXhr.get(
+                '/api/room/groups',
+                {},
                 successCallback
             );
         },
@@ -113,8 +125,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
-        },
-
-
+        }
     };
 });

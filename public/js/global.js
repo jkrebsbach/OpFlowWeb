@@ -158,8 +158,8 @@ requirejs(['jquery',
                             data.RoleID == 9 ? 'Y' : 'N') // Surgeon, PA, or Admin
                 };
 
-                var procedureEditModalTemplate = hbr.compile(navigationTemplate);
-                $('#application-navbar').html(procedureEditModalTemplate(context));
+                var compiledNavigationTemplate = hbr.compile(navigationTemplate);
+                $('#application-navbar').html(compiledNavigationTemplate(context));
 
                 // Display logout prompt
                 var authenticationToken = '<p>' + data.Title + ' ' + data.LastName +

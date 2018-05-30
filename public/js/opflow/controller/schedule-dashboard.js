@@ -5,9 +5,15 @@ define([
     'jquery',
     'handlebars',
     'text!opflow/view/schedule-dashboard/app-content-header.html',
-    'text!opflow/view/schedule-dashboard/list.html',
-    'opflow/model/communicator'
-], function($, hbr, headerTemplate, listTemplate, communicator) {
+    'opflow/model/room',
+    'opflow/model/users'
+], function(
+    $,
+    hbr,
+    headerTemplate,
+    roomModel,
+    usersModel
+    ) {
 
     /**
      * Initialize the page.
@@ -17,14 +23,45 @@ define([
 
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeader = hbr.compile(headerTemplate);
+
         var headerContext = { opflow: OpFlow };
 
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader(headerContext));
+        roomModel.getGroups(function(roomGroups) {
+            headerContext.roomGroups = roomGroups;
 
-//        var listContext = {};
-//        var compiledListTemplate = hbr.compile(listTemplate);
-//        $('#flow-list-target').html(compiledListTemplate(listContext));
+            usersModel.searchUsers(null, 1, function(surgeons) {
+                headerContext.surgeons = surgeons;
+
+                // Insert the compiled app-header-template into the DOM.
+                $('#content-app-heading').html(compiledHeader(headerContext));
+
+                // Force and update of the Rooms dropdown
+                $('#room-group').trigger('room-group-selected');
+            });
+
+        });
+
+        // Update the Room dropdown when the Room Group selection changes.
+        var $contentAppHeading = $('#content-app-heading');
+        $contentAppHeading.on('change', '#room-group', function(e) {
+            e.preventDefault();
+            $(this).trigger('room-group-selected');
+        });
+        $contentAppHeading.on('room-group-selected', '#room-group', function(e) {
+            roomModel.get($(this).val(), null, function(rooms) {
+
+                var $roomsSelect = $('#room');
+                $roomsSelect.find('option').remove();
+                $.each(rooms, function() {
+                    var html = '<option value="' + this.RoomID + '">' + this.RoomDescription + '</option>';
+                    $roomsSelect.append(html);
+                });
+
+            });
+        });
+
+
+
     };
 
     // Initialize the page.
