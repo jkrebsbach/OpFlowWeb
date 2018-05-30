@@ -4,16 +4,20 @@
 define([
     'jquery',
     'handlebars',
+    'moment',
     'text!opflow/view/schedule-dashboard/app-content-header.html',
     'opflow/model/room',
     'opflow/model/users'
 ], function(
     $,
     hbr,
+    moment,
     headerTemplate,
     roomModel,
     usersModel
     ) {
+
+    var filterStartTime = moment();
 
     /**
      * Initialize the page.
@@ -21,24 +25,29 @@ define([
      */
     var init = function() {
 
+        // Set the report start time to one hour before the current time, rounded to the nearest top hour.
+        filterStartTime = filterStartTime.startOf('hour').subtract(1, 'hours');
+
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeader = hbr.compile(headerTemplate);
 
         var headerContext = { opflow: OpFlow };
 
+        // jQuery object containing the DOM of filter results.
+        var $filterResults = $('#filter-results');
+
+        // Load data into filter dropdowns
         roomModel.getGroups(function(roomGroups) {
             headerContext.roomGroups = roomGroups;
-
             usersModel.searchUsers(null, 1, function(surgeons) {
                 headerContext.surgeons = surgeons;
-
+                headerContext.filterDate = moment(filterStartTime).format('YYYY-MM-DD');
                 // Insert the compiled app-header-template into the DOM.
                 $('#content-app-heading').html(compiledHeader(headerContext));
-
                 // Force and update of the Rooms dropdown
                 $('#room-group').trigger('room-group-selected');
+                _refresh();
             });
-
         });
 
         // Update the Room dropdown when the Room Group selection changes.
@@ -56,10 +65,36 @@ define([
                     var html = '<option value="' + this.RoomID + '">' + this.RoomDescription + '</option>';
                     $roomsSelect.append(html);
                 });
-
             });
         });
 
+        // Event handler for surgery information link
+        $filterResults.on('click', '.surgery-info-btn', function(e) {
+            e.preventDefault();
+            $('#surgery-info-modal').modal('show');
+        });
+
+        // Event handler for surgery messaging link
+        $filterResults.on('click', '.messaging-btn', function(e) {
+            e.preventDefault();
+            $('#messaging-modal').modal('show');
+        });
+
+    };
+
+    var _refresh = function() {
+
+        var context = {};
+
+        // Calculate the six times to display on the screen.
+        var timeIntervals = [];
+        var currentTimeInterval = filterStartTime;
+        for (var i = 0; i < 6; i++) {
+            timeIntervals.push(currentTimeInterval);
+            $('#time-interval-' + i).text(currentTimeInterval.format('h A'));
+            currentTimeInterval.add(1, 'hours');
+        }
+        context.timeIntervals = timeIntervals;
 
 
     };

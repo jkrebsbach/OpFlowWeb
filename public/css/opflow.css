@@ -484,6 +484,16 @@ thead.fixedHeader th {
 }
 
 .schedule-dashboard-panel {
-    border: 1px solid #999999;
-    border-radius: 8px;
+    border: 1px solid #ddd;
+    border-radius: 0;
+}
+
+#filter-results * {
+    font-size: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+#filter-results em {
+    font-size: 22px
 }
