@@ -32,6 +32,10 @@ define(['jquery',
                 searchPhrases();
             });
 
+            $('#content-app-heading').on("click", '#clearButton', function () {
+                clearFilters();
+            });
+
             $('#content-app-heading').on("change", '.specialty-select', function () {
                 filterUsers();
             });
@@ -72,6 +76,14 @@ define(['jquery',
                 else
                     userSelect.hide();
             });
+        }
+
+        var clearFilters = function () {
+            $('.category-select').val('');
+            $('.specialty-select').val('');
+            $('.user-select').val('');
+
+            filterUsers();
         }
 
         var searchPhrases = function() {
