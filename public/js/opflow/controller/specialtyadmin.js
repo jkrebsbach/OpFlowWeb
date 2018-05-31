@@ -17,10 +17,6 @@ define(['jquery',
      */
         var init = function() {
 
-            // Admin users only
-            if (OpFlow.AuthorizedUser.RoleType != 'Admin')
-                window.location = '/Home.html';
-
             $('.action-buttons-table').on("click", '#new-specialty-button', function () {
                 showNewSpecialtyModal();
             });

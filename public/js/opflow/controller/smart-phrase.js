@@ -20,10 +20,6 @@ define(['jquery',
          */
         var init = function () {
 
-            // Admin users only
-            if (OpFlow.AuthorizedUser.RoleType != 'Admin')
-                window.location = '/Home.html';
-
             $('.action-buttons-table').on("click", '#new-smart-phrase-button', function () {
                 showNewSmartPhraseModal();
             });
@@ -34,6 +30,10 @@ define(['jquery',
 
             $('#content-app-heading').on("click", '#searchButton', function () {
                 searchPhrases();
+            });
+
+            $('#content-app-heading').on("click", '#clearButton', function () {
+                clearFilters();
             });
 
             $('#content-app-heading').on("change", '.specialty-select', function () {
@@ -76,6 +76,14 @@ define(['jquery',
                 else
                     userSelect.hide();
             });
+        }
+
+        var clearFilters = function () {
+            $('.category-select').val('');
+            $('.specialty-select').val('');
+            $('.user-select').val('');
+
+            filterUsers();
         }
 
         var searchPhrases = function() {
