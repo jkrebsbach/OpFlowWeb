@@ -7,17 +7,23 @@ define([
     'moment',
     'text!opflow/view/schedule-dashboard/app-content-header.html',
     'opflow/model/room',
-    'opflow/model/users'
+    'opflow/model/users',
+    'text!opflow/view/partials/flow-step-instructions-template.html',
+    'opflow/model/surgery'
 ], function(
     $,
     hbr,
     moment,
     headerTemplate,
     roomModel,
-    usersModel
+    usersModel,
+    flowStepInstructionsTemplate,
+    surgeryModel
     ) {
 
     var filterStartTime = moment();
+
+    var compiledFlowStepInstructionsTemplate = hbr.compile(flowStepInstructionsTemplate);
 
     /**
      * Initialize the page.
@@ -89,12 +95,27 @@ define([
         // Calculate the six times to display on the screen.
         var timeIntervals = [];
         var currentTimeInterval = filterStartTime;
-        for (var i = 0; i < 6; i++) {
+        for (var i = 0; i < 11; i++) {
             timeIntervals.push(currentTimeInterval);
             $('#time-interval-' + i).text(currentTimeInterval.format('h A'));
-            currentTimeInterval.add(1, 'hours');
+            currentTimeInterval.add(30, 'minutes');
         }
         context.timeIntervals = timeIntervals;
+
+        // Define search parameters
+        var surgeonUserId = $('#surgeon').val();
+        var roomId = $('#room').val();
+        var begDate = filterStartTime.format('YYYY-MM-DD HH:mm');
+        var endDate = currentTimeInterval.format('YYYY-MM-DD HH:mm');
+
+        // Define null values for unspecified filters
+        if (surgeonUserId == 0 || surgeonUserId == '') surgeonUserId = null;
+        if (roomId == 0 || roomId == '') roomId = null;
+
+        surgeryModel.searchCases(surgeonUserId, roomId, null, null, begDate, endDate, function(data) {
+            console.log('Search Results:');
+            console.log(data);
+        });
 
 
     };
