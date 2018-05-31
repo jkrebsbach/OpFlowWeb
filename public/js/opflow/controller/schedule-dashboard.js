@@ -46,7 +46,7 @@ define([
         var headerContext = { opflow: OpFlow };
 
         // jQuery object containing the DOM of filter results.
-        var $filterResults = $('#filter-results');
+        var searchResults = $('#search-results');
 
         // Load data into filter dropdowns
         roomModel.getGroups(function(roomGroups) {
@@ -85,15 +85,27 @@ define([
         });
 
         // Event handler for surgery information link
-        $filterResults.on('click', '.surgery-info-btn', function(e) {
+        searchResults.on('click', '.surgery-info-btn', function(e) {
             e.preventDefault();
             $('#surgery-info-modal').modal('show');
         });
 
         // Event handler for surgery messaging link
-        $filterResults.on('click', '.messaging-btn', function(e) {
+        searchResults.on('click', '.messaging-btn', function(e) {
             e.preventDefault();
             $('#messaging-modal').modal('show');
+        });
+
+        // Event handler for scroll left and scroll right arrows
+        searchResults.on('click', '#time-left-btn', function(e) {
+            e.preventDefault();
+            filterStartTime = filterStartTime.subtract(1, 'hours');
+            _refresh();
+        });
+        searchResults.on('click', '#time-right-btn', function(e) {
+            e.preventDefault();
+            filterStartTime = filterStartTime.add(1, 'hours');
+            _refresh();
         });
 
     };
@@ -108,11 +120,11 @@ define([
 
         // Calculate the six times to display on the screen.
         var timeIntervals = [];
-        var currentTimeInterval = filterStartTime;
+        var currentTimeInterval = filterStartTime.clone();
         var displayTimeIntervals = [];
         for (var i = 0; i < 11; i++) {
-            timeIntervals.push(currentTimeInterval);
-            if (i % 2 ==0) {
+            timeIntervals.push(currentTimeInterval.format('YYYY-MM-DD HH:mm'));
+            if (i % 2 == 0) {
                 displayTimeIntervals.push(currentTimeInterval.format('h A'));
             }
             currentTimeInterval.add(30, 'minutes');
@@ -144,9 +156,39 @@ define([
         if (roomId == 0 || roomId == '') roomId = null;
 
         surgeryModel.searchCases(surgeonUserId, roomId, null, null, begDate, endDate, function(allSurgeries) {
-//            console.log('Search Results:');
-//            console.log(allSurgeries);
 
+            if (typeof allSurgeries == 'undefined') {
+                // TODO: Display an empty schedule.
+                return;
+            }
+            var timeIntervalStartTime;
+            var surgeryStartTime;
+
+            // Loop through all surgeries matching the filters.
+            for (var i = 0; i < allSurgeries.length; i++) {
+
+                // Look for surgeries in each specifid room.
+                for (var j = 0; j < context.rooms.length; j++) {
+                    // TODO: Replace RoomDescription with RoomID
+                    if (allSurgeries[i].RoomDescription == context.rooms[j].RoomDescription) {
+
+                        // We found a surgery in this room.  Determine which time slot it belongs to.
+                        for (var k = 0; k < context.rooms[j].surgeryStartTimes.length; k++) {
+                            timeIntervalStartTime = moment(context.rooms[j].surgeryStartTimes[k].scheduleTime);
+                            surgeryStartTime = moment(allSurgeries[i].ScheduleTime);
+
+                            if (surgeryStartTime.isSameOrAfter(timeIntervalStartTime) && surgeryStartTime.isBefore(timeIntervalStartTime.add(30, 'minutes'))) {
+
+                                // The start time of the surgery falls within this schedule slot.
+                                context.rooms[j].surgeryStartTimes[k].surgeries.push(allSurgeries[i]);
+                            }
+                        }
+                    }
+                }
+
+            }
+
+            console.log(context);
 
 
 
