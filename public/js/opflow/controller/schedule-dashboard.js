@@ -9,7 +9,8 @@ define([
     'opflow/model/room',
     'opflow/model/users',
     'text!opflow/view/partials/flow-step-instructions-template.html',
-    'opflow/model/surgery'
+    'opflow/model/surgery',
+    'text!opflow/view/schedule-dashboard/results.html'
 ], function(
     $,
     hbr,
@@ -18,12 +19,17 @@ define([
     roomModel,
     usersModel,
     flowStepInstructionsTemplate,
-    surgeryModel
+    surgeryModel,
+    resultsTemplate
     ) {
 
     var filterStartTime = moment();
 
     var compiledFlowStepInstructionsTemplate = hbr.compile(flowStepInstructionsTemplate);
+
+    var compiledResultsTemplate = hbr.compile(resultsTemplate);
+
+    var rooms;
 
     /**
      * Initialize the page.
@@ -52,7 +58,6 @@ define([
                 $('#content-app-heading').html(compiledHeader(headerContext));
                 // Force and update of the Rooms dropdown
                 $('#room-group').trigger('room-group-selected');
-                _refresh();
             });
         });
 
@@ -63,14 +68,19 @@ define([
             $(this).trigger('room-group-selected');
         });
         $contentAppHeading.on('room-group-selected', '#room-group', function(e) {
-            roomModel.get($(this).val(), null, function(rooms) {
+            roomModel.get($(this).val(), null, function(roomsData) {
+
+                rooms = roomsData;
 
                 var $roomsSelect = $('#room');
                 $roomsSelect.find('option').remove();
-                $.each(rooms, function() {
+                $.each(roomsData, function() {
                     var html = '<option value="' + this.RoomID + '">' + this.RoomDescription + '</option>';
                     $roomsSelect.append(html);
                 });
+
+                _refresh();
+
             });
         });
 
@@ -88,6 +98,10 @@ define([
 
     };
 
+    /**
+     * Calculates search results and refreshes the page.
+     * @private
+     */
     var _refresh = function() {
 
         var context = {};
@@ -95,12 +109,29 @@ define([
         // Calculate the six times to display on the screen.
         var timeIntervals = [];
         var currentTimeInterval = filterStartTime;
+        var displayTimeIntervals = [];
         for (var i = 0; i < 11; i++) {
             timeIntervals.push(currentTimeInterval);
-            $('#time-interval-' + i).text(currentTimeInterval.format('h A'));
+            if (i % 2 ==0) {
+                displayTimeIntervals.push(currentTimeInterval.format('h A'));
+            }
             currentTimeInterval.add(30, 'minutes');
         }
         context.timeIntervals = timeIntervals;
+        context.displayTimeIntervals = displayTimeIntervals;
+        context.rooms = rooms;
+
+        for (var i = 0; i < context.rooms.length; i++) {
+            context.rooms[i].surgeryStartTimes = [];
+            for (var j = 0; j < context.timeIntervals.length; j++) {
+                context.rooms[i].surgeryStartTimes[j] = {
+                    scheduleTime:   context.timeIntervals[j],
+                    surgeries: []
+                };
+            }
+        }
+
+        console.log(context);
 
         // Define search parameters
         var surgeonUserId = $('#surgeon').val();
@@ -112,12 +143,47 @@ define([
         if (surgeonUserId == 0 || surgeonUserId == '') surgeonUserId = null;
         if (roomId == 0 || roomId == '') roomId = null;
 
-        surgeryModel.searchCases(surgeonUserId, roomId, null, null, begDate, endDate, function(data) {
-            console.log('Search Results:');
-            console.log(data);
+        surgeryModel.searchCases(surgeonUserId, roomId, null, null, begDate, endDate, function(allSurgeries) {
+//            console.log('Search Results:');
+//            console.log(allSurgeries);
+
+
+
+
+            $('#search-results').html(compiledResultsTemplate(context));
         });
 
 
+    };
+
+    /**
+     * Returns the CSS width property of the panel based on a surgery's start time and duration.
+     * @param startTime moment
+     * @param duration  int
+     * @returns {number}
+     */
+    var getDisplayWidth = function(startTime, duration) {
+        return 0;
+    };
+
+    /**
+     * Retrieves the flow, calculates its entire estimated elapsed time in minutes, and passes that
+     * value to the success callback.
+     * @param flowId int
+     * @param successCallback
+     */
+    var getElapsedTime = function(flowId, successCallback) {
+
+    };
+
+    /**
+     * Returns the moment of the end time of the surgery, based on the provided start time and duration in minutes.
+     * @param startTime moment
+     * @param duration int
+     * @returns {*}
+     */
+    var getEndTime = function(startTime, duration) {
+        return moment();
     };
 
     // Initialize the page.

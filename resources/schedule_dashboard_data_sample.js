@@ -1,12 +1,16 @@
 //  Data                                                                                    // Display
 var context = {
+    displayTimeIntervals: [
+    ],
+    timeIntervals: [
+    ],
     rooms: [
         {                                                                                   // Row
             roomId: 1,
             roomDescription: 'OR 1',                                                        // Row.column-1
             surgeryStartTimes: [
                 {
-                    ScheduleTime: '2018-05-31T09:00:00',                                    // 30 minute column
+                    scheduleTime: '2018-05-31T09:00:00',                                    // 30 minute column
                     surgeries: [
                         {                                                                   // Vertically stacked panel within the column
                             BundleDescription: 'BREAST, MASTECTOMY/REDUCTION',
@@ -66,5 +70,12 @@ var context = {
  *      - For each surgery with a non-zero overflow duration:
  *          - Append the surgery to the FIRST element in the context.rooms.surgeryStartTimes.surgeries array.
  *          - Determine the width of the panel, using the table above, based on the Overflow Duration.
+ *
+ * FUNCTIONS
+ * getDisplayWidth(startTime, endTime):int
+ * getElapsedTime(flowId):int (minutes)
+ * getEndTime(startTime, durationInMinutes):moment
+ *
+ *
  *
  */
