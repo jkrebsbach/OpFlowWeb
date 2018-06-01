@@ -165,6 +165,7 @@ define([
         };
 
         var populateGroupChatMessages = function(group) {
+            var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
             communicator.findSurgeryMessages(group.SurgeryID,
                 function (messages) {
                     if (messages.length > 0) {
