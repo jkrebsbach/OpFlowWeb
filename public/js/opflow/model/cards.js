@@ -171,11 +171,12 @@ define([
         },
 
 
-        getBundleDefault: function (bundleId, successCallback) {
+        getBundleDefault: function (bundleId, userId, successCallback) {
             opflowXhr.get(
                 '/api/card/bundledefault',
                 {
-                    bundleId: bundleId
+                    bundleId: bundleId,
+                    userId: userId
                 },
                 successCallback
             );
