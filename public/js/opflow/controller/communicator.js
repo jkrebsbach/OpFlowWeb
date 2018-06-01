@@ -292,7 +292,7 @@ define(['jquery',
                         scrollBottomOfChat(chatPanel);
                     });
             } else {
-                communicator.findPersonalMessages(OpFlow.AuthorizedUser,
+                communicator.findPersonalMessages(OpFlow.AuthorizedUser.UserID,
                     communicationGroup.CommunicationUserID,
                     function (messages) {
                         var chatPanel = $('.panelly[data-communication-user-id="' + communicationGroup.CommunicationUserID + '"]');
