@@ -182,6 +182,25 @@ define([
             );
         },
 
+        getImportSurgeons: function (successCallback) {
+            opflowXhr.get(
+                '/api/card/importSurgeons',
+                {
+                },
+                successCallback
+            );
+        },
+
+        getImportProcedures: function (importSurgeon, successCallback) {
+            opflowXhr.get(
+                '/api/card/importProcedures',
+                {
+                    importSurgeon: importSurgeon
+                },
+                successCallback
+            );
+        },
+
         getPulled: function(id, successCallback) {
             opflowXhr.get(
                 '/api/card/pulled',
