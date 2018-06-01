@@ -160,8 +160,8 @@ requirejs(['jquery',
                     IsCardUser: isCardUser ? 'Y' : 'N'
                 };
 
-                var procedureEditModalTemplate = hbr.compile(navigationTemplate);
-                $('#application-navbar').html(procedureEditModalTemplate(context));
+                var compiledNavigationTemplate = hbr.compile(navigationTemplate);
+                $('#application-navbar').html(compiledNavigationTemplate(context));
 
                 // Display logout prompt
                 var authenticationToken = '<p>' + data.Title + ' ' + data.LastName +
