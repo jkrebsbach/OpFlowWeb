@@ -46,7 +46,7 @@ define([
         var headerContext = { opflow: OpFlow };
 
         // jQuery object containing the DOM of filter results.
-        var searchResults = $('#search-results');
+        var $searchResults = $('#search-results');
 
         // Load data into filter dropdowns
         roomModel.getGroups(function(roomGroups) {
@@ -84,29 +84,39 @@ define([
             });
         });
 
+        // Event handler for date filter change (keep the time setting but update the date.
+        $contentAppHeading.on('change', '#date-select', function(e) {
+            var filterHour = filterStartTime.hour();
+            filterStartTime = moment($(this).val());
+            filterStartTime.hour(filterHour);
+            _refresh();
+        });
+
         // Event handler for surgery information link
-        searchResults.on('click', '.surgery-info-btn', function(e) {
+        $searchResults.on('click', '.surgery-info-btn', function(e) {
             e.preventDefault();
             $('#surgery-info-modal').modal('show');
         });
 
         // Event handler for surgery messaging link
-        searchResults.on('click', '.messaging-btn', function(e) {
+        $searchResults.on('click', '.messaging-btn', function(e) {
             e.preventDefault();
             $('#messaging-modal').modal('show');
         });
 
         // Event handler for scroll left and scroll right arrows
-        searchResults.on('click', '#time-left-btn', function(e) {
+        $searchResults.on('click', '#time-left-btn', function(e) {
             e.preventDefault();
             filterStartTime = filterStartTime.subtract(1, 'hours');
             _refresh();
         });
-        searchResults.on('click', '#time-right-btn', function(e) {
+        $searchResults.on('click', '#time-right-btn', function(e) {
             e.preventDefault();
             filterStartTime = filterStartTime.add(1, 'hours');
             _refresh();
         });
+
+
 
     };
 
@@ -143,8 +153,6 @@ define([
             }
         }
 
-        console.log(context);
-
         // Define search parameters
         var surgeonUserId = $('#surgeon').val();
         var roomId = $('#room').val();
@@ -179,18 +187,21 @@ define([
 
                             if (surgeryStartTime.isSameOrAfter(timeIntervalStartTime) && surgeryStartTime.isBefore(timeIntervalStartTime.add(30, 'minutes'))) {
 
+                                // Get the flowId for the surgery
+                                surgeryModel.get(allSurgeries[i].SurgeryID, function(surgeryDetails) {
+                                    // Get the total elapsed time of the flow associated with the surgery.
+                                    var surgeryFlowId = surgeryDetails.FlowID;
+                                });
+
+
                                 // The start time of the surgery falls within this schedule slot.
                                 context.rooms[j].surgeryStartTimes[k].surgeries.push(allSurgeries[i]);
+                                )
                             }
                         }
                     }
                 }
-
             }
-
-            console.log(context);
-
-
 
             $('#search-results').html(compiledResultsTemplate(context));
         });
