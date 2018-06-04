@@ -5,33 +5,30 @@
             <tr>
                 <td class="content-app-heading-table-label">Date</td>
                 <td>
-                    <input type="date" name="dateSelect" id="date-select" value="{{filterDate}}">
+                    <input type="date" name="dateSelect" id="date-select">
                 </td>
 
 
-                <td class="content-app-heading-table-label">Room Group</td>
+                <td class="content-app-heading-table-label">Location</td>
                 <td>
-                    <select id="room-group">
-                        {{#each roomGroups}}
-                            <option value="{{this.RoomGroupID}}">{{this.RoomGroupDescription}}</option>
-                        {{/each}}
+                    <select>
+                        <option value="1">All</option>
+                        <option value="2">OR East</option>
                     </select>
                 </td>
 
-                <td class="content-app-heading-table-label">Room</td>
+                <td class="content-app-heading-table-label">Surgeon</td>
                 <td>
-                    <select id="room">
-                        <option value="1">Room 1</option>
-                        <option value="2">Room 2</option>
+                    <select>
+                        <option value="1">All</option>
+                        <option value="2">Rowe, Dave</option>
                     </select>
                 </td>
-
             </tr>
             <tr>
                 <td class="content-app-heading-table-label"></td>
                 <td>
                 </td>
-
                 <td class="content-app-heading-table-label">Specialty</td>
                 <td>
                     <select>
@@ -39,16 +36,12 @@
                         <option value="2">Plastics</option>
                     </select>
                 </td>
-
-                <td class="content-app-heading-table-label">Surgeon</td>
+                <td class="content-app-heading-table-label">Procedure</td>
                 <td>
-                    <select id="surgeon">
-                        {{#each surgeons}}
-                            <option value="{{this.UserID}}">{{this.LastName}}, {{this.FirstName}}</option>
-                        {{/each}}
+                    <select>
+                        <option value="1">All</option>
                     </select>
                 </td>
-
             </tr>
             </tbody>
         </table>

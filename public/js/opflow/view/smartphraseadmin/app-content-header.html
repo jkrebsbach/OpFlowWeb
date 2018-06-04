@@ -2,31 +2,26 @@
     <div class="col col-6 col-lg-6">
         <table class="content-app-heading-table">
             <tbody>
-                <tr>
-                    <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">Specialty</td>
-                    <td>
-                        <select id="group" class="specialty-select" style="min-width: 210px;">
-                            <option value="">Please select...</option>
-                            {{#each this.Specialties}}
-                            <option value="{{this.SpecialtyID}}">{{this.SpecialtyName}}</option>
-                            {{/each}}
-                        </select>
-                    </td>
-                    <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">User</td>
-                    <td>
-                        <select id="group" class="user-select" style="min-width: 210px;">
-                            <option value="">Please select...</option>
-                            {{#each this.Users}}
-                            <option data-specialty-id="{{this.SpecialtyID}}" value="{{this.UserID}}">{{this.LastName}}, {{this.FirstName}}</option>
-                            {{/each}}
-                        </select>
-                    </td>
-                    <td>
-                        <button class="btn btn-default" id="searchButton" type="button" style="min-width: 100px;">
-                            Search Phrases
-                        </button>
-                    </td>
-                </tr>
+            <tr>
+                <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">Specialty</td>
+                <td>
+                    <select id="group" class="specialty-select" style="min-width: 210px;">
+                        <option value="">Please select...</option>
+                        {{#each this.Specialties}}
+                        <option value="{{this.SpecialtyID}}">{{this.SpecialtyName}}</option>
+                        {{/each}}
+                    </select>
+                </td>
+                <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">User</td>
+                <td>
+                    <select id="group" class="user-select" style="min-width: 210px;">
+                        <option value="">Please select...</option>
+                        {{#each this.Users}}
+                        <option data-specialty-id="{{this.SpecialtyID}}" value="{{this.UserID}}">{{this.LastName}}, {{this.FirstName}}</option>
+                        {{/each}}
+                    </select>
+                </td>
+            </tr>
             <tr>
                 <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">Category</td>
                 <td>
@@ -38,10 +33,9 @@
                     </select>
                 </td>
                 <td></td>
-                <td></td>
                 <td>
-                    <button class="btn btn-default" id="clearButton" type="button" style="min-width: 100px;">
-                        Clear
+                    <button class="btn btn-default" id="searchButton" type="button" style="min-width: 100px;">
+                        Search Phrases
                     </button>
                 </td>
             </tr>

@@ -45,16 +45,10 @@ requirejs(['jquery',
     'text!opflow/view/partials/app-navbar-template.html'],
     function ($, hbr, bs, moment, navigationTemplate) {
 
-    var loginPage = '/index.html';
+    var loginPage = '/analytics.html';
 
     // Global initialization
     var init = function() {
-
-        try {
-            OpFlow.AuthorizedUser = JSON.parse(localStorage.current_user);
-        } catch(ex) {
-            // ignore issues
-        }
 
         // Register custom Handlebars helpers\
 
@@ -129,7 +123,6 @@ requirejs(['jquery',
             function (e) {
                 // Clear the access token from local storage
                 localStorage.access_token = null;
-                localStorage.current_user = null;
 
                 // Redirect to login page
                 window.location = loginPage;
@@ -145,33 +138,41 @@ requirejs(['jquery',
             return;
         }
 
-        // Validate the logged in user token, or use cached version
-        if (OpFlow.AuthorizedUser == null || OpFlow.AuthorizedUser.UserID == null) {
-            $.ajax({
-                type: 'GET',
-                url: OpFlow.ApiBaseUrl + '/api/User/AuthorizedUser',
-                dataType: 'json',
-                headers: {
-                    "Authorization": "Bearer " + localStorage.access_token
-                },
-                success: function (data) {
-                    localStorage.current_user = JSON.stringify(data);
-                    OpFlow.AuthorizedUser = data;
-                    loadUser(data);
-                },
-                error: function (data) {
-                    if (data.status === 401) {
-                        localStorage.access_token = null;
-                        localStorage.current_user = null;
+        // Get the logged in user
+        $.ajax({
+            type: 'GET',
+            url: OpFlow.ApiBaseUrl + '/api/User/AuthorizedUser',
+            dataType: 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success: function(data) {
+                OpFlow.AuthorizedUser = data;
 
-                        window.location = loginPage;
-                    }
+                // Setup navigation bar per user permissions
+                var context =
+                {
+                    IsAdmin: (data.RoleType == 'Admin' ? 'Y' : 'N'),
+                        IsCardUser: (data.RoleID == 1 ||
+                            data.RoleID == 5 ||
+                            data.RoleID == 9 ? 'Y' : 'N') // Surgeon, PA, or Admin
+                };
+
+                var procedureEditModalTemplate = hbr.compile(navigationTemplate);
+                $('#application-navbar').html(procedureEditModalTemplate(context));
+
+                // Display logout prompt
+                var authenticationToken = '<p>' + data.Title + ' ' + data.LastName +
+                    ' <a href="#" id="sign-out-button">[SignOut]</a>' + '</p>';
+
+                $('#current-user-name').append(authenticationToken);
+            },
+            error: function(data) {
+                if (data.status === 401) {
+                    window.location = loginPage;
                 }
-            });
-
-        } else {
-            loadUser(OpFlow.AuthorizedUser);
-        }
+            }
+        });
 
 
 
@@ -194,40 +195,6 @@ requirejs(['jquery',
             $(this).find('ul').removeClass('show');
         });
     };
-
-        var loadUser = function(currentUser) {
-            var isAdmin = currentUser.RoleType == 'Admin';
-            var isCardUser = // Surgeon, PA, or Admin
-                (currentUser.RoleID == 1 || currentUser.RoleID == 5 || currentUser.RoleID == 9);
-
-            // Setup navigation bar per user permissions
-            var context =
-            {
-                IsAdmin: isAdmin ? 'Y' : 'N',
-                IsCardUser: isCardUser ? 'Y' : 'N'
-            };
-
-            var compiledNavigationTemplate = hbr.compile(navigationTemplate);
-            $('#application-navbar').html(compiledNavigationTemplate(context));
-
-            // Display logout prompt
-            var authenticationToken = '<p>' +
-                currentUser.Title +
-                ' ' +
-                currentUser.LastName +
-                ' <a href="#" id="sign-out-button">[SignOut]</a>' +
-                '</p>';
-
-            $('#current-user-name').append(authenticationToken);
-
-            // Check for element decoration indicating a restricted page
-            if (!isAdmin && $('.admin-restricted-page').length > 0) {
-                window.location = '/Home.html';
-            }
-            if (!isCardUser && $('.card-user-retricted-page').length > 0) {
-                window.location = '/Home.html';
-            }
-        };
 
     init();
 });

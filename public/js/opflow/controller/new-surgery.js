@@ -56,25 +56,20 @@ define(['jquery',
             specialtyId = $('#Specialty').val();
             APIcall('loadBundle', specialtyId);
             APIcall('loadSurgeon', specialtyId);
-        });
+            
 
-        $('#surgeonName').change(function() {
-            bundleId = $('#Bundle').val();
-            var userId = $('#surgeonName').val();
-            CardFlowRoomAPIcall(bundleId, userId);
         });
 
         //Enable surgeonName once Speciality has loaded and call the API
         $('#Bundle').change(function() {
 
-            ////Enable Default Card/Flow/Room
-            //$('#defaultCard').removeAttr('disabled');
-            //$('#defaultFlow').removeAttr('disabled');
-            //$('#defaultRoom').removeAttr('disabled');
+            //Enable Default Card/Flow/Room
+            $('#defaultCard').removeAttr('disabled');
+            $('#defaultFlow').removeAttr('disabled');
+            $('#defaultRoom').removeAttr('disabled');
             
             bundleId = $('#Bundle').val();
-            var userId = $('#surgeonName').val();
-            CardFlowRoomAPIcall(bundleId, userId);
+            CardFlowRoomAPIcall(bundleId);
             
         });
 
@@ -119,9 +114,9 @@ define(['jquery',
     }
 
 
-        function CardFlowRoomAPIcall(bundleId, userId) {
+        function CardFlowRoomAPIcall(bundleId) {
 
-            card.getBundleDefault(bundleId, userId,
+            card.getBundleDefault(bundleId,
                 function(data) {
                     $('#defaultCard').val(data.CardDescription);
                     $('#defaultFlow').val(data.FlowDescription);
@@ -197,8 +192,7 @@ define(['jquery',
                 });
                 //Grab the bundle value, and call DefaultCardFlowRoom
                 this.bundleId = $('#Bundle').val();
-                this.userId = $('#surgeonName').val();
-                CardFlowRoomAPIcall(this.bundleId, this.userId);
+                CardFlowRoomAPIcall(this.bundleId);
                 break;
 
             case 'loadDefaultCardFlowRoomFromCPT':

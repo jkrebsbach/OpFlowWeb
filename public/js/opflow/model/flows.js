@@ -86,20 +86,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
-         * Return list of available steps to select when creating flow step assignments
-         * @param flowId
-         * @param successCallback
-         */
-        getSteps: function (successCallback) {
-            opflowXhr.get(
-                '/api/flow/steps',
-                {
-                },
-                successCallback
-            );
-        },
-
-        /**
          * Passes the flow details to the success callback.
          * @param flowId
          * @param successCallback
