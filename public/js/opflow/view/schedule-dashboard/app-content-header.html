@@ -34,9 +34,11 @@
 
                 <td class="content-app-heading-table-label">Specialty</td>
                 <td>
-                    <select>
-                        <option value="1">All</option>
-                        <option value="2">Plastics</option>
+                    <select class="selector-specialty">
+                        {{#each specialties}}
+                            <option value="{{this.SpecialtyID}}">{{this.SpecialtyName}}</option>
+                        {{/each}}
+                        <option value="">None Selected</option>
                     </select>
                 </td>
 

@@ -11,7 +11,8 @@ define([
     'opflow/model/surgery',
     'text!opflow/view/schedule-dashboard/results.html',
     'opflow/model/flows',
-    'opflow/controller/flow-partial'
+    'opflow/controller/flow-partial',
+    'opflow/model/specialty'
 ], function(
     $,
     hbr,
@@ -22,7 +23,8 @@ define([
     surgeryModel,
     resultsTemplate,
     flowModel,
-    flowPartial
+    flowPartial,
+    specialty
     ) {
 
     var filterStartTime = moment();
@@ -48,21 +50,29 @@ define([
         // jQuery object containing the DOM of filter results.
         var $searchResults = $('#search-results');
 
+        var $contentAppHeading = $('#content-app-heading');
+
         // Load data into filter dropdowns
         roomModel.getGroups(function(roomGroups) {
             headerContext.roomGroups = roomGroups;
             usersModel.searchUsers(null, 1, function(surgeons) {
                 headerContext.surgeons = surgeons;
                 headerContext.filterDate = moment(filterStartTime).format('YYYY-MM-DD');
-                // Insert the compiled app-header-template into the DOM.
-                $('#content-app-heading').html(compiledHeader(headerContext));
-                // Force and update of the Rooms dropdown
-                $('#room-group').trigger('room-group-selected');
+
+                // Populate the Specialty dropdown
+                specialty.get(function(specialties) {
+                    headerContext.specialties = specialties;
+
+                    // Insert the compiled app-header-template into the DOM.
+                    $contentAppHeading.html(compiledHeader(headerContext));
+
+                    // Force and update of the Rooms dropdown
+                    $('#room-group').trigger('room-group-selected');
+                });
             });
         });
 
         // Update the Room dropdown when the Room Group selection changes.
-        var $contentAppHeading = $('#content-app-heading');
         $contentAppHeading.on('change', '#room-group', function(e) {
             e.preventDefault();
             $(this).trigger('room-group-selected');
@@ -78,11 +88,13 @@ define([
                     var html = '<option value="' + this.RoomID + '">' + this.RoomDescription + '</option>';
                     $roomsSelect.append(html);
                 });
-
+                var html = '<option value="">None Selected</option>';
+                $roomsSelect.append(html);
                 _refresh();
-
             });
         });
+
+
 
         // Event handler for date filter change (keep the time setting but update the date.
         $contentAppHeading.on('change', '#date-select', function(e) {
@@ -90,6 +102,13 @@ define([
             filterStartTime = moment($(this).val());
             filterStartTime.hour(filterHour);
             _refresh();
+        });
+
+        // Event handler for specialty dropdown
+        // Event handler for specialty dropdown
+        $contentAppHeading.on('change', '.selector-specialty', function(e) {
+            e.preventDefault();
+            _refreshSurgeonsDropdown($(this).val());
         });
 
         // Event handler for surgery information link
@@ -126,6 +145,32 @@ define([
             _refresh();
         });
 
+    };
+
+    /**
+     * Refresh the Surgeons dropdown for the specialty
+     * @param specialtyId
+     * @private
+     */
+    var _refreshSurgeonsDropdown = function(specialtyId) {
+
+        console.log('here');
+
+        var $surgeonSelector = $('#surgeon').first();
+
+        // Empty the current list
+        $surgeonSelector.children().each(function() {
+            $(this).remove();
+        });
+
+        // Load surgeons for the selected specialty from the API
+        usersModel.searchUsersByOption(null, null, specialtyId, function(surgeons) {
+            $.each(surgeons, function() {
+                var $option = $('<option value="' + this.UserID + '">' + this.LastName + ', ' + this.FirstName + '</option>');
+                $surgeonSelector.append($option);
+            });
+            $surgeonSelector.append($('<option value="">None Selected</option>'));
+        });
     };
 
     /**
@@ -183,7 +228,7 @@ define([
             // Loop through all surgeries matching the filters.
             for (var allSurgeriesCounter = 0; allSurgeriesCounter < allSurgeries.length; allSurgeriesCounter++) {
 
-                // Look for surgeries in each specifid room.
+                // Look for surgeries in each specified room.
                 for (var contextRoomsCounter = 0; contextRoomsCounter < context.rooms.length; contextRoomsCounter++) {
                     // TODO: Replace RoomDescription with RoomID
                     if (allSurgeries[allSurgeriesCounter].RoomDescription == context.rooms[contextRoomsCounter].RoomDescription) {
