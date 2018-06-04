@@ -32,7 +32,8 @@ define([
     'text!opflow/view/partials/flow-procedure-list.html',
     'opflow/model/bundles',
     'text!opflow/view/card/shared-card-template.html',
-    'text!opflow/view/partials/edit-notification-modal.html'
+    'text!opflow/view/partials/edit-notification-modal.html',
+    'text!opflow/view/partials/edit-surgery-modal.html'
 ], function(
     $,
     moment,
@@ -64,7 +65,8 @@ define([
     flowProcedureListTemplate,
     bundles,
     cardTemplate,
-    editNotificationModal
+    editNotificationModal,
+    editSurgeryModal
     ) {
 
     // Which card, flow, patient, and room are assigned to this surgery
@@ -81,6 +83,7 @@ define([
     var init = function() {
 
         $('#edit-notification-modal').html(editNotificationModal);
+        $('#edit-surgery-modal').html(editSurgeryModal);
 
         $('.datepicker').datetimepicker({
             format: 'MM/DD/YYYY'
@@ -114,6 +117,7 @@ define([
         $('#edit-surgery-modal').on('click', '.update-surgery-properties-button', function (e) {
             updateSurgeryProperties();
         });
+
         // Event handler for Select Card button
         $('#select-card-modal').on('click', '.select-card-button', function(e) {
              assignCardToSurgery($(this).data('card-id'));

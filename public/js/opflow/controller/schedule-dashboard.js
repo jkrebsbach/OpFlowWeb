@@ -7,24 +7,28 @@ define([
     'moment',
     'text!opflow/view/schedule-dashboard/app-content-header.html',
     'opflow/model/room',
+    'opflow/model/rooms',
     'opflow/model/users',
     'opflow/model/surgery',
     'text!opflow/view/schedule-dashboard/results.html',
     'opflow/model/flows',
     'opflow/controller/flow-partial',
-    'opflow/model/specialty'
+    'opflow/model/specialty',
+    'text!opflow/view/partials/edit-surgery-modal.html'
 ], function(
     $,
     hbr,
     moment,
     headerTemplate,
     roomModel,
+    roomsModel,
     usersModel,
     surgeryModel,
     resultsTemplate,
     flowModel,
     flowPartial,
-    specialty
+    specialty,
+    editSurgeryModal
     ) {
 
     var filterStartTime = moment();
@@ -51,6 +55,8 @@ define([
         var $searchResults = $('#search-results');
 
         var $contentAppHeading = $('#content-app-heading');
+
+        $('#edit-surgery-modal').html(editSurgeryModal);
 
         // Load data into filter dropdowns
         roomModel.getGroups(function(roomGroups) {
@@ -145,6 +151,61 @@ define([
             _refresh();
         });
 
+        // Event handler for surgery edit button
+        $searchResults.on('click', '.surgery-edit-btn', function(e) {
+            e.preventDefault();
+            showEditSurgeryModal($(this).data('surgery-id'));
+        });
+
+        $('#edit-surgery-modal').on('click', '.update-surgery-properties-button', function (e) {
+            updateSurgeryProperties($(this).data('surgery-id'));
+        });
+    };
+
+    /**
+     * Update room / start time properties for a surgery
+     */
+    var updateSurgeryProperties = function (surgeryId) {
+        var roomId = $('select.select-room').val();
+        var startTime = $('select.surgery-start-time').val();
+        var scheduleDate = $('input.surgery-schedule-date').val();
+        var notificationUser = $('select.surgery-edit-broadcast').val();
+
+        var surgeryDateTime = scheduleDate + ' ' + startTime;
+
+        surgeryModel.updateSurgeryProperties(surgeryId, roomId, surgeryDateTime, notificationUser, function(data) {
+            _refresh();
+        });
+    };
+
+    /**
+     * Displays the Edit Surgery modal
+     */
+    var showEditSurgeryModal = function (surgeryId) {
+
+        $('.update-surgery-properties-button').data('surgery-id', surgeryId);
+
+        $('#edit-surgery-modal').modal('show');
+        // Load details for the selected surgery.
+        surgeryModel.get(surgeryId, function(surgery) {
+            roomsModel.find(function(roomsData) {
+                $('select.select-room').empty();
+                $.each(roomsData, function (i, item) {
+                    $('select.select-room').append($('<option>', {
+                        value: item.RoomID,
+                        text: item.RoomDescription
+                    }));
+                });
+
+                $('select.select-room').val(surgery.RoomID);
+            });
+            var startTime = moment(surgery.ScheduleDateTime).format('HH:mm');
+            $('select.surgery-start-time').val(startTime);
+            var scheduleDate = moment(surgery.ScheduleDateTime).format('MM/DD/YYYY');
+            $('input.surgery-schedule-date').val(scheduleDate);
+        });
+
+
     };
 
     /**
@@ -153,8 +214,6 @@ define([
      * @private
      */
     var _refreshSurgeonsDropdown = function(specialtyId) {
-
-        console.log('here');
 
         var $surgeonSelector = $('#surgeon').first();
 
@@ -185,7 +244,7 @@ define([
         var timeIntervals = [];
         var currentTimeInterval = filterStartTime.clone();
         var displayTimeIntervals = [];
-        for (var i = 0; i < 11; i++) {
+        for (var i = 0; i < 10; i++) {
             timeIntervals.push(currentTimeInterval.format('YYYY-MM-DD HH:mm'));
             if (i % 2 == 0) {
                 displayTimeIntervals.push(currentTimeInterval.format('h A'));
@@ -238,6 +297,9 @@ define([
                             timeIntervalStartTime = moment(context.rooms[contextRoomsCounter].surgeryStartTimes[surgeryStartTimesCounter].scheduleTime);
                             surgeryStartTime = moment(allSurgeries[allSurgeriesCounter].ScheduleTime);
 
+                            // DEBUGGING CODE
+
+
                             if (surgeryStartTime.isSameOrAfter(timeIntervalStartTime) && surgeryStartTime.isBefore(timeIntervalStartTime.add(30, 'minutes'))) {
 
                                 var theSurgeryId = allSurgeries[allSurgeriesCounter].SurgeryID;
@@ -257,16 +319,13 @@ define([
 
                                     flowModel.getDetails(surgeryFlowId, surgeryDetails.SurgeryID, function(flowDetails) {
 
-                                        console.log(whichSurgery);
-                                        console.log(allSurgeries);
-                                        console.log(allSurgeries[whichSurgery]);
                                         var elapsedTime = flowDetails.Flow.TotalMinutes;
                                         allSurgeries[whichSurgery].displayWidth = getDisplayWidth(elapsedTime);
+                                        allSurgeries[whichSurgery].endTime = surgeryStartTime.add(elapsedTime, 'minutes').format('YYYY-MM-DD HH:mm');
 
                                         // The start time of the surgery falls within this schedule slot.
                                         context.rooms[whichRoom].surgeryStartTimes[whichStartTime].surgeries.push(allSurgeries[whichSurgery]);
                                     });
-
                                 });
                             }
                         }
