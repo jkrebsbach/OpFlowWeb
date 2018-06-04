@@ -33,7 +33,7 @@
             <td>
                 {{#each surgeries}}
                     <td>
-                        <div class="panel widget bg-success schedule-dashboard-panel" style="width:200%;">
+                        <div class="panel widget bg-success schedule-dashboard-panel" style="width:{{this.displayWidth}}%;">
                             <div class="row row-table">
                                 <div class="col-xs-8">
                                     <p>
@@ -44,7 +44,7 @@
                                 <div class="col-xs-4 text-center bg-success-dark">
                                     <a class="btn btn-primary" href="dashboard.html?surgeryId={{this.SurgeryID}}" target="_blank"><em class="fa fa-tachometer"></em></a>
                                     <a class="btn btn-primary messaging-btn"><em class="fa fa-mobile"></em></a>
-                                    <a class="btn btn-primary surgery-info-btn"><em class="fa fa-info-circle"></em></a>
+                                    <a class="btn btn-primary surgery-info-btn" data-surgery-id="{{this.SurgeryID}}"><em class="fa fa-info-circle"></em></a>
                                 </div>
                             </div>
                         </div>

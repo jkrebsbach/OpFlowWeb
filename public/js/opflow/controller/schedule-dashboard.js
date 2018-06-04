@@ -8,9 +8,10 @@ define([
     'text!opflow/view/schedule-dashboard/app-content-header.html',
     'opflow/model/room',
     'opflow/model/users',
-    'text!opflow/view/partials/flow-step-instructions-template.html',
     'opflow/model/surgery',
-    'text!opflow/view/schedule-dashboard/results.html'
+    'text!opflow/view/schedule-dashboard/results.html',
+    'opflow/model/flows',
+    'opflow/controller/flow-partial'
 ], function(
     $,
     hbr,
@@ -18,14 +19,13 @@ define([
     headerTemplate,
     roomModel,
     usersModel,
-    flowStepInstructionsTemplate,
     surgeryModel,
-    resultsTemplate
+    resultsTemplate,
+    flowModel,
+    flowPartial
     ) {
 
     var filterStartTime = moment();
-
-    var compiledFlowStepInstructionsTemplate = hbr.compile(flowStepInstructionsTemplate);
 
     var compiledResultsTemplate = hbr.compile(resultsTemplate);
 
@@ -95,7 +95,17 @@ define([
         // Event handler for surgery information link
         $searchResults.on('click', '.surgery-info-btn', function(e) {
             e.preventDefault();
-            $('#surgery-info-modal').modal('show');
+
+            // Get the flowId for the surgery
+            surgeryModel.get($(this).data('surgery-id'), function(surgeryDetails) {
+                // Get the total elapsed time of the flow associated with the surgery.
+
+                flowPartial.setFlowId(surgeryDetails.FlowID);
+                flowPartial.refreshPage();
+
+                $('#surgery-info-modal').modal('show');
+
+            });
         });
 
         // Event handler for surgery messaging link
@@ -115,8 +125,6 @@ define([
             filterStartTime = filterStartTime.add(1, 'hours');
             _refresh();
         });
-
-
 
     };
 
@@ -173,37 +181,59 @@ define([
             var surgeryStartTime;
 
             // Loop through all surgeries matching the filters.
-            for (var i = 0; i < allSurgeries.length; i++) {
+            for (var allSurgeriesCounter = 0; allSurgeriesCounter < allSurgeries.length; allSurgeriesCounter++) {
 
                 // Look for surgeries in each specifid room.
-                for (var j = 0; j < context.rooms.length; j++) {
+                for (var contextRoomsCounter = 0; contextRoomsCounter < context.rooms.length; contextRoomsCounter++) {
                     // TODO: Replace RoomDescription with RoomID
-                    if (allSurgeries[i].RoomDescription == context.rooms[j].RoomDescription) {
+                    if (allSurgeries[allSurgeriesCounter].RoomDescription == context.rooms[contextRoomsCounter].RoomDescription) {
 
                         // We found a surgery in this room.  Determine which time slot it belongs to.
-                        for (var k = 0; k < context.rooms[j].surgeryStartTimes.length; k++) {
-                            timeIntervalStartTime = moment(context.rooms[j].surgeryStartTimes[k].scheduleTime);
-                            surgeryStartTime = moment(allSurgeries[i].ScheduleTime);
+                        for (var surgeryStartTimesCounter = 0; surgeryStartTimesCounter < context.rooms[contextRoomsCounter].surgeryStartTimes.length; surgeryStartTimesCounter++) {
+                            timeIntervalStartTime = moment(context.rooms[contextRoomsCounter].surgeryStartTimes[surgeryStartTimesCounter].scheduleTime);
+                            surgeryStartTime = moment(allSurgeries[allSurgeriesCounter].ScheduleTime);
 
                             if (surgeryStartTime.isSameOrAfter(timeIntervalStartTime) && surgeryStartTime.isBefore(timeIntervalStartTime.add(30, 'minutes'))) {
 
+                                var theSurgeryId = allSurgeries[allSurgeriesCounter].SurgeryID;
+
+                                // If we didn't do this, the counters would keep incrementing during the
+                                // asynchronous ajax calls.  This code should really be refactored so that either the
+                                // ajax calls are synchronous, or we just get everything we need right away from the
+                                // API so these extra calls are not necessary.
+                                var whichSurgery = allSurgeriesCounter;
+                                var whichRoom = contextRoomsCounter;
+                                var whichStartTime = surgeryStartTimesCounter;
+
                                 // Get the flowId for the surgery
-                                surgeryModel.get(allSurgeries[i].SurgeryID, function(surgeryDetails) {
+                                surgeryModel.get(theSurgeryId, function(surgeryDetails) {
                                     // Get the total elapsed time of the flow associated with the surgery.
                                     var surgeryFlowId = surgeryDetails.FlowID;
+
+                                    flowModel.getDetails(surgeryFlowId, surgeryDetails.SurgeryID, function(flowDetails) {
+
+                                        console.log(whichSurgery);
+                                        console.log(allSurgeries);
+                                        console.log(allSurgeries[whichSurgery]);
+                                        var elapsedTime = flowDetails.Flow.TotalMinutes;
+                                        allSurgeries[whichSurgery].displayWidth = getDisplayWidth(elapsedTime);
+
+                                        // The start time of the surgery falls within this schedule slot.
+                                        context.rooms[whichRoom].surgeryStartTimes[whichStartTime].surgeries.push(allSurgeries[whichSurgery]);
+                                    });
+
                                 });
-
-
-                                // The start time of the surgery falls within this schedule slot.
-                                context.rooms[j].surgeryStartTimes[k].surgeries.push(allSurgeries[i]);
-                                )
                             }
                         }
                     }
                 }
             }
 
-            $('#search-results').html(compiledResultsTemplate(context));
+            // TODO: Use async ajax requests instead of waiting an arbitrary amount of time for the process to finish.
+            window.setTimeout(function() {
+                $('#search-results').html(compiledResultsTemplate(context));
+            }, 2000);
+
         });
 
 
@@ -211,12 +241,33 @@ define([
 
     /**
      * Returns the CSS width property of the panel based on a surgery's start time and duration.
-     * @param startTime moment
      * @param duration  int
      * @returns {number}
      */
-    var getDisplayWidth = function(startTime, duration) {
-        return 0;
+    var getDisplayWidth = function(duration) {
+        if (duration > 0 && duration < 30) {
+            return 100;
+        } else if (duration >= 30 && duration < 60) {
+            return 200;
+        } else if (duration >= 60 && duration < 90) {
+            return 300;
+        } else if (duration >= 90 && duration < 120) {
+            return 400;
+        } else if (duration >= 120 && duration < 150) {
+            return 500;
+        } else if (duration >= 150 && duration < 180) {
+            return 600;
+        } else if (duration >= 180 && duration < 210) {
+            return 700;
+        } else if (duration >= 210 && duration < 240) {
+            return 800;
+        } else if (duration >= 240 && duration < 270) {
+            return 900;
+        } else if (duration >= 270 && duration < 300) {
+            return 1000;
+        } else {
+            return 200;
+        }
     };
 
     /**
