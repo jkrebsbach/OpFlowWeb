@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+
+
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+<!--  START                                                                                                          -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Bootstrap Admin App + jQuery">
+    <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
+    <title>Operative Flow Technologies</title>
+
+    <!-- =============== VENDOR STYLES ===============-->
+    <!-- FONT AWESOME-->
+    <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
+    <!-- SIMPLE LINE ICONS-->
+    <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
+    <!-- WHIRL (spinners)-->
+    <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
+    <!-- =============== PAGE VENDOR STYLES ===============-->
+    <!-- WEATHER ICONS-->
+    <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- =============== BOOTSTRAP STYLES ===============-->
+    <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
+    <!-- =============== APP STYLES ===============-->
+    <link rel="stylesheet" href="css/app.css" id="maincss">
+
+    <!-- =============== OPFLOW STYLES ===============-->
+    <link rel="stylesheet" href="css/opflow.css">
+
+    <!-- =============== VENDOR SCRIPTS ===============-->
+    <!-- JQUERY-->
+    <script src="../vendor/jquery/dist/jquery.js"></script>
+    <!-- MODERNIZR-->
+    <script src="../vendor/modernizr/modernizr.custom.js"></script>
+    <!-- STORAGE API-->
+    <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
+    <!-- SLIMSCROLL-->
+    <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+
+    <!-- Require.js -->
+    <script src="/js/require.js"></script>
+    <script>
+        var OpFlow = OpFlow || {};
+        // Load global modules -- do not edit this line
+        // Functionality that is common to all pages in the app is managed from the global.js module.
+        require(['/js/global.js'], function() {
+
+
+            // Load page-specific modules -- change this line to require the specific controller for this page.
+            // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
+            // Functionality specific to this page is handled in this module.
+//            require(['opflow/controller/{{filename.js}}'])
+            require(['opflow/controller/stepadmin']);
+        });
+    </script>
+
+</head>
+
+<body class="admin-restricted-page">
+    <div class="wrapper">
+        <!-- top navbar-->
+        <header class="topnavbar-wrapper">
+
+
+
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+            <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+            <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
+
+            <nav class="navbar navbar-fixed-top">
+                <div class="app-navbar row">
+                    <div class="col col-2 col-lg-2">
+                        <div class="pull-left">
+                            <a href="/">
+                                <div class="app-logo">
+                                    <img class="img-responsive" src="img/logo_2.png" alt="App Logo">
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col col-3 col-lg-3 navbar-supplement">
+                    </div>
+                    <div class="col col-4 col-lg-4 page-title">
+                        <h1>Surgery Step Admin</h1>
+                    </div>
+                    <div class="col col-2 col-lg-2 navbar-supplement">
+                    </div>
+                    <div id="application-navbar" class="col col-1 col-lg-1">
+
+                    </div>
+                </div>
+            </nav>
+
+        </header>
+
+
+        <!-- Main section-->
+        <section>
+            <!-- Page content-->
+            <div class="content-wrapper">
+                <div class="content-app-heading" id="content-app-heading">
+
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  OPFLOW                                -->
+                    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
+                    <!--
+                    This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+                    /public/cards.html
+                    /public/js/opflow/controller/cards.js
+                    /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                                                appropriate directory in /public/js/opflow/views following
+                                                                                the example for the header for the cards page.
+
+                    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
+                </div>
+
+
+
+                <div class="row main-content-row">
+                    <div class="col col-12 col-lg-12">
+                        <!-- Main content here -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  OPFLOW                                 -->
+                        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+                        <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
+                        <!-- (as we do for example on the cards.html page) is  -->
+                        <!--  at your discretion.  -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+                        <div class="panel panel-default">
+                            <div class="panel-body" id="search-list-target">
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="content-app-heading content-app-footer">
+                    <div class="row">
+
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  OPFLOW                                 -->
+                        <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+                        <!--  Whether to use an asynchronously-loaded Handlebars.js template or to use direct html here is  -->
+                        <!--  at your discretion.  -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+                        <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+                        <table class="action-buttons-table" style="width:85%">
+                            <tr>
+                                <td>
+                                    <button class="btn btn-info" id="new-step-button">New Step</button>
+                                </td>
+                                <td>
+                                    <button class="btn btn-success" id="savenew-button">Save</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- Page footer-->
+        <footer>
+
+
+            <span>&copy; 2018 Operative Flow Technologies</span>
+        </footer>
+    </div>
+
+    <div class="modal" id="add-step-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Step</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="new-step-properties">
+                        <div class="row">
+                            <div class="col col-3 col-lg-3">
+                                Step Description
+                            </div>
+                            <div class="col col-9 col-lg-9">
+                                <input class="form-control" id="new-step-description" type="text" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-3 col-lg-3">
+                                Step Notification
+                            </div>
+                            <div class="col col-9 col-lg-9">
+                                <select class="form-control type-select" id="new-step-type" style="width:100%;min-width: 100px;">
+                                    <option></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" id="save-step-button" class="btn btn-success">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============== APP SCRIPTS ===============-->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
