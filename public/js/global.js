@@ -146,7 +146,7 @@ requirejs(['jquery',
         }
 
         // Validate the logged in user token, or use cached version
-        if (OpFlow.AuthorizedUser.UserID == null) {
+        if (OpFlow.AuthorizedUser == null || OpFlow.AuthorizedUser.UserID == null) {
             $.ajax({
                 type: 'GET',
                 url: OpFlow.ApiBaseUrl + '/api/User/AuthorizedUser',
