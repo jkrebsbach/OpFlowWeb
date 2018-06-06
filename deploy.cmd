@@ -62,11 +62,11 @@ echo %DEPLOYMENT_TARGET%
 echo %SITE_TARGET%
 
 IF /I "%SITE_TARGET%" == "DEV" (
-	echo THIS IS DEV
+	echo ^{"webserver":"development"^} > deployment.json
 )
 
 IF /I "%SITE_TARGET%" == "PROD" (
-	echo THIS IS PROD
+	echo ^{"webserver":"production"^} > deployment.json
 )
 
 :: 1. KuduSync
