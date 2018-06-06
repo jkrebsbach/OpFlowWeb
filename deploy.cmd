@@ -61,12 +61,18 @@ echo %DEPLOYMENT_TARGET%
 
 echo %SITE_TARGET%
 
+echo %DEPLOYMENT_TARGET%\public\deployment.json
+echo ^{"webserver":"development"^}
 
 :: 1. KuduSync
 IF /I "%IN_PLACE_DEPLOYMENT%" NEQ "1" (
   call :ExecuteCmd "%KUDU_SYNC_CMD%" -v 50 -f "%DEPLOYMENT_SOURCE%" -t "%DEPLOYMENT_TARGET%" -n "%NEXT_MANIFEST_PATH%" -p "%PREVIOUS_MANIFEST_PATH%" -i ".git;.hg;.deployment;deploy.cmd"
   IF !ERRORLEVEL! NEQ 0 goto error
 )
+
+echo AFTER KuduSync
+
+DEL %DEPLOYMENT_TARGET%\public\deployment.json
 
 IF /I "%SITE_TARGET%" == "DEV" (
 	echo ^{"webserver":"development"^} > %DEPLOYMENT_TARGET%\public\deployment.json
