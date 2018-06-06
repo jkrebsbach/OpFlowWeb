@@ -61,11 +61,11 @@ echo %DEPLOYMENT_TARGET%
 
 echo %SITE_TARGET%
 
-IF "%SITE_TARGET%" EQ "DEV" (
+IF /I "%SITE_TARGET%" == "DEV" (
 	echo THIS IS DEV
 )
 
-IF "%SITE_TARGET%" EQ "PROD" (
+IF /I "%SITE_TARGET%" == "PROD" (
 	echo THIS IS PROD
 )
 
