@@ -49,7 +49,7 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
         },
 
         /**
-         * Returns all active communications for a particular user
+         * Returns all active communications for authenticated user
          * @param function successCallback
          */
         findMessageGroups: function (startDate, endDate, successCallback) {
@@ -67,12 +67,13 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
          * Returns all active communications for a particular user
          * @param function successCallback
          */
-        findDailyMessageGroups: function (userId, surgeryDate, successCallback) {
+        findUserMessageGroups: function (userId, startDate, endDate, successCallback) {
             opflowXhr.get(
                 '/api/message/groups',
                 {
                     userId: userId,
-                    surgeryDate: surgeryDate
+                    startDate: startDate,
+                    endDate: endDate
                 },
                 successCallback
             );
