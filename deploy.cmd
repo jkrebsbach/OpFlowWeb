@@ -61,12 +61,14 @@ echo %DEPLOYMENT_TARGET%
 
 echo %SITE_TARGET%
 
+DEL %DEPLOYMENT_TARGET%\public\deployment.json
+
 IF /I "%SITE_TARGET%" == "DEV" (
-	echo ^{"webserver":"development"^} > deployment.json
+	echo ^{"webserver":"development"^} > %DEPLOYMENT_TARGET%\public\deployment.json
 )
 
 IF /I "%SITE_TARGET%" == "PROD" (
-	echo ^{"webserver":"production"^} > deployment.json
+	echo ^{"webserver":"production"^} > %DEPLOYMENT_TARGET%\public\deployment.json
 )
 
 :: 1. KuduSync
