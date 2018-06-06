@@ -61,7 +61,12 @@ echo %DEPLOYMENT_TARGET%
 
 echo %SITE_TARGET%
 
-DEL %DEPLOYMENT_TARGET%\public\deployment.json
+
+:: 1. KuduSync
+IF /I "%IN_PLACE_DEPLOYMENT%" NEQ "1" (
+  call :ExecuteCmd "%KUDU_SYNC_CMD%" -v 50 -f "%DEPLOYMENT_SOURCE%" -t "%DEPLOYMENT_TARGET%" -n "%NEXT_MANIFEST_PATH%" -p "%PREVIOUS_MANIFEST_PATH%" -i ".git;.hg;.deployment;deploy.cmd"
+  IF !ERRORLEVEL! NEQ 0 goto error
+)
 
 IF /I "%SITE_TARGET%" == "DEV" (
 	echo ^{"webserver":"development"^} > %DEPLOYMENT_TARGET%\public\deployment.json
@@ -69,12 +74,6 @@ IF /I "%SITE_TARGET%" == "DEV" (
 
 IF /I "%SITE_TARGET%" == "PROD" (
 	echo ^{"webserver":"production"^} > %DEPLOYMENT_TARGET%\public\deployment.json
-)
-
-:: 1. KuduSync
-IF /I "%IN_PLACE_DEPLOYMENT%" NEQ "1" (
-  call :ExecuteCmd "%KUDU_SYNC_CMD%" -v 50 -f "%DEPLOYMENT_SOURCE%" -t "%DEPLOYMENT_TARGET%" -n "%NEXT_MANIFEST_PATH%" -p "%PREVIOUS_MANIFEST_PATH%" -i ".git;.hg;.deployment;deploy.cmd"
-  IF !ERRORLEVEL! NEQ 0 goto error
 )
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
