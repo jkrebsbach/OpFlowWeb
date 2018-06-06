@@ -72,14 +72,16 @@ IF /I "%IN_PLACE_DEPLOYMENT%" NEQ "1" (
 
 echo AFTER KuduSync
 
-DEL %DEPLOYMENT_TARGET%\public\deployment.json
+DEL %DEPLOYMENT_TARGET%\public\deployment.js
 
 IF /I "%SITE_TARGET%" == "DEV" (
-	echo ^{"webserver":"development"^} > %DEPLOYMENT_TARGET%\public\deployment.json
+	echo making dev deployment
+	echo ^{"webserver":"development"^} > %DEPLOYMENT_TARGET%\public\deployment.js
 )
 
 IF /I "%SITE_TARGET%" == "PROD" (
-	echo ^{"webserver":"production"^} > %DEPLOYMENT_TARGET%\public\deployment.json
+	echo making prod deployment
+	echo ^{"webserver":"production"^} > %DEPLOYMENT_TARGET%\public\deployment.js
 )
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
