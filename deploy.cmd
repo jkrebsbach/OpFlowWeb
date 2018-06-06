@@ -54,15 +54,7 @@ IF NOT DEFINED KUDU_SYNC_CMD (
 
 echo Handling Basic Web Site deployment.
 
-echo Another sample message
-
-echo %DEPLOYMENT_SOURCE%
-echo %DEPLOYMENT_TARGET%
-
-echo %SITE_TARGET%
-
-echo %DEPLOYMENT_TARGET%\public\deployment.json
-echo ^{"webserver":"development"^}
+echo %DEPLOYMENT_TARGET%\public\js\deployment.json
 
 :: 1. KuduSync
 IF /I "%IN_PLACE_DEPLOYMENT%" NEQ "1" (
@@ -72,16 +64,14 @@ IF /I "%IN_PLACE_DEPLOYMENT%" NEQ "1" (
 
 echo AFTER KuduSync
 
-DEL %DEPLOYMENT_TARGET%\public\deployment.js
+DEL %DEPLOYMENT_TARGET%\public\js\deployment.js
 
 IF /I "%SITE_TARGET%" == "DEV" (
-	echo making dev deployment
-	echo ^{"webserver":"development"^} > %DEPLOYMENT_TARGET%\public\deployment.js
+	echo OpFlow.ApiBaseUrl = 'https://opflowservice.azurewebsites.net'; > %DEPLOYMENT_TARGET%\public\js\deployment.js
 )
 
 IF /I "%SITE_TARGET%" == "PROD" (
-	echo making prod deployment
-	echo ^{"webserver":"production"^} > %DEPLOYMENT_TARGET%\public\deployment.js
+	echo OpFlow.ApiBaseUrl = 'https://opflowsvc.azurewebsites.net'; > %DEPLOYMENT_TARGET%\public\js\deployment.js
 )
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

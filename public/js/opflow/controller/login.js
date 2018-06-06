@@ -1,7 +1,7 @@
 /**
  * /index.html page.
  */
-define(['jquery'], function($) {
+define(['jquery','opflow/model/login'], function ($, login) {
 
     /**
      * @type jQuery
@@ -27,7 +27,7 @@ define(['jquery'], function($) {
         $('#login-button').on('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
-            login($loginEmail.val(), $loginPassword.val());
+            login.loginUser($loginEmail.val(), $loginPassword.val(), loginSuccess);
         });
 
         // Enter key pressed
@@ -39,40 +39,14 @@ define(['jquery'], function($) {
     };
 
     /**
-     * Logs the user in and redirects to the default log in page.
-     * @param username
-     * @param password
-     */
-    var login = function(username, password) {
+    * Stores the authentication token in local storage.
+    */
+    var loginSuccess = function(data) {
+        // Save the access token in local storage
+        localStorage.access_token = data.access_token;
 
-        $.ajax({
-            type: 'POST',
-            url: 'https://opflowservice.azurewebsites.net/Token',
-            data: {
-                grant_type: 'password',
-                username: username,
-                password: password
-            },
-            dataType: 'json'
-        })
-
-        /**
-         * Stores the authentication token in local storage.
-         */
-            .success(function(data) {
-                // Save the access token in local storage
-                localStorage.access_token = data.access_token;
-
-                // Redirect to default page
-                window.location = '/home.html';
-            })
-
-        /**
-         * Alerts the user that the login was unsuccessful.
-         */
-            .error(function(data) {
-                alert('Please enter a valid username and password.');
-            });
+        // Redirect to default page
+        window.location = '/home.html';
     };
 
     // Initialize the page.

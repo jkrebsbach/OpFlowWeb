@@ -1,5 +1,3 @@
-OpFlow.ApiBaseUrl = 'https://opflowservice.azurewebsites.net';
-
 OpFlow.AuthorizedUser = {
     UserID: null,
     RoleID: null,
@@ -19,7 +17,6 @@ requirejs.config({
         jquery: '../vendor/jquery/dist/jquery',
         jqueryUi: '../vendor/jquery-ui',
         signalr_core: '../vendor/signalr/jquery.signalR-2.2.3.min',
-        signalr_hubs: 'https://opflowservice.azurewebsites.net/signalr/hubs?',
         moment:'../vendor/moment/min/moment-with-locales.min',
         datepicker:'../vendor/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min',
         handlebars: '../vendor/handlebars/handlebars',
@@ -32,8 +29,7 @@ requirejs.config({
     },
     shim: {
         bootstrap: { deps: ['jquery'] },
-        signalr_core: { deps: ['jquery'], exports: '$.connection' },
-        signalr_hubs: { deps: ['signalr_core']}
+        signalr_core: { deps: ['jquery'], exports: '$.connection' }
     }
 });
 
@@ -42,8 +38,9 @@ requirejs(['jquery',
     'handlebars',
     'bootstrap',
     'moment',
+    'deployment',
     'text!opflow/view/partials/app-navbar-template.html'],
-    function ($, hbr, bs, moment, navigationTemplate) {
+    function ($, hbr, bs, moment, deployment, navigationTemplate) {
 
     var loginPage = '/index.html';
 
