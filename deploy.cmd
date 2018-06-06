@@ -54,6 +54,11 @@ IF NOT DEFINED KUDU_SYNC_CMD (
 
 echo Handling Basic Web Site deployment.
 
+echo Another sample message
+
+echo %DEPLOYMENT_SOURCE%
+echo %DEPLOYMENT_TARGET%
+
 :: 1. KuduSync
 IF /I "%IN_PLACE_DEPLOYMENT%" NEQ "1" (
   call :ExecuteCmd "%KUDU_SYNC_CMD%" -v 50 -f "%DEPLOYMENT_SOURCE%" -t "%DEPLOYMENT_TARGET%" -n "%NEXT_MANIFEST_PATH%" -p "%PREVIOUS_MANIFEST_PATH%" -i ".git;.hg;.deployment;deploy.cmd"
