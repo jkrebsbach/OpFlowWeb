@@ -94,27 +94,31 @@ define([
                     var html = '<option value="' + this.RoomID + '">' + this.RoomDescription + '</option>';
                     $roomsSelect.append(html);
                 });
-                var html = '<option value="">None Selected</option>';
+                var html = '<option value="0" selected>None Selected</option>';
                 $roomsSelect.append(html);
+                $roomsSelect.val('');
+
                 _refresh();
             });
         });
-
-
 
         // Event handler for date filter change (keep the time setting but update the date.
         $contentAppHeading.on('change', '#date-select', function(e) {
             var filterHour = filterStartTime.hour();
             filterStartTime = moment($(this).val());
             filterStartTime.hour(filterHour);
-            _refresh();
         });
 
-        // Event handler for specialty dropdown
         // Event handler for specialty dropdown
         $contentAppHeading.on('change', '.selector-specialty', function(e) {
             e.preventDefault();
             _refreshSurgeonsDropdown($(this).val());
+        });
+
+        // Event handler for search button
+        $contentAppHeading.on('click', '#search-btn', function(e) {
+            e.preventDefault();
+            _refresh();
         });
 
         // Event handler for surgery information link
@@ -204,8 +208,6 @@ define([
             var scheduleDate = moment(surgery.ScheduleDateTime).format('MM/DD/YYYY');
             $('input.surgery-schedule-date').val(scheduleDate);
         });
-
-
     };
 
     /**
@@ -229,6 +231,7 @@ define([
                 $surgeonSelector.append($option);
             });
             $surgeonSelector.append($('<option value="">None Selected</option>'));
+            $surgeonSelector.val('');
         });
     };
 
@@ -253,7 +256,21 @@ define([
         }
         context.timeIntervals = timeIntervals;
         context.displayTimeIntervals = displayTimeIntervals;
-        context.rooms = rooms;
+        context.rooms = [];
+
+        // Display only the room(s) selected.
+        var selectedRoomId = $('#room').val();
+        if (selectedRoomId == '' || selectedRoomId == 0 || selectedRoomId == null || selectedRoomId == ' ') {
+            context.rooms = rooms;
+        } else {
+            for (var i = 0; i < rooms.length; i++) {
+                if (rooms[i].RoomID == selectedRoomId) {
+                    context.rooms.push(rooms[i]);
+                    break;
+                }
+            }
+        }
+
 
         for (var i = 0; i < context.rooms.length; i++) {
             context.rooms[i].surgeryStartTimes = [];
@@ -289,6 +306,7 @@ define([
 
                 // Look for surgeries in each specified room.
                 for (var contextRoomsCounter = 0; contextRoomsCounter < context.rooms.length; contextRoomsCounter++) {
+
                     // TODO: Replace RoomDescription with RoomID
                     if (allSurgeries[allSurgeriesCounter].RoomDescription == context.rooms[contextRoomsCounter].RoomDescription) {
 
@@ -296,9 +314,6 @@ define([
                         for (var surgeryStartTimesCounter = 0; surgeryStartTimesCounter < context.rooms[contextRoomsCounter].surgeryStartTimes.length; surgeryStartTimesCounter++) {
                             timeIntervalStartTime = moment(context.rooms[contextRoomsCounter].surgeryStartTimes[surgeryStartTimesCounter].scheduleTime);
                             surgeryStartTime = moment(allSurgeries[allSurgeriesCounter].ScheduleTime);
-
-                            // DEBUGGING CODE
-
 
                             if (surgeryStartTime.isSameOrAfter(timeIntervalStartTime) && surgeryStartTime.isBefore(timeIntervalStartTime.add(30, 'minutes'))) {
 
@@ -336,7 +351,7 @@ define([
             // TODO: Use async ajax requests instead of waiting an arbitrary amount of time for the process to finish.
             window.setTimeout(function() {
                 $('#search-results').html(compiledResultsTemplate(context));
-            }, 2000);
+            }, 1000);
 
         });
 

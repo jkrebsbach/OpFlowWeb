@@ -21,8 +21,7 @@
                 <td class="content-app-heading-table-label">Room</td>
                 <td>
                     <select id="room">
-                        <option value="1">Room 1</option>
-                        <option value="2">Room 2</option>
+                        <option value="" selected>Non Selected</option>
                     </select>
                 </td>
 
@@ -35,16 +34,17 @@
                 <td class="content-app-heading-table-label">Specialty</td>
                 <td>
                     <select class="selector-specialty">
+                        <option value="" selected>None Selected</option>
                         {{#each specialties}}
                             <option value="{{this.SpecialtyID}}">{{this.SpecialtyName}}</option>
                         {{/each}}
-                        <option value="">None Selected</option>
                     </select>
                 </td>
 
                 <td class="content-app-heading-table-label">Surgeon</td>
                 <td>
                     <select id="surgeon">
+                        <option value="" selected>None Selected</option>
                         {{#each surgeons}}
                             <option value="{{this.UserID}}">{{this.LastName}}, {{this.FirstName}}</option>
                         {{/each}}
@@ -54,5 +54,8 @@
             </tr>
             </tbody>
         </table>
+    </div>
+    <div class="col col-2 col-lg-2 pull-right">
+        <a class="btn btn-default" id="search-btn">Search</a>
     </div>
 </div>
