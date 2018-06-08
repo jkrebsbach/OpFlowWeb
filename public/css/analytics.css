@@ -1,0 +1,101 @@
+/**
+ * /analytics.html page.
+ */
+body {
+  background-color: #f0e8c5;
+}
+
+div#surgery_analytics_1 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+div#surgery_analytics_2 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+div#surgery_analytics_3 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+div#surgery_analytics_4 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+div#surgery_analytics_5 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+
+div#admin_analytics_1 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+div#admin_analytics_2 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+div#admin_analytics_3 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+div#admin_analytics_4 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+
+div#special_analytics_1 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+
+div#special_analytics_2 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+
+div#special_analytics_3 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+
+div#special_analytics_4 {
+	padding-top: .5em;
+	float: left;
+	display: none;
+}
+
+div#analytic_page_selector {
+	padding-top: 7em;
+}
+
+div#admin_page_selector {
+	display: none;
+}
+
+div#special_page_selector {
+	display: none;
+}
+
+div#surgery_page_selector {
+	display: none;
+}
+
+select#page_selector {
+
+}
+
+div#all_analytics {
+	padding-top: 3em;
+}

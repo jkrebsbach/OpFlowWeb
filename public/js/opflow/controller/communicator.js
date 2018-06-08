@@ -24,10 +24,9 @@ define(['jquery',
         communicationChatTemplate,
         appHeaderTemplate) {
 
+    var refreshFlag = false; //Set refresh to differentiate first call vs 20 second refreshes
     var numberOfConversations; //Number of conversations, used to check if a new conversation came across on refresh
-        var arrayOfLatestInsertTimestamps;
-        var userList;
-
+    var arrayOfLatestInsertTimestamps;
     /**
      * Initialize the page.
      * @return void
@@ -43,7 +42,7 @@ define(['jquery',
         $(".datepicker").datetimepicker({
             format: 'MM/DD/YYYY'
         }).on('dp.change', function (ev) {
-            getListOfConversations();
+            getListOfSurgeryConversations();
         });
 
         // Asynchronously load and compile the content-app-header template for this page.
@@ -52,29 +51,47 @@ define(['jquery',
         // Insert the compiled app-header-template into the DOM.
         $('#content-app-heading').html(compiledHeader);
         
-        getListOfConversations();
+        getListOfSurgeryConversations();
 
         $("#createMessage").on('click', function(){
             $("#addNewConversation").modal();
             getListOfUsers();
         });
 
-        $(document).on('click','.send-message-button',function() {
-            sendMessage($(this));
+        $(document).on('click','.send-message-button',function(){
+            var messageElement = $(this).closest('.communication-send-panel').find('input'); //get the message text
+            var messageField = messageElement.val();
+            messageElement.val(''); //clear out the message text
+            var titleOfGroup = $(this).closest('.communication-target').text();
+
+            var surgeryId = $(this).data('surgery-id'); 
+            var recipientId = $(this).data('communication-user-id'); 
+
+            if (typeof surgeryId !== typeof undefined && surgeryId != false) {
+                
+                communicator.sendSurgeryMessage(surgeryId, messageField,
+                    function () {       //Success callback
+                        // No action needed currently - should be handled by Websocket
+                        //refreshFlag = true;
+                        //getListOfSurgeryConversations();
+                    });
+            }
+            else{
+                communicator.sendPrivateMessage(recipientId, messageField,
+                    function () {       //Success callback
+                        // No action needed currently - should be handled by Websocket
+                        //refreshFlag = true;
+                        //getListOfSurgeryConversations();
+                    });
+            }
+
         });
 
         $("#appendConversation").on('click', function() {
-            var recipientId = $("#listOfAllUsers").val();
-            var messageField = $("#newMessage").val();
-
-            $('#newMessage').val('');
-            
-            communicator.sendPrivateMessage(recipientId, messageField,
-                function () {       //Success callback
-                    // No action needed currently - should be handled by Websocket
-                    //refreshFlag = true;
-                    //getListOfSurgeryConversations();
-                });
+            var conversationPartnerNameFullName = $("#listOfAllUsers").children("option").filter(":selected").text();
+            var conversationPartnerName = conversationPartnerNameFullName.split(',');
+            var communicationUserId = $("#listOfAllUsers").children("option").filter(":selected").val();
+            appendNewConversation(conversationPartnerName[0], communicationUserId);
         });
 
         //window.setInterval(function(){
@@ -107,34 +124,7 @@ define(['jquery',
                     }
                 });
         });
-        };
-
-        var sendMessage = function(sendButton) {
-            var messageElement = sendButton.closest('.communication-send-panel').find('input'); //get the message text
-            var messageField = messageElement.val();
-            messageElement.val(''); //clear out the message text
-            
-            var surgeryId = sendButton.data('surgery-id');
-            var recipientId = sendButton.data('communication-user-id');
-
-            if (typeof surgeryId !== typeof undefined && surgeryId != false) {
-
-                communicator.sendSurgeryMessage(surgeryId, messageField,
-                    function () {       //Success callback
-                        // No action needed currently - should be handled by Websocket
-                        //refreshFlag = true;
-                        //getListOfSurgeryConversations();
-                    });
-            }
-            else {
-                communicator.sendPrivateMessage(recipientId, messageField,
-                    function () {       //Success callback
-                        // No action needed currently - should be handled by Websocket
-                        //refreshFlag = true;
-                        //getListOfSurgeryConversations();
-                    });
-            }
-        };
+    };
 
         /*
          * When messages generated by users, this method will trigger to allow screen to refresh
@@ -157,31 +147,6 @@ define(['jquery',
                 return;
             }
 
-            if (chatPanel.length == 0) {
-                // we have a new conversation - create new group for this
-                var group = {
-                    SurgeryID: surgeryId,
-                    CommunicationUserID: communicationUserId,
-                    BackgroundColor: surgeryId == null ? '#5ab39f' : '#7fb4e1',
-                    CommunicationTargetName: surgeryId == null ? findUser(communicationUserId) : senderUserName
-                };
-
-                var groupTemplate = hbr.compile(communicationGroupTemplate);
-
-                var groupChat = groupTemplate({
-                    Deletable: surgeryId == null ? 1 : 0,
-                    Groups: [group]
-                });
-                if (surgeryId != null)
-                    $('#listOfSurgeryConversations').append(groupChat);
-                else {
-                    $('#listOfPrivateConversations').append(groupChat);   
-                }
-
-                populateGroupChatMessage(group);
-                return;
-            }
-
             var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
             chatPanel.append(surgeryChatTemplate({ Messages: [messageObject] }));
 
@@ -192,15 +157,6 @@ define(['jquery',
 
             chatPanel.find('div').last().fadeTo(100, 0.3, function () { $(this).fadeTo(500, 1.0); });
         }
-
-        var findUser = function(userId) {
-            var user = _.find(userList, { UserID: userId });
-
-            if (user == null)
-                return 'UNKNOWN';
-
-            return user.RoleName + ': ' + user.LastName;
-        };
 
         var deleteConversation = function (deleteButton) {
             var confirmDelete = confirm('Delete this conversation?');
@@ -216,14 +172,14 @@ define(['jquery',
             });
         }
 
-        var getListOfConversations = function() {
+        var getListOfSurgeryConversations = function() {
             communicator.findMessageGroups(
                 $('#communication-start-date').val(),
                 $('#communication-end-date').val(),
                 function(data) {
                     numberOfConversations = data.length;
                     arrayOfLatestInsertTimestamps = new Array(data.length); //create the array to store timestamps
-                    populateConversations(data);
+                    populatePrivateConversations(data);
                 }
             );
         };
@@ -233,21 +189,15 @@ define(['jquery',
                 null,
                 null,
                 function(data) {
-                    userList = data;
-
-                    $('#listOfAllUsers').empty();
-                    $.each(userList, function (i, user) {
-                        $('#listOfAllUsers').append($('<option>', {
-                            value: user.UserID,
-                            text: window.getStaffRoleNameByStaffRoleId(user.RoleID) + ': ' + user.LastName + ', ' + user.FirstName
-                        }));
-                    });
+                    populateListOfUsers(data);
                 }
             );
         };
 
-        var populateConversations = function(data) {
+        var populatePrivateConversations = function(data) {
             var groupTemplate = hbr.compile(communicationGroupTemplate);
+            var chatTemplate = hbr.compile(communicationChatTemplate);
+
             $.each(data,
                 function(i, item) {
                     item.BackgroundColor = (item.SurgeryID == null ? '#5ab39f' : '#7fb4e1');
@@ -272,43 +222,67 @@ define(['jquery',
                 Deletable: 1
             }));
 
-            $.each(data, function(i, communicationGroup) {
-                populateGroupChatMessage(communicationGroup);
-            });
+            $.each(data,
+                function(i, communicationGroup) {
+                    arrayOfLatestInsertTimestamps[i] = communicationGroup.LatestInsertTimestamp;
+                    if (communicationGroup.SurgeryID != null) {
+                        //Get the name of the room, don't even lookup unless it's a Surgery Conversation
+                        communicator.findSurgeryMessages(communicationGroup.SurgeryID,
+                            function(messages) {
+                                var chatPanel = $('.panelly[data-surgery-id="' + communicationGroup.SurgeryID + '"]');
+                                var chatScroller = chatPanel.find('.chat-scroller');
+
+                                chatScroller.html(chatTemplate({ Messages: messages }));
+
+                                scrollBottomOfChat(chatPanel);
+                            });
+                    } else {
+                        communicator.findPersonalMessages(OpFlow.AuthorizedUser,
+                            communicationGroup.CommunicationUserID,
+                            function(messages) {
+                                var chatPanel = $('.panelly[data-communication-user-id="' + communicationGroup.CommunicationUserID + '"]');
+                                var chatScroller = chatPanel.find('.chat-scroller');
+
+                                chatScroller.html(chatTemplate({ Messages: messages }));
+
+                                scrollBottomOfChat(chatPanel);
+                            });
+                    }
+                });
         };
 
-        var populateGroupChatMessage = function(communicationGroup) {
-            var chatTemplate = hbr.compile(communicationChatTemplate);
-
-            if (communicationGroup.SurgeryID != null) {
-                //Get the name of the room, don't even lookup unless it's a Surgery Conversation
-                communicator.findSurgeryMessages(communicationGroup.SurgeryID,
-                    function (messages) {
-                        var chatPanel = $('.panelly[data-surgery-id="' + communicationGroup.SurgeryID + '"]');
-                        var chatScroller = chatPanel.find('.chat-scroller');
-
-                        chatScroller.html(chatTemplate({ Messages: messages }));
-
-                        scrollBottomOfChat(chatPanel);
-                    });
-            } else {
-                communicator.findPersonalMessages(OpFlow.AuthorizedUser.UserID,
-                    communicationGroup.CommunicationUserID,
-                    function (messages) {
-                        var chatPanel = $('.panelly[data-communication-user-id="' + communicationGroup.CommunicationUserID + '"]');
-                        var chatScroller = chatPanel.find('.chat-scroller');
-
-                        chatScroller.html(chatTemplate({ Messages: messages }));
-
-                        scrollBottomOfChat(chatPanel);
-                    });
-            }
-        }
-
-        var scrollBottomOfChat = function(chatPanel) {
+        function scrollBottomOfChat(chatPanel) {
             var scroller = chatPanel.find('.chat-scroller');
             scroller.scrollTop(scroller[0].scrollHeight);
         };
+
+    function populateListOfUsers(data) {
+        var roleName;
+        $('#listOfAllUsers').empty();
+        $.each(data, function (i, item) {
+            $('#listOfAllUsers').append($('<option>', { 
+                value: item.UserID,
+                text: window.getStaffRoleNameByStaffRoleId(item.RoleID) + ': ' + item.LastName + ', ' + item.FirstName
+            }));
+        });
+    }
+
+    function appendNewConversation(name, communicationUserId){
+        var allActivePrivateConversations = $("#listOfPrivateConversations").children().children().children().text(); //This will return text that exists in the titles of the private conversations
+        if(!allActivePrivateConversations.includes(name)){
+            arrayOfLatestInsertTimestamps.push("New conversation"); //push this so it will be able to grab new data
+            $('#listOfPrivateConversations').append($(
+                '<div class="list-group-item" href="" style="background-color: #5ab39f; height: 40px"><span class="pull-right icon-arrow-right"></span><div><b><i>' +
+                name +
+                '</i></b></div></div><div id="' +
+                numberOfConversations +
+                '" class="panelly" style="display: none; max-height: 150px; overflow: auto"> <div class="input-group"><input class="form-control" type="text" placeholder="Send Message...">' +
+                '<span class="input-group-btn"><button id="sendMessageButton" class="btn btn-default" type="button">SEND</button></span></div></div>'));
+        }
+        else{
+            alert("Conversation has already been started with " + name);
+        }
+    }
 
     // Initialize the page.
     init();

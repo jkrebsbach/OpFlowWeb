@@ -17,6 +17,10 @@ define([
      */
     var init = function () {
 
+        // Admin users only
+        if (OpFlow.AuthorizedUser.RoleType != 'Admin')
+            window.location = '/Home.html';
+
         // Asynchronously load and compile the content-app-header template for this page.
         var compiledHeader = hbr.compile(headerTemplate);
         var context = { opflow: OpFlow };
