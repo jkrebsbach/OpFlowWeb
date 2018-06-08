@@ -27,12 +27,13 @@ define([
     'opflow/controller/communicator-partial',
     'opflow/controller/flow-partial',
     'opflow/controller/room-setup-partial',
-    'text!opflow/view/partials/surgery-list.html',
+    'text!opflow/view/partials/surgery-surgeon-list.html',
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
     'opflow/model/bundles',
     'text!opflow/view/card/shared-card-template.html',
-    'text!opflow/view/partials/edit-notification-modal.html'
+    'text!opflow/view/partials/edit-notification-modal.html',
+    'text!opflow/view/partials/edit-surgery-modal.html'
 ], function(
     $,
     moment,
@@ -59,12 +60,13 @@ define([
     communicatorPartial,
     flowPartial,
     roomSetupPartial,
-    surgeryListTemplate,
+    surgerySurgeonListTemplate,
     surgeryUserGridTemplate,
     flowProcedureListTemplate,
     bundles,
     cardTemplate,
-    editNotificationModal
+    editNotificationModal,
+    editSurgeryModal
     ) {
 
     // Which card, flow, patient, and room are assigned to this surgery
@@ -81,6 +83,7 @@ define([
     var init = function() {
 
         $('#edit-notification-modal').html(editNotificationModal);
+        $('#edit-surgery-modal').html(editSurgeryModal);
 
         $('.datepicker').datetimepicker({
             format: 'MM/DD/YYYY'
@@ -114,9 +117,15 @@ define([
         $('#edit-surgery-modal').on('click', '.update-surgery-properties-button', function (e) {
             updateSurgeryProperties();
         });
+
         // Event handler for Select Card button
         $('#select-card-modal').on('click', '.select-card-button', function(e) {
              assignCardToSurgery($(this).data('card-id'));
+        });
+
+        // Event handler for Confirm surgery review button
+        $('#content-app-heading').on('click', '.switch-surgery-review', function (e) {
+            setSurgeonReview($(this));
         });
 
         // Event handler for Select Flow button
@@ -381,13 +390,21 @@ define([
 
                 $.each(data, function (index, user) {
                     user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
+                    user.Editable = user.UserID == OpFlow.AuthorizedUser.UserID;
                 });
 
                 var surgeons = _.filter(data, { RoleID: 1 });
+                var currentSurgeon = _.find(surgeons, { UserID: OpFlow.AuthorizedUser.UserID });
+                if (currentSurgeon != null) {
+                    $('#surgeon-review-status').html(
+                        (currentSurgeon.SurgeryReview == null) ? 'Surgeon Review Pending' : 'Surgeon Review Complete');
+                } else {
+                    $('#surgeon-review-status').hide();
+                }
 
-                var surgeonTemplate = hbr.compile(surgeryListTemplate);
+                var surgeonListTemplate = hbr.compile(surgerySurgeonListTemplate);
                 var surgeonPanel = $('#flow-surgeon-list');
-                surgeonPanel.html(surgeonTemplate(surgeons));
+                surgeonPanel.html(surgeonListTemplate(surgeons));
 
                 var nonSurgeons = _.filter(data,
                     function (user) {
@@ -428,6 +445,39 @@ define([
             window.location.reload(true);
         });
     };
+
+    var setSurgeonReview = function (target) {
+        if (target.is('input')) {
+            var checkUser = target.data('user-id');
+            if (OpFlow.AuthorizedUser.UserID != checkUser)
+                return;
+
+            if (!target.is(':checked')) {
+                $('.switch-surgery-review').prop('checked', true);
+                return;
+            }
+        }
+        else if (target.is('button')) {
+            var surgeonChecked = $('.switch-surgery-review[data-user-id=' + OpFlow.AuthorizedUser.UserID + ']')
+                .is(':checked');
+
+            if (surgeonChecked)
+                return;
+        }
+
+        var proceed = confirm('Surgeon review complete?');
+
+        $('.switch-surgery-review').prop('checked', proceed);
+
+        if (proceed) {
+            $('#surgeon-review-status').html('Surgeon Review Complete');
+
+            var timestamp = moment().format('YYYY-MM-DD hh:mm');
+            surgery.surgeonReviewComplete(surgeryId, timestamp, function(data) {
+                // no action needed...
+            });
+        }
+    }
 
     var assignRoomSetupToSurgery = function(roomSetupId) {
         surgery.assignRoomSetup(surgeryId, roomSetupId, function(data) {

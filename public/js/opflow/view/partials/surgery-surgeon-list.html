@@ -1,8 +1,9 @@
 <table class="app-header-table">
     <thead>
     <tr class="content-app-heading-table-label">
-        <th >Surgeon(s)</th>
-        <th ></th>
+        <th>Surgeon(s)</th>
+        <th></th>
+        <th>Surgery Reviewed</th>
         <th class="surgeon-add-sign"><em class="icon-plus"></em></th>
     </tr>
     </thead>
@@ -16,6 +17,19 @@
             {{else}}
             {{OrderNbr}}
             {{/ifvalue}}
+        </td>
+        <td>
+            <label class="switch switch-sm">
+                <input {{#if SurgeryReview}}
+                       checked="" 
+                       {{/if}}
+                       {{#if Editable}}
+                       {{else}}
+                       onclick="return false;"
+                       {{/if}}
+                       type="checkbox" class="switch-surgery-review" data-user-id="{{UserID}}">
+                <span></span>
+            </label>
         </td>
         <td class="surgeon-remove-sign remove-sign" data-user-id="{{this.UserID}}"><em class="icon-close"></em></td>
     </tr>

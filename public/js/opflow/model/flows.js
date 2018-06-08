@@ -241,6 +241,55 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Add flow steps to an existing flow.
+         * @param flowId
+         * @param steps
+         * @param successCallback
+         */
+        editStep: function (stepId, stepDescription, stepNotification, successCallback) {
+            opflowXhr.put(
+                '/api/flow/surgerySteps?stepId=' + stepId,
+                {
+                    StepName: stepDescription,
+                    StepNotificationType: stepNotification
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Add flow steps to an existing flow.
+         * @param flowId
+         * @param steps
+         * @param successCallback
+         */
+        createStep: function (stepDescription, stepNotification, successCallback) {
+            opflowXhr.post(
+                '/api/flow/surgerySteps',
+                {
+                    StepName: stepDescription,
+                    StepNotificationType: stepNotification
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Add flow steps to an existing flow.
+         * @param flowId
+         * @param steps
+         * @param successCallback
+         */
+        deleteStep: function (stepId, successCallback) {
+            opflowXhr.delete(
+                '/api/flow/surgerySteps?stepId=' + stepId,
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Creates a new flow object.
          * @param flowObject
          * @param function successCallback

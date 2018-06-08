@@ -25,7 +25,7 @@ define([
     'opflow/model/surgery',
     'opflow/controller/communicator-partial',
     'opflow/controller/flow-partial',
-    'text!opflow/view/partials/surgery-list.html',
+    'text!opflow/view/partials/surgery-surgeon-list.html',
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
     'opflow/controller/room-setup-partial',

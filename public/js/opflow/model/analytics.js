@@ -13,11 +13,10 @@ define([
     
     var init = function() {
         var replace_analytics = $('.all_analytics');
-        console.log(replace_analytics);
+
 
         replace_analytics.on('click','.page_changer',function(e) {
             var table_selected = document.getElementById("analytic_selector").value;
-            console.log(" numero "+table_selected);
             if (table_selected == 0) {
                 ClearObjects();
             } else if (table_selected == 1) {
@@ -34,7 +33,6 @@ define([
 
         replace_analytics.on('click','.admin_page_selector',function(e) {
             var table_selected = document.getElementById("admin_selector").value;
-            console.log(" numero "+table_selected);
             if (table_selected == 0) {
                 ClearObjects();
                 document.getElementById("admin_page_selector").style.display = "block";
@@ -59,7 +57,6 @@ define([
 
         replace_analytics.on('click','.surgery_page_selector',function(e) {
             var table_selected = document.getElementById("surgery_selector").value;
-            console.log(" numero "+table_selected);
             if (table_selected == 0) {
                 ClearObjects();
                 document.getElementById("surgery_page_selector").style.display = "block";
@@ -88,7 +85,6 @@ define([
 
         replace_analytics.on('click','.special_page_selector',function(e) {
             var table_selected = document.getElementById("special_selector").value;
-            console.log(" numero "+table_selected);
             if (table_selected == 0) {
                 ClearObjects();
                 document.getElementById("special_page_selector").style.display = "block";

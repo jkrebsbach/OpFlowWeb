@@ -11,24 +11,28 @@ define([
 ], function($, hbr, headerTemplate, listTemplate, communicator) {
 =======
     'opflow/model/room',
+    'opflow/model/rooms',
     'opflow/model/users',
     'opflow/model/surgery',
     'text!opflow/view/schedule-dashboard/results.html',
     'opflow/model/flows',
     'opflow/controller/flow-partial',
-    'opflow/model/specialty'
+    'opflow/model/specialty',
+    'text!opflow/view/partials/edit-surgery-modal.html'
 ], function(
     $,
     hbr,
     moment,
     headerTemplate,
     roomModel,
+    roomsModel,
     usersModel,
     surgeryModel,
     resultsTemplate,
     flowModel,
     flowPartial,
-    specialty
+    specialty,
+    editSurgeryModal
     ) {
 
     var filterStartTime = moment();
@@ -60,6 +64,8 @@ define([
         var $searchResults = $('#search-results');
 
         var $contentAppHeading = $('#content-app-heading');
+
+        $('#edit-surgery-modal').html(editSurgeryModal);
 
         // Load data into filter dropdowns
         roomModel.getGroups(function(roomGroups) {
@@ -97,27 +103,31 @@ define([
                     var html = '<option value="' + this.RoomID + '">' + this.RoomDescription + '</option>';
                     $roomsSelect.append(html);
                 });
-                var html = '<option value="">None Selected</option>';
+                var html = '<option value="0" selected>None Selected</option>';
                 $roomsSelect.append(html);
+                $roomsSelect.val('');
+
                 _refresh();
             });
         });
-
-
 
         // Event handler for date filter change (keep the time setting but update the date.
         $contentAppHeading.on('change', '#date-select', function(e) {
             var filterHour = filterStartTime.hour();
             filterStartTime = moment($(this).val());
             filterStartTime.hour(filterHour);
-            _refresh();
         });
 
-        // Event handler for specialty dropdown
         // Event handler for specialty dropdown
         $contentAppHeading.on('change', '.selector-specialty', function(e) {
             e.preventDefault();
             _refreshSurgeonsDropdown($(this).val());
+        });
+
+        // Event handler for search button
+        $contentAppHeading.on('click', '#search-btn', function(e) {
+            e.preventDefault();
+            _refresh();
         });
 
         // Event handler for surgery information link
@@ -154,6 +164,59 @@ define([
             _refresh();
         });
 
+        // Event handler for surgery edit button
+        $searchResults.on('click', '.surgery-edit-btn', function(e) {
+            e.preventDefault();
+            showEditSurgeryModal($(this).data('surgery-id'));
+        });
+
+        $('#edit-surgery-modal').on('click', '.update-surgery-properties-button', function (e) {
+            updateSurgeryProperties($(this).data('surgery-id'));
+        });
+    };
+
+    /**
+     * Update room / start time properties for a surgery
+     */
+    var updateSurgeryProperties = function (surgeryId) {
+        var roomId = $('select.select-room').val();
+        var startTime = $('select.surgery-start-time').val();
+        var scheduleDate = $('input.surgery-schedule-date').val();
+        var notificationUser = $('select.surgery-edit-broadcast').val();
+
+        var surgeryDateTime = scheduleDate + ' ' + startTime;
+
+        surgeryModel.updateSurgeryProperties(surgeryId, roomId, surgeryDateTime, notificationUser, function(data) {
+            _refresh();
+        });
+    };
+
+    /**
+     * Displays the Edit Surgery modal
+     */
+    var showEditSurgeryModal = function (surgeryId) {
+
+        $('.update-surgery-properties-button').data('surgery-id', surgeryId);
+
+        $('#edit-surgery-modal').modal('show');
+        // Load details for the selected surgery.
+        surgeryModel.get(surgeryId, function(surgery) {
+            roomsModel.find(function(roomsData) {
+                $('select.select-room').empty();
+                $.each(roomsData, function (i, item) {
+                    $('select.select-room').append($('<option>', {
+                        value: item.RoomID,
+                        text: item.RoomDescription
+                    }));
+                });
+
+                $('select.select-room').val(surgery.RoomID);
+            });
+            var startTime = moment(surgery.ScheduleDateTime).format('HH:mm');
+            $('select.surgery-start-time').val(startTime);
+            var scheduleDate = moment(surgery.ScheduleDateTime).format('MM/DD/YYYY');
+            $('input.surgery-schedule-date').val(scheduleDate);
+        });
     };
 
     /**
@@ -162,8 +225,6 @@ define([
      * @private
      */
     var _refreshSurgeonsDropdown = function(specialtyId) {
-
-        console.log('here');
 
         var $surgeonSelector = $('#surgeon').first();
 
@@ -179,6 +240,7 @@ define([
                 $surgeonSelector.append($option);
             });
             $surgeonSelector.append($('<option value="">None Selected</option>'));
+            $surgeonSelector.val('');
         });
     };
 
@@ -194,7 +256,7 @@ define([
         var timeIntervals = [];
         var currentTimeInterval = filterStartTime.clone();
         var displayTimeIntervals = [];
-        for (var i = 0; i < 11; i++) {
+        for (var i = 0; i < 10; i++) {
             timeIntervals.push(currentTimeInterval.format('YYYY-MM-DD HH:mm'));
             if (i % 2 == 0) {
                 displayTimeIntervals.push(currentTimeInterval.format('h A'));
@@ -203,7 +265,21 @@ define([
         }
         context.timeIntervals = timeIntervals;
         context.displayTimeIntervals = displayTimeIntervals;
-        context.rooms = rooms;
+        context.rooms = [];
+
+        // Display only the room(s) selected.
+        var selectedRoomId = $('#room').val();
+        if (selectedRoomId == '' || selectedRoomId == 0 || selectedRoomId == null || selectedRoomId == ' ') {
+            context.rooms = rooms;
+        } else {
+            for (var i = 0; i < rooms.length; i++) {
+                if (rooms[i].RoomID == selectedRoomId) {
+                    context.rooms.push(rooms[i]);
+                    break;
+                }
+            }
+        }
+
 
         for (var i = 0; i < context.rooms.length; i++) {
             context.rooms[i].surgeryStartTimes = [];
@@ -239,6 +315,7 @@ define([
 
                 // Look for surgeries in each specified room.
                 for (var contextRoomsCounter = 0; contextRoomsCounter < context.rooms.length; contextRoomsCounter++) {
+
                     // TODO: Replace RoomDescription with RoomID
                     if (allSurgeries[allSurgeriesCounter].RoomDescription == context.rooms[contextRoomsCounter].RoomDescription) {
 
@@ -266,16 +343,13 @@ define([
 
                                     flowModel.getDetails(surgeryFlowId, surgeryDetails.SurgeryID, function(flowDetails) {
 
-                                        console.log(whichSurgery);
-                                        console.log(allSurgeries);
-                                        console.log(allSurgeries[whichSurgery]);
                                         var elapsedTime = flowDetails.Flow.TotalMinutes;
                                         allSurgeries[whichSurgery].displayWidth = getDisplayWidth(elapsedTime);
+                                        allSurgeries[whichSurgery].endTime = surgeryStartTime.add(elapsedTime, 'minutes').format('YYYY-MM-DD HH:mm');
 
                                         // The start time of the surgery falls within this schedule slot.
                                         context.rooms[whichRoom].surgeryStartTimes[whichStartTime].surgeries.push(allSurgeries[whichSurgery]);
                                     });
-
                                 });
                             }
                         }
@@ -286,7 +360,7 @@ define([
             // TODO: Use async ajax requests instead of waiting an arbitrary amount of time for the process to finish.
             window.setTimeout(function() {
                 $('#search-results').html(compiledResultsTemplate(context));
-            }, 2000);
+            }, 1000);
 
         });
 

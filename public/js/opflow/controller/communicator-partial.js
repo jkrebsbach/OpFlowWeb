@@ -5,10 +5,11 @@ define([
         'jquery',
         'opflow/model/communicator',
         'handlebars',
+        'moment',
         'text!opflow/view/partials/communication-group-template.html',
         'text!opflow/view/partials/communication-chat-template.html'
     ],
-    function ($, communicator, hbr, communicationGroupTemplate, communicationChatTemplate) {
+    function ($, communicator, hbr, moment, communicationGroupTemplate, communicationChatTemplate) {
 
         var _surgery = null;
         var _primarySurgeon = null;
@@ -110,12 +111,10 @@ define([
 
             if (_primarySurgeon != null) {
 
-                // filter messages to day of surgery
-                var surgeryDate = _surgery.ActualStartDateTime;
-                if (surgeryDate == null) // if surgery hasn't started, use scheduled date to start
-                    surgeryDate = _surgery.ScheduleDateTime;
+                $('.surgeon-communication-label').html('Today\'s cases: Dr. ' + _primarySurgeon.LastName);
+                var today = moment().format('MM-DD-YYYY');
 
-                communicator.findDailyMessageGroups(_primarySurgeon.UserID, surgeryDate,
+                communicator.findUserMessageGroups(_primarySurgeon.UserID, today, today,
                     function (data) {
                         // exclude current surgery from the list, filter to only surgery communications
                         var groups = _.filter(data,
@@ -130,7 +129,7 @@ define([
                         var communicationGroupPanel = $('#communication-group-panel');
 
                         if (groups.length === 0) {
-                            communicationGroupPanel.html('No other daily surgeon communication found');
+                            communicationGroupPanel.html('<div class="chat-scroller">No other daily surgeon communication found</div>');
                             return;
                         }
                         communicationGroupPanel.html(surgeryGroupTemplate(
