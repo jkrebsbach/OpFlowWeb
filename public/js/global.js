@@ -44,7 +44,7 @@ requirejs(['jquery',
     'text!opflow/view/partials/app-navbar-template.html'],
     function ($, hbr, bs, moment, deployment, navigationTemplate) {
 
-    var loginPage = '/analytics.html';
+    var loginPage = '/index.html';
 
     // Global initialization
     var init = function() {
