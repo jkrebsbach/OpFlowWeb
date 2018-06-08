@@ -17,6 +17,7 @@ requirejs.config({
         jquery: '../vendor/jquery/dist/jquery',
         jqueryUi: '../vendor/jquery-ui',
         signalr_core: '../vendor/signalr/jquery.signalR-2.2.3.min',
+        signalr_hubs: '../vendor/signalr/hubs',
         moment:'../vendor/moment/min/moment-with-locales.min',
         datepicker:'../vendor/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min',
         handlebars: '../vendor/handlebars/handlebars',
@@ -29,7 +30,8 @@ requirejs.config({
     },
     shim: {
         bootstrap: { deps: ['jquery'] },
-        signalr_core: { deps: ['jquery'], exports: '$.connection' }
+        signalr_core: { deps: ['jquery'], exports: '$.connection' },
+        signalr_hubs: { deps: ['signalr_core'] }
     }
 });
 

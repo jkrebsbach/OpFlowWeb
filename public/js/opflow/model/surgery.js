@@ -414,6 +414,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Toggle surgeon surgery review status
+         * @param surgeryId
+         * @param successCallback
+         */
+        surgeonReviewComplete: function (surgeryId, timestamp, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/reviewComplete?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        reviewComplete: timestamp
+                    }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Toggle performed flag to a specific surgery procedure
          * @param surgeryId
          * @param cptCode

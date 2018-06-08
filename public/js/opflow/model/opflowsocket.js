@@ -1,6 +1,6 @@
 define(['jquery',
     'signalr_core',
-    OpFlow.ApiBaseUrl + '/signalr/hubs?'
+    'signalr_hubs'
 ], function ($, signalr_core, signalr_hubs) {
 
     var apiBaseUrl = OpFlow.ApiBaseUrl;

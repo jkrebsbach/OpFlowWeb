@@ -21,7 +21,7 @@ define(['jquery',
                 showNewStepModal();
             });
 
-            $('#add-room-modal').on("click", '#save-step-button', function () {
+            $('#add-step-modal').on("click", '#save-step-button', function () {
                 saveNewStep();
             });
 
