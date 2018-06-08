@@ -54,6 +54,10 @@ define([
                 showDebriefInsertModal($(this));
             });
 
+            $('#debrief-modal-container').on('click', '.phrase-insert-button', function(e) {
+                selectSmartPhraseStep($(this));
+            });
+
             // Event handler for rotate image button
             $('#debrief-modal-container').on('click', '.rotate-image-button', function (e) {
                 rotateImage($(this));
@@ -593,37 +597,59 @@ define([
         /**
          * Toggle smart phrase filter on selected category
          */
-        var updateSmartPhraseFilter = function (phraseType) {
+        var updateSmartPhraseFilter = function(phraseType) {
             var specialtyPhrases = $('.smart-phrase-filter[data-category="' + phraseType + '"]').is(':checked');
             var category = $('select.select-smart-phrase-category[data-category="' + phraseType + '"]').val();
             var smartPhrase = $('select.select-smart-phrase[data-category="' + phraseType + '"]');
 
             var filteredPhrases = new Array();
-            filteredPhrases.push({ id: '', text: ''});
+            filteredPhrases.push({ id: '', text: '' });
 
-            $.each(smartPhrases, function(index, smartPhrase) {
-                if ((category == '' || smartPhrase.CategoryID == category) &&
-                    (specialtyPhrases || smartPhrase.UserID == flow.OwnerUserID)) {
-                    filteredPhrases.push({ id: smartPhrase.SmartPhraseID, text: smartPhrase.Phrase });
-                }
-            });
+            $.each(smartPhrases,
+                function(index, smartPhrase) {
+                    if ((category == '' || smartPhrase.CategoryID == category) &&
+                        (specialtyPhrases || smartPhrase.UserID == flow.OwnerUserID)) {
+                        filteredPhrases.push({ id: smartPhrase.SmartPhraseID, text: smartPhrase.Phrase });
+                    }
+                });
 
             smartPhrase.html('');
             smartPhrase.select2({ data: filteredPhrases });
-        }
+        };
+
+        var smartPhraseId = 0;
+        var categoryType = null;
+
+        var phraseUpdateFailure = function (data) {
+            $('#step-picker-modal').show();
+        };
+
+        /**
+         * Add smart phrase as selected
+         */
+        var selectSmartPhraseStep = function (smartPhrase) {
+            var stepId = $('.new-phrase-step').val();
+            $('#step-picker-modal').hide();
+
+            if (categoryType == 'surgery') {
+                debrief.addSurgeryPhrase(surgery.SurgeryID, smartPhraseId, stepId, debriefUpdateSuccess, phraseUpdateFailure);
+            } else {
+                debrief.addFlowPhrase(flow.FlowID, smartPhraseId, stepId, debriefUpdateSuccess, phraseUpdateFailure);
+            }
+        };
 
         /**
          * Add smart phrase as selected
          */
         var selectSmartPhrase = function (smartPhrase) {
-            var newVal = smartPhrase.val();
-            var categoryType = smartPhrase.data('category');
+            smartPhraseId = smartPhrase.val();
+            categoryType = smartPhrase.data('category');
 
-            if (newVal !== '') {
+            if (smartPhraseId !== '') {
                 if (categoryType == 'surgery') {
-                    debrief.addSurgeryPhrase(surgery.SurgeryID, newVal, debriefUpdateSuccess);
+                    debrief.addSurgeryPhrase(surgery.SurgeryID, smartPhraseId, null, debriefUpdateSuccess, phraseUpdateFailure);
                 } else {
-                    debrief.addFlowPhrase(flow.FlowID, newVal, debriefUpdateSuccess);
+                    debrief.addFlowPhrase(flow.FlowID, smartPhraseId, null, debriefUpdateSuccess, phraseUpdateFailure);
                 }
             }
         };

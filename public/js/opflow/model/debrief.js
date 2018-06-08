@@ -160,17 +160,20 @@ define([
         /**
          * add smart phrase to flow
          */
-        addFlowPhrase: function (flowId, smartPhraseId, successCallback) {
-            opflowXhr.post(
+        addFlowPhrase: function (flowId, smartPhraseId, stepId, successCallback, errorCallback) {
+            opflowXhr.withErrorHandler(
+                'post',
                 '/api/flow/flowPhrase?' + $.param(
                     {
                         flowId: flowId,
-                        smartPhraseId: smartPhraseId
+                        smartPhraseId: smartPhraseId,
+                        stepId: stepId
                     }
                 ),
                 {
                 },
-                successCallback
+                successCallback,
+                errorCallback
             );
         },
 
@@ -194,17 +197,20 @@ define([
         /**
          * add smart phrase to surgery
          */
-        addSurgeryPhrase: function (surgeryId, smartPhraseId, successCallback) {
-            opflowXhr.post(
+        addSurgeryPhrase: function (surgeryId, smartPhraseId, stepId, successCallback, errorCallback) {
+            opflowXhr.withErrorHandler(
+                'post',
                 '/api/surgery/surgeryPhrase?' + $.param(
                     {
                         surgeryId: surgeryId,
-                        smartPhraseId: smartPhraseId
+                        smartPhraseId: smartPhraseId,
+                        stepId: stepId
                     }
                 ),
                 {
                 },
-                successCallback
+                successCallback,
+                errorCallback
             );
         },
 
