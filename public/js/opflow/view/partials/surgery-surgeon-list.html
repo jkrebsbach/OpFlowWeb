@@ -21,7 +21,11 @@
         <td>
             <label class="switch switch-sm">
                 <input {{#if SurgeryReview}}
-                       checked="" onclick="return false;"
+                       checked="" 
+                       {{/if}}
+                       {{#if Editable}}
+                       {{else}}
+                       onclick="return false;"
                        {{/if}}
                        type="checkbox" class="switch-surgery-review" data-user-id="{{UserID}}">
                 <span></span>

@@ -390,10 +390,11 @@ define([
 
                 $.each(data, function (index, user) {
                     user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
+                    user.Editable = user.UserID == OpFlow.AuthorizedUser.UserID;
                 });
 
                 var surgeons = _.filter(data, { RoleID: 1 });
-                var currentSurgeon = _.first(surgeons, { UserID: OpFlow.AuthorizedUser.UserID });
+                var currentSurgeon = _.find(surgeons, { UserID: OpFlow.AuthorizedUser.UserID });
                 if (currentSurgeon != null) {
                     $('#surgeon-review-status').html(
                         (currentSurgeon.SurgeryReview == null) ? 'Surgeon Review Pending' : 'Surgeon Review Complete');
@@ -447,6 +448,10 @@ define([
 
     var setSurgeonReview = function (target) {
         if (target.is('input')) {
+            var checkUser = target.data('user-id');
+            if (OpFlow.AuthorizedUser.UserID != checkUser)
+                return;
+
             if (!target.is(':checked')) {
                 $('.switch-surgery-review').prop('checked', true);
                 return;
