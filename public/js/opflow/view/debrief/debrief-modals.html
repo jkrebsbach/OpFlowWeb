@@ -37,6 +37,42 @@
     </div>
 </div>
 
+<!-- Step Picker Modal -->
+<div class="modal" id="step-picker-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Step Conflict</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-12 col-lg-12">
+                        <div class="count-body">
+                            <div>
+                                Phrase is already associated with current step - choose a unique step
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-12 col-lg-12">
+                        <div class="count-body">
+                            <div>
+                                <select class="form-control debrief-flow-step-select new-phrase-step"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success phrase-insert-button" type="button">ADD</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Delay Resume Modal -->
 <div class="modal" id="delay-resume-modal" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
@@ -114,8 +150,7 @@
                         Category:
                     </div>
                     <div class="col col-5 col-lg-5">
-                        <select class="form-control debrief-phrase-category-select new-item-category">
-                        </select>
+                        <select class="form-control debrief-phrase-category-select new-item-category"></select>
                     </div>
                 </div>
                 <div class="insert-phrase-filters">
@@ -124,8 +159,7 @@
                             Step:
                         </div>
                         <div class="col col-5 col-lg-5">
-                            <select class="form-control debrief-flow-step-select new-item-step">
-                            </select>
+                            <select class="form-control debrief-flow-step-select new-item-step"></select>
                         </div>
                     </div>
                     <div>
@@ -134,8 +168,7 @@
                                 Role:
                             </div>
                             <div class="col col-5 col-lg-5">
-                                <select class="form-control debrief-flow-role-select new-item-role">
-                                </select>
+                                <select class="form-control debrief-flow-role-select new-item-role"></select>
                             </div>
                         </div>
                     </div>
