@@ -1,5 +1,5 @@
 /**
- * /useradmin.html page.
+ * /stepadmin.html page.
  */
 define(['jquery',
     'handlebars',
@@ -73,7 +73,7 @@ define(['jquery',
                 // Save Item button clicked
                 .on('click', '.item-save', function (e) {
 
-                    // Update the user interface
+                    // Update the surgery step interface
                     e.preventDefault();
                     $editRow.addClass('hidden');
                     $readRow.removeClass('hidden');
@@ -163,7 +163,7 @@ define(['jquery',
             flow.createStep(stepDescription, stepType, function (data) {
                 $('#add-step-modal').modal('hide');
 
-                // refresh user table as appropriate
+                // refresh step table as appropriate
                 searchSteps();
             });
         }

@@ -1,0 +1,58 @@
+<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>
+                Bundle
+            </th>
+            <th>
+                Specialty
+            </th>
+            <th>
+                Procedures
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="listBody">
+    <!-- Here is the layout of what the table looks like -->
+    {{#each Bundles}}
+    <tr class="read-row" data-item-id="{{this.BundleID}}">
+        <td class="col col-1 col-lg-1">
+            {{this.BundleDescription}}
+        </td>
+        <td class="col col-1 col-lg-1">
+            {{this.SpecialtyDescription}}
+        </td>
+        <td class="col col-1 col-lg-1">
+            {{this.BundleProcedures}}
+        </td>
+        <td class="col col-1 col-lg-1">
+            <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+            <a href="#" class="icon delete-item-button" data-step-id="{{this.BundleID}}">
+                <em class="icon-trash"></em>
+            </a>
+        </td>
+    </tr>
+    <tr class="edit-row hidden" data-item-id="{{this.BundleID}}">
+        <td class="text-right">
+            <input type="text" class="form-control item-edit-bundle" value="{{this.BundleDescription}}">
+        </td>
+        <td class="text-right">
+            <select class="form-control item-edit-roomType list-select" data-original-value="{{this.SpecialtyID}}">
+                {{#each ../Specialties}}
+                <option value="{{this.SpecialtyID}}">{{this.SpecialtyDescription}}</option>
+                {{/each}}
+            </select>
+        </td>
+        <td class="text-right">
+            <input type="text" class="form-control item-edit-procedure" value="{{this.BundleProcedures}}">
+        </td>
+        <td>
+            <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+            <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+        </td>
+    </tr>
+    {{/each}}
+    <!--  -->
+    </tbody>
+</table>
