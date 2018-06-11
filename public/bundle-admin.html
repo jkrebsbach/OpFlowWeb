@@ -216,13 +216,54 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="new-bundle-properties">
-                        <div class="row">
+                    <div id="new-bundle-properties" class="form-horizontal">
+                        <div class="form-group">
                             <div class="col col-3 col-lg-3">
                                 Bundle Description
                             </div>
                             <div class="col col-9 col-lg-9">
                                 <input class="form-control" id="new-bundle-description" type="text" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col col-3 col-lg-3">
+                                Specialty
+                            </div>
+                            <div class="col col-9 col-lg-9">
+                                <select class="form-control item-edit-specialty specialty-select">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group bundle-procedures.container">
+                            <label class="col col-3 col-lg-3">
+                                Bundle Procedures
+                            </label>
+                            <div class="col col-9 col-lg-9">
+                                <table class="table">
+                                    <thead>
+                                    <tr>
+                                        <th>Procedure</th>
+                                        <th></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="bundle-procedure-list">
+                                    <tr>
+                                        <td>
+                                            <select class="procedure-id"></select>
+                                        </td>
+                                        <td>
+                                            REMOVE
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                    <tfoot>
+                                    <tr>
+                                        <td colspan="2">
+                                            <button class="btn btn-default" id="add-procedure-btn">Add Procedure</button>
+                                        </td>
+                                    </tr>
+                                    </tfoot>
+                                </table>
                             </div>
                         </div>
                     </div>

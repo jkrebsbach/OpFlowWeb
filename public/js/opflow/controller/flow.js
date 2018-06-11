@@ -30,6 +30,7 @@ define([
     ) {
 
     var flowId = null;
+    var steps = null;
 
     /**
      * Initialize the page.
@@ -136,11 +137,28 @@ define([
             });
         });
 
+        // Load step options
+        flows.getSteps(function (data) {
+            steps = data;
+
+            $.each(data, function () {
+                var html = '<option value="' + this.StepID + '">' + this.StepName + '</option>';
+                $('.flow-step-id').append(html);
+            });
+        });
+
         // Event handler for Add Step button
         $('#add-step-btn').on('click', function(e) {
             e.preventDefault();
-            var html = '<tr><td><input type="text" class="flow-step-name"></td><td><input type="text" class="flow-step-duration"></td></tr>';
-            $('#flow-steps-list').append(html);
+            var html = '<tr><td><select class="flow-step-id"></select></td><td><input type="text" class="flow-step-duration"></td></tr>';
+            var stepRow = $($.parseHTML(html));
+
+            $.each(steps, function () {
+                html = '<option value="' + this.StepID + '">' + this.StepName + '</option>';
+                stepRow.find('.flow-step-id').append(html);
+            });
+
+            $('#flow-steps-list').append(stepRow);
         });
 
         // Persist changes to the database when save button is clicked
@@ -173,7 +191,7 @@ define([
                     var $this = $(this);
                     var step = {
                         StepDuration: $this.find('.flow-step-duration').val(),
-                        StepDescription: $this.find('.flow-step-name').val()
+                        StepID: $this.find('.flow-step-id').val()
                     };
                     steps.push(step);
                 });

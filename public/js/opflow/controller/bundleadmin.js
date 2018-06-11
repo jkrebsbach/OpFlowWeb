@@ -4,14 +4,19 @@
 define(['jquery',
     'handlebars',
     'moment',
+    'lodash',
     'datepicker',
     'opflow/model/specialty',
+    'opflow/model/procedures', 
     'opflow/model/bundles', 
     'text!opflow/view/bundleadmin/app-content-header.html',
     'text!opflow/view/bundleadmin/list.html'],
-    function ($, hbr, moment, datepicker, specialty, bundle, template, listTemplate) {
+    function ($, hbr, moment, lodash, datepicker, specialty, procedures, bundle, template, listTemplate) {
 
         var specialties = null;
+        var bundleList = null;
+        var procedureList = null;
+
         /**
          * Initialize the page.
          * @return void
@@ -39,6 +44,10 @@ define(['jquery',
                 saveNewBundle();
             });
 
+            $('#add-bundle-modal').on("click", '.procedure-remove-sign', function () {
+                removeBundleProcedure($(this));
+            });
+
             $('#search-list-target').on("click", '.delete-item-button', deleteBundle);
 
             // Event handler to edit bundles
@@ -56,9 +65,28 @@ define(['jquery',
                     populateSpecialtyDropdown();
                 }
             );
+
+            procedures.find(
+                function (data) {
+                    procedureList = data;
+
+                    $.each(data, function () {
+                        var html = '<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>';
+                        $('.procedure-id').append(html);
+                    });
+                }
+            );
+
+            // Event handler for Add Procedure button
+            $('#add-procedure-btn').on('click', function (e) {
+                e.preventDefault();
+
+                addProcedureBundle({ ProcedureID: null });
+            });
         }
 
         var refreshPage = function() {
+            var $specialtySelects = $('.specialty-select');
 
             $.each($specialtySelects, function (i, specialtySelects) {
                 var originalValue = $(specialtySelects).data('original-value');
@@ -92,31 +120,10 @@ define(['jquery',
             e.preventDefault();
             var $this = $(this);
             var $readRow = $this.parent().parent();
-            var $editRow = $readRow.next();
-            var bundleId = $editRow.data('item-id');
-            $readRow.addClass('hidden');
-            $editRow
-                .removeClass('hidden')
+            var bundleId = $readRow.data('item-id');
 
-                // Save Item button clicked
-                .on('click', '.item-save', function (e) {
-
-                    // Update the bundle interface
-                    e.preventDefault();
-                    $editRow.addClass('hidden');
-                    $readRow.removeClass('hidden');
-
-                    // Persist the changes to the database.
-                    var bundleName = $editRow.find('.item-edit-bundle').val();
-                    
-                })
-
-                // Discard Edits button clicked
-                .on('click', '.item-cancel', function (e) {
-                    e.preventDefault();
-                    $editRow.addClass('hidden');
-                    $readRow.removeClass('hidden');
-                });
+            var bundle = _.find(bundleList, { BundleID: bundleId });
+            loadEditBundle(bundle);
         };
 
         var deleteBundle = function (e) {
@@ -140,6 +147,7 @@ define(['jquery',
 
             bundle.findBySpecialtyId(specialtyId,
                 function (data) {
+                    bundleList = data;
                     var context = {
                         Bundles: data,
                         Specialties: specialties
@@ -154,15 +162,41 @@ define(['jquery',
             );
         };
 
-        var populateTypeDropdown = function () {
-            
+        var showNewBundleModal = function () {
+            loadEditBundle(null);
         };
 
-        var showNewBundleModal = function () {
-            $('#new-bundle-description').val('');
-            $('#new-bundle-type').val('');
+        var loadEditBundle = function (bundle) {
+            $('#new-bundle-description').val(bundle == null ? '' : bundle.BundleDescription);
+            $('#new-bundle-specialty').val(bundle == null ? '' : bundle.SpecialtyID);
 
             $('#add-bundle-modal').modal('show');
+
+            var bundleProcedures = new Array();
+            if (bundle == null) {
+                bundleProcedures.push({ ProcedureID: null });
+            } else {
+                bundleProcedures = bundle.Procedures;
+            }
+
+            $('#bundle-procedure-list').empty();
+            $.each(bundleProcedures, function(index, procedure) {
+                addProcedureBundle(procedure);
+            });
+        };
+
+        var addProcedureBundle = function(procedure) {
+            var html = '<tr><td><select class="procedure-id"></select></td>' +
+                '<td class="procedure-remove-sign remove-sign" ><em class="icon-close"></em></td></tr>';
+            var procedureRow = $($.parseHTML(html));
+
+            $.each(procedureList, function () {
+                html = '<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>';
+                procedureRow.find('.procedure-id').append(html);
+            });
+
+            procedureRow.find('.procedure-id').val(procedure.ProcedureID);
+            $('#bundle-procedure-list').append(procedureRow);
         };
 
         var saveNewBundle = function () {
@@ -175,6 +209,10 @@ define(['jquery',
                 searchBundles();
             });
         }
+
+        var removeBundleProcedure = function(button) {
+            button.closest('tr').remove();
+        };
 
         // Initialize the page.
         init();
