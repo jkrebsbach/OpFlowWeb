@@ -2,11 +2,13 @@ define([
     'jquery',
     'handlebars',
     'opflow/model/card-comparator/flow',
+    'text!opflow/view/card-comparison/instructions.html',
     'text!opflow/view/card-comparison/steps.html'
 ], function (
     $,
     hbr,
     flow,
+    instructionsTemplate,
     stepsTemplate
     ) {
 
@@ -18,22 +20,25 @@ define([
     // Card B
     var b = flow.newInstance();
 
+    var compiledInstructionsTemplate = hbr.compile(instructionsTemplate);
 
-    // Steps template
     var compiledStepsTemplate = hbr.compile(stepsTemplate);
 
     /**
      * Refresh the comparison
      * @private
      */
-    var _refresh = function() {
+    var _refresh = function(stepId) {
         if (a.getId() == null || b.getId() == null) {
             return;
         }
 
+        // (Note: a.getSteps() and b.getSteps() return the same thing).
+        $('#steps-target').html(compiledStepsTemplate({ steps: a.getSteps() }));
+
         // Re-populate the flow steps for both flows.
-        $('#flow-a-details-target').html(compiledStepsTemplate({ steps: a.getSteps() }));
-        $('#flow-b-details-target').html(compiledStepsTemplate({ steps: b.getSteps() }));
+        $('#flow-a-details-target').html(compiledInstructionsTemplate({ instructions: a.getInstructions(stepId) }));
+        $('#flow-b-details-target').html(compiledInstructionsTemplate({ instructions: b.getInstructions(stepId) }));
     };
 
     // Public API
@@ -44,7 +49,7 @@ define([
          * @param flowId
          */
         loadFlowA: function(flowId) {
-            a.load(flowId, _refresh);
+            a.load(flowId, function() { _refresh(null) });
         },
 
         /**
@@ -52,7 +57,7 @@ define([
          * @param flowId
          */
         loadFlowB: function(flowId) {
-            b.load(flowId, _refresh);
+            b.load(flowId, function() { _refresh(null) });
         },
 
         getFlowA: function() {
@@ -61,6 +66,11 @@ define([
 
         getFlowB: function() {
             return b;
-        }
+        },
+
+        /**
+         * Expose the refresh method publicly.
+         */
+        refresh: _refresh
     };
 });

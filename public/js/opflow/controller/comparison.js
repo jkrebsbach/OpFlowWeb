@@ -151,7 +151,6 @@ define([
                 e.preventDefault();
                 flowModel.addInstruction(copyToFlowId, smartPhraseId, $flowStepsSelect.val(), function() {
                     // Add the new instruction to the bottom of the list..
-                    console.log($oppositeContainer.find('tbody').first());
                     $oppositeContainer.find('tbody').first().append($(
                         '<tr>' +
                             '<td>' + $('#flow-steps option:selected').text() + '</td>' +
@@ -186,6 +185,12 @@ define([
                 $btn.closest('tr').remove();
                 alert('Instruction removed successfully.');
             });
+        });
+
+        // User clicked the a step filter.
+        $('#steps-target').on('click', 'label', function(e) {
+            e.preventDefault();
+            flowComparator.refresh($(this).data('step-id'));
         });
     };
 

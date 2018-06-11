@@ -1,24 +1,8 @@
-<table class="table">
-    <thead>
-        <tr>
-            <th>Step</th>
-            <th>Instruction</th>
-        </tr>
-    </thead>
-    <tbody>
-        {{#each steps}}
-            {{#each this.RoleInstructions}}
-                {{#each this.FlowInstructions}}
-                    <tr>
-                        <td>{{this.StepDescription}}</td>
-                        <td class="flow-step-instruction">{{this.StepInstruction}}</td>
-                        <td>
-                            <a class="btn btn-xs btn-danger delete-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Remove</a>
-                            <a class="btn btn-xs btn-primary copy-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Copy To Other Flow</a>
-                        </td>
-                    </tr>
-                {{/each}}
-            {{/each}}
-        {{/each}}
-    </tbody>
-</table>
+<div class="btn-group" data-toggle="buttons" id="step-filter-radios">
+    <label class="btn btn-primary active" data-step-id="">
+        <input name="steps-radio" checked="" type="radio" data-step-id="">All</label>
+    {{#each steps}}
+        <label class="btn btn-primary" data-step-id="{{this.StepID}}">
+            <input  name="steps-radio" type="radio" data-step-id="{{this.StepID}}">{{this.StepDescription}}</label>
+    {{/each}}
+</div>

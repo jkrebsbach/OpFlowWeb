@@ -487,3 +487,7 @@ thead.fixedHeader th {
     border: 1px solid #999999;
     border-radius: 8px;
 }
+
+#step-filter-radios {
+    margin-bottom: 20px;
+}

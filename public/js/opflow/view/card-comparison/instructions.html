@@ -1,0 +1,20 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Step</th>
+            <th>Instruction</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each instructions}}
+            <tr>
+                <td>{{this.StepDescription}}</td>
+                <td class="flow-step-instruction">{{this.StepInstruction}}</td>
+                <td>
+                    <a class="btn btn-xs btn-danger delete-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Remove</a>
+                    <a class="btn btn-xs btn-primary copy-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Copy To Other Flow</a>
+                </td>
+            </tr>
+        {{/each}}
+    </tbody>
+</table>
