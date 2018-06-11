@@ -78,10 +78,12 @@ div#special_analytics_4 {
 
 div#analytic_page_selector {
 	padding-top: 7em;
+	padding-left: 80px;
 }
 
 div#admin_page_selector {
 	display: none;
+	padding-left: 80px;
 }
 
 div#special_page_selector {
@@ -93,7 +95,6 @@ div#surgery_page_selector {
 }
 
 select#page_selector {
-
 }
 
 div#all_analytics {
