@@ -22,13 +22,13 @@ define([
             } else if (table_selected == 1) {
                 ClearObjects();
                 document.getElementById("admin_page_selector").style.display = "block";
-            } else if (table_selected == 2) {
+            }/* else if (table_selected == 2) {
                 ClearObjects();
                 document.getElementById("surgery_page_selector").style.display = "block";
             } else if (table_selected == 3) {
                 ClearObjects();
                 document.getElementById("special_page_selector").style.display = "block";
-            }
+            }*/
         });
 
         replace_analytics.on('click','.admin_page_selector',function(e) {
@@ -44,7 +44,7 @@ define([
                 ClearObjects();
                 document.getElementById("admin_analytics_2").style.display = "block";
                 document.getElementById("admin_page_selector").style.display = "block";
-            } else if (table_selected == 3) {
+            } /*else if (table_selected == 3) {
                 ClearObjects();
                 document.getElementById("admin_analytics_3").style.display = "block";
                 document.getElementById("admin_page_selector").style.display = "block";
@@ -52,11 +52,11 @@ define([
                 ClearObjects();
                 document.getElementById("admin_analytics_4").style.display = "block";
                 document.getElementById("admin_page_selector").style.display = "block";
-            }
+            }*/
         });
 
         replace_analytics.on('click','.surgery_page_selector',function(e) {
-            var table_selected = document.getElementById("surgery_selector").value;
+            /*var table_selected = document.getElementById("surgery_selector").value;
             if (table_selected == 0) {
                 ClearObjects();
                 document.getElementById("surgery_page_selector").style.display = "block";
@@ -80,11 +80,11 @@ define([
                 ClearObjects();
                 document.getElementById("surgery_analytics_5").style.display = "block";
                 document.getElementById("surgery_page_selector").style.display = "block";
-            }
+            }*/
         });
 
         replace_analytics.on('click','.special_page_selector',function(e) {
-            var table_selected = document.getElementById("special_selector").value;
+            /*var table_selected = document.getElementById("special_selector").value;
             if (table_selected == 0) {
                 ClearObjects();
                 document.getElementById("special_page_selector").style.display = "block";
@@ -104,7 +104,7 @@ define([
                 ClearObjects();
                 document.getElementById("special_analytics_4").style.display = "block";
                 document.getElementById("special_page_selector").style.display = "block";
-            }
+            }*/
         });
 
     };
@@ -113,7 +113,7 @@ define([
         document.getElementById("surgery_page_selector").style.display = "none";
         document.getElementById("special_page_selector").style.display = "none";
         document.getElementById("admin_page_selector").style.display = "none";
-        document.getElementById("special_analytics_1").style.display = "none";
+        /*document.getElementById("special_analytics_1").style.display = "none";
         document.getElementById("special_analytics_2").style.display = "none";
         document.getElementById("special_analytics_3").style.display = "none";
         document.getElementById("special_analytics_4").style.display = "none";
@@ -121,7 +121,7 @@ define([
         document.getElementById("surgery_analytics_2").style.display = "none";
         document.getElementById("surgery_analytics_3").style.display = "none";
         document.getElementById("surgery_analytics_4").style.display = "none";
-        document.getElementById("surgery_analytics_5").style.display = "none";
+        document.getElementById("surgery_analytics_5").style.display = "none";*/
         document.getElementById("admin_analytics_1").style.display = "none";
         document.getElementById("admin_analytics_2").style.display = "none";
         document.getElementById("admin_analytics_3").style.display = "none";

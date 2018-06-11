@@ -104,16 +104,6 @@ define([
      * @param patientPosition
      * @private
      */
-    var _updatePatientPositionImage = function(patientPosition)
-    {
-        $('#patient-position-image').prop('src', OpFlow.ApiBaseUrl + '/api/image/patientPosition?patientPositionId=' + patientPosition);
-    };
-
-    /**
-     * Updates the Patient Position image based on the current selection of the Patient Position dropdown.
-     * @param patientPosition
-     * @private
-     */
     var _updateArmLegPositionImage = function (patientExtremityPositionId) {
         $('#arm-leg-position-image').prop('src', '/img/arm_leg_positions/' + patientExtremityPositionId + '.png');
     };
@@ -248,13 +238,23 @@ define([
             }
         }
 
-        $.each(itemsByStation, function(stationName, item) {
+        $.each(itemsByStation, function(stationName, items) {
             var selector = '.placeholder-' + stationName;
+            var backgroundColor = '';
             var itemNames = [];
-            for (var i = 0; i < item.length; i++) {
-                itemNames.push(item[i].ItemDescription);
+            for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+
+                itemNames.push(item.ItemDescription);
+                if (item.StaffRoleID != null)
+                    backgroundColor += window.APP_ROLE_COLORS[item.StaffRoleID];
             }
-            $(selector).html(itemNames.join('<br>'));
+
+            if (backgroundColor == 'black')
+                backgroundColor = 'white';
+
+            $(selector).html(itemNames.join('<br>'))
+                .css('background-color', backgroundColor);
         });
 
     };
@@ -284,57 +284,37 @@ define([
             }
 
             // Get room setup data
-            rooms.getSetup(roomSetupId, function(roomSetupData) {
-                var roomSetup = roomSetupData[0];
-                var context = roomSetup;
+            rooms.getSetupDetail(roomSetupId, function(roomSetupData) {
+                var context = roomSetupData;
+
+                context.StaffRoles = window.APP_ROLES_NAMES;
+
+                var roomSetup = roomSetupData.RoomSetups[0];
                 context.readOnly = readOnly;
                 context.notReadOnly = !readOnly;        // Because Handlebars.
 
                 // Inject addtional equipment items, if any.
-                context.SetupEquipment = context.SetupEquipment.concat(additionalEquipmentItems);
+                roomSetup.SetupEquipment = roomSetup.SetupEquipment.concat(additionalEquipmentItems);
 
-                rooms.getRoomTypes(1, function(roomTypes) {
-                    context.roomTypes = roomTypes;
+                context.RoomSetup = roomSetup;
 
-                    rooms.getPatientPositions(function(patientPositions) {
+                $('#setup-target').html(compiledSetup(context));
 
-                        items.find('EQUIPMENT', null, false, function(equipmentItems) {
-                            context.equipmentItems = equipmentItems;
+                // Update UI based on fetched data
+                _updateBedOrientationImage(roomSetup.BedOrientation);
 
-                            items.find('INSTRUMENT', null, false, function(instrumentItems) {
-                                context.instrumentItems = instrumentItems;
+                // Update the model with fetched data
+                params = $.extend(true, {}, context);
 
-                                context.patientPositions = patientPositions;
-                                $('#setup-target').html(compiledSetup(context));
+                _refreshPatientPositionPlaceholders();
+                _updateArmLegPositionImage(roomSetup.PatientExtremityPositionID);
 
-                                // Update UI based on fetched data
-                                _updateBedOrientationImage(context.BedOrientation);
-                                _updatePatientPositionImage(context.PatientPositionID);
-
-                                // Update the model with fetched data
-                                params = $.extend(true, {}, context);
-
-                                _refreshPatientPositionPlaceholders();
-                                _updatePatientPositionImage(roomSetup.PatientPositionID);
-                                _updateArmLegPositionImage(roomSetup.PatientExtremityPositionID);
-
-                                successCallback(context);
-                            });
-                        });
-                    });
-                });
+                successCallback(context);
             });
         },
 
         /**
-         * Expose the updatePatientPosition function to the public
-         * @param patientPosition
-         * @return void
-         */
-        updatePatientPositionImage: _updatePatientPositionImage,
-
-        /**
-         * Expose the updatePatientPosition function to the public
+         * Expose the updateArmLegPosition function to the public
          * @param armLegPosition
          * @return void
          */

@@ -393,14 +393,13 @@ thead.fixedHeader th {
 }
 
 #arm-leg-position-table {
-    background-color: #AAAAAA;
     font-weight: bold;
     border-collapse: collapse;
     text-align: center;
 }
 
 #arm-leg-position-table td {
-    padding: 20px;
+    padding: 20px 40px 20px 40px;
 }
 
 .border-div {
