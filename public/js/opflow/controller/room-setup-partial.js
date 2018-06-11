@@ -238,14 +238,21 @@ define([
             }
         }
 
-        $.each(itemsByStation, function(stationName, item) {
+        $.each(itemsByStation, function(stationName, items) {
             var selector = '.placeholder-' + stationName;
             var backgroundColor = '';
             var itemNames = [];
-            for (var i = 0; i < item.length; i++) {
-                itemNames.push(item[i].ItemDescription);
-                backgroundColor += window.APP_ROLE_COLORS[item[i].StaffRoleID];
+            for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+
+                itemNames.push(item.ItemDescription);
+                if (item.StaffRoleID != null)
+                    backgroundColor += window.APP_ROLE_COLORS[item.StaffRoleID];
             }
+
+            if (backgroundColor == 'black')
+                backgroundColor = 'white';
+
             $(selector).html(itemNames.join('<br>'))
                 .css('background-color', backgroundColor);
         });
