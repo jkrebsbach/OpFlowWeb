@@ -47,7 +47,10 @@ define([
             // Insert the compiled app-header-template into the DOM.
             $('#content-app-heading').html(compiledHeader(context));
 
-            $('#room-type').val(context.RoomTypeID);
+            $('#room-type').val(context.RoomSetup.RoomTypeID);
+            $('#patient-position').val(context.RoomSetup.PatientPositionID);
+            $('#arm-leg-position').val(context.RoomSetup.PatientExtremityPositionID);
+            $('#bed-orientation').val(context.RoomSetup.BedOrientation);
 
             // Register event handlers for manipulating Room Setup
             registerEventHandlers();
@@ -62,7 +65,7 @@ define([
      * @param successCallback
      * @private
      */
-    var _updateRoomSetup = function(roomSetupModel)
+    var updateRoomSetup = function(roomSetupModel)
     {
         roomSetupModel.RoomTypeID = $('#room-type').val();
         roomSetupModel.SetupName = $('#edit-name-link').text();
@@ -94,10 +97,6 @@ define([
          */
         var $contentAppHeading = $('#content-app-heading');
 
-        $contentAppHeading.on('click', '#patient-position', function(e) {
-             updatePatientPositionImage();
-        });
-
         $contentAppHeading.on('click', '#edit-name-link', function(e) {
             e.preventDefault();
             $('#edit-name-modal').modal('show');
@@ -109,11 +108,11 @@ define([
 
         // Event handler for Save Room Setup button
         $('#save-room-setup-btn').on('click', function(e) {
-            _updateRoomSetup(roomSetupPartial.getRoomSetupModelFromCurrentUiState());
+            updateRoomSetup(roomSetupPartial.getRoomSetupModelFromCurrentUiState());
         });
 
         // Event handler for Remove Setup Equipment and Remove Setup Item buttons
-        $setupTarget.on('click', '.remove-equipment-item,.remove-setup-item', function(e) {
+        $setupTarget.on('click', '.remove-equipment-item,.remove-setup-item,.remove-staff-position', function(e) {
             e.preventDefault();
             $(this).closest('tr').remove();
         });
@@ -136,11 +135,29 @@ define([
             $this.closest('table').find('tbody').append(template(context));
 
             // Update the labels around the room table.
-            window.setTimeout(function() {
-                    roomSetupPartial.refreshPatientPositionPlaceholders();
-                },
-                200
-            );
+            roomSetupPartial.refreshPatientPositionPlaceholders();
+        });
+
+        // Event handler for Add New Staff Position
+        $setupTarget.on('click', '#add-staff-position', function (e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $selectedItem = $('#new-setup-staff-position').find(':selected');
+            var context = {
+                PositionDescription: $selectedItem.text(),
+                StaffPosition: $selectedItem.val(),
+                StaffRole: $('#new-setup-staff-role').find(':selected').text(),
+                RoleID: $('#new-setup-staff-role').val(),
+                RoomSetupStaffID: ''
+            };
+            // Add a new row to the table.
+            // TODO: Add caching so that the Handlebars template is not compiled more than once.
+            var templateSource = $('#create-staff-position').html();
+            var template = hbr.compile(templateSource);
+            $this.closest('table').find('tbody').append(template(context));
+
+            // Update the labels around the room table.
+            roomSetupPartial.refreshPatientPositionPlaceholders();
         });
 
         // Event handler for Add New Setup Item
@@ -177,7 +194,7 @@ define([
 
         $('#save-name-btn').on('click', function(e) {
             $contentAppHeading.find('#edit-name-link').text($('#room-setup-name').val());
-            _updateRoomSetup(roomSetupPartial.getRoomSetupModelFromCurrentUiState());
+            updateRoomSetup(roomSetupPartial.getRoomSetupModelFromCurrentUiState());
         });
     };
 
@@ -187,11 +204,6 @@ define([
     var updateArmLegPositionImage = function()
     {
         $('#arm-leg-position-image').prop('src', '/img/arm_leg_positions/' + $('#arm-leg-position').val() + '.png');
-    };
-
-    var updatePatientPositionImage = function()
-    {
-        roomSetupPartial.updatePatientPositionImage($('#patient-position').val());
     };
 
     var refreshSetupItemsPanel = function()

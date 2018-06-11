@@ -10,7 +10,7 @@
                 <td class="content-app-heading-table-label">Room Type</td>
                 <td>
                     <select name="roomType" id="room-type">
-                        {{#each roomTypes}}
+                        {{#each RoomTypes}}
                             <option value="{{this.RoomTypeID}}" {{#ifvalue this.RoomTypeDescription value=RoomTypeDescription}}selected="selected"{{/ifvalue}}>{{this.RoomTypeDescription}}</option>
                         {{/each}}
                     </select>
@@ -31,7 +31,7 @@
                 <td class="content-app-heading-table-label">Patient Position</td>
                 <td>
                     <select name="patientPosition" id="patient-position">
-                        {{#each patientPositions}}
+                        {{#each PatientPositions}}
                             <option value="{{this.PatientPositionID}}" {{#ifvalue this.PositionDescription value=PatientPosition}}selected="selected"{{/ifvalue}}>{{this.PositionDescription}}</option>
                         {{/each}}
                     </select>
