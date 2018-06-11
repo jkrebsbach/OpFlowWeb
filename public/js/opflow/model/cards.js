@@ -171,11 +171,31 @@ define([
         },
 
 
-        getBundleDefault: function (bundleId, successCallback) {
+        getBundleDefault: function (bundleId, userId, successCallback) {
             opflowXhr.get(
                 '/api/card/bundledefault',
                 {
-                    bundleId: bundleId
+                    bundleId: bundleId,
+                    userId: userId
+                },
+                successCallback
+            );
+        },
+
+        getImportSurgeons: function (successCallback) {
+            opflowXhr.get(
+                '/api/card/importSurgeons',
+                {
+                },
+                successCallback
+            );
+        },
+
+        getImportProcedures: function (importSurgeon, successCallback) {
+            opflowXhr.get(
+                '/api/card/importProcedures',
+                {
+                    importSurgeon: importSurgeon
                 },
                 successCallback
             );

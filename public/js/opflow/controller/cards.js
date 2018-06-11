@@ -167,6 +167,10 @@ define([
             populateUpdateModalSpecialtiesDropdown(specialties);
         });
 
+        cards.getImportSurgeons(function (importSurgeons) {
+            populateUpdateModalImportSurgeonsDropdown(importSurgeons);
+        });
+
         // Event handler for Select Flow modal
         $tabsTarget.on('click', '#select-flow-modal-link', function(e) {
             showSelectFlowModal();
@@ -188,6 +192,10 @@ define([
 
         $('#specialty').on('change', function (e) {
             updateNewCardBundles($(this));
+        });
+
+        $('#importSurgeon').on('change', function (e) {
+            updateImportProcedures($(this));
         });
 
         // Event handler for Add Item buttons
@@ -261,11 +269,23 @@ define([
         var specialtyId = $('#specialty').val();
 
         // Get a list of bundles outside of the context of a particular card.
-        bundles.findBySpecialtyId(specialtyId, function (bundles) {
-            populateUpdateModalBundlesDropdown(bundles);
+        bundles.findBySpecialtyId(specialtyId,
+            function(bundles) {
+                populateUpdateModalBundlesDropdown(bundles);
 
-        });
-    }
+            });
+    };
+
+    var updateImportProcedures = function(importSurgeonSelect) {
+        var importSurgeon = $(importSurgeonSelect).val();
+
+        // Get a list of bundles outside of the context of a particular card.
+        cards.getImportProcedures(importSurgeon,
+            function(importProcedures) {
+                populateUpdateModalImportProceduresDropdown(importProcedures);
+
+            });
+    };
 
     /**
      * Allow users to edit a card item.
@@ -354,6 +374,8 @@ define([
         var $specialty = $('#specialty');
         var $surgeon = $('#surgeon');
         var $default = $('#default');
+        var $importSurgeon = $('#importSurgeon');
+        var $importProcedure = $('#importProcedure');
 
         /**
          * Enable the additional fields only after the user has entered values for cardName and bundle.
@@ -375,7 +397,9 @@ define([
                 BundleID: $bundle.val(),
                 DefaultFlag: $default.is(':checked') ? 1 : 0,
                 OwnerUserID: $surgeon.val(),
-                SpecialtyID: $specialty.val()
+                SpecialtyID: $specialty.val(),
+                ImportSurgeon: $importSurgeon.val(),
+                ImportProcedure: $importProcedure.val()
             };
 
             /**
@@ -447,6 +471,23 @@ define([
         var $specialty = $('#specialty');
         $.each(specialties, function() {
             $specialty.append('<option value="' + this.SpecialtyID + '">' + this.SpecialtyName + '</option>');
+        });
+    };
+
+    var populateUpdateModalImportSurgeonsDropdown = function (importSurgeons) {
+        var $importSurgeon = $('#importSurgeon');
+        $.each(importSurgeons, function () {
+            $importSurgeon.append('<option value="' + this.LastName + '">' + this.LastName + '</option>');
+        });
+    };
+
+    var populateUpdateModalImportProceduresDropdown = function (importProcedures) {
+        var $importProcedure = $('#importProcedure');
+        $importProcedure.find('option').remove();
+        $importProcedure.append('<option>Select One</option>');
+
+        $.each(importProcedures, function () {
+            $importProcedure.append('<option value="' + this.ProcedureDescription + '">' + this.ProcedureDescription + '</option>');
         });
     };
 
