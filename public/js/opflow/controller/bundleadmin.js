@@ -48,6 +48,10 @@ define(['jquery',
                 removeBundleProcedure($(this));
             });
 
+            $('#add-bundle-modal').on("change", '.item-edit-specialty', function () {
+                updateProcedureDropdowns($(this));
+            });
+
             $('#search-list-target').on("click", '.delete-item-button', deleteBundle);
 
             // Event handler to edit bundles
@@ -90,7 +94,7 @@ define(['jquery',
 
             $.each($specialtySelects, function (i, specialtySelects) {
                 var originalValue = $(specialtySelects).data('original-value');
-                if (originalValue != '') {
+                if (originalValue != null && originalValue != '') {
                     $(specialtySelects).val(originalValue);
                 }
             });
@@ -136,7 +140,7 @@ define(['jquery',
 
             var bundleId = deleteButton.data('bundle-id');
 
-            flow.deleteBundle(bundleId, function () {
+            bundle.delete(bundleId, function () {
                 searchBundles();
             });
 
@@ -166,11 +170,15 @@ define(['jquery',
             loadEditBundle(null);
         };
 
+        var bundleId;
         var loadEditBundle = function (bundle) {
+            bundleId = (bundle == null ? null : bundle.BundleID);
             $('#new-bundle-description').val(bundle == null ? '' : bundle.BundleDescription);
-            $('#new-bundle-specialty').val(bundle == null ? '' : bundle.SpecialtyID);
+            $('.item-edit-specialty').val(bundle == null ? '' : bundle.SpecialtyID);
 
             $('#add-bundle-modal').modal('show');
+
+            $('#save-bundle-button').html(bundle == null ? 'Create' : 'Update');
 
             var bundleProcedures = new Array();
             if (bundle == null) {
@@ -185,14 +193,31 @@ define(['jquery',
             });
         };
 
+        var updateProcedureDropdowns = function () {
+            var specialtyId = $('.item-edit-specialty').val();
+            var procedures = $('.procedure-id');
+            procedures.empty();
+
+            $.each(procedureList, function () {
+                if (this.SpecialtyID == specialtyId) {
+                    html = '<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>';
+                    procedures.append(html);
+                }
+            });
+        };
+
         var addProcedureBundle = function(procedure) {
             var html = '<tr><td><select class="procedure-id"></select></td>' +
                 '<td class="procedure-remove-sign remove-sign" ><em class="icon-close"></em></td></tr>';
             var procedureRow = $($.parseHTML(html));
 
+            var specialtyId = $('.item-edit-specialty').val();
+
             $.each(procedureList, function () {
-                html = '<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>';
-                procedureRow.find('.procedure-id').append(html);
+                if (this.SpecialtyID == specialtyId) {
+                    html = '<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>';
+                    procedureRow.find('.procedure-id').append(html);
+                }
             });
 
             procedureRow.find('.procedure-id').val(procedure.ProcedureID);
@@ -201,13 +226,32 @@ define(['jquery',
 
         var saveNewBundle = function () {
             var bundleDescription = $('#new-bundle-description').val();
-            
-            flow.createBundle(bundleDescription, function (data) {
-                $('#add-bundle-modal').modal('hide');
+            var specialtyId = $('.item-edit-specialty').val();
 
-                // refresh bundle table as appropriate
-                searchBundles();
+            var procedures = new Array();
+            $.each($('#bundle-procedure-list tr'), function (i, row) {
+                procedures.push($(row).find('.procedure-id').val());
             });
+
+            var bundleObject = {
+                BundleDescription: bundleDescription,
+                SpecialtyID: specialtyId,
+                Procedures: procedures
+            };
+
+            $('#add-bundle-modal').modal('hide');
+
+            if (bundleId == null) {
+                bundle.create(bundleObject, function(data) {
+                    // refresh bundle table as appropriate
+                    searchBundles();
+                });
+            } else {
+                bundle.save(bundleId, bundleObject, function (data) {
+                    // refresh bundle table as appropriate
+                    searchBundles();
+                });
+            }
         }
 
         var removeBundleProcedure = function(button) {

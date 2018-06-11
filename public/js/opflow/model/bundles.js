@@ -32,6 +32,46 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        /**
+         * Creates a new bundle object.
+         * @param flowObject
+         * @param function successCallback
+         */
+        create: function (bundleObject, successCallback) {
+            opflowXhr.post(
+                '/api/bundle',
+                bundleObject,
+                successCallback
+            );
+        },
+
+        /**
+         * Updates an existing bundle.  
+         * @param flowId
+         * @param flowObject
+         * @param successCallback
+         */
+        save: function (bundleId, bundleObject, successCallback) {
+            opflowXhr.put(
+                '/api/bundle/' + bundleId,
+                bundleObject,
+                successCallback
+            );
+        },
+
+        /**
+         * Deletes the bundle having the specified id and calls the success callback.
+         * @param id
+         * @param function successCallback
+         */
+        delete: function (id, successCallback) {
+            opflowXhr.delete(
+                '/api/bundle/' + id,
+                {},
+                successCallback
+            );
         }
     };
 });
