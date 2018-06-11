@@ -29,7 +29,8 @@ define([
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
     'opflow/controller/room-setup-partial',
-    'text!opflow/view/card/shared-card-template.html'
+    'text!opflow/view/card/shared-card-template.html',
+    'text!opflow/view/partials/flow-step-instructions-template.html'
 ],  function (
     $,
     hbr,
@@ -58,7 +59,8 @@ define([
     surgeryUserGridTemplate,
     flowProcedureListTemplate,
     roomSetupPartial,
-    cardTemplate
+    cardTemplate,
+    flowStepInstructionsTemplate
 ) {
     // Which card, flow, patient, and room are assigned to this surgery
     var surgeryId = window.currentSurgeryId();
@@ -500,7 +502,7 @@ define([
             roleInstructions = step.RoleInstructions;
         }
 
-        var stepInstructionTemplate = hbr.compile($('#flow-step-instruction-template').html());
+        var stepInstructionTemplate = hbr.compile(flowStepInstructionsTemplate);
         $.each(roleInstructions,
             function(index, roleInstruction) {
                 roleInstruction.RoleColor = window.APP_ROLE_COLORS[roleInstruction.RoleID];

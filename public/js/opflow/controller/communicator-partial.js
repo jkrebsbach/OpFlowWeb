@@ -66,6 +66,24 @@ define([
                 chatPanel = groupPanel.find('.chat-scroller');
             }
 
+            if (chatPanel.length == 0) {
+                // we have a new conversation - create new group for this
+                var group = {
+                    SurgeryID: surgeryId,
+                    CommunicationUserID: null,
+                    BackgroundColor: '#7fb4e1',
+                    CommunicationTargetName: senderUserName
+                };
+
+                var groupTemplate = hbr.compile(communicationGroupTemplate);
+
+                var groupChat = groupTemplate({ Groups: [group] });
+                $('#communication-group-panel').append(groupChat);
+
+                populateGroupChatMessages(group);
+                return;
+            }
+
             var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
             chatPanel.append(surgeryChatTemplate({ Messages: [ messageObject ] }));
         }
@@ -138,23 +156,27 @@ define([
                                 Deletable: 0
                             }));
 
-                        $.each(groups,
-                            function (index, group) {
-                                communicator.findSurgeryMessages(group.SurgeryID,
-                                    function (messages) {
-                                        if (messages.length > 0) {
-                                            var groupPanel = $('#communication-group-panel .panelly[data-surgery-id="' + messages[0].SurgeryID + '"]');
-                                            var chatPanel = groupPanel.find('.chat-scroller');
-                                            chatPanel.html(surgeryChatTemplate({ Messages: messages }));
+                        $.each(groups, function (index, group) {
+                            populateGroupChatMessages(group);
+                        });
 
-                                            scrollBottomOfChat(chatPanel);
-                                        }
-                                    });
-                            });
                     });
             }
         };
 
+        var populateGroupChatMessages = function (group) {
+            var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
+            communicator.findSurgeryMessages(group.SurgeryID,
+                function (messages) {
+                    if (messages.length > 0) {
+                        var groupPanel = $('#communication-group-panel .panelly[data-surgery-id="' + messages[0].SurgeryID + '"]');
+                        var chatPanel = groupPanel.find('.chat-scroller');
+                        chatPanel.html(surgeryChatTemplate({ Messages: messages }));
+
+                        scrollBottomOfChat(chatPanel);
+                    }
+                });
+        }
 
         function scrollBottomOfChat(chatPanel) {
             if (chatPanel.length > 0)

@@ -67,7 +67,7 @@
     </script>
 </head>
 
-<body>
+<body class="admin-restricted-page">
     <div class="wrapper">
         <!-- top navbar-->
         <header class="topnavbar-wrapper">
@@ -113,7 +113,7 @@
                         </div>
                     </div>
                     <div id="application-navbar" class="col col-1 col-lg-1">
-                
+
                     </div>
                 </div>
             </nav>
@@ -150,42 +150,42 @@
 
 
                 <div class="main-content-row">
-                        <div class="admin-div">
-                            <!-- Main content here -->
-                            <!-- ----------------------------------------------------------------------------------------------------------- -->
-                            <!-- ----------------------------------------------------------------------------------------------------------- -->
-                            <!-- OPFLOW -->
-                            <!-- Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE. -->
-                            <!-- Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
-                            <!-- (as we do for example on the cards.html page) is  -->
-                            <!-- at your discretion. -->
-                            <!-- ----------------------------------------------------------------------------------------------------------- -->
-                            <!-- ----------------------------------------------------------------------------------------------------------- -->
+                    <div class="admin-div">
+                        <!-- Main content here -->
+                        <!-- ----------------------------------------------------------------------------------------------------------- -->
+                        <!-- ----------------------------------------------------------------------------------------------------------- -->
+                        <!-- OPFLOW -->
+                        <!-- Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE. -->
+                        <!-- Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
+                        <!-- (as we do for example on the cards.html page) is  -->
+                        <!-- at your discretion. -->
+                        <!-- ----------------------------------------------------------------------------------------------------------- -->
+                        <!-- ----------------------------------------------------------------------------------------------------------- -->
 
-                            <p>Select type of data to import.</p>
-                            <select class="import-data-type"></select>
+                        <p>Select type of data to import.</p>
+                        <select class="import-data-type"></select>
 
 
+                    </div>
+                    <div class="admin-div">
+                        Example File Layout
+                        <div class="file-layout-container"></div>
+                    </div>
+
+                    <div class="admin-div">
+                        <div>File Comments</div>
+                        <div class="comment-panel">
+                            <p class="import-type-comments">...</p>
                         </div>
-                        <div class="admin-div">
-                            Example File Layout
-                            <div class="file-layout-container"></div>
-                        </div>
-
-                        <div class="admin-div">
-                            <div>File Comments</div>
-                            <div class="comment-panel">
-                                <p class="import-type-comments">...</p>
-                            </div>
-                        </div>
+                    </div>
                     <div class="admin-div">
                         <form id="file-upload-form">
                             <div style="display: inline-block;">
                                 <div>Select File to Import</div>
-                                <input id="import-file-source" type="file"/>
+                                <input id="import-file-source" type="file" />
                             </div>
                             <div style="display: inline-block;">
-                                <input type="submit" class="button-import btn btn-primary btn-lg" value="Import"/>
+                                <input type="submit" class="button-import btn btn-primary btn-lg" value="Import" />
                             </div>
                         </form>
                     </div>
@@ -257,16 +257,16 @@
     </script>
 
     <!-- Import History Layout template -->
-<script id="import-history-template" type="text/x-handlebars-template">
+    <script id="import-history-template" type="text/x-handlebars-template">
         <div class="import-history-data">
             <div class="">
-            {{#each this.Items}}
-            <div class="">
-                {{formatDate this.LoadDate 'M/d hh:mm A'}}  - 
-                {{this.RecordCount}} Records by 
-                {{this.UserName}}
-            </div>
-            {{/each}}
+                {{#each this.Items}}
+                <div class="">
+                    {{formatDate this.LoadDate 'M/d hh:mm A'}}  -
+                    {{this.RecordCount}} Records by
+                    {{this.UserName}}
+                </div>
+                {{/each}}
             </div>
         </div>
     </script>

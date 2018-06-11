@@ -454,35 +454,6 @@
         </div>
     </div>
 
-    <!-- Step Instruction template -->
-    <script id="flow-step-instruction-template" type="text/x-handlebars-template">
-        {{#each this}}
-
-        <div class="col col-6 col-lg-6">
-            <table class="app-data-table">
-                <thead>
-                    <tr>
-                        <th class="cpt-code app-data-table-header">{{this.RoleDescription}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="border: 1px solid {{this.RoleColor}}; padding: 0px;">
-                            <div class="bounding-cell">
-                                {{#each this.FlowInstructions}}
-                                <div class="row-striped" style="padding: 5px;">
-                                        {{this.StepInstruction}}
-                                </div>
-                                {{/each}}
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        {{/each}}
-    </script>
-
     <!-- Room Setup template -->
     <script id="room-setup-template" type="text/x-handlebars-template">
         <div class="col col-12 col-lg-12">
