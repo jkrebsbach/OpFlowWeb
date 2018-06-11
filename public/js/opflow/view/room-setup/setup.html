@@ -17,7 +17,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                    {{#each SetupEquipment}}
+                    {{#each RoomSetup.SetupEquipment}}
                         <tr class="room-setup-equipment" data-item-id="{{this.ItemID}}" data-room-setup-equipment-id="{{this.RoomSetupEquipmentID}}">
                             <td class="item-description">{{this.ItemDescription}}</td>
                             <td>
@@ -45,7 +45,7 @@
                     <tr>
                         <td>
                             <select id="new-setup-equipment-item" {{#if readOnly}}disabled{{/if}}>
-                                {{#each equipmentItems}}
+                                {{#each EquipmentItems}}
                                     <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
                                 {{/each}}
                             </select>
@@ -94,7 +94,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                {{#each SetupItems}}
+                {{#each RoomSetup.SetupItems}}
                     <tr class="room-setup-item" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
                         <td>${{this.ItemCost}}</td>
@@ -109,7 +109,7 @@
                 <tr>
                     <td>
                         <select id="new-setup-instrument-item" {{#if readOnly}}disabled{{/if}}>
-                            {{#each instrumentItems}}
+                            {{#each InstrumentItems}}
                                 <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
                             {{/each}}
                         </select>
@@ -148,7 +148,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{#each StaffPositions}}
+                        {{#each RoomSetup.StaffPositions}}
                             <tr class="room-setup-staff-position" data-role-id="{{this.StaffRoleID}}" data-position="{{this.StaffPosition}}">
                                 <td>{{roleName this.StaffRoleID}}</td>
                                 <td>
@@ -165,9 +165,41 @@
                                         <option value="H1" {{#ifvalue this.StaffPosition value="H1"}}selected="selected"{{/ifvalue}}>Right Shoulder</option>
                                     </select>
                                 </td>
+                                <td>
+                                    <a class="remove-staff-position" href="#"><em class="icon-close {{#if readOnly}}hidden{{/if}}"></em></a>
+                                </td>
                             </tr>
                         {{/each}}
                     </tbody>
+                    <tfoot>
+                    <tr>
+                        <td>
+                            <select id="new-setup-staff-role" {{#if readOnly}}disabled{{/if}}>
+                                {{#each StaffRoles}}
+                                <option value="{{this.RoleID}}">{{this.RoleName}}</option>
+                                {{/each}}
+                            </select>
+                        </td>
+                        <td>
+                            <select id="new-setup-staff-position" {{#if readOnly}}disabled{{/if}}>
+                                <option value=""> </option>
+                                <option value="H3">Head</option>
+                                <option value="H2">Left Shoulder</option>
+                                <option value="A2">Left Arm</option>
+                                <option value="T2">Left Upper Leg</option>
+                                <option value="L2">Left Lower Leg</option>
+                                <option value="L3">Feet</option>
+                                <option value="L1">Right Lower Leg</option>
+                                <option value="T1">Right Upper Leg</option>
+                                <option value="A1">Right Arm</option>
+                                <option value="H1">Right Shoulder</option>
+                            </select>
+                        </td>
+                        <td>
+                            <a id="add-staff-position" href="#"><em class="icon-plus  {{#if readOnly}}hidden{{/if}}"></em></a>
+                        </td>
+                    </tr>
+                    </tfoot>
                 </table>
             </div>
         </div>
@@ -178,7 +210,7 @@
     <div class="panel panel-default">
         <div class="panel-body">
             <div class="row">
-                <div class="col col-8 col-lg-8" id="arm-leg-position-table-container">
+                <div class="col col-12 col-lg-12" id="arm-leg-position-table-container">
                     <table id="arm-leg-position-table">
                         <tr class="top-row">
                             <td class="placeholder hide-right-border hide-bottom-border"></td>
@@ -224,10 +256,6 @@
                             <td class="placeholder hide-top-border hide-left-border"></td>
                         </tr>
                     </table>
-                </div>
-
-                <div class="col col-4 col-lg-4">
-                    <img src="" id="patient-position-image">
                 </div>
             </div>
         </div>
