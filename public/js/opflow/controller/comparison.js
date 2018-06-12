@@ -4,6 +4,7 @@
 define([
     'jquery',
     'handlebars',
+    'bootstrap',
     'opflow/controller/card-comparison-partials/card-selector',
     'opflow/model/card-comparator/comparator',
     'opflow/model/cards',
@@ -12,6 +13,7 @@ define([
 ], function(
     $,
     hbr,
+    bs,
     cardSelectorController,
     cardComparatorModel,
     cards,
@@ -137,13 +139,14 @@ define([
                 $oppositeContainer = $container.parent().parent().find('#flow-a-details-target');
             }
 
-            // Ask which step to apply the instruction to and display the modal.
+            // Ask which step to apply the instruction to and display the modal.  Select the currently visible step by default.
             var $flowStepsSelect = $('#flow-steps');
             $flowStepsSelect.find('option').remove();
             $.each(validFlowSteps, function() {
                 var html = '<option value="' + this.StepID + '">' + this.StepDescription + '</option>';
                 $flowStepsSelect.append(html);
             });
+            $flowStepsSelect.val($('input[name=steps-radio]:checked').val());
             $('#copy-instruction-modal').modal('show');
 
             // Event handler for Copy To Flow button
@@ -157,9 +160,6 @@ define([
                             '<td>' + $btn.parent().parent().find('.flow-step-instruction').text() + '</td>' +
                         '</tr>')
                     );
-
-                    // Notify user of a successful transaction
-                    alert('Instruction added successfully to bottom of list.');
                 });
             });
         });
@@ -189,8 +189,7 @@ define([
 
         // User clicked the a step filter.
         $('#steps-target').on('click', 'label', function(e) {
-            e.preventDefault();
-            flowComparator.refresh($(this).data('step-id'));
+            flowComparator.refresh($(this).find('input').val());
         });
     };
 
