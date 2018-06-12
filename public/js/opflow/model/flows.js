@@ -137,8 +137,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param stepId
          * @param successCallback
          */
-        addInstruction: function(flowId, smartPhraseId, stepId, successCallback) {
-            opflowXhr.post(
+        addInstruction: function(flowId, smartPhraseId, stepId, successCallback, errorCallback) {
+            opflowXhr.withErrorHandler(
+                'post',
                 '/api/flow/flowPhrase?' + $.param(
                     {
                         flowId: flowId,
@@ -147,7 +148,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     }
                 ),
                 {},
-                successCallback
+                successCallback,
+                errorCallback
             )
         },
 

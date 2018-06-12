@@ -152,15 +152,31 @@ define([
             // Event handler for Copy To Flow button
             $('#copy-to-flow-btn').on('click', function(e) {
                 e.preventDefault();
-                flowModel.addInstruction(copyToFlowId, smartPhraseId, $flowStepsSelect.val(), function() {
-                    // Add the new instruction to the bottom of the list..
-                    $oppositeContainer.find('tbody').first().append($(
-                        '<tr>' +
-                            '<td>' + $('#flow-steps option:selected').text() + '</td>' +
-                            '<td>' + $btn.parent().parent().find('.flow-step-instruction').text() + '</td>' +
-                        '</tr>')
-                    );
-                });
+                flowModel.addInstruction(
+                    copyToFlowId,
+                    smartPhraseId,
+                    $flowStepsSelect.val(),
+                    function() {
+
+                        // Refresh list of instructions for the card to which the instruction was copied.
+                        if ($container.attr('id') == 'flow-a-details-target') {
+                            flowComparator.loadFlowB(copyToFlowId);
+                        } else {
+                            flowComparator.loadFlowA(copyToFlowId);
+                        }
+
+                        // Add the new instruction to the bottom of the list..
+//                        $oppositeContainer.find('tbody').first().append($(
+//                            '<tr>' +
+//                                '<td>' + $('#flow-steps option:selected').text() + '</td>' +
+//                                '<td>' + $btn.parent().parent().find('.flow-step-instruction').text() + '</td>' +
+//                            '</tr>')
+//                        );
+                    },
+                    function(data) {
+                        alert(data.responseText);
+                    }
+                );
             });
         });
 
@@ -183,7 +199,6 @@ define([
 
             flowModel.removeInstruction(flowId, $btn.data('smartphrase-id'), function(data) {
                 $btn.closest('tr').remove();
-                alert('Instruction removed successfully.');
             });
         });
 
