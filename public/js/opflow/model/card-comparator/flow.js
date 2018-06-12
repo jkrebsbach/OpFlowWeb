@@ -98,7 +98,7 @@ define([
                                     StepID: steps[i].StepID,
                                     StepDescription: steps[i].StepDescription,
                                     SmartPhraseID:  steps[i].RoleInstructions[j].FlowInstructions[k].SmartPhraseID,
-                                    StepInstruction:  steps[i].RoleInstructions[j].FlowInstructions[k].StepInstruction,
+                                    StepInstruction:  steps[i].RoleInstructions[j].FlowInstructions[k].StepInstruction
                                 });
                             }
                         }

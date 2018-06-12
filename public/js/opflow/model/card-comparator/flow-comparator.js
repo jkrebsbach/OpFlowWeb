@@ -3,13 +3,15 @@ define([
     'handlebars',
     'opflow/model/card-comparator/flow',
     'text!opflow/view/card-comparison/instructions.html',
-    'text!opflow/view/card-comparison/steps.html'
+    'text!opflow/view/card-comparison/steps.html',
+    'opflow/model/flows'
 ], function (
     $,
     hbr,
     flow,
     instructionsTemplate,
-    stepsTemplate
+    stepsTemplate,
+    flowModel
     ) {
 
     // Common members for all card comparators
@@ -24,6 +26,25 @@ define([
 
     var compiledStepsTemplate = hbr.compile(stepsTemplate);
 
+    var initialized = false;
+
+    /**
+     * Initialize the flow comparator.
+     * @return void
+     */
+    var init = function() {
+        if (initialized) {
+            return;
+        }
+
+        flowModel.getSteps(function(data) {
+            $('#steps-target').html(compiledStepsTemplate({ steps: data }));
+            $('#step-filter-radios').children('label').first().trigger('click');
+        });
+
+        initialized = true;
+    };
+
     /**
      * Refresh the comparison
      * @private
@@ -32,9 +53,6 @@ define([
         if (a.getId() == null || b.getId() == null) {
             return;
         }
-
-        // (Note: a.getSteps() and b.getSteps() return the same thing).
-        $('#steps-target').html(compiledStepsTemplate({ steps: a.getSteps() }));
 
         // Re-populate the flow steps for both flows.
         $('#flow-a-details-target').html(compiledInstructionsTemplate({ instructions: a.getInstructions(stepId) }));
@@ -49,7 +67,8 @@ define([
          * @param flowId
          */
         loadFlowA: function(flowId) {
-            a.load(flowId, function() { _refresh(null) });
+            init();
+            a.load(flowId, function() { _refresh($('input[name=steps-radio]:checked').val()) });
         },
 
         /**
@@ -57,7 +76,8 @@ define([
          * @param flowId
          */
         loadFlowB: function(flowId) {
-            b.load(flowId, function() { _refresh(null) });
+            init();
+            b.load(flowId, function() { _refresh($('input[name=steps-radio]:checked').val()) });
         },
 
         getFlowA: function() {

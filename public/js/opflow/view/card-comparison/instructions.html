@@ -1,16 +1,25 @@
 <table class="table">
     <thead>
         <tr>
+            <th>
+                <input type="checkbox" class="select-all-instructions"> Select All
+            </th>
             <th>Step</th>
             <th>Instruction</th>
+            <th class="text-right">
+                <a href="#" class="copy-all btn btn-sm btn-default">Copy All Selected</a>
+            </th>
         </tr>
     </thead>
     <tbody>
         {{#each instructions}}
             <tr>
+                <td>
+                    <input type="checkbox" value="{{this.SmartPhraseID}}">
+                </td>
                 <td>{{this.StepDescription}}</td>
                 <td class="flow-step-instruction">{{this.StepInstruction}}</td>
-                <td>
+                <td colspan="2">
                     <a class="btn btn-xs btn-danger delete-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Remove</a>
                     <a class="btn btn-xs btn-primary copy-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Copy To Other Flow</a>
                 </td>
