@@ -164,14 +164,6 @@ define([
                         } else {
                             flowComparator.loadFlowA(copyToFlowId);
                         }
-
-                        // Add the new instruction to the bottom of the list..
-//                        $oppositeContainer.find('tbody').first().append($(
-//                            '<tr>' +
-//                                '<td>' + $('#flow-steps option:selected').text() + '</td>' +
-//                                '<td>' + $btn.parent().parent().find('.flow-step-instruction').text() + '</td>' +
-//                            '</tr>')
-//                        );
                     },
                     function(data) {
                         alert(data.responseText);
@@ -199,6 +191,13 @@ define([
 
             flowModel.removeInstruction(flowId, $btn.data('smartphrase-id'), function(data) {
                 $btn.closest('tr').remove();
+            });
+        });
+
+        $flowDetails.on('click', '.select-all-instructions', function(e) {
+            var $this = $(this);
+            $this.closest('table').find('input[type="checkbox"]').each(function() {
+                $(this).prop('checked', $this.is(':checked'));
             });
         });
 
