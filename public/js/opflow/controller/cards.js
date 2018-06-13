@@ -11,12 +11,15 @@ define([
     'opflow/model/flows',
     'opflow/model/item',
     'opflow/model/users',
+    'opflow/model/rooms',
     'opflow/model/specialty',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html',
     'text!opflow/view/flow-list/app-content-header.html',
     'text!opflow/view/flow-list/list.html',
     'opflow/controller/flow-partial',
+    'text!opflow/view/room-setup-list/list.html',
+    'opflow/controller/room-setup-partial',
     'opflow/controller/debrief',
     'text!opflow/view/partials/edit-notification-modal.html'
 ], function(
@@ -29,12 +32,15 @@ define([
     flows,
     item,
     users,
+    rooms,
     specialties,
     headerTemplate,
     tabsTemplate,
     flowHeaderTemplate,
     flowListTemplate,
     flowPartial,
+    roomSetupsListTemplate,
+    roomSetupPartial,
     debriefController,
     editNotificationModal
     ) {
@@ -181,6 +187,8 @@ define([
 
                 // Insert the compiled app-header-template into the DOM.
                 $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
+
+                roomSetupPartial.showRoomSetup(cardData.TemplateRoomSetupID, true, function () { });
             });
         }
 
@@ -197,6 +205,10 @@ define([
         $tabsTarget.on('click', '#select-flow-modal-link', function(e) {
             showSelectFlowModal();
         });
+        // Event handler for Select Room Setup modal
+        $tabsTarget.on('click', '#select-room-setup-modal-link', function (e) {
+            showSelectRoomSetupModal();
+        });
 
         // Event handler to edit card items
         $tabsTarget.on('click', '.show-edit-item', showEditItem);
@@ -204,6 +216,11 @@ define([
         // Event handler for Select Flow button
         $('#select-flow-modal').on('click', '.select-flow-button', function(e) {
             assignFlowToCard($(this).data('flow-id'));
+        });
+
+        // Event handler for Select Room Setup button
+        $('#select-room-setup-modal').on('click', '.select-room-setup-btn', function (e) {
+            assignRoomSetupToCard($(this).data('id'));
         });
 
         $('#content-app-heading').on('click', '#update-card-btn', function(e) {
@@ -358,7 +375,7 @@ define([
 
         cards.deleteProcedure(cardId, procedureId, function(data) {
             window.location.reload();
-        })
+        });
     };
 
     /**
@@ -367,12 +384,21 @@ define([
     var showSelectFlowModal = function() {
         $('#select-flow-modal').modal('show');
         flows.find(cardId, function(data) {
-
-//            var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
-//            $('#flow-list-app-header-target').html(compiledHeaderTemplate);
             var context = { flows: data, cardId: cardId };
             var compiledListTemplate = hbr.compile(flowListTemplate);
             $('#flow-list-target').html(compiledListTemplate(context));
+        });
+    };
+
+    /**
+     * Displays the Select room setup modal
+     */
+    var showSelectRoomSetupModal = function () {
+        $('#select-room-setup-modal').modal('show');
+        rooms.getSetups(function (data) {
+            var context = { roomSetups: data };
+            var compiledListTemplate = hbr.compile(roomSetupsListTemplate);
+            $('#room-setup-list-target').html(compiledListTemplate(context));
         });
     };
 
@@ -382,6 +408,16 @@ define([
      */
     var assignFlowToCard = function(flowId) {
         cards.assignFlow(cardId, flowId, function(data) {
+            window.location.reload();
+        });
+    };
+
+    /**
+     * Assigns a flow to this surgery.
+     * @param flowId
+     */
+    var assignRoomSetupToCard = function (roomSetupId) {
+        cards.assignRoomSetup(cardId, roomSetupId, function (data) {
             window.location.reload();
         });
     };

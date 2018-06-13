@@ -231,6 +231,24 @@ define([
         },
 
         /**
+         * Assign a room setup to this card.
+         * @param cardId
+         * @param roomSetupId
+         * @param successCallback
+         */
+        assignRoomSetup: function (cardId, roomSetupId, successCallback) {
+            opflowXhr.post(
+                '/api/card/assignRoomSetup?' + $.param(
+                    {
+                        cardId: cardId,
+                        roomSetupId: roomSetupId
+                    }),
+                {},
+                successCallback
+            );
+        },
+
+        /**
          * Creates a new card object.
          * @param cardObject
          * @param function successCallback

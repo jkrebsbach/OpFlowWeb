@@ -300,6 +300,8 @@ define([
 
                 $('#setup-target').html(compiledSetup(context));
 
+                $('#room-setup-description').html(roomSetup.SetupName);
+
                 // Update UI based on fetched data
                 _updateBedOrientationImage(roomSetup.BedOrientation);
 
