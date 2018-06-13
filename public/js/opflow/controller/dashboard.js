@@ -318,7 +318,7 @@ define([
 
                 flowPartial.setFlowId(surgery.FlowID);
                 flowPartial.setSurgeryId(surgery.SurgeryID);
-                flowPartial.refreshPage(loadStepToDashboard);
+                flowPartial.refreshPage(null);
 
                 loadSurgeryTimings();
                 loadCardItems();
@@ -363,7 +363,7 @@ define([
             // Additional header details go here...
             loadSurgeryUsers();
             loadSurgeryProcedures();
-
+            loadStepToDashboard();
         });
     };
 
