@@ -689,7 +689,8 @@ define([
             return;
         }
 
-        if (surgery.StepID == flowSteps.length) {
+        // are we at the last step?
+        if (surgery.StepID == flowSteps[flowSteps.length - 1].StepID) {
             dashboard.finishSurgery(surgeryId, curTime, function (data) {
                 window.location = '/cases.html';
             });

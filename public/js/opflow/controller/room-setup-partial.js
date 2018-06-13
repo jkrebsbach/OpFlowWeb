@@ -118,9 +118,7 @@ define([
         // TODO: Validate that StaffPosition locations are unique for a Room Setup
 
         // Build the data model to save from the current state of the UI.
-
-        // Start with the initial state of the room setup when the page was loaded.
-        var roomSetup = $.extend(true, {}, params);
+        var roomSetup = {};
 
         // Reset the items that will be later re-built by examining the current state of the UI.
         roomSetup.StaffPositions = [];
