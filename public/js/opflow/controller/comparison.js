@@ -121,7 +121,6 @@ define([
         $flowDetails.on('click', '.copy-instruction-btn', function(e) {
             var $btn = $(e.target);
             var $container = $(this).closest('.flow-details');
-            var $oppositeContainer;
             var smartPhraseId = $btn.data('smartphrase-id');
             var validFlowSteps = [];
             var copyToFlowId;
@@ -132,11 +131,9 @@ define([
             if ($container.attr('id') == 'flow-a-details-target') {
                 copyToFlowId = flowComparator.getFlowB().getId();
                 validFlowSteps = flowComparator.getFlowB().getSteps();
-                $oppositeContainer = $container.parent().parent().find('#flow-b-details-target');
             } else {
                 copyToFlowId = flowComparator.getFlowA().getId();
                 validFlowSteps = flowComparator.getFlowA().getSteps();
-                $oppositeContainer = $container.parent().parent().find('#flow-a-details-target');
             }
 
             // Ask which step to apply the instruction to and display the modal.  Select the currently visible step by default.
@@ -155,6 +152,61 @@ define([
                 flowModel.addInstruction(
                     copyToFlowId,
                     smartPhraseId,
+                    $flowStepsSelect.val(),
+                    function() {
+
+                        // Refresh list of instructions for the card to which the instruction was copied.
+                        if ($container.attr('id') == 'flow-a-details-target') {
+                            flowComparator.loadFlowB(copyToFlowId);
+                        } else {
+                            flowComparator.loadFlowA(copyToFlowId);
+                        }
+                    },
+                    function(data) {
+                        alert(data.responseText);
+                    }
+                );
+            });
+        });
+
+        // Event handler for Copy All Instructions button click
+        $flowDetails.on('click', '.copy-all', function(e) {
+            var $container = $(this).closest('.flow-details');
+            var smartPhraseIds = [];
+            var validFlowSteps = [];
+            var copyToFlowId;
+
+            var $copyToFlowBtn = $('#copy-to-flow-btn');
+            $copyToFlowBtn.off();
+
+            if ($container.attr('id') == 'flow-a-details-target') {
+                copyToFlowId = flowComparator.getFlowB().getId();
+                validFlowSteps = flowComparator.getFlowB().getSteps();
+            } else {
+                copyToFlowId = flowComparator.getFlowA().getId();
+                validFlowSteps = flowComparator.getFlowA().getSteps();
+            }
+
+            // Ask which step to apply the instruction to and display the modal.  Select the currently visible step by default.
+            var $flowStepsSelect = $('#flow-steps');
+            $flowStepsSelect.find('option').remove();
+            $.each(validFlowSteps, function() {
+                var html = '<option value="' + this.StepID + '">' + this.StepDescription + '</option>';
+                $flowStepsSelect.append(html);
+            });
+            $flowStepsSelect.val($('input[name=steps-radio]:checked').val());
+            $('#copy-instruction-modal').modal('show');
+
+            $container.find('.selected-smart-phrase:checked').each(function() {
+                smartPhraseIds.push($(this).val());
+            });
+
+            // Event handler for Copy To Flow button
+            $('#copy-to-flow-btn').on('click', function(e) {
+                e.preventDefault();
+                flowModel.addBatchInstructions(
+                    copyToFlowId,
+                    smartPhraseIds,
                     $flowStepsSelect.val(),
                     function() {
 

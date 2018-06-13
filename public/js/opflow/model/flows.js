@@ -154,6 +154,31 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Batch adds the specified step-smartPhrases to the specified flow..
+         * @param flowIds           int
+         * @param smartPhraseId     array
+         * @param stepId            int
+         * @param successCallback   function
+         * @param errorCallback     function
+         */
+        addBatchInstructions: function(flowId, smartPhraseIds, stepId, successCallback, errorCallback) {
+            opflowXhr.withErrorHandler(
+                'post',
+                '/api/flow/flowPhraseBatch?' + $.param(
+                    {
+                        flowId: flowId,
+                        stepId: stepId
+                    }
+                ),
+                {
+                    SmartPhraseIDList: smartPhraseIds
+                },
+                successCallback,
+                errorCallback
+            )
+        },
+
+        /**
          * Removes an instruction from a flow.
          * @param flowId
          * @param smartPhraseId
