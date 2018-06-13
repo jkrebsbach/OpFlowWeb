@@ -462,14 +462,18 @@ define([
     }
 
     var getStepNotification = function(stepId, typeId) {
-        var notifications = flowPartial.getNotifications();
+        var steps = flowPartial.getSteps();
 
-        if (notifications == null)
+        if (steps == null || stepId == null)
+            return 'No active step';
+
+        var step = _.find(steps, { StepID: stepId });
+
+        if (step == null || step.StepNotifications == null)
             return 'No notifications defined';
 
-        var stepNotifications = _.filter(notifications, { StepID: stepId });
-        var phaseNotification = _.filter(stepNotifications, { NotificationType: typeId });
-
+        var phaseNotification = _.filter(step.StepNotifications, { NotificationType: typeId });
+        
         if (phaseNotification.length == 0)
             return 'No notification defined';
 

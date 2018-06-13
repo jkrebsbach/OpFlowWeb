@@ -16,6 +16,7 @@ requirejs.config({
     paths: {
         jquery: '../vendor/jquery/dist/jquery',
         jqueryUi: '../vendor/jquery-ui',
+        jqueryValidate: '../vendor/jquery-validation/dist/jquery.validate',
         signalr_core: '../vendor/signalr/jquery.signalR-2.2.3.min',
         signalr_hubs: '../vendor/signalr/hubs',
         moment:'../vendor/moment/min/moment-with-locales.min',

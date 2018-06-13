@@ -20,9 +20,6 @@ define([
 
     var Flow = null;
     var Steps = null;
-    var Contents = null;
-    var Notifications = null;
-    var Feedback = null;
 
 
     /**
@@ -230,10 +227,6 @@ define([
 
         getSteps: function () {
             return Steps;
-        },
-
-        getNotifications: function () {
-            return Notifications;
         }
     };
 });

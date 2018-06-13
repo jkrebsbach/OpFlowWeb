@@ -3,6 +3,7 @@
  */
 define([
     'jquery',
+    'jqueryValidate',
     'handlebars',
     'select2',
     'opflow/model/cards',
@@ -20,6 +21,7 @@ define([
     'text!opflow/view/partials/edit-notification-modal.html'
 ], function(
     $,
+    validate,
     hbr,
     select2,
     cards,
@@ -67,6 +69,26 @@ define([
     var init = function() {
 
         $('#edit-notification-modal').html(editNotificationModal);
+
+        $('#update-card-form').validate({
+            rules: {
+                'card-name': { required: true },
+                'importSurgeon': { required: true },
+                'importProcedure': { required: true }
+            },
+            messages: {
+                'card-name': {
+                    required: 'Card name required'
+                },
+                'importSurgeon': {
+                    required: 'import surgeon required'
+                },
+                'importProcedure': {
+                    required: 'import procedure required'
+                }
+            },
+            success: 'valid'
+        });
 
         initializeUpdateCardModal();
         cardId = window.getParameterByName('cardId');
@@ -401,6 +423,11 @@ define([
                 ImportSurgeon: $importSurgeon.val(),
                 ImportProcedure: $importProcedure.val()
             };
+
+            var success = $('#update-card-form').valid();
+
+            if (!success)
+                return;
 
             /**
              * Reloads the page for the specified cardId.

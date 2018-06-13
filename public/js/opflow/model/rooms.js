@@ -105,28 +105,42 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param locationId
          * @param successCallback
          */
-        getSetupDetail: function(roomSetupId, successCallback)
-        {
+        getSetup: function (roomSetupId, successCallback) {
+            opflowXhr.get(
+                '/api/room/setups',
+                {
+                    roomSetupId: roomSetupId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes an array containing a single room setup to the success callback.
+         * @param roomSetupId
+         * @param locationId
+         * @param successCallback
+         */
+        getSetupDetail: function(roomSetupId, successCallback) {
             opflowXhr.get(
                 '/api/room/setupDetail',
                 {
                     roomSetupId: roomSetupId
                 },
                 successCallback
-            )
+            );
         },
 
         /**
          * Pass a list of all patient positions to the success callback.
          * @param successCallback
          */
-        getPatientPositions: function(successCallback)
-        {
+        getPatientPositions: function(successCallback) {
             opflowXhr.get(
                 '/api/room/patientPositions',
                 {},
                 successCallback
-            )
+            );
         },
 
         /**

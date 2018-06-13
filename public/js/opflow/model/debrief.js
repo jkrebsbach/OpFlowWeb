@@ -269,7 +269,7 @@ define([
          * Post revisions to flow image
          */
         updateFlowImage: function (flowImageId, comment, stepId, roleId, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/flow/flowImage?' + $.param(
                     {
                         flowImageId: flowImageId
@@ -341,7 +341,7 @@ define([
          * Post revisions to case image
          */
         updateSurgeryImage: function (surgeryImageId, comment, stepId, roleId, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/surgery/surgeryImage?' + $.param(
                     {
                         surgeryImageId: surgeryImageId
