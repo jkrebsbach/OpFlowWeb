@@ -396,8 +396,15 @@ define([
                 var surgeons = _.filter(data, { RoleID: 1 });
                 var currentSurgeon = _.find(surgeons, { UserID: OpFlow.AuthorizedUser.UserID });
                 if (currentSurgeon != null) {
-                    $('#surgeon-review-status').html(
-                        (currentSurgeon.SurgeryReview == null) ? 'Surgeon Review Pending' : 'Surgeon Review Complete');
+                    if (currentSurgeon.SurgeryReview == null) {
+                        $('#surgeon-review-status').html('Surgeon Review Pending')
+                            .addClass('btn-danger');
+
+                    } else {
+                        $('#surgeon-review-status').html('Surgeon Review Complete')
+                        .addClass('btn-success');
+                        
+                    }
                 } else {
                     $('#surgeon-review-status').hide();
                 }
@@ -470,9 +477,11 @@ define([
         $('.switch-surgery-review').prop('checked', proceed);
 
         if (proceed) {
-            $('#surgeon-review-status').html('Surgeon Review Complete');
+            $('#surgeon-review-status').html('Surgeon Review Complete')
+                .removeClass('btn-danger')
+                .addClass('btn-success');
 
-            var timestamp = moment().format('YYYY-MM-DD hh:mm');
+            var timestamp = moment().format('YYYY-MM-DD HH:mm');
             surgery.surgeonReviewComplete(surgeryId, timestamp, function(data) {
                 // no action needed...
             });
