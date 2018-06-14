@@ -159,7 +159,6 @@ body { padding-top: 50px; }
 }
 
 .card-list-item {
-    font-size: 14pt;
     font-weight:bold;
 }
 
@@ -479,7 +478,7 @@ thead.fixedHeader th {
 }
 
 #update-card-btn, #update-flow-btn {
-    margin-top: 40px;
+    margin-top: 130px;
 }
 
 .schedule-dashboard-panel {
@@ -489,4 +488,12 @@ thead.fixedHeader th {
 
 #step-filter-radios {
     margin-bottom: 20px;
+}
+
+#new-setup-item-quantity {
+    width: 50px;
+}
+
+.chat-panel-send {
+    font-size: 18px !important;
 }

@@ -178,7 +178,7 @@ define(['jquery',
 
         var selectDate = function (button) {
             $('.date-button').css('background', 'white');
-            $(button).css('background', 'yellow');
+            $(button).css('background-color', '#5D9CEC');
 
             var date = button.data('date');
             showDate = showDate.findDay(showDate.getDay() * -1 + date);
@@ -229,7 +229,7 @@ define(['jquery',
 
             $('.date-button[data-date=' + dayOfWeek + ']')
                 .css('font-weight', 'Bold')
-                .css('background', 'yellow');
+                .css('background-color', '#5D9CEC');
 
             $('#sundayDay').html(showDate.addDays(0 - dayOfWeek));
             $('#mondayDay').html(showDate.addDays(1 - dayOfWeek));
@@ -247,7 +247,7 @@ define(['jquery',
             specialty.getSurgeonBySpecialty(specialtyId, function (data) {
                 var searchSurgeon = $('#search-surgeon');
                 searchSurgeon.empty();
-                searchSurgeon.append($('<option value=""></option'));
+                searchSurgeon.append($('<option value=""></option>'));
                 $.each(data, function (i, item) {
                     searchSurgeon.append($('<option>', {
                         value: item.UserID,
@@ -267,7 +267,7 @@ define(['jquery',
 
 
             $('#search-surgeon').empty();
-            $('#search-surgeon').append('<option value="">Select Specialty First</option');
+            $('#search-surgeon').append('<option value="">Select Specialty First</option>');
         };
 
         var executeCaseSearch = function () {

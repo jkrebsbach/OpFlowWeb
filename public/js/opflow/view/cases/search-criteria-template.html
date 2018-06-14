@@ -8,20 +8,14 @@
             <div class="col col-1 col-lg-1 content-app-heading-table-label">
                 <input id="userChecked" type="radio" name="userRoom" checked="">
                 User
-            </div>
-
-            <div class="col col-1 col-lg-1  content-app-heading-table-label">
-                <div>
-                    <input id="roomChecked" type="radio" name="userRoom">
-                    Room
-                </div>
-                <div id="roomDropdown" style="width: 50px">
-                    <select id="scheduleRoom">
-                        {{#each this.Rooms}}
-                        <option value="{{RoomID}}">{{RoomDescription}}</option>
-                        {{/each}}
-                    </select>
-                </div>
+                <br>
+                <input id="roomChecked" type="radio" name="userRoom">
+                Room
+                <select id="scheduleRoom">
+                    {{#each this.Rooms}}
+                    <option value="{{RoomID}}">{{RoomDescription}}</option>
+                    {{/each}}
+                </select>
             </div>
                
             <div class="col col-10 col-lg-10 schedule-header">

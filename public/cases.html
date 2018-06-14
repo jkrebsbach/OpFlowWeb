@@ -43,36 +43,9 @@
     <script src="../vendor/modernizr/modernizr.custom.js"></script>
     <!-- STORAGE API-->
     <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
-    <!-- ANIMO-->
-    <!--<script src="../vendor/animo.js/animo.js"></script>-->
-    <!-- SLIMSCROLL-->
+
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
-    <!-- SCREENFULL-->
-    <!--<script src="../vendor/screenfull/dist/screenfull.js"></script>-->
-    <!-- LOCALIZE-->
-    <!--<script src="../vendor/jquery-localize-i18n/dist/jquery.localize.js"></script>-->
-    <!-- RTL demo-->
-    <!--<script src="js/demo/demo-rtl.js"></script>-->
-    <!-- ALEX'S IMPORTS, IN HERE FOR SAFE KEEPING FOR NOW -->
-    <!-- Grid jsgrid implementation Begin
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.css" />
-    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid-theme.min.css" />
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jsgrid/1.5.3/jsgrid.min.js"></script> -->
-    <!-- Grid jsgrid implementation End-->
-    <!-- DATATABLES-->
-    <!-- <script src="../vendor/datatables/media/js/jquery.dataTables.min.js"></script>
-    <script src="../vendor/datatables-colvis/js/dataTables.colVis.js"></script>
-    <script src="../vendor/datatables/media/js/dataTables.bootstrap.js"></script>
-    <script src="../vendor/datatables-buttons/js/dataTables.buttons.js"></script>
-    <script src="../vendor/datatables-buttons/js/buttons.bootstrap.js"></script>
-    <script src="../vendor/datatables-buttons/js/buttons.colVis.js"></script>
-    <script src="../vendor/datatables-buttons/js/buttons.flash.js"></script>
-    <script src="../vendor/datatables-buttons/js/buttons.html5.js"></script>
-    <script src="../vendor/datatables-buttons/js/buttons.print.js"></script>
-    <script src="../vendor/datatables-responsive/js/dataTables.responsive.js"></script>
-    <script src="../vendor/datatables-responsive/js/responsive.bootstrap.js"></script>
-    <script src="js/demo/demo-datatable.js"></script> -->
+
     <!-- Require.js -->
     <script src="../js/require.js"></script>
     <script>
@@ -163,59 +136,57 @@
 
             <!-- Page content-->
             <div class="content-wrapper">
-                <div class="container-fluid">
 
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="panel panel-primary">
-                                <div class="panel-heading">Cases</div>
-                                <div class="panel-body">
-                                    <div class="table-responsive" style="background-color: lightgrey;">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="panel panel-primary">
+                            <div class="panel-heading">Cases</div>
+                            <div class="panel-body">
+                                <div class="table-responsive" style="background-color: lightgrey;">
 
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th class="sort-alpha" style="width: 150px;">Patient Name</th>
-                                                    <th style="width: 30px;">Scheduled</th>
-                                                    <th>Actual Start</th>
-                                                    <th>Estimated Completion</th>
-                                                    <th>Actual Completion</th>
-                                                    <th style="width: 30px;">Room Descr</th>
-                                                    <th style="width: 30px;">Age</th>
-                                                    <th style="width: 30px;">Gender</th>
-                                                    <th style="">Status</th>
-                                                    <th style="width: 160px;">Flow Step</th>
-                                                    <th style="width: 100px;">CPT</th>
-                                                    <th item-width="350px;">Procedure</th>
-                                                    <th colspan="2">
-                                                        <button class="btn btn-primary update-assignment-button">Update Team Assignments</button>
-                                                        <br/>
-                                                        <div style="float:left">
-                                                            Team
-                                                        </div>
-                                                        <div style="float:right">
+                                    <button class="btn btn-primary update-assignment-button pull-right">Update Team Assignments</button>
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr style="background-color:#5D9CEC;color:white;">
+                                                <td class="sort-alpha">Patient Name</td>
+                                                <td>Scheduled</td>
+                                                <td>Actual Start</td>
+                                                <td>Estimated Completion</td>
+                                                <td>Actual Completion</td>
+                                                <td>Room</td>
+                                                <td>Age</td>
+                                                <td>Gender</td>
+                                                <td>Status</td>
+                                                <td>Flow Step</td>
+                                                <thdCPT</td>
+                                                <td>Procedure</td>
+                                                <td colspan="2">
+
+                                                    <div class="pull-left">
+                                                        Team
+                                                    </div>
+                                                    <div class="pull-left">
                                                         <label class="switch switch-sm">
                                                             <input class="surgery-select-all" type="checkbox">
                                                             <span></span>
                                                         </label>
-                                                        </div>
-                                                    </th>
-                                                    <th>
-                                                    </th>
-                                                    <th>
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="activeTable"></tbody>
-                                        </table>
-                                    </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                </td>
+                                                <td>
+                                                </td>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="activeTable"></tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <!-- END DATATABLE 1-->
-
                 </div>
+                <!-- END DATATABLE 1-->
+
             </div>
 
             <div class="content-app-heading content-app-footer">
