@@ -210,6 +210,11 @@ define([
             showSelectRoomSetupModal();
         });
 
+        // Event handler for Debrief modal dialog button
+        $('.content-wrapper').on('click', '#edit-room-setup-modal-link', function (e) {
+            window.location = '/room-setup.html?roomSetupId=' + loadedCard.TemplateRoomSetupID;
+        });
+
         // Event handler to edit card items
         $tabsTarget.on('click', '.show-edit-item', showEditItem);
 

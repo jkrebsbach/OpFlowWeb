@@ -18,15 +18,6 @@ define([
     var roomSetupId = null;
 
     /**
-     * Room type enum
-     * @type {Object}
-     */
-    var ROOM_TYPE = {
-        CATHETER:   1,
-        OR:         2
-    };
-
-    /**
      * Initialize the page.
      * @return void
      */
@@ -208,7 +199,7 @@ define([
 
     var refreshSetupItemsPanel = function()
     {
-        if ($('#room-type').val() == ROOM_TYPE.OR) {
+        if ($('#room-type option:selected').text() == 'OR') {
             $('#setup-items-panel').hide();
         } else {
             $('#setup-items-panel').show();

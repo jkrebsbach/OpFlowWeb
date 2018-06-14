@@ -318,7 +318,7 @@ define([
 
                 flowPartial.setFlowId(surgery.FlowID);
                 flowPartial.setSurgeryId(surgery.SurgeryID);
-                flowPartial.refreshPage(loadStepToDashboard);
+                flowPartial.refreshPage(null);
 
                 loadSurgeryTimings();
                 loadCardItems();
@@ -363,7 +363,7 @@ define([
             // Additional header details go here...
             loadSurgeryUsers();
             loadSurgeryProcedures();
-
+            loadStepToDashboard();
         });
     };
 
@@ -689,7 +689,8 @@ define([
             return;
         }
 
-        if (surgery.StepID == flowSteps.length) {
+        // are we at the last step?
+        if (surgery.StepID == flowSteps[flowSteps.length - 1].StepID) {
             dashboard.finishSurgery(surgeryId, curTime, function (data) {
                 window.location = '/cases.html';
             });
