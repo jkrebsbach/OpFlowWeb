@@ -77,11 +77,13 @@ define(['jquery',
                 });
         });
 
-        //window.setInterval(function(){
-        //    refreshFlag = true;
-        //    getListOfSurgeryConversations();
-        //  }, 30000);
-
+        $('.list-group').on('keypress', 'input[type="text"]', function(e) {
+            if (e.which == 13) { // enter should submit text
+                var sendButton = $(this).closest('.communication-send-panel').find('.send-message-button');
+                sendMessage(sendButton);
+                return false;
+            }
+        });
 
         $('.list-group').on('click', '.delete-conversation', function (e) {
             e.stopPropagation();

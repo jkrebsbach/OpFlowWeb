@@ -31,6 +31,14 @@ define([
                     toggleSurgeonCommunicationPanel($(this));
                 });
 
+            $('#surgery-chat-panel, #communication-group-panel').on('keypress', 'input[type="text"]', function (e) {
+                if (e.which == 13) { // enter should submit text
+                    var sendButton = $(this).closest('.communication-send-panel').find('.send-message-button');
+                    sendCommunication(sendButton);
+                    return false;
+                }
+            });
+
             // Event handler for Send communication button
             $(document).on('click',
                 '.chat-panel-send',

@@ -57,6 +57,15 @@ define(['jquery',
                 }
             });
 
+            $('.search-criteria').on('shown.bs.tab', 'a[data-toggle="tab"]', function (e) {
+                var target = $(e.target).attr("href"); // activated tab
+                if (target == '#search-tab') {
+                    executeCaseSearch();
+                } else {
+                    executeScheduleSearch();
+                }
+            });
+
             $searchCriteria.on('change', '#search-specialty', function () {
                 executeSurgeonSearch();
             });

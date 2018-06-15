@@ -120,6 +120,13 @@ define(['jquery',
 
 
         function CardFlowRoomAPIcall(bundleId, userId) {
+            if (bundleId == null) {
+                $('#defaultCard').val('');
+                $('#defaultFlow').val('');
+                $('#defaultRoom').val('');
+
+                return;
+            }
 
             card.getBundleDefault(bundleId, userId,
                 function (data) {

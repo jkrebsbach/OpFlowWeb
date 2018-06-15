@@ -465,12 +465,12 @@ define([
         /**
          * Post revisions to debrief
          */
-        updateSurgeryPhrase: function (surgeryId, smartPhraseId, comment, stepId, roleId, successCallback) {
+        updateSurgeryPhrase: function (surgeryId, surgeryPhraseId, comment, stepId, roleId, successCallback) {
             opflowXhr.put(
                 '/api/surgery/surgeryPhrase?' + $.param(
                     {
                         surgeryId: surgeryId,
-                        smartPhraseId: smartPhraseId
+                        surgeryPhraseId: surgeryPhraseId
                     }
                 ),
                 {
@@ -504,17 +504,16 @@ define([
         /**
          * Post revisions to debrief
          */
-        updateDebrief: function (surgeryId, flowId, caseNotes, revisedPhrases, successCallback) {
+        updateDebrief: function (surgeryPhraseId, stepId, roleId, successCallback) {
             opflowXhr.put(
                 '/api/surgery/debrief?' + $.param(
                     {
-                        surgeryId: surgeryId,
-                        flowId: flowId
+                        surgeryPhraseId: surgeryPhraseId,
+                        stepId: stepId,
+                        roleId: roleId
                     }
                 ),
                 {
-                    CaseNotes: caseNotes,
-                    SelectedPhrases: revisedPhrases
                 },
                 successCallback
             );

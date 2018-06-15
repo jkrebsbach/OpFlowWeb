@@ -159,7 +159,7 @@
                         <div class="col col-1 col-lg-1"></div>
                     </div>
                     {{#each this.SurgeryPhrases}}
-                    <div class="row action-element row-striped" data-type="surgery" data-id="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
+                    <div class="row action-element row-striped" data-type="surgery" data-id="{{this.SurgeryPhraseID}}" data-user-id="{{this.UserID}}">
                         <div class="col col-4 col-lg-4">
                             <span class="phrase-text">
                                 {{this.Phrase}}
@@ -387,44 +387,47 @@
                 <div class="border-div category-phrases scrollable-cell">
 
                     <div class="row">
-                        <div class="col col-4 col-lg-4">Phrase</div>
+                        <div class="col col-3 col-lg-3">Phrase</div>
+                        <div class="col col-3 col-lg-3">Comments</div>
                         <div class="col col-2 col-lg-2">Step</div>
                         <div class="col col-2 col-lg-2">Role</div>
-                        <div class="col col-2 col-lg-2">Case Specific</div>
-                        <div class="col col-2 col-lg-2">Update Flow</div>
+                        <div class="col col-1 col-lg-1">Update Flow</div>
                     </div>
-                    {{#each this.DebriefPhrases}}
-                    <div class="row category-phrase row-striped" data-smart-phrase="{{this.SmartPhraseID}}" data-user-id="{{this.UserID}}">
-                        <div class="col col-4 col-lg-4">
+                    {{#each this.SurgeryPhrases}}
+                    <div class="row category-phrase row-striped" data-id="{{this.SurgeryPhraseID}}">
+                        <div class="col col-3 col-lg-3">
                             <span class="phrase-text">
                                 {{this.Phrase}}
                             </span>
                         </div>
-                        <div class="col col-2 col-lg-2">
-                            <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" />
+                        <div class="col col-3 col-lg-3">
+                            <span class="phrase-text phrase-comment">
+                                {{this.PhraseComments}}
+                            </span>
                         </div>
-                        <div class="col col-2 col-lg-2">
-                            <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" />
+                        <div class="col col-2 col-lg-2 step-select-div">
+                            {{#ifvalue this.Status value="P" }}
+                            <select class="form-control debrief-flow-step-select" data-initial-value="{{this.FlowStepID}}" ></select>
+                            {{else}}
+                            {{this.FlowStep}}
+                            {{/ifvalue}}
                         </div>
-                        <div class="col col-2 col-lg-2">
-                            <label class="switch switch-sm">
-                                <input checked="" type="checkbox" class="smart-phrase-filter" data-category="surgery">
-                                <span></span>
-                            </label>
+                        <div class="col col-2 col-lg-2 role-select-div">
+                            {{#ifvalue this.Status value="P" }}
+                            <select class="form-control debrief-flow-role-select" data-initial-value="{{this.RoleID}}" ></select>
+                            {{else}}
+                            {{this.RoleName}}
+                            {{/ifvalue}}
                         </div>
-                        <div class="col col-2 col-lg-2">
-                            <label class="switch switch-sm">
-                                <input checked="" type="checkbox" class="smart-phrase-filter" data-category="flow">
-                                <span></span>
-                            </label>
+                        <div class="col col-1 col-lg-1">
+                            {{#ifvalue this.Status value="P" }}
+                            <button class="btn btn-primary add-custom-phrase" data-id="{{this.SurgeryPhraseID}}">Add to Flow</button>
+                            {{else}}
+                            <button class="btn">Added</button>
+                            {{/ifvalue}}
                         </div>
                     </div>
                     {{/each}}
-                </div>
-                <div class="row">
-                    <div class="col col-12 col-lg-12 p-lg">
-                        <button class="btn btn-success surgery-debrief-update">Save Debrief</button>
-                    </div>
                 </div>
             </div>
             {{/if}}

@@ -45,8 +45,8 @@ define([
             });
 
             // Event handler for update debrief configuration button
-            $('#debrief-modal-container').on('click', 'button.surgery-debrief-update', function (e) {
-                updateSurgeryDebrief();
+            $('#debrief-modal-container').on('click', 'button.add-custom-phrase', function (e) {
+                updateSurgeryDebrief($(this));
             });
 
             // Event handler for add item to debrief configuration modal dialog button
@@ -356,8 +356,12 @@ define([
 
             if (itemType == 'flow')
                 debrief.updateFlowPhrase(flow.FlowID, itemId, comments, stepId, roleId, function() {});
-            if (itemType == 'surgery')
+            if (itemType == 'surgery') {
+                var debriefPhrase = $('.category-phrase[data-id=' + itemId + ']');
+                debriefPhrase.find('.phrase-comment').html(comments);
+
                 debrief.updateSurgeryPhrase(surgery.SurgeryID, itemId, comments, stepId, roleId, function () { });
+            }
             else if (itemType == 'surgeon')
                 debrief.updateSurgeonNote(itemId, comments, stepId, roleId, function () { });
             else if (itemType == 'flow-image')
@@ -396,47 +400,35 @@ define([
         /**
          * Commit changes to surgery debrief properties
          */
-        var updateSurgeryDebrief = function() {
-            var caseNotes = $('#case-notes').val();
-            var revisedPhrases = new Array();
+        var updateSurgeryDebrief = function(button) {
 
-            // make sure all active phrases have step & role assigned
-            $.each($('#debrief-debrief div.category-phrase'),
-                function(index, flowPhraseElement) {
-                    var flowPhrase = $(flowPhraseElement);
-
-                    var stepId = flowPhrase.find('select.debrief-flow-step-select').val();
-                    var roleId = flowPhrase.find('select.debrief-flow-role-select').val();
-                    var comments = flowPhrase.find('input.flow-surgery-comments').val();
-
-                    if (stepId === '' || roleId === '') {
-                        alert('Must provide step & role for all active phrases');
-                        revisedPhrases = null;
-                        return false;
-                    }
-
-                    revisedPhrases.push({
-                        SmartPhraseID: flowPhrase.data('smart-phrase'),
-                        PhraseActive: phraseActive,
-                        FlowStepID: stepId,
-                        RoleID: roleId,
-                        PhraseComment: comments
-                    });
-                });
-
-            if (revisedPhrases == null)
+            // error condition
+            if (surgery == null)
                 return;
 
-            debrief.updateDebrief((surgery == null ? null: surgery.SurgeryID),
-                flow.FlowID,
-                caseNotes,
-                revisedPhrases,
-                function(data) {
-                    $('#surgery-debrief-modal').modal('hide');
+            button.removeClass('add-custom-phrase')
+                .removeClass('btn-primary')
+                .html('Added');
 
-                    if (refreshCommand != null)
-                        refreshCommand();
-                });
+            var flowPhrase = button.closest('.category-phrase');
+
+            var stepSelect = flowPhrase.find('select.debrief-flow-step-select');
+            var roleSelect = flowPhrase.find('select.debrief-flow-role-select');
+
+            var surgeryPhraseId = button.data('id');
+            var stepId = stepSelect.hide().val();
+            var roleId = roleSelect.hide().val();
+
+            flowPhrase.find('div.step-select-div').html(
+                stepSelect.find('option:selected').text());
+            flowPhrase.find('div.role-select-div').html(
+                roleSelect.find('option:selected').text());
+
+
+            debrief.updateDebrief(surgeryPhraseId,
+                stepId,
+                roleId,
+                function(data) {});
         };
 
         /*

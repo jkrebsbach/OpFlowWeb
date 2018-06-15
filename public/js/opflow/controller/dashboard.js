@@ -214,7 +214,7 @@ define([
                             Usage: itemCountRow.find('input.slider').val()
                         };
 
-                        var customUsage = itemCountRow.find('input.custom-item-usage').val();
+                        var customUsage = itemCountRow.find('input.custom-item-added').val();
                         if (customUsage != '') {
                             itemCount.Usage = customUsage;
                         }
@@ -227,6 +227,8 @@ define([
 
             });
 
+        $('#select-counts-modal').modal('hide');
+        $('#please-wait-modal').show();
         surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, function (data) {
             window.location.reload();
         });
@@ -808,8 +810,11 @@ define([
 
                 usageTotal += item.Usage;
                 var added = item.Usage - item.Quantity;
-                if (added > 0)
+                if (added > 0) {
                     addedTotal += added;
+                    item.Usage = item.Quantity;
+                    item.Added = added;
+                }
             }
         );
 
