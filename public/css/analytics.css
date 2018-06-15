@@ -34,20 +34,30 @@ div#surgery_analytics_5 {
 div#admin_analytics_1 {
 	padding-top: .5em;
 	float: left;
+	width: 100%;
 	display: none;
 }
 div#admin_analytics_2 {
 	padding-top: .5em;
+	width: 100%;
 	float: left;
 	display: none;
 }
 div#admin_analytics_3 {
 	padding-top: .5em;
+	width: 100%;
 	float: left;
 	display: none;
 }
 div#admin_analytics_4 {
 	padding-top: .5em;
+	width: 100%;
+	float: left;
+	display: none;
+}
+div#admin_analytics_5 {
+	padding-top: .5em;
+	width: 100%;
 	float: left;
 	display: none;
 }

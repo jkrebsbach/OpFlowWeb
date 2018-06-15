@@ -44,7 +44,7 @@ define([
                 ClearObjects();
                 document.getElementById("admin_analytics_2").style.display = "block";
                 document.getElementById("admin_page_selector").style.display = "block";
-            } /*else if (table_selected == 3) {
+            } else if (table_selected == 3) {
                 ClearObjects();
                 document.getElementById("admin_analytics_3").style.display = "block";
                 document.getElementById("admin_page_selector").style.display = "block";
@@ -52,7 +52,11 @@ define([
                 ClearObjects();
                 document.getElementById("admin_analytics_4").style.display = "block";
                 document.getElementById("admin_page_selector").style.display = "block";
-            }*/
+            } else if (table_selected  == 5) {
+                ClearObjects();
+                document.getElementById("admin_analytics_5").style.display = "block";
+                document.getElementById("admin_page_selector").style.display = "block";
+            }
         });
 
         replace_analytics.on('click','.surgery_page_selector',function(e) {
@@ -126,6 +130,7 @@ define([
         document.getElementById("admin_analytics_2").style.display = "none";
         document.getElementById("admin_analytics_3").style.display = "none";
         document.getElementById("admin_analytics_4").style.display = "none";
+        document.getElementById("admin_analytics_5").style.display = "none";
     }
 
     init();
