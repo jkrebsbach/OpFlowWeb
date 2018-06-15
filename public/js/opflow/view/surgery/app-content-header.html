@@ -3,11 +3,11 @@
         <div class="content-app-heading-table">
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Patient</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7">{{patient.LastName}}, {{patient.FirstName}}</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-top: 2px solid black;border-left:2px solid black; border-right: 2px solid black;">{{patient.LastName}}, {{patient.FirstName}}</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">DOB</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7">{{formatDate patient.BirthDate 'M-D-YYYY'}} ({{patient.PatientAge}} {{patient.Gender}})</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-bottom: 2px solid black;border-left:2px solid black; border-right: 2px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate patient.BirthDate 'M-D-YYYY'}} ({{patient.PatientAge}} {{patient.Gender}})</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">MRN</div>
