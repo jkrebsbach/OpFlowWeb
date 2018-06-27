@@ -51,7 +51,12 @@
         <td>
             <a href="/surgery.html?surgeryId={{SurgeryID}}" class='btn btn-success edit-button' role='button' data-surgery-id='" + surgeryId + "'>EDIT SURGERY</a>
             <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-primary dashboard-button' role='button' data-surgery-id='" + surgeryId + "'>DASHBOARD</a>
+            {{#if needReview}}
+            <button class='btn btn-danger review-button' role='button' data-surgery-id='{{SurgeryID}}'>REVIEW</button>
+            <button class='btn btn-warning debrief-button' role='button' data-surgery-id='{{SurgeryID}}' style="display: none">DEBRIEF</button>
+            {{else}}
             <button class='btn btn-warning debrief-button' role='button' data-surgery-id='{{SurgeryID}}'>DEBRIEF</button>
+            {{/if}}
         </td>
     </tr>
 {{/each}}

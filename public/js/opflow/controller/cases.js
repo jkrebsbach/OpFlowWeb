@@ -105,6 +105,10 @@ define(['jquery',
                 loadDebriefDialog($(this));
             });
 
+            $activeTable.on('click', '.review-button', function (e) {
+                reviewSurgery($(this));
+            });
+
             $activeTable.on('click', '.surgery-link', function(e) {
                 openSurgery($(this));
             });
@@ -182,6 +186,23 @@ define(['jquery',
 
                 debriefController.loadSurgeryDebriefData(surgery);
                 $('#surgery-debrief-modal').modal('show');
+            });
+        };
+
+        var reviewSurgery = function (button) {
+            var proceed = confirm('Is the review for this surgery complete?');
+
+            if (!proceed)
+                return;
+
+            var surgeryId = button.data('surgery-id');
+            var timestamp = moment().format('YYYY-MM-DD HH:mm');
+
+            button.hide();
+            button.closest('td').find('button.debrief-button').show();
+            
+            surgery.surgeonReviewComplete(surgeryId, timestamp, function (data) {
+                // No action needed...
             });
         };
 
@@ -344,7 +365,10 @@ define(['jquery',
                 var patientFilter = $('#search-patient').val().toLowerCase();
 
                 $.each(scheduleData, function (i, schedule) {
+                    var surgeryUser = _.find(schedule.SurgeryUsers, { UserID: OpFlow.AuthorizedUser.UserID });
+
                     schedule.openCase = schedule.SurgeryStatus == 'O';
+                    schedule.needReview = (surgeryUser != null && surgeryUser.RoleID == 1 && surgeryUser.SurgeryReview == null);
                     schedule.Patient = _.find(data, { 'PatientID': schedule.PatientID });
 
                     var lastName = '';
