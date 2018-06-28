@@ -3,31 +3,31 @@
         <div class="content-app-heading-table">
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Patient</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-top: 2px solid black;border-left:2px solid black; border-right: 2px solid black;">{{patient.LastName}}, {{patient.FirstName}}</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{patient.LastName}}, {{patient.FirstName}}</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">DOB</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-bottom: 2px solid black;border-left:2px solid black; border-right: 2px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate patient.BirthDate 'M-D-YYYY'}} ({{patient.PatientAge}} {{patient.Gender}})</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate patient.BirthDate 'M-D-YYYY'}} ({{patient.PatientAge}} {{patient.Gender}})</div>
             </div>
-            <div class="row">
+            <div class="row" style="margin-top:20px;">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">MRN</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7">{{patient.PatientAcctNbr}}</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{patient.PatientAcctNbr}}&nbsp;</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Surg Start</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Duration</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7">{{this.Header.TotalMinutes}}&nbsp;</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{this.Header.TotalMinutes}}&nbsp;</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Flow Step</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7">Close</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">Close</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Location</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7">REX</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">REX</div>
             </div>
             <div class="row">
                 <div class="col col-12 col-lg-12">
@@ -35,24 +35,33 @@
             </div>
         </div>
     </div>
-    <div id="flow-header-overview" class="col col-2 col-lg-2">
-        <table class="content-app-heading-table" style="background: white; border-width: 1px; border-style: solid;">
-            <tbody>
-            <tr>
-                <td class="" style="font-weight: bold;">Time</td>
-                <td class="content-app-heading-table-content" >{{formatDate surgery.ScheduleDateTime 'HH:mm'}}</td>
-            </tr>
-            <tr>
-                <td class="" style="font-weight: bold;">Room</td>
-                <td class="content-app-heading-table-content" >{{surgery.RoomDescription}}</td>
-            </tr>
-            <tr>
-                <td colspan="4" align="center">
-                    <button class="modal-edit-surgery btn btn-success">Edit</button>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+    <div class="col col-2 col-lg-2">
+
+
+        <div class="content-app-heading-table">
+            <div class="row">
+                <div class="content-app-heading-table-label col col-4 col-lg-4">Time</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{formatDate surgery.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-4 col-lg-4">Room</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{surgery.RoomDescription}}&nbsp;</div>
+            </div>
+            <div class="row">
+                <div class="col col-4 col-lg-4">
+                    &nbsp;
+                </div>
+                <div class="col col-8 col-lg-8 text-center">
+                    <button class="modal-edit-surgery btn btn-success" style="margin-top:10px;">Edit</button>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
    </div>
     <div class="col col-3 col-lg-3">
         <div class="dashboard-header-table-container">
