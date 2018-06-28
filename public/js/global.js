@@ -207,12 +207,11 @@ requirejs(['jquery',
             $('#application-navbar').html(compiledNavigationTemplate(context));
 
             // Display logout prompt
-            var authenticationToken = '<p>' +
+            var authenticationToken =
                 currentUser.Title +
                 ' ' +
                 currentUser.LastName +
-                ' <a href="#" id="sign-out-button">[SignOut]</a>' +
-                '</p>';
+                ' <a href="#" id="sign-out-button">[SignOut]</a>';
 
             $('#current-user-name').append(authenticationToken);
 
