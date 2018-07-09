@@ -100,6 +100,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         /**
+         * Deletes an existing room setup
+         * @param {} roomSetupId 
+         * @param {} successCallback 
+         * @returns {} 
+         */
+        deleteSetup: function(roomSetupId, successCallback) {
+            opflowXhr.delete(
+                '/api/room/roomSetup/' + roomSetupId,
+                {},
+                successCallback
+            );
+        },
+
+        /**
          * Passes an array containing a single room setup to the success callback.
          * @param roomSetupId
          * @param locationId

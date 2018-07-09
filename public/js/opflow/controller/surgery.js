@@ -99,6 +99,12 @@ define([
             assignRoomSetupToSurgery($(this).data('id'));
         });
 
+        // Event handler for Delete Room Setup button
+        $('#select-room-setup-modal').on('click', '.delete-room-setup-btn', function (e) {
+            e.preventDefault();
+            deleteRoomSetup($(this).data('id'));
+        });
+
         // Event handler for Select Room Setup button
         $('#surgery-tab-panels-container').on('click', '#select-room-setup-modal-link', function(e) {
             showSelectRoomSetupModal();
@@ -491,11 +497,22 @@ define([
                 // no action needed...
             });
         }
-    }
+    };
 
     var assignRoomSetupToSurgery = function(roomSetupId) {
         surgery.assignRoomSetup(surgeryId, roomSetupId, function(data) {
             window.location.reload();
+        });
+    };
+
+    var deleteRoomSetup = function (roomSetupId) {
+        var proceed = confirm('Delete this room setup?');
+
+        if (!proceed)
+            return;
+
+        rooms.deleteSetup(roomSetupId, function (data) {
+            $('#select-room-setup-modal').modal('hide');
         });
     };
 

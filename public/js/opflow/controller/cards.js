@@ -234,6 +234,12 @@ define([
             assignRoomSetupToCard($(this).data('id'));
         });
 
+        // Event handler for Delete Room Setup button
+        $('#select-room-setup-modal').on('click', '.delete-room-setup-btn', function (e) {
+            e.preventDefault();
+            deleteRoomSetup($(this).data('id'));
+        });
+
         $('#content-app-heading').on('click', '#update-card-btn', function(e) {
             e.preventDefault();
             setupEditCardDialog();
@@ -445,6 +451,17 @@ define([
     var assignRoomSetupToCard = function (roomSetupId) {
         cards.assignRoomSetup(cardId, roomSetupId, function (data) {
             window.location.reload();
+        });
+    };
+
+    var deleteRoomSetup = function (roomSetupId) {
+        var proceed = confirm('Delete this room setup?');
+
+        if (!proceed)
+            return;
+
+        rooms.deleteSetup(roomSetupId, function (data) {
+            $('#select-room-setup-modal').modal('hide');
         });
     };
 
