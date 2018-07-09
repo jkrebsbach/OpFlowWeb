@@ -109,6 +109,11 @@ define(['jquery',
                 reviewSurgery($(this));
             });
 
+            $activeTable.on('click', '.delete-surgery-button', function (e) {
+                e.preventDefault();
+                deleteSurgery($(this));
+            });
+
             $activeTable.on('click', '.surgery-link', function(e) {
                 openSurgery($(this));
             });
@@ -203,6 +208,23 @@ define(['jquery',
             
             surgery.surgeonReviewComplete(surgeryId, timestamp, function (data) {
                 // No action needed...
+            });
+        };
+
+        var deleteSurgery = function (button) {
+            var proceed = confirm('Delete this surgery from Operative Flow?');
+
+            if (!proceed)
+                return;
+
+            var surgeryId = button.data('surgery-id');
+
+            surgery.delete(surgeryId, function (data) {
+                var activeTab = $('.nav-tabs li.active');
+                if (activeTab.data('tab-name') == 'schedule-tab')
+                    executeScheduleSearch();
+                else
+                    executeCaseSearch();
             });
         };
 

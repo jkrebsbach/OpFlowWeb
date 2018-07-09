@@ -287,14 +287,18 @@ define([
 
                 context.StaffRoles = window.APP_ROLES_NAMES;
 
-                var roomSetup = roomSetupData.RoomSetups[0];
+                var roomSetup = {};
+                if (roomSetupData.RoomSetups != null && roomSetupData.RoomSetups.length > 0) {
+                    roomSetup = roomSetupData.RoomSetups[0];
+
+                    // Inject addtional equipment items, if any.
+                    roomSetup.SetupEquipment = roomSetup.SetupEquipment.concat(additionalEquipmentItems);
+
+                    context.RoomSetup = roomSetup;
+                }
+
                 context.readOnly = readOnly;
                 context.notReadOnly = !readOnly;        // Because Handlebars.
-
-                // Inject addtional equipment items, if any.
-                roomSetup.SetupEquipment = roomSetup.SetupEquipment.concat(additionalEquipmentItems);
-
-                context.RoomSetup = roomSetup;
 
                 $('#setup-target').html(compiledSetup(context));
 

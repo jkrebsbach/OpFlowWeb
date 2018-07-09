@@ -383,7 +383,11 @@ define([
          * @param function successCallback
          */
         delete: function(id, successCallback) {
-
+            opflowXhr.delete(
+                '/api/card?id=' + id,
+                {},
+                successCallback
+            );
         }
     };
 });

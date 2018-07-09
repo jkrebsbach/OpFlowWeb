@@ -67,13 +67,14 @@
                         <div class="col col-1 col-lg-1">
                             <a class="btn btn-default" type="button" href="/card.html?cardId={{this.CardID}}">View Card</a>
                             {{#if ../userSelect}}
-                                <button class="btn btn-success select-card-button" type="button" data-card-id="{{this.CardID}}">Use This Card</button>
+                            <button class="btn btn-success select-card-button" type="button" data-card-id="{{this.CardID}}">Use This Card</button>
                             {{/if}}
                         </div>
                     </div>
                     <div class="row">
                         <div class="col col-12 col-lg-12">
                             Card Cost: ${{this.Cost}} Difference: <span class="text-danger">${{this.CurrentCostDelta}}</span>
+                            <a href="#" class="delete-card-button" data-card-id="{{this.CardID}}"><em class="fa fa-trash-o"></em></a>
                         </div>
                     </div>
                 </td>

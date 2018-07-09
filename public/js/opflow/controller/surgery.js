@@ -120,9 +120,8 @@ define([
 
         // Event handler for Select Card button
         $('#select-card-modal').on('click', '.select-card-button', function(e) {
-             assignCardToSurgery($(this).data('card-id'));
+            assignCardToSurgery($(this).data('card-id'));
         });
-
         // Event handler for Confirm surgery review button
         $('#content-app-heading').on('click', '.switch-surgery-review', function (e) {
             setSurgeonReview($(this));
@@ -131,6 +130,12 @@ define([
         // Event handler for Select Flow button
         $('#select-flow-modal').on('click', '.select-flow-button', function(e) {
             assignFlowToSurgery($(this).data('flow-id'));
+        });
+
+        // Event handler for Delete Flow button
+        $('#select-flow-modal').on('click', '.delete-flow-button', function (e) {
+            e.preventDefault();
+            deleteFlow($(this).data('flow-id'));
         });
 
         // Event handler for Select Room button
@@ -501,6 +506,21 @@ define([
     var assignFlowToSurgery = function(flowId) {
         surgery.assignFlow(surgeryId, flowId, function(data) {
             window.location.reload();
+        });
+    };
+
+    /**
+     * Deletes a flow.
+     * @param flowId
+     */
+    var deleteFlow = function (flowId) {
+        var proceed = confirm('Delete this flow?');
+
+        if (!proceed)
+            return;
+
+        flows.delete(flowId, function (data) {
+            $('#select-flow-modal').modal('hide');
         });
     };
 

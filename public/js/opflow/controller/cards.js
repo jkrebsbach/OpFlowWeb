@@ -223,6 +223,12 @@ define([
             assignFlowToCard($(this).data('flow-id'));
         });
 
+        // Event handler for Select Flow button
+        $('#select-flow-modal').on('click', '.delete-flow-button', function (e) {
+            e.preventDefault();
+            deleteFlow($(this).data('flow-id'));
+        });
+
         // Event handler for Select Room Setup button
         $('#select-room-setup-modal').on('click', '.select-room-setup-btn', function (e) {
             assignRoomSetupToCard($(this).data('id'));
@@ -414,6 +420,21 @@ define([
     var assignFlowToCard = function(flowId) {
         cards.assignFlow(cardId, flowId, function(data) {
             window.location.reload();
+        });
+    };
+
+    /**
+     * Deletes a flow.
+     * @param flowId
+     */
+    var deleteFlow = function (flowId) {
+        var proceed = confirm('Delete this flow?');
+
+        if (!proceed)
+            return;
+
+        flows.delete(flowId, function (data) {
+            $('#select-flow-modal').modal('hide');
         });
     };
 

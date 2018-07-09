@@ -363,7 +363,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         delete: function(id, successCallback) {
-
+            opflowXhr.delete(
+                '/api/Flow?id=' + id,
+                {},
+                successCallback
+            );
         }
 
     };

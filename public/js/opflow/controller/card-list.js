@@ -44,6 +44,12 @@ define([
             searchCards($(this));
         });
 
+        // Event handler for Select Card button
+        $('#cards-list-target').on('click', '.delete-card-button', function (e) {
+            e.preventDefault();
+            deleteCard($(this).data('card-id'));
+        });
+
         // Event handler for Search Cards button
         $('#content-app-heading').on('click', '#search-cards', function(e) {
             e.preventDefault();
@@ -68,20 +74,31 @@ define([
 
             searchCards();
         });
-    }
+    };
 
     var searchCards = function() {
         cards.search(
             $('#card-search-user-id').val(),
             $('#card-search-bundle-id').val(),
-            function (data) {
+            function(data) {
 
                 // Reload the list of cards.
                 var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: false };
                 var compiledListTemplate = hbr.compile(listTemplate);
                 $('#cards-list-target').html(compiledListTemplate(context));
             });
-    }
+    };
+
+    var deleteCard = function (cardId) {
+        var proceed = confirm('Delete this card?  This may affect any related surgeries or flows.');
+
+        if (!proceed)
+            return;
+
+        cards.delete(cardId, function(data) {
+            searchCards();
+        });
+    };
 
     // Initialize the page.
     init();
