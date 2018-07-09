@@ -4,6 +4,7 @@
         <th>Surgeon(s)</th>
         <th></th>
         <th>Surgery Reviewed</th>
+        <th>Card Revision Date</th>
         <th class="surgeon-add-sign"><em class="icon-plus"></em></th>
     </tr>
     </thead>
@@ -30,6 +31,9 @@
             {{else}}
                 {{formatDate SurgeryReview 'M/D HH:mm'}}
             {{/if}}
+        </td>
+        <td>
+            <!-- Card Revision Date -->
         </td>
         <td class="surgeon-remove-sign remove-sign" data-user-id="{{this.UserID}}"><em class="icon-close"></em></td>
     </tr>

@@ -88,7 +88,7 @@
 
 
 
-    <nav class="navbar navbar-fixed-top">
+    <nav class="navbar navbar-fixed-top" style="border-bottom:none;">
         <div class="app-navbar row">
             <div class="col col-2 col-lg-2">
                 <div class="pull-left">
@@ -102,31 +102,19 @@
             <div class="col col-3 col-lg-3 navbar-supplement">
                 <!-- to hold position -->
             </div>
-            <div class="col col-4 col-lg-4 page-title">
+            <div class="col col-2 col-lg-2 page-title">
                 <h1>Home</h1>
             </div>
-            <div class="col col-2 col-lg-2 navbar-supplement">
-                <div class="pull-right">
-                    <table>
-                        <tbody>
-                            <tr>
-                                <td><strong><span id="current-user-name"></span></strong></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+            <div class="col col-4 col-lg-4 navbar-supplement text-right">
+                <strong><span id="current-user-name"></span></strong>
             </div>
             <div id="application-navbar" class="col col-1 col-lg-1">
-
             </div>
 
         </div>
         
     </nav>
-    <div style="padding-top: 25px; padding-left: 15px">
-        <a href="https://itunes.apple.com/" title="App Store"><img src="img/Apple.png" height="35" width="112"></a>
-        <a href="https://play.google.com/" title="Google Play"><img src="img/Android.png" height="35" width="112"></a>
-    </div>
+
 
 </header>
 
@@ -149,50 +137,55 @@
         <!--  -----------------------------------------------------------------------------------------------------------    -->
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
+
+        <section>
+            <ul id='services'>
+                <li>
+                    <a href="/cases.html">
+                        <div class="icon-magnifier"></div>
+                        <span style="color:white">Cases</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/new-surgery.html">
+                        <div class="icon-handbag"></div>
+                        <span style="color:white">New Surgery</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/communicator.html">
+                        <div class="icon-organization"></div>
+                        <span style="color:white">Communicator</span>
+                    </a>
+                </li>
+            </ul>
+            <ul id='services'>
+                <li>
+                    <a href="/analytics.html">
+                        <div class="icon-graph"></div>
+                        <span style="color:white">Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/library.html">
+                        <div class="icon-refresh"></div>
+                        <span style="color:white">Training</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/cards.html">
+                        <div class="icon-envelope"></div>
+                        <span style="color: white">Cards</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+
+
+
     </div>
-    <section>
-        <ul id='services'>
-          <h1 style="color:white;text-transform:none;font-family:sans-serif;">OpFlow</h1>
-          <li>
-              <a href="/cases.html">
-                  <div class="icon-magnifier"></div>
-                  <span style="color:white">Cases</span>
-              </a>
-          </li>
-          <li>
-            <a href="/new-surgery.html">
-                <div class="icon-handbag"></div>
-                <span style="color:white">New Surgery</span>
-            </a>
-          </li>
-            <li>
-                <a href="/communicator.html">
-                    <div class="icon-organization"></div>
-                    <span style="color:white">Communicator</span>
-                </a>
-            </li>
-        </ul>
-        <ul id='services'>
-            <li>
-                <a href="/analytics.html">
-                    <div class="icon-graph"></div>
-                    <span style="color:white">Analytics</span>
-                </a>
-            </li>
-            <li>
-                <a href="/library.html">
-                    <div class="icon-refresh"></div>
-                    <span style="color:white">Training</span>
-                </a>
-            </li>
-            <li>
-                <a href="/cards.html">
-                    <div class="icon-envelope"></div>
-                    <span style="color: white">Cards</span>
-                </a>
-            </li>
-        </ul>
-      </section>
+
     
 </div>
 
@@ -200,6 +193,11 @@
 </section>
 <!-- Page footer-->
 <footer>
+
+    <div class="pull-right">
+        <a href="https://itunes.apple.com/" title="App Store"><img src="img/Apple.png" height="35" width="112"></a>
+        <a href="https://play.google.com/" title="Google Play"><img src="img/Android.png" height="35" width="112"></a>
+    </div>
 
 
     <span>&copy; 2018 Operative Flow Technologies</span>

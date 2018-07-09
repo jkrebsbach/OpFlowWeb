@@ -98,22 +98,13 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="col col-4 col-lg-4 page-title">
+                    <div class="col col-2 col-lg-2 page-title">
                         <h1>Cases</h1>
                     </div>
-                    <div class="col col-2 col-lg-2 navbar-supplement">
-                        <div class="pull-right">
-                            <table>
-                                <tbody>
-                                    <tr>
-                                        <td><strong><span id="current-user-name"></span></strong></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+                    <div class="col col-4 col-lg-4 navbar-supplement text-right">
+                        <strong><span id="current-user-name"></span></strong>
                     </div>
                     <div id="application-navbar" class="col col-1 col-lg-1">
-                
                     </div>
                 </div>
             </nav>
@@ -144,9 +135,16 @@
                             <div class="panel-body">
                                 <div class="table-responsive" style="background-color: lightgrey;">
 
-                                    <button class="btn btn-primary update-assignment-button pull-right">Update Team Assignments</button>
                                     <table class="table table-striped">
+
                                         <thead>
+                                        <tr>
+                                            <td colspan="12"></td>
+                                            <td>
+                                                <button class="btn btn-primary update-assignment-button">Update Team Assignments</button>
+                                            </td>
+                                            <td colspan="2"></td>
+                                        </tr>
                                             <tr>
                                                 <td class="sort-alpha">Patient Name</td>
                                                 <td>Scheduled</td>
@@ -158,21 +156,14 @@
                                                 <td>Gender</td>
                                                 <td>Status</td>
                                                 <td>Flow Step</td>
-                                                <thdCPT</td>
+                                                <td>CPT</td>
                                                 <td>Procedure</td>
-                                                <td colspan="2">
-
-                                                    <div class="pull-left">
-                                                        Team
-                                                    </div>
-                                                    <div class="pull-left">
-                                                        <label class="switch switch-sm">
-                                                            <input class="surgery-select-all" type="checkbox">
-                                                            <span></span>
-                                                        </label>
-                                                    </div>
-                                                </td>
+                                                <td>Team</td>
                                                 <td>
+                                                    <label class="switch switch-sm">
+                                                        <input class="surgery-select-all" type="checkbox">
+                                                        <span></span>
+                                                    </label>
                                                 </td>
                                                 <td>
                                                 </td>
