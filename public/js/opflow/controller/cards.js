@@ -134,8 +134,7 @@ define([
 
         } else {
 
-            $('.new-card-field').hide();
-
+            
             // Fetch available card items from the API
             item.find('equipment', null, null, function(data) { availableItems.equipment = data; });
             item.find('instrument', null, null, function(data) { availableItems.instruments = data; });
@@ -243,6 +242,22 @@ define([
         $('#content-app-heading').on('click', '#update-card-btn', function(e) {
             e.preventDefault();
             setupEditCardDialog();
+
+            $('.new-card-field').hide();
+            $('.initialize-card-field').hide();
+            $('.edit-card-field').show();
+
+            $('#update-card-modal').modal('show');
+        });
+
+        $('#content-app-heading').on('click', '#initialize-card-btn', function (e) {
+            e.preventDefault();
+            setupEditCardDialog();
+
+            $('.new-card-field').hide();
+            $('.edit-card-field').hide();
+            $('.initialize-card-field').show();
+
             $('#update-card-modal').modal('show');
         });
 
@@ -251,7 +266,7 @@ define([
         });
 
         $('#importSurgeon').on('change', function (e) {
-            updateImportProcedures($(this));
+            updateImportProcedures();
         });
 
         // Event handler for Add Item buttons
@@ -332,8 +347,13 @@ define([
             });
     };
 
-    var updateImportProcedures = function(importSurgeonSelect) {
-        var importSurgeon = $(importSurgeonSelect).val();
+    var updateImportProcedures = function() {
+        var importSurgeon = $('#importSurgeon').val();
+
+        if (importSurgeon == '') {
+            populateUpdateModalImportProceduresDropdown([]);
+            return;
+        }
 
         // Get a list of bundles outside of the context of a particular card.
         cards.getImportProcedures(importSurgeon,
@@ -540,6 +560,8 @@ define([
         {
             $('#card-name').val(loadedCard.CardDescription);
             $('#specialty').val(loadedCard.SpecialtyID);
+            $('#importSurgeon').val('');
+            $('#importProcedure').val('');
             if (loadedCard.SpecialtyDefaultFlag) {
                 $('#default').prop('checked', true);
             } else {
@@ -547,6 +569,7 @@ define([
             }
 
             updateNewCardBundles();
+            updateImportProcedures();
         }
     }
 
