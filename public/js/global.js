@@ -96,7 +96,7 @@ requirejs(['jquery',
         hbr.registerHelper('ifNotDefaultRole', function (roleDescription, options) {
             var whichDefaultRole = $.inArray(roleDescription, [
                 'Circulator',
-                'Scrub Tech',
+                'Surgical Tech',
                 'CRNA',
                 'Representative'
             ]);

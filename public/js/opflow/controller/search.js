@@ -115,7 +115,7 @@ define(['jquery',
 
         $('#searchButton').click(function() {
             $('#assignmentTable tbody').empty();
-            $('#assignmentTable tbody').append('<tr><td><select class="form-control" style="width:100%" id="role0"><option value="1">Surgeon</option><option value="2">Circulator</option><option value="3">Scrub Tech</option><option value="4">CRNA</option><option value="5">PA</option><option value="7">Front Desk</option><option value="8">Scheduler</option><option value="9">Administration</option><option value="10">Representative</option><option value="11">Anesthesiologist</option></select></td><td><select class="form-control select2Theme" style="width:100%" id="name0"></select></td><td><label class="switch switch-sm"><input name="update0" id="update0" type="checkbox"><span></span></label></td><td><label class="switch switch-sm"><input name="delete0" id="delete0" type="checkbox"><span></span></label></td><td></td></tr>');
+            $('#assignmentTable tbody').append('<tr><td><select class="form-control" style="width:100%" id="role0"><option value="1">Surgeon</option><option value="2">Circulator</option><option value="3">Surgical Tech</option><option value="4">CRNA</option><option value="5">PA</option><option value="7">Front Desk</option><option value="8">Scheduler</option><option value="9">Administration</option><option value="10">Representative</option><option value="11">Anesthesiologist</option></select></td><td><select class="form-control select2Theme" style="width:100%" id="name0"></select></td><td><label class="switch switch-sm"><input name="update0" id="update0" type="checkbox"><span></span></label></td><td><label class="switch switch-sm"><input name="delete0" id="delete0" type="checkbox"><span></span></label></td><td></td></tr>');
             assignmentRowCount = 0;
             if(searchOption == "searchUsingCaseNumber"){
                 var caseNumber = $('#caseNumber').val();
@@ -213,7 +213,7 @@ define(['jquery',
 
         $('#addNewRow').on('click', function() {
             assignmentRowCount++;
-            $('#assignmentTable').append('<tr><td><select class="form-control" style="width:100%" id="role'+ (assignmentRowCount) +'"><option value="1">Surgeon</option><option value="2">Circulator</option><option value="3">Scrub Tech</option><option value="4">CRNA</option><option value="5">PA</option><option value="7">Front Desk</option><option value="8">Scheduler</option><option value="9">Administration</option><option value="10">Representative</option><option value="11">Anesthesiologist</option></select></td><td><select class="form-control select2Theme" style="width:100%" id="name' + (assignmentRowCount) +'"></select></td><td><label class="switch switch-sm"><input name="update' + (assignmentRowCount) +'" id="update' + (assignmentRowCount) +'" type="checkbox"><span></span></label></td><td><label class="switch switch-sm"><input name="delete' + (assignmentRowCount) +'" id="delete' + (assignmentRowCount) +'" type="checkbox"><span></span></label></td><td></td></tr>');
+            $('#assignmentTable').append('<tr><td><select class="form-control" style="width:100%" id="role'+ (assignmentRowCount) +'"><option value="1">Surgeon</option><option value="2">Circulator</option><option value="3">Surgical Tech</option><option value="4">CRNA</option><option value="5">PA</option><option value="7">Front Desk</option><option value="8">Scheduler</option><option value="9">Administration</option><option value="10">Representative</option><option value="11">Anesthesiologist</option></select></td><td><select class="form-control select2Theme" style="width:100%" id="name' + (assignmentRowCount) +'"></select></td><td><label class="switch switch-sm"><input name="update' + (assignmentRowCount) +'" id="update' + (assignmentRowCount) +'" type="checkbox"><span></span></label></td><td><label class="switch switch-sm"><input name="delete' + (assignmentRowCount) +'" id="delete' + (assignmentRowCount) +'" type="checkbox"><span></span></label></td><td></td></tr>');
         });
 
         
@@ -330,7 +330,7 @@ define(['jquery',
                             roleName = "Circulator";
                         }
                         else if(userData.RoleID == "3"){
-                            roleName = "Scrub Tech";
+                            roleName = "Surgical Tech";
                         }
                         else if(userData.RoleID == "4"){
                             roleName = "CRNA";

@@ -979,7 +979,7 @@
     window.APP_ROLES_NAMES = [
         { RoleID:1, RoleName: "Surgeon" },
         { RoleID:2, RoleName: "Circulator" },
-        { RoleID: 3, RoleName: "Scrub Tech" },
+        { RoleID: 3, RoleName: "Surgical Tech" },
         { RoleID: 4, RoleName: "CRNA" },
         { RoleID: 5, RoleName: "PA" },
         { RoleID: 7, RoleName: "Front Desk" },
@@ -996,7 +996,7 @@
     window.APP_ROLE_COLORS = {
         1: 'green', // Surgeon
         2: 'blue', // Circulator
-        3: 'yellow', // Scrub tech
+        3: 'yellow', // Surgical Tech
         4: 'black', // CRNA
         5: 'black', // PA
         7: 'purple', // Front desk
@@ -1899,7 +1899,7 @@
         switch (roleId) {
             case 1: roleName = 'Surgeon'; break;
             case 2: roleName = 'Circulator'; break;
-            case 3: roleName = 'Scrub Tech'; break;
+            case 3: roleName = 'Surgical Tech'; break;
             case 4: roleName = 'CRNA'; break;
             case 5: roleName = 'PA'; break;
             case 7: roleName = 'Front Desk'; break;
