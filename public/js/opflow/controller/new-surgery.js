@@ -18,16 +18,15 @@ define(['jquery',
          * @return void
          */
         var init = function () {
-            //these are stored values for REX
-            var providerId = 1;
-            var locationId = 1;
+
             var specialtyId;
             var bundleId;
-            //Disable surgeonName until Speciality has been chosen
+
+            // Disable surgeonName until Speciality has been chosen
             $('#surgeonName').attr('disabled', 'disabled');
             $('#Bundle').attr('disabled', 'disabled');
 
-            //Disable Default Card/Flow/Room until bundle is called
+            // Disable Default Card/Flow/Room until bundle is called
             $('#defaultCard').attr('disabled', 'disabled');
             $('#defaultFlow').attr('disabled', 'disabled');
             $('#defaultRoom').attr('disabled', 'disabled');
@@ -36,7 +35,7 @@ define(['jquery',
                 format: 'MM/DD/YYYY'
             });
 
-            //Load list of specialtys on initialization
+            // Load list of specialties on initialization
             initAPIcall();
             getRoomList();
 
@@ -67,18 +66,13 @@ define(['jquery',
             //Enable surgeonName once Speciality has loaded and call the API
             $('#Bundle').change(function () {
 
-                ////Enable Default Card/Flow/Room
-                //$('#defaultCard').removeAttr('disabled');
-                //$('#defaultFlow').removeAttr('disabled');
-                //$('#defaultRoom').removeAttr('disabled');
-
                 bundleId = $('#Bundle').val();
                 var userId = $('#surgeonName').val();
                 CardFlowRoomAPIcall(bundleId, userId);
 
             });
 
-            //If you leave the CPT Code(s) section OR press enter inside of it, call API
+            // If you leave the CPT Code(s) section OR press enter inside of it, call API
             $('#CPTCodes').focusout(function () {
                 APIcall('loadDefaultCardFlowRoomFromCPT', specialtyId);
             });
@@ -89,7 +83,7 @@ define(['jquery',
                 }
             });
 
-            //Three Buttons on the bottom of the New Surgery Page
+            // Three Buttons on the bottom of the New Surgery Page
             $('#savedone-button').click(function () {
                 saveDoneButtonClicked();
             });
@@ -101,7 +95,7 @@ define(['jquery',
                 window.history.back();
             });
 
-        }
+        };
 
         function initAPIcall(providerId, locationId) {
             specialty.get(
@@ -180,6 +174,7 @@ define(['jquery',
                     text: item.SpecialtyDescription
                 }));
             });
+            $('#Specialty').val(OpFlow.AuthorizedUser.SpecialtyID);
         }
 
         function PopulateOtherFields(data, option) {
@@ -193,6 +188,7 @@ define(['jquery',
                             text: item.LastName
                         }));
                     });
+                    $('#surgeonName').val(OpFlow.AuthorizedUser.UserID);
                     break;
                 case 'loadBundle':
                     $('#Bundle').empty();
