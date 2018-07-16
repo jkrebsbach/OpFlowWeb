@@ -75,6 +75,7 @@ define([
     var roomTabLoaded = false;
 
     var cardId = null;
+    var bundleCards = null;
 
     /**
      * Initialize the page.
@@ -161,21 +162,9 @@ define([
             sendCommunication($(this).data('chat-section'));
         });
 
-        // Event handler for Search Cards button
-        $('#search-card-modal').on('click', '#search-cards', function(e) {
-            e.preventDefault();
-            cards.search($('#card-search-user-id').val(), function(data) {
-
-                // Reload the list of cards.
-                var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: true };
-                var compiledListTemplate = hbr.compile(listTemplate);
-                console.log(context);
-                $('#cards-list-target').html(compiledListTemplate(context));
-
-                if (data.length == 0) {
-                    alert('No results for the provided criteria.');
-                }
-            });
+        // Event handler for card user select filter change
+        $('#select-card-modal').on('change', '#card-search-user-id', function(e) {
+            filterUserCards();
         });
 
         // Populate the page with data
@@ -196,19 +185,31 @@ define([
      */
     var showSelectCardModal = function() {
         $('#select-card-modal').modal('show');
-        cards.findBySurgery(surgeryId, function(data) {
+        
+        cards.findBySurgery(surgeryId, function (data) {
+            bundleCards = data;
             var compiledHeaderTemplate = hbr.compile(cardHeaderTemplate);
 
             cards.fetchCardListHeaderDropdownsData(function(data) {
                 var context = { users: data };
                 console.log(context);
                 $('#card-list-app-header-target').html(compiledHeaderTemplate(context));
-            });
 
-            var context = { cards: data, userSelect: true, newCardButton: false };
-            var compiledListTemplate = hbr.compile(cardListTemplate);
-            $('#card-list-target').html(compiledListTemplate(context));
+                // Attempt to select current user as default card owner selection
+                $('#card-search-user-id').val(OpFlow.AuthorizedUser.UserID);
+
+                filterUserCards();
+            });
         });
+    };
+
+    var filterUserCards = function() {
+        var userId = parseInt($('#card-search-user-id').val());
+        var userCards = _.filter(bundleCards, { OwnerUserID: userId });
+
+        var context = { cards: userCards, userSelect: true, newCardButton: false };
+        var compiledListTemplate = hbr.compile(cardListTemplate);
+        $('#card-list-target').html(compiledListTemplate(context));
     };
 
     /**

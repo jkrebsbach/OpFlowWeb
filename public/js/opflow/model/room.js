@@ -42,19 +42,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
-         * Calls for a list of room groups.
-         * @param function successCallback
-         */
-        getGroups: function (successCallback) {
-            opflowXhr.get(
-                '/api/room/groups',
-                {
-                },
-                successCallback
-            );
-        },
-
-        /**
          * Calls for a list of room types.
          * @param function successCallback
          */
@@ -79,19 +66,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        createRoom: function (Description, RoomTypeID, RoomGroupID, successCallback) {
+        createRoom: function (description, roomTypeID, roomGroupID, successCallback) {
             opflowXhr.post(
                 '/api/room?',
                 {
-                    Description: Description,
-                    RoomTypeID: RoomTypeID,
-                    RoomGroupID: RoomGroupID
+                    Description: description,
+                    RoomTypeID: roomTypeID,
+                    RoomGroupID: roomGroupID
                 },
                 successCallback
             );
         },
 
-        editRoom: function (roomId, Description, RoomTypeID, RoomGroupID, successCallback) {
+        editRoom: function (roomId, description, roomTypeID, roomGroupID, successCallback) {
             opflowXhr.put(
                 '/api/room?' +
                 $.param(
@@ -100,9 +87,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     }
                 ),
                 {
-                    Description: Description,
-                    RoomTypeID: RoomTypeID,
-                    RoomGroupID: RoomGroupID
+                    Description: description,
+                    RoomTypeID: roomTypeID,
+                    RoomGroupID: roomGroupID
                 },
                 successCallback
             );
