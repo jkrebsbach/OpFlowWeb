@@ -6,12 +6,13 @@ define(['jquery',
     'moment',
     'lodash',
     'datepicker',
+    'select2',
     'opflow/model/specialty',
     'opflow/model/procedures', 
     'opflow/model/bundles', 
     'text!opflow/view/bundleadmin/app-content-header.html',
     'text!opflow/view/bundleadmin/list.html'],
-    function ($, hbr, moment, lodash, datepicker, specialty, procedures, bundle, template, listTemplate) {
+    function ($, hbr, moment, lodash, datepicker, select2, specialty, procedures, bundle, template, listTemplate) {
 
         var specialties = null;
         var bundleList = null;
@@ -207,7 +208,7 @@ define(['jquery',
         };
 
         var addProcedureBundle = function(procedure) {
-            var html = '<tr><td><select class="procedure-id"></select></td>' +
+            var html = '<tr><td><select class="procedure-id select2"></select></td>' +
                 '<td class="procedure-remove-sign remove-sign" ><em class="icon-close"></em></td></tr>';
             var procedureRow = $($.parseHTML(html));
 
@@ -215,13 +216,15 @@ define(['jquery',
 
             $.each(procedureList, function () {
                 if (this.SpecialtyID == specialtyId) {
-                    html = '<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>';
+                    html = '<option value="' + this.ProcedureID + '">' + this.CPTCode + ' - ' + this.ProcedureDescription + '</option>';
                     procedureRow.find('.procedure-id').append(html);
                 }
             });
 
             procedureRow.find('.procedure-id').val(procedure.ProcedureID);
             $('#bundle-procedure-list').append(procedureRow);
+
+            $('.select2').select2({ width: '450px' });
         };
 
         var saveNewBundle = function () {

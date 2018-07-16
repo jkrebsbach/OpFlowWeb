@@ -10,7 +10,7 @@
             </div>
             <div class="modal-body">
                 <div style="float: right">
-                    <button type="button" class="btn btn-success add-procedure-button" data-dismiss="modal">Create</button>
+                    <button type="button" class="btn btn-success add-procedure-button" data-dismiss="modal">Add</button>
                 </div>
                 <div class="edit-surgery-properties">
                     <div class="row">
@@ -21,7 +21,7 @@
                             <select class="form-control" id="new-procedure-cpt">
                                 <option value="">Please select...</option>
                                 {{#each this}}
-                                <option value="{{this.CPTCode}}">{{this.CPTCode}} - {{this.ProcedureDescription}}</option>
+                                <option value="{{this.ProcedureID}}">{{this.CPTCode}} - {{this.ProcedureDescription}}</option>
                                 {{/each}}
                             </select>
                         </div>

@@ -352,10 +352,10 @@ define([
          * @param successCallback
          * @param errorCallback
          */
-        addProcedure: function(cardId, cptCode, successCallback, errorCallback) {
+        addProcedure: function(cardId, procedureId, successCallback, errorCallback) {
             opflowXhr.withErrorHandler(
                 'put',
-                '/api/card/cardProcedure?cardId=' + cardId + '&cptCode=' + cptCode,
+                '/api/card/cardProcedure?cardId=' + cardId + '&procedureId=' + procedureId,
                 {},
                 successCallback,
                 errorCallback

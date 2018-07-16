@@ -6,13 +6,14 @@ define([
     'jqueryValidate',
     'handlebars',
     'select2',
-    'opflow/model/cards',
     'opflow/model/bundles',
+    'opflow/model/cards',
     'opflow/model/flows',
     'opflow/model/item',
-    'opflow/model/users',
+    'opflow/model/procedures',
     'opflow/model/rooms',
     'opflow/model/specialty',
+    'opflow/model/users',
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/tabs.html',
     'text!opflow/view/flow-list/app-content-header.html',
@@ -21,19 +22,21 @@ define([
     'text!opflow/view/room-setup-list/list.html',
     'opflow/controller/room-setup-partial',
     'opflow/controller/debrief',
+    'text!opflow/view/partials/surgery-procedure-modals.html',
     'text!opflow/view/partials/edit-notification-modal.html'
 ], function(
     $,
     validate,
     hbr,
     select2,
-    cards,
     bundles,
+    cards,
     flows,
     item,
-    users,
+    procedures,
     rooms,
     specialties,
+    users,
     headerTemplate,
     tabsTemplate,
     flowHeaderTemplate,
@@ -42,6 +45,7 @@ define([
     roomSetupsListTemplate,
     roomSetupPartial,
     debriefController,
+    surgeryProcedureModalsTemplate,
     editNotificationModal
     ) {
 
@@ -168,11 +172,7 @@ define([
             });
 
             cards.getDetails(cardId, function(cardData) {
-
-
                 loadedCard = cardData;
-
-
                 flowId = cardData.TemplateFlowID;
                     
                 compiledHeaderTemplateContext = {
@@ -183,11 +183,18 @@ define([
                     opflow: OpFlow
                 };
 
-
                 // Insert the compiled app-header-template into the DOM.
                 $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
 
                 roomSetupPartial.showRoomSetup(cardData.TemplateRoomSetupID, true, function () { });
+
+                // Load procedures dropdown
+                procedures.find(function (procedureData) {
+                    var procedureEditModalTemplate = hbr.compile(surgeryProcedureModalsTemplate);
+                    $('#card-procedure-edit-modal-container').html(procedureEditModalTemplate(procedureData));
+
+                    $('#new-procedure-cpt').select2({ width: '500px' });
+                });
             });
         }
 
@@ -222,7 +229,7 @@ define([
             assignFlowToCard($(this).data('flow-id'));
         });
 
-        // Event handler for Select Flow button
+        // Event handler for delete Flow button
         $('#select-flow-modal').on('click', '.delete-flow-button', function (e) {
             e.preventDefault();
             deleteFlow($(this).data('flow-id'));
@@ -304,6 +311,8 @@ define([
         // Event handler for Add Procedure button
         $('#content-app-heading').on('click', '#add-procedure-btn', function(e) {
             e.preventDefault();
+
+            $('#new-procedure-cpt').val('');
             $('#add-procedure-modal').modal('show');
         });
 
@@ -313,10 +322,11 @@ define([
             confirmDeleteProcedure($(this));
         });
 
-        $('#save-procedure-btn').on('click', function(e) {
+        $('#card-procedure-edit-modal-container').on('click', '.add-procedure-button', function (e) {
+            e.preventDefault();
             cards.addProcedure(
                 cardId,
-                $('#new-procedure').val(),
+                $('#new-procedure-cpt').val(),
                 function(data) {
                     window.location.reload();
                 },

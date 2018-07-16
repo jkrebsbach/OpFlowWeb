@@ -66,14 +66,9 @@ define([
          * Update room / start time properties for a surgery
          */
         var addSurgeryProcedure = function () {
-            var cptCode = $('#new-procedure-cpt').val();
+            var procedureId = $('#new-procedure-cpt').val();
 
-            if (cptCode == '' || cptCode.length < 5) {
-                alert('Please provide a valid CPT code');
-                return;
-            }
-
-            surgery.addSurgeryProcedure(surgery.SurgeryID, cptCode, function (data) {
+            surgery.addSurgeryProcedure(surgery.SurgeryID, procedureId, function (data) {
                 window.location.reload();
             });
         };

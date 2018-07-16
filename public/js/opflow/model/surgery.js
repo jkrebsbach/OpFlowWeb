@@ -405,12 +405,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param cptCode
          * @param successCallback
          */
-        addSurgeryProcedure: function (surgeryId, cptCode, successCallback) {
+        addSurgeryProcedure: function (surgeryId, procedureId, successCallback) {
             opflowXhr.post(
                 '/api/surgery/surgeryProcedure?' + $.param(
                     {
                         surgeryId: surgeryId,
-                        cptCode: cptCode
+                        procedureId: procedureId
                     }),
                 {
                     
