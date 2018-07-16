@@ -31,7 +31,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             Title: null,
             SharpCount: null,
             NeedleCount: null,
-            LapCount: null
+            LapCount: null,
+            SpecimenCount: null
         };
     }
 
@@ -68,6 +69,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.SharpCount = source.SharpCount;
             this.NeedleCount = source.NeedleCount;
             this.LapCount = source.LapCount;
+            this.SpecimenCount = source.SpecimenCount;
         },
 
         /**

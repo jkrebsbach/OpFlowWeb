@@ -141,7 +141,7 @@ define([
         });
 
         // Event handler for Toggle Delay button
-        $('.dashboard-footer').on('click', '#delay-toggle-button', function (e) {
+        $('#content-app-heading').on('click', '#delay-toggle-button', function (e) {
             toggleDelay();
         });
 
@@ -669,11 +669,12 @@ define([
 
         $(input).val(newVal < 0 ? 0 : newVal);
 
-        var sharpCount = $('#sharps-count-input').val();
-        var needleCount = $('#needle-count-input').val();
-        var lapCount = $('#lap-count-input').val();
+        surgery.SharpCount = $('#sharps-count-input').val();
+        surgery.NeedleCount = $('#needle-count-input').val();
+        surgery.LapCount = $('#lap-count-input').val();
+        surgery.SpecimenCount = $('#specimen-count-input').val();
 
-        dashboard.updateHeaderCounts(surgeryId, sharpCount, needleCount, lapCount, null);
+        dashboard.updateHeaderCounts(surgeryId, surgery.SharpCount, surgery.NeedleCount, surgery.LapCount, surgery.SpecimenCount, null);
     };
 
     /*
