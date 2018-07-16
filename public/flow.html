@@ -246,12 +246,13 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     </div>
                     <div class="form-group flow-steps-container">
                         <label class="col col-2 col-lg-2 control-label">Flow Steps</label>
-                        <div class="col col-10 col-lg-10">
+                        <div class="col col-6 col-lg-6">
                             <table class="table">
                                 <thead>
                                     <tr>
                                         <th>Step Name</th>
                                         <th>Step Duration (Minutes)</th>
+                                        <th></th>
                                     </tr>
                                 </thead>
                                 <tbody id="flow-steps-list">
@@ -262,11 +263,14 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                         <td>
                                             <input type="text" class="flow-step-duration">
                                         </td>
+                                        <td class="remove-sign step-remove-sign">
+                                            <em class="icon-close"></em>
+                                        </td>
                                     </tr>
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <td colspan="2">
+                                        <td colspan="3">
                                             <button class="btn btn-default" id="add-step-btn">Add Step</button>
                                         </td>
                                     </tr>

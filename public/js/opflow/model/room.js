@@ -91,25 +91,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        /**
-         * Deletes the provided room object. 
-         * @param roomId
-         * @param function successCallback
-         */
-        deleteNotification: function (roomId, successCallback) {
-            opflowXhr.delete(
-                '/api/room?' +
-                $.param(
-                    {
-                        roomId: roomId
-                    }
-                ),
-                {
-                },
-                successCallback
-            );
-        },
-
         editRoom: function (roomId, Description, RoomTypeID, RoomGroupID, successCallback) {
             opflowXhr.put(
                 '/api/room?' +
@@ -122,6 +103,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     Description: Description,
                     RoomTypeID: RoomTypeID,
                     RoomGroupID: RoomGroupID
+                },
+                successCallback
+            );
+        },
+
+        deleteRoom: function (roomId, successCallback) {
+            opflowXhr.delete(
+                '/api/room?' +
+                $.param(
+                    {
+                        roomId: roomId
+                    }
+                ),
+                {   
                 },
                 successCallback
             );

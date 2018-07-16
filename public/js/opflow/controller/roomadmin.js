@@ -36,7 +36,8 @@ define(['jquery',
                 saveNewRoom();
             });
 
-            $('#search-list-target').on("click", 'i.delete-room-button', function () {
+            $('#search-list-target').on("click", '.delete-room-button', function (e) {
+                e.preventDefault();
                 deleteRoom($(this));
             });
 
@@ -114,7 +115,7 @@ define(['jquery',
                 });
         };
 
-        var deleteUser = function (deleteButton) {
+        var deleteRoom = function (deleteButton) {
             var confirmDelete = confirm('Delete this room?');
 
             if (!confirmDelete)

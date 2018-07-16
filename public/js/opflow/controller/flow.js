@@ -150,7 +150,10 @@ define([
         // Event handler for Add Step button
         $('#add-step-btn').on('click', function(e) {
             e.preventDefault();
-            var html = '<tr><td><select class="flow-step-id"></select></td><td><input type="text" class="flow-step-duration"></td></tr>';
+            var html = '<tr><td><select class="flow-step-id"></select></td>' +
+                '<td><input type="text" class="flow-step-duration"></td>' +
+                '<td class="remove-sign step-remove-sign"><em class="icon-close"></em></td >' +
+                '</tr>';
             var stepRow = $($.parseHTML(html));
 
             $.each(steps, function () {
@@ -159,6 +162,10 @@ define([
             });
 
             $('#flow-steps-list').append(stepRow);
+        });
+
+        $('#update-flow-modal').on('click', '.step-remove-sign', function(e) {
+            $(this).closest('tr').remove();
         });
 
         // Persist changes to the database when save button is clicked

@@ -72,17 +72,6 @@ define(['jquery',
 
             });
 
-            // If you leave the CPT Code(s) section OR press enter inside of it, call API
-            $('#CPTCodes').focusout(function () {
-                APIcall('loadDefaultCardFlowRoomFromCPT', specialtyId);
-            });
-
-            $('#CPTCodes').on("keypress", function (e) {
-                if (e.keyCode == 13) {
-                    APIcall('loadDefaultCardFlowRoomFromCPT', specialtyId);
-                }
-            });
-
             // Three Buttons on the bottom of the New Surgery Page
             $('#savedone-button').click(function () {
                 saveDoneButtonClicked();
@@ -150,16 +139,6 @@ define(['jquery',
                         }
                     );
                     break;
-                case 'loadDefaultCardFlowRoomFromCPT':
-                    //Grab value from CPT code box for API call
-                    var cptCode = $('#CPTCodes').val();
-                    specialty.loadDefaults(
-                        cptCode,
-                        function (data) {
-                            PopulateOtherFields(data, option);
-                        }
-                    );
-                    break;
                 default:
                     url = '';
                     console.log("An error has occured");
@@ -204,12 +183,6 @@ define(['jquery',
                     CardFlowRoomAPIcall(this.bundleId, this.userId);
                     break;
 
-                case 'loadDefaultCardFlowRoomFromCPT':
-                    //Grab the Specialty ID to figure out which Array is needed (Do we need to do this?)
-                    $('#defaultCard').val(data.CardDescription);
-                    $('#defaultFlow').val(data.FlowDescription);
-                    $('#defaultRoom').val(data.RoomDescription);
-                    break;
                 default:
                     break;
             }
@@ -240,7 +213,6 @@ define(['jquery',
                 $('#surgeonName').val(),                    //surgeonUserID (string)
                 $('#roomList').val(),                       //roomID (int)
                 $('#Bundle').val(),                         //BundleID (int)
-                $('#CPTCodes').val(),                       //CptCode (string)
                 $('#dateofsurgery').val() + ' ' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
                 function (data) {       //Success callback
                     var surgeryId = data;
@@ -263,7 +235,6 @@ define(['jquery',
                 $('#surgeonName').val(),                    //surgeonUserID (string)
                 $('#roomList').val(),                       //roomID (int)
                 $('#Bundle').val(),                         //BundleID (int)
-                $('#CPTCodes').val(),                       //CptCode (string)
                 $('#dateofsurgery').val() + ' ' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "03/12/2018 22:14:34.303Z"
                 function () {       //Success callback
                     location.reload(true);
