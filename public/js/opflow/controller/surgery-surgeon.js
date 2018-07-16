@@ -1,5 +1,5 @@
 /**
- * / Common code for Edit Surgery Surgeon
+ * / Common code for Dialog to add surgeons to surgery
  */
 define([
     'jquery',
@@ -21,7 +21,7 @@ define([
        */
         var init = function () {
 
-            // Load surgeons dropdown
+            // Load dropdown with all surgeons
             users.searchUsers(null, 1, function (data) {
                 var context = data;
 
@@ -29,7 +29,7 @@ define([
                 $('#surgery-surgeon-edit-modal-container').html(surgeonEditModalTemplate(context));
             });
 
-            // Event handler for Add Procedure Button
+            // Event handler for Add Surgeon Button
             $('#content-app-heading').on('click', '.surgeon-add-sign', function (e) {
                 showAddSurgeonModal();
             });

@@ -231,10 +231,10 @@ define(['jquery',
                 '',                        //caseNbr (string)
                 $('#patientID').val(),                      //ptAcctNbr (string)
                 $('#dateOfBirth').val() + ' 00:00:00.000Z', //ptDOB (dateTime) "03/12/2018 22:14:34.303Z"
-                $('#initials').val(),                       //PtInitials (string)
                 $('#gender').val(),                         //ptGender (string)
                 $('#fname').val(),                          //ptFirstName (string)
                 $('#lname').val(),                          //ptLastName (string)
+                $('#minit').val(),                          //PtMiddleInitial (string)
                 $('#bmi').val(),                            //PtBMI (int)
                 $('#Specialty').val(),                      //specialtyID (int)
                 $('#surgeonName').val(),                    //surgeonUserID (string)
@@ -254,10 +254,10 @@ define(['jquery',
                 '',                        //caseNbr (string)
                 $('#patientID').val(),                      //ptAcctNbr (string)
                 $('#dateOfBirth').val() + ' 00:00:00.000Z', //ptDOB (dateTime) "03/12/2018 22:14:34.303Z"
-                $('#initials').val(),                       //PtInitials (string)
                 $('#gender').val(),                         //ptGender (string)
                 $('#fname').val(),                          //ptFirstName (string)
                 $('#lname').val(),                          //ptLastName (string)
+                $('#minit').val(),                          //PtMiddleInitial (string)
                 $('#bmi').val(),                            //PtBMI (int)
                 $('#Specialty').val(),                      //specialtyID (int)
                 $('#surgeonName').val(),                    //surgeonUserID (string)

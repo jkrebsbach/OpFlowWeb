@@ -1,7 +1,7 @@
 {{#each this}}
     <tr class="surgery-event" data-surgery-id="{{SurgeryID}}" style="{{showPatient}}">
         <td class="surgery-link" style="cursor: pointer;">
-            {{Patient.LastName}}, {{Patient.FirstName}}
+            {{Patient.LastName}}, {{Patient.FirstName}} {{Patient.MiddleInitial}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
             {{formatDate ScheduleTime 'M/d/YYYY HH:mm'}}

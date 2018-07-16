@@ -232,8 +232,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param cardId
          * @param successCallback
          */
-        newSurgery: function (caseNbr, ptAcctNbr, ptDOB, ptInitials,
-            ptGender, ptFirstName, ptLastName, ptBMI, specialtyID, surgeonUserID,
+        newSurgery: function (caseNbr, ptAcctNbr, ptDOB, 
+            ptGender, ptFirstName, ptLastName, ptMiddleInitial, ptBMI, specialtyID, surgeonUserID,
             roomID, bundleID, cptCode, scheduleDate, successCallback) {
 
             opflowXhr.post(
@@ -242,10 +242,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     CaseNbr: caseNbr,
                     PtAcctNbr: ptAcctNbr,
                     PtDOB: ptDOB,
-                    PtInitials: ptInitials,
                     PtGender: ptGender,
                     PtFirstName: ptFirstName,
                     PtLastName: ptLastName,
+                    PtMiddleInitial: ptMiddleInitial,
                     PtBMI: ptBMI,
                     SpecialtyID: specialtyID,
                     SurgeonUserID: surgeonUserID,
