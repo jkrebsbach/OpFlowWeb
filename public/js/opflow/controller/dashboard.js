@@ -559,7 +559,7 @@ define([
         }
 
 
-        if (surgery == null || surgery.StepID == null || curStep == null) {
+        if (surgery == null || surgery.StepID == null || curStep == null || !curStep.DashboardTime) {
             stepCountdownDiv.html('N/A');
             procedureCountdownDiv.html('N/A');
             return;
@@ -694,8 +694,9 @@ define([
         var curTime = moment().format('YYYY-MM-DDTHH:mm:ss');
 
         if (surgery.StepID == null) {
+            surgery.ActualStartDateTime = curTime;
+
             dashboard.startSurgery(surgeryId, curTime, function (data) {
-                surgery.ActualStartDateTime = moment().format("YYYY-MM-DDTHH:mm:ss");
                 loadSurgeryTimings();
                 alert('Surgery is started');
             });
@@ -711,6 +712,11 @@ define([
         }
 
         dashboard.moveNextStep(surgeryId, curTime, function (data) {
+            // if this was a non-timed step, reset the surgery start time
+            if (curStep != null && !curStep.DashboardTime) {
+                surgery.ActualStartDateTime = curTime;
+            }
+
             loadSurgeryTimings();
         });
     }
