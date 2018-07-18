@@ -287,12 +287,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param steps
          * @param successCallback
          */
-        editStep: function (stepId, stepDescription, stepNotification, successCallback) {
+        editStep: function (stepId, stepDescription, stepNotification, stepTiming, successCallback) {
             opflowXhr.put(
                 '/api/flow/surgerySteps?stepId=' + stepId,
                 {
                     StepName: stepDescription,
-                    StepNotificationType: stepNotification
+                    StepNotificationType: stepNotification,
+                    StepTiming: stepTiming
                 },
                 successCallback
             );
@@ -304,12 +305,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param steps
          * @param successCallback
          */
-        createStep: function (stepDescription, stepNotification, successCallback) {
+        createStep: function (stepDescription, stepNotification, stepTiming, successCallback) {
             opflowXhr.post(
                 '/api/flow/surgerySteps',
                 {
                     StepName: stepDescription,
-                    StepNotificationType: stepNotification
+                    StepNotificationType: stepNotification,
+                    StepTiming: stepTiming
                 },
                 successCallback
             );

@@ -36,8 +36,6 @@ define(['jquery',
             $('#content-app-heading').html(compiledHeader(context));
 
             searchSteps();
-
-            refreshPage();
         }
 
         var refreshPage = function () {
@@ -53,7 +51,7 @@ define(['jquery',
                 }
             ];
 
-            populateTypeDropdown();
+            populateDropdowns();
         }
 
         /**
@@ -81,7 +79,8 @@ define(['jquery',
                     // Persist the changes to the database.
                     var stepName = $editRow.find('.item-edit-step').val();
                     var stepNotification = $editRow.find('.item-edit-step-notification').val();
-                    flow.editStep(stepId, stepName, stepNotification, function (data) {
+                    var stepTiming = $editRow.find('.item-edit-step-timing').val();
+                    flow.editStep(stepId, stepName, stepNotification, stepTiming, function (data) {
                         searchSteps();
                     });
                 })
@@ -128,8 +127,9 @@ define(['jquery',
             );
         };
 
-        var populateTypeDropdown = function () {
+        var populateDropdowns = function () {
             var $typeSelects = $('.type-select');
+            var $timingSelects = $('.timing-select');
 
             $typeSelects.empty();
             $typeSelects.append($('<option value=""></option'));
@@ -141,10 +141,17 @@ define(['jquery',
                     }));
             });
 
-            $.each($typeSelects, function (i, typeSelects) {
-                var originalValue = $(typeSelects).data('original-value');
+            $.each($typeSelects, function (i, typeSelect) {
+                var originalValue = $(typeSelect).data('original-value');
                 if (originalValue != '') {
-                    $(typeSelects).val(originalValue);
+                    $(typeSelect).val(originalValue);
+                }
+            });
+
+            $.each($timingSelects, function (i, timingSelect) {
+                var originalValue = $(timingSelect).data('original-value');
+                if (originalValue != '') {
+                    $(timingSelect).val(originalValue);
                 }
             });
         };
@@ -159,8 +166,9 @@ define(['jquery',
         var saveNewStep = function () {
             var stepDescription = $('#new-step-description').val();
             var stepType = $('#new-step-type').val();
+            var stepTiming = $('#new-step-timing').val();
             
-            flow.createStep(stepDescription, stepType, function (data) {
+            flow.createStep(stepDescription, stepType, stepTiming, function (data) {
                 $('#add-step-modal').modal('hide');
 
                 // refresh step table as appropriate

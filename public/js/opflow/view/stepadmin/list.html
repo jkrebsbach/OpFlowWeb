@@ -7,6 +7,9 @@
             <th>
                 Surgeon Notifications
             </th>
+            <th>
+                Timing
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -19,6 +22,9 @@
             </td>
             <td class="col col-1 col-lg-1">
                 {{this.StepNotificationDescription}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.StepTimingDescription}}
             </td>
             <td class="col col-1 col-lg-1">
                 <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
@@ -36,6 +42,12 @@
                     {{#each ../NotificationTypes}}
                     <option value="{{this.StepNotificationType}}">{{this.StepNotificationDescription}}</option>
                     {{/each}}
+                </select>
+            </td>
+            <td>
+                <select class="form-control item-edit-step-timer timer-select" data-original-value="{{this.StepTiming}}">
+                    <option value="true">Include</option>
+                    <option value="true">Exclude</option>
                 </select>
             </td>
             <td>
