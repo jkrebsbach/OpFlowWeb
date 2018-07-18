@@ -28,7 +28,7 @@ define([
             refreshBundleList($('#card-search-user-id'));
         });
 
-        $('#cards-list-target').on('click', '.select-card-row', function() {
+        $('#card-list-target').on('click', '.select-card-row', function() {
             window.location.pathName = '/card.html?cardId=' + $(this).data('card-id');
         });
 
@@ -44,8 +44,8 @@ define([
             searchCards($(this));
         });
 
-        // Event handler for Select Card button
-        $('#cards-list-target').on('click', '.delete-card-button', function (e) {
+        // Event handler for Delete Card button
+        $('#card-list-target').on('click', '.delete-card-button', function (e) {
             e.preventDefault();
             deleteCard($(this).data('card-id'));
         });
@@ -85,7 +85,7 @@ define([
                 // Reload the list of cards.
                 var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: false };
                 var compiledListTemplate = hbr.compile(listTemplate);
-                $('#cards-list-target').html(compiledListTemplate(context));
+                $('#card-list-target').html(compiledListTemplate(context));
             });
     };
 

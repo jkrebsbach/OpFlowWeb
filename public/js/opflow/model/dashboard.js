@@ -122,6 +122,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        /**
+         * Notify administrator help is needed
+         */
+        notifyAdministrator: function (surgeryId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/notifyAdministrator?' + $.param(
+                    {
+                        surgeryId: surgeryId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
         }
     };
 });

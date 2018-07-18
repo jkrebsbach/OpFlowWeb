@@ -150,6 +150,16 @@ define([
             resumeDelay();
         });
 
+        // Event handler for Toggle Delay button
+        $('#dashboard-help-btn').on('click', function (e) {
+            $('#dashboard-help-modal').modal('show');
+        });
+
+        // Event handler for Toggle Delay button
+        $('#dashboard-notify-btn').on('click', function (e) {
+            notifyAdministrator();
+        });
+
         $('.select2Theme').select2({ width: '300px' });
 
 
@@ -228,7 +238,7 @@ define([
             });
 
         $('#select-counts-modal').modal('hide');
-        $('#please-wait-modal').show();
+        $('#please-wait-modal').modal('show');
         surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, function (data) {
             window.location.reload();
         });
@@ -743,6 +753,16 @@ define([
 
         dashboard.toggleDelay(surgeryId, null, endTime, delayReason, function (data) {
             $('#delay-resume-modal').modal('hide');
+        });
+    }
+
+    /*
+     * Notify OpFlow administrator that help is needed
+     */
+    var notifyAdministrator = function() {
+        dashboard.notifyAdministrator(surgeryId, function() {
+            $('#dashboard-help-modal').modal('hide');
+            alert('An administrator has been notified.');
         });
     }
 

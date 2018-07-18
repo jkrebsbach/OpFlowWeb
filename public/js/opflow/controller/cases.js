@@ -332,6 +332,15 @@ define(['jquery',
             var startDate = $('#search-start').val();
             var endDate = $('#search-end').val();
 
+            if (specialtyId == '' &&
+                roomId == '' &&
+                bundleId == '' &&
+                procedureId == '' &&
+                startDate == '' &&
+                endDate == '') {
+                return 'Must provide a search criteria'; 
+            }
+
             surgery.searchCases(
                 surgeonId,
                 roomId,

@@ -4,16 +4,16 @@
             {{Patient.LastName}}, {{Patient.FirstName}} {{Patient.MiddleInitial}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
-            {{formatDate ScheduleTime 'M/d/YYYY HH:mm'}}
+            {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
-            {{formatDate ActualStartTime 'M/d/YYYY HH:mm'}}
+            {{formatDate ActualStartTime 'M/D/YYYY HH:mm'}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
-            {{formatDate EstimatedCompletionTime 'M/d/YYYY HH:mm'}}
+            {{formatDate EstimatedCompletionTime 'M/D/YYYY HH:mm'}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
-            {{formatDate ActualCompletionTime 'M/d/YYYY HH:mm'}}
+            {{formatDate ActualCompletionTime 'M/D/YYYY HH:mm'}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
             {{RoomDescription}}
@@ -28,13 +28,17 @@
         {{else}}
         {{/if}}
         <td class="surgery-link" style="cursor: pointer;">
+            {{#ifvalue SurgeryStatus value="A"}}
+            Active
+            {{else}}
             {{SurgeryStatus}}
+            {{/ifvalue}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
             {{FlowStepDescription}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
-            {{BundleDescription}}
+            {{CPTCode}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
             {{ProcedureDescription}}

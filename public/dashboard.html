@@ -109,6 +109,7 @@
                         <h1>Dashboard</h1>
                     </div>
                     <div class="col col-4 col-lg-4 navbar-supplement text-right">
+                        <span><button id="dashboard-help-btn" class="btn btn-default">Help <i class="fa fa-question-circle"></i></button></span>
                         <strong><span id="current-user-name"></span></strong>
                     </div>
                     <div id="application-navbar" class="col col-1 col-lg-1">
@@ -405,45 +406,45 @@
     </div>
 
     <!-- New Item - add to use count modal -->
-<div class="modal" id="new-item-modal" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Add New Item</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="count-header">
-                    <div style="float:right">
-                        <button class="btn btn-success add-new-item-button" type="button">ADD</button>
-                    </div>
+    <div class="modal" id="new-item-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Item</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
-                <div class="container">
-                    <div class="row">
-                        <div class="col col-5 col-lg-5">ITEM</div>
-                        <div class="col col-5 col-lg-5">QUANTITY</div>
-                    </div>
-                    <div class="row">
-                        <div class="col col-5 col-lg-5">
-                            <select class="form-control select2Theme new-item-select"></select>
-                        </div>
-                        <div class="col col-5 col-lg-5">
-                            <input type="number" class="form-control new-item-quantity" />
+                <div class="modal-body">
+                    <div class="count-header">
+                        <div style="float:right">
+                            <button class="btn btn-success add-new-item-button" type="button">ADD</button>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col col-12 col-lg-12"></div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col col-5 col-lg-5">ITEM</div>
+                            <div class="col col-5 col-lg-5">QUANTITY</div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-5 col-lg-5">
+                                <select class="form-control select2Theme new-item-select"></select>
+                            </div>
+                            <div class="col col-5 col-lg-5">
+                                <input type="number" class="form-control new-item-quantity" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-12 col-lg-12"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
     <!-- please wait modal -->
     <div class="modal" id="please-wait-modal" role="dialog" aria-hidden="true">
@@ -454,7 +455,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="count-header">
-                            Talking with database...
+                        Talking with database...
                     </div>
                     <div class="container">
                         <div class="row">
@@ -467,6 +468,33 @@
             </div>
         </div>
     </div>
+
+    <!-- Dashboard help modal -->
+    <div class="modal" id="dashboard-help-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Help is available</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="container">
+                        <div class="row">
+                            To talk with an Op-Flow administrator immediately, please call: (919) 555-1111
+                        </div>
+                        <div class="row">
+                            If you would like to notify an administrator that you are having a problem, click "Notify" and an administrator will come to your room
+                        </div>
+                        <div class="row">
+                            <button id="dashboard-notify-btn" class="btn btn-default">Notify</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <!-- Room Setup template -->
     <script id="room-setup-template" type="text/x-handlebars-template">
