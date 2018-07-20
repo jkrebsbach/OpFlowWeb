@@ -143,15 +143,15 @@ define(['jquery',
 
             $.each($typeSelects, function (i, typeSelect) {
                 var originalValue = $(typeSelect).data('original-value');
-                if (originalValue != '') {
-                    $(typeSelect).val(originalValue);
+                if (originalValue != null) {
+                    $(typeSelect).val(originalValue.toString());
                 }
             });
 
             $.each($timingSelects, function (i, timingSelect) {
                 var originalValue = $(timingSelect).data('original-value');
-                if (originalValue != '') {
-                    $(timingSelect).val(originalValue);
+                if (originalValue != null) {
+                    $(timingSelect).val(originalValue.toString());
                 }
             });
         };
