@@ -47,14 +47,7 @@ define(['jquery',
 
             //Enable surgeonName once Speciality has loaded and call the API
             $('#Specialty').change(function () {
-
-                //Enable DropDowns
-                $('#surgeonName').removeAttr('disabled');
-                $('#Bundle').removeAttr('disabled');
-
-                specialtyId = $('#Specialty').val();
-                APIcall('loadBundle', specialtyId);
-                APIcall('loadSurgeon', specialtyId);
+                specialtyChanged();
             });
 
             $('#surgeonName').change(function () {
@@ -101,6 +94,15 @@ define(['jquery',
             });
         }
 
+        function specialtyChanged() {
+            //Enable DropDowns
+            $('#surgeonName').removeAttr('disabled');
+            $('#Bundle').removeAttr('disabled');
+
+            specialtyId = $('#Specialty').val();
+            APIcall('loadBundle', specialtyId);
+            APIcall('loadSurgeon', specialtyId);
+        }
 
         function CardFlowRoomAPIcall(bundleId, userId) {
             if (bundleId == null) {
@@ -153,7 +155,10 @@ define(['jquery',
                     text: item.SpecialtyDescription
                 }));
             });
-            $('#Specialty').val(OpFlow.AuthorizedUser.SpecialtyID);
+            if (OpFlow.AuthorizedUser.SpecialtyID != null) {
+                $('#Specialty').val(OpFlow.AuthorizedUser.SpecialtyID);
+                specialtyChanged();
+            }
         }
 
         function PopulateOtherFields(data, option) {
@@ -167,7 +172,9 @@ define(['jquery',
                             text: item.LastName
                         }));
                     });
-                    $('#surgeonName').val(OpFlow.AuthorizedUser.UserID);
+                    if (OpFlow.AuthorizedUser.RoleID == 1)
+                        $('#surgeonName').val(OpFlow.AuthorizedUser.UserID);
+
                     break;
                 case 'loadBundle':
                     $('#Bundle').empty();
