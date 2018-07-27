@@ -169,7 +169,7 @@ define(['jquery',
                     $.each(data, function (i, item) {
                         $('#surgeonName').append($('<option>', {
                             value: item.UserID,
-                            text: item.LastName
+                            text: item.LastName + ', ' + item.FirstName
                         }));
                     });
                     if (OpFlow.AuthorizedUser.RoleID == 1)
