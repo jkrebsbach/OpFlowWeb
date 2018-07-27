@@ -27,7 +27,10 @@ define(['jquery','opflow/model/login'], function ($, login) {
         $('#login-button').on('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
-            login.loginUser($loginEmail.val(), $loginPassword.val(), loginSuccess);
+
+            $('#please-wait-modal').modal('show');
+
+            login.loginUser($loginEmail.val(), $loginPassword.val(), loginSuccess, loginFailure);
         });
 
         // Enter key pressed
@@ -47,6 +50,15 @@ define(['jquery','opflow/model/login'], function ($, login) {
 
         // Redirect to default page
         window.location = '/home.html';
+    };
+
+    /**
+    * Alert user login was unsuccessful
+    */
+    var loginFailure = function (data) {
+        $('#please-wait-modal').modal('hide');
+
+        alert('Please enter a valid username and password.');
     };
 
     // Initialize the page.

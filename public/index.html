@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -48,7 +48,7 @@
         // Load global modules
         require(['/js/global.js'], function() {
             // Load page-specific modules
-            require(['opflow/controller/login'])
+            require(['opflow/controller/login']);
         });
     </script>
 
@@ -89,7 +89,30 @@
             </div>
         </div>
     </div>
-
+    
+<!-- please wait modal -->
+<div class="modal" id="please-wait-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Signing In...
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="count-header">
+                </div>
+                <div class="container">
+                    <div class="row">
+                        Please wait.
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- =============== APP SCRIPTS ===============-->
 <script src="js/app.js"></script>
