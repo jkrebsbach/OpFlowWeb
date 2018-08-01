@@ -14,6 +14,9 @@ define([
      * Initialize the page.
      * @return void
      */
+
+    var userSelect = false;
+
     var init = function() {
 
         // Load and compile the content-app-header template for this page.
@@ -22,6 +25,7 @@ define([
         cards.fetchCardListHeaderDropdownsData(function(data) {
             var context = { users: data };
             $('#content-app-heading').html(compiledHeader(context));
+            $('#card-list-app-header-target').html(compiledHeader(context));
 
             // Default user search to authenticated user when applicable
             $('#card-search-user-id').val(OpFlow.AuthorizedUser.UserID);
@@ -32,15 +36,15 @@ define([
             window.location.pathName = '/card.html?cardId=' + $(this).data('card-id');
         });
 
-        $('#content-app-heading').on('change', '#card-search-user-id', function(e) {
+        $('#content-app-heading, #select-card-modal').on('change', '#card-search-user-id', function(e) {
             refreshBundleList($(this));
         });
 
-        $('#content-app-heading').on('change', '#card-search-bundle-id', function (e) {
+        $('#content-app-heading, #select-card-modal').on('change', '#card-search-bundle-id', function (e) {
             searchCards($(this));
         });
 
-        $('#content-app-heading').on('change', 'input[type=checkbox]', function (e) {
+        $('#content-app-heading, #select-card-modal').on('change', 'input[type=checkbox]', function (e) {
             searchCards($(this));
         });
 
@@ -83,7 +87,7 @@ define([
             function(data) {
 
                 // Reload the list of cards.
-                var context = { cards: data, userSelect: false, opflow: OpFlow, newCardButton: false };
+                var context = { cards: data, userSelect: userSelect, opflow: OpFlow, newCardButton: false };
                 var compiledListTemplate = hbr.compile(listTemplate);
                 $('#card-list-target').html(compiledListTemplate(context));
             });
@@ -104,5 +108,30 @@ define([
     init();
 
     // Public API
-    return {};
+    return {
+        showSurgerySelectCard: function (surgeonId, bundleId) {
+            userSelect = true;
+
+            var surgeonSelect = $('#card-search-user-id');
+            var bundleSelect = $('#card-search-bundle-id');
+            surgeonSelect.val(surgeonId);
+            var specialtyId = surgeonSelect.find('option:selected').data('specialty-id');
+            
+            if (specialtyId == null)
+                return;
+
+            bundles.findBySpecialtyId(specialtyId, function (bundles) {
+                bundleSelect.empty();
+                bundleSelect.append('<option>Select One</option >');
+
+                $.each(bundles, function () {
+                    bundleSelect.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
+                });
+
+                bundleSelect.val(bundleId);
+
+                searchCards();
+            });
+        }
+    }
 });

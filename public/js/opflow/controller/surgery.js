@@ -9,7 +9,6 @@ define([
     'lodash',
     'select2',
     'text!opflow/view/surgery/app-content-header.html',
-    'text!opflow/view/card-list/app-content-header.html',
     'text!opflow/view/card-list/list.html',
     'text!opflow/view/room-setup-list/list.html',
     'text!opflow/view/flow-list/app-content-header.html',
@@ -43,7 +42,6 @@ define([
     lodash,
     select2,
     headerTemplate,
-    cardHeaderTemplate,
     cardListTemplate,
     roomSetupsListTemplate,
     flowHeaderTemplate,
@@ -164,11 +162,6 @@ define([
             sendCommunication($(this).data('chat-section'));
         });
 
-        // Event handler for card user select filter change
-        $('#select-card-modal').on('change', '#card-search-user-id', function(e) {
-            filterUserCards();
-        });
-
         // Populate the page with data
         refreshPage();
 
@@ -187,31 +180,8 @@ define([
      */
     var showSelectCardModal = function() {
         $('#select-card-modal').modal('show');
-        
-        cards.findBySurgery(surgeryId, function (data) {
-            bundleCards = data;
-            var compiledHeaderTemplate = hbr.compile(cardHeaderTemplate);
 
-            cards.fetchCardListHeaderDropdownsData(function(data) {
-                var context = { users: data };
-                console.log(context);
-                $('#card-list-app-header-target').html(compiledHeaderTemplate(context));
-
-                // Attempt to select current user as default card owner selection
-                $('#card-search-user-id').val(OpFlow.AuthorizedUser.UserID);
-
-                filterUserCards();
-            });
-        });
-    };
-
-    var filterUserCards = function() {
-        var userId = parseInt($('#card-search-user-id').val());
-        var userCards = _.filter(bundleCards, { OwnerUserID: userId });
-
-        var context = { cards: userCards, userSelect: true, newCardButton: false };
-        var compiledListTemplate = hbr.compile(cardListTemplate);
-        $('#card-list-target').html(compiledListTemplate(context));
+        cardListController.showSurgerySelectCard(surgery.UserID, surgery.BundleID);
     };
 
     /**
