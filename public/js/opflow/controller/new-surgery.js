@@ -70,7 +70,7 @@ define(['jquery',
                 saveDoneButtonClicked();
             });
             $('#savenew-button').click(function () {
-                saveButtonClicked();
+                saveNewButtonClicked();
 
             });
             $('#discard-button').click(function () {
@@ -206,6 +206,7 @@ define(['jquery',
 
         //POST MESSAGES BELOW, MUST GO IN ORDER OF PATIENT_ID, CASE_ID, POST TO DB
         function saveDoneButtonClicked() {
+            var surgeryDate = $('#dateofsurgery').val() + ' ' + $('#surgery-hour').val() + ':' + $('#surgery-minute').val() + ':00.000Z';
 
             surgery.newSurgery(
                 '',                        //caseNbr (string)
@@ -220,7 +221,7 @@ define(['jquery',
                 $('#surgeonName').val(),                    //surgeonUserID (string)
                 $('#roomList').val(),                       //roomID (int)
                 $('#Bundle').val(),                         //BundleID (int)
-                $('#dateofsurgery').val() + ' ' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
+                surgeryDate, //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
                 function (data) {       //Success callback
                     var surgeryId = data;
                     window.location.href = "/surgery.html?surgeryId=" + surgeryId; //Go to new surgery page for done button
@@ -228,6 +229,7 @@ define(['jquery',
         }
 
         function saveNewButtonClicked() {
+            var surgeryDate = $('#dateofsurgery').val() + ' ' + $('#surgery-hour').val() + ':' + $('#surgery-minute').val() + ':00.000Z';
 
             surgery.newSurgery(
                 '',                        //caseNbr (string)
@@ -242,7 +244,7 @@ define(['jquery',
                 $('#surgeonName').val(),                    //surgeonUserID (string)
                 $('#roomList').val(),                       //roomID (int)
                 $('#Bundle').val(),                         //BundleID (int)
-                $('#dateofsurgery').val() + ' ' + $('#timeofsurgery').val() + ':00.000Z', //scheduleDate (dateTime) "03/12/2018 22:14:34.303Z"
+                surgeryDate, //scheduleDate (dateTime) "03/12/2018 22:14:34.303Z"
                 function () {       //Success callback
                     location.reload(true);
                 });
