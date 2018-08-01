@@ -259,7 +259,7 @@
     <!-- End Panel -->
     
     <!-- START panel-->
-    <div class="panel panel-default">
+    <div class="panel panel-default {{#if readOnly}}hidden{{/if}}">
         <div class="panel-body">
             <div class="table-responsive">
                 <table class="table">
@@ -269,25 +269,31 @@
                     </tr>
                     </thead>
                     <tbody>
-                    {{#each RoomSetup.Images}}
-                    <tr>
-                        <td><img /></td>
-                        <td>TRASH</td>
-                    </tr>
+                    {{#each RoomSetup.SetupImages}}
+                        <tr>
+                            <td><img src="" data-alt-src="{{RoomSetupImageID}}" /></td>
+                            <td><p>{{Label}}</p></td>
+                            <td>
+                                <a class="remove-setup-image" href="#" data-id="{{RoomSetupID}}"><em class="icon-close"></em></a>
+                            </td>
+                        </tr>
                     {{/each}}
                     </tbody>
                     <tfoot>
                     <tr>
+                        <td>
+                            <input id="room-setup-image-upload" type="file"/>
+                        </td>
                         <td></td>
                         <td>
-                        <button class="btn btn-success">Add Image</button>
+                            <a id="add-setup-image" href="#"><em class="icon-plus"></em></a>
                         </td>
                     </tr>
                     </tfoot>
                 </table>
             </div>
         </div>
-    </div>
+    
     <!-- End Panel-->
 </div>
 </div>

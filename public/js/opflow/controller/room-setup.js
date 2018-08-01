@@ -108,6 +108,26 @@ define([
             $(this).closest('tr').remove();
         });
 
+        // Event handler for Remove Setup Equipment and Remove Setup Item buttons
+        $setupTarget.on('click', '.remove-setup-image', function (e) {
+            e.preventDefault();
+            var proceed = confirm('Delete selected image?');
+
+            if (!proceed)
+                return;
+
+            var roomSetupId = $(this).data('id');
+            room.deleteRoomSetupImage(roomSetupId, function (data) {
+                button.closest('tr').remove();
+            });
+        });
+
+        $setupTarget.on('click', '#add-setup-image', function(e) {
+            e.preventDefault();
+
+            uploadImage($(this));
+        });
+
         // Event handler for Add New Setup Equipment
         $setupTarget.on('click', '#add-equipment-item', function(e) {
             e.preventDefault();
@@ -188,6 +208,30 @@ define([
             updateRoomSetup(roomSetupPartial.getRoomSetupModelFromCurrentUiState());
         });
     };
+
+    var uploadImage = function() {
+
+        var fileSource = $('#room-setup-image-upload')[0];
+
+        if (fileSource.files.length == 0) {
+            alert('Please select an image to attach');
+            return;
+        }
+
+        var file = fileSource.files[0];
+
+        var formData = new FormData();
+        formData.append('filename', file, file.name);
+
+        // insert new smart phrase
+        room.newRoomSetupImage(roomSetupId,
+            'TEST LABEL',
+            formData,
+            function(data) {
+                // success
+                window.location.reload(true);
+            });
+    }
 
     /**
      * Update the arm-leg-position-image based on the current selection of the arm-leg-position select box.

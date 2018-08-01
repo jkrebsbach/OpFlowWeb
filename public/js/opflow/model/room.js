@@ -203,6 +203,32 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        /**
+         * Upload new room setup image
+         */
+        newRoomSetupImage: function (roomSetupId, label, filePayload, successCallback) {
+            opflowXhr.putFile(
+                '/api/room/roomSetupImage?' + $.param(
+                    {
+                        RoomSetupID: roomSetupId,
+                        Label: label
+                    }),
+                filePayload,
+                successCallback
+            );
+        },
+
+        /**
+         * Delete room setup image
+         */
+        deleteRoomSetupImage: function (roomSetupImageId, successCallback) {
+            opflowXhr.delete(
+                '/api/room/roomSetupImage/' + roomSetupImageId,
+                {},
+                successCallback
+            );
         }
 
     };
