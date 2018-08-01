@@ -11,17 +11,16 @@
                 <td style="padding-left: 40px;">
                     <select name="roomType" id="room-type">
                         {{#each RoomTypes}}
-                            <option value="{{this.RoomTypeID}}" {{#ifvalue this.RoomTypeDescription value=RoomTypeDescription}}selected="selected"{{/ifvalue}}>{{this.RoomTypeDescription}}</option>
+                            <option value="{{this.RoomTypeID}}">{{this.RoomTypeDescription}}</option>
                         {{/each}}
                     </select>
                 </td>
                 <td class="content-app-heading-table-label" style="padding-left: 40px;">Bed Orientation</td>
                 <td style="padding-left: 40px;">
                     <select id="bed-orientation">
-                        <option value="45" {{#ifvalue BedOrientation value=45}} selected="selected"{{/ifvalue}}>45</option>
-                        <option value="90" {{#ifvalue BedOrientation value=90}} selected="selected"{{/ifvalue}}>90</option>
-                        <option value="180" {{#ifvalue BedOrientation value=180}} selected="selected"{{/ifvalue}}>180</option>
-                        <option value="360" {{#ifvalue BedOrientation value=360}} selected="selected"{{/ifvalue}}>360</option>
+                        {{#each BedOrientations}}
+                        <option value="{{BedOrientationID}}">{{BedOrientationDescription}}</option>
+                        {{/each}}
                     </select>
                 </td>
             </tr>
@@ -30,20 +29,20 @@
                 <td class="content-app-heading-table-label">Plastics</td>
                 <td class="content-app-heading-table-label" style="padding-left: 40px;">Patient Position</td>
                 <td style="padding-left: 40px;">
-                    <select name="patientPosition" id="patient-position">
-                        {{#each PatientPositions}}
-                            <option value="{{this.PatientPositionID}}" {{#ifvalue this.PositionDescription value=PatientPosition}}selected="selected"{{/ifvalue}}>{{this.PositionDescription}}</option>
+                    <select name="laterality" id="laterality">
+                        {{#each Lateralities}}
+                        <option value="{{this.LateralityID}}">{{this.LateralityDescription}}</option>
                         {{/each}}
                     </select>
                 </td>
                 <td class="content-app-heading-table-label" style="padding-left: 40px;">Arm & Leg Position</td>
                 <td style="padding-left: 40px;">
                     <select name="armLegPosition" id="arm-leg-position">
-                        <option value="1" {{#ifvalue this.PatientExtremityPositionID value=1}}selected="selected"{{/ifvalue}}>Arms In</option>
-                        <option value="2" {{#ifvalue this.PatientExtremityPositionID value=2}}selected="selected"{{/ifvalue}}>Both Arms Out</option>
-                        <option value="3" {{#ifvalue this.PatientExtremityPositionID value=3}}selected="selected"{{/ifvalue}}>Left Arm Out</option>
-                        <option value="4" {{#ifvalue this.PatientExtremityPositionID value=4}}selected="selected"{{/ifvalue}}>Lithotomy</option>
-                        <option value="5" {{#ifvalue this.PatientExtremityPositionID value=5}}selected="selected"{{/ifvalue}}>Right Arm Out</option>
+                        <option value="1">Arms In</option>
+                        <option value="2">Both Arms Out</option>
+                        <option value="3">Left Arm Out</option>
+                        <option value="4">Lithotomy</option>
+                        <option value="5">Right Arm Out</option>
                     </select>
                 </td>
             </tr>

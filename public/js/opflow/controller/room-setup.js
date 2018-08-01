@@ -39,10 +39,10 @@ define([
             $('#content-app-heading').html(compiledHeader(context));
 
             $('#room-type').val(context.RoomSetup.RoomTypeID);
-            $('#patient-position').val(context.RoomSetup.PatientPositionID);
+            $('#bed-orientation').val(context.RoomSetup.BedOrientationID);
+            $('#laterality').val(context.RoomSetup.LateralityID);
             $('#arm-leg-position').val(context.RoomSetup.PatientExtremityPositionID);
-            $('#bed-orientation').val(context.RoomSetup.BedOrientation);
-
+            
             // Register event handlers for manipulating Room Setup
             registerEventHandlers();
 

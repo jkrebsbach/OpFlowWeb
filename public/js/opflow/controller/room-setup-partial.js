@@ -127,10 +127,10 @@ define([
 
         // Update the model with values from the current state of the UI
         roomSetup.RoomTypeID = $('#room-type').val();
-        roomSetup.PatientPositionID = $('#patient-position').val();
+        roomSetup.LateralityID = $('#laterality').val();
         roomSetup.PatientExtremityPositionID = $('#arm-leg-position').val();
         roomSetup.PatientPosition = $('#patient-position:selected').text();
-        roomSetup.BedOrientation = $('#bed-orientation').val();
+        roomSetup.BedOrientationID = $('#bed-orientation').val();
 
         // Add Staff Positions to the data model
         $('.room-setup-staff-position').each(function() {
