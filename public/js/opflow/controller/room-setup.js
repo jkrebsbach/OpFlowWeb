@@ -4,11 +4,11 @@
 define([
     'jquery',
     'handlebars',
-    'opflow/model/rooms',
+    'opflow/model/room',
     'opflow/model/item',
     'text!opflow/view/room-setup/app-content-header.html',
     'opflow/controller/room-setup-partial'
-], function($, hbr, rooms, items, headerTemplate, roomSetupPartial) {
+], function($, hbr, room, items, headerTemplate, roomSetupPartial) {
 
     /*******************************************************************************************************************
      * PRIVATE MEMBERS
@@ -60,7 +60,7 @@ define([
     {
         roomSetupModel.RoomTypeID = $('#room-type').val();
         roomSetupModel.SetupName = $('#edit-name-link').text();
-        rooms.updateSetup(
+        room.updateSetup(
             roomSetupId,
             roomSetupModel,
             function(data) {

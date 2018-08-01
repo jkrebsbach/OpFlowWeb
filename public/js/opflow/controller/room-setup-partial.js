@@ -4,10 +4,10 @@
 define([
     'jquery',
     'handlebars',
-    'opflow/model/rooms',
+    'opflow/model/room',
     'opflow/model/item',
     'text!opflow/view/room-setup/setup.html'
-], function($, hbr, rooms, items, setupTemplate) {
+], function($, hbr, room, items, setupTemplate) {
 
     /*******************************************************************************************************************
      * PRIVATE MEMBERS
@@ -282,7 +282,7 @@ define([
             }
 
             // Get room setup data
-            rooms.getSetupDetail(roomSetupId, function(roomSetupData) {
+            room.getSetupDetail(roomSetupId, function(roomSetupData) {
                 var context = roomSetupData;
 
                 context.StaffRoles = window.APP_ROLES_NAMES;

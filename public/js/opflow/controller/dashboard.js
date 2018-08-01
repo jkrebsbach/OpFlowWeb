@@ -21,7 +21,7 @@ define([
     'opflow/model/flows',
     'opflow/model/image',
     'opflow/model/item',
-    'opflow/model/rooms',
+    'opflow/model/room',
     'opflow/model/surgery',
     'opflow/controller/communicator-partial',
     'opflow/controller/flow-partial',
@@ -51,7 +51,7 @@ define([
     flows,
     image,
     item,
-    rooms,
+    room,
     surgery,
     communicatorPartial,
     flowPartial,
@@ -441,7 +441,7 @@ define([
     };
 
     var loadRoomSetup = function () {
-        rooms.getSetup(surgery.RoomSetupID,
+        room.getSetup(surgery.RoomSetupID,
             function (data) {
                 if (data.length == 0)
                     return;

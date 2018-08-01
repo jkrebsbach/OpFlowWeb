@@ -3,11 +3,11 @@
  */
 define([
     'jquery',
-    'opflow/model/rooms',
+    'opflow/model/room',
     'handlebars',
     'text!opflow/view/room-list/app-content-header.html',
     'text!opflow/view/room-list/list.html'
-], function($, rooms, hbr, headerTemplate, listTemplate) {
+], function($, room, hbr, headerTemplate, listTemplate) {
 
     /**
      * Initialize the page.
@@ -23,7 +23,7 @@ define([
         $('#content-app-heading').html(compiledHeader(context));
 
         // Asynchronouly load rooms from the api
-        rooms.find(function(data) {
+        room.find(function(data) {
 
             var context = { rooms: data };
             var compiledListTemplate = hbr.compile(listTemplate);

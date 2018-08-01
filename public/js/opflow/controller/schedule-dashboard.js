@@ -4,14 +4,11 @@
 define([
     'jquery',
     'handlebars',
+    'moment',
     'text!opflow/view/schedule-dashboard/app-content-header.html',
-<<<<<<< HEAD
     'text!opflow/view/schedule-dashboard/list.html',
-    'opflow/model/communicator'
-], function($, hbr, headerTemplate, listTemplate, communicator) {
-=======
+    'opflow/model/communicator',
     'opflow/model/room',
-    'opflow/model/rooms',
     'opflow/model/users',
     'opflow/model/surgery',
     'text!opflow/view/schedule-dashboard/results.html',
@@ -24,8 +21,9 @@ define([
     hbr,
     moment,
     headerTemplate,
+    dashboardList,
+    communicatorModel,
     roomModel,
-    roomsModel,
     usersModel,
     surgeryModel,
     resultsTemplate,
@@ -40,7 +38,6 @@ define([
     var compiledResultsTemplate = hbr.compile(resultsTemplate);
 
     var rooms;
->>>>>>> 7d252cadafdb44981b8533217960865bf4a1bcdf
 
     /**
      * Initialize the page.
@@ -52,14 +49,13 @@ define([
         var compiledHeader = hbr.compile(headerTemplate);
         var headerContext = { opflow: OpFlow };
 
-<<<<<<< HEAD
         // Insert the compiled app-header-template into the DOM.
         $('#content-app-heading').html(compiledHeader(headerContext));
 
 //        var listContext = {};
 //        var compiledListTemplate = hbr.compile(listTemplate);
 //        $('#flow-list-target').html(compiledListTemplate(listContext));
-=======
+
         // jQuery object containing the DOM of filter results.
         var $searchResults = $('#search-results');
 
@@ -416,7 +412,6 @@ define([
      */
     var getEndTime = function(startTime, duration) {
         return moment();
->>>>>>> 7d252cadafdb44981b8533217960865bf4a1bcdf
     };
 
     // Initialize the page.

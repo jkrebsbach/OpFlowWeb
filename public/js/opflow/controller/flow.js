@@ -8,7 +8,7 @@ define([
     'opflow/model/flows',
     'opflow/model/bundles',
     'opflow/model/procedures',
-    'opflow/model/rooms',
+    'opflow/model/room',
     'opflow/model/cards',
     'text!opflow/view/flow/app-content-header.html',
     'opflow/controller/flow-partial',
@@ -21,7 +21,7 @@ define([
     flows,
     bundles,
     procedures,
-    rooms,
+    room,
     cards,
     headerTemplate,
     flowPartial,
@@ -130,7 +130,7 @@ define([
         }
 
         // Load existing room setups
-        rooms.getSetups(function(data) {
+        room.getSetups(function(data) {
             $.each(data, function() {
                 var html = '<option value="' + this.RoomSetupID + '">' + this.SetupName + '</option>';
                 $('#room-setup-id').append(html);

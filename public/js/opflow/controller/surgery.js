@@ -19,7 +19,7 @@ define([
     'opflow/controller/surgery-surgeon',
     'opflow/controller/team-assignment-partial',
     'opflow/model/cards',
-    'opflow/model/rooms',
+    'opflow/model/room',
     'opflow/model/flows',
     'opflow/model/surgery',
     'opflow/model/patient',
@@ -52,7 +52,7 @@ define([
     surgerySurgeonController,
     teamAssignmentController,
     cards,
-    rooms,
+    room,
     flows,
     surgery,
     patient,
@@ -190,7 +190,7 @@ define([
     var showSelectRoomSetupModal = function() {
         $('#select-room-setup-modal').modal('show');
 
-        rooms.getSetups(function(data) {
+        room.getSetups(function(data) {
             var context = { roomSetups: data };
             var compiledListTemplate = hbr.compile(roomSetupsListTemplate);
             $('#room-list-target').html(compiledListTemplate(context));
@@ -219,7 +219,7 @@ define([
     var showEditSurgeryModal = function () {
         $('#edit-surgery-modal').modal('show');
 
-        rooms.find(function (data) {
+        room.find(function (data) {
             $('select.select-room').empty();
             $.each(data, function (i, item) {
                 $('select.select-room').append($('<option>', {
@@ -359,7 +359,7 @@ define([
             $('#room-setup-description').html(surgery.RoomSetupDescription);
 
             // Fetch Room Setup Data
-            rooms.get(surgery.RoomID, function(data) {
+            room.get(surgery.RoomID, function(data) {
                 if (!(data instanceof Array)) {
                     return;
                 }
@@ -486,7 +486,7 @@ define([
         if (!proceed)
             return;
 
-        rooms.deleteSetup(roomSetupId, function (data) {
+        room.deleteSetup(roomSetupId, function (data) {
             $('#select-room-setup-modal').modal('hide');
         });
     };

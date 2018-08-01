@@ -18,11 +18,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
-         * Passes an array of Surgery objects to the success callback.
+         * Passes an array of Room objects to the success callback.
          * @param function successCallback
          */
         find: function (successCallback) {
-
+            opflowXhr.get(
+                '/api/Room',
+                {
+                },
+                successCallback
+            );
         },
 
         /**
@@ -107,6 +112,98 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        /**
+         * Passes all room setups to the success callback.
+         * @param locationId
+         * @param successCallback
+         */
+        getSetups: function (successCallback) {
+            opflowXhr.get(
+                '/api/room/setups',
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Creates a new room setup.
+         * @param params
+         * @param successCallback
+         */
+        createSetup: function (params, successCallback) {
+
+        },
+
+        /**
+         * Updates an existing room setup.
+         * @param roomSetupId       Int
+         * @param params            Object
+         * @param successCallback   Function
+         */
+        updateSetup: function (roomSetupId, params, successCallback) {
+            if (roomSetupId == null) {
+                opflowXhr.post(
+                    '/api/room/roomSetup',
+                    params,
+                    successCallback
+                );
+            } else {
+                opflowXhr.put(
+                    '/api/room/roomSetup/' + roomSetupId,
+                    params,
+                    successCallback
+                );
+            }
+        },
+
+        /**
+         * Deletes an existing room setup
+         * @param {} roomSetupId 
+         * @param {} successCallback 
+         * @returns {} 
+         */
+        deleteSetup: function (roomSetupId, successCallback) {
+            opflowXhr.delete(
+                '/api/room/roomSetup/' + roomSetupId,
+                {},
+                successCallback
+            );
+        },
+
+        /**
+         * Passes an array containing a single room setup to the success callback.
+         * @param roomSetupId
+         * @param locationId
+         * @param successCallback
+         */
+        getSetup: function (roomSetupId, successCallback) {
+            opflowXhr.get(
+                '/api/room/setups',
+                {
+                    roomSetupId: roomSetupId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Passes an array containing a single room setup to the success callback.
+         * @param roomSetupId
+         * @param locationId
+         * @param successCallback
+         */
+        getSetupDetail: function (roomSetupId, successCallback) {
+            opflowXhr.get(
+                '/api/room/setupDetail',
+                {
+                    roomSetupId: roomSetupId
+                },
+                successCallback
+            );
         }
+
     };
 });

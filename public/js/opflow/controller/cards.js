@@ -11,7 +11,7 @@ define([
     'opflow/model/flows',
     'opflow/model/item',
     'opflow/model/procedures',
-    'opflow/model/rooms',
+    'opflow/model/room',
     'opflow/model/specialty',
     'opflow/model/users',
     'text!opflow/view/card/app-content-header.html',
@@ -33,7 +33,7 @@ define([
     flows,
     item,
     procedures,
-    rooms,
+    room,
     specialties,
     users,
     headerTemplate,
@@ -440,7 +440,7 @@ define([
      */
     var showSelectRoomSetupModal = function () {
         $('#select-room-setup-modal').modal('show');
-        rooms.getSetups(function (data) {
+        room.getSetups(function (data) {
             var context = { roomSetups: data };
             var compiledListTemplate = hbr.compile(roomSetupsListTemplate);
             $('#room-setup-list-target').html(compiledListTemplate(context));
@@ -488,7 +488,7 @@ define([
         if (!proceed)
             return;
 
-        rooms.deleteSetup(roomSetupId, function (data) {
+        room.deleteSetup(roomSetupId, function (data) {
             $('#select-room-setup-modal').modal('hide');
         });
     };

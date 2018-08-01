@@ -4,10 +4,10 @@
 define([
     'jquery',
     'handlebars',
-    'opflow/model/rooms',
+    'opflow/model/room',
     'text!opflow/view/room-setup-list/app-content-header.html',
     'text!opflow/view/room-setup-list/list.html'
-], function($, hbr, rooms, headerTemplate, listTemplate) {
+], function($, hbr, room, headerTemplate, listTemplate) {
 
     /*******************************************************************************************************************
      * PRIVATE MEMBERS
@@ -26,7 +26,7 @@ define([
         $('#content-app-heading').html(compiledHeader);
 
         // Asynchronouly load room setups from the api
-        rooms.getSetups(1, function(data) {
+        room.getSetups(function(data) {
 
             var context = { roomSetups: data, userSelect: false, opflow: OpFlow };
             var compiledListTemplate = hbr.compile(listTemplate);
