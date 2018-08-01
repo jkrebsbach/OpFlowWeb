@@ -107,6 +107,15 @@ requirejs(['jquery',
             }
         });
 
+        hbr.registerHelper('formatNumber',
+            function (number, decimals) {
+                if (number == null)
+                    return '';
+
+                var decimal = new Number(number);
+                return decimal.toFixed(decimals);
+            });
+
         hbr.registerHelper('formatDate',
             function (datetime, format) {
                 if (datetime == null)
