@@ -16,6 +16,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             ProcedureID: null,
             SpecialtyID: null,
             StepID: null,
+            CurrentStep: null,
             CaseNumber: null,
             CaseNotes: null,
             PatientPosition: null,
@@ -23,6 +24,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             FlowDescription: null,
             RoomDescription: null,
             RoomSetupDescription: null,
+            SurgeonFirstName: null,
+            SurgeonLastName: null,
             ScheduleDate: null,
             ScheduleTime: null,
             ScheduleDateTime: null,
@@ -53,6 +56,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.ProcedureID = source.ProcedureID;
             this.SpecialtyID = source.SpecialtyID;
             this.StepID = source.StepID;
+            this.CurrentStep = source.CurrentStep;
             this.CaseNumber = source.CaseNumber;
             this.CaseNotes = source.CaseNotes;
             this.PatientPosition = source.PatientPosition;
@@ -60,6 +64,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.FlowDescription = source.FlowDescription;
             this.RoomDescription = source.RoomDescription;
             this.RoomSetupDescription = source.RoomSetupDescription;
+            this.SurgeonFirstName = source.SurgeonFirstName;
+            this.SurgeonLastName = source.SurgeonLastName;
             this.ScheduleDate = source.ScheduleDate;
             this.ScheduleTime = source.ScheduleTime;
             this.ScheduleDateTime = source.ScheduleDateTime;

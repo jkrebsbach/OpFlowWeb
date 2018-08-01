@@ -232,9 +232,10 @@ define([
      */
     var showSelectFlowModal = function() {
         $('#select-flow-modal').modal('show');
-        flows.findBySurgery(surgery.SurgeryID, function(data) {
-            var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
-            $('#flow-list-app-header-target').html(compiledHeaderTemplate);
+
+        var compiledHeaderTemplate = hbr.compile(flowHeaderTemplate);
+        $('#flow-list-app-header-target').html(compiledHeaderTemplate(surgery));
+        flows.findBySurgery(surgery.SurgeryID, function (data) {
             var context = { flows: data, cardId: cardId };
             var compiledListTemplate = hbr.compile(flowListTemplate);
             $('#flow-list-target').html(compiledListTemplate(context));
@@ -328,7 +329,8 @@ define([
             var compiledCardTemplate = hbr.compile(cardTemplate);
 
             // Fetch patient data
-            patient.get(surgery.PatientID, function (patientData) {
+            //patient.get(surgery.PatientID, function (patientData) {
+            var patientData = surgery.Patient;
 
                 patientData.Age = moment().diff(patientData.BirthDate, 'years');
                 $('#patient').html(patientTemplate(patientData));
@@ -359,7 +361,7 @@ define([
                             $('#flow-procedure-list').html(procedureTemplate(data));
                         }
                     });
-            });
+            //});
 
             if (surgery.CardID == null) {
                 $('#card').html('No card assigned to surgery');
