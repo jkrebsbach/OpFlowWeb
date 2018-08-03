@@ -225,6 +225,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         /**
          * Upload new room setup image
          */
+        updateRoomSetupImage: function (roomSetupImageId, label, successCallback) {
+            opflowXhr.post(
+                '/api/room/roomSetupImage?' + $.param(
+                    {
+                        roomSetupImageId: roomSetupImageId
+                    }),
+                {
+                    Comment: label
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Upload new room setup image
+         */
         newRoomSetupImage: function (roomSetupId, label, filePayload, successCallback) {
             opflowXhr.putFile(
                 '/api/room/roomSetupImage?' + $.param(

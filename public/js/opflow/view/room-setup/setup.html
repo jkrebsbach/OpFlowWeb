@@ -272,9 +272,10 @@
                     {{#each RoomSetup.SetupImages}}
                         <tr>
                             <td><img class="img-thumbnail img-responsive setup-image" src="#" data-id="{{RoomSetupImageID}}" /></td>
-                            <td><p>{{Label}}</p></td>
+                            <td><input type="text" class="room-setup-label" value="{{Label}}" /></td>
                             <td>
-                                <a class="remove-setup-image" href="#" data-id="{{RoomSetupID}}"><em class="icon-close"></em></a>
+                                <a class="update-setup-image" href="#" data-id="{{RoomSetupImageID}}"><em class="icon-check"></em></a>
+                                <a class="remove-setup-image" href="#" data-id="{{RoomSetupImageID}}"><em class="icon-close"></em></a>
                             </td>
                         </tr>
                     {{/each}}
@@ -284,7 +285,7 @@
                         <td>
                             <input id="room-setup-image-upload" type="file"/>
                         </td>
-                        <td></td>
+                        <td><input id="new-image-label" type="text" /></td>
                         <td>
                             <a id="add-setup-image" href="#"><em class="icon-plus"></em></a>
                         </td>

@@ -122,6 +122,18 @@ define([
             });
         });
 
+        // Event handler for Remove Setup Equipment and Remove Setup Item buttons
+        $setupTarget.on('click', '.update-setup-image', function (e) {
+            e.preventDefault();
+
+            var roomSetupId = $(this).data('id');
+            var label = $(this).closest('tr').find('.room-setup-label').val();
+
+            room.updateRoomSetupImage(roomSetupId, label, function (data) {
+                alert('Label updated successful');
+            });
+        });
+
         $setupTarget.on('click', '#add-setup-image', function(e) {
             e.preventDefault();
 
@@ -212,6 +224,7 @@ define([
     var uploadImage = function() {
 
         var fileSource = $('#room-setup-image-upload')[0];
+        var label = $('#new-image-label').val();
 
         if (fileSource.files.length == 0) {
             alert('Please select an image to attach');
@@ -225,7 +238,7 @@ define([
 
         // insert new smart phrase
         room.newRoomSetupImage(roomSetupId,
-            'TEST LABEL',
+            label,
             formData,
             function(data) {
                 // success
