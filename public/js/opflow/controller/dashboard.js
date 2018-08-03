@@ -709,7 +709,6 @@ define([
 
             dashboard.startSurgery(surgeryId, curTime, function (data) {
                 loadSurgeryTimings();
-                alert('Surgery is started');
             });
             return;
         }
