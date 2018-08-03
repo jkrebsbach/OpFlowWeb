@@ -26,6 +26,7 @@ define([
     'opflow/model/surgery',
     'opflow/controller/communicator-partial',
     'opflow/controller/flow-partial',
+    'opflow/controller/lightbox-controller',
     'text!opflow/view/partials/surgery-surgeon-list.html',
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
@@ -57,6 +58,7 @@ define([
     surgery,
     communicatorPartial,
     flowPartial,
+    lightboxPartial,
     surgeryListTemplate,
     surgeryUserGridTemplate,
     flowProcedureListTemplate,
@@ -510,7 +512,6 @@ define([
             var flowImageId = $(flowImage).data('id');
             debrief.getFlowImage(surgery.FlowID, flowImageId, function (data) {
                 $(flowImage).attr('src', data.DocumentBytes);
-                $(flowImage).closest('a.lightbox-ref').attr('data-remote', data.DocumentBytes);
             });
         });
     }

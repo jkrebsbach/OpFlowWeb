@@ -10,10 +10,11 @@ define([
     'opflow/model/bundles',
     'opflow/model/procedures',
     'opflow/model/users',
+    'opflow/controller/lightbox-controller',
     'text!opflow/view/flow/app-content-header.html',
     'text!opflow/view/flow/tabs.html',
     'text!opflow/view/flow/flow-notification-template.html'
-], function($, hbr, lightBox, debrief, flows, bundles, procedures, users, headerTemplate, tabsTemplate, flowNotificationTemplate) {
+], function($, hbr, lightBox, debrief, flows, bundles, procedures, users, lightboxPartial, headerTemplate, tabsTemplate, flowNotificationTemplate) {
 
     var flowId = null;
     var surgeryId = null;

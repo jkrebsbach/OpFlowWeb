@@ -497,3 +497,7 @@ thead.fixedHeader th {
 .chat-panel-send {
     font-size: 18px !important;
 }
+
+.lightbox-ref {
+    cursor: pointer;
+}
