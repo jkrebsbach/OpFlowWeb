@@ -13,9 +13,6 @@ define([
      * PRIVATE MEMBERS
      ******************************************************************************************************************/
 
-    // Declare and initialize a default value for roomSetupId.
-    var roomSetupId = 1;
-
     /**
      * This default object is replaced with the initial state of the room setup
      * through an AJAX request on page load.  It is modified and sent back to the
@@ -23,7 +20,6 @@ define([
      * @type {Object}
      */
     var params = {
-        RoomSetupID: roomSetupId,
         RoomTypeID: 0,
         PatientPositionID: 0,
         PatientExtremityPositionID: 0,
@@ -136,7 +132,7 @@ define([
         $('.room-setup-staff-position').each(function() {
             var $this = $(this);
             var staffPosition = {
-                RoomSetupID: roomSetupId,
+                RoomSetupID: params.RoomSetup.RoomSetupID,
                 StaffRoleID: $this.data('role-id'),
                 StaffPosition: $this.find('select').find(':selected').val()
             };
@@ -147,7 +143,7 @@ define([
         $('#room-setup-equipment-table').find('.room-setup-equipment').each(function() {
             var $this = $(this);
             var setupEquipment = {
-                RoomSetupID: roomSetupId,
+                RoomSetupID: params.RoomSetup.RoomSetupID,
                 ItemID: $this.data('item-id'),
                 ItemDescription: $this.find('.item-description').text(),
                 EquipmentPosition: $this.find('select').find(':selected').val(),
@@ -159,7 +155,7 @@ define([
         $('.room-setup-item').each(function() {
             var $this = $(this);
             var setupItem = {
-                RoomSetupID: roomSetupId,
+                RoomSetupID: params.RoomSetup.RoomSetupID,
                 ItemID: $this.data('item-id'),
                 ItemQuantity: $this.find('.setup-item-quantity').text(),                        // User-entered
                 RoomSetupItemID: null               // Pass the existing one if one exists.
@@ -167,6 +163,18 @@ define([
             roomSetup.SetupItems.push(setupItem);
         });
 
+        var images = $('.setup-image');
+
+        $.each(images, function (idx, image) {
+            var imageId = $(image).data('id');
+
+            if (imageId == '') // Nothing yet uploaded, nothing to download
+                return;
+
+            room.getRoomSetupImage(params.RoomSetup.RoomSetupID, imageId, function (data) {
+                $(image).attr('src', data.DocumentBytes);
+            });
+        });
         return roomSetup;
     };
 

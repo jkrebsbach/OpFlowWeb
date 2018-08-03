@@ -74,8 +74,8 @@
                                 {{#each this.FlowImages}}
                                 <tr>
                                     <td>
-                                        <a href="{{this.FlowImagePath}}" data-alt="{{this.ImageComment}}" data-title="{{this.ImageComment}}" data-lightbox="flow-{{this.FlowImageID}}">
-                                            <img src="{{this.FlowImagePath}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" class="img-thumbnail" />
+                                        <a data-remote="#" class="lightbox-ref" data-alt="{{this.ImageComment}}" data-title="{{this.ImageComment}}" data-lightbox="flow-{{this.FlowImageID}}">
+                                            <img src="#" data-lightbox="media-{{this.FlowImageID}}" data-id="{{this.FlowImageID}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" class="img-thumbnail flow-image" />
                                         </a>
                                         <div>{{this.ImageComment}}</div>
                                     </td>
@@ -84,11 +84,11 @@
                                 {{#each this.SurgeryImages}}
                                 <tr>
                                     <td>
-                                        <a href="{{this.SurgeryImagePath}}" data-alt="{{this.ImageComment}}" data-title="{{this.ImageComment}}" data-lightbox="flow-{{this.SurgeryImageID}}">
-                                            <img src="{{this.SurgeryImagePath}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" data-lightbox="surgery-{{this.SurgeryImageID}}" class="img-thumbnail" />
+                                        <a data-remote="#" class="lightbox-ref" data-alt="{{this.ImageComment}}" data-title="{{this.ImageComment}}" data-lightbox="flow-{{this.SurgeryImageID}}">
+                                            <img src="#" data-lightbox="media-{{this.SurgeryImageID}}" data-id="{{this.SurgeryImageID}}" alt="{{this.ImageComment}}" title="{{this.ImageComment}}" class="img-thumbnail surgery-image" />
                                         </a>
                                         <div>{{this.ImageComment}}</div>
-</td>
+                                    </td>
                                 </tr>
                                 {{/each}}
                             </thead>

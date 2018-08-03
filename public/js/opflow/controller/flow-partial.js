@@ -5,6 +5,7 @@ define([
     'jquery',
     'handlebars',
     'lightbox',
+    'opflow/model/debrief',
     'opflow/model/flows',
     'opflow/model/bundles',
     'opflow/model/procedures',
@@ -12,7 +13,7 @@ define([
     'text!opflow/view/flow/app-content-header.html',
     'text!opflow/view/flow/tabs.html',
     'text!opflow/view/flow/flow-notification-template.html'
-], function($, hbr, lightBox, flows, bundles, procedures, users, headerTemplate, tabsTemplate, flowNotificationTemplate) {
+], function($, hbr, lightBox, debrief, flows, bundles, procedures, users, headerTemplate, tabsTemplate, flowNotificationTemplate) {
 
     var flowId = null;
     var surgeryId = null;
@@ -75,20 +76,25 @@ define([
             Steps = data.Steps;
             Flow = data.Flow;
 
-            $.each(data.Steps, function (index, step) {
-                $.each(step.FlowImages, function (index, flowImage) {
-                    flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
-                        flowId + '&flowImageId=' + flowImage.FlowImageID;
-                });
+            var tabContent = flowTemplate(context);
+            $('#flow-target').html(tabContent);
 
-                $.each(step.SurgeryImages, function (index, surgeryImage) {
-                    surgeryImage.SurgeryImagePath = OpFlow.ApiBaseUrl + '/api/image/surgeryImage?surgeryId=' +
-                        surgeryId + '&surgeryImageId=' + surgeryImage.SurgeryImageID;
+            var flowImages = $('.flow-image');
+            var surgeryImages = $('.surgery-image');
+
+            $.each(flowImages, function (index, flowImage) {
+                var flowImageId = $(flowImage).data('id');
+                debrief.getFlowImage(flowId, flowImageId, function(data) {
+                    $(flowImage).attr('src', data.DocumentBytes);
                 });
             });
 
-            var tabContent = flowTemplate(context);
-            $('#flow-target').html(tabContent);
+            $.each(surgeryImages, function (index, surgeryImage) {
+                var surgeryImageId = $(surgeryImage).data('id');
+                debrief.getSurgeryImage(surgeryId, surgeryImageId, function(data) {
+                    $(surgeryImage).attr('src', data.DocumentBytes);
+                });
+            });
 
             // activate first tab
             $('#flow-target ul.nav-tabs li:first').addClass('active');

@@ -59,6 +59,40 @@ define([
         },
 
         /**
+         * Get flow image
+         */
+        getFlowImage: function (flowId, flowImageId, successCallback) {
+            opflowXhr.withErrorHandler(
+                'get',
+                '/api/image/flowImage?' + $.param(
+                    {
+                        flowId: flowId,
+                        flowImageId: flowImageId
+                    }),
+                {},
+                successCallback,
+                successCallback
+            );
+        },
+
+        /**
+         * Get surgery image
+         */
+        getSurgeryImage: function (surgeryId, surgeryImageId, successCallback) {
+            opflowXhr.withErrorHandler(
+                'get',
+                '/api/image/surgeryImage?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        surgeryImageId: surgeryImageId
+                    }),
+                {},
+                successCallback,
+                successCallback
+            );
+        },
+
+        /**
          * Create new smart phrase
          */
         newSmartPhrase: function (phrase, categoryId, userId, stepId, roleId, successCallback) {

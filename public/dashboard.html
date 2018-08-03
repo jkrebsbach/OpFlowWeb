@@ -567,8 +567,8 @@
         <div class="row p-lg">
             {{#each this}}
             <div class="col col-6 col-lg-6 p-lg">
-                <a href="{{this.FlowImagePath}}" data-alt="{{this.ImageComment}}" data-title="{{this.ImageComment}}" data-lightbox="flow-{{this.FlowImageID}}">
-                    <img src="{{this.FlowImagePath}}" data-lightbox="media-{{this.FlowImageID}}" class="img-thumbnail">
+                <a data-remote="#" class="lightbox-ref" data-alt="{{this.ImageComment}}" data-title="{{this.ImageComment}}" data-lightbox="flow-{{this.FlowImageID}}">
+                    <img src="#" data-lightbox="media-{{this.FlowImageID}}" data-id="{{this.FlowImageID}}" class="img-thumbnail flow-image">
                 </a>
             </div>
             {{/each}}

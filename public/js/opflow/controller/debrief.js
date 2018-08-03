@@ -151,15 +151,6 @@ define([
                     flow = context.Flow;
                     smartPhrases = context.SmartPhrases;
 
-                    $.each(data.FlowImages, function (index, flowImage) {
-                        flowImage.FlowImagePath = OpFlow.ApiBaseUrl + '/api/image/flowImage?flowId=' +
-                            flow.FlowID + '&flowImageId=' + flowImage.FlowImageID;
-                    });
-                    $.each(data.SurgeryImages, function (index, surgeryImage) {
-                        surgeryImage.SurgeryImagePath = OpFlow.ApiBaseUrl + '/api/image/surgeryImage?surgeryId=' +
-                            surgery.SurgeryID + '&surgeryImageId=' + surgeryImage.SurgeryImageID;
-                    });
-
                     var selectedTab = $('.surgery-debrief-element li.active');
                     var activeTabName = '';
                     if (selectedTab.length == 0) {
@@ -180,6 +171,22 @@ define([
 
                     $('.surgery-debrief-element .edit-control').hide();
 
+                    var flowImages = $('.flow-image');
+                    var surgeryImages = $('.surgery-image');
+
+                    $.each(flowImages, function (index, flowImage) {
+                        var flowImageId = $(flowImage).data('id');
+                        debrief.getFlowImage(flow.FlowID, flowImageId, function (data) {
+                            $(flowImage).attr('src', data.DocumentBytes);
+                        });
+                    });
+
+                    $.each(surgeryImages, function (index, surgeryImage) {
+                        var surgeryImageId = $(surgeryImage).data('id');
+                        debrief.getSurgeryImage(surgery.SurgeryID, surgeryImageId, function (data) {
+                            $(surgeryImage).attr('src', data.DocumentBytes);
+                        });
+                    });
 
                     // hack to make select2 width correct
                     $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {

@@ -18,6 +18,7 @@ define([
     'opflow/model/bundles',
     'opflow/model/cards',
     'opflow/model/dashboard',
+    'opflow/model/debrief',
     'opflow/model/flows',
     'opflow/model/image',
     'opflow/model/item',
@@ -48,6 +49,7 @@ define([
     bundles,
     cards,
     dashboard,
+    debrief,
     flows,
     image,
     item,
@@ -503,6 +505,14 @@ define([
         var imageContent = hbr.compile($('#media-image-template').html());
         $('.media-images').html(imageContent(step.FlowImages));
 
+        var flowImages = $('.media-images').find('img.flow-image');
+        $.each(flowImages, function (index, flowImage) {
+            var flowImageId = $(flowImage).data('id');
+            debrief.getFlowImage(surgery.FlowID, flowImageId, function (data) {
+                $(flowImage).attr('src', data.DocumentBytes);
+                $(flowImage).closest('a.lightbox-ref').attr('data-remote', data.DocumentBytes);
+            });
+        });
     }
 
     var loadInstructions = function (stepId) {
