@@ -4,11 +4,12 @@
 define([
     'jquery',
     'handlebars',
+    'opflow/model/cards',
     'opflow/model/room',
     'opflow/model/item',
     'text!opflow/view/room-setup/app-content-header.html',
     'opflow/controller/room-setup-partial'
-], function($, hbr, room, items, headerTemplate, roomSetupPartial) {
+], function($, hbr, cards, room, items, headerTemplate, roomSetupPartial) {
 
     /*******************************************************************************************************************
      * PRIVATE MEMBERS
@@ -69,7 +70,15 @@ define([
             roomSetupModel,
             function (data) {
                 if (roomSetupId == null) {
-                    window.location = '/room-setup.html?roomSetupId=' + data;
+                    roomSetupId = data;
+                    var cardId = getParameterByName('cardId');
+                    if (cardId == null) {
+                        window.location = '/room-setup.html?roomSetupId=' + roomSetupId;
+                    } else {
+                        cards.assignRoomSetup(cardId, roomSetupId, function(data) {
+                            window.location = '/card.html?cardId=' + cardId;
+                        }); 
+                    }
                 } else {
                     location.reload();
                 }

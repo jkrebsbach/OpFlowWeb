@@ -136,7 +136,9 @@ define([
 
         } else {
 
-            
+
+            $('#new-room-setup-btn').attr('href', 'room-setup.html?cardId=' + cardId);
+
             // Fetch available card items from the API
             item.find('equipment', null, null, function(data) { availableItems.equipment = data; });
             item.find('instrument', null, null, function(data) { availableItems.instruments = data; });
