@@ -55,7 +55,9 @@ define([
                 ItemQuantity: 0,
                 ItemCost: 0
             }
-        ]
+        ],
+        EquipmentItems: [],
+        InstrumentItems: []
     };
 
     /**
@@ -120,6 +122,7 @@ define([
         roomSetup.StaffPositions = [];
         roomSetup.SetupEquipment = [];
         roomSetup.SetupItems = [];
+        roomSetup.SetupImages = [];
 
         // Update the model with values from the current state of the UI
         roomSetup.RoomTypeID = $('#room-type').val();
@@ -132,8 +135,8 @@ define([
         $('.room-setup-staff-position').each(function() {
             var $this = $(this);
             var staffPosition = {
-                StaffRoleID: $this.data('role-id'),
-                StaffPosition: $this.find('select').find(':selected').val()
+                StaffRoleID: $this.find('select.setup-staff-role').find(':selected').val(),
+                StaffPosition: $this.find('select.setup-staff-position').find(':selected').val()
             };
             roomSetup.StaffPositions.push(staffPosition);
         });
@@ -142,22 +145,33 @@ define([
         $('#room-setup-equipment-table').find('.room-setup-equipment').each(function() {
             var $this = $(this);
             var setupEquipment = {
-                ItemID: $this.data('item-id'),
-                ItemDescription: $this.find('.item-description').text(),
-                EquipmentPosition: $this.find('select').find(':selected').val(),
+                ItemID: $this.find('select.setup-equipment-item').find(':selected').val(),
+                ItemDescription: $this.find('select.setup-equipment-item').find(':selected').text(),
+                EquipmentPosition: $this.find('select.setup-equipment-position').find(':selected').val(),
                 RoomSetupEquipmentID: $this.data('room-setup-equipment-id')
             };
             roomSetup.SetupEquipment.push(setupEquipment);
         });
 
+        // Add Setup Instruments to the data model
         $('.room-setup-item').each(function() {
             var $this = $(this);
             var setupItem = {
-                ItemID: $this.data('item-id'),
-                ItemQuantity: $this.find('.setup-item-quantity').text(),                        // User-entered
-                RoomSetupItemID: null               // Pass the existing one if one exists.
+                ItemID: $this.find('select.setup-instrument-item').find(':selected').val(),
+                ItemQuantity: $this.find('select.setup-item-quantity').find(':selected').val(),                       // User-entered
+                RoomSetupItemID: $this.data('setup-item-id')     // Pass the existing one if one exists.
             };
             roomSetup.SetupItems.push(setupItem);
+        });
+
+        // Add Image Labels to the data model
+        $('.room-setup-image').each(function () {
+            var $this = $(this);
+            var setupImage = {
+                RoomSetupImageID: $this.data('id'),
+                Label: $this.find('.room-setup-label').val()     // Pass the existing one if one exists.
+            };
+            roomSetup.SetupImages.push(setupImage);
         });
 
         return roomSetup;
@@ -210,13 +224,13 @@ define([
 
         // Add Role Names to each station
         for (var i = 0; i < roomSetup.StaffPositions.length; i++) {
-            if (roomSetup.StaffPositions[i].StaffPosition != '') {
-                roomSetup.StaffPositions[i].ItemDescription =
-                        window.getStaffRoleNameByStaffRoleId(roomSetup.StaffPositions[i].StaffRoleID) +
-                        _getSurgeryUser(roomSetup.StaffPositions[i].StaffRoleID);
-                itemsByStation[roomSetup.StaffPositions[i].StaffPosition.toLowerCase()].push(
-                    roomSetup.StaffPositions[i]
-                );
+            var position = roomSetup.StaffPositions[i];
+
+            if (position.StaffPosition != '') {
+                var roleName = window.getStaffRoleNameByStaffRoleId(position.StaffRoleID);
+
+                position.ItemDescription = roleName + _getSurgeryUser(position.StaffRoleID);
+                itemsByStation[position.StaffPosition.toLowerCase()].push(position);
             }
         }
 
@@ -302,6 +316,12 @@ define([
                     });
                 });
 
+                // initialize selects where appropriate
+                $.each($('select.initializable'), function (index, select) {
+                    var $select = $(select);
+                    $select.val($select.data('original-value'));
+                });
+
                 $('#room-setup-description').html(roomSetup.SetupName);
 
                 // Update UI based on fetched data
@@ -347,6 +367,16 @@ define([
          * @private
          */
         getRoomSetupModelFromCurrentUiState: _getRoomSetupModelFromCurrentUiState,
+
+        getEquipmentItems: function() {
+            return params.EquipmentItems;
+        },
+        getStaffRoles: function () {
+            return params.StaffRoles;
+        },
+        getInstrumentItems: function () {
+            return params.InstrumentItems;
+        },
 
         refreshPatientPositionPlaceholders: _refreshPatientPositionPlaceholders,
 

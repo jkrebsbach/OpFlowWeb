@@ -212,9 +212,15 @@
     </div>
 
 
-<script id="create-equipment-setup-item" type="text/x-handlebars-template">
+    <script id="create-equipment-setup-item" type="text/x-handlebars-template">
         <tr class="room-setup-equipment" data-item-id="{{ItemID}}" data-room-setup-equipment-id="{{RoomSetupEquipmentID}}">
-            <td class="item-description">{{ItemDescription}}</td>
+            <td class="item-description">
+                <select class="setup-equipment-item">
+                    {{#each EquipmentItems}}
+                    <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
+                    {{/each}}
+                </select>
+            </td>
             <td>
                 <select class="setup-equipment-position">
                     <option value=""> </option>
@@ -237,8 +243,14 @@
     </script>
 
     <script id="create-staff-position" type="text/x-handlebars-template">
-        <tr class="room-setup-staff-position" data-role-id="{{RoleID}}" data-room-setup-staff-id="{{RoomSetupStaffID}}">
-            <td class="role-description">{{StaffRole}}</td>
+        <tr class="room-setup-staff-position">
+            <td class="role-description">
+                <select class="setup-staff-role">
+                    {{#each StaffRoles}}
+                    <option value="{{this.RoleID}}">{{this.RoleName}}</option>
+                    {{/each}}
+                </select>
+            </td>
             <td>
                 <select class="setup-staff-position">
                     <option value=""> </option>
@@ -261,16 +273,23 @@
     </script>
 
     <script id="create-instrument-setup-item" type="text/x-handlebars-template">
-        <tr class="room-setup-item" data-item-id="{{ItemID}}">
-            <td>{{ItemDescription}}</td>
+        <tr class="room-setup-item">
+            <td>
+                <select class="setup-instrument-item">
+                    {{#each InstrumentItems}}
+                    <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
+                    {{/each}}
+                </select>
+            </td>
             <td></td>
-            <td class="setup-item-quantity">{{ItemQuantity}}</td>
+            <td class="setup-item-quantity">
+                <input class="setup-item-quantity" value="0">
+            </td>
             <td>
                 <a class="remove-setup-item" href="#"><em class="icon-close"></em></a>
             </td>
         </tr>
     </script>
-
 
     <!-- Edit Room Setup Name Modal -->
     <div class="modal" id="edit-name-modal" role="dialog" aria-hidden="true">

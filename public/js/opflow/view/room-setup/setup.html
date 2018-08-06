@@ -2,8 +2,9 @@
     <div class="col  {{#if readOnly}}col-12 col-lg-12{{else}}col-7 col-lg-7{{/if}}">
 
 
+        {{#if notReadOnly}}
         <!-- START panel-->
-        <div class="panel panel-default {{#if readOnly}}hidden{{/if}}">
+        <div class="panel panel-default">
             <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Setup Equipment</div>
             <div class="panel-body">
                 <!-- START table-responsive-->
@@ -13,15 +14,21 @@
                             <tr>
                                 <th>Equipment</th>
                                 <th>Position</th>
-                                <th></th>
+                                <th><a id="add-equipment-item" href="#"><em class="icon-plus"></em></a></th>
                             </tr>
                         </thead>
                         <tbody>
                             {{#each RoomSetup.SetupEquipment}}
                             <tr class="room-setup-equipment" data-item-id="{{this.ItemID}}" data-room-setup-equipment-id="{{this.RoomSetupEquipmentID}}">
-                                <td class="item-description">{{this.ItemDescription}}</td>
+                                <td class="item-description">
+                                    <select class="setup-equipment-item initializable" data-original-value="{{this.ItemID}}">
+                                        {{#each ../EquipmentItems}}
+                                        <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
+                                        {{/each}}
+                                    </select>
+                                </td>
                                 <td>
-                                    <select class="setup-equipment-position" {{#if readOnly}} disabled{{/if}}>
+                                    <select class="setup-equipment-position">
                                         <option value=""> </option>
                                         <option value="H3" {{#ifvalue this.EquipmentPosition value="H3"}} selected="selected" {{/ifvalue}}>Head</option>
                                         <option value="H2" {{#ifvalue this.EquipmentPosition value="H2"}} selected="selected" {{/ifvalue}}>Left Shoulder</option>
@@ -36,40 +43,11 @@
                                     </select>
                                 </td>
                                 <td>
-                                    <a class="remove-equipment-item" href="#"><em class="icon-close {{#if readOnly}}hidden{{/if}}"></em></a>
+                                    <a class="remove-equipment-item" href="#"><em class="icon-close"></em></a>
                                 </td>
                             </tr>
                             {{/each}}
                         </tbody>
-                        <tfoot>
-                            <tr>
-                                <td>
-                                    <select id="new-setup-equipment-item" {{#if readOnly}} disabled{{/if}}>
-                                        {{#each EquipmentItems}}
-                                        <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
-                                        {{/each}}
-                                    </select>
-                                </td>
-                                <td>
-                                    <select id="new-setup-equipment-position" {{#if readOnly}} disabled{{/if}}>
-                                        <option value=""> </option>
-                                        <option value="H3">Head</option>
-                                        <option value="H2">Left Shoulder</option>
-                                        <option value="A2">Left Arm</option>
-                                        <option value="T2">Left Upper Leg</option>
-                                        <option value="L2">Left Lower Leg</option>
-                                        <option value="L3">Feet</option>
-                                        <option value="L1">Right Lower Leg</option>
-                                        <option value="T1">Right Upper Leg</option>
-                                        <option value="A1">Right Arm</option>
-                                        <option value="H1">Right Shoulder</option>
-                                    </select>
-                                </td>
-                                <td>
-                                    <a id="add-equipment-item" href="#"><em class="icon-plus  {{#if readOnly}}hidden{{/if}}"></em></a>
-                                </td>
-                            </tr>
-                        </tfoot>
                     </table>
                 </div>
                 <!-- END table-responsive-->
@@ -77,7 +55,7 @@
         </div>
         <!-- END panel-->
         <!-- START panel-->
-        <div class="panel panel-default {{#if readOnly}}hidden{{/if}}" id="setup-items-panel">
+        <div class="panel panel-default" id="setup-items-panel">
             <div class="panel-heading"><span class="add-sign"><em class="icon-plus"></em></span> Setup Items</div>
             <div class="panel-body">
                 <!-- START table-responsive-->
@@ -88,44 +66,36 @@
                                 <th>Instrument</th>
                                 <th>Cost</th>
                                 <th>Quantity</th>
-                                <th></th>
+                                <th><a id="add-instrument-item" href="#"><em class="icon-plus {{#if readOnly}}hidden{{/if}}"></em></a></th>
                             </tr>
                         </thead>
                         <tbody>
                             {{#each RoomSetup.SetupItems}}
-                            <tr class="room-setup-item" data-item-id="{{this.ItemID}}">
-                                <td>{{this.ItemDescription}}</td>
-                                <td>${{this.ItemCost}}</td>
-                                <td class="setup-item-quantity">{{this.ItemQuantity}}</td>
+                            <tr class="room-setup-item" data-setup-item-id="{{this.RoomSetupItemID}}">
                                 <td>
-                                    <a class="remove-setup-item" href="#"><em class="icon-close {{#if readOnly}}hidden{{/if}}"></em></a>
-                                </td>
-                            </tr>
-                            {{/each}}
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td>
-                                    <select id="new-setup-instrument-item" {{#if readOnly}} disabled{{/if}}>
-                                        {{#each InstrumentItems}}
+                                    <select class="setup-instrument-item initializable" data-original-value="{{this.ItemID}}">
+                                        {{#each ../InstrumentItems}}
                                         <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
                                         {{/each}}
                                     </select>
                                 </td>
-                                <td></td>
+                                <td>${{this.ItemCost}}</td>
                                 <td>
-                                    <input id="new-setup-item-quantity" value="" {{#if readOnly}} disabled{{/if}}>
+                                    <input class="setup-item-quantity" value="{{this.ItemQuantity}}">
                                 </td>
                                 <td>
-                                    <a id="add-instrument-item" href="#"><em class="icon-plus {{#if readOnly}}hidden{{/if}}"></em></a>
+                                    <a class="remove-setup-item" href="#"><em class="icon-close"></em></a>
                                 </td>
                             </tr>
-                        </tfoot>
+                            {{/each}}
+                        </tbody>
                     </table>
                 </div>
                 <!-- END table-responsive-->
             </div>
         </div>
+
+        {{/if}}
         <!-- END panel-->
         <!-- START panel-->
         <div class="panel panel-default">
@@ -185,79 +155,57 @@
 
     </div>  <!-- End Left Side -->
 
-    <div class="col {{#if readOnly}}col-12 col-lg-12{{else}}col-5 col-lg-5{{/if}}">  <!-- Begin Right Side -->
-
-
+    <div class="col {{#if readOnly}}col-12 col-lg-12{{else}}col-5 col-lg-5{{/if}}">
+        <!-- Begin Right Side -->
+        {{#if notReadOnly}}
         <!-- START panel-->
-        <div class="panel panel-default {{#if readOnly}}hidden{{/if}}">
+        <div class="panel panel-default">
             <div class="panel-body">
                 <div class="table-responsive">
                     <table class="table">
                         <thead>
                             <tr>
                                 <th>Staff Positions</th>
-                                <th></th>
+                                <th><a id="add-staff-position" href="#"><em class="icon-plus"></em></a></th>
                             </tr>
                         </thead>
                         <tbody>
                             {{#each RoomSetup.StaffPositions}}
-                                <tr class="room-setup-staff-position" data-role-id="{{this.StaffRoleID}}" data-position="{{this.StaffPosition}}">
-                                    <td>{{roleName this.StaffRoleID}}</td>
-                                    <td>
-                                        <select {{#if readOnly}}disabled{{/if}}>
-                                            <option value="H3" {{#ifvalue this.StaffPosition value="H3"}}selected="selected"{{/ifvalue}}>Head</option>
-                                            <option value="H2" {{#ifvalue this.StaffPosition value="H2"}}selected="selected"{{/ifvalue}}>Left Shoulder</option>
-                                            <option value="A2" {{#ifvalue this.StaffPosition value="A2"}}selected="selected"{{/ifvalue}}>Left Arm</option>
-                                            <option value="T2" {{#ifvalue this.StaffPosition value="T2"}}selected="selected"{{/ifvalue}}>Left Upper Leg</option>
-                                            <option value="L2" {{#ifvalue this.StaffPosition value="L2"}}selected="selected"{{/ifvalue}}>Left Lower Leg</option>
-                                            <option value="L3" {{#ifvalue this.StaffPosition value="L3"}}selected="selected"{{/ifvalue}}>Feet</option>
-                                            <option value="L1" {{#ifvalue this.StaffPosition value="L1"}}selected="selected"{{/ifvalue}}>Right Lower Leg</option>
-                                            <option value="T1" {{#ifvalue this.StaffPosition value="T1"}}selected="selected"{{/ifvalue}}>Right Upper Leg</option>
-                                            <option value="A1" {{#ifvalue this.StaffPosition value="A1"}}selected="selected"{{/ifvalue}}>Right Arm</option>
-                                            <option value="H1" {{#ifvalue this.StaffPosition value="H1"}}selected="selected"{{/ifvalue}}>Right Shoulder</option>
-                                        </select>
-                                    </td>
-                                    <td>
-                                        <a class="remove-staff-position" href="#"><em class="icon-close {{#if readOnly}}hidden{{/if}}"></em></a>
-                                    </td>
-                                </tr>
+                            <tr class="room-setup-staff-position" data-role-id="{{this.StaffRoleID}}" data-position="{{this.StaffPosition}}">
+                                <td>
+                                    <select class="setup-staff-role initializable" data-original-value="{{this.StaffRoleID}}">
+                                        {{#each ../StaffRoles}}
+                                        <option value="{{this.RoleID}}">{{this.RoleName}}</option>
+                                        {{/each}}
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="setup-staff-position">
+                                        <option value="H3" {{#ifvalue this.StaffPosition value="H3"}} selected="selected" {{/ifvalue}}>Head</option>
+                                        <option value="H2" {{#ifvalue this.StaffPosition value="H2"}} selected="selected" {{/ifvalue}}>Left Shoulder</option>
+                                        <option value="A2" {{#ifvalue this.StaffPosition value="A2"}} selected="selected" {{/ifvalue}}>Left Arm</option>
+                                        <option value="T2" {{#ifvalue this.StaffPosition value="T2"}} selected="selected" {{/ifvalue}}>Left Upper Leg</option>
+                                        <option value="L2" {{#ifvalue this.StaffPosition value="L2"}} selected="selected" {{/ifvalue}}>Left Lower Leg</option>
+                                        <option value="L3" {{#ifvalue this.StaffPosition value="L3"}} selected="selected" {{/ifvalue}}>Feet</option>
+                                        <option value="L1" {{#ifvalue this.StaffPosition value="L1"}} selected="selected" {{/ifvalue}}>Right Lower Leg</option>
+                                        <option value="T1" {{#ifvalue this.StaffPosition value="T1"}} selected="selected" {{/ifvalue}}>Right Upper Leg</option>
+                                        <option value="A1" {{#ifvalue this.StaffPosition value="A1"}} selected="selected" {{/ifvalue}}>Right Arm</option>
+                                        <option value="H1" {{#ifvalue this.StaffPosition value="H1"}} selected="selected" {{/ifvalue}}>Right Shoulder</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <a class="remove-staff-position" href="#"><em class="icon-close"></em></a>
+                                </td>
+                            </tr>
                             {{/each}}
                         </tbody>
-                        <tfoot>
-                        <tr>
-                            <td>
-                                <select id="new-setup-staff-role" {{#if readOnly}}disabled{{/if}}>
-                                    {{#each StaffRoles}}
-                                    <option value="{{this.RoleID}}">{{this.RoleName}}</option>
-                                    {{/each}}
-                                </select>
-                            </td>
-                            <td>
-                                <select id="new-setup-staff-position" {{#if readOnly}}disabled{{/if}}>
-                                    <option value=""> </option>
-                                    <option value="H3">Head</option>
-                                    <option value="H2">Left Shoulder</option>
-                                    <option value="A2">Left Arm</option>
-                                    <option value="T2">Left Upper Leg</option>
-                                    <option value="L2">Left Lower Leg</option>
-                                    <option value="L3">Feet</option>
-                                    <option value="L1">Right Lower Leg</option>
-                                    <option value="T1">Right Upper Leg</option>
-                                    <option value="A1">Right Arm</option>
-                                    <option value="H1">Right Shoulder</option>
-                                </select>
-                            </td>
-                            <td>
-                                <a id="add-staff-position" href="#"><em class="icon-plus  {{#if readOnly}}hidden{{/if}}"></em></a>
-                            </td>
-                        </tr>
-                        </tfoot>
                     </table>
                 </div>
             </div>
         </div>
         <!-- End Panel -->
-    
+        {{/if}}
+
         <!-- START panel-->
         <div class="panel panel-default">
             <div class="panel-body">
@@ -266,45 +214,40 @@
                         <thead>
                             <tr>
                                 <th>Images</th>
+                                <th><a id="add-setup-image" href="#"><em class="icon-plus"></em></a></th>
                             </tr>
                         </thead>
                         <tbody>
-                        {{#each RoomSetup.SetupImages}}
-                            {{#if ../readOnly}}
-                            <tr>
+                            <tr id="add-image-row" style="display: none;">
+                                <td>
+                                    <input id="room-setup-image-upload" type="file" />
+                                </td>
+                                <td><input id="new-image-label" type="text" /></td>
+                                <td>
+                                    <a id="upload-setup-image" href="#" data-id="{{RoomSetupImageID}}"><em class="icon-check"></em></a>
+                                </td>
+                            </tr>
+                            {{#each RoomSetup.SetupImages}}
+                            <tr class="room-setup-image" data-id="{{RoomSetupImageID}}">
+                                {{#if ../readOnly}}
                                 <td><img class="img-thumbnail img-responsive setup-image" src="#" data-id="{{RoomSetupImageID}}" /></td>
                                 <td><p>{{Label}}</p></td>
-                            </tr>
-                            {{else}}
-                            <tr>
+                                {{else}}
                                 <td><img class="img-thumbnail img-responsive setup-image" src="#" data-id="{{RoomSetupImageID}}" /></td>
                                 <td><input type="text" class="room-setup-label" value="{{Label}}" /></td>
                                 <td>
-                                    <a class="update-setup-image" href="#" data-id="{{RoomSetupImageID}}"><em class="icon-check"></em></a>
-                                    <a class="remove-setup-image" href="#" data-id="{{RoomSetupImageID}}"><em class="icon-close"></em></a>
+                                    <a class="remove-setup-image" href="#"><em class="icon-close"></em></a>
                                 </td>
+                                {{/if}}
                             </tr>
-                            {{/if}}
-                        {{/each}}
+                            {{else}}
+                            {{/each}}
                         </tbody>
-                        {{#if notReadOnly}}
-                        <tfoot>
-                        <tr>
-                            <td>
-                                <input id="room-setup-image-upload" type="file" />
-                            </td>
-                            <td><input id="new-image-label" type="text" /></td>
-                            <td>
-                                <a id="add-setup-image" href="#"><em class="icon-plus"></em></a>
-                            </td>
-                        </tr>
-                        </tfoot>
-                        {{/if}}
                     </table>
                 </div>
             </div>
-    
-        <!-- End Panel-->
+
+            <!-- End Panel-->
         </div>
     </div>
 </div>

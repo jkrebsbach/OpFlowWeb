@@ -37,7 +37,7 @@ define([
         roomSetupPartial.showRoomSetup(roomSetupId, false, function(context) {
 
             if (context.RoomSetup == null) {
-                context.RoomSetup = { SetupName: 'New Room Setup' };
+                context.RoomSetup = { };
             }
 
             // Insert the compiled app-header-template into the DOM.
@@ -120,38 +120,18 @@ define([
         });
 
         // Event handler for Remove Setup Equipment and Remove Setup Item buttons
-        $setupTarget.on('click', '.remove-equipment-item,.remove-setup-item,.remove-staff-position', function(e) {
+        $setupTarget.on('click', '.remove-equipment-item,.remove-setup-item,.remove-staff-position,.remove-setup-image', function(e) {
             e.preventDefault();
             $(this).closest('tr').remove();
         });
 
-        // Event handler for Remove Setup Equipment and Remove Setup Item buttons
-        $setupTarget.on('click', '.remove-setup-image', function (e) {
-            e.preventDefault();
-            var proceed = confirm('Delete selected image?');
-
-            if (!proceed)
-                return;
-
-            var roomSetupId = $(this).data('id');
-            room.deleteRoomSetupImage(roomSetupId, function (data) {
-                button.closest('tr').remove();
-            });
-        });
-
-        // Event handler for Remove Setup Equipment and Remove Setup Item buttons
-        $setupTarget.on('click', '.update-setup-image', function (e) {
+        $setupTarget.on('click', '#add-setup-image', function (e) {
             e.preventDefault();
 
-            var roomSetupId = $(this).data('id');
-            var label = $(this).closest('tr').find('.room-setup-label').val();
-
-            room.updateRoomSetupImage(roomSetupId, label, function (data) {
-                alert('Label updated successful');
-            });
+            $('#add-image-row').show();
         });
 
-        $setupTarget.on('click', '#add-setup-image', function(e) {
+        $setupTarget.on('click', '#upload-setup-image', function (e) {
             e.preventDefault();
 
             uploadImage($(this));
@@ -161,12 +141,8 @@ define([
         $setupTarget.on('click', '#add-equipment-item', function(e) {
             e.preventDefault();
             var $this = $(this);
-            var $selectedItem = $('#new-setup-equipment-item').find(':selected');
             var context = {
-                ItemDescription: $selectedItem.text(),
-                ItemID: $selectedItem.val(),
-                EquipmentPosition: $('#new-setup-equipment-position').val(),
-                RoomSetupEquipmentID: ''
+                EquipmentItems: roomSetupPartial.getEquipmentItems()
             };
             // Add a new row to the table.
             // TODO: Add caching so that the Handlebars template is not compiled more than once.
@@ -182,13 +158,8 @@ define([
         $setupTarget.on('click', '#add-staff-position', function (e) {
             e.preventDefault();
             var $this = $(this);
-            var $selectedItem = $('#new-setup-staff-position').find(':selected');
             var context = {
-                PositionDescription: $selectedItem.text(),
-                StaffPosition: $selectedItem.val(),
-                StaffRole: $('#new-setup-staff-role').find(':selected').text(),
-                RoleID: $('#new-setup-staff-role').val(),
-                RoomSetupStaffID: ''
+                StaffRoles: roomSetupPartial.getStaffRoles()
             };
             // Add a new row to the table.
             // TODO: Add caching so that the Handlebars template is not compiled more than once.
@@ -204,11 +175,8 @@ define([
         $setupTarget.on('click', '#add-instrument-item', function(e) {
             e.preventDefault();
             var $this = $(this);
-            var $selectedItem = $('#new-setup-instrument-item').find(':selected');
             var context = {
-                ItemDescription: $selectedItem.text(),
-                ItemID: $selectedItem.val(),
-                ItemQuantity: $('#new-setup-item-quantity').val()
+                InstrumentItems: roomSetupPartial.getInstrumentItems()
             };
             // Add a new row to the table.
             // TODO: Add caching so that the Handlebars template is not compiled more than once.

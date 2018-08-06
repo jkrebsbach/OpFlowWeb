@@ -1896,7 +1896,7 @@
     window.getStaffRoleNameByStaffRoleId = function(roleId)
     {
         var roleName;
-        switch (roleId) {
+        switch (parseInt(roleId)) {
             case 1: roleName = 'Surgeon'; break;
             case 2: roleName = 'Circulator'; break;
             case 3: roleName = 'Surgical Tech'; break;
