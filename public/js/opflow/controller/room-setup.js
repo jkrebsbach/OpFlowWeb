@@ -63,7 +63,7 @@ define([
     var updateRoomSetup = function(roomSetupModel)
     {
         roomSetupModel.RoomTypeID = $('#room-type').val();
-        roomSetupModel.SetupName = $('#edit-name-link').text();
+        roomSetupModel.SetupName = $('#setup-name').val();
         room.updateSetup(
             roomSetupId,
             roomSetupModel,

@@ -132,7 +132,6 @@ define([
         $('.room-setup-staff-position').each(function() {
             var $this = $(this);
             var staffPosition = {
-                RoomSetupID: params.RoomSetup.RoomSetupID,
                 StaffRoleID: $this.data('role-id'),
                 StaffPosition: $this.find('select').find(':selected').val()
             };
@@ -143,7 +142,6 @@ define([
         $('#room-setup-equipment-table').find('.room-setup-equipment').each(function() {
             var $this = $(this);
             var setupEquipment = {
-                RoomSetupID: params.RoomSetup.RoomSetupID,
                 ItemID: $this.data('item-id'),
                 ItemDescription: $this.find('.item-description').text(),
                 EquipmentPosition: $this.find('select').find(':selected').val(),
@@ -155,7 +153,6 @@ define([
         $('.room-setup-item').each(function() {
             var $this = $(this);
             var setupItem = {
-                RoomSetupID: params.RoomSetup.RoomSetupID,
                 ItemID: $this.data('item-id'),
                 ItemQuantity: $this.find('.setup-item-quantity').text(),                        // User-entered
                 RoomSetupItemID: null               // Pass the existing one if one exists.
@@ -163,18 +160,6 @@ define([
             roomSetup.SetupItems.push(setupItem);
         });
 
-        var images = $('.setup-image');
-
-        $.each(images, function (idx, image) {
-            var imageId = $(image).data('id');
-
-            if (imageId == '') // Nothing yet uploaded, nothing to download
-                return;
-
-            room.getRoomSetupImage(params.RoomSetup.RoomSetupID, imageId, function (data) {
-                $(image).attr('src', data.DocumentBytes);
-            });
-        });
         return roomSetup;
     };
 
@@ -303,6 +288,19 @@ define([
                 context.notReadOnly = !readOnly;        // Because Handlebars.
 
                 $('#setup-target').html(compiledSetup(context));
+
+                var images = $('.setup-image');
+
+                $.each(images, function (idx, image) {
+                    var imageId = $(image).data('id');
+
+                    if (imageId == '') // Nothing yet uploaded, nothing to download
+                        return;
+
+                    room.getRoomSetupImage(roomSetupId, imageId, function (data) {
+                        $(image).attr('src', data.DocumentBytes);
+                    });
+                });
 
                 $('#room-setup-description').html(roomSetup.SetupName);
 
