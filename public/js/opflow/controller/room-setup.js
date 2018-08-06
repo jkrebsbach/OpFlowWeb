@@ -35,6 +35,10 @@ define([
         // Display the Room Setup Partial for the current roomSetupId.
         roomSetupPartial.showRoomSetup(roomSetupId, false, function(context) {
 
+            if (context.RoomSetup == null) {
+                context.RoomSetup = { SetupName: 'New Room Setup' };
+            }
+
             // Insert the compiled app-header-template into the DOM.
             $('#content-app-heading').html(compiledHeader(context));
 
@@ -63,8 +67,12 @@ define([
         room.updateSetup(
             roomSetupId,
             roomSetupModel,
-            function(data) {
-                location.reload();
+            function (data) {
+                if (roomSetupId == null) {
+                    window.location = '/room-setup.html?roomSetupId=' + data;
+                } else {
+                    location.reload();
+                }
             }
         );
     };
@@ -222,6 +230,11 @@ define([
     };
 
     var uploadImage = function() {
+
+        if (roomSetupId == null) {
+            alert('Please save room setup before adding images');
+            return;
+        }
 
         var fileSource = $('#room-setup-image-upload')[0];
         var label = $('#new-image-label').val();

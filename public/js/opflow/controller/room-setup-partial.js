@@ -282,13 +282,7 @@ define([
         showRoomSetup: function(roomSetupId, readOnly, successCallback)
         {
             var compiledSetup = hbr.compile(setupTemplate);
-            if (roomSetupId == null) {
-                var context = {};
-                $('#setup-target').html(compiledSetup(context));
-                successCallback(context);
-                return;
-            }
-
+            
             // Get room setup data
             room.getSetupDetail(roomSetupId, function(roomSetupData) {
                 var context = roomSetupData;
