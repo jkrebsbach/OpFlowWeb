@@ -76,7 +76,7 @@ define(['jquery',
                     procedureList = data;
 
                     $.each(data, function () {
-                        var html = '<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>';
+                        var html = '<option value="' + this.ProcedureID + '">' + this.CPTCode + ' - ' + this.ProcedureDescription + '</option>';
                         $('.procedure-id').append(html);
                     });
                 }
@@ -201,7 +201,7 @@ define(['jquery',
 
             $.each(procedureList, function () {
                 if (this.SpecialtyID == specialtyId) {
-                    html = '<option value="' + this.ProcedureID + '">' + this.ProcedureDescription + '</option>';
+                    html = '<option value="' + this.ProcedureID + '">' + this.CPTCode + ' - ' + this.ProcedureDescription + '</option>';
                     procedures.append(html);
                 }
             });
