@@ -1,4 +1,4 @@
-define(['jquery'], function($) {
+define(['jquery', 'deployment'], function($, deployment) {
 
     var apiBaseUrl = OpFlow.ApiBaseUrl;
 

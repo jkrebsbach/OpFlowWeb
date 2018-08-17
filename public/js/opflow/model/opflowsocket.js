@@ -1,7 +1,8 @@
 define(['jquery',
+    'deployment',
     'signalr_core',
     'signalr_hubs'
-], function ($, signalr_core, signalr_hubs) {
+], function ($, deployment, signalr_core, signalr_hubs) {
 
     var apiBaseUrl = OpFlow.ApiBaseUrl;
     var appHub = null;
