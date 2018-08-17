@@ -498,3 +498,28 @@ thead.fixedHeader th {
 .lightbox-ref {
     cursor: pointer;
 }
+
+.table-fixed tbody {
+    height: 400px;
+    overflow-y: auto;
+    background: white;
+    width: 100%;
+}
+.table-fixed thead,
+.table-fixed tbody,
+.table-fixed tr,
+.table-fixed td,
+.table-fixed th {
+    display: block;
+}
+.table-fixed tr:after {
+    content: "";
+    display: block;
+    visibility: hidden;
+    clear: both;
+}
+.table-fixed tbody td,
+.table-fixed thead > tr > th {
+    float: left;
+    border-bottom: 0;
+}

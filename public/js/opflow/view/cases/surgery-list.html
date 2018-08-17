@@ -1,62 +1,65 @@
 {{#each this}}
     <tr class="surgery-event" data-surgery-id="{{SurgeryID}}" style="{{showPatient}}">
-        <td class="surgery-link" style="cursor: pointer;">
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{Patient.LastName}}, {{Patient.FirstName}} {{Patient.MiddleInitial}}
         </td>
-        <td class="surgery-link" style="cursor: pointer;">
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
         </td>
-        <td class="surgery-link" style="cursor: pointer;">
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{formatDate ActualStartTime 'M/D/YYYY HH:mm'}}
         </td>
-        <td class="surgery-link" style="cursor: pointer;">
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{formatDate EstimatedCompletionTime 'M/D/YYYY HH:mm'}}
         </td>
-        <td class="surgery-link" style="cursor: pointer;">
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{formatDate ActualCompletionTime 'M/D/YYYY HH:mm'}}
         </td>
-        <td class="surgery-link" style="cursor: pointer;">
-            {{RoomDescription}}
-        </td>
-        <td class="surgery-link" style="cursor: pointer;">
-            {{Patient.PatientAge}}
-        </td>
-        <td class="surgery-link" style="cursor: pointer;">
-            {{Patient.Gender}}
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
+            <div class="row">
+                <div class="col-md-4">{{RoomDescription}}</div>
+                <div class="col-md-2">{{Patient.PatientAge}}</div>
+                <div class="col-md-4">{{Patient.Gender}}</div>
+            </div>
         </td>
         {{#if openCase}}
         {{else}}
         {{/if}}
-        <td class="surgery-link" style="cursor: pointer;">
-            {{#ifvalue SurgeryStatus value="A"}}
-            Active
-            {{/ifvalue}}
-            {{#ifvalue SurgeryStatus value="O"}}
-            Open
-            {{/ifvalue}}
-            {{#ifvalue SurgeryStatus value="C"}}
-            Closed
-            {{/ifvalue}}
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
+            <div class="row">
+                <div class="col-md-4">
+                    {{#ifvalue SurgeryStatus value="A"}}
+                    Active
+                    {{/ifvalue}}
+                    {{#ifvalue SurgeryStatus value="O"}}
+                    Open
+                    {{/ifvalue}}
+                    {{#ifvalue SurgeryStatus value="C"}}
+                    Closed
+                    {{/ifvalue}}
+                </div>
+                
+                <div class="col-md-8">
+                    {{FlowStepDescription}}
+                </div>
+            </div>
         </td>
-        <td class="surgery-link" style="cursor: pointer;">
-            {{FlowStepDescription}}
-        </td>
-        <td class="surgery-link" style="cursor: pointer;">
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{CPTCode}}
         </td>
-        <td class="surgery-link" style="cursor: pointer;">
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{ProcedureDescription}}
         </td>
-        <td class="surgery-link" style="cursor: pointer;">
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{SurgeryTeam}}
         </td>
-        <td>
+        <td class="col-md-1 ">
             <label class="switch switch-sm">
                 <input class="surgery-select" type="checkbox" data-surgery-id="{{SurgeryID}}">
                 <span></span>
             </label>
         </td>
-        <td>
+        <td class="col-md-1">
             <a href="/surgery.html?surgeryId={{SurgeryID}}" class='btn btn-success edit-button' role='button' data-surgery-id='" + surgeryId + "'>EDIT SURGERY</a>
             <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-primary dashboard-button' role='button' data-surgery-id='" + surgeryId + "'>DASHBOARD</a>
             {{#if needReview}}
