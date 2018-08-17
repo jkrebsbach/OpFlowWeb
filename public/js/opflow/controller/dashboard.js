@@ -187,7 +187,7 @@ define([
     var tabOpen = false;
     var slidersObjects = {};
 
-    var initSliders = function () {
+    var initSliders = function() {
         calculateTotals();
 
         // make sure we've opened the tab window
@@ -201,7 +201,7 @@ define([
 
             slidersObjects[activeTab.attr('id')] = true;
         }
-    }
+    };
 
     /**
      * Assigns a item use count for this surgery.
@@ -248,7 +248,7 @@ define([
         });
     };
 
-    var calculateTotals = function () {
+    var calculateTotals = function() {
         var activeTab = $('#select-counts-modal div.tab-pane.active');
         var itemRows = activeTab.find('tr.item-usage-count');
 
@@ -264,7 +264,7 @@ define([
         $.each(itemRows,
             function(index, itemRowElement) {
                 var itemRow = $(itemRowElement);
-                
+
                 var itemUsage = itemRow.find('input.slider').val();
                 var itemQuantity = itemRow.find('input.slider').data('slider-max');
                 var itemAdded = itemRow.find('.custom-item-added').val();
@@ -283,7 +283,7 @@ define([
                 usageCount += itemUsage;
                 addedCount += itemAdded;
                 totalCount += itemTotal;
-                
+
                 count1 += (pass1 ? itemQuantity : 0);
                 count2 += (pass2 ? itemQuantity : 0);
                 count3 += (pass3 ? itemQuantity : 0);
@@ -300,7 +300,7 @@ define([
         $('.usage-count-usage').text(usageCount);
         $('.usage-count-added').text(addedCount);
         $('.usage-count-total').text(totalCount);
-    }
+    };
 
 
     /**
@@ -384,9 +384,9 @@ define([
     };
 
 
-    var loadSurgeryProcedures = function () {
+    var loadSurgeryProcedures = function() {
         surgery.getProcedures(surgery.SurgeryID,
-            function (data) {
+            function(data) {
                 if (data.length == 0) {
                     $('#flow-procedure-list').html('No bundle assigned to surgery');
                 } else {
@@ -394,16 +394,17 @@ define([
                     $('#flow-procedure-list').html(procedureTemplate(data));
                 }
             });
-    }
+    };
 
-    var loadSurgeryUsers = function () {
+    var loadSurgeryUsers = function() {
         surgery.getUsers(surgery.SurgeryID,
-            function (data) {
+            function(data) {
                 roomSetupPartial.injectSurgeryUsers(data);
 
-                $.each(data, function (index, user) {
-                    user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
-                });
+                $.each(data,
+                    function(index, user) {
+                        user.RoleColor = window.APP_ROLE_COLORS[user.RoleID];
+                    });
 
                 var surgeons = _.filter(data, { RoleID: 1 });
 
@@ -412,7 +413,7 @@ define([
                 surgeonPanel.html(surgeonTemplate(surgeons));
 
                 var nonSurgeons = _.filter(data,
-                    function (user) {
+                    function(user) {
                         return user.RoleID != 1;
                     });
                 var userGridTemplate = hbr.compile(surgeryUserGridTemplate);
@@ -424,7 +425,7 @@ define([
 
                 communicatorPartial.init(surgery, primarySurgeon, null);
             });
-    }
+    };
 
     var loadCardItems = function () {
         if (surgery.CardID == null) {
@@ -444,9 +445,9 @@ define([
         });
     };
 
-    var loadRoomSetup = function () {
+    var loadRoomSetup = function() {
         room.getSetup(surgery.RoomSetupID,
-            function (data) {
+            function(data) {
                 if (data.length == 0)
                     return;
 
@@ -460,7 +461,7 @@ define([
                 roomSetupPartial.showRoomSetup(surgery.RoomSetupID, true, function() {});
 
             });
-    }
+    };
 
     var loadStepDetails = function(stepId) {
         loadInstructions(stepId);
@@ -475,7 +476,7 @@ define([
         if (stepId != null) {
             $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
         }
-    }
+    };
 
     var getStepNotification = function(stepId, typeId) {
         var steps = flowPartial.getSteps();
@@ -489,12 +490,12 @@ define([
             return 'No notifications defined';
 
         var phaseNotification = _.filter(step.StepNotifications, { NotificationType: typeId });
-        
+
         if (phaseNotification.length == 0)
             return 'No notification defined';
 
         return phaseNotification[0].FlowMessage;
-    }
+    };
 
     var loadMediaImages = function(stepId) {
         var steps = flowPartial.getSteps();
@@ -508,17 +509,20 @@ define([
         $('.media-images').html(imageContent(step.FlowImages));
 
         var flowImages = $('.media-images').find('img.flow-image');
-        $.each(flowImages, function (index, flowImage) {
-            var flowImageId = $(flowImage).data('id');
-            debrief.getFlowImage(surgery.FlowID, flowImageId, function (data) {
-                $(flowImage).attr('src', data.DocumentBytes);
+        $.each(flowImages,
+            function(index, flowImage) {
+                var flowImageId = $(flowImage).data('id');
+                debrief.getFlowImage(surgery.FlowID,
+                    flowImageId,
+                    function(data) {
+                        $(flowImage).attr('src', data.DocumentBytes);
+                    });
             });
-        });
-    }
+    };
 
-    var loadInstructions = function (stepId) {
+    var loadInstructions = function(stepId) {
         var steps = flowPartial.getSteps();
-        
+
         if (steps == null)
             return;
 
@@ -533,11 +537,12 @@ define([
         $.each(roleInstructions,
             function(index, roleInstruction) {
                 roleInstruction.RoleColor = window.APP_ROLE_COLORS[roleInstruction.RoleID];
-                roleInstruction.RoleDescription = _.find(window.APP_ROLES_NAMES, { RoleID: roleInstruction.RoleID }).RoleName;
+                roleInstruction.RoleDescription =
+                    _.find(window.APP_ROLES_NAMES, { RoleID: roleInstruction.RoleID }).RoleName;
             });
 
         $('.flow-step-instructions').html(stepInstructionTemplate(roleInstructions));
-    }
+    };
 
     var loadStepToDashboard = function () {
         if (surgery.StepID == null) {
