@@ -73,6 +73,7 @@ define([
 
     var flowSteps = null;
     var curStep = null;
+    var remainingTime = 0;
     var surgeryItemCounts = null;
     
     /**
@@ -152,6 +153,14 @@ define([
         // Event handler for Toggle Delay button
         $('#delay-resume-modal').on('click', '.resume-surgery-delay-button', function (e) {
             resumeDelay();
+        });
+
+        $('#delay-resume-modal').on('click', '.delay-append-button', function(e) {
+            showCustomDelayModal();
+        });
+
+        $('#custom-delay-reason-modal').on('click', '.add-delay-reason-button', function (e) {
+            addCustomDelayReason();
         });
 
         // Event handler for Toggle Delay button
@@ -358,6 +367,8 @@ define([
                     if (flowStep.StepStatus == 'O') {
                         surgery.StepID = flowStep.StepID;
                         curStep = flowStep;
+                        var remainingSteps = _.filter(flowSteps, function (o) { return o.StepSequence >= curStep.StepSequence; });
+                        remainingTime = _.sumBy(remainingSteps, 'StepDuration');
                     }
                 });
 
@@ -545,7 +556,10 @@ define([
     };
 
     var loadStepToDashboard = function () {
-        if (surgery.StepID == null) {
+        if (surgery.SurgeryStatus == 'C') {
+            $('#next-flow-step-link').text('CLOSED')
+                .attr('disabled', 'disabled');
+        } else if (surgery.StepID == null) {
             $('#next-flow-step-link').text('START');
         } else if (surgery.StepID == _.last(flowSteps).StepID) {
             $('#next-flow-step-link').text('FINISH');
@@ -561,15 +575,14 @@ define([
     var delayCountdownDiv = null;
     var delayCountdownIcon = null;
 
-    var refreshCountdownElements = function () {
+    var refreshCountdownElements = function() {
         procedureCountdownDiv = $('#procedure-countdown');
         stepCountdownDiv = $('#step-countdown');
         delayCountdownDiv = $('#delay-countdown');
         delayCountdownIcon = $('#delay-countdown-icon');
-        
-    }
+    };
 
-    var updateStepTimings = function () {
+    var updateStepTimings = function() {
         if (procedureCountdownDiv == null) {
             return; // error condition
         }
@@ -601,19 +614,19 @@ define([
         }
 
         delayCountdownDiv.text(delayDuration);
-
+        
         var surgeryStart = (surgery.ActualStartDateTime == null ? moment() : moment(surgery.ActualStartDateTime));
         var stepStart = moment(surgeryStart.format('YYYY-MM-DD') + ' ' + curStep.StartTime);
-        
-        var surgeryFinish = surgeryStart.clone().add(surgery.TotalMinutes, 'minutes');
+
+        var surgeryFinish = stepStart.clone().add(remainingTime, 'minutes');
         var stepFinish = stepStart.add(curStep.StepDuration, 'minutes');
-        
+
         var surgerySpan = Math.floor(surgeryFinish.diff(moment()) / 1000);
         var stepSpan = Math.floor(stepFinish.diff(moment()) / 1000);
 
         var surgeryMins = surgerySpan > 0 ? Math.floor(surgerySpan / 60) : Math.ceil(surgerySpan / 60);
         var stepMins = stepSpan > 0 ? Math.floor(stepSpan / 60) : Math.ceil(stepSpan / 60);
-        
+
         var surgerySecs = ('00' + Math.abs(surgerySpan % 60)).slice(-2);
         var stepSecs = ('00' + Math.abs(stepSpan % 60)).slice(-2);
 
@@ -627,7 +640,7 @@ define([
         stepCountdownDiv.removeClass('step-countdown-valid')
             .removeClass('step-countdown-error')
             .addClass(surgerySpan > 0 ? 'step-countdown-valid' : 'step-countdown-error');
-    }
+    };
 
     /**
      * Displays the Select Surgery Counts modal
@@ -642,25 +655,30 @@ define([
     /**
      * Displays the New Item For Surgery Use modal
      */
-    var showNewItemSurgeryUseModel = function (button) {
+    var showNewItemSurgeryUseModel = function(button) {
         var itemType = button.data('item-type');
         var trayId = button.closest('.tab-pane').data('tray-id');
 
         $('#new-item-modal').modal('show');
         $('.add-new-item-button').attr('data-tray-id', trayId);
 
-        item.find(itemType, null, null, function (items) {
-            items = _.sortBy(items, 'ItemDescription');
+        item.find(itemType,
+            null,
+            null,
+            function(items) {
+                items = _.sortBy(items, 'ItemDescription');
 
-            var newItemSelect = $('select.new-item-select');
-            newItemSelect.empty();
-            $('input.new-item-quantity').val();
+                var newItemSelect = $('select.new-item-select');
+                newItemSelect.empty();
+                $('input.new-item-quantity').val();
 
-            $.each(items, function(index, currentItem) {
-                newItemSelect.append($('<option></option>').val(currentItem.ItemID).html(currentItem.ItemDescription));
+                $.each(items,
+                    function(index, currentItem) {
+                        newItemSelect.append($('<option></option>').val(currentItem.ItemID)
+                            .html(currentItem.ItemDescription));
+                    });
             });
-        });
-    }
+    };
 
     /***
      * Add new item to surgery for use
@@ -678,13 +696,17 @@ define([
             return;
         }
 
-        surgery.addSurgeryItemUse(surgeryId, trayId, itemId, quantity, function () {
-            $('#new-item-modal').modal('hide');
+        surgery.addSurgeryItemUse(surgeryId,
+            trayId,
+            itemId,
+            quantity,
+            function() {
+                $('#new-item-modal').modal('hide');
 
-            $('.tray-data').remove();
-            setupItemCountTabs();
-        });
-    }
+                $('.tray-data').remove();
+                setupItemCountTabs();
+            });
+    };
 
     /**
      * Adjust the needle/sharps count
@@ -706,35 +728,41 @@ define([
     /*
      * Advance to the next step
      */
-    var nextFlowStep = function () {
+    var nextFlowStep = function() {
         var curTime = moment().format('YYYY-MM-DDTHH:mm:ss');
 
         if (surgery.StepID == null) {
             surgery.ActualStartDateTime = curTime;
 
-            dashboard.startSurgery(surgeryId, curTime, function (data) {
-                loadSurgeryTimings();
-            });
+            dashboard.startSurgery(surgeryId,
+                curTime,
+                function(data) {
+                    loadSurgeryTimings();
+                });
             return;
         }
 
         // are we at the last step?
         if (surgery.StepID == flowSteps[flowSteps.length - 1].StepID) {
-            dashboard.finishSurgery(surgeryId, curTime, function (data) {
-                window.location = '/cases.html';
-            });
+            dashboard.finishSurgery(surgeryId,
+                curTime,
+                function(data) {
+                    window.location = '/cases.html';
+                });
             return;
         }
 
-        dashboard.moveNextStep(surgeryId, curTime, function (data) {
-            // if this was a non-timed step, reset the surgery start time
-            if (curStep != null && !curStep.DashboardTime) {
-                surgery.ActualStartDateTime = curTime;
-            }
+        dashboard.moveNextStep(surgeryId,
+            curTime,
+            function(data) {
+                // if this was a non-timed step, reset the surgery start time
+                if (curStep != null && !curStep.DashboardTime) {
+                    surgery.ActualStartDateTime = curTime;
+                }
 
-            loadSurgeryTimings();
-        });
-    }
+                loadSurgeryTimings();
+            });
+    };
 
     /*
      * Toggle status of surgery delay
@@ -745,47 +773,87 @@ define([
             var startTime = moment().format('YYYY-MM-DDTHH:mm:ss');
             surgery.DelayStartDateTime = startTime;
 
-            dashboard.toggleDelay(surgeryId, startTime, null, null, function (data) {
-                // delay started
-            });
+            dashboard.toggleDelay(surgeryId,
+                startTime,
+                null,
+                null,
+                function(data) {
+                    // delay started
+                });
         } else {
             // prompt user to end surgery delay
             $('#delay-resume-modal').modal('show');
 
-            dashboard.findSurgeryDelayReasons(function (reasons) {
+            dashboard.findSurgeryDelayReasons(function(reasons) {
                 var delayReasonSelect = $('select.delay-reason-select');
                 delayReasonSelect.empty();
-                
-                $.each(reasons, function (index, reason) {
-                    delayReasonSelect.append($('<option></option>').val(reason.ReasonID).html(reason.ReasonDescription));
-                });
+
+                $.each(reasons,
+                    function(index, reason) {
+                        delayReasonSelect.append($('<option></option>').val(reason.ReasonID)
+                            .html(reason.ReasonDescription));
+                    });
             });
         }
-    }
+    };
 
     /*
      * Resume surgery from surgery delay given delay reason
      */
-    var resumeDelay = function () {
+    var resumeDelay = function() {
         var delayReason = $('.delay-reason-select').val();
         surgery.DelayStartDateTime = null;
 
         var endTime = moment().format('YYYY-MM-DDTHH:mm:ss');
 
-        dashboard.toggleDelay(surgeryId, null, endTime, delayReason, function (data) {
-            $('#delay-resume-modal').modal('hide');
-        });
-    }
+        dashboard.toggleDelay(surgeryId,
+            null,
+            endTime,
+            delayReason,
+            function(data) {
+                $('#delay-resume-modal').modal('hide');
+            });
+    };
+
+    var showCustomDelayModal = function () {
+        $('.custom-delay-reason').val('');
+        $('#custom-delay-reason-modal').modal('show');
+    };
+
+    /*
+     * Resume surgery from surgery delay given delay reason
+     */
+    var addCustomDelayReason = function () {
+        var delayReason = $('.custom-delay-reason').val();
+        surgery.DelayStartDateTime = null;
+
+        var endTime = moment().format('YYYY-MM-DDTHH:mm:ss');
+
+        dashboard.toggleDelayCustom(surgeryId,
+            null,
+            endTime,
+            delayReason,
+            function (data) {
+                var customReasonId = data;
+                $('.delay-reason-select').append($('<option></option>')
+                    .attr('value', customReasonId)
+                    .text(delayReason));
+
+                $('#custom-delay-reason-modal').modal('hide');
+                $('#delay-resume-modal').modal('hide');
+            });
+    };
 
     /*
      * Notify OpFlow administrator that help is needed
      */
     var notifyAdministrator = function() {
-        dashboard.notifyAdministrator(surgeryId, function() {
-            $('#dashboard-help-modal').modal('hide');
-            alert('An administrator has been notified.');
-        });
-    }
+        dashboard.notifyAdministrator(surgeryId,
+            function() {
+                $('#dashboard-help-modal').modal('hide');
+                alert('An administrator has been notified.');
+            });
+    };
 
     /*
      * Setup tray and other item count tabs
@@ -841,8 +909,8 @@ define([
                 var sliderLabels = '[';
                 var strDelim = '';
 
-                for (var index = 0; index <= item.Quantity; index++) {
-                    sliderLabels += strDelim + index;
+                for (var labelIndex = 0; labelIndex <= item.Quantity; labelIndex++) {
+                    sliderLabels += strDelim + labelIndex;
                     strDelim = ',';
                 }
 

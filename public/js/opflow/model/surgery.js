@@ -18,6 +18,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             StepID: null,
             UserID: null,
             CurrentStep: null,
+            SurgeryStatus: null,
             CaseNumber: null,
             CaseNotes: null,
             PatientPosition: null,
@@ -59,6 +60,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.StepID = source.StepID;
             this.UserID = source.UserID;
             this.CurrentStep = source.CurrentStep;
+            this.SurgeryStatus = source.SurgeryStatus;
             this.CaseNumber = source.CaseNumber;
             this.CaseNotes = source.CaseNotes;
             this.PatientPosition = source.PatientPosition;

@@ -30,8 +30,12 @@
         <td class="surgery-link" style="cursor: pointer;">
             {{#ifvalue SurgeryStatus value="A"}}
             Active
-            {{else}}
-            {{SurgeryStatus}}
+            {{/ifvalue}}
+            {{#ifvalue SurgeryStatus value="O"}}
+            Open
+            {{/ifvalue}}
+            {{#ifvalue SurgeryStatus value="C"}}
+            Closed
             {{/ifvalue}}
         </td>
         <td class="surgery-link" style="cursor: pointer;">
