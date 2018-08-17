@@ -41,8 +41,9 @@ requirejs(['jquery',
     'handlebars',
     'bootstrap',
     'moment',
+    'deployment',
     'text!opflow/view/partials/app-navbar-template.html'],
-    function ($, hbr, bs, moment, navigationTemplate) {
+    function ($, hbr, bs, moment, deployment, navigationTemplate) {
 
     var loginPage = '/index.html';
 
