@@ -2,31 +2,40 @@
     <div class="row">
 
         {{!-- Four required boxes --}}
-        <div class="surgery-user-element" style="border: 3px solid blue">
-            Circulator<br>
-            {{userByRoleDescription 'Circulator'}}
+        <div class="col-md-6">
+            <div class="surgery-user-element col-md-12" style="border: 3px solid blue">
+                Circulator<br>
+                {{userByRoleDescription 'Circulator'}}
+            </div>
         </div>
-        <div class="surgery-user-element" style="border: 3px solid yellow">
-            Surgical Tech<br>
-            {{userByRoleDescription 'Surgical Tech'}}
+        <div class="col-md-6">
+            <div class="surgery-user-element col-md-12" style="border: 3px solid yellow">
+                Surgical Tech<br>
+                {{userByRoleDescription 'Surgical Tech'}}
+            </div>
         </div>
-        <div class="surgery-user-element" style="border: 3px solid black">
-            CRNA<br>
-            {{userByRoleDescription 'CRNA'}}
+        <div class="col-md-6">
+            <div class="surgery-user-element col-md-12" style="border: 3px solid black">
+                CRNA<br>
+                {{userByRoleDescription 'CRNA'}}
+            </div>
         </div>
-        <div class="surgery-user-element" style="border: 3px solid red">
-            Representative<br>
-            {{userByRoleDescription 'Representative'}}
+        <div class="col-md-6">
+            <div class="surgery-user-element col-md-12" style="border: 3px solid red">
+                Representative<br>
+                {{userByRoleDescription 'Representative'}}
+            </div>
         </div>
-
 
         {{#each this}}
-            {{#ifNotDefaultRole this.RoleDescription}}
-                <div class="surgery-user-element" style="border: 3px solid {{this.RoleColor}};">
-                    {{this.RoleDescription}}<br>
-                    {{this.FirstName}} {{this.LastName}}
-                </div>
-            {{/ifNotDefaultRole}}
+        {{#ifNotDefaultRole this.RoleDescription}}
+        <div class="col-md-6">
+            <div class="surgery-user-element col-md-12" style="border: 3px solid {{this.RoleColor}};">
+                {{this.RoleDescription}}<br>
+                {{this.FirstName}} {{this.LastName}}
+            </div>
+        </div>
+        {{/ifNotDefaultRole}}
         {{/each}}
     </div>
 </div>

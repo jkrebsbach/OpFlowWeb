@@ -358,20 +358,23 @@ body { padding-top: 50px; }
 }
 
 .surgery-user-container {
-    width: 90%;
-    padding-left: 10px;
+    margin-left: -5px;
+    margin-right: 5px;
 }
 
 .surgery-user-element {
     margin: 5px;
     padding: 5px;
     text-align: center;
-    width: 40%;
     float: left;
     background: white;
     border-width: 3px;
     border-style: solid;
     border-color: black; /* To be overridden at the element level */
+}
+
+.surgery-header-button {
+    width: 100%;   
 }
 
 thead.fixedHeader tr {

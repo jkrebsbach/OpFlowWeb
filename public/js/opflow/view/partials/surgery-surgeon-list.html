@@ -4,7 +4,7 @@
         <th>Surgeon(s)</th>
         <th></th>
         <th>Surgery Reviewed</th>
-        <th>Card Revision Date</th>
+        <th>Card Revision</th>
         <th class="surgeon-add-sign"><em class="icon-plus"></em></th>
     </tr>
     </thead>
@@ -16,10 +16,14 @@
             {{#ifvalue OrderNbr value=1}}
             Primary
             {{else}}
-            {{OrderNbr}}
+            Co-Surgeon
             {{/ifvalue}}
         </td>
-        <td>
+        <td
+            {{#ifvalue SurgeryReviewObsolete value=true}}
+                style="background-color: yellow"
+            {{/ifvalue}}
+            >
             {{#if Editable}}
                 <label class="switch switch-sm">
                     <input {{#if SurgeryReview}}
@@ -33,7 +37,7 @@
             {{/if}}
         </td>
         <td>
-            {{formatDate CardRevisionDate 'M/D HH:mm'}}
+            {{formatDate CardRevisionDate 'M/D/YYYY HH:mm'}}
         </td>
         <td class="surgeon-remove-sign remove-sign" data-user-id="{{this.UserID}}"><em class="icon-close"></em></td>
     </tr>

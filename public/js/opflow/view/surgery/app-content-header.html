@@ -7,15 +7,15 @@
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">DOB</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate patient.BirthDate 'M-D-YYYY'}} ({{patient.PatientAge}} {{patient.Gender}})</div>
-            </div>
-            <div class="row" style="margin-top:20px;">
-                <div class="content-app-heading-table-label col col-5 col-lg-5">MRN</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{patient.PatientAcctNbr}}&nbsp;</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate patient.BirthDate 'M-D-YYYY'}} ({{patient.PatientAge}} {{patient.Gender}})</div>
             </div>
             <div class="row">
+                <div class="content-app-heading-table-label col col-5 col-lg-5">MRN</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{patient.PatientAcctNbr}}&nbsp;</div>
+            </div>
+            <div class="row" style="margin-top:20px;">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Surg Start</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Duration</div>
@@ -83,16 +83,16 @@
 
     <div class="col col-2 col-lg-2">
         <div>
-            <a class="btn btn-success" href="/cases.html">Cases</a>
+            <a class="btn btn-success surgery-header-button" href="/cases.html">Cases</a>
         </div>
         <div style="padding-top: 10px;">
-            <button class="btn btn-primary team-assignment-edit-button">Team Assignment</button>
+            <button class="btn btn-primary team-assignment-edit-button surgery-header-button">Team Assignment</button>
         </div>
         <div style="padding-top: 10px;">
-            <a class="btn btn-info" href="/dashboard.html">Dashboard</a>
+            <a class="btn btn-info surgery-header-button" href="/dashboard.html">Dashboard</a>
         </div>
         <div style="padding-top:10px;">
-            <button id="surgery-debrief-modal-link" class="btn btn-warning" type="button">
+            <button id="surgery-debrief-modal-link" class="btn btn-warning surgery-header-button" type="button">
                 Performance Improvement
             </button>
         </div>
