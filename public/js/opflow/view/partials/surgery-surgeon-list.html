@@ -5,7 +5,7 @@
         <th></th>
         <th>Surgery Reviewed</th>
         <th>Card Revision</th>
-        <th class="surgeon-add-sign"><em class="icon-plus"></em></th>
+        <th class="surgeon-add-sign" title="Add surgeon"><em class="icon-plus"></em></th>
     </tr>
     </thead>
     <tbody>
@@ -39,7 +39,7 @@
         <td>
             {{formatDate CardRevisionDate 'M/D/YYYY HH:mm'}}
         </td>
-        <td class="surgeon-remove-sign remove-sign" data-user-id="{{this.UserID}}"><em class="icon-close"></em></td>
+        <td class="surgeon-remove-sign remove-sign" data-user-id="{{this.UserID}}" title="Remove surgeon"><em class="icon-close"></em></td>
     </tr>
     {{/each}}
     </tbody>

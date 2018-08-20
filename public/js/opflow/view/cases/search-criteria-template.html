@@ -23,7 +23,7 @@
                 <span id="year" style="text-align: center; display: block;"></span>
                 <ul class="list-inline row">
                     <li class="col-sm-4" style="padding: 0px">
-                        <div id="backWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;">
+                        <div id="backWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;" title="Skip to previous week">
                             <p style="text-align: center;">
                                 <i class="fa fa-arrow-left"></i><br>Back
                             </p>
@@ -60,7 +60,7 @@
                             <p style="text-align: center;">Saturday</p>
                             <p id="saturdayDay" style="text-align: center"></p>
                         </div>
-                        <div id="nextWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;">
+                        <div id="nextWeek" class="col-sm-4" style="border-style: groove; cursor: pointer;" title="Skip to following week">
                             <p style="text-align: center;">
                                 <i class="fa fa-arrow-right"></i><br>Next
                             </p>
@@ -93,13 +93,13 @@
             <div class="col col-2 col-lg-2">
                 <div class="input-group date datepicker">
                     <input id="search-start" type="text" class="form-control">
-                    <div class="input-group-addon">
+                    <div class="input-group-addon" title="Calendar view">
                         <i class="fa fa-calendar" aria-hidden="true"></i>
                     </div>
                 </div>
             </div>
             <div class="col col-1 col-lg-1" style="padding-left: 20px;">
-                <button class="btn btn-default" id="searchCaseButton" type="button" style="min-width: 100px;">
+                <button class="btn btn-success" id="searchCaseButton" type="button" style="min-width: 100px;">
                     Search Cases
                 </button>
             </div>
@@ -120,13 +120,13 @@
             <div class="col col-2 col-lg-2">
                 <div class="input-group date datepicker">
                     <input id="search-end" type="text" class="form-control">
-                    <span class="input-group-addon">
+                    <span class="input-group-addon" title="Calendar view">
                         <i class="fa fa-calendar" aria-hidden="true"></i>
                     </span>
                 </div>
             </div>
             <div class="col" style="padding-left: 20px;">
-                <button class="btn btn-default" id="clearSearchButton" type="button" style="min-width: 100px;">
+                <button class="btn btn-secondary" id="clearSearchButton" type="button" style="min-width: 100px;">
                     Clear
                 </button>
             </div>

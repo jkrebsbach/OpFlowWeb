@@ -96,7 +96,7 @@
                 <div class="pull-left">
                     <a href="/home.html">
                         <div class="app-logo">
-                            <img class="img-responsive" src="img/logo_3.png" alt="App Logo">
+                            <img class="img-responsive" src="img/logo_3.png" alt="App Logo" title="Home">
                         </div>
                     </a>
                 </div>
@@ -195,7 +195,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                         <label>DOB</label>
                                         <div class="input-group date datepicker">
                                             <input class="form-control " id="dateOfBirth" type="text">
-                                            <span class="input-group-addon">
+                                            <span class="input-group-addon" title="Calendar view">
                                                 <span class="fa fa-calendar text-muted"></span>
                                             </span>
                                         </div>
@@ -223,7 +223,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                         <label>Date</label>
                                         <div class="input-group date datepicker">
                                             <input class="form-control" id="dateofsurgery" type="text" autocomplete="off">
-                                            <span class="input-group-addon">
+                                            <span class="input-group-addon" title="Calendar view">
                                                 <span class="fa fa-calendar text-muted"></span>
                                             </span>
                                         </div>
@@ -325,21 +325,16 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
             </div>
             <hr style="height:1px;border:none;color:#000000;background-color:#000000;" />
 
-            <!-- <div class="action-buttons-table">
-                <button class="btn btn-success" id="savedone-button">Save/Done</button>
-                <button class="btn btn-info" id="savenew-button">Save/New</button>
-                <button class="btn btn-danger" id="discard-button">Discard</button>
-            </div> -->
             <table class="action-buttons-table" style="width:100%">
                 <tr >
                     <td>
-                        <button class="btn btn-success" id="savedone-button">Save/Done</button>
+                        <button class="btn btn-success" id="savedone-button" title="Save and continue to edit surgery">Save/Done</button>
                     </td>
                     <td>
-                        <button class="btn btn-info" id="savenew-button">Save/New</button>
+                        <button class="btn btn-info" id="savenew-button" title="Save and create another surgery">Save/New</button>
                     </td>
                     <td>
-                        <button class="btn btn-danger" id="discard-button">Discard</button>
+                        <button class="btn btn-danger" id="discard-button" title="Delete current new surgery information">Discard</button>
                     </td>
                 </tr>
             </table>

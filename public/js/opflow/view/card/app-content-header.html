@@ -20,7 +20,7 @@
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">Specialty Default</div>
                 <div class="col col-9 col-lg-9">
-                    <label class="switch switch-sm">
+                    <label class="switch switch-sm" title="Toggle as default specialty for this card">
                         <input checked="" type="checkbox">
                         <span></span>
                     </label>
@@ -43,7 +43,7 @@
             <div class="row">
                 <div class="content-app-heading-table-label col col-3 col-lg-3">Surgeon Default</div>
                 <div class="col col-9 col-lg-9">
-                    <label class="switch switch-sm">
+                    <label class="switch switch-sm" title="Toggle as default surgeon for this card">
                         <input checked="" type="checkbox">
                         <span></span>
                     </label>
@@ -53,13 +53,13 @@
     </div>
 
     <div class="col col-1 col-lg-1">
-        <a href="#" class="btn btn-info" id="update-card-btn">Edit</a>
+        <a href="#" class="btn btn-info" id="update-card-btn" title="Edit card name, specialty, or bundle">Edit</a>
         <a href="#" class="btn btn-warning" id="initialize-card-btn">Update Card Import</a>
     </div>
 
     <div class="col col-3 col-lg-3">
         <div class="pull-left">
-            <a href="#" id="add-procedure-btn">
+            <a href="#" id="add-procedure-btn" title="Add procedure">
                 <span class="add-sign"><em class="icon-plus"></em></span>
             </a>
         </div>
@@ -78,7 +78,7 @@
                     <tr>
                         <td>{{this.ProcedureDescription}}</td>
                         <td class="remove-sign procedure-remove-sign" data-procedure-id="{{this.ProcedureID}}">
-                            <em class="icon-close"></em>
+                            <em class="icon-close" title="Remove procedure"></em>
                         </td>
                     </tr>
                 {{/each}}
@@ -90,7 +90,7 @@
 
     <div class="col col-3 col-lg-3">
         <div class="pull-left">
-            <a href="#" id="add-surgeon-btn">
+            <a href="#" id="add-surgeon-btn" title="Add surgeon">
                 <span class="add-sign"><em class="icon-plus"></em></span>
             </a>
         </div>
@@ -109,7 +109,7 @@
                     <tr>
                         <td>{{cardData.OwnerLastName}}</td>
                         <td>Primary</td>
-                        <td class="remove-sign"><em class="icon-close"></em></td>
+                        <td class="remove-sign" title="Remove surgeon"><em class="icon-close"></em></td>
                     </tr>
                     {{#each cardUsers}}
                     <tr>

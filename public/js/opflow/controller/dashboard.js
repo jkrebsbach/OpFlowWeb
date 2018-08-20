@@ -558,13 +558,17 @@ define([
     var loadStepToDashboard = function () {
         if (surgery.SurgeryStatus == 'C') {
             $('#next-flow-step-link').text('CLOSED')
-                .attr('disabled', 'disabled');
+                .attr('disabled', 'disabled')
+                .attr('title', 'Surgery is closed');
         } else if (surgery.StepID == null) {
-            $('#next-flow-step-link').text('START');
+            $('#next-flow-step-link').text('START')
+                .attr('title', 'Begin setup for procedure');
         } else if (surgery.StepID == _.last(flowSteps).StepID) {
-            $('#next-flow-step-link').text('FINISH');
+            $('#next-flow-step-link').text('FINISH')
+                .attr('title', 'Conclusion of surgery');
         } else {
-            $('#next-flow-step-link').text('NEXT');
+            $('#next-flow-step-link').text('NEXT')
+                .attr('title', 'Progress to next step');
         }
 
         loadStepDetails(surgery.StepID);
