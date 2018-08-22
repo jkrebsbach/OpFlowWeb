@@ -15,19 +15,12 @@
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{formatDate ActualCompletionTime 'M/D/YYYY HH:mm'}}
         </td>
-        <td class="col-md-1 surgery-link" style="cursor: pointer;">
+        <td class="col-md-3 surgery-link" style="cursor: pointer;">
             <div class="row">
-                <div class="col-md-4">{{RoomDescription}}</div>
+                <div class="col-md-2">{{RoomDescription}}</div>
                 <div class="col-md-2">{{Patient.PatientAge}}</div>
-                <div class="col-md-4">{{Patient.Gender}}</div>
-            </div>
-        </td>
-        {{#if openCase}}
-        {{else}}
-        {{/if}}
-        <td class="col-md-1 surgery-link" style="cursor: pointer;">
-            <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-2">{{Patient.Gender}}</div>
+                <div class="col-md-2">
                     {{#ifvalue SurgeryStatus value="A"}}
                     Active
                     {{/ifvalue}}
@@ -39,13 +32,13 @@
                     {{/ifvalue}}
                 </div>
                 
-                <div class="col-md-8">
+                <div class="col-md-2">
                     {{FlowStepDescription}}
                 </div>
+                <div class="col-md-2">
+                    {{CPTCode}}
+                </div>
             </div>
-        </td>
-        <td class="col-md-1 surgery-link" style="cursor: pointer;">
-            {{CPTCode}}
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{ProcedureDescription}}

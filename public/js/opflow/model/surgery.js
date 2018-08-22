@@ -13,6 +13,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             RoomSetupID: null,
             PatientPositionID: null,
             BundleID: null,
+            LateralityID: null,
             ProcedureID: null,
             SpecialtyID: null,
             StepID: null,
@@ -25,6 +26,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             CardDescription: null,
             FlowDescription: null,
             RoomDescription: null,
+            LateralityDescription: null,
             RoomSetupDescription: null,
             SurgeonFirstName: null,
             SurgeonLastName: null,
@@ -55,6 +57,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.RoomSetupID = source.RoomSetupID;
             this.PatientPositionID = source.PatientPositionID;
             this.BundleID = source.BundleID;
+            this.LateralityID = source.LateralityID;
             this.ProcedureID = source.ProcedureID;
             this.SpecialtyID = source.SpecialtyID;
             this.StepID = source.StepID;
@@ -65,6 +68,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.CaseNotes = source.CaseNotes;
             this.PatientPosition = source.PatientPosition;
             this.CardDescription = source.CardDescription;
+            this.LateralityDescription = source.LateralityDescription;
             this.FlowDescription = source.FlowDescription;
             this.RoomDescription = source.RoomDescription;
             this.RoomSetupDescription = source.RoomSetupDescription;
@@ -246,7 +250,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         newSurgery: function (caseNbr, ptAcctNbr, ptDOB, 
             ptGender, ptFirstName, ptLastName, ptMiddleInitial, ptBMI, specialtyID, surgeonUserID,
-            roomID, bundleID, scheduleDate, successCallback) {
+            roomID, bundleID, lateralityID, scheduleDate, successCallback) {
 
             opflowXhr.post(
                 '/api/surgery',
@@ -263,8 +267,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     SurgeonUserID: surgeonUserID,
                     RoomID: roomID,
                     BundleID: bundleID,
+                    LateralityID: lateralityID,
                     ScheduleDate: scheduleDate
                 },
+                successCallback
+            );
+        },
+
+        getNewSurgerySetup: function(successCallback) {
+            opflowXhr.get('/api/surgery/newSurgerySetup',
+                {},
                 successCallback
             );
         },
