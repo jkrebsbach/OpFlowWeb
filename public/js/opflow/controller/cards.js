@@ -261,6 +261,8 @@ define([
             e.preventDefault();
             setupEditCardDialog();
 
+            $('#save-card-btn').data('mode', 'edit');
+
             $('.new-card-field').hide();
             $('.initialize-card-field').hide();
             $('.edit-card-field').show();
@@ -271,6 +273,8 @@ define([
         $('#content-app-heading').on('click', '#initialize-card-btn', function (e) {
             e.preventDefault();
             setupEditCardDialog();
+
+            $('#save-card-btn').data('mode', 'initialize');
 
             $('.new-card-field').hide();
             $('.edit-card-field').hide();
@@ -568,9 +572,24 @@ define([
                 BundleID: $bundle.val(),
                 DefaultFlag: $default.is(':checked') ? 1 : 0,
                 OwnerUserID: $surgeon.val(),
-                SpecialtyID: $specialty.val(),
-                ImportProcedures: importProcedures
+                SpecialtyID: $specialty.val()
             };
+
+            var action = $('#save-card-btn').data('mode');
+
+            // when editing card, don't refresh procedures - other actions, refresh procedures
+            if (action != 'edit') {
+                cardObject.Procedures = new Array();
+                $.each($('.card-import-section'), function (idx, section) {
+                    var $importSurgeon = $(section).find('.import-surgeon');
+                    var $importProcedure = $(section).find('.import-procedure');
+
+                    cardObject.Procedures.push({
+                        ImportSurgeon: $importSurgeon.val(),
+                        ImportProcedure: $importProcedure.val()
+                    });
+                });
+            }
 
             var success = $('#update-card-form').valid();
 
