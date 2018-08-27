@@ -116,16 +116,14 @@ define([
         var compiledCardTemplateContext = {items: []};
 
         // Fetch a list of available users
-        users.searchUsers(null, null, function (users) {
-            var $userIdSelect = $('#new-user-id');
-            var $surgeonSelect = $('#surgeon');
+        users.searchUsers(null, 1, function (users) {
+            var $userIdSelect = $('#new-user-id'); // adding surgeons to card
+            var $surgeonSelect = $('#surgeon'); // new card owner
             $.each(users, function (i, user) {
-                var $option = $('<option value="' + user.UserID + '">' + user.LastName + ', ' + user.FirstName + '</option>');
-                $userIdSelect.append($option);
+                var option = '<option value="' + user.UserID + '">' + user.LastName + ', ' + user.FirstName + '</option>';
 
-                if (user.RoleID == 1) {
-                    $surgeonSelect.append($option);    
-                }
+                $userIdSelect.append($(option));
+                $surgeonSelect.append($(option));    
             });
         });
 
