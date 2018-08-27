@@ -15,6 +15,7 @@ define([
     'opflow/model/specialty',
     'opflow/model/users',
     'text!opflow/view/card/app-content-header.html',
+    'text!opflow/view/card/card-import-template.html',
     'text!opflow/view/card/tabs.html',
     'text!opflow/view/flow-list/list.html',
     'opflow/controller/flow-partial',
@@ -37,6 +38,7 @@ define([
     specialties,
     users,
     headerTemplate,
+    cardImportTemplate,
     tabsTemplate,
     flowListTemplate,
     flowPartial,
@@ -63,6 +65,7 @@ define([
     var $addItemModal = $('#add-item-modal');
 
     var loadedCard = {};
+    var _compiledImportSection = null;
 
     /**
      * Default flow id
@@ -72,7 +75,6 @@ define([
 
     /**
      * Initialize the page.
-     * @return void
      */
     var init = function() {
 
@@ -204,7 +206,10 @@ define([
         });
 
         cards.getImportSurgeons(function (importSurgeons) {
-            populateUpdateModalImportSurgeonsDropdown(importSurgeons);
+            var compiledImportTemplate = hbr.compile(cardImportTemplate);
+            _compiledImportSection = compiledImportTemplate({ surgeons: importSurgeons });
+
+            addImportSource();
         });
 
         // Event handler for Select Flow modal
@@ -246,6 +251,12 @@ define([
             deleteRoomSetup($(this).data('id'));
         });
 
+        // Event handler for Delete Room Setup button
+        $('#add-import-btn').on('click', function (e) {
+            e.preventDefault();
+            addImportSource();
+        });
+
         $('#content-app-heading').on('click', '#update-card-btn', function(e) {
             e.preventDefault();
             setupEditCardDialog();
@@ -272,8 +283,13 @@ define([
             updateNewCardBundles($(this));
         });
 
-        $('#importSurgeon').on('change', function (e) {
-            updateImportProcedures();
+        $('#card-import-procedure-selection').on('change', '.import-surgeon', function (e) {
+            updateImportProcedures($(this));
+        });
+
+        $('#card-import-procedure-selection').on('click', '.delete-import-button', function (e) {
+            e.preventDefault();
+            $(this).closest('.card-import-section').remove();
         });
 
         // Event handler for Add Item buttons
@@ -357,25 +373,26 @@ define([
             });
     };
 
-    var updateImportProcedures = function() {
-        var importSurgeon = $('#importSurgeon').val();
+    var updateImportProcedures = function($importSurgeon) {
+        var $importProcedure = $importSurgeon.closest('.card-import-section').find('.import-procedure');
+        var importSurgeon = $importSurgeon.val();
 
         if (importSurgeon == '') {
-            populateUpdateModalImportProceduresDropdown([]);
+            populateUpdateModalImportProceduresDropdown([], $importProcedure);
             return;
         }
 
         // Get a list of bundles outside of the context of a particular card.
         cards.getImportProcedures(importSurgeon,
             function(importProcedures) {
-                populateUpdateModalImportProceduresDropdown(importProcedures);
+                populateUpdateModalImportProceduresDropdown(importProcedures, $importProcedure);
 
             });
     };
 
     /**
      * Allow users to edit a card item.
-     * @param e
+     * @param {object} e
      */
     var showEditItem = function(e) {
         e.preventDefault();
@@ -451,7 +468,7 @@ define([
 
     /**
      * Assigns a flow to this surgery.
-     * @param flowId
+     * @param {int} flowId
      */
     var assignFlowToCard = function(flowId) {
         cards.assignFlow(cardId, flowId, function(data) {
@@ -461,7 +478,7 @@ define([
 
     /**
      * Deletes a flow.
-     * @param flowId
+     * @param {int} flowId
      */
     var deleteFlow = function (flowId) {
         var proceed = confirm('Delete this flow?');
@@ -476,7 +493,7 @@ define([
 
     /**
      * Assigns a flow to this surgery.
-     * @param flowId
+     * @param {int} roomSetupId id
      */
     var assignRoomSetupToCard = function (roomSetupId) {
         cards.assignRoomSetup(cardId, roomSetupId, function (data) {
@@ -495,6 +512,10 @@ define([
         });
     };
 
+    var addImportSource = function() {
+        $('#card-import-procedure-selection').append(_compiledImportSection);
+    };
+
     /**
      * Register event listeners for the Update Card modal.
      */
@@ -505,9 +526,18 @@ define([
         var $specialty = $('#specialty');
         var $surgeon = $('#surgeon');
         var $default = $('#default');
-        var $importSurgeon = $('#importSurgeon');
-        var $importProcedure = $('#importProcedure');
 
+        var importProcedures = new Array();
+        $.each($('.card-import-section'), function(idx, section) {
+            var $importSurgeon = $(section).find('.import-surgeon');
+            var $importProcedure = $(section).find('.import-procedure');
+
+            importProcedures.append({
+                ImportSurgeon: $importSurgeon.val(),
+                ImportProcedure: $importProcedure.val()
+            });
+        });
+        
         /**
          * Enable the additional fields only after the user has entered values for cardName and bundle.
          */
@@ -520,6 +550,16 @@ define([
             }
         };
 
+        /**
+         * Reloads the page for the specified cardId.
+         * @param {int} newCardId new card id
+         */
+        var reloadPage = function (newCardId) {
+            window.setTimeout(function () {
+                window.location = '/card.html?cardId=' + newCardId;
+            }, 200);
+        };
+
         // Persist changes to the database
         $('#save-card-btn').on('click', function() {
 
@@ -529,8 +569,7 @@ define([
                 DefaultFlag: $default.is(':checked') ? 1 : 0,
                 OwnerUserID: $surgeon.val(),
                 SpecialtyID: $specialty.val(),
-                ImportSurgeon: $importSurgeon.val(),
-                ImportProcedure: $importProcedure.val()
+                ImportProcedures: importProcedures
             };
 
             var success = $('#update-card-form').valid();
@@ -538,15 +577,6 @@ define([
             if (!success)
                 return;
 
-            /**
-             * Reloads the page for the specified cardId.
-             * @param newCardId
-             */
-            var reloadPage = function(newCardId) {
-                window.setTimeout(function() {
-                    window.location = '/card.html?cardId=' + newCardId;
-                }, 200);
-            };
 
             if (cardId != null) {
                 cardObject.CardId = cardId;
@@ -570,8 +600,10 @@ define([
         {
             $('#card-name').val(loadedCard.CardDescription);
             $('#specialty').val(loadedCard.SpecialtyID);
-            $('#importSurgeon').val('');
-            $('#importProcedure').val('');
+
+            $('#card-import-procedure-selection').empty();
+            addImportSource();
+
             if (loadedCard.SpecialtyDefaultFlag) {
                 $('#default').prop('checked', true);
             } else {
@@ -579,13 +611,12 @@ define([
             }
 
             updateNewCardBundles();
-            updateImportProcedures();
         }
     }
 
     /**
      * Populate the Bundles dropdown on the Update Card modal with previously-fetched bundles data.
-     * @param bundles
+     * @param {Array} bundles
      */
     var populateUpdateModalBundlesDropdown = function(bundles) {
         var $bundle = $('#bundle');
@@ -604,7 +635,7 @@ define([
 
     /**
      * Populate the Specialties dropdown on the Update Card modal with previously-fetched specialties data.
-     * @param specialties
+     * @param {Array} specialties
      */
     var populateUpdateModalSpecialtiesDropdown = function(specialties) {
         var $specialty = $('#specialty');
@@ -613,15 +644,7 @@ define([
         });
     };
 
-    var populateUpdateModalImportSurgeonsDropdown = function (importSurgeons) {
-        var $importSurgeon = $('#importSurgeon');
-        $.each(importSurgeons, function () {
-            $importSurgeon.append('<option value="' + this.LastName + '">' + this.LastName + '</option>');
-        });
-    };
-
-    var populateUpdateModalImportProceduresDropdown = function (importProcedures) {
-        var $importProcedure = $('#importProcedure');
+    var populateUpdateModalImportProceduresDropdown = function (importProcedures, $importProcedure) {
         $importProcedure.find('option').remove();
         $importProcedure.append('<option>Select One</option>');
 

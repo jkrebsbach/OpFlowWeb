@@ -1,0 +1,25 @@
+<div class="card-import-section">
+    <div class="form-group initialize-card-field">
+        <label class="col-lg-2 control-label">Import Surgeon</label>
+        <div class="col-lg-10">
+            <select name="importSurgeon" class="import-surgeon">
+                <option value="">Select One</option>
+                {{#each surgeons}}
+                <option value="{{LastName}}">{{LastName}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+    <div class="form-group initialize-card-field">
+        <label class="col-lg-2 control-label">Import Procedure</label>
+        <div class="col-lg-10">
+            <select name="importProcedure" class="import-procedure">
+                <option value="">Select One</option>
+            </select>
+            <a href="#" class="delete-import-button pull-right">
+                <em class="fa fa-trash-o"></em>
+            </a>
+        </div>
+    </div>
+    <hr />
+</div>
