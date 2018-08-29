@@ -88,7 +88,7 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
 
         },
 
-        attachToSocket(messageReceiveFunction) {
+        attachToSocket: function(messageReceiveFunction) {
             var socket = opflowSocket.getSocketChannel(false);
 
             socket.client.broadcastMessage = messageReceiveFunction;
