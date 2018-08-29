@@ -206,7 +206,7 @@ define([
             if (surgeryId != '') {
                 communicator.sendSurgeryMessage(surgeryId, message, loadChatPanels);
             } else {
-                communicator.sendPricateMessage(communicationUserId, message, loadChatPanels);
+                communicator.sendPrivateMessage(communicationUserId, message, loadChatPanels);
             }
         };
 
