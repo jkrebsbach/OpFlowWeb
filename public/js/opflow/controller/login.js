@@ -46,6 +46,7 @@ define(['jquery','opflow/model/login'], function ($, login) {
     */
     var loginSuccess = function(data) {
         // Save the access token in local storage
+        localStorage.current_user = null;
         localStorage.access_token = data.access_token;
 
         // Redirect to default page
