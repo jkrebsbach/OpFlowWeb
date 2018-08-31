@@ -31,6 +31,8 @@
         $('#chk-float').prop('checked', $body.hasClass('aside-float'));
         $('#chk-hover').prop('checked', $body.hasClass('aside-hover'));
 
+        // Disable IE caching AJAX queries
+        $.ajaxSetup({ cache: false });
 
         // Disable warning "Synchronous XMLHttpRequest on the main thread is deprecated.."
         $.ajaxPrefilter(function(options, originalOptions, jqXHR) {
