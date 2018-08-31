@@ -112,6 +112,11 @@ define([
                 selectSmartPhrase($(this));
             });
 
+            // Event handler for add smart phrase category 
+            $('#debrief-modal-container').on('click', '.case-notes-btn', function (e) {
+                saveCaseNotes($(this));
+            });
+
             // Prevent users from clicking on disabled tabs.
             $(".nav-tabs a[data-toggle=tab]").on("click", function(e) {
                 if ($(this).hasClass("disabled")) {
@@ -272,15 +277,21 @@ define([
             var direction = rotateButton.data('direction');
 
             if (type == 'flow') {
-                debrief.rotateFlowImage(itemId, flow.FlowID, direction, function() {
-                    window.location.reload();
-                });
+                debrief.rotateFlowImage(itemId,
+                    flow.FlowID,
+                    direction,
+                    function() {
+                        window.location.reload();
+                    });
             } else {
-                debrief.rotateSurgeryImage(itemId, surgery.SurgeryID, direction, function() {
-                    window.location.reload();
-                });
+                debrief.rotateSurgeryImage(itemId,
+                    surgery.SurgeryID,
+                    direction,
+                    function() {
+                        window.location.reload();
+                    });
             }
-        }
+        };
 
         var showDeletePhraseModal = function(actionElement) {
             var deleteAction = '';
@@ -635,6 +646,18 @@ define([
             } else {
                 debrief.addFlowPhrase(flow.FlowID, smartPhraseId, stepId, debriefUpdateSuccess, phraseUpdateFailure);
             }
+        };
+
+        /**
+         * Add smart phrase as selected
+         */
+        var saveCaseNotes = function () {
+            var caseNotes = $('#case-notes').val();
+
+            debrief.saveCaseNotes(surgery.SurgeryID, caseNotes, function (data) {
+                surgery.CaseNotes = caseNotes;
+                alert('Saved successfully');
+            });
         };
 
         /**

@@ -58,6 +58,19 @@ define([
             );
         },
 
+        saveCaseNotes: function (surgeryId, caseNotes, successCallback) {
+            opflowXhr.put(
+                '/api/surgery/caseNotes?' + $.param(
+                {
+                    surgeryId: surgeryId
+                }),
+                {
+                    CaseNotes: caseNotes
+                },
+                successCallback
+            );
+        },
+
         /**
          * Get flow image
          */
@@ -161,15 +174,15 @@ define([
             opflowXhr.put(
                 '/api/flow/smartPhrase?' + $.param(
                     {
-                        smartPhraseId: smartPhraseId,
-                        categoryId: categoryId,
-                        userId: userId,
-                        stepId: stepId,
-                        roleId: roleId
+                        smartPhraseId: smartPhraseId
                     }
                 ),
                 {
-                    Phrase: phrase
+                    Phrase: phrase,
+                    CategoryId: categoryId,
+                    UserId: userId,
+                    StepId: stepId,
+                    RoleId: roleId
                 },
                 successCallback
             );

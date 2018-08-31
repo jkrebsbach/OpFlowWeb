@@ -27,11 +27,7 @@
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Location</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">REX</div>
-            </div>
-            <div class="row">
-                <div class="content-app-heading-table-label col col-5 col-lg-5">Laterality</div>
-                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{surgery.LateralityDescription}}</div>
+                <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-left:1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; padding-bottom:0;margin-bottom:0;">REX</div>
             </div>
         </div>
     </div>
@@ -66,6 +62,20 @@
     <div class="col col-3 col-lg-3">
         <div class="dashboard-header-table-container">
             <div id="flow-procedure-list"></div>
+        </div>
+        <div class="dashboard-header-table-container">
+            <table class="app-header-table">
+                <thead>
+                    <tr class="content-app-heading-table-label">
+                        <th>Laterality</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><h3 style="margin: 0px;">{{surgery.LateralityDescription}}</h3></td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
         <div style="padding-top:10px;">
             <button id="surgeon-review-status" class="btn switch-surgery-review" type="button">
