@@ -163,6 +163,10 @@ define([
             addCustomDelayReason();
         });
 
+        $('#select-counts-modal').on('click', '.tray-opened-flag', function (e) {
+            toggleTrayOpen($(this));
+        });
+
         // Event handler for Toggle Delay button
         $('#dashboard-help-btn').on('click', function (e) {
             $('#dashboard-help-modal').modal('show');
@@ -848,6 +852,15 @@ define([
             });
     };
 
+    var toggleTrayOpen = function($checkbox) {
+        var trayStatus = $checkbox.is(':checked');
+        var trayId = $checkbox.closest('.tray-data').data('tray-id');
+
+        dashboard.toggleTrayOpen(surgeryId, trayId, trayStatus, function(data) {
+             //no action needed
+        });
+    };
+
     /*
      * Notify OpFlow administrator that help is needed
      */
@@ -868,26 +881,26 @@ define([
             function (data) {
                 surgeryItemCounts = data;
 
-                setupTab($('#tray-tab-content #supplies'), { ItemType: 'SUPPLY', Items: data.Supplies });
-                setupTab($('#tray-tab-content #instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments });
+                setupTab($('#tray-tab-content #supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, TrayOpened: -1 });
+                setupTab($('#tray-tab-content #instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, TrayOpened: -1 });
 
-                $.each(data.Trays, function (trayItemID, trayItems) {
+                $.each(data.Trays, function (trayIndex, tray) {
                     // create the tab
                     $('<li class="tray-data"><a href="#tab' +
-                        trayItemID +
+                        tray.TrayID +
                         '" data-toggle="tab">' +
-                        trayItems[0].ItemType +
+                        tray.TrayItems[0].ItemType +
                         '</a></li>').prependTo('#tray-tab-list');
 
                     // create the tab content
                     $('<div class="tab-pane tray-data" id="tab' +
-                        trayItemID +
+                        tray.TrayID +
                         '" data-type="tray" data-tray-id="' +
-                        trayItemID +
+                        tray.TrayID +
                         '"></div>').prependTo('#tray-tab-content');
 
-                    setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + trayItemID + '"]'),
-                        { ItemType: 'INSTRUMENT', Items: trayItems });
+                    setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.TrayID + '"]'),
+                        { ItemType: 'INSTRUMENT', Items: tray.TrayItems, TrayOpened: tray.TrayOpened });
 
                 });
 
