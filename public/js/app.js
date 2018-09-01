@@ -988,7 +988,9 @@
         { RoleID: 8, RoleName: "Scheduler" },
         { RoleID: 9, RoleName: "Administration" },
         { RoleID: 10, RoleName: "Representative" },
-        { RoleID: 11, RoleName: "Anesthesiologist" }
+        { RoleID: 11, RoleName: "Anesthesiologist" },
+        { RoleID: 12, RoleName: "Pre-Op Nurse" },
+        { RoleID: 13, RoleName: "Post-Op Nurse" }
     ];
 
 
@@ -1005,7 +1007,9 @@
         8: 'red', // Scheduler
         9: 'purple', // Administration
         10: 'red', // Representative
-        11: 'orange' // Anesthesiologist
+        11: 'orange', // Anesthesiologist
+        12: 'black', // Pre-Op Nurse
+        13: 'black' // Post-Op Nurse
     };
     
 })(window, document, window.jQuery);
@@ -1907,8 +1911,10 @@
             case 7: roleName = 'Front Desk'; break;
             case 8: roleName = 'Scheduler'; break;
             case 9: roleName = 'Administration'; break;
-            case 10: roleName = 'Representative'; break;
+            case 10: roleName = 'Vendor'; break;
             case 11: roleName = 'Anesthesiologist'; break;
+            case 12: roleName = 'Pre-Op Nurse'; break;
+            case 13: roleName = 'Post-Op Nurse'; break;
             default: roleName = 'Undefined Role'; break;
         }
         return roleName;
