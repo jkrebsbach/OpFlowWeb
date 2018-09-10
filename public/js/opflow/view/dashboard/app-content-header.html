@@ -7,17 +7,17 @@
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-4 col-lg-4">DOB</div>
-                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.Patient.BirthDate 'M-D-YYYY'}} ({{this.Header.Patient.PatientAge}} {{this.Header.Patient.Gender}})</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.Patient.BirthDate 'M-D-YYYY'}} ({{this.Header.Patient.PatientAge}} {{this.Header.Patient.Gender}})</div>
+            </div>
+            <div class="row">
+                <div class="content-app-heading-table-label col col-4 col-lg-4">MRN</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{this.Header.Patient.PatientAcctNbr}}&nbsp;</div>
             </div>
         </div>
         <div class="content-heading-table" style="margin-top:20px;">
             <div class="row">
-                <div class="content-app-heading-table-label col col-4 col-lg-4">MRN</div>
-                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{this.Header.Patient.PatientAcctNbr}}&nbsp;</div>
-            </div>
-            <div class="row">
                 <div class="content-app-heading-table-label col col-4 col-lg-4">Surg Start</div>
-                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
+                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
             </div>
             <div class="row">
                 <div class="content-app-heading-table-label col col-4 col-lg-4">Duration</div>
@@ -104,11 +104,41 @@
                 Performance Improvement
             </button>
         </div>
+        
+    
+        <div class="row" style="padding-top: 10px;">
+            <div class="col col-12 col-lg-12">
+                <button id="next-flow-step-link" class="btn btn-success" type="button" title="Progress to next step">
+                    NEXT
+                </button>
+                <button id="delay-toggle-button" class="btn" title="Delay procedure countdown indicating reason">
+                    <span class="text-danger">Delay </span>
+                    <em id="delay-countdown-icon" class="icon-control-pause"></em>
+                </button>
+                <span id="delay-countdown" style="padding-left: 20px;" class="step-countdown-error"></span>
+            </div>
+        </div>
+        <div class="row" style="padding-top: 10px;">
+            <div class="col col-6 col-lg-6">
+                <p>Step Countdown</p>
+            </div>
+            <div class="col col-6 col-lg-6">
+                <p>Procedure Countdown</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col col-6 col-lg-6">
+                <p id="step-countdown"></p>
+            </div>
+            <div class="col col-6 col-lg-6">
+                <p id="procedure-countdown"></p>
+            </div>
+        </div>
     </div>
 </div>
 <div class="row">
     
-    <div class="col col-7 col-lg-7">
+    <div class="col col-12 col-lg-12">
         <div id="flowStepButtons">
             {{#each this.FlowSteps}}
             <button class="btn {{this.ButtonCss}} flow-step" data-step-id="{{this.StepID}}" type="button">
@@ -116,35 +146,5 @@
             </button>
             {{/each}}
         </div>
-    </div>
-    
-    <div class="col col-5 col-lg-5">
-        <table class="action-buttons-table">
-            <tr>
-                <td>
-                    <button id="next-flow-step-link" class="btn btn-success" type="button" title="Progress to next step">
-                        NEXT
-                    </button>
-                </td>
-                <td>
-                    <button id="delay-toggle-button" class="btn" title="Delay procedure countdown indicating reason">
-                        <span class="text-danger">Delay </span> 
-                        <em id="delay-countdown-icon" class="icon-control-pause"></em>
-                    </button>
-                    <span id="delay-countdown" style="padding-left: 20px;" class="step-countdown-error"></span>
-                </td>
-                <td>Step Countdown</td>
-                <td>Procedure Countdown</td>
-            </tr>
-            <tr>
-                <td colspan="2"></td>
-                <td>
-                    <span id="step-countdown"></span>
-                </td>
-                <td>
-                    <span id="procedure-countdown"></span>
-                </td>
-            </tr>
-        </table>
     </div>
 </div>

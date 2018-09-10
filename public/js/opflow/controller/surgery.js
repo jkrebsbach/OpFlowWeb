@@ -231,10 +231,23 @@ define([
             $('select.select-room').val(surgery.RoomID);
         });
 
-        var startTime = moment(surgery.ScheduleDateTime).format('HH:mm');
-        $('select.surgery-start-time').val(startTime);
         var scheduleDate = moment(surgery.ScheduleDateTime).format('MM/DD/YYYY');
         $('input.surgery-schedule-date').val(scheduleDate);
+
+        // load start time
+        var $startTime = $('select.surgery-start-time');
+        var startTimeIndex = moment('00:00', 'HH:mm');
+        var endTime = moment('23:59', 'HH:mm');
+        $startTime.empty();
+        while (startTimeIndex < endTime) {
+            $startTime.append($('<option>', {
+                text: startTimeIndex.format('HH:mm')
+            }));
+            startTimeIndex = startTimeIndex.add(5, 'minutes');
+        }
+
+        var startTime = moment(surgery.ScheduleDateTime).format('HH:mm');
+        $startTime.val(startTime);
 
         // Only send broadcast messages to "Role 100" users
         users.searchUsers(null, 100, function (data) {
