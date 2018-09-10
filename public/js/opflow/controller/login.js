@@ -22,6 +22,14 @@ define(['jquery','opflow/model/login'], function ($, login) {
         /**
          * Register event handlers
          */
+        var authToken = window.getParameterByName('authToken');
+        if (authToken != null) {
+            var context = {
+                access_token: authToken
+            };
+            loginSuccess(context);
+            return;
+        }
 
         // Login button pr4essed
         $('#login-button').on('click', function(e) {
