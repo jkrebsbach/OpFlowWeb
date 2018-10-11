@@ -1396,18 +1396,18 @@ Dots
     line-height: 1.857;
 }
 
-ul#reasons-list {
+ul.reasons-list {
     list-style: none;
     font-size: 14pt;
 }
 
-ul#reasons-list li:before {
+ul.reasons-list li:before {
     content: '✓ ';
     padding-right: 10px;
     display: inline-block;
 }
 
-ul#reasons-list li {
+ul.reasons-list li {
     text-indent: -10px;
     margin-left: 10px;
     padding-bottom: 20px;
