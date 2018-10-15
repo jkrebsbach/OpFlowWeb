@@ -5,6 +5,7 @@ define([
     'jquery',
     'handlebars',
     'lightbox',
+    'lodash',
     'opflow/model/debrief',
     'opflow/model/flows',
     'opflow/model/bundles',
@@ -14,7 +15,7 @@ define([
     'text!opflow/view/flow/app-content-header.html',
     'text!opflow/view/flow/tabs.html',
     'text!opflow/view/flow/flow-notification-template.html'
-], function($, hbr, lightBox, debrief, flows, bundles, procedures, users, lightboxPartial, headerTemplate, tabsTemplate, flowNotificationTemplate) {
+], function($, hbr, lightBox, lodash, debrief, flows, bundles, procedures, users, lightboxPartial, headerTemplate, tabsTemplate, flowNotificationTemplate) {
 
     var flowId = null;
     var surgeryId = null;
