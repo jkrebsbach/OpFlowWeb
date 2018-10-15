@@ -122,6 +122,20 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
         },
 
         /**
+         * Advance surgery to the next step
+         * @param surgeryId
+         * @param stepTime
+         * @param startSurgery
+         * @param function successCallback
+         */
+        advanceSurgery: function (surgeryId, stepTime, startSurgery, successCallback) {
+            var socket = opflowSocket.getSocketChannel(true);
+
+            socket.server.advanceSurgery(surgeryId, stepTime, startSurgery)
+                .done(successCallback);
+        },
+
+        /**
          * Deletes the card having the specified id and calls the success callback.
          * @param id
          * @param function successCallback

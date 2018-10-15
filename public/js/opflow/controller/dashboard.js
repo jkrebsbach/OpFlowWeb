@@ -742,8 +742,9 @@ define([
         if (surgery.StepID == null) {
             surgery.ActualStartDateTime = curTime;
 
-            dashboard.startSurgery(surgeryId,
+            communicatorPartial.advanceSurgery(surgeryId,
                 curTime,
+                true,
                 function(data) {
                     loadSurgeryTimings();
                 });
@@ -752,16 +753,18 @@ define([
 
         // are we at the last step?
         if (surgery.StepID == flowSteps[flowSteps.length - 1].StepID) {
-            dashboard.finishSurgery(surgeryId,
+            communicatorPartial.advanceSurgery(surgeryId,
                 curTime,
+                false,
                 function(data) {
                     window.location = '/cases.html';
                 });
             return;
         }
 
-        dashboard.moveNextStep(surgeryId,
+        communicatorPartial.advanceSurgery(surgeryId,
             curTime,
+            false,
             function(data) {
                 // if this was a non-timed step, reset the surgery start time
                 if (curStep != null && !curStep.DashboardTime) {

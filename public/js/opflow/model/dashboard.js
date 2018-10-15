@@ -39,22 +39,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
-         * Advance to next step
-         */
-        startSurgery: function (surgeryId, startTime, successCallback) {
-            opflowXhr.post(
-                '/api/surgery/start?' + $.param(
-                    {
-                        surgeryId: surgeryId,
-                        startTime: startTime
-                    }
-                ),
-                {},
-                successCallback
-            );
-        },
-
-        /**
          * Finish the surgery
          */
         updateHeaderCounts: function (surgeryId, sharpCount, needleCount, lapCount, specimenCount, successCallback) {
@@ -66,38 +50,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                         needleCount: needleCount,
                         lapCount: lapCount,
                         specimenCount: specimenCount
-                    }
-                ),
-                {},
-                successCallback
-            );
-        },
-
-        /**
-         * Finish the surgery
-         */
-        finishSurgery: function (surgeryId, finishTime, successCallback) {
-            opflowXhr.post(
-                '/api/surgery/finish?' + $.param(
-                    {
-                        surgeryId: surgeryId,
-                        finishTime: finishTime
-                    }
-                ),
-                {},
-                successCallback
-            );
-        },
-
-        /**
-         * Advance to next step
-         */
-        moveNextStep: function (surgeryId, stepTime, successCallback) {
-            opflowXhr.post(
-                '/api/surgery/nextStep?' + $.param(
-                    {
-                        surgeryId: surgeryId,
-                        stepTime: stepTime
                     }
                 ),
                 {},

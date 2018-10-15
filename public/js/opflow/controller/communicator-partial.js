@@ -180,19 +180,21 @@ define([
             }
         };
 
-        var populateGroupChatMessages = function (group) {
+        var populateGroupChatMessages = function(group) {
             var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
             communicator.findSurgeryMessages(group.SurgeryID,
-                function (messages) {
+                function(messages) {
                     if (messages.length > 0) {
-                        var groupPanel = $('#communication-group-panel .panelly[data-surgery-id="' + messages[0].SurgeryID + '"]');
+                        var groupPanel = $('#communication-group-panel .panelly[data-surgery-id="' +
+                            messages[0].SurgeryID +
+                            '"]');
                         var chatPanel = groupPanel.find('.chat-scroller');
                         chatPanel.html(surgeryChatTemplate({ Messages: messages }));
 
                         scrollBottomOfChat(chatPanel);
                     }
                 });
-        }
+        };
 
         function scrollBottomOfChat(chatPanel) {
             if (chatPanel.length > 0)
@@ -219,6 +221,10 @@ define([
         };
 
         return {
-            init: init
+            init: init,
+
+            advanceSurgery: function (surgeryId, stepTime, startSurgery, successCallback) {
+                communicator.advanceSurgery(surgeryId, stepTime, startSurgery, successCallback);
+            }
         };
     });

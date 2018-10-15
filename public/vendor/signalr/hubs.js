@@ -80,6 +80,10 @@
         proxies['appHub'] = this.createHubProxy('appHub');
         proxies['appHub'].client = {};
         proxies['appHub'].server = {
+            advanceSurgery: function (surgeryId, stepTime, startSurgery) {
+                return proxies['appHub'].invoke.apply(proxies['appHub'], $.merge(["AdvanceSurgery"], $.makeArray(arguments)));
+            },
+
             sendPrivateMessage: function (communicationUserId, message) {
                 return proxies['appHub'].invoke.apply(proxies['appHub'], $.merge(["SendPrivateMessage"], $.makeArray(arguments)));
             },
