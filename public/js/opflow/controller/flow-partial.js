@@ -115,7 +115,8 @@ define([
         $('#edit-flow-message-target').html(editTemplate({
             Notification: flowNotification,
             Steps: Steps,
-            Users: opflowUsers
+            Users: opflowUsers,
+            Roles: window.APP_ROLES_NAMES
         }));
 
         $('#flow-notification-step').val(flowNotification.StepID);
@@ -123,6 +124,10 @@ define([
         if (flowNotification.MessagingUserID != null) {
             // select messaging user ID if appropriate
             $('#flow-notification-user').val(flowNotification.MessagingUserID);
+        }
+        if (flowNotification.MessagingRoleID != null) {
+            // select messaging user ID if appropriate
+            $('#flow-notification-role').val(flowNotification.MessagingRoleID);
         }
     };
 
@@ -162,6 +167,7 @@ define([
     var saveNotification = function (button) {
         var messageText = $('#flow-notification-message').val();
         var messageUser = $('#flow-notification-user').val();
+        var messageRole = $('#flow-notification-role').val();
         var messageSms = $('#flow-notification-sms').val();
         var messageEmail = $('#flow-notification-email').val();
         var stepId = $('#flow-notification-step').val();
@@ -172,14 +178,14 @@ define([
             var notificationType = button.data('type');
 
             flows.createNotification(flowId, stepId, notificationType, 
-                messageText,messageUser, messageSms,messageEmail,
+                messageText,messageUser,messageRole,messageSms,messageEmail,
                 function() {
                     $('#edit-notification-modal').modal('hide');
                     refreshPage();
                 });
         } else {
             flows.editNotification(notificationId, 
-                messageText, stepId,messageUser,messageSms,messageEmail,
+                messageText, stepId,messageUser,messageRole,messageSms,messageEmail,
                 function() {
                     $('#edit-notification-modal').modal('hide');
                     refreshPage();

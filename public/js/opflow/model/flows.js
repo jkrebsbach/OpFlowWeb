@@ -203,7 +203,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         createNotification: function (flowId, stepId, notificationType,
-            messageText, messageUser, messageSms, messageEmail, successCallback) {
+            messageText, messageUser, messageRole, messageSms, messageEmail, successCallback) {
             opflowXhr.post(
                 '/api/flow/notification?' +
                 $.param(
@@ -217,7 +217,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     Message: messageText,
                     SmsNumber: messageSms,
                     EmailAddress: messageEmail,
-                    MessagingUserID: messageUser
+                    MessagingUserID: messageUser,
+                    MessagingRoleID: messageRole
                 },
                 successCallback
             );
@@ -229,7 +230,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         editNotification: function (flowNotificationId,
-            messageText, stepId,messageUser, messageSms, messageEmail, successCallback) {
+            messageText, stepId, messageUser, messageRole, messageSms, messageEmail, successCallback) {
             opflowXhr.put(
                 '/api/flow/notification?' +
                 $.param(
@@ -242,7 +243,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     StepID: stepId,
                     SmsNumber: messageSms,
                     EmailAddress: messageEmail,
-                    MessagingUserID: messageUser
+                    MessagingUserID: messageUser,
+                    MessagingRoleID: messageRole
                 },
                 successCallback
             );
