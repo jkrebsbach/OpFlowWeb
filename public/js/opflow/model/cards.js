@@ -130,6 +130,24 @@ define([
         },
 
         /**
+         * Delete item from card.
+         * @param cardId
+         * @param itemId
+         */
+        deleteCardItem: function (cardId, itemId, successCallback) {
+            opflowXhr.delete(
+                '/api/card/cardItem?' + $.param(
+                    {
+                        cardId: cardId,
+                        itemId: itemId
+                    }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Adds an item to the specified card
          * @param cardId
          * @param itemId

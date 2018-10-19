@@ -3,12 +3,13 @@
  */
 define([
     'jquery',
+    'handlebars',
+    'select2',
     'opflow/model/cards',
     'opflow/model/bundles',
-    'handlebars',
     'text!opflow/view/card-list/app-content-header.html',
     'text!opflow/view/card-list/list.html'
-], function($, cards, bundles, hbr, headerTeamplate, listTemplate) {
+], function ($, hbr, select2, cards, bundles, headerTeamplate, listTemplate) {
 
     /**
      * Initialize the page.
@@ -47,6 +48,8 @@ define([
         $('#content-app-heading, #select-card-modal').on('change', 'input[type=checkbox]', function (e) {
             searchCards($(this));
         });
+
+        $('.select2Theme').select2();
 
         // Event handler for Delete Card button
         $('#card-list-target').on('click', '.delete-card-button', function (e) {

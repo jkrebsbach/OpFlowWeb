@@ -227,6 +227,9 @@ define([
         // Event handler to edit card items
         $tabsTarget.on('click', '.show-edit-item', showEditItem);
 
+        // Event handler to delete card items
+        $tabsTarget.on('click', '.item-delete', deleteItem);
+
         // Event handler for Select Flow button
         $('#select-flow-modal').on('click', '.select-flow-button', function(e) {
             assignFlowToCard($(this).data('flow-id'));
@@ -390,6 +393,24 @@ define([
                 populateUpdateModalImportProceduresDropdown(importProcedures, $importProcedure);
 
             });
+    };
+
+    var deleteItem = function(e) {
+        e.preventDefault();
+        var $this = $(this);
+        var $editRow = $this.closest('tr.edit-row');
+        var itemId = $editRow.data('item-id');
+
+        var proceed = confirm('Delete this item from card?');
+
+        if (!proceed)
+            return;
+
+        $editRow.remove();
+
+        cards.deleteCardItem(cardId, itemId, function(data) {
+            // no action needed
+        });
     };
 
     /**

@@ -15,13 +15,14 @@
         </div>
         <table class="app-data-table">
             <thead>
-            <tr>
-                <th class="description">Description</th>
-                <th class="quantity text-right">Open</th>
-                <th class="hold text-right">Hold</th>
-                <th class="cost text-right">Cost</th>
-                <th></th>
-            </tr>
+                <tr>
+                    <th class="description">Description</th>
+                    <th class="quantity text-right">Open</th>
+                    <th class="hold text-right">Hold</th>
+                    <th class="cost text-right">Cost</th>
+                    <th></th>
+                    <th></th>
+                </tr>
             </thead>
             <tbody>
             {{#each items}}
@@ -34,6 +35,7 @@
                         <td>
                             <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
                         </td>
+                        <td></td>
                     </tr>
                     <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
@@ -47,6 +49,9 @@
                         <td>
                             <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                             <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
+                        <td>
+                            <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
                         </td>
                     </tr>
                 {{/ifvalue}}
@@ -65,6 +70,7 @@
                         <th class="hold text-right">Hold</th>
                         <th class="cost text-right">Cost</th>
                         <th></th>
+                        <th></th>
                     </tr>
                     </thead>
                     <tbody>
@@ -78,6 +84,7 @@
                         <td>
                             <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
                         </td>
+                        <td></td>
                     </tr>
                     <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
@@ -92,6 +99,9 @@
                         <td>
                             <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                             <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
+                        <td>
+                            <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
                         </td>
                     </tr>
                     {{/ifvalue}}
@@ -110,13 +120,14 @@
         </div>
         <table class="app-data-table">
             <thead>
-            <tr>
-                <th class="description">Description</th>
-                <th class="quantity text-right">Open</th>
-                <th class="hold text-right">Hold</th>
-                <th class="cost text-right">Cost</th>
-                <th></th>
-            </tr>
+                <tr>
+                    <th class="description">Description</th>
+                    <th class="quantity text-right">Open</th>
+                    <th class="hold text-right">Hold</th>
+                    <th class="cost text-right">Cost</th>
+                    <th></th>
+                    <th></th>
+                </tr>
             </thead>
             <tbody>
             {{#each items}}
@@ -129,6 +140,8 @@
                     <td>
                         <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
                     </td>
+                    <td>
+                    </td>
                 </tr>
                 <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
                     <td>{{this.ItemDescription}}</td>
@@ -139,10 +152,12 @@
                         <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
                     </td>
                     <td class="text-right">${{formatNumber this.UnitCost 2}}</td>
-                    <td class="text-right"></td>
                     <td>
                         <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                         <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                    </td>
+                    <td>
+                        <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
                     </td>
                 </tr>
                 {{/ifvalue}}
@@ -161,6 +176,7 @@
                         <th class="hold text-right">Hold</th>
                         <th class="cost text-right">Cost</th>
                         <th></th>
+                        <th></th>
                     </tr>
                     </thead>
                     <tbody>
@@ -174,6 +190,7 @@
                         <td>
                             <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
                         </td>
+                        <td></td>
                     </tr>
                     <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
@@ -187,6 +204,9 @@
                         <td>
                             <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                             <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
+                        <td>
+                            <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
                         </td>
                     </tr>
                     {{/ifvalue}}
@@ -204,13 +224,14 @@
         </div>
         <table class="app-data-table">
             <thead>
-            <tr>
-                <th class="description">Description</th>
-                <th class="quantity text-right">Open</th>
-                <th class="hold text-right">Hold</th>
-                <th class="cost text-right">Cost</th>
-                <th></th>
-            </tr>
+                <tr>
+                    <th class="description">Description</th>
+                    <th class="quantity text-right">Open</th>
+                    <th class="hold text-right">Hold</th>
+                    <th class="cost text-right">Cost</th>
+                    <th></th>
+                    <th></th>
+                </tr>
             </thead>
             <tbody>
             {{#each items}}
@@ -223,6 +244,7 @@
                     <td>
                         <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
                     </td>
+                    <td></td>
                 </tr>
                 <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
                     <td>{{this.ItemDescription}}</td>
@@ -233,10 +255,12 @@
                         <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
                     </td>
                     <td class="text-right">${{formatNumber this.UnitCost 2}}</td>
-                    <td class="text-right"></td>
                     <td>
                         <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                         <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                    </td>
+                    <td>
+                        <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
                     </td>
                 </tr>
                 {{/ifvalue}}
@@ -255,6 +279,7 @@
                         <th class="hold text-right">Hold</th>
                         <th class="cost text-right">Cost</th>
                         <th></th>
+                        <th></th>
                     </tr>
                     </thead>
                     <tbody>
@@ -268,6 +293,7 @@
                         <td>
                             <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
                         </td>
+                        <Td></Td>
                     </tr>
                     <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
@@ -278,10 +304,12 @@
                             <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
                         </td>
                         <td class="text-right">${{formatNumber this.UnitCost 2}}</td>
-                        <td class="text-right"></td>
                         <td>
                             <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                             <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
+                        <td>
+                            <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
                         </td>
                     </tr>
                     {{/ifvalue}}
@@ -299,13 +327,14 @@
         </div>
         <table class="app-data-table">
             <thead>
-            <tr>
-                <th class="description">Description</th>
-                <th class="quantity text-right">Open</th>
-                <th class="hold text-right">Hold</th>
-                <th class="cost text-right">Cost</th>
-                <td></td>
-            </tr>
+                <tr>
+                    <th class="description">Description</th>
+                    <th class="quantity text-right">Open</th>
+                    <th class="hold text-right">Hold</th>
+                    <th class="cost text-right">Cost</th>
+                    <td></td>
+                    <th></th>
+                </tr>
             </thead>
             <tbody>
             {{#each items}}
@@ -318,6 +347,7 @@
                     <td>
                         <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
                     </td>
+                    <td></td>
                 </tr>
                 <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
                     <td>{{this.ItemDescription}}</td>
@@ -328,10 +358,12 @@
                         <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
                     </td>
                     <td class="text-right">${{formatNumber this.UnitCost 2}}</td>
-                    <td class="text-right"></td>
                     <td>
                         <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                         <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                    </td>
+                    <td>
+                        <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
                     </td>
                 </tr>
                 {{/ifvalue}}
@@ -349,7 +381,8 @@
                         <th class="quantity text-right">Open</th>
                         <th class="hold text-right">Hold</th>
                         <th class="cost text-right">Cost</th>
-                        <td></td>
+                        <th></th>
+                        <th></th>
                     </tr>
                     </thead>
                     <tbody>
@@ -363,6 +396,7 @@
                         <td>
                             <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
                         </td>
+                        <td></td>
                     </tr>
                     <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
                         <td>{{this.ItemDescription}}</td>
@@ -373,10 +407,12 @@
                             <input type="text" class="form-control item-edit-hold" value="{{this.QtyHold}}">
                         </td>
                         <td class="text-right">${{formatNumber this.UnitCost 2}}</td>
-                        <td class="text-right"></td>
                         <td>
                             <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                             <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+                        </td>
+                        <td>
+                            <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
                         </td>
                     </tr>
                     {{/ifvalue}}
