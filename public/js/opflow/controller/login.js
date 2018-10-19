@@ -23,12 +23,11 @@ define(['jquery','opflow/model/login'], function ($, login) {
          * Register event handlers
          */
         var authToken = window.getParameterByName('authToken');
-        if (authToken != null) {
+        if (authToken != null && authToken != '') {
             var context = {
                 access_token: authToken
             };
-            alert(authToken);
-            //loginSuccess(context);
+            loginSuccess(context);
             return;
         }
 
