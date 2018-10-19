@@ -196,7 +196,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             opflowXhr.get(
                 '/api/surgery/searchCases',
                 {
-                    surgeonUserId: OpFlow.AuthorizedUser.UserID,
+                    userId: OpFlow.AuthorizedUser.UserID,
                     begDate: scheduleDate,
                     endDate: scheduleDate,
                     successCallback: successCallback
