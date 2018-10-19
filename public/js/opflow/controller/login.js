@@ -27,7 +27,8 @@ define(['jquery','opflow/model/login'], function ($, login) {
             var context = {
                 access_token: authToken
             };
-            loginSuccess(context);
+            alert(authToken);
+            //loginSuccess(context);
             return;
         }
 
