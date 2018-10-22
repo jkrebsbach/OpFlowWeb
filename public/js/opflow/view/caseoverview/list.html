@@ -1,0 +1,93 @@
+<p>Case Overview</p>
+<table class="table table-hover mb-mails">
+    <thead>
+    <tr>
+        <th>
+            Total Case Count
+        </th>
+        <th>
+            Closed Count
+        </th>
+    </tr>
+    </thead>
+    <tbody id="listBody">
+    <!-- Here is the layout of what the table looks like -->
+    <tr class="read-row">
+        <td class="col col-1 col-lg-1">
+            {{CaseOverview.CaseCount}}
+        </td>
+        <td class="col col-1 col-lg-1">
+            {{CaseOverview.ClosedCount}}
+        </td>
+    </tr>
+    <!--  -->
+    </tbody>
+</table>
+
+<p>Surgeon Counts</p>
+<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>
+                Provider
+            </th>
+            <th>
+                Total Case Count
+            </th>
+            <th>
+                Closed Count
+            </th>
+        </tr>
+    </thead>
+    <tbody id="listBody">
+    <!-- Here is the layout of what the table looks like -->
+        {{#each CaseSurgeonOverview}}
+        <tr class="read-row">
+            <td class="col col-1 col-lg-1">
+                {{this.SurgeonName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.CaseCount}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.ClosedCount}}
+            </td>
+        </tr>
+        {{/each}}
+    <!--  -->
+    </tbody>
+</table>
+
+<p>Bundle Counts</p>
+<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>
+                Bundle
+            </th>
+            <th>
+                Total Case Count
+            </th>
+            <th>
+                Closed Count
+            </th>
+        </tr>
+    </thead>
+    <tbody id="listBody">
+    <!-- Here is the layout of what the table looks like -->
+        {{#each CaseBundleOverview}}
+        <tr class="read-row">
+            <td class="col col-1 col-lg-1">
+                {{this.BundleName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.CaseCount}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.ClosedCount}}
+            </td>
+        </tr>
+        {{/each}}
+        <!--  -->
+    </tbody>
+</table>

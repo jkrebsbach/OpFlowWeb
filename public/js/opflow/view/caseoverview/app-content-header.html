@@ -1,0 +1,62 @@
+﻿<div class="row">
+    <div class="col col-6 col-lg-6">
+        <table class="content-app-heading-table">
+            <tbody>
+                <tr>
+                    <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">Begin Date</td>
+                    <td>
+                        <div class="input-group date datepicker">
+                            <input class="form-control " id="begin-date" type="text">
+                            <span class="input-group-addon" title="Calendar view">
+                                <span class="fa fa-calendar text-muted"></span>
+                            </span>
+                        </div>
+                    </td>
+                    <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">End Date</td>
+                    <td>
+                        <div class="input-group date datepicker">
+                            <input class="form-control " id="end-date" type="text">
+                            <span class="input-group-addon" title="Calendar view">
+                                <span class="fa fa-calendar text-muted"></span>
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">Specialty</td>
+                    <td>
+                        <select id="specialty" class="group-select" style="min-width: 210px;">
+                            <option value="">All</option>
+                            {{#each Specialties}}
+                            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                    <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">Bundle</td>
+                    <td>
+                        <select id="bundle" class="type-select" style="min-width: 210px;">
+                            <option value="">All</option>
+                            {{#each Bundles}}
+                            <option value="{{BundleID}}">{{BundleDescription}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <button class="btn btn-default" id="searchButton" type="button" style="min-width: 100px;">
+                            Show Counts
+                        </button>
+                    </td>
+                    <td></td>
+                    <td>
+                        <button class="btn btn-default" id="clearButton" type="button" style="min-width: 100px;">
+                            Clear
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

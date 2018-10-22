@@ -51,6 +51,25 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          * @param id
          * @param function successCallback
          */
+        caseOverview: function (beginDate, endDate, specialtyId, bundleId, successCallback) {
+            opflowXhr.get(
+                '/api/administration/caseOverview?' + $.param(
+                    {
+                        beginDate: beginDate,
+                        endDate: endDate,
+                        specialtyId: specialtyId,
+                        bundleId: bundleId
+                    }),
+                {},
+                successCallback
+            );
+        },
+
+        /**
+         * Passes the Surgery object having the specified id to the success callback.
+         * @param id
+         * @param function successCallback
+         */
         putFile: function (importTypeId, filePayload, successCallback) {
             opflowXhr.putFile(
                 '/api/administration/importFile?' + $.param(
