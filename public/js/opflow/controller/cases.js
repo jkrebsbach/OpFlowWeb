@@ -154,15 +154,15 @@ define(['jquery',
         };
 
 
-        
         var showTeamAssignmentDialog = function() {
             var selectedSurgeries = new Array();
-            $.each($('.surgery-event'), function(i, surgeryEvent) {
-                var selected = $(surgeryEvent).find('.surgery-select').is(':checked');
-                if (selected) {
-                    selectedSurgeries.push($(surgeryEvent).data('surgery-id'));
-                }
-            });
+            $.each($('.surgery-event'),
+                function(i, surgeryEvent) {
+                    var selected = $(surgeryEvent).find('.surgery-select').is(':checked');
+                    if (selected) {
+                        selectedSurgeries.push($(surgeryEvent).data('surgery-id'));
+                    }
+                });
 
             if (selectedSurgeries.length === 0) {
                 alert('No surgeries selected');
@@ -170,19 +170,19 @@ define(['jquery',
             }
 
             teamAssignmentController.loadSurgeries(selectedSurgeries);
-        }
+        };
 
         var openSurgery = function(surgeryRow) {
             var surgeryId = surgeryRow.closest('tr').data('surgery-id');
 
             window.location = '/dashboard.html?surgeryId=' + surgeryId;
-        }
+        };
 
         var toggleSelectAll = function(selectAllToggle) {
             var selected = selectAllToggle.is(':checked');
 
             $('.surgery-select').prop('checked', selected);
-        }
+        };
 
         var loadDebriefDialog = function (button) {
             var surgeryId = button.data('surgery-id');
