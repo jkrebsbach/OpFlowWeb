@@ -31,6 +31,8 @@ define(['jquery','opflow/model/login'], function ($, login) {
             return;
         }
 
+        $('#saml-login-form').attr('action', OpFlow.ApiBaseUrl + '/saml/idplogin');
+
         // Login button pr4essed
         $('#login-button').on('click', function(e) {
             e.preventDefault();
