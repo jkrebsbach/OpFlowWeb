@@ -20,6 +20,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             UserID: null,
             CurrentStep: null,
             SurgeryStatus: null,
+            StaffChange: null,
             CaseNumber: null,
             CaseNotes: null,
             PatientPosition: null,
@@ -64,6 +65,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.UserID = source.UserID;
             this.CurrentStep = source.CurrentStep;
             this.SurgeryStatus = source.SurgeryStatus;
+            this.StaffChange = source.StaffChange;
             this.CaseNumber = source.CaseNumber;
             this.CaseNotes = source.CaseNotes;
             this.PatientPosition = source.PatientPosition;
@@ -513,6 +515,25 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 {
                     ItemCounts: updatedItemCounts,
                     InstrumentCounts: updatedInstrumentCounts
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Update staff change for this surgery.
+         * @param surgeryId
+         * @param staffChange
+         * @param successCallback
+         */
+        updateStaffChange: function (surgeryId, staffChange, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/updateStaffChange?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        staffChange: staffChange
+                    }),
+                {
                 },
                 successCallback
             );

@@ -125,6 +125,11 @@ define([
             loadStepDetails($(this).data('step-id'));
         });
 
+        // Event handler for Debrief modal dialog button
+        $('#content-app-heading').on('click', '#surgery-staff-change-modal-link', function (e) {
+            showStaffChangeModal();
+        });
+
         // Event handler for Counts modal dialog button
         $('#content-app-heading').on('click', '#select-counts-modal-link', function (e) {
             showSelectSurgeryCountsModal();
@@ -148,6 +153,11 @@ define([
         // Event handler for Toggle Delay button
         $('#content-app-heading').on('click', '#delay-toggle-button', function (e) {
             toggleDelay();
+        });
+
+        // Event handler for Debrief modal dialog button
+        $('#debrief-modal-container').on('click', '.staff-change-submit-button', function (e) {
+            updateStaffChanges();
         });
 
         // Event handler for Toggle Delay button
@@ -258,6 +268,16 @@ define([
         $('#please-wait-modal').modal('show');
         surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, function (data) {
             window.location.reload();
+        });
+    };
+
+    var updateStaffChanges = function (button) {
+        var staffChange = $("input[name='staff-changes']:checked").val();
+        surgery.StaffChange = staffChange;
+
+        surgery.updateStaffChange(surgeryId, staffChange, function (data) {
+            $('#surgery-staff-change-modal').modal('hide');
+            renderStaffChanges();
         });
     };
 
@@ -384,6 +404,7 @@ define([
             var compiledHeader = hbr.compile(headerTemplate);
             $('#content-app-heading').html(compiledHeader(context));
 
+            renderStaffChanges();
             refreshCountdownElements();
 
             if (stepTimingRefresh == null) {
@@ -491,6 +512,27 @@ define([
         if (stepId != null) {
             $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
         }
+    };
+
+    var renderStaffChanges = function () {
+
+        if (surgery.StaffChange == null)
+            surgery.StaffChange = 'YES';
+
+        var $staffButton = $('#surgery-staff-change-modal-link');
+        $staffButton.removeClass('btn-success')
+            .removeClass('btn-warning')
+            .removeClass('btn-danger')
+            .html('Staff Changes: ' + surgery.StaffChange);
+
+        if (surgery.StaffChange == 'YES')
+            $staffButton.addClass('btn-success');
+        if (surgery.StaffChange == 'ASK')
+            $staffButton.addClass('btn-warning');
+        if (surgery.StaffChange == 'NO')
+            $staffButton.addClass('btn-danger');
+
+        $('input[name="staff-changes"][value="' + surgery.StaffChange + '"]').prop('checked', true);
     };
 
     var getStepNotification = function(stepId, typeId) {
@@ -658,6 +700,14 @@ define([
         $('#select-counts-modal').modal('show');
 
         initSliders();
+    };
+
+    /**
+     * Displays the Select Staff Change modal
+     */
+    var showStaffChangeModal = function () {
+        $('#surgery-staff-change-modal').modal('show');
+        renderStaffChanges();
     };
 
     /**

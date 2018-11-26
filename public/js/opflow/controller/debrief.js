@@ -139,12 +139,12 @@ define([
             }
         };
 
-        var debriefUpdateSuccess = function () {
+        var debriefUpdateSuccess = function() {
             showSurgeryDebriefModal();
 
             if (refreshCommand != null)
                 refreshCommand();
-        }
+        };
 
         var _render = function(flowId, surgeryId, cardDescription, flowDescription, roomSetupDescription) {
             debrief.getDebriefPhrases(flowId, surgeryId,
