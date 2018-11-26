@@ -73,6 +73,7 @@ define([
 
     var flowSteps = null;
     var curStep = null;
+    var infoStep = null;
     var remainingTime = 0;
     var surgeryItemCounts = null;
     
@@ -377,6 +378,7 @@ define([
     };
 
     var stepTimingRefresh = null;
+    var flowStepRefresh = null;
     var loadSurgeryTimings = function () {
         // Populate page header
         curStep = null;
@@ -410,6 +412,10 @@ define([
             if (stepTimingRefresh == null) {
                 // Refresh countdown timers every 1 seconds
                 stepTimingRefresh = setInterval(updateStepTimings, 1 * 1000);
+            }
+            if (flowStepRefresh == null) {
+                // Refresh page surgery status every 30 seconds
+                flowStepRefresh = setInterval(loadSurgeryTimings, 30 * 1000);
             }
 
             // Additional header details go here...
@@ -499,7 +505,9 @@ define([
             });
     };
 
-    var loadStepDetails = function(stepId) {
+    var loadStepDetails = function (stepId) {
+        infoStep = stepId;
+
         loadInstructions(stepId);
         loadMediaImages(stepId);
 
@@ -619,7 +627,9 @@ define([
                 .attr('title', 'Progress to next step');
         }
 
-        loadStepDetails(surgery.StepID);
+        var showStep = (infoStep == null ? surgery.StepID : infoStep);
+
+        loadStepDetails(showStep);
     };
 
     var procedureCountdownDiv = null;
