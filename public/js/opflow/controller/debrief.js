@@ -425,7 +425,7 @@ define([
                 return;
 
             button.removeClass('add-custom-phrase')
-                .removeClass('btn-primary')
+                .removeClass('btn-success')
                 .html('Added');
 
             var flowPhrase = button.closest('.category-phrase');

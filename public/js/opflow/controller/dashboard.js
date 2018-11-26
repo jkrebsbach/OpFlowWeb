@@ -199,7 +199,7 @@ define([
     var stepStatusClass = function(statusName) {
         switch (statusName) {
         case 'O':
-            return 'btn-primary';
+            return 'btn-success';
         case 'U':
             return 'btn-danger';
         default:
@@ -510,7 +510,9 @@ define([
         $('#flowStepButtons .btn').removeClass('btn-info');
 
         if (stepId != null) {
-            $('#flowStepButtons [data-step-id="' + stepId + '"]').addClass('btn-info');
+            var $button = $('#flowStepButtons [data-step-id="' + stepId + '"]');
+            if (!$button.hasClass('btn-success'))
+                $button.addClass('btn-info');
         }
     };
 
