@@ -413,10 +413,10 @@ define([
                 // Refresh countdown timers every 1 seconds
                 stepTimingRefresh = setInterval(updateStepTimings, 1 * 1000);
             }
-            if (flowStepRefresh == null) {
+            //if (flowStepRefresh == null) {
                 // Refresh page surgery status every 30 seconds
-                flowStepRefresh = setInterval(loadSurgeryTimings, 30 * 1000);
-            }
+                //flowStepRefresh = setInterval(loadSurgeryTimings, 30 * 1000);
+            //}
 
             // Additional header details go here...
             loadSurgeryUsers();
