@@ -521,3 +521,16 @@ thead.fixedHeader th {
     float: left;
     border-bottom: 0;
 }
+
+.scrolling-wrapper {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space: nowrap;
+}
+
+.scrolling-wrapper .scrolling-data {
+    display: inline-block;
+    border: 1px solid black;
+    height: 100%;
+    text-align: center;
+}

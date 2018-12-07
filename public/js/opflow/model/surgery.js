@@ -121,12 +121,27 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
 
         /**
          * Pass a list of users for the surgery to the success callback
-         * @param id
+         * @param surgeryId
          * @param successCallback
          */
         getUsers: function (surgeryId, successCallback) {
             opflowXhr.get(
                 '/api/surgery/users',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Pass a list of other daily surgeries to the success callback
+         * @param surgeryId
+         * @param successCallback
+         */
+        getRoomSummary: function (surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/roomSummary',
                 {
                     surgeryId: surgeryId
                 },

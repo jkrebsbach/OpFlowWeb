@@ -27,10 +27,11 @@ define([
     'opflow/controller/communicator-partial',
     'opflow/controller/flow-partial',
     'opflow/controller/lightbox-controller',
+    'opflow/controller/room-setup-partial',
     'text!opflow/view/partials/surgery-surgeon-list.html',
     'text!opflow/view/partials/surgery-user-grid.html',
     'text!opflow/view/partials/flow-procedure-list.html',
-    'opflow/controller/room-setup-partial',
+    'text!opflow/view/dashboard/room-summary.html',
     'text!opflow/view/card/shared-card-template.html',
     'text!opflow/view/partials/flow-step-instructions-template.html'
 ],  function (
@@ -59,10 +60,11 @@ define([
     communicatorPartial,
     flowPartial,
     lightboxPartial,
+    roomSetupPartial,
     surgeryListTemplate,
     surgeryUserGridTemplate,
     flowProcedureListTemplate,
-    roomSetupPartial,
+    roomSummaryTemplate,
     cardTemplate,
     flowStepInstructionsTemplate
 ) {
@@ -370,11 +372,19 @@ define([
                 flowPartial.setSurgeryId(surgery.SurgeryID);
                 flowPartial.refreshPage(null);
 
+                loadRoomSummary();
                 loadSurgeryTimings();
                 loadCardItems();
                 loadRoomSetup();
                 setupItemCountTabs();
             });
+    };
+
+    var loadRoomSummary = function () {
+        surgery.getRoomSummary(surgery.SurgeryID, function (data) {
+            var compiledRoomSummary = hbr.compile(roomSummaryTemplate);
+            $('#room-summary').html(compiledRoomSummary(data));
+        });
     };
 
     var stepTimingRefresh = null;
