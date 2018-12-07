@@ -12,6 +12,7 @@
         function ($, hbr, moment, communicator, communicationGroupTemplate, communicationChatTemplate) {
 
             var loadChatPanels;
+            var activePage = true;
 
         var init = function () {
 
@@ -28,6 +29,15 @@
                     sendCommunication($(this));
                 });
 
+
+
+            $(window).focus(function () {
+                activePage = true;
+            });
+
+            $(window).blur(function () {
+                activePage = false;
+            });
 
             $('#surgery-chat-panel, #communication-group-panel').on('focus', 'input[type="text"]', function (e) {
                 // clear custom highlighting
@@ -118,6 +128,9 @@
 
         var showNotification = function(notificationMessage) {
             if (!("Notification" in window)) {
+                if (!activePage) {
+                    window.open('MessageReceived.html', '', 'width=200, height=100');
+                }
                 return; // This browser does not support system notifications
             }
             // check whether notification permissions have already been granted
