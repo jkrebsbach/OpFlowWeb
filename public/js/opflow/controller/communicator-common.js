@@ -16,8 +16,11 @@
         var init = function () {
 
             communicator.attachToSocket(remoteMessageCreated);
-            //Notification.requestPermission();
 
+            if ("Notification" in window) {
+                Notification.requestPermission();
+            }
+            
             // Event handler for Send communication button
             $(document).on('click',
                 '.chat-panel-send',
@@ -114,23 +117,23 @@
         };
 
         var showNotification = function(notificationMessage) {
-            //if (!("Notification" in window)) {
-            //    return; // This browser does not support system notifications
-            //}
-            //// check whether notification permissions have already been granted
-            //else if (Notification.permission === "granted") {
-            //    // If it's okay let's create a notification
-            //    var notification = new Notification(notificationMessage);
-            //}
-            //// need to ask the user for permission
-            //else if (Notification.permission !== 'denied') {
-            //    Notification.requestPermission(function(permission) {
-            //        // If the user accepts, let's create a notification
-            //        if (permission === "granted") {
-            //            var notification = new Notification(notificationMessage);
-            //        }
-            //    });
-            //}
+            if (!("Notification" in window)) {
+                return; // This browser does not support system notifications
+            }
+            // check whether notification permissions have already been granted
+            else if (Notification.permission === "granted") {
+                // If it's okay let's create a notification
+                var notification = new Notification(notificationMessage);
+            }
+            // need to ask the user for permission
+            else if (Notification.permission !== 'denied') {
+                Notification.requestPermission(function(permission) {
+                    // If the user accepts, let's create a notification
+                    if (permission === "granted") {
+                        var notification = new Notification(notificationMessage);
+                    }
+                });
+            }
 
             // Finally, if the user has denied notifications and you 
             // want to be respectful there is no need to bother them any more.
