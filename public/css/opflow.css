@@ -463,7 +463,7 @@ thead.fixedHeader th {
     min-height: 300px;
 }
 
-.icon-plus, .icon-close {
+.icon-plus, .icon-close, .icon-minus {
     vertical-align: middle;
     cursor: pointer;
 }
@@ -522,6 +522,13 @@ thead.fixedHeader th {
     border-bottom: 0;
 }
 
+.patient-wrapper {
+    border: 2px solid black;
+    border-width: 0 0 2px 0;
+    margin-bottom: 5px;
+    padding-top: 20px;
+}
+
 .scrolling-wrapper {
     overflow-x: scroll;
     overflow-y: hidden;
@@ -533,9 +540,15 @@ thead.fixedHeader th {
     border: 1px solid black;
     height: 100%;
     text-align: center;
+    padding: 5px;
 }
 
 .surgery-data {
     float: left;
     padding: 0 20px;
+}
+
+.header-counter {
+    display: inline-block;
+    padding-right: 5px;
 }

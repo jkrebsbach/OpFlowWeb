@@ -372,6 +372,8 @@ define([
                 flowPartial.setSurgeryId(surgery.SurgeryID);
                 flowPartial.refreshPage(null);
 
+                $('#dashboard-room').text('Room: ' + surgery.RoomDescription);
+
                 // Populate page header
                 curStep = null;
 
