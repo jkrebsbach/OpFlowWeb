@@ -6,20 +6,6 @@
         <div class="dashboard-header-table-container">
             <div id="flow-procedure-list"></div>
         </div>
-        <div class="dashboard-header-table-container">
-            <table class="app-header-table">
-                <thead>
-                    <tr class="content-app-heading-table-label">
-                        <th>Laterality</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><h3 style="margin: 0px;">{{this.Header.LateralityDescription}}</h3></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
     </div>
     <div class="col col-4 col-lg-4">
         <div id="surgery-user-grid">
@@ -33,45 +19,6 @@
                 </div>
                 <div class="col-6 col-sm-6">
                     <button class="btn btn-primary team-assignment-edit-button surgery-header-button" title="Assign team members to this surgery">Team Assignment</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col col-2 col-lg-2">
-        <div class="row">
-            <div class="header-counter content-app-heading-table-label">
-                Sharps Count
-                <div>
-                    <span class="icon count-decrease" data-type="sharps"><em class="icon-minus"></em></span>
-                    <input id="sharps-count-input" type="number" value="{{this.Header.SharpCount}}"/>
-                    <span class="icon count-increase" data-type="sharps"><em class="icon-plus"></em></span>
-                </div>
-            </div>
-            <div class="header-counter content-app-heading-table-label">
-                Needle Count
-                <div>
-                    <span class="icon count-decrease" data-type="needle"><em class="icon-minus"></em></span>
-                    <input id="needle-count-input" type="number" value="{{this.Header.NeedleCount}}"/>
-                    <span class="icon count-increase" data-type="needle"><em class="icon-plus"></em></span>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="header-counter content-app-heading-table-label">
-                Lap Count
-                <div>
-                    <span class="icon count-decrease" data-type="lap"><em class="icon-minus"></em></span>
-                    <input id="lap-count-input" type="number" value="{{this.Header.LapCount}}"/>
-                    <span class="icon count-increase" data-type="lap"><em class="icon-plus"></em></span>
-                </div>
-            </div>
-            <div class="header-counter content-app-heading-table-label">
-                Specimen Count
-                <div>
-                    <span class="icon count-decrease" data-type="specimen"><em class="icon-minus"></em></span>
-                    <input id="specimen-count-input" type="number" value="{{this.Header.SpecimenCount}}"/>
-                    <span class="icon count-increase" data-type="specimen"><em class="icon-plus"></em></span>
                 </div>
             </div>
         </div>
@@ -91,13 +38,13 @@
 
         <div class="row" style="padding-top: 10px;">
             <div class="col col-6 col-lg-6">
-                <button id="next-flow-step-link" class="btn btn-success" 
+                <button id="next-flow-step-link" class="btn btn-success"
                         style="width: 100%; " type="button" title="Progress to next step">
                     NEXT
                 </button>
             </div>
             <div class="col col-6 col-lg-6">
-                <button id="delay-toggle-button" class="btn" 
+                <button id="delay-toggle-button" class="btn"
                         style="width: 100%; " title="Delay procedure countdown indicating reason">
                     <span class="text-danger">Delay </span>
                     <em id="delay-countdown-icon" class="icon-control-pause"></em>
@@ -106,8 +53,46 @@
             </div>
         </div>
     </div>
+    <div class="col col-2 col-lg-2">
+        <div class="row">
+            <div class="header-counter content-app-heading-table-label">
+                Sharps Count
+                <div>
+                    <span class="icon count-decrease" data-type="sharps"><em class="icon-minus"></em></span>
+                    <input id="sharps-count-input" type="number" value="{{this.Header.SharpCount}}" />
+                    <span class="icon count-increase" data-type="sharps"><em class="icon-plus"></em></span>
+                </div>
+            </div>
+            <div class="header-counter content-app-heading-table-label">
+                Needle Count
+                <div>
+                    <span class="icon count-decrease" data-type="needle"><em class="icon-minus"></em></span>
+                    <input id="needle-count-input" type="number" value="{{this.Header.NeedleCount}}" />
+                    <span class="icon count-increase" data-type="needle"><em class="icon-plus"></em></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="header-counter content-app-heading-table-label">
+                Lap Count
+                <div>
+                    <span class="icon count-decrease" data-type="lap"><em class="icon-minus"></em></span>
+                    <input id="lap-count-input" type="number" value="{{this.Header.LapCount}}" />
+                    <span class="icon count-increase" data-type="lap"><em class="icon-plus"></em></span>
+                </div>
+            </div>
+            <div class="header-counter content-app-heading-table-label">
+                Specimen Count
+                <div>
+                    <span class="icon count-decrease" data-type="specimen"><em class="icon-minus"></em></span>
+                    <input id="specimen-count-input" type="number" value="{{this.Header.SpecimenCount}}" />
+                    <span class="icon count-increase" data-type="specimen"><em class="icon-plus"></em></span>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<div class="row">
+<div class="row content-app-heading" style="border-top: 2px solid black;">
     
     <div class="col col-12 col-lg-12">
         <div id="flowStepButtons">

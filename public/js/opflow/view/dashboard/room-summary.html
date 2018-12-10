@@ -1,58 +1,60 @@
 ﻿<div class="patient-wrapper">
-<div class="container" style="font-weight: bold; font-size: large;">
-    <div class="surgery-data">
-        Name: {{Surgery.Patient.LastName}}, {{Surgery.Patient.FirstName}} {{Surgery.Patient.MiddleInitial}}
+    <div class="">
+        <div class="surgery-data">
+            Name: <span class="surgery-label">{{Surgery.Patient.LastName}}, {{Surgery.Patient.FirstName}} {{Surgery.Patient.MiddleInitial}}</span>
+        </div>
+        <div class="surgery-data">
+            DOB: <span class="surgery-label">{{formatDate Surgery.Patient.BirthDate 'M-D-YYYY'}}</span>
+        </div>
+        <div class="surgery-data">
+            MRN: <span class="surgery-label">{{Surgery.Patient.PatientAcctNbr}}</span>
+        </div>
+        <div class="surgery-data">
+            Laterality: <span class="surgery-label">{{Surgery.LateralityDescription}}</span>
+        </div>
+        <div class="surgery-data">
+            Schedule Start: <span class="surgery-label"> {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}</span>
+        </div>
+        <div class="surgery-data">
+            Act Start: <span class="surgery-label"> {{formatDate Surgery.ActualStartDateTime 'HH:mm'}}</span>
+        </div>
+        <div class="surgery-data">
+            Schedule Duration: <span class="surgery-label"> {{Surgery.TotalMinutes}}</span>
+        </div>
+        <div class="surgery-data">
+            Step Countdown: <span id="step-countdown" class="surgery-label"></span>
+        </div>
+        <div class="surgery-data">
+            Procedure Countdown: <span id="procedure-countdown" class="surgery-label"></span>
+        </div>
+        <div class="surgery-data">
+            Pt In Room: <span class="surgery-label">{{formatDate Surgery.PatientInTime 'HH:mm'}}</span>
+        </div>
+        <div class="surgery-data">
+            Pt Out Of Room: <span class="surgery-label">{{formatDate Surgery.PatientTime 'HH:mm'}}</span>
+        </div>
     </div>
-    <div class="surgery-data">
-        DOB: {{formatDate Surgery.Patient.BirthDate 'M-D-YYYY'}}
-    </div>
-    <div class="surgery-data">
-        MRN: {{Surgery.Patient.PatientAcctNbr}}
-    </div>
-    <div class="surgery-data">
-        Schedule Start: {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}
-    </div>
-    <div class="surgery-data">
-        Act Start: {{formatDate Surgery.ActualStartDateTime 'HH:mm'}}
-    </div>
-    <div class="surgery-data">
-        Schedule Duration: {{Surgery.TotalMinutes}}
-    </div>
+    <div class="clearfix"></div>
 </div>
-<div class="clearfix"></div>
-<div class="container">
-    <div class="surgery-data">
-        Step Count Down: <span id="step-countdown"></span>
+<div class="gradient-wrapper">
+    <div class="scrolling-wrapper">
+        {{#each RoomSummary}}
+        <div class="scrolling-data">
+            <a href="/dashboard.html?surgeryId={{SurgeryID}}">
+                <p>
+                    {{SurgeonLastName}} {{BundleDescription}}
+                </p>
+                <p>St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Est Comp: {{formatDate EstFinishDateTime 'HH:mm'}}</p>
+            </a>
+        </div>
+        <div class="scrolling-data">
+            <p>Room Tear Down</p>
+            <p>8 MIN</p>
+        </div>
+        <div class="scrolling-data">
+            <p>Room Setup</p>
+            <p>20 MIN</p>
+        </div>
+        {{/each}}
     </div>
-    <div class="surgery-data">
-        Procedure Countdown: <span id="procedure-countdown"></span>
-    </div>
-    <div class="surgery-data">
-        Pt In Room: {{formatDate Surgery.PatientInTime 'HH:mm'}}
-    </div>
-    <div class="surgery-data">
-        Pt Out Of Room: {{formatDate Surgery.PatientTime 'HH:mm'}}
-    </div>
-</div>
-<div class="clearfix"></div>
-</div>
-<div class="scrolling-wrapper">
-    {{#each RoomSummary}}
-    <div class="scrolling-data">
-        <a href="/dashboard.html?surgeryId={{SurgeryID}}">
-            <p>
-                {{SurgeonLastName}} {{BundleDescription}}
-            </p>
-            <p>St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Est Comp: {{formatDate EstFinishDateTime 'HH:mm'}}</p>
-        </a>
-    </div>
-    <div class="scrolling-data">
-        <p>Room Tear Down</p>
-        <p>8 MIN</p>
-    </div>
-    <div class="scrolling-data">
-        <p>Room Setup</p>
-        <p>20 MIN</p>
-    </div>
-    {{/each}}
 </div>

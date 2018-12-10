@@ -525,7 +525,6 @@ thead.fixedHeader th {
 .patient-wrapper {
     border: 2px solid black;
     border-width: 0 0 2px 0;
-    margin-bottom: 5px;
     padding-top: 20px;
 }
 
@@ -533,6 +532,11 @@ thead.fixedHeader th {
     overflow-x: scroll;
     overflow-y: hidden;
     white-space: nowrap;
+    padding: 5px;
+}
+
+.gradient-wrapper {
+    background:linear-gradient(30deg, #63b9cc, #015071)
 }
 
 .scrolling-wrapper .scrolling-data {
@@ -541,11 +545,17 @@ thead.fixedHeader th {
     height: 100%;
     text-align: center;
     padding: 5px;
+    background: white;
 }
 
 .surgery-data {
+    font-size: large;
     float: left;
     padding: 0 20px;
+}
+
+.surgery-label {
+    font-weight: bold;
 }
 
 .header-counter {
