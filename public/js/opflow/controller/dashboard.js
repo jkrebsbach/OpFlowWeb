@@ -372,24 +372,65 @@ define([
                 flowPartial.setSurgeryId(surgery.SurgeryID);
                 flowPartial.refreshPage(null);
 
-                loadRoomSummary();
-                loadSurgeryTimings();
+                // Populate page header
+                curStep = null;
+
+                flows.getSurgeryTimings(surgery.FlowID, surgeryId, function (data) {
+                    flowSteps = data;
+
+                    $.each(flowSteps,
+                        function (index, flowStep) {
+                            flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
+
+                            if (flowStep.StepStatus == 'O') {
+                                surgery.StepID = flowStep.StepID;
+                                curStep = flowStep;
+                                var remainingSteps = _.filter(flowSteps, function (o) { return o.StepSequence >= curStep.StepSequence; });
+                                remainingTime = _.sumBy(remainingSteps, 'StepDuration');
+                            }
+
+                            if (surgery.PatientInTime == null && flowStep.PatientIn) {
+                                surgery.PatientInTime = flowStep.EstStartDateTime;
+                            }
+                            if (surgery.PatientOutTime == null && flowStep.PatientOut) {
+                                surgery.PatientOutTime = flowStep.EstStartDateTime;
+                            }
+                        });
+
+                    if (surgery.PatientOutTime == null) {
+                        surgery.PatientOutTime = surgery.EstFinishDateTime;
+                    }
+
+                    var context = {
+                        Header: surgery,
+                        FlowSteps: flowSteps
+                    };
+
+                    var compiledHeader = hbr.compile(headerTemplate);
+                    $('#content-app-heading').html(compiledHeader(context));
+
+                    renderStaffChanges();
+
+                    if (stepTimingRefresh == null) {
+                        // Refresh countdown timers every 1 seconds
+                        stepTimingRefresh = setInterval(updateStepTimings, 1 * 1000);
+                    }
+                    //if (flowStepRefresh == null) {
+                    // Refresh page surgery status every 30 seconds
+                    //flowStepRefresh = setInterval(loadSurgeryTimings, 30 * 1000);
+                    //}
+
+                    // Additional header details go here...
+                    loadRoomSummary();
+                    loadSurgeryUsers();
+                    loadSurgeryProcedures();
+                    loadStepToDashboard();
+                });
+
                 loadCardItems();
                 loadRoomSetup();
                 setupItemCountTabs();
             });
-    };
-
-    var loadRoomSummary = function () {
-        surgery.getRoomSummary(surgery.SurgeryID, function (data) {
-            var compiledRoomSummary = hbr.compile(roomSummaryTemplate);
-            var context = {
-                Surgery: surgery,
-                RoomSummary: data
-            };
-
-            $('#room-summary').html(compiledRoomSummary(context));
-        });
     };
 
     var stepTimingRefresh = null;
@@ -423,20 +464,19 @@ define([
 
             renderStaffChanges();
             refreshCountdownElements();
+        });
+    };
 
-            if (stepTimingRefresh == null) {
-                // Refresh countdown timers every 1 seconds
-                stepTimingRefresh = setInterval(updateStepTimings, 1 * 1000);
-            }
-            //if (flowStepRefresh == null) {
-                // Refresh page surgery status every 30 seconds
-                //flowStepRefresh = setInterval(loadSurgeryTimings, 30 * 1000);
-            //}
+    var loadRoomSummary = function () {
+        surgery.getRoomSummary(surgery.SurgeryID, function (data) {
+            var compiledRoomSummary = hbr.compile(roomSummaryTemplate);
+            var context = {
+                Surgery: surgery,
+                RoomSummary: data
+            };
 
-            // Additional header details go here...
-            loadSurgeryUsers();
-            loadSurgeryProcedures();
-            loadStepToDashboard();
+            $('#room-summary').html(compiledRoomSummary(context));
+            refreshCountdownElements();
         });
     };
 

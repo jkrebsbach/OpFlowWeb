@@ -18,7 +18,7 @@
         {{#each Steps}}
         <tr class="read-row" data-item-id="{{this.StepID}}">
             <td class="col col-1 col-lg-1">
-                {{this.StepName}}
+                {{this.StepDescription}}
             </td>
             <td class="col col-1 col-lg-1">
                 {{this.StepNotificationDescription}}
@@ -35,7 +35,7 @@
         </tr>
         <tr class="edit-row hidden" data-item-id="{{this.StepID}}">
             <td class="text-right">
-                <input type="text" class="form-control item-edit-step" value="{{this.StepName}}">
+                <input type="text" class="form-control item-edit-step" value="{{this.StepDescription}}">
             </td>
             <td class="text-right">
                 <select class="form-control item-edit-step-notification type-select" data-original-value="{{this.StepNotificationType}}">
