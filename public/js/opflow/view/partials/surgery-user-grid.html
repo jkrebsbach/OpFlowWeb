@@ -1,44 +1,40 @@
 <div class="surgery-user-container">
-    <div class="content-app-heading-table-label">
-        Team
-    </div>
     <div class="row">
-
-        {{!-- Four required boxes --}}
-        <div class="col-md-3">
-            <div class="surgery-user-element col-md-12" style="border: 3px solid blue">
-                Circulator<br>
-                {{userByRoleDescription 'Circulator'}}
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="surgery-user-element col-md-12" style="border: 3px solid yellow">
-                Surgical Tech<br>
-                {{userByRoleDescription 'Surgical Tech'}}
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="surgery-user-element col-md-12" style="border: 3px solid black">
-                CRNA<br>
-                {{userByRoleDescription 'CRNA'}}
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="surgery-user-element col-md-12" style="border: 3px solid red">
-                Representative<br>
-                {{userByRoleDescription 'Representative'}}
-            </div>
-        </div>
-
-        {{#each this}}
-        {{#ifNotDefaultRole this.RoleDescription}}
-        <div class="col-md-3">
-            <div class="surgery-user-element col-md-12" style="border: 3px solid {{this.RoleColor}};">
-                {{this.RoleDescription}}<br>
-                {{this.FirstName}} {{this.LastName}}
-            </div>
-        </div>
-        {{/ifNotDefaultRole}}
-        {{/each}}
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Roles</th>
+                    <th>Pre-Op</th>
+                    <th>Circ</th>
+                    <th>CRNA</th>
+                    <th>Scrub</th>
+                    <th>Anes</th>
+                    <th>Rep</th>
+                    <th>Post-Op</th>
+                </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    <button class="btn btn-primary team-assignment-edit-button surgery-header-button" title="Assign team members to this surgery">Team Assignment</button>
+                </td>
+                <td>{{userByRoleDescription 'Pre-Op Nurse'}}</td>
+                <td>{{userByRoleDescription 'Circulator'}}</td>
+                <td>{{userByRoleDescription 'CRNA'}}</td>
+                <td>{{userByRoleDescription 'Surgical Tech'}}</td>
+                <td>{{userByRoleDescription 'Anesthesiologist'}}</td>
+                <td>{{userByRoleDescription 'Vendor Rep'}}</td>
+                <td>{{userByRoleDescription 'Post-Op Nurse'}}</td>
+            </tr>
+            <tr>
+                <td>
+                    <button id="surgery-staff-change-modal-link" class="btn btn-success surgery-header-button" type="button" title="Update staff change permission status">
+                        Staff Changes: YES
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
     </div>
 </div>
