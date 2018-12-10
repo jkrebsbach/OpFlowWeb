@@ -1,10 +1,12 @@
 ﻿<div class="scrolling-wrapper">
     {{#each this}}
     <div class="scrolling-data">
-        <p>
-            {{SurgeonLastName}} {{BundleDescription}}
-        </p>
-        <p>St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Est Comp: {{formatDate EstFinishDateTime 'HH:mm'}}</p>
+        <a href="/dashboard.html?surgeryId={{SurgeryID}}">
+            <p>
+                {{SurgeonLastName}} {{BundleDescription}}
+            </p>
+            <p>St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Est Comp: {{formatDate EstFinishDateTime 'HH:mm'}}</p>
+        </a>
     </div>
     <div class="scrolling-data">
         <p>Room Tear Down</p>
