@@ -99,7 +99,8 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
 
         /**
          * Send a message to the surgery communication group.
-         * @param cardObject
+         * @param surgeryId
+         * @param message
          * @param function successCallback
          */
         sendSurgeryMessage: function(surgeryId, message, successCallback) {
@@ -111,7 +112,8 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
 
         /**
          * Send a personal message to one individual.
-         * @param cardObject
+         * @param recipientId
+         * @param message
          * @param function successCallback
          */
         sendPrivateMessage: function (recipientId, message, successCallback) {

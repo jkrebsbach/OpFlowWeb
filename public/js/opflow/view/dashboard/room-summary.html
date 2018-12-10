@@ -1,5 +1,41 @@
-﻿<div class="scrolling-wrapper">
-    {{#each this}}
+﻿<div class="container">
+    <div class="surgery-data">
+        Name: {{Surgery.Patient.LastName}}, {{Surgery.Patient.FirstName}} {{Surgery.Patient.MiddleInitial}}
+    </div>
+    <div class="surgery-data">
+        DOB: {{formatDate Surgery.Patient.BirthDate 'M-D-YYYY'}}
+    </div>
+    <div class="surgery-data">
+        MRN: {{Surgery.Patient.PatientAcctNbr}}
+    </div>
+    <div class="surgery-data">
+        Schedule Start: {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}
+    </div>
+    <div class="surgery-data">
+        Act Start: {{formatDate Surgery.ActualStartDateTime 'HH:mm'}}
+    </div>
+    <div class="surgery-data">
+        Schedule Duration: {{Surgery.TotalMinutes}}
+    </div>
+</div>
+<div class="clearfix"></div>
+<div class="container">
+    <div class="surgery-data">
+        Step Count Down: <span id="step-countdown"></span>
+    </div>
+    <div class="surgery-data">
+        Procedure Countdown: <span id="procedure-countdown"></span>
+    </div>
+    <div class="surgery-data">
+        Pt In Room: {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}
+    </div>
+    <div class="surgery-data">
+        Pt Out Of Room: {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}
+    </div>
+</div>
+<div class="clearfix"></div>
+<div class="scrolling-wrapper">
+    {{#each RoomSummary}}
     <div class="scrolling-data">
         <a href="/dashboard.html?surgeryId={{SurgeryID}}">
             <p>

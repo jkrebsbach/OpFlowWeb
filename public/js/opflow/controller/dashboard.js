@@ -383,7 +383,12 @@ define([
     var loadRoomSummary = function () {
         surgery.getRoomSummary(surgery.SurgeryID, function (data) {
             var compiledRoomSummary = hbr.compile(roomSummaryTemplate);
-            $('#room-summary').html(compiledRoomSummary(data));
+            var context = {
+                Surgery: surgery,
+                RoomSummary: data
+            };
+
+            $('#room-summary').html(compiledRoomSummary(context));
         });
     };
 

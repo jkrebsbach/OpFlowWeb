@@ -1,58 +1,33 @@
 <div class="row">
-    <div id="flow-header-overview" class="col col-2 col-lg-2">
-        <div class="content-app-heading-table">
-            <div class="row">
-                <div class="content-app-heading-table-label col col-4 col-lg-4">Patient</div>
-                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{this.Header.Patient.LastName}}, {{this.Header.Patient.FirstName}} {{this.Header.Patient.MiddleInitial}}</div>
-            </div>
-            <div class="row">
-                <div class="content-app-heading-table-label col col-4 col-lg-4">DOB</div>
-                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.Patient.BirthDate 'M-D-YYYY'}} ({{this.Header.Patient.PatientAge}} {{this.Header.Patient.Gender}})</div>
-            </div>
-            <div class="row">
-                <div class="content-app-heading-table-label col col-4 col-lg-4">MRN</div>
-                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{this.Header.Patient.PatientAcctNbr}}&nbsp;</div>
-            </div>
+    <div id="flow-header-overview" class="col col-4 col-lg-4">
+        <div class="dashboard-header-table-container">
+            <div id="flow-surgeon-list"></div>
         </div>
-        <div class="content-heading-table" style="margin-top:20px;">
-            <div class="row">
-                <div class="content-app-heading-table-label col col-4 col-lg-4">Surg Start</div>
-                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
-            </div>
-            <div class="row">
-                <div class="content-app-heading-table-label col col-4 col-lg-4">Duration</div>
-                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{this.Header.TotalMinutes}}&nbsp;Mins</div>
-            </div>
-            <div class="row">
-                <div class="content-app-heading-table-label col col-4 col-lg-4">Room</div>
-                <div class="content-app-heading-table-content col col-8 col-lg-8" style="border-left:1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; padding-bottom:0;margin-bottom:0;">{{this.Header.RoomDescription}}&nbsp;</div>
-            </div>
-        </div>
-    </div>
-    <div class="col col-3 col-lg-3">
         <div class="dashboard-header-table-container">
             <div id="flow-procedure-list"></div>
         </div>
         <div class="dashboard-header-table-container">
             <table class="app-header-table">
                 <thead>
-                <tr class="content-app-heading-table-label">
-                    <th>Laterality</th>
-                </tr>
+                    <tr class="content-app-heading-table-label">
+                        <th>Laterality</th>
+                    </tr>
                 </thead>
                 <tbody>
-                <tr>
-                    <td><h3 style="margin: 0px;">{{this.Header.LateralityDescription}}</h3></td>
-                </tr>
+                    <tr>
+                        <td><h3 style="margin: 0px;">{{this.Header.LateralityDescription}}</h3></td>
+                    </tr>
                 </tbody>
             </table>
         </div>
     </div>
     <div class="col col-4 col-lg-4">
-        <div class="dashboard-header-table-container">
-            <div id="flow-surgeon-list"></div>
-        </div>
         <div id="surgery-user-grid">
+        </div>
+        <div style="padding-top: 10px;">
+            <button id="surgery-staff-change-modal-link" class="btn btn-success surgery-header-button" type="button" title="Update staff change permission status">
+                Staff Changes: YES
+            </button>
         </div>
     </div>
 
@@ -104,11 +79,6 @@
                 Performance Improvement
             </button>
         </div>
-        <div style="padding-top: 10px;">
-            <button id="surgery-staff-change-modal-link" class="btn btn-success surgery-header-button" type="button" title="Update staff change permission status">
-                Staff Changes: YES
-            </button>
-        </div>
 
 
         <div class="row" style="padding-top: 10px;">
@@ -121,22 +91,6 @@
                     <em id="delay-countdown-icon" class="icon-control-pause"></em>
                 </button>
                 <span id="delay-countdown" style="padding-left: 20px;" class="step-countdown-error"></span>
-            </div>
-        </div>
-        <div class="row" style="padding-top: 10px;">
-            <div class="col col-6 col-lg-6">
-                <p>Step Countdown</p>
-            </div>
-            <div class="col col-6 col-lg-6">
-                <p>Procedure Countdown</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col col-6 col-lg-6">
-                <p id="step-countdown"></p>
-            </div>
-            <div class="col col-6 col-lg-6">
-                <p id="procedure-countdown"></p>
             </div>
         </div>
     </div>
