@@ -25,9 +25,16 @@
         <div id="surgery-user-grid">
         </div>
         <div style="padding-top: 10px;">
-            <button id="surgery-staff-change-modal-link" class="btn btn-success surgery-header-button" type="button" title="Update staff change permission status">
-                Staff Changes: YES
-            </button>
+            <div class="row">
+                <div class="col-6 col-sm-6">
+                    <button id="surgery-staff-change-modal-link" class="btn btn-success surgery-header-button" type="button" title="Update staff change permission status">
+                        Staff Changes: YES
+                    </button>
+                </div>
+                <div class="col-6 col-sm-6">
+                    <button class="btn btn-primary team-assignment-edit-button surgery-header-button" title="Assign team members to this surgery">Team Assignment</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -70,9 +77,6 @@
         </div>
     </div>
     <div class="col col-2 col-lg-2">
-        <div style="padding-top: 10px;">
-            <button class="btn btn-primary team-assignment-edit-button surgery-header-button" title="Assign team members to this surgery">Team Assignment</button>
-        </div>
         <div style="padding-top: 10px;">
             <button id="select-counts-modal-link" class="btn btn-success surgery-header-button" type="button" title="Count instruments for each tray">
                 Counts / Usages
