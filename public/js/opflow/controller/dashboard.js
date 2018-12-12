@@ -84,7 +84,9 @@ define([
      * @return void
      */
     var init = function() {
-        
+
+        dashboard.attachToSocket(dashboardUpdated);
+
         $('#exit').click(function () {
             screenfull.exit();
         });
@@ -338,6 +340,16 @@ define([
         $('.usage-count-total').text(totalCount);
     };
 
+
+    var dashboardUpdated = function(property, eventId) {
+        if (surgeryId != eventId) {
+            return;
+        }
+
+        if (property == 'FLOW') {
+            // Rebind flow  
+        }
+    };
 
     /**
      * Refresh all tabs on the page.
@@ -910,6 +922,7 @@ define([
                 startTime,
                 null,
                 null,
+                null,
                 function(data) {
                     // delay started
                 });
@@ -943,6 +956,7 @@ define([
             null,
             endTime,
             delayReason,
+            null,
             function(data) {
                 $('#delay-resume-modal').modal('hide');
             });
@@ -965,6 +979,7 @@ define([
         dashboard.toggleDelayCustom(surgeryId,
             null,
             endTime,
+            null,
             delayReason,
             function (data) {
                 var customReasonId = data;

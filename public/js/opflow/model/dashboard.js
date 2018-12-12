@@ -1,4 +1,4 @@
-define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
+define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], function ($, opflowXhr, opflowSocket) {
 
     // Private members
     function surgery() {
@@ -15,6 +15,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          */
         new: function () {
             return surgery();
+        },
+
+        attachToSocket: function (dashboardUpdateFunction) {
+            var socket = opflowSocket.getSocketChannel(false);
+
+            socket.client.surgeryChange = dashboardUpdateFunction;
+
+            // Must register listeners before we can start the socket
+            opflowSocket.startConnection();
         },
 
         /**
@@ -60,22 +69,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         /**
          * Advance to next step
          */
-        toggleDelay: function (surgeryId, startTime, endTime, delayReasonId, successCallback) {
-            opflowXhr.post(
-                '/api/surgery/toggleDelay?' + $.param(
-                    {
-                        surgeryId: surgeryId
-                    }
-                ),
-                {
-                    StartTime: startTime,
-                    EndTime: endTime,
-                    DelayReasonID: delayReasonId
-                },
-                successCallback
-            );
-        },
+        toggleDelay: function (surgeryId, startTime, endTime, delayReasonId, customReason, successCallback) {
+            var socket = opflowSocket.getSocketChannel(true);
 
+            socket.server.toggleSurgeryDelay(surgeryId, startTime, endTime, delayReasonId, customReason)
+                .done(successCallback);
+        },
 
         /**
          * Advance to next step
@@ -90,25 +89,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     }
                 ),
                 {
-                },
-                successCallback
-            );
-        },
-
-        /**
-         * Advance to next step
-         */
-        toggleDelayCustom: function (surgeryId, startTime, endTime, customReason, successCallback) {
-            opflowXhr.post(
-                '/api/surgery/toggleDelayCustom?' + $.param(
-                    {
-                        surgeryId: surgeryId
-                    }
-                ),
-                {
-                    StartTime: startTime,
-                    EndTime: endTime,
-                    CustomReason: customReason
                 },
                 successCallback
             );
