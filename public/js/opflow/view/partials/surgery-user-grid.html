@@ -4,34 +4,36 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Roles</th>
-                    <th>Pre-Op</th>
-                    <th>Circ</th>
-                    <th>CRNA</th>
-                    <th>Scrub</th>
-                    <th>Anes</th>
-                    <th>Rep</th>
-                    <th>Post-Op</th>
+                    <th style="border: 3px solid black;">Pre-Op</th>
+                    <th>&nbsp;</th>
+                    <th style="border: 3px solid blue;">Circ</th>
+                    <th>&nbsp;</th>
+                    <th style="border: 3px solid black;">CRNA</th>
+                    <th>&nbsp;</th>
+                    <th style="border: 3px solid yellow;">Scrub</th>
+                    <th></th>
+                    <th style="border: 3px solid orange;">Anes</th>
+                    <th></th>
+                    <th style="border: 3px solid red;">Rep</th>
+                    <th></th>
+                    <th style="border: 3px solid black;">Post-Op</th>
+                    <th></th>
+                    <th>Assist</th>
                 </tr>
             </thead>
             <tbody>
+                <tr>
+                    <td>{{userByRoleDescription 'Pre-Op Nurse'}}</td><td></td>
+                    <td>{{userByRoleDescription 'Circulator'}}</td><td></td>
+                    <td>{{userByRoleDescription 'CRNA'}}</td><td></td>
+                    <td>{{userByRoleDescription 'Surgical Tech'}}</td><td></td>
+                    <td>{{userByRoleDescription 'Anesthesiologist'}}</td><td></td>
+                    <td>{{userByRoleDescription 'Vendor Rep'}}</td><td></td>
+                    <td>{{userByRoleDescription 'Post-Op Nurse'}}</td><td></td>
+                    <td>{{userByRoleDescription 'PA'}}</td>
+                </tr>
             <tr>
                 <td>
-                    <button class="btn btn-primary team-assignment-edit-button surgery-header-button" title="Assign team members to this surgery">Team Assignment</button>
-                </td>
-                <td>{{userByRoleDescription 'Pre-Op Nurse'}}</td>
-                <td>{{userByRoleDescription 'Circulator'}}</td>
-                <td>{{userByRoleDescription 'CRNA'}}</td>
-                <td>{{userByRoleDescription 'Surgical Tech'}}</td>
-                <td>{{userByRoleDescription 'Anesthesiologist'}}</td>
-                <td>{{userByRoleDescription 'Vendor Rep'}}</td>
-                <td>{{userByRoleDescription 'Post-Op Nurse'}}</td>
-            </tr>
-            <tr>
-                <td>
-                    <button id="surgery-staff-change-modal-link" class="btn btn-success surgery-header-button" type="button" title="Update staff change permission status">
-                        Staff Changes: YES
-                    </button>
                 </td>
             </tr>
             </tbody>

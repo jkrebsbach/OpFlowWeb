@@ -23,43 +23,13 @@ define([
 
             _surgery = surgery;
             _primarySurgeon = primarySurgeon;
-
-            $('#communication-group-panel').on('click',
-                '.list-group-item',
-                function(e) {
-                    toggleSurgeonCommunicationPanel($(this));
-                });
-
-
+            
             // Refresh chat dialog every 20 seconds
             //setInterval(loadChatPanels, 20 * 1000);
 
             loadChatPanels();
 
             communicatorCommon.loadChatPanels = loadChatPanels;
-        };
-
-        /*
-         * Expand and collapse communication group
-         * */
-        var toggleSurgeonCommunicationPanel = function(sectionHeader) {
-            if (sectionHeader.children("span").hasClass("pull-right icon-arrow-right")) {
-                sectionHeader.children("span").removeClass("pull-right icon-arrow-right")
-                    .addClass("pull-right icon-arrow-down");
-            } else {
-                sectionHeader.children("span").removeClass("pull-right icon-arrow-down")
-                    .addClass("pull-right icon-arrow-right");
-            }
-            sectionHeader.next(".panelly").slideToggle(function() {
-                var check = $(this).is(':hidden');
-                if (check) {
-                    console.log('up');
-                } else {
-                    console.log('down');
-                }
-
-                partialScrollBottomOfChat(sectionHeader);
-            });
         };
 
         var loadChatPanels = function () {
@@ -109,7 +79,7 @@ define([
                             }));
 
                         $.each(groups, function (index, group) {
-                            communicatorCommon.populateGroupChatMessages(group);
+                            communicatorCommon.populateGroupChatMessage(group);
                         });
 
                     });
