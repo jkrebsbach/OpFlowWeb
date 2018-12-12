@@ -31,7 +31,6 @@ define([
             loadChatPanels();
 
             communicatorCommon.loadChatPanels = loadChatPanels;
-
             communicatorCommon.setupSurgeryChangedMethod(surgeryChanged);
         };
 
