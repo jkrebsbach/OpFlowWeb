@@ -12,8 +12,10 @@
         function ($, hbr, moment, communicator, communicationGroupTemplate, communicationChatTemplate) {
 
             var loadChatPanels;
+            var surgeryChangedMethod = null;
             var activePage = true;
 
+            
         var init = function () {
 
             communicator.attachToSocket(remoteMessageCreated, surgeryChanged);
@@ -212,8 +214,10 @@
                 }
             };
 
-            var surgeryChanged = function(abc, xyz) {
-
+            var surgeryChanged = function (propertyName, surgeryId) {
+                if (surgeryChangedMethod != null) {
+                    surgeryChangedMethod(propertyName, surgeryId);
+                }
             };
 
         var _populateGroupChatMessage = function (communicationGroup) {
@@ -261,9 +265,16 @@
                 communicator.advanceSurgery(surgeryId, stepTime, startSurgery, successCallback);
             },
 
+            toggleDelay: function (surgeryId, startTime, endTime, delayReasonId, customReason, successCallback) {
+                communicator.toggleDelay(surgeryId, startTime, endTime, delayReasonId, customReason, successCallback);
+            },
+
             populateGroupChatMessage: function(communicationGroup) {
                 _populateGroupChatMessage(communicationGroup);
-            }
+            },
 
+            setupSurgeryChangedMethod: function (eventHandler) {
+                surgeryChangedMethod = eventHandler;
+            }
         };
     });

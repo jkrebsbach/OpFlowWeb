@@ -85,6 +85,8 @@ define([
      */
     var init = function() {
 
+        communicatorPartial.setupSurgeryChangedMethod(surgeryChanged);
+
         $('#exit').click(function () {
             screenfull.exit();
         });
@@ -227,6 +229,10 @@ define([
 
             slidersObjects[activeTab.attr('id')] = true;
         }
+    };
+
+    var surgeryChanged = function(propertyName, surgeryId) {
+        // redraw appropriate section of dashboard based on propertyName
     };
 
     /**
@@ -916,7 +922,7 @@ define([
             var startTime = moment().format('YYYY-MM-DDTHH:mm:ss');
             surgery.DelayStartDateTime = startTime;
 
-            communicator.toggleDelay(surgeryId,
+            communicatorPartial.toggleDelay(surgeryId,
                 startTime,
                 null,
                 null,
@@ -950,7 +956,7 @@ define([
 
         var endTime = moment().format('YYYY-MM-DDTHH:mm:ss');
 
-        communicator.toggleDelay(surgeryId,
+        communicatorPartial.toggleDelay(surgeryId,
             null,
             endTime,
             delayReason,
@@ -974,7 +980,7 @@ define([
 
         var endTime = moment().format('YYYY-MM-DDTHH:mm:ss');
 
-        communicator.toggleDelay(surgeryId,
+        communicatorPartial.toggleDelay(surgeryId,
             null,
             endTime,
             null,

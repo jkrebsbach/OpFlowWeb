@@ -14,6 +14,7 @@ define([
 
         var _surgery = null;
         var _primarySurgeon = null;
+        var _surgeryChangedMethod = null;
 
         /**
          * Initialize the page.
@@ -30,6 +31,15 @@ define([
             loadChatPanels();
 
             communicatorCommon.loadChatPanels = loadChatPanels;
+
+            communicatorCommon.setupSurgeryChangedMethod(surgeryChanged);
+        };
+
+        var surgeryChanged = function(propertyName, surgeryId) {
+            if (surgeryId != _surgery.SurgeryID || _surgeryChangedMethod == null)
+                return;
+
+            _surgeryChangedMethod(propertyName, surgeryId);
         };
 
         var loadChatPanels = function () {
@@ -97,6 +107,14 @@ define([
 
             advanceSurgery: function (surgeryId, stepTime, startSurgery, successCallback) {
                 communicatorCommon.advanceSurgery(surgeryId, stepTime, startSurgery, successCallback);
+            },
+
+            toggleDelay: function (surgeryId, startTime, endTime, delayReasonId, customReason, successCallback) {
+                communicatorCommon.toggleDelay(surgeryId, startTime, endTime, delayReasonId, customReason, successCallback);
+            },
+
+            setupSurgeryChangedMethod: function (eventHandler) {
+                _surgeryChangedMethod = eventHandler;
             }
         };
     });
