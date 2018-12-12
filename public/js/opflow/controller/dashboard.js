@@ -657,7 +657,7 @@ define([
 
         var step = _.find(steps, { StepID: stepId });
         if (step != null) {
-            roleInstructions = step.RoleInstructions;
+            roleInstructions = _.orderBy(step.RoleInstructions, ['SortIndex']);
         }
 
         var stepInstructionTemplate = hbr.compile(flowStepInstructionsTemplate);
