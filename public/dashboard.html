@@ -164,7 +164,7 @@
                                     </div>
                                     <div class="col col-2 col-lg-2">
                                         <h2>Media</h2>
-                                        <div class="media-images bounding-cell">
+                                        <div class="media-overview-images bounding-cell">
                                         </div>
 
                                     </div>
@@ -518,6 +518,15 @@
             <div class="col col-6 col-lg-6 p-lg">
                 <img src="#" data-id="{{this.FlowImageID}}" class="img-thumbnail flow-image lightbox-ref">
             </div>
+            {{/each}}
+        </div>
+    </script>
+
+    <!-- Flow Overview Image template -->
+    <script id="media-overview-image-template" type="text/x-handlebars-template">
+        <div class="row p-lg">
+            {{#each this}}
+            <img src="#" data-id="{{this.FlowImageID}}" class="img-thumbnail flow-image lightbox-ref">
             {{/each}}
         </div>
     </script>

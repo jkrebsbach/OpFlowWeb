@@ -632,7 +632,10 @@ define([
         var imageContent = hbr.compile($('#media-image-template').html());
         $('.media-images').html(imageContent(step.FlowImages));
 
-        var flowImages = $('.media-images').find('img.flow-image');
+        imageContent = hbr.compile($('#media-overview-image-template').html());
+        $('.media-overview-images').html(imageContent(step.FlowImages));
+
+        var flowImages = $('img.flow-image');
         $.each(flowImages,
             function(index, flowImage) {
                 var flowImageId = $(flowImage).data('id');
