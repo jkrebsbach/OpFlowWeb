@@ -1,4 +1,26 @@
-﻿<div class="patient-wrapper">
+﻿<div class="gradient-wrapper">
+    <div class="scrolling-wrapper">
+        {{#each RoomSummary}}
+        <div class="scrolling-data">
+            <a href="/dashboard.html?surgeryId={{SurgeryID}}">
+                <p>
+                    {{SurgeonLastName}} {{BundleDescription}}
+                </p>
+                <p>St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Est Comp: {{formatDate EstFinishDateTime 'HH:mm'}}</p>
+            </a>
+        </div>
+        <div class="scrolling-data">
+            <p>Room Tear Down</p>
+            <p>8 MIN</p>
+        </div>
+        <div class="scrolling-data">
+            <p>Room Setup</p>
+            <p>20 MIN</p>
+        </div>
+        {{/each}}
+    </div>
+</div>
+<div class="patient-wrapper">
     <div class="">
         <div class="surgery-data">
             Name: <span class="surgery-label">{{Surgery.Patient.LastName}}, {{Surgery.Patient.FirstName}} {{Surgery.Patient.MiddleInitial}}</span>
@@ -8,9 +30,6 @@
         </div>
         <div class="surgery-data">
             MRN: <span class="surgery-label">{{Surgery.Patient.PatientAcctNbr}}</span>
-        </div>
-        <div class="surgery-data">
-            Laterality: <span class="surgery-label">{{Surgery.LateralityDescription}}</span>
         </div>
         <div class="surgery-data">
             Schedule Start: <span class="surgery-label"> {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}</span>
@@ -35,26 +54,4 @@
         </div>
     </div>
     <div class="clearfix"></div>
-</div>
-<div class="gradient-wrapper">
-    <div class="scrolling-wrapper">
-        {{#each RoomSummary}}
-        <div class="scrolling-data">
-            <a href="/dashboard.html?surgeryId={{SurgeryID}}">
-                <p>
-                    {{SurgeonLastName}} {{BundleDescription}}
-                </p>
-                <p>St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Est Comp: {{formatDate EstFinishDateTime 'HH:mm'}}</p>
-            </a>
-        </div>
-        <div class="scrolling-data">
-            <p>Room Tear Down</p>
-            <p>8 MIN</p>
-        </div>
-        <div class="scrolling-data">
-            <p>Room Setup</p>
-            <p>20 MIN</p>
-        </div>
-        {{/each}}
-    </div>
 </div>

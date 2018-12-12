@@ -544,14 +544,14 @@ thead.fixedHeader th {
     border: 1px solid black;
     height: 100%;
     text-align: center;
-    padding: 5px;
+    padding: 15px;
     background: white;
 }
 
 .surgery-data {
     font-size: large;
     float: left;
-    padding: 0 20px;
+    padding: 0 8px;
 }
 
 .surgery-label {
