@@ -85,8 +85,6 @@ define([
      */
     var init = function() {
 
-        dashboard.attachToSocket(dashboardUpdated);
-
         $('#exit').click(function () {
             screenfull.exit();
         });
@@ -918,7 +916,7 @@ define([
             var startTime = moment().format('YYYY-MM-DDTHH:mm:ss');
             surgery.DelayStartDateTime = startTime;
 
-            dashboard.toggleDelay(surgeryId,
+            communicator.toggleDelay(surgeryId,
                 startTime,
                 null,
                 null,
@@ -952,7 +950,7 @@ define([
 
         var endTime = moment().format('YYYY-MM-DDTHH:mm:ss');
 
-        dashboard.toggleDelay(surgeryId,
+        communicator.toggleDelay(surgeryId,
             null,
             endTime,
             delayReason,
@@ -976,7 +974,7 @@ define([
 
         var endTime = moment().format('YYYY-MM-DDTHH:mm:ss');
 
-        dashboard.toggleDelayCustom(surgeryId,
+        communicator.toggleDelay(surgeryId,
             null,
             endTime,
             null,

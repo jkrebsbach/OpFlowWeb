@@ -1,4 +1,4 @@
-define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], function ($, opflowXhr, opflowSocket) {
+define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
     // Private members
     function surgery() {
@@ -15,15 +15,6 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
          */
         new: function () {
             return surgery();
-        },
-
-        attachToSocket: function (dashboardUpdateFunction) {
-            var socket = opflowSocket.getSocketChannel(false);
-
-            socket.client.surgeryChange = dashboardUpdateFunction;
-
-            // Must register listeners before we can start the socket
-            opflowSocket.startConnection();
         },
 
         /**
@@ -64,16 +55,6 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
                 {},
                 successCallback
             );
-        },
-
-        /**
-         * Advance to next step
-         */
-        toggleDelay: function (surgeryId, startTime, endTime, delayReasonId, customReason, successCallback) {
-            var socket = opflowSocket.getSocketChannel(true);
-
-            socket.server.toggleSurgeryDelay(surgeryId, startTime, endTime, delayReasonId, customReason)
-                .done(successCallback);
         },
 
         /**

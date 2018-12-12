@@ -2,33 +2,33 @@
     <table class="table table-responsive">
         <thead>
             <tr>
-                <th style="border: 3px solid black;">Pre-Op</th>
+                <th>Pre-Op</th>
                 <th>&nbsp;</th>
-                <th style="border: 3px solid blue;">Circ</th>
+                <th>Circ</th>
                 <th>&nbsp;</th>
-                <th style="border: 3px solid black;">CRNA</th>
+                <th>CRNA</th>
                 <th>&nbsp;</th>
-                <th style="border: 3px solid yellow;">Scrub</th>
+                <th>Scrub</th>
                 <th></th>
-                <th style="border: 3px solid orange;">Anes</th>
+                <th>Anes</th>
                 <th></th>
-                <th style="border: 3px solid red;">Rep</th>
+                <th>Rep</th>
                 <th></th>
-                <th style="border: 3px solid black;">Post-Op</th>
+                <th>Post-Op</th>
                 <th></th>
                 <th>Assist</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>{{userByRoleDescription 'Pre-Op Nurse'}}</td><td></td>
-                <td>{{userByRoleDescription 'Circulator'}}</td><td></td>
-                <td>{{userByRoleDescription 'CRNA'}}</td><td></td>
-                <td>{{userByRoleDescription 'Surgical Tech'}}</td><td></td>
-                <td>{{userByRoleDescription 'Anesthesiologist'}}</td><td></td>
-                <td>{{userByRoleDescription 'Vendor Rep'}}</td><td></td>
-                <td>{{userByRoleDescription 'Post-Op Nurse'}}</td><td></td>
-                <td>{{userByRoleDescription 'PA'}}</td>
+                <td style="border: 3px solid black;">{{usersByRoleDescription 'Pre-Op Nurse'}}</td><td></td>
+                <td style="border: 3px solid blue;">{{usersByRoleDescription 'Circulator'}}</td><td></td>
+                <td style="border: 3px solid black;">{{usersByRoleDescription 'CRNA'}}</td><td></td>
+                <td style="border: 3px solid yellow;">{{usersByRoleDescription 'Surgical Tech'}}</td><td></td>
+                <td style="border: 3px solid orange;">{{usersByRoleDescription 'Anesthesiologist'}}</td><td></td>
+                <td style="border: 3px solid red;">{{usersByRoleDescription 'Vendor Rep'}}</td><td></td>
+                <td style="border: 3px solid black;">{{usersByRoleDescription 'Post-Op Nurse'}}</td><td></td>
+                <td style="border: 3px solid black;">{{usersByRoleDescription 'PA'}}</td>
             </tr>
         <tr>
             <td>

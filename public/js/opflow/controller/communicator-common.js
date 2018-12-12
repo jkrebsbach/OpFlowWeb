@@ -16,7 +16,7 @@
 
         var init = function () {
 
-            communicator.attachToSocket(remoteMessageCreated);
+            communicator.attachToSocket(remoteMessageCreated, surgeryChanged);
 
             if ("Notification" in window) {
                 Notification.requestPermission();
@@ -212,6 +212,9 @@
                 }
             };
 
+            var surgeryChanged = function(abc, xyz) {
+
+            };
 
         var _populateGroupChatMessage = function (communicationGroup) {
             var chatTemplate = hbr.compile(communicationChatTemplate);

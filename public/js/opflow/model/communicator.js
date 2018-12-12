@@ -88,10 +88,13 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
 
         },
 
-        attachToSocket: function(messageReceiveFunction) {
+        attachToSocket: function(messageReceiveFunction, surgeryChangeFunction) {
             var socket = opflowSocket.getSocketChannel(false);
 
             socket.client.broadcastMessage = messageReceiveFunction;
+
+            if (surgeryChangeFunction != null)
+                socket.client.surgeryChange = surgeryChangeFunction;
 
             // Must register listeners before we can start the socket
             opflowSocket.startConnection();
@@ -134,6 +137,16 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
             var socket = opflowSocket.getSocketChannel(true);
 
             socket.server.advanceSurgery(surgeryId, stepTime, startSurgery)
+                .done(successCallback);
+        },
+
+        /**
+         * Advance to next step
+         */
+        toggleDelay: function (surgeryId, startTime, endTime, delayReasonId, customReason, successCallback) {
+            var socket = opflowSocket.getSocketChannel(true);
+
+            socket.server.toggleSurgeryDelay(surgeryId, startTime, endTime, delayReasonId, customReason)
                 .done(successCallback);
         },
 

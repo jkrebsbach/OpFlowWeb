@@ -81,13 +81,18 @@ requirejs(['jquery',
          * Handlebars helper to find the name of the user having the given role
          * from a list of users.
          */
-        hbr.registerHelper('userByRoleDescription', function (roleDescription) {
+        hbr.registerHelper('usersByRoleDescription', function (roleDescription) {
+            var result = '';
+            var strDelim = '';
             for (var i = 0; i < this.length; i++) {
                 if (this[i].RoleDescription == roleDescription) {
-                    return this[i].FirstName + ' ' + this[i].LastName;
+                    result += strDelim + this[i].FirstName + ' ' + this[i].LastName;
+                    strDelim = '<br />';
                 }
             }
-            return 'Unassigned';
+            if (result == '')
+                return 'Unassigned';
+            return new hbr.SafeString(result);
         });
 
         /**
