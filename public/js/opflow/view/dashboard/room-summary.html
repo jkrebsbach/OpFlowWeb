@@ -9,14 +9,12 @@
                 <p>St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Est Comp: {{formatDate EstFinishDateTime 'HH:mm'}}</p>
             </a>
         </div>
+        {{#if IdleMinutes}}
         <div class="scrolling-data">
-            <p>Room Tear Down</p>
-            <p>8 MIN</p>
+            <p>IDLE</p>
+            <p>{{IdleMinutes}} MIN</p>
         </div>
-        <div class="scrolling-data">
-            <p>Room Setup</p>
-            <p>20 MIN</p>
-        </div>
+        {{/if}}
         {{/each}}
     </div>
 </div>
