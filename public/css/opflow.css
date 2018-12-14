@@ -562,6 +562,11 @@ thead.fixedHeader th {
     display: inline-block;
 }
 
+.big-text {
+    font-size: x-large;
+    font-weight: bold;
+}
+
 .header-counter {
     display: inline-block;
     padding-right: 5px;
@@ -577,6 +582,7 @@ thead.fixedHeader th {
 }
 
 .btn {
+    color: #000 !important;
     border-color: #656565 !important
 }
 
