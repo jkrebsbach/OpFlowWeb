@@ -21,28 +21,28 @@
 <div class="patient-wrapper">
     <div class="">
         <div class="surgery-data">
-            Name: <span class="surgery-label">{{Surgery.Patient.LastName}}, {{Surgery.Patient.FirstName}} {{Surgery.Patient.MiddleInitial}}</span>
+            Name: <div class="surgery-label">{{Surgery.Patient.LastName}}, {{Surgery.Patient.FirstName}} {{Surgery.Patient.MiddleInitial}}</div>
         </div>
         <div class="surgery-data">
-            DOB: <span class="surgery-label">{{formatDate Surgery.Patient.BirthDate 'M-D-YYYY'}}</span>
+            DOB: <div class="surgery-label">{{formatDate Surgery.Patient.BirthDate 'M-D-YYYY'}}</div>
         </div>
         <div class="surgery-data">
-            MRN: <span class="surgery-label">{{Surgery.Patient.PatientAcctNbr}}</span>
+            MRN: <div class="surgery-label">{{Surgery.Patient.PatientAcctNbr}}</div>
         </div>
         <div class="surgery-data">
-            Schedule Start: <span class="surgery-label"> {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}</span>
+            Schedule Start: <div class="surgery-label"> {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}</div>
         </div>
         <div class="surgery-data">
-            Act Start: <span class="surgery-label"> {{formatDate Surgery.ActualStartDateTime 'HH:mm'}}</span>
+            Act Start: <div class="surgery-label"> {{formatDate Surgery.ActualStartDateTime 'HH:mm'}}</div>
         </div>
         <div class="surgery-data">
-            Schedule Duration: <span class="surgery-label"> {{Surgery.TotalMinutes}}</span>
+            Schedule Duration: <div class="surgery-label"> {{Surgery.TotalMinutes}}</div>
         </div>
         <div class="surgery-data">
-            Pt In Room: <span class="surgery-label">{{formatDate Surgery.PatientInTime 'HH:mm'}}</span>
+            Pt In Room: <div class="surgery-label">{{formatDate Surgery.PatientInTime 'HH:mm'}}</div>
         </div>
         <div class="surgery-data">
-            Pt Out Of Room: <span class="surgery-label">{{formatDate Surgery.PatientTime 'HH:mm'}}</span>
+            Pt Out Of Room: <div class="surgery-label">{{formatDate Surgery.PatientTime 'HH:mm'}}&nbsp;</div>
         </div>
     </div>
     <div class="clearfix"></div>

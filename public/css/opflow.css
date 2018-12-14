@@ -522,7 +522,7 @@ thead.fixedHeader th {
     background-color: #efefef;
     border: 2px solid black;
     border-width: 0 0 2px 0;
-    padding-top: 20px;
+    padding: 10px;
 }
 
 .scrolling-wrapper {
@@ -552,7 +552,12 @@ thead.fixedHeader th {
 }
 
 .surgery-label {
+    border: 1px solid #000;
+    background-color: #FFF;
     font-weight: bold;
+    font-size: x-large;
+    padding: 0 5px;
+    display: inline-block;
 }
 
 .header-counter {
