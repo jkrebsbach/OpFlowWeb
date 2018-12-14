@@ -519,6 +519,7 @@ thead.fixedHeader th {
 }
 
 .patient-wrapper {
+    background-color: #efefef;
     border: 2px solid black;
     border-width: 0 0 2px 0;
     padding-top: 20px;
@@ -562,4 +563,8 @@ thead.fixedHeader th {
 .wrap-button {
     white-space: normal !important;
     word-wrap: break-word;
+}
+
+.gray-background {
+    background: linear-gradient(#efefef, #cccccc);
 }
