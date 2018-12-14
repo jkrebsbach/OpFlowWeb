@@ -450,18 +450,27 @@ define([
 
         flows.getSurgeryTimings(surgery.FlowID, surgeryId, function(data) {
             flowSteps = data;
-            
+            var finished = false;
+
             $.each(flowSteps,
                 function(index, flowStep) {
                     flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
 
+                    if (flowStep.StepStatus == 'C') {
+                        finished = true;
+                    }
                     if (flowStep.StepStatus == 'O') {
+                        finished = false;
                         surgery.StepID = flowStep.StepID;
                         curStep = flowStep;
                         var remainingSteps = _.filter(flowSteps, function (o) { return o.StepSequence >= curStep.StepSequence; });
                         remainingTime = _.sumBy(remainingSteps, 'StepDuration');
                     }
                 });
+
+            if (finished) {
+                surgery.SurgeryStatus = 'C';
+            }
 
             var context = {
                 Header: surgery,
@@ -878,17 +887,6 @@ define([
             communicatorPartial.advanceSurgery(surgeryId,
                 curTime,
                 true,
-                function(data) {
-                    // No action - catch it from web socket
-                });
-            return;
-        }
-
-        // are we at the last step?
-        if (surgery.StepID == flowSteps[flowSteps.length - 1].StepID) {
-            communicatorPartial.advanceSurgery(surgeryId,
-                curTime,
-                false,
                 function(data) {
                     // No action - catch it from web socket
                 });
