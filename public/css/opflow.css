@@ -568,3 +568,11 @@ thead.fixedHeader th {
 .gray-background {
     background: linear-gradient(#efefef, #cccccc);
 }
+
+.btn {
+    border-color: #000 !important
+}
+
+.big-buttons .btn {
+    padding: 10px 20px;
+}
