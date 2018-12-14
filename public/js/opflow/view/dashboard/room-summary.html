@@ -5,15 +5,13 @@
         </span>
         {{#each RoomSummary}}
         <a class="btn btn-default scrolling-data" href="/dashboard.html?surgeryId={{SurgeryID}}">
-            <p>
-                {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}
-            </p>
-            <p>Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: {{CurrentStep}}</p>
+                {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}<br />
+            Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: {{CurrentStep}}
         </a>
         {{#if IdleMinutes}}
         <div class="scrolling-data">
-            <p>IDLE</p>
-            <p>{{IdleMinutes}} MIN</p>
+            IDLE<br />
+            {{IdleMinutes}} MIN
         </div>
         {{/if}}
         {{/each}}
