@@ -1000,14 +1000,14 @@
     window.APP_ROLE_COLORS = {
         1: 'green', // Surgeon
         2: 'blue', // Circulator
-        3: 'yellow', // Surgical Tech
-        4: 'black', // CRNA
-        5: 'black', // PA
+        3: '#656565', // Surgical Tech
+        4: 'purple', // CRNA
+        5: '#27c24c', // PA
         7: 'purple', // Front desk
         8: 'red', // Scheduler
         9: 'purple', // Administration
         10: 'red', // Representative
-        11: 'orange', // Anesthesiologist
+        11: '#654321', // Anesthesiologist
         12: 'black', // Pre-Op Nurse
         13: 'black' // Post-Op Nurse
     };
