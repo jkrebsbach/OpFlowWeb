@@ -10,14 +10,14 @@
             <div id="laterality-container">
                 <table class="app-header-table">
                     <thead>
-                    <tr class="content-app-heading-table-label">
-                        <th>Laterality</th>
-                    </tr>
+                        <tr class="content-app-heading-table-label">
+                            <th>Laterality</th>
+                        </tr>
                     </thead>
                     <tbody>
-                    <tr class="surgery-procedure">
-                        <td>{{this.Header.LateralityDescription}}&nbsp;</td>
-                    </tr>
+                        <tr class="surgery-procedure">
+                            <td>{{this.Header.LateralityDescription}}&nbsp;</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -42,15 +42,11 @@
                 <span class="text-danger">Delay </span>
                 <em id="delay-countdown-icon" class="icon-control-pause"></em>
             </button>
-        
+
         </div>
         <div id="surgery-user-grid">
         </div>
-    </div>
-    <div class="w-100"></div>
-        <span id="delay-countdown" style="padding-left: 20px;" class="step-countdown-error"></span>
-    <div class="col col-1 col-lg-1">
-        <div class="row">
+        <div style="margin-top: -20px;">
             <div class="header-counter content-app-heading-table-label">
                 Sharps Count
                 <div>
@@ -67,8 +63,6 @@
                     <span class="icon count-increase" data-type="needle"><em class="icon-plus"></em></span>
                 </div>
             </div>
-        </div>
-        <div class="row">
             <div class="header-counter content-app-heading-table-label">
                 Lap Count
                 <div>
@@ -85,8 +79,10 @@
                     <span class="icon count-increase" data-type="specimen"><em class="icon-plus"></em></span>
                 </div>
             </div>
+            <span id="delay-countdown" style="padding-left: 20px;" class="step-countdown-error"></span>
         </div>
     </div>
+
 </div>
 <div class="row content-app-heading" style="margin-top: 20px; border-top: 2px solid black;">
     <div class="col col-12 col-lg-12">
