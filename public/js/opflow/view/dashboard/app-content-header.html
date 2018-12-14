@@ -93,14 +93,3 @@
     </div>
 
 </div>
-<div class="row content-app-heading" style="margin-top: 20px; border-top: 2px solid black;">
-    <div class="col col-12 col-lg-12">
-        <div id="flowStepButtons">
-            {{#each this.FlowSteps}}
-            <button class="btn {{this.ButtonCss}} flow-step" data-step-id="{{this.StepID}}" type="button">
-                {{this.StepDescription}}<br>{{this.StepDuration}} (Avg # Mins: {{this.AverageDuration}})
-            </button>
-            {{/each}}
-        </div>
-    </div>
-</div>

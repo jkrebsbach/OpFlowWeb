@@ -9,6 +9,7 @@ define([
     'slider',
     'moment',
     'text!opflow/view/dashboard/app-content-header.html',
+    'text!opflow/view/dashboard/flow-step-template.html',
     'text!opflow/view/dashboard/card-items.html',
     'text!opflow/view/dashboard/use-counts.html',
     'opflow/controller/debrief',
@@ -42,6 +43,7 @@ define([
     slider,
     moment,
     headerTemplate,
+    flowStepTemplate,
     cardItemCountTemplate,
     cardItemUseCountTemplate,
     debriefController,
@@ -78,7 +80,10 @@ define([
     var infoStep = null;
     var remainingTime = 0;
     var surgeryItemCounts = null;
-    
+
+    var compiledHeaderTemplate = hbr.compile(headerTemplate);
+    var compiledFlowStepTemplate = hbr.compile(flowStepTemplate);
+
     /**
      * Initialize the page.
      * @return void
@@ -126,7 +131,7 @@ define([
         });
 
         // Event handler for Select Flow Step button
-        $('#content-app-heading').on('click', 'button.flow-step', function (e) {
+        $('#content-flow-steps').on('click', 'button.flow-step', function (e) {
             loadStepDetails($(this).data('step-id'));
         });
 
@@ -233,6 +238,9 @@ define([
 
     var surgeryChanged = function(propertyName, surgeryId) {
         // redraw appropriate section of dashboard based on propertyName
+        if (propertyName == 'FLOW') {
+            loadSurgeryTimings();
+        }
     };
 
     /**
@@ -344,17 +352,6 @@ define([
         $('.usage-count-total').text(totalCount);
     };
 
-
-    var dashboardUpdated = function(property, eventId) {
-        if (surgeryId != eventId) {
-            return;
-        }
-
-        if (property == 'FLOW') {
-            // Rebind flow  
-        }
-    };
-
     /**
      * Refresh all tabs on the page.
      */
@@ -422,8 +419,8 @@ define([
                         FlowSteps: flowSteps
                     };
 
-                    var compiledHeader = hbr.compile(headerTemplate);
-                    $('#content-app-heading').html(compiledHeader(context));
+                    $('#content-app-heading').html(compiledHeaderTemplate(context));
+                    $('#content-flow-steps').html(compiledFlowStepTemplate(context));
 
                     renderStaffChanges();
 
@@ -431,10 +428,6 @@ define([
                         // Refresh countdown timers every 1 seconds
                         stepTimingRefresh = setInterval(updateStepTimings, 1 * 1000);
                     }
-                    //if (flowStepRefresh == null) {
-                    // Refresh page surgery status every 30 seconds
-                    //flowStepRefresh = setInterval(loadSurgeryTimings, 30 * 1000);
-                    //}
 
                     // Additional header details go here...
                     loadRoomSummary();
@@ -475,10 +468,9 @@ define([
                 FlowSteps: flowSteps
             };
 
-            var compiledHeader = hbr.compile(headerTemplate);
-            $('#content-app-heading').html(compiledHeader(context));
+            $('#content-flow-steps').html(compiledFlowStepTemplate(context));
 
-            renderStaffChanges();
+            loadStepToDashboard();
             refreshCountdownElements();
         });
     };
@@ -875,6 +867,11 @@ define([
     var nextFlowStep = function() {
         var curTime = moment().format('YYYY-MM-DDTHH:mm:ss');
 
+        // If we're looking at curStep, null info step so it gets auto-advanced
+        if (curStep != null && infoStep == curStep.StepID) {
+            infoStep = null;
+        }
+
         if (surgery.StepID == null) {
             surgery.ActualStartDateTime = curTime;
 
@@ -882,7 +879,7 @@ define([
                 curTime,
                 true,
                 function(data) {
-                    loadSurgeryTimings();
+                    // No action - catch it from web socket
                 });
             return;
         }
@@ -893,7 +890,7 @@ define([
                 curTime,
                 false,
                 function(data) {
-                    window.location = '/cases.html';
+                    // No action - catch it from web socket
                 });
             return;
         }
@@ -902,12 +899,7 @@ define([
             curTime,
             false,
             function(data) {
-                // if this was a non-timed step, reset the surgery start time
-                if (curStep != null && !curStep.DashboardTime) {
-                    surgery.ActualStartDateTime = curTime;
-                }
-
-                loadSurgeryTimings();
+                // No action - catch it from web socket
             });
     };
 

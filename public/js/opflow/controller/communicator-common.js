@@ -181,7 +181,7 @@
                         SurgeryID: surgeryId,
                         CommunicationUserID: communicationUserId,
                         BackgroundColor: surgeryId == null ? '#5ab39f' : '#7fb4e1',
-                        CommunicationTargetName: surgeryId == null ? findUser(communicationUserId) : senderUserName
+                        CommunicationTargetName: senderUserName
                     };
 
                     var groupTemplate = hbr.compile(communicationGroupTemplate);
