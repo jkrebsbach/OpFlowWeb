@@ -526,6 +526,7 @@ thead.fixedHeader th {
 }
 
 .scrolling-wrapper {
+    margin-top: 20px;
     overflow-x: scroll;
     overflow-y: hidden;
     white-space: nowrap;
@@ -540,8 +541,9 @@ thead.fixedHeader th {
     display: inline-block;
     border: 1px solid black;
     height: 100%;
+    padding: 0 10px;
+    vertical-align: middle;
     text-align: center;
-    padding: 15px;
     background: white;
 }
 

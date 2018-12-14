@@ -4,14 +4,12 @@
         Room {{Surgery.RoomDescription}} Cases for Today
         </span>
         {{#each RoomSummary}}
-        <div class="scrolling-data">
-            <a href="/dashboard.html?surgeryId={{SurgeryID}}">
-                <p>
-                    {{SurgeonLastName}} {{BundleDescription}}
-                </p>
-                <p>St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Est Comp: {{formatDate EstFinishDateTime 'HH:mm'}}</p>
-            </a>
-        </div>
+        <a class="btn btn-default scrolling-data" href="/dashboard.html?surgeryId={{SurgeryID}}">
+            <p>
+                {{SurgeonLastName}} {{PatientName}} {{BundleDescription}}
+            </p>
+            <p>Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: {{FlowStep}}</p>
+        </a>
         {{#if IdleMinutes}}
         <div class="scrolling-data">
             <p>IDLE</p>
