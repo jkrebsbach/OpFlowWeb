@@ -6,9 +6,9 @@
         {{#each RoomSummary}}
         <a class="btn btn-default scrolling-data" href="/dashboard.html?surgeryId={{SurgeryID}}">
             <p>
-                {{SurgeonLastName}} {{PatientName}} {{BundleDescription}}
+                {{SurgeonLastName}} {{Patient.PatientName}} {{BundleDescription}}
             </p>
-            <p>Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ScheduleDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: {{FlowStep}}</p>
+            <p>Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: {{CurrentStep}}</p>
         </a>
         {{#if IdleMinutes}}
         <div class="scrolling-data">
