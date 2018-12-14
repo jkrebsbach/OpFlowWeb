@@ -6,7 +6,7 @@
         {{#each RoomSummary}}
         <a class="btn btn-default scrolling-data" href="/dashboard.html?surgeryId={{SurgeryID}}">
             <p>
-                {{SurgeonLastName}} {{Patient.PatientName}} {{BundleDescription}}
+                {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}
             </p>
             <p>Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: {{CurrentStep}}</p>
         </a>
