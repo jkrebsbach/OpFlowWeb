@@ -4,7 +4,14 @@
         Today's Cases: {{Surgery.RoomDescription}}
         </span>
         {{#each RoomSummary}}
-        <a class="btn btn-default scrolling-data" href="/dashboard.html?surgeryId={{SurgeryID}}">
+        <a 
+            {{#ifvalue ../Surgery.SurgeryID value=SurgeryID}} 
+            class="btn btn-info scrolling-data" 
+            {{else}}
+            class="btn btn-default scrolling-data" 
+            {{/ifvalue}}
+           
+            href="/dashboard.html?surgeryId={{SurgeryID}}">
                 {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}<br />
             Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: {{CurrentStep}}
         </a>
@@ -20,13 +27,13 @@
 <div class="patient-wrapper">
     <div class="">
         <div class="surgery-data">
-            Name: <div class="surgery-label">{{Surgery.Patient.LastName}}, {{Surgery.Patient.FirstName}} {{Surgery.Patient.MiddleInitial}}</div>
+            Name: <div class="surgery-label" style="color: red;">{{Surgery.Patient.LastName}}, {{Surgery.Patient.FirstName}} {{Surgery.Patient.MiddleInitial}}</div>
         </div>
         <div class="surgery-data">
-            DOB: <div class="surgery-label">{{formatDate Surgery.Patient.BirthDate 'M-D-YYYY'}}</div>
+            DOB: <div class="surgery-label" style="color: red;">{{formatDate Surgery.Patient.BirthDate 'M-D-YYYY'}}</div>
         </div>
         <div class="surgery-data">
-            MRN: <div class="surgery-label">{{Surgery.Patient.PatientAcctNbr}}</div>
+            MRN: <div class="surgery-label" style="color: red;">{{Surgery.Patient.PatientAcctNbr}}</div>
         </div>
         <div class="surgery-data">
             Schedule Start: <div class="surgery-label"> {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}</div>
