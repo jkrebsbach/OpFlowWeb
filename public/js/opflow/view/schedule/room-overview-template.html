@@ -1,0 +1,23 @@
+<tr>
+    {{#each this}}
+        <td>
+        {{RoomDescription}}
+        </td>
+        {{#each RoomHours}}
+        <td>
+            {{#each RoomSummary}}
+                <a class="btn btn-default scrolling-data" href="/dashboard.html?surgeryId={{SurgeryID}}">
+                    {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}<br />
+                    Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: {{CurrentStep}}
+                </a>
+                {{#if IdleMinutes}}
+                <div class="scrolling-data" style="background-color: pink; color: #000">
+                    IDLE<br />
+                    {{IdleMinutes}} MIN
+                </div>
+                {{/if}}
+            {{/each}}
+        </td>
+        {{/each}}
+    {{/each}}
+</tr>

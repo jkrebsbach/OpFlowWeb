@@ -6,7 +6,6 @@ define(['jquery',
     'lodash',
     'opflow/controller/debrief',
     'opflow/controller/team-assignment-partial',
-    'opflow/model/schedule',
     'opflow/model/room',
     'opflow/model/patient',
     'opflow/model/surgery',
@@ -21,7 +20,6 @@ define(['jquery',
         lodash,
         debriefController,
         teamAssignmentController,
-        schedule,
         room,
         patient,
         surgery,
@@ -131,7 +129,7 @@ define(['jquery',
 
         var initPage = function() {
 
-            schedule.getHeader(function (data) {
+            surgery.getScheduleHeader(function (data) {
 
                 // Asynchronously load and compile the search criteria template for this page.
                 var criteriaTemplate = hbr.compile(searchCriteriaTemplate);

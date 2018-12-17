@@ -133,6 +133,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 successCallback
             );
         },
+        /**
+         * Returns entities needed for various header entities.
+         * @return array
+         */
+        getScheduleHeader: function (successCallback) {
+
+            opflowXhr.get(
+                '/api/Surgery/searchScreen',
+                {
+                },
+                successCallback
+            );
+        },
 
         /**
          * Pass a list of other daily surgeries to the success callback
@@ -144,6 +157,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 '/api/surgery/roomSummary',
                 {
                     surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Pass a list of other daily surgeries to the success callback
+         * @param surgeryDate
+         * @param successCallback
+         */
+        getRoomOverview: function (roomId, surgeryDate, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/roomOverview',
+                {
+                    surgeryDate: surgeryDate
                 },
                 successCallback
             );
