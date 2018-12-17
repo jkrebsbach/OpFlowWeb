@@ -786,7 +786,7 @@ define([
         tabOpen = true;
         $('#select-counts-modal').modal('show');
 
-        initSliders();
+        //initSliders();
     };
 
     /**
