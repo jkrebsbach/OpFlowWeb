@@ -282,46 +282,44 @@
 
     <!-- Select Counts Modal -->
     <div class="modal" id="select-counts-modal" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Item Counts</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col col-12 col-lg-12" id="flow-list-app-header-target">
-                            <div class="count-header">
-                                <div style="float:right">
-                                    <button class="btn btn-success update-use-count-button" type="button">UPDATE</button>
-                                </div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Item Counts</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="flow-list-app-header-target">
+                        <div class="count-header">
+                            <div style="float:right">
+                                <button class="btn btn-success update-use-count-button" type="button">UPDATE</button>
                             </div>
-                            <div class="count-body">
-                                <ul id="tray-tab-list" class="nav nav-tabs">
-                                    <li><a data-toggle="tab" href="#supplies">Supplies</a></li>
-                                    <li><a data-toggle="tab" href="#instruments">Instruments</a></li>
-                                </ul>
+                        </div>
+                        <div class="count-body">
+                            <ul id="tray-tab-list" class="nav nav-tabs">
+                                <li><a data-toggle="tab" href="#supplies">Supplies</a></li>
+                                <li><a data-toggle="tab" href="#instruments">Instruments</a></li>
+                            </ul>
 
-                                <div id="tray-tab-content" class="tab-content">
-                                    <div id="supplies" class="tab-pane fade in active" data-type="SUPPLY">
-                                        Supplies
-                                    </div>
-                                    <div id="instruments" class="tab-pane fade in" data-type="INSTRUMENT">
-                                        Instruments
-                                    </div>
+                            <div id="tray-tab-content" class="tab-content">
+                                <div id="supplies" class="tab-pane fade in active" data-type="SUPPLY">
+                                    Supplies
+                                </div>
+                                <div id="instruments" class="tab-pane fade in" data-type="INSTRUMENT">
+                                    Instruments
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col col-12 col-lg-12" id="flow-list-target"></div>
-                    </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <div class="row">
+                    <div class="col col-12 col-lg-12" id="flow-list-target"></div>
                 </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
