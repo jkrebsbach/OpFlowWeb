@@ -536,7 +536,7 @@ define([
                 // return any other messages for the primary surgeon
                 var primarySurgeon = _.first(surgeons, { RoleID: 1, OrderNbr: 1 });
 
-                communicatorPartial.init(surgery, primarySurgeon, null);
+                communicatorPartial.init(surgery.SurgeryID, primarySurgeon, null);
             });
     };
 

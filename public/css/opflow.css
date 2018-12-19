@@ -583,6 +583,7 @@ thead.fixedHeader th {
     padding: 10px 20px;
     background-color: pink;
     color: #000;
+    display: inline-block;
 }
 
 .big-buttons .btn {
@@ -591,4 +592,12 @@ thead.fixedHeader th {
 
 .dashboard-header-table-container {
     padding-bottom: 10px;
+}
+
+.communication-send-panel {
+    height: 40px;
+}
+
+.communication-send-panel input {
+    height: 100%;
 }

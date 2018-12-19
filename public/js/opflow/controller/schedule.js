@@ -7,9 +7,10 @@ define(['jquery',
     'select2',
     'opflow/model/patient',
     'opflow/model/surgery',
+    'opflow/controller/communicator-partial',
     'text!opflow/view/schedule/app-content-header.html',
     'text!opflow/view/schedule/room-overview-template.html'], 
-    function ($, hbr, lodash, select2, patient, surgery, headerTemplate, roomOverviewTemplate) {
+    function ($, hbr, lodash, select2, patient, surgery, communicatorPartial, headerTemplate, roomOverviewTemplate) {
 
     //will be used to trace the date along
     var showDate = new Date();
@@ -62,6 +63,13 @@ define(['jquery',
             }
         });
 
+        $('#activeTable').on('click', '.surgery-chat-btn', function (event) {
+            event.preventDefault();
+
+            var surgeryId = $(event.target).data('surgery-id');
+            loadSurgeryCommunication(surgeryId);
+        });
+
         initPage();
     };
 
@@ -79,6 +87,12 @@ define(['jquery',
             $('#scheduleRoom').hide();
         });
     };
+
+        var loadSurgeryCommunication = function(surgeryId) {
+            $('#surgery-chat-modal').modal('show');
+
+            communicatorPartial.init(surgeryId, null, null); 
+        };
 
     var executeScheduleSearch = function () {
         $('#search-patient').val(''); // would have unwanted effects if left populated

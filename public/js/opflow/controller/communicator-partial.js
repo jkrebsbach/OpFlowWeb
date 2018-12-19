@@ -12,7 +12,7 @@ define([
     ],
     function ($, hbr, moment, communicator, communicatorCommon, communicationGroupTemplate, communicationChatTemplate) {
 
-        var _surgery = null;
+        var _surgeryId = null;
         var _primarySurgeon = null;
         var _surgeryChangedMethod = null;
 
@@ -20,9 +20,9 @@ define([
          * Initialize the page.
          * @return void
          */
-        var init = function(surgery, primarySurgeon, successCallback) {
+        var init = function(surgeryId, primarySurgeon, successCallback) {
 
-            _surgery = surgery;
+            _surgeryId = surgeryId;
             _primarySurgeon = primarySurgeon;
             
             // Refresh chat dialog every 20 seconds
@@ -35,7 +35,7 @@ define([
         };
 
         var surgeryChanged = function(propertyName, surgeryId) {
-            if (surgeryId != _surgery.SurgeryID || _surgeryChangedMethod == null)
+            if (surgeryId != _surgeryId || _surgeryChangedMethod == null)
                 return;
 
             _surgeryChangedMethod(propertyName, surgeryId);
@@ -44,12 +44,12 @@ define([
         var loadChatPanels = function () {
             var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
             var surgeryGroupTemplate = hbr.compile(communicationGroupTemplate);
-            communicator.findSurgeryMessages(_surgery.SurgeryID,
+            communicator.findSurgeryMessages(_surgeryId,
                 function (data) {
-                    var surgeryGroup = { SurgeryID: _surgery.SurgeryID };
+                    var surgeryGroup = { SurgeryID: _surgeryId };
 
                     var groupPanel = $('#surgery-chat-panel');
-                    groupPanel.attr('data-surgery-id', _surgery.SurgeryID);
+                    groupPanel.attr('data-surgery-id', _surgeryId);
                     groupPanel.html(surgeryGroupTemplate({ Groups: [surgeryGroup], HideToggle:'Y' }));
 
                     var chatPanel = groupPanel.find('.chat-scroller');
@@ -68,7 +68,7 @@ define([
                         // exclude current surgery from the list, filter to only surgery communications
                         var groups = _.filter(data,
                             function (group) {
-                                return group.SurgeryID != null && group.SurgeryID !== _surgery.SurgeryID;
+                                return group.SurgeryID != null && group.SurgeryID !== _surgeryId;
                             });
 
                         $.each(data, function (i, item) {
