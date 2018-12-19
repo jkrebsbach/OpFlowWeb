@@ -5929,9 +5929,6 @@ div.dt-button-info > div {
 /* ========================================================================
    Component: table-extras.less
  ========================================================================== */
-.table > thead > tr > th {
-  color: #888;
-}
 .table > tbody > tr > td {
   vertical-align: middle;
 }

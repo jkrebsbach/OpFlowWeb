@@ -1,7 +1,7 @@
 ﻿<div class="patient-wrapper">
     <div class="scrolling-wrapper">
         <span class="big-text">
-        Today's Cases: {{Surgery.RoomDescription}}
+        {{Surgery.RoomDescription}}
         </span>
         {{#each RoomSummary}}
         <a 
@@ -42,7 +42,7 @@
             Act Start: <div class="surgery-label"> {{formatDate Surgery.ActualStartDateTime 'HH:mm'}}</div>
         </div>
         <div class="surgery-data">
-            Schedule Duration: <div class="surgery-label"> {{Surgery.TotalMinutes}}</div>
+            Schedule Duration: <div class="surgery-label"> {{Surgery.TotalMinutes}} min</div>
         </div>
         <div class="surgery-data">
             Pt In Room: <div class="surgery-label">{{formatDate Surgery.PatientInTime 'HH:mm'}}</div>
