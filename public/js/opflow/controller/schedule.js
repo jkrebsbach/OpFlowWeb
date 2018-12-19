@@ -22,10 +22,6 @@ define(['jquery',
      * @return void
      */
     var init = function() {
-
-        //PopulateDataTable();
-        // Asynchronously load and compile the content-app-header template for this page.
-        
         var $searchCriteria = $('.search-criteria');
 
         $('#roomList').hide();
@@ -86,14 +82,22 @@ define(['jquery',
 
     var executeScheduleSearch = function () {
         $('#search-patient').val(''); // would have unwanted effects if left populated
-        var roomId = $('#scheduleRoom').val();
-
+        var specialtyId = $('#search-specialty').val();
+        var roomId = $('#search-room').val();
+        var surgeonId = $('#search-surgeon').val();
+        var bundleId = $('#search-bundle').val();
+        var procedureId = $('#search-procedure').val();
+        
         // Have to format into datetime for db: YYYY-MM-DDT00:00:00
-        var dateParm = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
+        var surgeryDate = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
 
         surgery.getRoomOverview(
+            specialtyId,
             roomId,
-            dateParm,
+            surgeonId,
+            bundleId,
+            procedureId,
+            surgeryDate,
             function (data) {
                 populateSchedule(data);
             }
@@ -168,9 +172,21 @@ define(['jquery',
             return;
 
         //run through and check if active, and write that out, or inactive, and write that out
+        var patientFilter = $('#search-patient').val().toLowerCase();
+
         $.each(scheduleData, function (i, roomOverview) {
             $.each(roomOverview.RoomSummary, function (index, schedule) {
                 schedule.openCase = schedule.SurgeryStatus == 'O';
+
+                var lastName = '';
+                var firstName = '';
+                if (schedule.Patient != null && schedule.Patient.LastName != null)
+                    lastName = schedule.Patient.LastName.toLowerCase();
+                if (schedule.Patient != null && schedule.Patient.FirstName != null)
+                    firstName = schedule.Patient.FirstName.toLowerCase();
+
+                schedule.showPatient = (patientFilter === '' || lastName.indexOf(patientFilter) !== -1
+                    || firstName.indexOf(patientFilter) !== -1) ? '' : 'display:none';
             });
         });
 

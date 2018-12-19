@@ -3,8 +3,13 @@ define(['jquery', 'deployment'], function($, deployment) {
     var apiBaseUrl = OpFlow.ApiBaseUrl;
 
     var errorHandler = function (data) {
-        if (data.status === 401 || data.status === 0) {
-            // authentication token issues, or interrupted xhr
+        if (data.status === 0) {
+            // interrupted xhr
+            return;
+        }
+        if (data.status === 401) {
+            // token authentication issues
+            localStorage.access_token = null;
             return;
         }
 
