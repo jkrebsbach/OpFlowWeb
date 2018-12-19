@@ -525,24 +525,46 @@ thead.fixedHeader th {
     padding: 10px;
 }
 
-.scrolling-wrapper {
+.schedule-wrapper, .scrolling-wrapper {
     margin-top: 20px;
-    overflow-x: scroll;
-    overflow-y: hidden;
-    white-space: nowrap;
     padding: 5px;
 }
 
-.gradient-wrapper {
-    background:linear-gradient(30deg, #63b9cc, #015071)
+.scrolling-wrapper {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space: nowrap;
 }
 
-.scrolling-wrapper .scrolling-data {
+.schedule-wrapper .scrolling-data, .scrolling-wrapper .scrolling-data {
     display: inline-block;
     border: 1px solid black;
     height: 100%;
     vertical-align: middle;
     text-align: center;
+}
+
+.schedule-table {
+    margin-left: 5em;
+}
+
+.schedule-table th {
+    min-width: 600px;
+}
+
+.gradient-wrapper {
+    background: linear-gradient(30deg, #63b9cc, #015071)
+}
+
+.headcol {
+    position: absolute;
+    width: 5em;
+    left: 2em;
+    top: auto;
+    border-top-width: 1px;
+    /*only relevant for first row*/
+    margin-top: -1px;
+    /*compensate for top border*/
 }
 
 .surgery-data {

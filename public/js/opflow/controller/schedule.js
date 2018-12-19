@@ -5,13 +5,14 @@ define(['jquery',
     'handlebars',
     'lodash',
     'select2',
+    'moment',
     'opflow/model/patient',
     'opflow/model/surgery',
     'opflow/controller/communicator-partial',
     'text!opflow/view/schedule/app-content-header.html',
     'text!opflow/view/schedule/surgery-chat-overview.html',
     'text!opflow/view/schedule/room-overview-template.html'], 
-    function ($, hbr, lodash, select2, patient, surgery, communicatorPartial, headerTemplate, surgeryOverviewTemplate, roomOverviewTemplate) {
+    function ($, hbr, lodash, select2, moment, patient, surgery, communicatorPartial, headerTemplate, surgeryOverviewTemplate, roomOverviewTemplate) {
 
         //will be used to trace the date along
         var showDate = new Date();
@@ -26,6 +27,13 @@ define(['jquery',
      */
     var init = function() {
         var $searchCriteria = $('.search-criteria');
+
+        // scroll current hour into view
+        var hour = moment().hour();
+        var $hourCell = $('.schedule-table th[data-hour="' + hour + '"]');
+        if ($hourCell.length > 0) {
+            $hourCell[0].scrollIntoView();
+        }
 
         $('#roomList').hide();
 
