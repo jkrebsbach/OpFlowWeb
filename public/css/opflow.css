@@ -588,3 +588,7 @@ thead.fixedHeader th {
 .big-buttons .btn {
     padding: 10px 20px;
 }
+
+.dashboard-header-table-container {
+    padding-bottom: 10px;
+}
