@@ -77,7 +77,6 @@ define([
 
     var flowSteps = null;
     var curStep = null;
-    var infoStep = null;
     var remainingTime = 0;
     var surgeryItemCounts = null;
 
@@ -578,8 +577,6 @@ define([
     };
 
     var loadStepDetails = function (stepId) {
-        infoStep = stepId;
-
         loadInstructions(stepId);
         loadMediaImages(stepId);
 
@@ -702,7 +699,7 @@ define([
                 .attr('title', 'Progress to next step');
         }
 
-        var showStep = (infoStep == null ? surgery.StepID : infoStep);
+        var showStep = surgery.StepID;
 
         loadStepDetails(showStep);
     };
@@ -875,11 +872,6 @@ define([
      */
     var nextFlowStep = function() {
         var curTime = moment().format('YYYY-MM-DDTHH:mm:ss');
-
-        // If we're looking at curStep, null info step so it gets auto-advanced
-        if (curStep != null && infoStep == curStep.StepID) {
-            infoStep = null;
-        }
 
         if (surgery.StepID == null) {
             surgery.ActualStartDateTime = curTime;

@@ -585,11 +585,6 @@ thead.fixedHeader th {
     color: #000;
 }
 
-.btn {
-    color: #000 !important;
-    border-color: #656565 !important
-}
-
 .big-buttons .btn {
     padding: 10px 20px;
 }
