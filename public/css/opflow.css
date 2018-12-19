@@ -541,7 +541,6 @@ thead.fixedHeader th {
     display: inline-block;
     border: 1px solid black;
     height: 100%;
-    padding: 0 10px;
     vertical-align: middle;
     text-align: center;
 }
@@ -578,6 +577,14 @@ thead.fixedHeader th {
 
 .gray-background {
     background: linear-gradient(#efefef, #cccccc);
+}
+
+.idle-box {
+    margin-left: -5px;
+    font-size: 13px;
+    padding: 10px 20px;
+    background-color: pink;
+    color: #000;
 }
 
 .btn {
