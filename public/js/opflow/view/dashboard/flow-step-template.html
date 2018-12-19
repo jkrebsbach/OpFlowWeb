@@ -1,11 +1,20 @@
 <div class="row content-app-heading" style="margin-top: 20px; border-top: 2px solid black;">
 	<div class="col col-12 col-lg-12">
-		<div id="flowStepButtons">
-			{{#each this.FlowSteps}}
-			<button class="btn {{this.ButtonCss}} flow-step" data-step-id="{{this.StepID}}" type="button">
-				{{this.StepDescription}}<br>{{this.StepDuration}} (Avg # Mins: {{this.AverageDuration}})
-			</button>
-			{{/each}}
-		</div>
+	    <div id="flowStepButtons">
+	        {{#each this.FlowSteps}}
+	        <button class="btn {{this.ButtonCss}} flow-step" data-step-id="{{this.StepID}}" type="button">
+	            {{this.StepDescription}}<br>{{this.StepDuration}} (Avg # Mins: {{this.AverageDuration}})
+	        </button>
+	        {{/each}}
+            <div style="width: 200px; display: inline-block;"></div>
+	        <button id="next-flow-step-link" class="btn btn-success" style="width:100px;" type="button" title="Progress to next step">
+	            NEXT
+	        </button>
+	        <button id="delay-toggle-button" class="btn" title="Delay procedure countdown indicating reason">
+	            <span class="text-danger">Delay </span>
+	            <em id="delay-countdown-icon" class="icon-control-pause"></em>
+	        </button>
+	    </div>
+            
 	</div>
 </div>

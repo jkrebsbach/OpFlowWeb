@@ -156,12 +156,12 @@ define([
         });
 
         // Event handler for Next Step button
-        $('#content-app-heading').on('click', '#next-flow-step-link', function (e) {
+        $('#content-flow-steps').on('click', '#next-flow-step-link', function (e) {
             nextFlowStep();
         });
 
         // Event handler for Toggle Delay button
-        $('#content-app-heading').on('click', '#delay-toggle-button', function (e) {
+        $('#content-flow-steps').on('click', '#delay-toggle-button', function (e) {
             toggleDelay();
         });
 
