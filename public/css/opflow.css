@@ -552,8 +552,6 @@ thead.fixedHeader th {
 }
 
 .surgery-label {
-    border: 1px solid #000;
-    background-color: #FFF;
     font-weight: bold;
     font-size: x-large;
     padding: 0 5px;
