@@ -9,7 +9,7 @@
         <a class="btn btn-default scrolling-data" href="/dashboard.html?surgeryId={{SurgeryID}}">
             {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}<br />
             Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: {{CurrentStep}}
-            <span class="fa fa-comments surgery-chat-btn" data-surgery-id="{{SurgeryID}}"></span>
+            <span class="fa fa-comments surgery-chat-btn" data-surgery-id="{{SurgeryID}}" data-patient="{{Patient.LastName}}, {{Patient.FirstName}}"></span>
         </a>
         {{#if IdleMinutes}}
         <div class="scrolling-data idle-box">

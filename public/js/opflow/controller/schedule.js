@@ -9,14 +9,16 @@ define(['jquery',
     'opflow/model/surgery',
     'opflow/controller/communicator-partial',
     'text!opflow/view/schedule/app-content-header.html',
+    'text!opflow/view/schedule/surgery-chat-overview.html',
     'text!opflow/view/schedule/room-overview-template.html'], 
-    function ($, hbr, lodash, select2, patient, surgery, communicatorPartial, headerTemplate, roomOverviewTemplate) {
+    function ($, hbr, lodash, select2, patient, surgery, communicatorPartial, headerTemplate, surgeryOverviewTemplate, roomOverviewTemplate) {
 
-    //will be used to trace the date along
-    var showDate = new Date();
-    var selectedDay = "";
+        //will be used to trace the date along
+        var showDate = new Date();
+        var selectedDay = "";
 
-    var compiledRoomOverviewTemplate = hbr.compile(roomOverviewTemplate);
+        var compiledSurgeryOverviewTemplate = hbr.compile(surgeryOverviewTemplate);
+        var compiledRoomOverviewTemplate = hbr.compile(roomOverviewTemplate);
         
     /**
      * Initialize the page.
@@ -67,7 +69,8 @@ define(['jquery',
             event.preventDefault();
 
             var surgeryId = $(event.target).data('surgery-id');
-            loadSurgeryCommunication(surgeryId);
+            var patient = $(event.target).data('patient');
+            loadSurgeryCommunication(surgeryId, patient);
         });
 
         initPage();
@@ -88,10 +91,18 @@ define(['jquery',
         });
     };
 
-        var loadSurgeryCommunication = function(surgeryId) {
+        var loadSurgeryCommunication = function(surgeryId, patient) {
             $('#surgery-chat-modal').modal('show');
 
             communicatorPartial.init(surgeryId, null, null); 
+
+            surgery.get(surgeryId, function (data) {
+                var context = {
+                    Surgery: data,
+                    Patient: patient
+                }
+                $('#surgery-chat-overview').html(compiledSurgeryOverviewTemplate(context));
+            });
         };
 
     var executeScheduleSearch = function () {
