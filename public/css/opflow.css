@@ -544,11 +544,11 @@ thead.fixedHeader th {
     text-align: center;
 }
 
-.schedule-table {
+.rooms-table {
     margin-left: 5em;
 }
 
-.schedule-table th {
+.rooms-table th {
     min-width: 600px;
 }
 

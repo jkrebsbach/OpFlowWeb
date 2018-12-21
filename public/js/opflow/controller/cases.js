@@ -2,30 +2,36 @@
  * /cases.html page.
  */
 define(['jquery',
-    'handlebars',
-    'lodash',
-    'opflow/controller/debrief',
-    'opflow/controller/team-assignment-partial',
-    'opflow/model/room',
-    'opflow/model/patient',
-    'opflow/model/surgery',
-    'opflow/model/specialty',
-    'moment',
-    'datepicker',
-    'text!opflow/view/cases/search-criteria-template.html',
-    'text!opflow/view/cases/surgery-list.html'],
+        'handlebars',
+        'lodash',
+        'moment',
+        'datepicker',
+        'opflow/controller/debrief',
+        'opflow/controller/room-schedule',
+        'opflow/controller/team-assignment-partial',
+        'opflow/model/room',
+        'opflow/model/patient',
+        'opflow/model/surgery',
+        'opflow/model/specialty',
+    'text!opflow/view/cases/schedule-table-template.html',
+        'text!opflow/view/schedule/room-table-template.html',
+        'text!opflow/view/cases/search-table-template.html',
+        'text!opflow/view/cases/surgery-list.html'],
     function (
         $,
         hbr,
         lodash,
+        moment,
+        datepicker,
         debriefController,
+        roomScheduleController,
         teamAssignmentController,
         room,
         patient,
         surgery,
         specialty,
-        moment,
-        datepicker,
+        scheduleTableTemplate,
+        roomTableTemplate, 
         searchCriteriaTemplate,
         surgeryTemplate
         ) {
@@ -39,80 +45,85 @@ define(['jquery',
          */
         var init = function () {
 
-            var $searchCriteria = $('.search-criteria');
+            var $searchTab = $('#search-tab');
+            var $scheduleTab = $('#schedule-tab');
 
-            $searchCriteria.on('click', '#roomChecked', function (event) {
+
+            $('.search-criteria').on('shown.bs.tab', 'a[data-toggle="tab"]', function (e) {
+                var target = $(e.target).attr("href"); // activated tab
+                if (target == '#search-tab') {
+                    //executeCaseSearch();
+                } else if(target == '#rooms-tab') {
+                    roomScheduleController.centerTime();
+                } else {
+                    //executeScheduleSearch();
+                }
+            });
+
+            $searchTab.on('change', '.search-specialty', function () {
+                executeSurgeonSearch();
+            });
+
+            $searchTab.on('click', '#searchCaseButton', function () {
+                executeCaseSearch();
+            });
+
+            $searchTab.on('click', '#clearSearchButton', function () {
+                clearCaseSearch();
+            });
+
+            $scheduleTab.on('change', '#scheduleRoom', function () {
+                executeScheduleSearch();
+            });
+
+            $scheduleTab.on('click', '#roomChecked', function (event) {
                 if (this.checked) {
                     $('#scheduleRoom').show();
                     executeScheduleSearch();
                 }
             });
 
-            $searchCriteria.on('click', '#userChecked', function (event) {
+            $scheduleTab.on('click', '#userChecked', function (event) {
                 if (this.checked) {
                     $('#scheduleRoom').hide();
                     executeScheduleSearch();
                 }
             });
 
-            $('.search-criteria').on('shown.bs.tab', 'a[data-toggle="tab"]', function (e) {
-                var target = $(e.target).attr("href"); // activated tab
-                if (target == '#search-tab') {
-                    executeCaseSearch();
-                } else {
-                    executeScheduleSearch();
-                }
-            });
-
-            $searchCriteria.on('change', '#search-specialty', function () {
-                executeSurgeonSearch();
-            });
-
-            $searchCriteria.on('change', '#scheduleRoom', function () {
-                executeScheduleSearch();
-            });
-
-            $searchCriteria.on('click', '#searchCaseButton', function () {
-                executeCaseSearch();
-            });
-
-            $searchCriteria.on('click', '#clearSearchButton', function () {
-                clearCaseSearch();
-            });
-
-            $searchCriteria.on('click', '.date-button', function (e) {
+            $scheduleTab.on('click', '.date-button', function (e) {
                 selectDate($(this));
             });
 
-            $searchCriteria.on('click', '#backWeek', function () {
+            $scheduleTab.on('click', '.backWeek', function () {
                 showDate = showDate.subtractWeek();
-                loadDates();
+                loadDates($('#schedule-tab'));
+
                 executeScheduleSearch();
             });
 
-            $searchCriteria.on('click', '#nextWeek', function () {
+            $scheduleTab.on('click', '.nextWeek', function () {
                 showDate = showDate.addWeek();
-                loadDates();
+                loadDates($('#schedule-tab'));
 
                 executeScheduleSearch();
             });
 
-            var $activeTable = $('#activeTable');
+            var $scheduleTable = $('.schedule-table');
 
-            $activeTable.on('click', '.debrief-button', function (e) {
+            $scheduleTable.on('click', '.debrief-button', function (e) {
                 loadDebriefDialog($(this));
             });
 
-            $activeTable.on('click', '.review-button', function (e) {
+            $scheduleTable.on('click', '.review-button', function (e) {
                 reviewSurgery($(this));
             });
 
-            $activeTable.on('click', '.delete-surgery-button', function (e) {
+            $scheduleTable.on('click', '.delete-surgery-button', function (e) {
                 e.preventDefault();
                 deleteSurgery($(this));
             });
 
-            $activeTable.on('click', '.surgery-link', function(e) {
+            $scheduleTable.on('click', '.surgery-link', function(e) {
                 openSurgery($(this));
             });
 
@@ -132,15 +143,19 @@ define(['jquery',
             surgery.getScheduleHeader(function (data) {
 
                 // Asynchronously load and compile the search criteria template for this page.
-                var criteriaTemplate = hbr.compile(searchCriteriaTemplate);
-
+                var compiledScheduleTable = hbr.compile(scheduleTableTemplate);
+                var compiledRoomsTable = hbr.compile(roomTableTemplate);
+                var compiledSearchCriteria = hbr.compile(searchCriteriaTemplate);
+                
                 teamAssignmentController.loadUsers(data.Users);
 
                 // Insert the compiled app-header-template into the DOM.
-                $('.search-criteria').html(criteriaTemplate(data));
-
+                $('#schedule-tab').html(compiledScheduleTable(data));
+                $('#rooms-tab').html(compiledRoomsTable(data));
+                $('#search-tab').html(compiledSearchCriteria(data));
+                
                 //Using showDate, we check the day of the week, and populate the calendar on initilization
-                loadDates();
+                loadDates($('.search-criteria'));
                 executeScheduleSearch();
 
                 $('.datepicker').datetimepicker({
@@ -227,7 +242,8 @@ define(['jquery',
         };
 
         var selectDate = function (button) {
-            $('.date-button').css('background', 'white');
+
+            $('#schedule-tab').find('.date-button').css('background', 'white');
             $(button).css('background-color', '#5D9CEC');
 
             var date = button.data('date');
@@ -263,31 +279,32 @@ define(['jquery',
             return dat;
         };
 
-        var loadDates = function() {
+        var loadDates = function ($container) {
+
             //Grab months and year automatically to apply to page, need to list them out in an array or they won't appear in words
             var months = [
                 "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
                 "November", "December"
             ];
-            $('#month').html(months[showDate.getMonth()]);
-            $('#year').html(showDate.getFullYear());
+            $container.find('.month-label').html(months[showDate.getMonth()]);
+            $container.find('.year-label').html(showDate.getFullYear());
 
             //set all elements in table to not bold, just in case they were set to bold already
-            $('.date-button').css('font-weight', '');
+            $container.find('.date-button').css('font-weight', '');
 
             var dayOfWeek = showDate.getDay();
 
-            $('.date-button[data-date=' + dayOfWeek + ']')
+            $container.find('.date-button[data-date=' + dayOfWeek + ']')
                 .css('font-weight', 'Bold')
                 .css('background-color', '#5D9CEC');
 
-            $('#sundayDay').html(showDate.addDays(0 - dayOfWeek));
-            $('#mondayDay').html(showDate.addDays(1 - dayOfWeek));
-            $('#tuesdayDay').html(showDate.addDays(2 - dayOfWeek));
-            $('#wednesdayDay').html(showDate.addDays(3 - dayOfWeek));
-            $('#thursdayDay').html(showDate.addDays(4 - dayOfWeek));
-            $('#fridayDay').html(showDate.addDays(5 - dayOfWeek));
-            $('#saturdayDay').html(showDate.addDays(6 - dayOfWeek));
+            $container.find('.sundayDay').html(showDate.addDays(0 - dayOfWeek));
+            $container.find('.mondayDay').html(showDate.addDays(1 - dayOfWeek));
+            $container.find('.tuesdayDay').html(showDate.addDays(2 - dayOfWeek));
+            $container.find('.wednesdayDay').html(showDate.addDays(3 - dayOfWeek));
+            $container.find('.thursdayDay').html(showDate.addDays(4 - dayOfWeek));
+            $container.find('.fridayDay').html(showDate.addDays(5 - dayOfWeek));
+            $container.find('.saturdayDay').html(showDate.addDays(6 - dayOfWeek));
         };
 
         var executeSurgeonSearch = function () {
@@ -308,27 +325,29 @@ define(['jquery',
         };
 
         var clearCaseSearch = function() {
-            $('#search-specialty').val('');
-            $('#search-room').val('');
-            $('#search-surgeon').val('');
-            $('#search-patient').val('');
-            $('#search-start').val('');
-            $('#search-end').val('');
+            $('.search-specialty').val('');
+            $('.search-room').val('');
+            $('.search-surgeon').val('');
+            $('.search-patient').val('');
+            $('.search-start').val('');
+            $('.search-end').val('');
 
 
-            $('#search-surgeon').empty();
-            $('#search-surgeon').append('<option value="">Select Specialty First</option>');
+            $('.search-surgeon').empty();
+            $('.search-surgeon').append('<option value="">Select Specialty First</option>');
         };
 
         var executeCaseSearch = function () {
-            var specialtyId = $('#search-specialty').val();
-            var roomId = $('#search-room').val();
-            var surgeonId = $('#search-surgeon').val();
-            var bundleId = $('#search-bundle').val();
-            var procedureId = $('#search-procedure').val();
+            var specialtyId = $('#search-tab').find('.search-specialty').val();
+            var roomId = $('#search-tab').find('.search-room').val();
+            var surgeonId = $('#search-tab').find('.search-surgeon').val();
+            var bundleId = $('#search-tab').find('.search-bundle').val();
+            var procedureId = $('#search-tab').find('.search-procedure').val();
 
-            var startDate = $('#search-start').val();
-            var endDate = $('#search-end').val();
+            var startDate = $('#search-tab').find('.search-start').val();
+            var endDate = $('#search-tab').find('.search-end').val();
+
+            var $resultsTable = $('#search-table');
 
             if (specialtyId == '' &&
                 roomId == '' &&
@@ -347,43 +366,42 @@ define(['jquery',
                 startDate,
                 endDate,
                 function (data) {
-                    populateSchedule(data);
+                    populateSchedule(data, $resultsTable);
                 }
             );
         };
 
         var executeScheduleSearch = function () {
-            $('#search-patient').val(''); // would have unwanted effects if left populated
-            var roomId = $('#scheduleRoom').val();
-
+            $('.search-patient').val(''); // would have unwanted effects if left populated
+            
             // Have to format into datetime for db: YYYY-MM-DDT00:00:00
             var dateParm = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
+            var $resultsTable = $('#schedule-table');
 
             if ($('#roomChecked').is(":checked")) {
+                var roomId = $('#scheduleRoom').val();
+
                 surgery.roomSchedule(
                     roomId,
                     dateParm,
                     function (data) {
-                        populateSchedule(data);
+                        populateSchedule(data, $resultsTable);
                     }
                 );
             } else {
                 surgery.getCases(
                     dateParm,
                     function (data) {
-                        populateSchedule(data);
+                        populateSchedule(data, $resultsTable);
                     }
                 );
             }
         };
 
-        var populateSchedule = function (scheduleData) {
+        var populateSchedule = function (scheduleData, $resultsTable) {
             if (scheduleData == null)
                 return;
-
-            $("#activeTable td").remove();
-            $("#openTable td").remove();
-
+            
             var patients = new Array();
             $.each(scheduleData, function(i, schedule) {
                 patients.push(schedule.PatientID);
@@ -391,7 +409,7 @@ define(['jquery',
 
             //run through and check if active, and write that out, or inactive, and write that out
             patient.getList(JSON.stringify(patients), function (data) {
-                var patientFilter = $('#search-patient').val().toLowerCase();
+                var patientFilter = $('.search-patient').val().toLowerCase();
 
                 $.each(scheduleData, function (i, schedule) {
                     var surgeryUser = _.find(schedule.SurgeryUsers, { UserID: OpFlow.AuthorizedUser.UserID });
@@ -412,7 +430,7 @@ define(['jquery',
                 });
 
                 var compiledHeader = hbr.compile(surgeryTemplate);
-                $('#activeTable').html(compiledHeader(scheduleData));
+                $resultsTable.html(compiledHeader(scheduleData));
             });
         };
 

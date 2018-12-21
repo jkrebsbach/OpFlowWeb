@@ -1,0 +1,127 @@
+
+<div class="row">
+    <div class="col col-1 col-lg-1 content-app-heading-table-label">
+        <input id="userChecked" type="radio" name="userRoom" checked="">
+        User
+        <br>
+        <input id="roomChecked" type="radio" name="userRoom">
+        Room
+        <select id="scheduleRoom">
+            {{#each this.Rooms}}
+            <option value="{{RoomID}}">{{RoomDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+
+    <div class="col col-10 col-lg-10 schedule-header">
+        <span class="month-label" style="text-align: center; display: block;"></span>
+        <span class="year-label" style="text-align: center; display: block;"></span>
+        <ul class="list-inline row">
+            <li class="col-sm-4" style="padding: 0px">
+                <div class="backWeek col-sm-4" style="border-style: groove; cursor: pointer;" title="Skip to previous week">
+                    <p style="text-align: center;">
+                        <i class="fa fa-arrow-left"></i><br>Back
+                    </p>
+                </div>
+                <div data-date="0" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                    <p style="text-align: center;">Sunday</p>
+                    <p class="sundayDay" style="text-align: center"></p>
+                </div>
+                <div data-date="1" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                    <p style="text-align: center;">Monday</p>
+                    <p class="mondayDay" style="text-align: center"></p>
+                </div>
+            </li>
+            <li class="col-sm-4" style="padding: 0px">
+                <div data-date="2" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                    <p style="text-align: center;">Tuesday</p>
+                    <p class="tuesdayDay" style="text-align: center"></p>
+                </div>
+                <div data-date="3" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                    <p style="text-align: center;">Wednesday</p>
+                    <p class="wednesdayDay" style="text-align: center"></p>
+                </div>
+                <div data-date="4" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                    <p style="text-align: center;">Thursday</p>
+                    <p class="thursdayDay" style="text-align: center"></p>
+                </div>
+            </li>
+            <li class="col-sm-4" style="padding: 0px">
+                <div data-date="5" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                    <p style="text-align: center;">Friday</p>
+                    <p class="fridayDay" style="text-align: center"></p>
+                </div>
+                <div data-date="6" class="date-button col-sm-4" style="border-style: groove; cursor: pointer;">
+                    <p style="text-align: center;">Saturday</p>
+                    <p class="saturdayDay" style="text-align: center"></p>
+                </div>
+                <div class="nextWeek col-sm-4" style="border-style: groove; cursor: pointer;" title="Skip to following week">
+                    <p style="text-align: center;">
+                        <i class="fa fa-arrow-right"></i><br>Next
+                    </p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-primary">
+            <div class="panel-heading">Cases</div>
+            <div class="panel-body">
+                <div class="table-responsive" style="background-color: lightgrey;">
+
+                    <table class="table table-striped table-fixed">
+
+                        <thead>
+                            <tr>
+                                <th class="col-md-9">&nbsp;</th>
+                                <th class="col-md-1">
+                                    <button class="btn btn-primary update-assignment-button" title="Assign team members to one or all cases selected">Update Team Assignments</button>
+                                </th>
+                                <th class="col-md-1">&nbsp;</th>
+                                <th class="col-md-1">
+                                    <a href="/new-surgery.html" class="btn btn-success" title="Create new surgery on New Surgery page">New Surgery</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th class="col-md-1 sort-alpha">Patient Name</th>
+                                <th class="col-md-1">Scheduled</th>
+                                <th class="col-md-3">
+                                    <div class="row">
+                                        <div class="col-md-3">Actual Start</div>
+                                        <div class="col-md-3">Estimated Completion</div>
+                                        <div class="col-md-3">Actual Completion</div>
+                                        <div class="col-md-3">Laterality</div>
+                                    </div>
+                                </th>
+                                <th class="col-md-3">
+                                    <div class="row">
+                                        <div class="col-md-2">Room</div>
+                                        <div class="col-md-2">Age</div>
+                                        <div class="col-md-2">Gender</div>
+                                        <div class="col-md-2">Status</div>
+                                        <div class="col-md-2">Flow Step</div>
+                                        <div class="col-md-2">CPT</div>
+                                    </div>
+                                </th>
+                                <th class="col-md-1">Procedure</th>
+                                <th class="col-md-1">Team</th>
+                                <th class="col-md-1">
+                                    <label class="switch switch-sm">
+                                        <input class="surgery-select-all" type="checkbox">
+                                        <span></span>
+                                    </label>
+                                </th>
+                                <th class="col-md-1">
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-table" class="schedule-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

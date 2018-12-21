@@ -1,0 +1,186 @@
+/**
+ * /schedule.html page.
+ */
+define(['jquery',
+    'handlebars',
+    'lodash',
+    'select2',
+    'moment',
+    'opflow/model/patient',
+    'opflow/model/surgery',
+    'opflow/controller/communicator-partial',
+    'text!opflow/view/schedule/surgery-chat-overview.html',
+    'text!opflow/view/schedule/room-overview-template.html'], 
+    function ($, hbr, lodash, select2, moment, patient, surgery, communicatorPartial, surgeryOverviewTemplate, roomOverviewTemplate) {
+
+        //will be used to trace the date along
+        var showDate = new Date();
+        var selectedDay = "";
+
+        var compiledSurgeryOverviewTemplate = hbr.compile(surgeryOverviewTemplate);
+        var compiledRoomOverviewTemplate = hbr.compile(roomOverviewTemplate);
+        
+    /**
+     * Initialize the page.
+     * @return void
+     */
+    var init = function() {
+        var $roomsTab = $('#rooms-tab');
+
+        $roomsTab.on('click', '.date-button', function (e) {
+            selectDate($(this));
+        });
+
+        $roomsTab.on('click', '.backWeek', function () {
+            showDate = showDate.subtractWeek();
+            
+            loadDates($('#rooms-tab'));
+
+            executeScheduleSearch();
+        });
+
+        $roomsTab.on('click', '.nextWeek', function () {
+            showDate = showDate.addWeek();
+
+            loadDates($('#rooms-tab'));
+
+            executeScheduleSearch();
+        });
+
+        $roomsTab.on('click', '.surgery-chat-btn', function (event) {
+            event.preventDefault();
+
+            var surgeryId = $(event.target).data('surgery-id');
+            var patient = $(event.target).data('patient');
+            loadSurgeryCommunication(surgeryId, patient);
+        });
+    };
+
+    var loadSurgeryCommunication = function(surgeryId, patient) {
+        $('#surgery-chat-modal').modal('show');
+
+        communicatorPartial.init(surgeryId, null, null); 
+
+        surgery.get(surgeryId, function (data) {
+            var context = {
+                Surgery: data,
+                Patient: patient
+            }
+            $('#surgery-chat-overview').html(compiledSurgeryOverviewTemplate(context));
+        });
+    };
+
+    var executeScheduleSearch = function () {
+        var $container = $('#rooms-tab');
+
+        var specialtyId = $container.find('.search-specialty').val();
+        var roomId = $container.find('.search-room').val();
+        var surgeonId = $container.find('.search-surgeon').val();
+        
+        // Have to format into datetime for db: YYYY-MM-DDT00:00:00
+        var surgeryDate = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
+
+        surgery.getRoomOverview(
+            specialtyId,
+            roomId,
+            surgeonId,
+            surgeryDate,
+            function (data) {
+                populateSchedule(data);
+            }
+        );
+    };
+
+    var selectDate = function (button) {
+        $('#rooms-tab').find('.date-button').css('background', 'white');
+        $(button).css('background-color', '#5D9CEC');
+
+        var date = button.data('date');
+        showDate = showDate.findDay(showDate.getDay() * -1 + date);
+
+        executeScheduleSearch();
+    };
+
+    //Grab the day and add days for next button
+    Date.prototype.addDays = function(daysToAdd) {
+        var dat = new Date(this.valueOf());
+        dat.setDate(dat.getDate() + daysToAdd);
+        var dateNumber = dat.getDate();
+        return dateNumber;
+    };
+
+    Date.prototype.addWeek = function() {
+        var dat = new Date(this.valueOf());
+        dat.setDate(dat.getDate() + 7);
+        return dat;
+    };
+
+    Date.prototype.subtractWeek = function() {
+        var dat = new Date(this.valueOf());
+        dat.setDate(dat.getDate() - 7);
+        return dat;
+    };
+
+    Date.prototype.findDay = function(daysToAdd) {
+        var dat = new Date(this.valueOf());
+        dat.setDate(dat.getDate() + daysToAdd);
+        return dat;
+    };
+
+        var loadDates = function ($container) {
+            //Grab months and year automatically to apply to page, need to list them out in an array or they won't appear in words
+            var months = [
+                "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                "November", "December"
+            ];
+            $roomsTab.find('.month-label').html(months[showDate.getMonth()]);
+            $roomsTab.find('.year-label').html(showDate.getFullYear());
+
+            //set all elements in table to not bold, just in case they were set to bold already
+            $roomsTab.find('.date-button').css('font-weight', '');
+
+            var dayOfWeek = showDate.getDay();
+
+            $roomsTab.find('.date-button[data-date=' + dayOfWeek + ']')
+                .css('font-weight', 'Bold')
+                .css('background-color', '#5D9CEC');
+
+            $roomsTab.find('.sundayDay').html(showDate.addDays(0 - dayOfWeek));
+            $roomsTab.find('.mondayDay').html(showDate.addDays(1 - dayOfWeek));
+            $roomsTab.find('.tuesdayDay').html(showDate.addDays(2 - dayOfWeek));
+            $roomsTab.find('.wednesdayDay').html(showDate.addDays(3 - dayOfWeek));
+            $roomsTab.find('.thursdayDay').html(showDate.addDays(4 - dayOfWeek));
+            $roomsTab.find('.fridayDay').html(showDate.addDays(5 - dayOfWeek));
+            $roomsTab.find('.saturdayDay').html(showDate.addDays(6 - dayOfWeek));
+    };
+
+    var populateSchedule = function (scheduleData) {
+        if (scheduleData == null)
+            return;
+
+        $.each(scheduleData, function (i, roomOverview) {
+            $.each(roomOverview.RoomSummary, function (index, schedule) {
+                schedule.openCase = schedule.SurgeryStatus == 'O';
+            });
+        });
+
+        $('#rooms-table').html(compiledRoomOverviewTemplate(scheduleData));
+    };
+
+        
+    // Initialize the page.
+    init();
+
+    // Public API
+    return {
+
+        centerTime : function () {
+            // scroll current hour into view
+            var hour = moment().hour();
+            var $hourCell = $('.rooms-table th[data-hour="' + hour + '"]');
+            if ($hourCell.length > 0) {
+                $hourCell[0].scrollIntoView();
+            }
+        }
+    };
+});
