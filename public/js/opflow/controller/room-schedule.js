@@ -128,6 +128,8 @@ define(['jquery',
     };
 
         var loadDates = function ($container) {
+            var $roomsTab = $('#rooms-tab');
+
             //Grab months and year automatically to apply to page, need to list them out in an array or they won't appear in words
             var months = [
                 "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
