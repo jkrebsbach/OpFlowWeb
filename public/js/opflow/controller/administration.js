@@ -25,9 +25,9 @@ define([
         $('#content-app-heading').html(compiledHeader(context));
 
 
-        // Event handler for Update Item Use Count button
+        // Event handler for import type change
         $('.main-content-row').on('change', '.import-data-type', function (e) {
-            updateImportType(parseInt($(this).val()));
+            updateImportType();
         });
 
         // Event handler for File Import submit button
@@ -46,15 +46,15 @@ define([
     var refreshPage = function() {
         administration.getImportTypes(function(data) {
             importTypes = data;
-            var importTypeSelect = $('select.import-data-type');
+            var $importTypeSelect = $('select.import-data-type');
 
             $.each(importTypes,
                 function(index, importType) {
-                    importTypeSelect.append($('<option></option>').val(importType.ImportID)
+                    $importTypeSelect.append($('<option></option>').val(importType.ImportID)
                         .html(importType.ImportName));
                 });
 
-            updateImportType(parseInt(importTypeSelect.val()));
+            updateImportType();
         });
     }
 
@@ -75,15 +75,19 @@ define([
         var formData = new FormData();
         formData.append('filename', file, file.name);
 
-        administration.putFile(importId, formData, function(data) {
-                var tmpInt = 0;
-            });
+        administration.putFile(importId, formData, function (data) {
+            // refresh import logs
+            updateImportType();
+        });
     }
 
     /*
      * Load details for selected import type
      */
-    var updateImportType = function (importId) {
+    var updateImportType = function () {
+        var $importTypeSelect = $('select.import-data-type');
+        var importId = parseInt($importTypeSelect.val());
+
         var importType = _.find(importTypes, { ImportID: importId });
 
         $('.import-type-comments').text(importType.Comments);
