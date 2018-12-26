@@ -54,6 +54,13 @@ define(['jquery',
             var patient = $(event.target).data('patient');
             loadSurgeryCommunication(surgeryId, patient);
         });
+
+        initPage();
+    };
+
+    var initPage = function () {
+
+        executeScheduleSearch();
     };
 
     var loadSurgeryCommunication = function(surgeryId, patient) {
