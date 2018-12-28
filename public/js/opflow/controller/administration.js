@@ -75,7 +75,11 @@ define([
         var formData = new FormData();
         formData.append('filename', file, file.name);
 
+        $('#please-wait-modal').modal('show');
+
         administration.putFile(importId, formData, function (data) {
+            $('#please-wait-modal').modal('hide');
+
             // refresh import logs
             updateImportType();
         });
