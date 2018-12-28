@@ -1,0 +1,24 @@
+<div class="import-history-data">
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Type</th>
+            <th>Message</th>
+            <th>MRN</th>
+        </tr>
+        </thead>
+        {{#each this}}
+        <tr class="import-history-row" data-id="{{ImportMessageID}}">
+            <td>
+                {{this.ErrorType}}
+            </td>
+            <td>
+                {{this.ErrorMessage}}
+            </td>
+            <td>
+                {{this.ErrorMRN}}
+            </td>
+        </tr>
+        {{/each}}
+    </table>
+</div>

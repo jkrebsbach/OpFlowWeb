@@ -181,10 +181,14 @@
                         </form>
                     </div>
                     <div class="admin-div">
-                        <div style="float: left; ">
+                        <div class="col-lg-1">
                             Import History
                         </div>
-                        <div class="import-history-container" style="float: left; width:300px"></div>
+                        <div class="import-history-container col-lg-3"></div>
+                        <div class="col-lg-1">
+                            Import Messages
+                        </div>
+                        <div class="import-message-container col-lg-4"></div>
                     </div>
                     <div style="clear: both;"></div>
                 </div>
@@ -246,22 +250,7 @@
             {{/each}}
         </div>
     </script>
-
-    <!-- Import History Layout template -->
-    <script id="import-history-template" type="text/x-handlebars-template">
-        <div class="import-history-data">
-            <div class="">
-                {{#each this.Items}}
-                <div class="">
-                    {{formatDate this.LoadDate 'M/d hh:mm A'}}  -
-                    {{this.RecordCount}} Records by
-                    {{this.UserName}}
-                </div>
-                {{/each}}
-            </div>
-        </div>
-    </script>
-
+    
     <!-- please wait modal -->
     <div class="modal" id="please-wait-modal" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">

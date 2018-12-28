@@ -1,0 +1,28 @@
+<div class="import-history-data">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Records</th>
+                <th>User</th>
+                <th>Msgs</th>
+            </tr>
+        </thead>
+        {{#each this.Items}}
+        <tr class="import-history-row" data-id="{{ImportLogID}}">
+            <td>
+                {{formatDate this.LoadDate 'M/d hh:mm A'}}
+            </td>
+            <td>
+                {{this.RecordCount}}
+            </td>
+            <td>
+                {{this.UserName}}
+            </td>
+            <td>
+                {{this.MessageCount}}
+            </td>
+        </tr>
+        {{/each}}
+    </table>
+</div>

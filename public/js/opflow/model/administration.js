@@ -46,6 +46,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getImportMessages: function(importLogId, successCallback) {
+            opflowXhr.get(
+                '/api/administration/importMessages',
+                {
+                    importLogId: importLogId
+                },
+                successCallback
+            );
+        },
+
         /**
          * Passes the Surgery object having the specified id to the success callback.
          * @param id

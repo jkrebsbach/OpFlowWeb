@@ -6,10 +6,14 @@ define([
     'handlebars',
     'lodash',
     'opflow/model/administration',
-    'text!opflow/view/administration/app-content-header.html'
-], function ($, hbr, lodash, administration, headerTemplate) {
+    'text!opflow/view/administration/app-content-header.html',
+    'text!opflow/view/administration/import-history-template.html',
+    'text!opflow/view/administration/import-message-template.html'
+], function ($, hbr, lodash, administration, headerTemplate, importHistoryTemplate, importMessageTemplate) {
 
     var importTypes;
+    var compiledHistoryTemplate = hbr.compile(importHistoryTemplate);
+    var compiledMessageTemplate = hbr.compile(importMessageTemplate);
 
     /**
      * Initialize the page.
@@ -28,6 +32,12 @@ define([
         // Event handler for import type change
         $('.main-content-row').on('change', '.import-data-type', function (e) {
             updateImportType();
+        });
+
+        // Event handler for import type change
+        $('.import-history-container').on('click', '.import-history-row', function (e) {
+            var importLogId = $(e.target).closest('tr').data('id');
+            updateImportMessages(importLogId);
         });
 
         // Event handler for File Import submit button
@@ -56,7 +66,7 @@ define([
 
             updateImportType();
         });
-    }
+    };
 
     /*
      * Import file contents to database, show validation results
@@ -77,18 +87,20 @@ define([
 
         $('#please-wait-modal').modal('show');
 
-        administration.putFile(importId, formData, function (data) {
-            $('#please-wait-modal').modal('hide');
+        administration.putFile(importId,
+            formData,
+            function(data) {
+                $('#please-wait-modal').modal('hide');
 
-            // refresh import logs
-            updateImportType();
-        });
-    }
+                // refresh import logs
+                updateImportType();
+            });
+    };
 
     /*
      * Load details for selected import type
      */
-    var updateImportType = function () {
+    var updateImportType = function() {
         var $importTypeSelect = $('select.import-data-type');
         var importId = parseInt($importTypeSelect.val());
 
@@ -96,23 +108,46 @@ define([
 
         $('.import-type-comments').text(importType.Comments);
 
-        administration.getImportDetails(importId, function(data) {
-            var fileLayoutTemplate = hbr.compile($('#file-layout-template').html());
-            var importHistoryTemplate = hbr.compile($('#import-history-template').html());
+        administration.getImportDetails(importId,
+            function(data) {
+                var fileLayoutTemplate = hbr.compile($('#file-layout-template').html());
 
-            var fileLayoutContext = {
-                Items: data.ImportDefinitions
-            };
+                var fileLayoutContext = {
+                    Items: data.ImportDefinitions
+                };
 
-            $('.file-layout-container').html(fileLayoutTemplate(fileLayoutContext));
+                $('.file-layout-container').html(fileLayoutTemplate(fileLayoutContext));
 
-            var importHistoryContext = {
-                Items: data.ImportLogs
-            };
+                var importHistoryContext = {
+                    Items: data.ImportLogs
+                };
 
-            $('.import-history-container').html(importHistoryTemplate(importHistoryContext));
-        });
-    }
+                $('.import-history-container').html(compiledHistoryTemplate(importHistoryContext));
+
+                if (data.ImportLogs.length > 0)
+                    updateImportMessages(data.ImportLogs[0].ImportLogID);
+            });
+    };
+
+    /*
+     * Load details for selected import type
+     */
+    var updateImportMessages = function (importLogId) {
+        administration.getImportMessages(importLogId,
+            function (data) {
+                var $container = $('.import-history-container');
+
+                $container.find('.import-history-row')
+                    .css('font-weight', '')
+                    .css('background-color', 'white');
+                
+                $container.find('.import-history-row[data-id=' + importLogId + ']')
+                    .css('font-weight', 'Bold')
+                    .css('background-color', '#5D9CEC');
+
+                $('.import-message-container').html(compiledMessageTemplate(data));
+            });
+    };
 
     // Initialize the page.
     init();
