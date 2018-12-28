@@ -1,0 +1,26 @@
+<div>
+    <div class="row">
+        <div class="col-lg-2">
+            Tray
+        </div>
+        <div class="col-lg-2">
+            Instrument
+        </div>
+        <div class="col-lg-2">
+            Quantity
+        </div>
+    </div>
+    {{#each}}
+    <div class="row">
+        <div class="col-lg-2">
+            {{TrayName}}
+        </div>
+        <div class="col-lg-2">
+            {{InstrumentDescription}}
+        </div>
+        <div class="col-lg-2">
+            {{QtyOpen}}
+        </div>
+    </div>
+    {{/each}}
+</div>

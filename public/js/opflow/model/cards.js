@@ -115,6 +115,19 @@ define([
         },
 
         /**
+         * Passes historical usage of cards to success callback
+         * @param cardId
+         * @param successCallback
+         */
+        getUsageHistory: function (cardId, successCallback) {
+            opflowXhr.get(
+                '/api/card/usageHistory?cardId=' + cardId,
+                {},
+                successCallback
+            );
+        },
+
+        /**
          * Pass a list of items for the card to the success callback
          * @param id
          * @param successCallback

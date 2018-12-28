@@ -13,7 +13,7 @@
                     <div class="col col-3 col-lg-3">
                         Card Name
                     </div>
-                    <div class="col col-2 col-lg-2">
+                    <div class="col col-1 col-lg-1">
                         Owner
                     </div>
                     <div class="col col-1 col-lg-1">
@@ -27,6 +27,9 @@
                     </div>
                     <div class="col col-1 col-lg-1">
                         Metrics
+                    </div>
+                    <div class="col col-1 col-lg-2">
+                        Sources
                     </div>
                     <div class="col col-1 col-lg-1">
                         Select
@@ -43,7 +46,7 @@
                         <div class="col col-3 col-lg-3">
                             {{this.CardDescription}}
                         </div>
-                        <div class="col col-2 col-lg-2">
+                        <div class="col col-1 col-lg-1">
                             <span>{{this.OwnerLastName}}, {{this.OwnerFirstName}}</span>
                         </div>
                         <div class="col col-1 col-lg-1">
@@ -57,6 +60,11 @@
                         </div>
                         <div class="col col-1 col-lg-1">
                             <em class="fa fa-check text-success"></em>
+                        </div>
+                        <div class="col col-1 col-lg-2">
+                            {{#each this.Sources}}
+                            <div>{{PreferenceCardName}}</div>
+                            {{/each}}
                         </div>
                         <div class="col col-1 col-lg-1">
                             <a class="btn btn-default" type="button" href="/card.html?cardId={{this.CardID}}">View Card</a>

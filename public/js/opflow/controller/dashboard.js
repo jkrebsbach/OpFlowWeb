@@ -10,6 +10,7 @@ define([
     'moment',
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/dashboard/flow-step-template.html',
+    'text!opflow/view/dashboard/card-historical-usage-template.html',
     'text!opflow/view/dashboard/card-items.html',
     'text!opflow/view/dashboard/use-counts.html',
     'opflow/controller/debrief',
@@ -44,6 +45,7 @@ define([
     moment,
     headerTemplate,
     flowStepTemplate,
+    cardHistoricalUsageTemplate,
     cardItemCountTemplate,
     cardItemUseCountTemplate,
     debriefController,
@@ -142,6 +144,11 @@ define([
         // Event handler for Counts modal dialog button
         $('#content-app-heading').on('click', '#select-counts-modal-link', function (e) {
             showSelectSurgeryCountsModal();
+        });
+
+        // Event handler for Counts modal dialog button
+        $('#content-app-heading').on('click', '#historical-usage-modal-link', function (e) {
+            showHistoricalUsageModal();
         });
         
         // Event handler for Increase Count button
@@ -792,6 +799,20 @@ define([
     var showStaffChangeModal = function () {
         $('#surgery-staff-change-modal').modal('show');
         renderStaffChanges();
+    };
+
+    var showHistoricalUsageModal = function() {
+        $('#historical-usage-modal').modal('show');
+
+        cards.getUsageHistory(surgery.CardID, function(data) {
+            var compiledTemplate = hbr.compile(cardHistoricalUsageTemplate);
+
+            if (data.length == 0) {
+                $('#historical-usage-data').html('No history found for this card');
+            } else {
+                $('#historical-usage-data').html(compiledTemplate(data));
+            }
+        });
     };
 
     /**
