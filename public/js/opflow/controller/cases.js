@@ -76,6 +76,14 @@ define(['jquery',
                 executeScheduleSearch();
             });
 
+            $scheduleTab.on('click', '.surgery-select-all', function () {
+                toggleSelectAll($(this));
+            });
+
+            $scheduleTab.on('click', '.update-assignment-button', function () {
+                showTeamAssignmentDialog($(this));
+            });
+
             $scheduleTab.on('click', '#roomChecked', function (event) {
                 if (this.checked) {
                     $('#scheduleRoom').show();
@@ -127,12 +135,12 @@ define(['jquery',
                 openSurgery($(this));
             });
 
-            $('.surgery-select-all').on('click', function () {
+            $scheduleTable.on('click', '.surgery-select-all', function () {
                 toggleSelectAll($(this));
             });
 
-            $('.update-assignment-button').on('click', function () {
-                showTeamAssignmentDialog();
+            $scheduleTable.on('click', '.update-assignment-button', function () {
+                showTeamAssignmentDialog($(this));
             });
 
             initPage();
@@ -167,9 +175,11 @@ define(['jquery',
         };
 
 
-        var showTeamAssignmentDialog = function() {
+        var showTeamAssignmentDialog = function ($selectAllButton) {
+            var $currentTable = $selectAllButton.closest('table');
+
             var selectedSurgeries = new Array();
-            $.each($('.surgery-event'),
+            $.each($currentTable.find('.surgery-event'),
                 function(i, surgeryEvent) {
                     var selected = $(surgeryEvent).find('.surgery-select').is(':checked');
                     if (selected) {
