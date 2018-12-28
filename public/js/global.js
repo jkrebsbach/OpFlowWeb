@@ -223,9 +223,9 @@ requirejs(['jquery',
 
             // Display logout prompt
             var authenticationToken =
-                currentUser.Title +
+                (currentUser.Title || '') +
                 ' ' +
-                currentUser.LastName +
+                (currentUser.LastName || '') +
                 ' <a href="#" id="sign-out-button">[SignOut]</a>';
 
             $('#current-user-name').append(authenticationToken);
