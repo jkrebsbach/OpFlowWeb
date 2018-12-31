@@ -76,11 +76,11 @@ define(['jquery',
                 executeScheduleSearch();
             });
 
-            $scheduleTab.on('click', '.surgery-select-all', function () {
+            $searchTab.on('click', '.surgery-select-all', function () {
                 toggleSelectAll($(this));
             });
 
-            $scheduleTab.on('click', '.update-assignment-button', function () {
+            $searchTab.on('click', '.update-assignment-button', function () {
                 showTeamAssignmentDialog($(this));
             });
 
@@ -116,30 +116,28 @@ define(['jquery',
                 executeScheduleSearch();
             });
 
-            var $scheduleTable = $('.schedule-table');
-
-            $scheduleTable.on('click', '.debrief-button', function (e) {
+            $scheduleTab.on('click', '.debrief-button', function (e) {
                 loadDebriefDialog($(this));
             });
 
-            $scheduleTable.on('click', '.review-button', function (e) {
+            $scheduleTab.on('click', '.review-button', function (e) {
                 reviewSurgery($(this));
             });
 
-            $scheduleTable.on('click', '.delete-surgery-button', function (e) {
+            $scheduleTab.on('click', '.delete-surgery-button', function (e) {
                 e.preventDefault();
                 deleteSurgery($(this));
             });
 
-            $scheduleTable.on('click', '.surgery-link', function(e) {
+            $scheduleTab.on('click', '.surgery-link', function(e) {
                 openSurgery($(this));
             });
 
-            $scheduleTable.on('click', '.surgery-select-all', function () {
+            $scheduleTab.on('click', '.surgery-select-all', function () {
                 toggleSelectAll($(this));
             });
 
-            $scheduleTable.on('click', '.update-assignment-button', function () {
+            $scheduleTab.on('click', '.update-assignment-button', function () {
                 showTeamAssignmentDialog($(this));
             });
 
