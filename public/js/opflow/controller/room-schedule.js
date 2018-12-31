@@ -107,6 +107,7 @@ define(['jquery',
 
             var $searchRoom = $searchTab.find('.search-room');
             var roomGroupId = $searchTab.find('.search-room-group').val();
+            $searchRoom.val('');
 
             $.each($searchRoom.find('option'), function (i, item) {
                 var $option = $(item);
