@@ -418,7 +418,7 @@ define(['jquery',
             });
 
             //run through and check if active, and write that out, or inactive, and write that out
-            patient.getList(JSON.stringify(patients), function (data) {
+            patient.getList(patients, function (data) {
                 var patientFilter = $('.search-patient').val().toLowerCase();
 
                 $.each(scheduleData, function (i, schedule) {

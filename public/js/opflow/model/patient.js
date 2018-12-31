@@ -54,10 +54,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param function successCallback
          */
         getList: function (patientIds, successCallback) {
-            opflowXhr.get(
+            opflowXhr.post(
                 '/api/Patient/array',
                 {
-                    patientIdArrayJson: patientIds
+                    PatientArray: patientIds
                 },
                 successCallback
             );
