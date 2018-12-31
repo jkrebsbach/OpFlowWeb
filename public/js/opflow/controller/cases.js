@@ -68,7 +68,7 @@ define(['jquery',
                 executeCaseSearch();
             });
 
-            $searchTab.on('click', '#clearSearchButton', function () {
+            $searchTab.on('click', '.clear-search-button', function () {
                 clearCaseSearch();
             });
 
@@ -318,15 +318,17 @@ define(['jquery',
         };
 
         var executeSurgeonSearch = function () {
-            $("#search-surgeon").prop("disabled", false);
-            var specialtyId = $('#search-specialty').val();
+            var $searchTab = $('#search-tab');
+
+            var $searchSurgeon = $('.search-surgeon');
+            $searchSurgeon.prop("disabled", false);
+            var specialtyId = $searchTab.find('.search-specialty').val();
 
             specialty.getSurgeonBySpecialty(specialtyId, function (data) {
-                var searchSurgeon = $('#search-surgeon');
-                searchSurgeon.empty();
-                searchSurgeon.append($('<option value=""></option>'));
+                $searchSurgeon.empty();
+                $searchSurgeon.append($('<option value=""></option>'));
                 $.each(data, function (i, item) {
-                    searchSurgeon.append($('<option>', {
+                    $searchSurgeon.append($('<option>', {
                         value: item.UserID,
                         text: item.LastName
                     }));
