@@ -802,6 +802,11 @@ define([
     };
 
     var showHistoricalUsageModal = function() {
+        if (surgery.CardID == null) {
+            alert('No card assigned to this surgery');
+            return;
+        }
+
         $('#historical-usage-modal').modal('show');
 
         cards.getUsageHistory(surgery.CardID, function(data) {
