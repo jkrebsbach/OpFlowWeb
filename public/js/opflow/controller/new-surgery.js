@@ -187,7 +187,7 @@ define(['jquery',
             var surgeryDate = $('#dateofsurgery').val() + ' ' + $('#surgery-hour').val() + ':' + $('#surgery-minute').val() + ':00.000Z';
 
             surgery.newSurgery(
-                '',                        //caseNbr (string)
+                $('#caseNbr').val(),                        //caseNbr (string)
                 $('#patientID').val(),                      //ptAcctNbr (string)
                 $('#dateOfBirth').val() + ' 00:00:00.000Z', //ptDOB (dateTime) "03/12/2018 22:14:34.303Z"
                 $('#gender').val(),                         //ptGender (string)
