@@ -142,7 +142,7 @@ define([
             steps = data;
 
             $.each(data, function () {
-                var html = '<option value="' + this.StepID + '">' + this.StepDescription + '</option>';
+                var html = '<option value="' + this.StepID + '">' + this.StepName + '</option>';
                 $('.flow-step-id').append(html);
             });
         });
@@ -157,7 +157,7 @@ define([
             var stepRow = $($.parseHTML(html));
 
             $.each(steps, function () {
-                html = '<option value="' + this.StepID + '">' + this.StepDescription + '</option>';
+                html = '<option value="' + this.StepID + '">' + this.StepName + '</option>';
                 stepRow.find('.flow-step-id').append(html);
             });
 
