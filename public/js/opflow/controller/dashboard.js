@@ -259,15 +259,17 @@ define([
 
         $.each($('#tray-tab-content div.tab-pane'),
             function (typeIndex, itemTypeElement) {
-                var currentType = $(itemTypeElement);
-                var itemType = currentType.data('type');
+                var $currentType = $(itemTypeElement);
+                var itemType = $currentType.data('type');
+                var trayId = $currentType.data('tray-id');
 
-                $.each(currentType.find('tr.item-usage-count'),
+                $.each($currentType.find('tr.item-usage-count'),
                     function (index, itemCountRowElement) {
                         var itemCountRow = $(itemCountRowElement);
 
                         itemCount = {
                             ItemID: itemCountRow.data('item-id'),
+                            TrayID: trayId,
                             Pass1: itemCountRow.find('[data-count-index="1"]').is(':checked'),
                             Pass2: itemCountRow.find('[data-count-index="2"]').is(':checked'),
                             Pass3: itemCountRow.find('[data-count-index="3"]').is(':checked'),
