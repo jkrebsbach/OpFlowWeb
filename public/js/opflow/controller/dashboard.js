@@ -233,12 +233,12 @@ define([
         if (!tabOpen)
             return;
 
-        var activeTab = $('#select-counts-modal div.tab-pane.active');
+        var $activeTab = $('#select-counts-modal div.tab-pane.active');
 
-        if (activeTab.length > 0 && slidersObjects[activeTab.attr('id')] == null) {
-            activeTab.find('.slider').slider({});
+        if ($activeTab.length > 0 && slidersObjects[$activeTab.attr('id')] == null) {
+            $activeTab.find('.slider').slider({});
 
-            slidersObjects[activeTab.attr('id')] = true;
+            slidersObjects[$activeTab.attr('id')] = true;
         }
     };
 
@@ -307,8 +307,8 @@ define([
     };
 
     var calculateTotals = function() {
-        var activeTab = $('#select-counts-modal div.tab-pane.active');
-        var itemRows = activeTab.find('tr.item-usage-count');
+        var $activeTab = $('#select-counts-modal div.tab-pane.active');
+        var itemRows = $activeTab.find('tr.item-usage-count');
 
         var totalQuantity = 0;
         var usageCount = 0;
@@ -358,6 +358,15 @@ define([
         $('.usage-count-usage').text(usageCount);
         $('.usage-count-added').text(addedCount);
         $('.usage-count-total').text(totalCount);
+
+        if (usageCount > 0) {
+            // Make sure "tray opened" is active
+            var $trayOpenFlag = $activeTab.find('.tray-opened-flag');
+            if (!$trayOpenFlag.is(':checked')) {
+                $trayOpenFlag.prop('checked', true);
+                toggleTrayOpen($trayOpenFlag);
+            }
+        }
     };
 
     /**
@@ -365,9 +374,9 @@ define([
      */
     var toggleSelectAll = function (toggleSwitch) {
         var countIndex = toggleSwitch.data('count-index');
-        var activeTab = $('#select-counts-modal div.tab-pane.active');
+        var $activeTab = $('#select-counts-modal div.tab-pane.active');
 
-        activeTab.find('input[data-count-index="' + countIndex + '"]')
+        $activeTab.find('input[data-count-index="' + countIndex + '"]')
             .prop('checked', toggleSwitch.is(':checked'));
     };
 
