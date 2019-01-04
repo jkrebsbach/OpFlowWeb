@@ -1,4 +1,4 @@
-/**
+ /**
  * /cases.html page.
  */
 define(['jquery',
@@ -62,6 +62,10 @@ define(['jquery',
 
             $searchTab.on('change', '.search-specialty', function () {
                 executeSurgeonSearch();
+            });
+
+            $searchTab.on('change', '.search-room-group', function () {
+                executeRoomGroupSearch();
             });
 
             $searchTab.on('click', '#searchCaseButton', function () {
@@ -334,6 +338,23 @@ define(['jquery',
             });
         };
 
+        var executeRoomGroupSearch = function () {
+            var $searchTab = $('#search-tab');
+
+            var $searchRoom = $searchTab.find('.search-room');
+            var roomGroupId = $searchTab.find('.search-room-group').val();
+            $searchRoom.val('');
+
+            $.each($searchRoom.find('option'), function (i, item) {
+                var $option = $(item);
+                if ($option.val() == '' || roomGroupId == '' || $option.data('group-id') == roomGroupId) {
+                    $option.removeAttr('disabled').show();
+                } else {
+                    $option.attr('disabled', 'disabled').hide();
+                }
+            });
+        };
+
         var clearCaseSearch = function() {
             $('.search-specialty').val('');
             $('.search-room').val('');
@@ -349,6 +370,7 @@ define(['jquery',
 
         var executeCaseSearch = function () {
             var specialtyId = $('#search-tab').find('.search-specialty').val();
+            var roomGroupId = $('#search-tab').find('.search-room-group').val();
             var roomId = $('#search-tab').find('.search-room').val();
             var surgeonId = $('#search-tab').find('.search-surgeon').val();
             var bundleId = $('#search-tab').find('.search-bundle').val();
@@ -360,6 +382,7 @@ define(['jquery',
             var $resultsTable = $('#search-table');
 
             if (specialtyId == '' &&
+                roomGroupId == '' &&
                 roomId == '' &&
                 bundleId == '' &&
                 procedureId == '' &&
@@ -370,6 +393,7 @@ define(['jquery',
 
             surgery.searchCases(
                 surgeonId,
+                roomGroupId,
                 roomId,
                 bundleId,
                 procedureId,
