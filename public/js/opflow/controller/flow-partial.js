@@ -58,7 +58,7 @@ define([
     };
 
     var refreshPage = function (successCallback) {
-        if (flowId == null) {
+        if (flowId == null || flowId == 0) {
             if (successCallback != null)
                 successCallback();
             return;

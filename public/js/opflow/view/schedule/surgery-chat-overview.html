@@ -1,4 +1,4 @@
 <p>
     {{Surgery.RoomDescription}} - {{Surgery.SurgeonLastName}} - {{Patient}} - {{Surgery.BundleDescription}}<br />
-    Sch St: {{formatDate Surgery.ScheduleDateTime 'HH:mm'}} Act St: {{formatDate Surgery.ActualStartDateTime 'HH:mm'}} Duration: {{Surgery.TotalMinutes}} Flow Step: {{Surgery.CurrentStep}}
+    Sch St: {{formatDate Surgery.ScheduleDateTime 'HH:mm'}} Act St: {{formatDate Surgery.ActualStartDateTime 'HH:mm'}} Duration: {{Surgery.TotalMinutes}} Flow Step: <span style="font-weight: bold">{{Surgery.CurrentStep}}</span>
 </p>
