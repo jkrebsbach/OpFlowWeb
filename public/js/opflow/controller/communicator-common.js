@@ -41,6 +41,11 @@
                 activePage = false;
             });
 
+            $('#surgery-chat-panel, #communication-group-panel').on('click', function (e) {
+                // clear custom highlighting
+                $(this).find('.chat-scroller').css('background-color', '#FFF');
+            });
+
             $('#surgery-chat-panel, #communication-group-panel').on('focus', 'input[type="text"]', function (e) {
                 // clear custom highlighting
                 $(this).closest('.panelly').find('.chat-scroller').css('background-color', '#FFF');
