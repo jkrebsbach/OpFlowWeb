@@ -1,11 +1,12 @@
 <div class="import-history-data">
     <table class="table">
         <thead>
-        <tr>
-            <th>Type</th>
-            <th>Message</th>
-            <th>MRN</th>
-        </tr>
+            <tr>
+                <th>Type</th>
+                <th>Message</th>
+                <th>MRN</th>
+                <th>DOS</th>
+            </tr>
         </thead>
         {{#each this}}
         <tr class="import-history-row" data-id="{{ImportMessageID}}">
@@ -17,6 +18,9 @@
             </td>
             <td>
                 {{this.ErrorMRN}}
+            </td>
+            <td>
+                {{this.ErrorServiceDate}}
             </td>
         </tr>
         {{/each}}

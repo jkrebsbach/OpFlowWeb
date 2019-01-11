@@ -1,7 +1,7 @@
 <div class="btn-group" data-toggle="buttons" id="step-filter-radios">
     {{#each steps}}
     <label class="btn btn-primary" data-step-id="{{this.StepID}}">
-        <input name="steps-radio" type="radio" data-step-id="{{this.StepID}}" value="{{this.StepID}}">{{this.StepDescription}}
+        <input name="steps-radio" type="radio" data-step-id="{{this.StepID}}" value="{{this.StepID}}">{{this.StepName}}
     </label>
     {{/each}}
     <label class="btn btn-primary active" data-step-id="">
