@@ -1017,6 +1017,9 @@ define([
         var trayStatus = $checkbox.is(':checked');
         var trayId = $checkbox.closest('.tray-data').data('tray-id');
 
+        if (trayId == null)
+            return;
+
         dashboard.toggleTrayOpen(surgeryId, trayId, trayStatus, function(data) {
              //no action needed
         });
