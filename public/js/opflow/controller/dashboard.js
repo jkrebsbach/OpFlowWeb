@@ -90,6 +90,7 @@ define([
      * @return void
      */
     var init = function() {
+        var $contentAppHeading = $('#content-app-heading');
 
         communicatorPartial.setupSurgeryChangedMethod(surgeryChanged);
 
@@ -137,28 +138,33 @@ define([
         //});
 
         // Event handler for Debrief modal dialog button
-        $('#content-app-heading').on('click', '#surgery-staff-change-modal-link', function (e) {
+        $contentAppHeading.on('click', '#surgery-staff-change-modal-link', function (e) {
             showStaffChangeModal();
         });
 
         // Event handler for Counts modal dialog button
-        $('#content-app-heading').on('click', '#select-counts-modal-link', function (e) {
+        $contentAppHeading.on('click', '#select-counts-modal-link', function (e) {
             showSelectSurgeryCountsModal();
         });
 
         // Event handler for Counts modal dialog button
-        $('#content-app-heading').on('click', '#historical-usage-modal-link', function (e) {
+        $contentAppHeading.on('click', '#historical-usage-modal-link', function (e) {
             showHistoricalUsageModal();
         });
         
         // Event handler for Increase Count button
-        $('#content-app-heading').on('click', '.count-increase', function (e) {
+        $contentAppHeading.on('click', '.count-increase', function (e) {
             adjustCounts($(this).data('type'), +1);
         });
 
         // Event handler for Decrease Count button
-        $('#content-app-heading').on('click', '.count-decrease', function (e) {
+        $contentAppHeading.on('click', '.count-decrease', function (e) {
             adjustCounts($(this).data('type'), -1);
+        });
+
+        // Event handler for Decrease Count button
+        $contentAppHeading.on('click', '.user-remove-sign', function (e) {
+            removeUser($(this));
         });
 
         // Event handler for Next Step button
@@ -874,6 +880,18 @@ define([
         surgery.SpecimenCount = $('#specimen-count-input').val();
 
         dashboard.updateHeaderCounts(surgeryId, surgery.SharpCount, surgery.NeedleCount, surgery.LapCount, surgery.SpecimenCount, null);
+    };
+
+    var removeUser = function ($button) {
+        var deletion = confirm('Remove user from surgery?');
+
+        if (!deletion)
+            return;
+
+        var userId = $button.data('user-id');
+        surgery.removeUser(surgery.SurgeryID, userId, function (data) {
+            window.location.reload();
+        });
     };
 
     /*

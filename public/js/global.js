@@ -85,8 +85,10 @@ requirejs(['jquery',
             var result = '';
             var strDelim = '';
             for (var i = 0; i < this.length; i++) {
-                if (this[i].RoleDescription == roleDescription) {
-                    result += strDelim + this[i].FirstName + ' ' + this[i].LastName;
+                var user = this[i];
+                if (user.RoleDescription == roleDescription) {
+                    result += strDelim + user.FirstName + ' ' + user.LastName
+                        + '<em class="icon-close remove-sign user-remove-sign" data-user-id="' + user.UserID + '"></em>';
                     strDelim = '<br />';
                 }
             }
