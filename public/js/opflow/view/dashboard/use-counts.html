@@ -26,40 +26,6 @@
                 Req. Count
             </div>
         </th>
-        <th class="item-count">
-            <div>
-
-                <label class="switch switch-sm" title="Selects entire column/all instruments">
-                    <input type="checkbox" class=" item-count-pass select-all" data-count-index="1">
-                    <span></span>
-                </label>
-            </div>
-            <div>
-                1st
-            </div>
-        </th>
-        <th class="item-count">
-            <div>
-                <label class="switch switch-sm" title="Selects entire column/all instruments">
-                    <input type="checkbox" class="item-count-pass select-all" data-count-index="2">
-                    <span></span>
-                </label>
-            </div>
-            <div>
-                2nd
-            </div>
-        </th>
-        <th class="item-count">
-            <div>
-                <label class="switch switch-sm" title="Selects entire column/all instruments">
-                    <input type="checkbox" class="item-count-pass select-all" data-count-index="3">
-                    <span></span>
-                </label>
-            </div>
-            <div>
-                3rd/Final
-            </div>
-        </th>
         <th class="item-usage">
             <div>
                 Usage
@@ -83,40 +49,10 @@
         <td class="col col-3 col-lg-3">
             {{this.ItemDescription}}
         </td>
-        <td class="row card-list-item">
+        <td class="col col-1 card-list-item">
             <div>
                 {{this.Quantity}}
             </div>
-        </td>
-        <td class="col col-1 item-count">
-            <label class="switch switch-sm">
-                <input  
-                       {{#if this.Pass1}}
-                       checked="checked"
-                       {{/if}}
-                        class="item-count-pass"type="checkbox" data-count-index="1">
-                <span></span>
-            </label>
-        </td>
-        <td class="col col-1 item-count">
-            <label class="switch switch-sm">
-                <input  
-                       {{#if this.Pass2}}
-                       checked="checked"
-                       {{/if}}
-                        class="item-count-pass" type="checkbox" data-count-index="2">
-                <span></span>
-            </label>
-        </td>
-        <td class="col col-1 item-count">
-            <label class="switch switch-sm">
-                <input
-                       {{#if this.Pass3}}
-                       checked="checked"
-                       {{/if}}
-                       class="item-count-pass" type="checkbox" data-count-index="3">
-                <span></span>
-            </label>
         </td>
         <td class="col col-1 item-usage">
             <input class="slider"
@@ -141,9 +77,6 @@
         <tr>
             <td>TOTALS</td>
             <td class="item-count-grand-total"></td>
-            <td class="item-count-pass" data-count-index="1"></td>
-            <td class="item-count-pass" data-count-index="2"></td>
-            <td class="item-count-pass" data-count-index="3"></td>
             <td class="usage-count-usage"></td>
             <td class="usage-count-added"></td>
             <td class="usage-count-total"></td>

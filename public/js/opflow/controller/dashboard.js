@@ -270,9 +270,6 @@ define([
                         itemCount = {
                             ItemID: itemCountRow.data('item-id'),
                             TrayID: trayId,
-                            Pass1: itemCountRow.find('[data-count-index="1"]').is(':checked'),
-                            Pass2: itemCountRow.find('[data-count-index="2"]').is(':checked'),
-                            Pass3: itemCountRow.find('[data-count-index="3"]').is(':checked'),
                             Usage: itemCountRow.find('input.slider').val()
                         };
 
@@ -315,10 +312,6 @@ define([
         var addedCount = 0;
         var totalCount = 0;
 
-        var count1 = 0;
-        var count2 = 0;
-        var count3 = 0;
-
         $.each(itemRows,
             function(index, itemRowElement) {
                 var itemRow = $(itemRowElement);
@@ -326,10 +319,6 @@ define([
                 var itemUsage = itemRow.find('input.slider').val();
                 var itemQuantity = itemRow.find('input.slider').data('slider-max');
                 var itemAdded = itemRow.find('.custom-item-added').val();
-
-                var pass1 = itemRow.find('input[data-count-index="1"]').is(':checked');
-                var pass2 = itemRow.find('input[data-count-index="2"]').is(':checked');
-                var pass3 = itemRow.find('input[data-count-index="3"]').is(':checked');
 
                 itemUsage = parseInt(itemUsage);
                 itemQuantity = parseInt(itemQuantity);
@@ -342,18 +331,10 @@ define([
                 addedCount += itemAdded;
                 totalCount += itemTotal;
 
-                count1 += (pass1 ? itemQuantity : 0);
-                count2 += (pass2 ? itemQuantity : 0);
-                count3 += (pass3 ? itemQuantity : 0);
-
                 itemRow.find('.item-count-total').text(itemTotal == 0 ? '' : itemTotal);
             });
 
         $('.item-count-grand-total').text(totalQuantity);
-
-        $('.item-count-pass[data-count-index="1"]').text(count1);
-        $('.item-count-pass[data-count-index="2"]').text(count2);
-        $('.item-count-pass[data-count-index="3"]').text(count3);
 
         $('.usage-count-usage').text(usageCount);
         $('.usage-count-added').text(addedCount);
