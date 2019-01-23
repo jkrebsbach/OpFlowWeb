@@ -1,1 +1,30 @@
-<p>Total cases with number of instruments per tray and average instruments used per case</p>
+<div style="width: 25px;" class="progress-bar-success header-counter">&nbsp;</div>
+<p class="header-counter">Total cases performed with this tray</p>
+<div style="width: 25px;" class="progress-bar-warning header-counter">&nbsp;</div>
+<p class="header-counter">Number of instruments in tray</p>
+<div style="width: 25px;" class="progress-bar-info header-counter">&nbsp;</div>
+<p class="header-counter">Average instruments used per case</p>
+
+{{#each this}}
+
+<div class="p">
+    <p>
+        <small class="text-muted">{{TrayName}}</small>
+    </p>
+    <div class="progress m0">
+        <div class="progress-bar progress-bar-success" role="progressbar" style="width: {{CaseWeight}}%" aria-valuenow="{{CaseWeight}}" aria-valuemin="0" aria-valuemax="100">
+            <span>{{CaseCount}}</span>
+        </div>
+    </div>
+    <div class="progress m0">
+        <div class="progress-bar progress-bar-warning" role="progressbar" style="width: {{InstrumentWeight}}%" aria-valuenow="{{InstrumentWeight}}" aria-valuemin="0" aria-valuemax="100">
+            <span>{{InstrumentCount}}</span>
+        </div>
+    </div>
+    <div class="progress m0">
+        <div class="progress-bar progress-bar-info" role="progressbar" style="width: {{AvgWeight}}%" aria-valuenow="{{AvgWeight}}" aria-valuemin="0" aria-valuemax="100">
+            <span>{{AvgUsage}}</span>
+        </div>
+    </div>
+</div>
+{{/each}}
