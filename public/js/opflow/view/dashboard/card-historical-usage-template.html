@@ -1,4 +1,8 @@
 <div>
+    <p>{{Summary.ProcedureName}} - {{Summary.ProviderName}} - Count: {{Summary.ProcedureCount}}</p>
+    <p>{{Summary.ProcedureName}} - {{Summary.CardName}} - Count: {{Summary.CardCount}}</p>
+
+    <h3>Trays</h3>
     <div class="row">
         <div class="col-lg-2">
             Tray
@@ -7,13 +11,39 @@
             Instrument
         </div>
         <div class="col-lg-2">
-            Quantity
+            Avg Quantity
         </div>
     </div>
-    {{#each this}}
+    {{#each this.TrayItems}}
     <div class="row">
         <div class="col-lg-2">
             {{TrayName}}
+        </div>
+        <div class="col-lg-2">
+            {{InstrumentDescription}}
+        </div>
+        <div class="col-lg-2">
+            {{QtyOpen}}
+        </div>
+    </div>
+    {{/each}}
+
+    <h3>Supplies</h3>
+    <div class="row">
+        <div class="col-lg-2">
+            Type
+        </div>
+        <div class="col-lg-2">
+            Name
+        </div>
+        <div class="col-lg-2">
+            Avg Quantity
+        </div>
+    </div>
+    {{#each this.Supplies}}
+    <div class="row">
+        <div class="col-lg-2">
+            {{ItemType}}
         </div>
         <div class="col-lg-2">
             {{InstrumentDescription}}

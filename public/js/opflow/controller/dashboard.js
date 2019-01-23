@@ -794,21 +794,12 @@ define([
     };
 
     var showHistoricalUsageModal = function() {
-        if (surgery.CardID == null) {
-            alert('No card assigned to this surgery');
-            return;
-        }
-
         $('#historical-usage-modal').modal('show');
 
-        cards.getUsageHistory(surgery.CardID, function(data) {
+        cards.getUsageHistory(surgery.SurgeryID, function(data) {
             var compiledTemplate = hbr.compile(cardHistoricalUsageTemplate);
 
-            if (data.length == 0) {
-                $('#historical-usage-data').html('No history found for this card');
-            } else {
-                $('#historical-usage-data').html(compiledTemplate(data));
-            }
+            $('#historical-usage-data').html(compiledTemplate(data));
         });
     };
 

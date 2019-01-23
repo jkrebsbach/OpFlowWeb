@@ -116,12 +116,12 @@ define([
 
         /**
          * Passes historical usage of cards to success callback
-         * @param cardId
+         * @param surgeryId
          * @param successCallback
          */
-        getUsageHistory: function (cardId, successCallback) {
+        getUsageHistory: function (surgeryId, successCallback) {
             opflowXhr.get(
-                '/api/card/usageHistory?cardId=' + cardId,
+                '/api/card/usageHistory?surgeryId=' + surgeryId,
                 {},
                 successCallback
             );
