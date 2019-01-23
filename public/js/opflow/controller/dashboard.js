@@ -131,10 +131,10 @@ define([
             calculateTotals();
         });
 
-        // Event handler for Select Flow Step button
-        $('#content-flow-steps').on('click', 'button.flow-step', function (e) {
-            loadStepDetails($(this).data('step-id'));
-        });
+        //// Event handler for Select Flow Step button
+        //$('#content-flow-steps').on('click', 'button.flow-step', function (e) {
+        //    loadStepDetails($(this).data('step-id'));
+        //});
 
         // Event handler for Debrief modal dialog button
         $('#content-app-heading').on('click', '#surgery-staff-change-modal-link', function (e) {

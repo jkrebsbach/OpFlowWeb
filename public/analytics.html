@@ -121,23 +121,6 @@
 
 <div class="content-app-heading" id="content-app-heading">
 
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  OPFLOW                                -->
-    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
-<!--
-This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
-/public/cards.html
-/public/js/opflow/controller/cards.js
-/public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
-                                                            appropriate directory in /public/js/opflow/views following
-                                                            the example for the header for the cards page.
-
--->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-    <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-
 
 </div>
 
@@ -164,97 +147,39 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
         <div class="all_analytics">
 
-
-            <!-- Embedded Objects-->
-            <!--<div id ="surgery_analytics_1" class = "surgery_analytics_1">
-                <iframe width="1520" height="750" src="https://app.powerbi.com/view?r=eyJrIjoiNGZjZDgyMDMtNmQ0NC00MmYyLWFlMGItZTc1YjU3Y
-                2QzNjU2IiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
-            </div>
-
-            <div id ="surgery_analytics_2" class = "surgery_analytics_2">
-                <iframe width="1520" height="750" src="https://app.powerbi.com/view?r=eyJrIjoiNTc4ZjMyNzctYjY4NS00MmNmLTk1N2MtMzc3MTYzZTZjNGM0I
-                iwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
-            </div>
-
-            <div id ="surgery_analytics_3" class = "surgery_analytics_3">
-                <iframe width="1520" height="750" src="https://app.powerbi.com/view?r=eyJrIjoiZDlhMDQ0NDctZGY4Ni00M2IzLWJhOGUtNWEzNjc0Y
-                jgyZWYxIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
-            </div>
-
-            <div id ="surgery_analytics_4" class = "surgery_analytics_4">
-                <iframe width="1520" height="750" src="https://app.powerbi.com/view?r=eyJrIjoiZDM5NjA3ODQtNjk4MS00MGEzLTljYmMtYmZhMzgxY
-                mU4MWFiIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
-            </div>
-
-            <div id ="surgery_analytics_5" class = "surgery_analytics_5">
-                <iframe width="1520" height="750" src="https://app.powerbi.com/view?r=eyJrIjoiZTFmNjM3ZmUtNjY1OC00ZGQ5LWIxNDItOTUwYjliMWZiM
-                TA4IiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
-            </div>-->
-
-            <div id ="admin_analytics_3" class = "admin_analytics_3">
-                <iframe width="1520" height="600" src="https://app.powerbi.com/view?r=eyJrIjoiMzAwMTA3MWItMDhiYS00YTU2LWE3NGYtOWJiMWM0M
-            mEwNGJlIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
-            </div>
-
-            <div id ="admin_analytics_1" class = "admin_analytics_1">
+            <div class="admin_analytics" data-section="1">
                 <iframe width="1520" height="600" src="https://app.powerbi.com/view?r=eyJrIjoiNTRjZ
                 GI3ZmMtZmM5Mi00MWEwLTgxZTYtZDhiOWJmNzhlNGU2IiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY
                 0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true"></iframe>
             </div>
 
 
-            <div id ="admin_analytics_2" class = "admin_analytics_2">
+            <div class="admin_analytics" data-section="2">
                 <iframe width="1520" height="600" src="https://app.powerbi.com/view?r=eyJrIjoiZjdhN
                 2YyODAtNDBjMy00Y2ZmLThlMWYtMGEyMzRhYzRkNzFlIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY
                 0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true"></iframe>
             </div>
 
-            <div id ="admin_analytics_4" class = "admin_analytics_4">
+            <div class="admin_analytics" data-section="3">
+                <iframe width="1520" height="600" src="https://app.powerbi.com/view?r=eyJrIjoiMzAwMTA3MWItMDhiYS00YTU2LWE3NGYtOWJiMWM0M
+            mEwNGJlIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true"></iframe>
+            </div>
+
+            <div class="admin_analytics" data-section="4">
                 <iframe width="1520" height="600" src="https://app.powerbi.com/view?r=eyJrIjoiMjJmODg4Y2QtN2IyNC00ZTI2LThkYWUtYzI3Z
-                WJkNTA4NmEzIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen=
-                        "true"></iframe>
+                WJkNTA4NmEzIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true"></iframe>
             </div>
 
-            <div id ="admin_analytics_5" class = "admin_analytics_5">
+            <div class="admin_analytics" data-section="5">
                 <iframe width="1520" height="600" src="https://app.powerbi.com/view?r=eyJrIjoiZTgxMWE4MzctZTQ5Yy00OTJiLWJkNWYtYjRmY
-                TliZDQ4ZTAwIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen=
-                        "true"></iframe>
+                TliZDQ4ZTAwIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true"></iframe>
             </div>
 
-            <!--<div id ="special_analytics_1" class = "special_analytics_1">
-                <iframe width="1520" height="750" src="https://app.powerbi.com/view?r=eyJrIjoiZTk0N2M1MDUtYWZlYy00N2UwLWI2MzktOTA3NGU4M
-                zZhMmMxIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
+            <div class="admin_analytics" data-section="6">
+                <div class="tray-rationalization"></div>
             </div>
 
-            <div id ="special_analytics_2" class = "special_analytics_2">
-                <iframe width="1520" height="750" src="https://app.powerbi.com/view?r=eyJrIjoiYjFjM2JiODItMjMxMS00OTE3LWI2ZmUtZWRlNTQ0O
-                TVmNTBjIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
-            </div>
-
-            <div id ="special_analytics_3" class = "special_analytics_3">
-                <iframe width="1520" height="750" src="https://app.powerbi.com/view?r=eyJrIjoiNGIzMTMzMzgtYzFmMy00ZTAxLWIwMTctYmYyYzJkZ
-                GMxODk2IiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
-            </div>
-
-            <div id ="special_analytics_4" class = "special_analytics_4">
-                <iframe width="1520" height="750" src="https://app.powerbi.com/view?r=eyJrIjoiZGY0ZTEwODAtMjkxMi00Y2RjLWJlZjItOTM0ZGU2Z
-                jRmNzgwIiwidCI6ImM3ZTlhYmI3LTFhYTAtNDdkNC05ZmY0LTQ5YzY0OWI3NjhmZCIsImMiOjN9" frameborder="0" allowFullScreen="true">
-                </iframe>
-            </div>-->
-
-
-
-
-    </div>
+        </div>
 </div>
 
 

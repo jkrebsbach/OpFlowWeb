@@ -20,11 +20,10 @@ define([
          * @param tableId (optional) - pass null to return all analytics
          * @param successCallback
          */
-        getAnalytics: function (tableId, successCallback) {
+        getTrayRationalization: function (successCallback) {
             opflowXhr.get(
-                '/api/analytics',
+                '/api/analytics/trayRationalization',
                 {
-                    tableId: tableId
                 },
                 successCallback
             );
