@@ -42,22 +42,6 @@ define([
 
             var selectedTable = $(this).val();
             $(".admin_analytics[data-section=" + selectedTable + "]").show();
-
-            if (selectedTable == 6) {
-                analytics.getTrayRationalization(function (data) {
-                    var maxCase = _.maxBy(data, 'CaseCount').CaseCount;
-                    var maxInstrument = _.maxBy(data, 'InstrumentCount').InstrumentCount;
-                    var maxAvg = _.maxBy(data, 'AvgUsage').AvgUsage;
-
-                    $.each(data, function(index, tray) {
-                        tray.CaseWeight = tray.CaseCount / maxCase * 100;
-                        tray.InstrumentWeight = tray.InstrumentCount / maxInstrument * 100;
-                        tray.AvgWeight = tray.AvgUsage / maxAvg * 100;
-                    });
-
-                    $('.tray-rationalization').html(compiledTrayRationalization(data));
-                });
-            }
         });
 
     };
