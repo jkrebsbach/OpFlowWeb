@@ -20,45 +20,12 @@ define([
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
     
     var init = function() {
-        clearObjects();
-
         var $contentAppHeading = $('#content-app-heading');
 
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
         $contentAppHeading.html(compiledHeaderTemplate);
-
-        $contentAppHeading.on('change', '#analytic_selector', function(e) {
-            var selectedTable = $(this).val();
-            clearObjects();
-
-            if (selectedTable == 1) {
-                $("#admin_page_selector").show();
-            }
-        });
-
-        $contentAppHeading.on('change', '#admin_selector', function (e) {
-            clearObjects();
-            $("#admin_page_selector").show();
-
-            var selectedTable = $(this).val();
-            $(".admin_analytics[data-section=" + selectedTable + "]").show();
-        });
-
     };
-
-    /**
-     * Hide all selectors.
-     * @constructor
-     * @return void
-     */
-    function clearObjects()
-    {
-        $('#surgery_page_selector').hide();
-        $('#special_page_selector').hide();
-        $('#admin_page_selector').hide();
-        $('.admin_analytics').hide();
-    }
-
+    
     init();
 
     // Public API
