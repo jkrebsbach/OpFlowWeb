@@ -2,9 +2,10 @@
 	<div class="col col-12 col-lg-12">
 	    <div id="flowStepButtons">
 	        {{#each this.FlowSteps}}
-	        <button class="btn {{this.ButtonCss}} flow-step" data-step-id="{{this.StepID}}" type="button" title="Click green start or next button to advance to the next step">
+	        <div class="btn {{this.ButtonCss}} flow-step" data-step-id="{{this.StepID}}" style="cursor: default;"
+	             type="button" title="Click green start or next button to advance to the next step">
 	            {{this.StepDescription}}<br>{{this.StepDuration}} (Avg # Mins: {{this.AverageDuration}})
-	        </button>
+	        </div>
 	        {{/each}}
             <div style="width: 200px; display: inline-block;"></div>
 	        <button id="next-flow-step-link" class="btn btn-success" style="width:100px;" type="button" title="Progress to next step">
