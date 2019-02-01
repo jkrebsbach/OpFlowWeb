@@ -623,8 +623,3 @@ thead.fixedHeader th {
 .communication-send-panel input {
     height: 100%;
 }
-
-.tray-data {
-    overflow: auto;
-    max-height: 300px;
-}
