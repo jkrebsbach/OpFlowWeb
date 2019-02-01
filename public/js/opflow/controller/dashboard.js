@@ -228,19 +228,19 @@ define([
     var slidersObjects = {};
 
     var initSliders = function() {
-        calculateTotals();
+        //calculateTotals();
 
-        // make sure we've opened the tab window
-        if (!tabOpen)
-            return;
+        //// make sure we've opened the tab window
+        //if (!tabOpen)
+        //    return;
 
-        var $activeTab = $('#select-counts-modal div.tab-pane.active');
+        //var $activeTab = $('#select-counts-modal div.tab-pane.active');
 
-        if ($activeTab.length > 0 && slidersObjects[$activeTab.attr('id')] == null) {
-            $activeTab.find('.slider').slider({});
+        //if ($activeTab.length > 0 && slidersObjects[$activeTab.attr('id')] == null) {
+        //    $activeTab.find('.slider').slider({});
 
-            slidersObjects[$activeTab.attr('id')] = true;
-        }
+        //    slidersObjects[$activeTab.attr('id')] = true;
+        //}
     };
 
     var surgeryChanged = function(propertyName, surgeryId) {
