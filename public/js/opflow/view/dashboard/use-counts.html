@@ -1,9 +1,22 @@
 {{#ifvalue TrayOpened value=-1}}
+<div style="display: none;">
+    Tray Opened
+    <label class="switch switch-sm" title="Has tray been opened">
+        <input type="checkbox" class="tray-opened-flag"
+               {{#ifvalue TrayOpened value=true}}
+               checked="{{TrayOpened}}"
+               {{/ifvalue}} />
+        <span></span>
+    </label>
+</div>
 {{else}}
 <div>
     Tray Opened
     <label class="switch switch-sm" title="Has tray been opened">
-        <input type="checkbox" class="tray-opened-flag" />
+        <input type="checkbox" class="tray-opened-flag"
+               {{#ifvalue TrayOpened value=true}}
+               checked="{{TrayOpened}}"
+               {{/ifvalue}} />
         <span></span>
     </label>
 </div>
