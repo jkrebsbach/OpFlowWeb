@@ -1031,8 +1031,8 @@ define([
                 function (data) {
                     surgeryItemCounts = data;
 
-                    setupTab($('#tray-tab-content #supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, TrayOpened: -1 });
-                    setupTab($('#tray-tab-content #instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, TrayOpened: -1 });
+                    setupTab($('#tray-tab-content #supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
+                    setupTab($('#tray-tab-content #instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 
                     $.each(data.Trays, function (trayIndex, tray) {
                         // create the tab
