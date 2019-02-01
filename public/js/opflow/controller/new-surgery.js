@@ -18,15 +18,12 @@ define(['jquery',
          */
         var init = function () {
 
-            var specialtyId;
-            var bundleId;
-
             // Disable surgeonName until Speciality has been chosen
             $('#surgeonName').attr('disabled', 'disabled');
             $('#Bundle').attr('disabled', 'disabled');
 
             // Disable Default Card/Flow/Room until bundle is called
-            $('#defaultCard').attr('disabled', 'disabled');
+            $('#Card').attr('disabled', 'disabled');
             $('#defaultFlow').attr('disabled', 'disabled');
             $('#defaultRoom').attr('disabled', 'disabled');
 
@@ -49,7 +46,7 @@ define(['jquery',
             });
 
             $('#surgeonName').change(function () {
-                bundleId = $('#Bundle').val();
+                var bundleId = $('#Bundle').val();
                 var userId = $('#surgeonName').val();
                 CardFlowRoomAPIcall(bundleId, userId);
             });
@@ -57,7 +54,7 @@ define(['jquery',
             //Enable surgeonName once Speciality has loaded and call the API
             $('#Bundle').change(function () {
 
-                bundleId = $('#Bundle').val();
+                var bundleId = $('#Bundle').val();
                 var userId = $('#surgeonName').val();
                 CardFlowRoomAPIcall(bundleId, userId);
 
@@ -95,23 +92,24 @@ define(['jquery',
             //Enable DropDowns
             $('#surgeonName').removeAttr('disabled');
             $('#Bundle').removeAttr('disabled');
+            $('#Card').removeAttr('disabled');
 
             var specialtyId = $('#Specialty').val();
 
-            specialty.loadBundle(specialtyId, function (data) {
-                    PopulateBundleDropDown(data);
-                }
-            );
 
-            specialty.getSurgeonBySpecialty(specialtyId, function (data) {
-                    PopulateSurgeonDropDown(data);
-                }
-            );
+            specialty.getSurgeonBySpecialty(specialtyId, function (surgeons) {
+                PopulateSurgeonDropDown(surgeons);
+
+                specialty.loadBundle(specialtyId, function (bundles) {
+                    PopulateBundleDropDown(bundles);
+                    }
+                );
+            });
         }
 
         function CardFlowRoomAPIcall(bundleId, userId) {
             if (bundleId == null) {
-                $('#defaultCard').val('');
+                $('#Card').val('');
                 $('#defaultFlow').val('');
                 $('#defaultRoom').val('');
 
@@ -120,9 +118,18 @@ define(['jquery',
 
             card.getBundleDefault(bundleId, userId,
                 function (data) {
-                    $('#defaultCard').val(data.CardDescription);
                     $('#defaultFlow').val(data.FlowDescription);
                     $('#defaultRoom').val(data.RoomDescription);
+
+                    $('#Card').empty();
+                    $.each(data.Cards, function (i, item) {
+                        $('#Card').append($('<option>', {
+                            value: item.CardID,
+                            text: item.CardDescription
+                        }));
+                    });
+
+                    $('#Card').val(data.CardID);
                 });
         }
 
@@ -153,6 +160,7 @@ define(['jquery',
 
         function PopulateBundleDropDown(data) {
             $('#Bundle').empty();
+            $('#Bundle').append($('<option value="-1">System Cards</option>'));
             $.each(data, function (i, item) {
                 $('#Bundle').append($('<option>', {
                     value: item.BundleID,
@@ -160,9 +168,9 @@ define(['jquery',
                 }));
             });
             //Grab the bundle value, and call DefaultCardFlowRoom
-            this.bundleId = $('#Bundle').val();
-            this.userId = $('#surgeonName').val();
-            CardFlowRoomAPIcall(this.bundleId, this.userId);
+            var bundleId = $('#Bundle').val();
+            var userId = $('#surgeonName').val();
+            CardFlowRoomAPIcall(bundleId, userId);
         }
 
         function PopulateRoomDropDown(data) {
@@ -199,6 +207,7 @@ define(['jquery',
                 $('#surgeonName').val(),                    //surgeonUserID (string)
                 $('#roomList').val(),                       //roomID (int)
                 $('#Bundle').val(),                         //BundleID (int)
+                $('#Card').val(),                         //BundleID (int)
                 $('#Laterality').val(),                         //BundleID (int)
                 surgeryDate, //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
                 function (data) {       //Success callback

@@ -45,8 +45,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          */
         getSurgeonBySpecialty: function (specialtyId, successCallback) {
             opflowXhr.get(
-                '/api/Surgeon',
+                '/api/user/searchUsers',
                 {
+                    nameSearchText: null,
+                    roleId: 1,
                     specialtyId: specialtyId
                 },
                 successCallback
