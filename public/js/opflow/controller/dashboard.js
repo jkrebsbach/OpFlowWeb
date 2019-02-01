@@ -1096,9 +1096,9 @@ define([
             );
 
             $currentTab.html(itemCountsTemplate(context));
-            if (context.HideTrayOpened) {
-                $currentTab.find('.tray-opened-panel').hide();
-            }
+            //if (context.HideTrayOpened) {
+                //$currentTab.find('.tray-opened-panel').hide();
+            //}
             if (context.TrayOpened) {
                 $currentTab.find('.tray-opened-flag').prop('checked', true);
             }
