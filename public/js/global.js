@@ -29,7 +29,7 @@ requirejs.config({
         bootstrap: '../vendor/bootstrap/dist/js/bootstrap',
         slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'
     },
-    urlArgs: 'v=1.29',
+    urlArgs: 'v=1.30',
     shim: {
         bootstrap: { deps: ['jquery'] },
         signalr_core: { deps: ['jquery'], exports: '$.connection' },

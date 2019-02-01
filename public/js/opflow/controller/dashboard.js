@@ -1067,7 +1067,7 @@ define([
         /*
          * Traverse tabs recursively, populate item table with data
          * */
-        var setupTab = function (currentTab, context) {
+        var setupTab = function ($currentTab, context) {
 
             context.UsageCount = 0;
             context.AddedCount = 0;
@@ -1095,7 +1095,10 @@ define([
                 }
             );
 
-            currentTab.html(itemCountsTemplate(context));
+            $currentTab.html(itemCountsTemplate(context));
+            if (context.TrayOpened) {
+                $currentTab.find('.tray-opened-flag').prop('checked', true);
+            }
         };
 
         // Initialize the page.
