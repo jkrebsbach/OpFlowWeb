@@ -15,33 +15,28 @@
 <button class="btn btn-success new-item-button" type="button" data-item-type="{{ItemType}}">ADD NEW ITEM</button>
 <table class="table table-hover">
     <thead>
-    <tr>
-        <th>
-            <div>
-                Item Name
-            </div>
-        </th>
-        <th>
-            <div>
-                Req. Count
-            </div>
-        </th>
-        <th class="item-usage">
-            <div>
-                Usage
-            </div>
-        </th>
-        <th class="item-usage">
-            <div>
-                Added
-            </div>
-        </th>
-        <th class="item-usage">
-            <div>
-                Total
-            </div>
-        </th>
-    </tr>
+        <tr>
+            <th>
+                    Item Name
+            </th>
+            <th>
+                    Req. Count
+            </th>
+            {{#ifvalue ItemType value='SUPPLY'}}
+            <th>
+                    Usage Type
+            </th>
+            {{/ifvalue}}
+            <th class="item-usage">
+                    Usage
+            </th>
+            <th class="item-usage">
+                    Added
+            </th>
+            <th class="item-usage">
+                    Total
+            </th>
+        </tr>
     </thead>
     <tbody>
     {{#each this.Items}}
@@ -49,11 +44,19 @@
         <td class="col col-3 col-lg-3">
             {{this.ItemDescription}}
         </td>
-        <td class="col col-1 card-list-item">
-            <div>
-                {{this.Quantity}}
-            </div>
+        <td class="col col-1">
+            {{this.Quantity}}
         </td>
+        {{#ifvalue ../ItemType value='SUPPLY'}}
+        <td class="col col-1">
+            <select class="form-control item-usage-type">
+                <option value="">Please select...</option>
+                <option value="1">Opened by Staff</option>
+                <option value="2">Requested by Surgeon</option>
+                <option value="3">Opened by Surgeon</option>
+            </select>
+        </td>
+        {{/ifvalue}}
         <td class="col col-1 item-usage">
             <input class="slider"
                    type="text" data-slider-id="usage{{this.ItemID}}" data-slider-min="0" data-slider-max="{{this.Quantity}}"
@@ -66,7 +69,7 @@
 
         </td>
         <td class="col col-1">
-            <input type="number" class="custom-item-added" value="{{this.Added}}" />
+            <input type="number" class="custom-item-added form-control" value="{{this.Added}}" />
         </td>
         <td class="col col-1 item-count-total">
         </td>
@@ -77,8 +80,8 @@
         <tr>
             <td>TOTALS</td>
             <td class="item-count-grand-total"></td>
-            <td class="usage-count-usage"></td>
-            <td class="usage-count-added"></td>
+            <td class="usage-count-usage">{{UsageCount}}</td>
+            <td class="usage-count-added">{{AddedCount}}</td>
             <td class="usage-count-total"></td>
         </tr>
     </tfoot>

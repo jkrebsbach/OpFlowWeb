@@ -11,18 +11,15 @@ define([
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/dashboard/flow-step-template.html',
     'text!opflow/view/dashboard/card-historical-usage-template.html',
-    'text!opflow/view/dashboard/card-items.html',
     'text!opflow/view/dashboard/use-counts.html',
     'opflow/controller/debrief',
     'opflow/controller/surgery-procedure',
     'opflow/controller/surgery-surgeon',
     'opflow/controller/team-assignment-partial',
-    'opflow/model/bundles',
     'opflow/model/cards',
     'opflow/model/dashboard',
     'opflow/model/debrief',
     'opflow/model/flows',
-    'opflow/model/image',
     'opflow/model/item',
     'opflow/model/room',
     'opflow/model/surgery',
@@ -46,18 +43,15 @@ define([
     headerTemplate,
     flowStepTemplate,
     cardHistoricalUsageTemplate,
-    cardItemCountTemplate,
     cardItemUseCountTemplate,
     debriefController,
     surgeryProcedureController,
     surgerySurgeonController,
     teamAssignmentController,
-    bundles,
     cards,
     dashboard,
     debrief,
     flows,
-    image,
     item,
     room,
     surgery,
@@ -84,6 +78,7 @@ define([
 
     var compiledHeaderTemplate = hbr.compile(headerTemplate);
     var compiledFlowStepTemplate = hbr.compile(flowStepTemplate);
+    var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
 
     /**
      * Initialize the page.
@@ -271,15 +266,16 @@ define([
 
                 $.each($currentType.find('tr.item-usage-count'),
                     function (index, itemCountRowElement) {
-                        var itemCountRow = $(itemCountRowElement);
+                        var $itemCountRow = $(itemCountRowElement);
 
                         itemCount = {
-                            ItemID: itemCountRow.data('item-id'),
+                            ItemID: $itemCountRow.data('item-id'),
                             TrayID: trayId,
-                            Usage: itemCountRow.find('input.slider').val()
+                            UsageType: $itemCountRow.find('input.item-usage-type').val(),
+                            Usage: $itemCountRow.find('input.slider').val()
                         };
 
-                        var customUsage = itemCountRow.find('input.custom-item-added').val();
+                        var customUsage = $itemCountRow.find('input.custom-item-added').val();
                         if (customUsage != '') {
                             itemCount.Usage = customUsage;
                         }
@@ -1073,8 +1069,8 @@ define([
      * */
     var setupTab = function (currentTab, context) {
 
-        var usageTotal = 0;
-        var addedTotal = 0;
+        context.UsageCount = 0;
+        context.AddedCount = 0;
         $.each(context.Items,
             function(index, item) {
                 var sliderLabels = '[';
@@ -1089,21 +1085,17 @@ define([
 
                 item.SliderLabels = sliderLabels;
 
-                usageTotal += item.Usage;
+                context.UsageCount += item.Usage;
                 var added = item.Usage - item.Quantity;
                 if (added > 0) {
-                    addedTotal += added;
+                    context.AddedCount += added;
                     item.Usage = item.Quantity;
                     item.Added = added;
                 }
             }
         );
 
-        var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
         currentTab.html(itemCountsTemplate(context));
-
-        currentTab.find('.usage-count-custom').text(usageTotal);
-        currentTab.find('.usage-count-added').text(addedTotal);
     };
 
     // Initialize the page.
