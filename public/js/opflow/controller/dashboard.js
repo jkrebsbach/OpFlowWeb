@@ -271,7 +271,7 @@ define([
                         itemCount = {
                             ItemID: $itemCountRow.data('item-id'),
                             TrayID: trayId,
-                            UsageType: $itemCountRow.find('input.item-usage-type').val(),
+                            UsageType: $itemCountRow.find('.item-usage-type').val(),
                             Usage: $itemCountRow.find('input.slider').val()
                         };
 

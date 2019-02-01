@@ -51,9 +51,9 @@
         <td class="col col-1">
             <select class="form-control item-usage-type">
                 <option value="">Please select...</option>
-                <option value="1">Opened by Staff</option>
-                <option value="2">Requested by Surgeon</option>
-                <option value="3">Opened by Surgeon</option>
+                <option value="1" {{#ifvalue UsageType value=1}}selected="selected"{{/ifvalue}}>Opened by Staff</option>
+                <option value="2" {{#ifvalue UsageType value=2}}selected="selected"{{/ifvalue}}>Requested by Surgeon</option>
+                <option value="3" {{#ifvalue UsageType value=3}}selected="selected"{{/ifvalue}}>Opened by Surgeon</option>
             </select>
         </td>
         {{/ifvalue}}
