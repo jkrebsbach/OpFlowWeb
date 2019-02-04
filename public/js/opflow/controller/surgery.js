@@ -14,6 +14,7 @@ define([
     'text!opflow/view/flow-list/app-content-header.html',
     'text!opflow/view/flow-list/list.html',
     'opflow/controller/card-list',
+    'opflow/controller/card-item-edit',
     'opflow/controller/debrief',
     'opflow/controller/surgery-procedure',
     'opflow/controller/surgery-surgeon',
@@ -47,6 +48,7 @@ define([
     flowHeaderTemplate,
     flowListTemplate,
     cardListController,
+    cardItemEditController,
     debriefController,
     surgeryProcedureController,
     surgerySurgeonController,
@@ -93,6 +95,11 @@ define([
         // Event handler for Select Card modal
         $('#surgery-tab-panels-container').on('click', '#select-card-modal-link', function(e) {
             showSelectCardModal();
+        });
+
+        // Event handler for Select Card modal
+        $('#surgery-tab-panels-container').on('click', '#edit-card-item-modal-link', function (e) {
+            showEditCardModal();
         });
 
         // Event handler for Select Room modal
@@ -182,6 +189,15 @@ define([
         $('#select-card-modal').modal('show');
 
         cardListController.showSurgerySelectCard(surgery.UserID, surgery.BundleID);
+    };
+
+    /**
+     * Displays the Edit Card Item modal
+     */
+    var showEditCardModal = function () {
+        $('#edit-card-modal').modal('show');
+
+        cardItemEditController.showSurgeryEditCard(surgery.UserID, surgery.CardID);
     };
 
     /**

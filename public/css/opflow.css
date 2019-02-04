@@ -623,3 +623,7 @@ thead.fixedHeader th {
 .communication-send-panel input {
     height: 100%;
 }
+
+.edit-item-field {
+    display: none;
+}

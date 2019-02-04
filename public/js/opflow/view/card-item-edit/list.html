@@ -1,0 +1,68 @@
+<!-- Card tab template -->
+<div class="container">
+    <div class="row">
+        {{#each this}}
+        <div class="col col-6 col-sm-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">{{GroupName}}</div>
+                <div class="panel-body simple-panel">
+                    <table class="app-data-table">
+                        <thead>
+                            <tr>
+                                <th class="description">Description</th>
+                                <th class="quantity text-right">Open</th>
+                                <th class="hold text-right">Hold</th>
+                                <th class="cost text-right">Cost</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each Items}}
+                            <tr class="item-edit-row">
+                                <td class="col-2">{{this.ItemDescription}}</td>
+                                <td class="col-1 text-right">
+                                    <div class="read-item-field">
+                                        {{this.QtyOpen}}
+                                    </div>
+                                    <div class="edit-item-field">
+                                        <input type="text" value="{{this.QtyOpen}}" />
+                                    </div>
+                                </td>
+                                <td class="col-1 text-right">
+                                    <div class="read-item-field">
+                                        {{this.QtyHold}}
+                                    </div>
+                                    <div class="edit-item-field">
+                                        <input type="text" value="{{this.QtyHold}}" />
+                                    </div>
+                                </td>
+                                <td class="col-1 text-right" style="width: 100px;">
+                                    <div style="display: inline-block; margin-left: -25px;">$</div>
+                                    <div style="display: inline-block">
+                                        <div class="read-item-field">
+                                            {{formatNumber this.UnitCost 2}}
+                                        </div>
+                                        <div class="edit-item-field">
+                                            <input type="text" style="width: 50px;" value="{{this.UnitCost}}" />
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="col-1 text-right">
+                                    <a href="#" class="edit-item-btn">
+                                        <em class="fa fa-edit"></em>
+                                    </a>
+                                    <a href="#" class="delete-item-btn">
+                                        <em class="fa fa-trash-o"></em>
+                                    </a>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+
+</div>
