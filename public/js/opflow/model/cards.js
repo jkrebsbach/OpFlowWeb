@@ -307,6 +307,29 @@ define([
         },
 
         /**
+         * Propose change to card item counts.
+         * @param surgeryId
+         * @param cardId
+         * @param target
+         * @param editData
+         * @param successCallback
+         */
+        updateQuantityRequest: function (surgeryId, cardId, target, editData, successCallback) {
+            opflowXhr.put(
+                '/api/card/updateQuantityRequest?' + $.param(
+                {
+                    cardId: cardId,
+                    surgeryId: surgeryId
+                }),
+                {
+                    Target: target,
+                    EditData: editData
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Updates the open and hold quantities for the specified card item on the specified card.
          * @param cardId
          * @param itemId

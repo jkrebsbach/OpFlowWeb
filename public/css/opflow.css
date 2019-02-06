@@ -624,6 +624,10 @@ thead.fixedHeader th {
     height: 100%;
 }
 
+.narrow-input {
+    width: 50px;
+}
+
 .edit-item-field {
     display: none;
 }

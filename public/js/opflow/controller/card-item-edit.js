@@ -6,26 +6,77 @@ define([
     'handlebars',
 	'lodash',
     'opflow/model/cards',
+    'text!opflow/view/card-item-edit/card-edit-modal.html',
     'text!opflow/view/card-item-edit/list.html'
-], function ($, hbr, lodash, cards, listTemplate) {
+], function ($, hbr, lodash, cards, cardEditModal, listTemplate) {
 
     /**
      * Initialize the page.
      * @return void
      */
 	var compiledListTemplate = hbr.compile(listTemplate);
+    var deleteItems = new Array();
+    var editData = new Array();
+
+    var _surgeryId;
+    var _cardId;
 
     var init = function() {
 
+        $('body').append(cardEditModal);
+
     	// Load and compile the content-app-header template for this page.
-    	$('#card-edit-target').on('click', '.edit-item-btn', function (e) {
+        $('#card-edit-target').on('click', '.edit-item-btn', function (e) {
+            e.preventDefault();
+
     		var $itemRow = $(e.target).closest('.item-edit-row');
     		$itemRow.find('.read-item-field').hide();
 	        $itemRow.find('.edit-item-field').show();
 	    });
 
         $('#card-edit-target').on('click', '.delete-item-btn', function (e) {
-            $(e.target).closest('.item-edit-row').remove();
+            e.preventDefault();
+
+            var $itemRow = $(e.target).closest('.item-edit-row');
+            deleteItems.append($itemRow.data('item-id'));
+            $itemRow.remove();
+        });
+
+        $('#edit-card-modal').on('click', '.edit-card-item-btn', function (e) {
+            editData = new Array();
+
+            $.each($('.item-edit-row'), function (i, editRow) {
+                var $itemEdit = $(editRow);
+                var newOpen = $itemEdit.find('.open-edit').val();
+                var newHold = $itemEdit.find('.hold-edit').val();
+
+                if ($itemEdit.data('open') != newOpen ||
+                    $itemEdit.data('hold') != newHold) {
+
+                    editData.push({
+                        ItemID: $itemEdit.data('item-id'),
+                        OpenQty: newOpen,
+                        HoldQty: newHold
+                    });
+                }
+            });
+
+            if (editData.length == 0) {
+                alert('No changes detected');
+                return;
+            }
+
+            $('#edit-card-target-modal').modal('show');
+        });
+
+        $('#edit-card-target-modal').on('click', '.save-target-btn', function (e) {
+            e.preventDefault();
+
+            var target = $(e.target).data('target');
+
+            cards.updateItemRequest(_surgeryId, _cardId, target, editData, function (data) {
+                alert('Saved');
+            });
         });
 
     };
@@ -36,7 +87,12 @@ define([
 
     // Public API
     return {
-        showSurgeryEditCard: function (surgeonId, cardId) {
+        showSurgeryEditCard: function (surgeryId, cardId) {
+            _surgeryId = surgeryId;
+            _cardId = cardId;
+
+            deleteItems = new Array();
+
         	cards.getCardItems(cardId, function (items) {
         		var groups = _.groupBy(items, 'ItemType');
         		var groupData = new Array();

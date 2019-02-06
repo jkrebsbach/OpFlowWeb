@@ -18,37 +18,25 @@
                         </thead>
                         <tbody>
                             {{#each Items}}
-                            <tr class="item-edit-row">
+                            <tr class="item-edit-row" data-item-id="{{this.ItemID}}" data-open="{{this.QtyOpen}}" data-hold="{{this.QtyHold}}" data-cost="{{this.UnitCost}}">
                                 <td class="col-2">{{this.ItemDescription}}</td>
                                 <td class="col-1 text-right">
                                     <div class="read-item-field">
                                         {{this.QtyOpen}}
                                     </div>
-                                    <div class="edit-item-field">
-                                        <input type="text" value="{{this.QtyOpen}}" />
-                                    </div>
+                                    <input type="text" class="narrow-input edit-item-field open-edit" value="{{this.QtyOpen}}" />
                                 </td>
                                 <td class="col-1 text-right">
                                     <div class="read-item-field">
                                         {{this.QtyHold}}
                                     </div>
-                                    <div class="edit-item-field">
-                                        <input type="text" value="{{this.QtyHold}}" />
-                                    </div>
+                                    <input type="text" class="narrow-input edit-item-field hold-edit" value="{{this.QtyHold}}" />
                                 </td>
                                 <td class="col-1 text-right" style="width: 100px;">
-                                    <div style="display: inline-block; margin-left: -25px;">$</div>
-                                    <div style="display: inline-block">
-                                        <div class="read-item-field">
-                                            {{formatNumber this.UnitCost 2}}
-                                        </div>
-                                        <div class="edit-item-field">
-                                            <input type="text" style="width: 50px;" value="{{this.UnitCost}}" />
-                                        </div>
-                                    </div>
+                                    ${{formatNumber this.UnitCost 2}}
                                 </td>
                                 <td class="col-1 text-right">
-                                    <a href="#" class="edit-item-btn">
+                                    <a href="#" class="edit-item-btn read-item-field">
                                         <em class="fa fa-edit"></em>
                                     </a>
                                     <a href="#" class="delete-item-btn">
