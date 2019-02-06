@@ -15,7 +15,7 @@ define([
      * @return void
      */
 	var compiledListTemplate = hbr.compile(listTemplate);
-    var deleteItems = new Array();
+    var deleteData = new Array();
     var editData = new Array();
 
     var _surgeryId;
@@ -37,8 +37,13 @@ define([
         $('#card-edit-target').on('click', '.delete-item-btn', function (e) {
             e.preventDefault();
 
+            var proceed = confirm('Remove this item?');
+
+            if (!proceed)
+                return;
+
             var $itemRow = $(e.target).closest('.item-edit-row');
-            deleteItems.append($itemRow.data('item-id'));
+            deleteData.push($itemRow.data('item-id'));
             $itemRow.remove();
         });
 
@@ -74,9 +79,10 @@ define([
 
             var target = $(e.target).data('target');
 
-            cards.updateItemRequest(_surgeryId, _cardId, target, editData, function (data) {
-                alert('Saved');
-            });
+            cards.updateQuantityRequest(_surgeryId, _cardId, target, 
+                editData, deleteData, function (data) {
+                    window.location.reload();
+                });
         });
 
     };

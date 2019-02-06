@@ -314,7 +314,7 @@ define([
          * @param editData
          * @param successCallback
          */
-        updateQuantityRequest: function (surgeryId, cardId, target, editData, successCallback) {
+        updateQuantityRequest: function (surgeryId, cardId, target, editData, deleteData, successCallback) {
             opflowXhr.put(
                 '/api/card/updateQuantityRequest?' + $.param(
                 {
@@ -323,7 +323,8 @@ define([
                 }),
                 {
                     Target: target,
-                    EditData: editData
+                    EditData: editData,
+                    DeleteData: deleteData
                 },
                 successCallback
             );
