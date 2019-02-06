@@ -197,7 +197,7 @@ define([
     var showEditCardModal = function () {
         $('#edit-card-modal').modal('show');
 
-        cardItemEditController.showSurgeryEditCard(surgery.UserID, surgery.CardID);
+        cardItemEditController.showSurgeryEditCard(surgery.SurgeryID, surgery.CardID);
     };
 
     /**

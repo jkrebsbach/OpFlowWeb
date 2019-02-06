@@ -631,3 +631,8 @@ thead.fixedHeader th {
 .edit-item-field {
     display: none;
 }
+
+.adjusted-value {
+    color: red;
+    text-decoration: line-through;
+}

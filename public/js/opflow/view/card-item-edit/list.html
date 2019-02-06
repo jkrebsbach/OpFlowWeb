@@ -10,6 +10,8 @@
                         <thead>
                             <tr>
                                 <th class="description">Description</th>
+                                <th></th>
+                                <th></th>
                                 <th class="quantity text-right">Open</th>
                                 <th class="hold text-right">Hold</th>
                                 <th class="cost text-right">Cost</th>
@@ -20,11 +22,29 @@
                             {{#each Items}}
                             <tr class="item-edit-row" data-item-id="{{this.ItemID}}" data-open="{{this.QtyOpen}}" data-hold="{{this.QtyHold}}" data-cost="{{this.UnitCost}}">
                                 <td class="col-2">{{this.ItemDescription}}</td>
+                                <td class="col-1 text-right remove-sign">
+                                    {{#ifvalue QtySource value='S'}}
+                                    Surgery Edit
+                                    {{/ifvalue}}
+                                    {{#ifvalue QtySource value='R'}}
+                                    Open Request
+                                    {{/ifvalue}}
+                                </td>
+                                <td class="col-1 text-right adjusted-value">
+                                    {{#if ValueChanged}}
+                                    &nbsp;{{this.QtyOpenOrig}}&nbsp;
+                                    {{/if}}
+                                </td>
                                 <td class="col-1 text-right">
                                     <div class="read-item-field">
                                         {{this.QtyOpen}}
                                     </div>
                                     <input type="text" class="narrow-input edit-item-field open-edit" value="{{this.QtyOpen}}" />
+                                </td>
+                                <td class="col-1 text-right adjusted-value">
+                                    {{#if ValueChanged}}
+                                    &nbsp;{{this.QtyHoldOrig}}&nbsp;
+                                    {{/if}}
                                 </td>
                                 <td class="col-1 text-right">
                                     <div class="read-item-field">

@@ -4,11 +4,12 @@
 define([
     'jquery',
     'handlebars',
-	'lodash',
+    'lodash',
+    'opflow/model/surgery',
     'opflow/model/cards',
     'text!opflow/view/card-item-edit/card-edit-modal.html',
     'text!opflow/view/card-item-edit/list.html'
-], function ($, hbr, lodash, cards, cardEditModal, listTemplate) {
+], function ($, hbr, lodash, surgery, cards, cardEditModal, listTemplate) {
 
     /**
      * Initialize the page.
@@ -97,9 +98,9 @@ define([
             _surgeryId = surgeryId;
             _cardId = cardId;
 
-            deleteItems = new Array();
+            deleteData = new Array();
 
-        	cards.getCardItems(cardId, function (items) {
+            surgery.getCardItems(surgeryId, function (items) {
         		var groups = _.groupBy(items, 'ItemType');
         		var groupData = new Array();
 	            groupData.push({
