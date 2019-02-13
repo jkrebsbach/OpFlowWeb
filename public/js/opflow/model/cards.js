@@ -143,6 +143,20 @@ define([
         },
 
         /**
+         * Pass a list of items for the card to the success callback
+         * @param id
+         * @param successCallback
+         */
+        getEditFeedback: function (successCallback) {
+            opflowXhr.get(
+                '/api/card/feedback',
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Delete item from card.
          * @param cardId
          * @param itemId
@@ -227,16 +241,6 @@ define([
                 '/api/card/importProcedures',
                 {
                     importSurgeon: importSurgeon
-                },
-                successCallback
-            );
-        },
-
-        getPulled: function(id, successCallback) {
-            opflowXhr.get(
-                '/api/card/pulled',
-                {
-                    surgeryId: id
                 },
                 successCallback
             );
