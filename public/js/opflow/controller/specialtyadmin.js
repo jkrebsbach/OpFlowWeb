@@ -38,9 +38,9 @@ define(['jquery',
             
         }
 
-        var getListOfSpecialties = function(){
+        var getListOfSpecialties = function() {
             specialty.get(
-                function (data) {
+                function(data) {
                     var compiledListTemplate = hbr.compile(listTemplate);
 
                     // Insert the compiled app-header-template into the DOM.
@@ -50,7 +50,7 @@ define(['jquery',
                     //refreshPage();
                 }
             );
-        }
+        };
 
         /**
          * Allow administrators to edit a specialty.

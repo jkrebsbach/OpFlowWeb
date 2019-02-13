@@ -17,6 +17,9 @@ define(['jquery',
          */
         var init = function() {
 
+            $('#search-list-target').on('click', '.accept-edit-item', acceptEditItem);
+            $('#search-list-target').on('click', '.reject-edit-item', rejectEditItem);
+
             getCardEditFeedback();
 
         };
@@ -29,6 +32,52 @@ define(['jquery',
                     $('#search-list-target').html(compiledListTemplate(data));
                 }
             );
+        };
+
+        /**
+         * Confirm a feedback.
+         * @param e
+         */
+        var acceptEditItem = function (e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $editRow = $this.closest('tr');
+
+            var proceed = confirm('Accept this request?');
+            if (!proceed)
+                return;
+
+            confirmEdit($editRow, true);
+        };
+
+        /**
+         * Reject a feedback.
+         * @param e
+         */
+        var rejectEditItem = function (e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $editRow = $this.closest('tr');
+            
+            var proceed = confirm('Reject this request?');
+            if (!proceed)
+                return;
+
+            confirmEdit($editRow, false);
+        };
+
+        /**
+         * Allow administrators to confirm a feedback request.
+         * @param e
+         */
+        var confirmEdit = function ($editRow, response) {
+
+            var feedbackId = $editRow.data('item-id');
+            $editRow.addClass('hidden');
+
+            card.confirmFeedback(feedbackId, response, function (data) {
+                // No action
+            });
         };
 
 

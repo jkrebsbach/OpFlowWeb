@@ -1,13 +1,11 @@
 define([
     'jquery',
     'opflow/model/opflowxhr',
-    'opflow/model/users',
-    'opflow/model/procedures'
+    'opflow/model/users'
 ], function(
     $,
     opflowXhr,
-    users,
-    procedures
+    users
     ) {
 
     // Private members
@@ -151,6 +149,21 @@ define([
             opflowXhr.get(
                 '/api/card/feedback',
                 {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Pass a list of items for the card to the success callback
+         * @param id
+         * @param successCallback
+         */
+        confirmFeedback: function (feedbackId, response, successCallback) {
+            opflowXhr.post(
+                '/api/card/feedback?feedbackId=' + feedbackId,
+                {
+                    Response: response
                 },
                 successCallback
             );
