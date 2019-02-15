@@ -814,9 +814,10 @@ define([
 
             $('#new-item-modal').modal('show');
             $('.add-new-item-button').attr('data-tray-id', trayId);
+            $('.add-new-item-button').attr('data-item-type', itemType);
 
             item.find(itemType,
-                null,
+                trayId,
                 null,
                 function (items) {
                     items = _.sortBy(items, 'ItemDescription');
@@ -827,8 +828,15 @@ define([
 
                     $.each(items,
                         function (index, currentItem) {
-                            newItemSelect.append($('<option></option>').val(currentItem.ItemID)
-                                .html(currentItem.ItemDescription));
+                            if (currentItem.TrayName == null) {
+                                newItemSelect.append($('<option></option>').val(currentItem.ItemID)
+                                    .html(currentItem.ItemDescription));
+                            } else {
+                                newItemSelect.append($('<option></option>')
+                                    .val(currentItem.ItemID + '|' + currentItem.TrayID)
+                                    .html(currentItem.ItemDescription + ' - ' + currentItem.TrayName));
+                            }
+
                         });
                 });
         };
@@ -840,6 +848,7 @@ define([
             var quantity = $('.new-item-quantity').val();
             var itemId = $('.new-item-select').val();
 
+            var itemType = button.data('item-type');
             var trayId = button.data('tray-id');
             if (trayId == '')
                 trayId = null;
@@ -847,6 +856,13 @@ define([
             if (quantity == '') {
                 alert('Please enter quantity');
                 return;
+            }
+
+            if (itemType == 'COLLECTION') {
+                // parse tray & item out from select val
+                var tokens = itemId.split('|');
+                itemId = tokens[0];
+                trayId = tokens[1];
             }
 
             surgery.addSurgeryItemUse(surgeryId,
