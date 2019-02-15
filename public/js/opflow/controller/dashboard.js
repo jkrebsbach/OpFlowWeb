@@ -1034,26 +1034,31 @@ define([
                     setupTab($('#tray-tab-content #supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
                     setupTab($('#tray-tab-content #instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 
-                    $.each(data.Trays, function (trayIndex, tray) {
+                    $.each(data.Collections, function (trayIndex, collection) {
                         // create the tab
-                        $('<li class="tray-data"><a href="#tab' +
-                            tray.TrayID +
-                            '" data-toggle="tab">' +
-                            tray.TrayItems[0].ItemType +
-                            '</a></li>').prependTo('#tray-tab-list');
+                        
+                        $(tabElement(collection.ItemID, collection.ItemDescription)).prependTo('#tray-tab-list');
 
                         // create the tab content
-                        $('<div class="tab-pane tray-data" id="tab' +
-                            tray.TrayID +
-                            '" data-type="tray" data-tray-id="' +
-                            tray.TrayID +
-                            '"></div>').prependTo('#tray-tab-content');
+                        $(tabContent(collection.ItemID)).prependTo('#tray-tab-content');
+
+                        setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + collection.ItemID + '"]'),
+                            { ItemType: 'COLLECTION', Items: collection.CollectionItems, TrayOpened: (collection.CollectionItems.length > 0) });
+                    });
+
+                    $.each(data.Trays, function (trayIndex, tray) {
+                        // create the tab
+                        
+                        $(tabElement(tray.TrayID, tray.TrayItems[0].ItemType)).prependTo('#tray-tab-list');
+
+                        // create the tab content
+                        $(tabContent(tray.TrayID)).prependTo('#tray-tab-content');
 
                         setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.TrayID + '"]'),
                             { ItemType: 'INSTRUMENT', Items: tray.TrayItems, TrayOpened: tray.TrayOpened });
 
                     });
-
+                    
                     // make the first tab active
                     $('#tray-tab-list a:first').tab('show');
 
@@ -1063,6 +1068,22 @@ define([
                     });
                 });
         };
+
+    var tabElement = function(id, title) {
+        return '<li class="tray-data"><a href="#tab' +
+            id +
+            '" data-toggle="tab">' +
+            title +
+            '</a></li>';
+    };
+
+    var tabContent = function(id) {
+        return  '<div class="tab-pane tray-data" id="tab' +
+            id +
+            '" data-type="tray" data-tray-id="' +
+            id +
+            '"></div>';
+    };
 
         /*
          * Traverse tabs recursively, populate item table with data
