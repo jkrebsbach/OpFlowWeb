@@ -121,7 +121,7 @@
         <!-- Main section-->
         <section>
             <!-- Page content-->
-			<div id="room-summary"></div>
+            <div id="room-summary"></div>
             <div class="content-wrapper gray-background">
                 <div id="content-app-heading"></div>
                 <div id="content-flow-steps"></div>
@@ -136,7 +136,7 @@
                         <!-- OPFLOW -->
                         <!-- Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE. -->
                         <!-- Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
-            <!-- (as we do for example on the cards.html page) is  -->
+                        <!-- (as we do for example on the cards.html page) is  -->
                         <!-- at your discretion. -->
                         <!-- ----------------------------------------------------------------------------------------------------------- -->
                         <!-- ----------------------------------------------------------------------------------------------------------- -->
@@ -292,7 +292,10 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col col-12 col-lg-12" id="flow-list-app-header-target">
-                        <div class="count-header">
+                        <div class="count-header clearfix">
+                            <div style="float:left">
+                                <button class="btn btn-primary new-tray-button" type="button">ADD TRAY</button>
+                            </div>
                             <div style="float:right">
                                 <button class="btn btn-success update-use-count-button" type="button">UPDATE</button>
                             </div>
@@ -380,6 +383,43 @@
         </div>
     </div>
 
+    <!-- New Tray - add tray set to use count modal -->
+    <div class="modal" id="new-tray-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Tray Set</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="count-header">
+                        <div style="float:right">
+                            <button class="btn btn-success add-new-tray-button" type="button">ADD</button>
+                        </div>
+                    </div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col col-5 col-lg-5">TRAY</div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-5 col-lg-5">
+                                <select class="form-control new-tray-select"></select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-12 col-lg-12"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- please wait modal -->
     <div class="modal" id="please-wait-modal" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
@@ -414,11 +454,11 @@
                                 <h5 class="modal-title">Help is available</h5>
                             </div>
                             <div class="col col-2 col-lg-2 p-lg">
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
                             </div>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-body">

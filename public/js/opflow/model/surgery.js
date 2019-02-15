@@ -429,6 +429,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        addSurgeryTrayCollection: function (surgeryId, trayCollectionId, successCallback)
+        {
+            opflowXhr.post(
+                '/api/surgery/addTrayCollection?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        trayCollectionId: trayCollectionId
+                    }),
+                {
+                },
+                successCallback
+            );
+        },
+
         /**
          * Add new user to a specific surgery
          * @param surgeryId

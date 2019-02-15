@@ -103,8 +103,17 @@ define([
                 showNewItemSurgeryUseModel($(this));
             });
 
+            // Event handler for New Item For Use button
+            $('#select-counts-modal').on('click', '.new-tray-button', function (e) {
+                showNewItemSurgeryTrayModel($(this));
+            });
+
             $('#new-item-modal').on('click', '.add-new-item-button', function (e) {
                 addNewItemSurgeryUse($(this));
+            });
+
+            $('#new-tray-modal').on('click', '.add-new-tray-button', function (e) {
+                addNewTraySurgeryUse($(this));
             });
 
             // Event handler for select-all switch command
@@ -826,17 +835,17 @@ define([
                 function (items) {
                     items = _.sortBy(items, 'ItemDescription');
 
-                    var newItemSelect = $('select.new-item-select');
-                    newItemSelect.empty();
+                    var $newItemSelect = $('select.new-item-select');
+                    $newItemSelect.empty();
                     $('input.new-item-quantity').val();
 
                     $.each(items,
                         function (index, currentItem) {
                             if (currentItem.TrayName == null) {
-                                newItemSelect.append($('<option></option>').val(currentItem.ItemID)
+                                $newItemSelect.append($('<option></option>').val(currentItem.ItemID)
                                     .html(currentItem.ItemDescription));
                             } else {
-                                newItemSelect.append($('<option></option>')
+                                $newItemSelect.append($('<option></option>')
                                     .val(currentItem.ItemID + '|' + currentItem.TrayID)
                                     .html(currentItem.ItemDescription + ' - ' + currentItem.TrayName));
                             }
@@ -844,6 +853,22 @@ define([
                         });
                 });
         };
+
+    var showNewItemSurgeryTrayModel = function(button) {
+        
+        $('#new-tray-modal').modal('show');
+
+        item.find('collection', null, null, function (traySets) {
+                var $newTraySelect = $('select.new-tray-select');
+                $newTraySelect.empty();
+                
+                $.each(traySets,
+                    function (index, traySet) {
+                        $newTraySelect.append($('<option></option>').val(traySet.ItemID)
+                            .html(traySet.ItemDescription));
+                    });
+            });
+    };
 
         /***
          * Add new item to surgery for use
@@ -880,6 +905,19 @@ define([
                     setupItemCountTabs();
                 });
         };
+
+    var addNewTraySurgeryUse = function(button) {
+        var trayCollectionId = $('.new-tray-select').val();
+
+        surgery.addSurgeryTrayCollection(surgeryId,
+            trayCollectionId,
+            function () {
+                $('#new-tray-modal').modal('hide');
+
+                $('.tray-data').remove();
+                setupItemCountTabs();
+            });
+    };
 
         /**
          * Adjust the needle/sharps count
