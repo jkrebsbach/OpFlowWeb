@@ -1045,6 +1045,8 @@ define([
 
             surgery.getCardItemCounts(surgery.SurgeryID,
                 function (data) {
+                    // reset sliders
+                    slidersObjects = {};
                     surgeryItemCounts = data;
 
                     setupTab($('#tray-tab-content #supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
@@ -1053,7 +1055,7 @@ define([
                     $.each(data.Collections, function (trayIndex, collection) {
                         // create the tab
                         
-                        $(tabElement(collection.ItemID, collection.ItemDescription)).prependTo('#tray-tab-list');
+                        $(tabElement(collection.ItemID, collection.ItemDescription, 'collection-tab')).prependTo('#tray-tab-list');
 
                         // create the tab content
                         $(tabContent(collection.ItemID)).prependTo('#tray-tab-content');
@@ -1065,7 +1067,7 @@ define([
                     $.each(data.Trays, function (trayIndex, tray) {
                         // create the tab
                         
-                        $(tabElement(tray.TrayID, tray.TrayItems[0].ItemType)).prependTo('#tray-tab-list');
+                        $(tabElement(tray.TrayID, tray.TrayItems[0].ItemType, 'tray-tab')).prependTo('#tray-tab-list');
 
                         // create the tab content
                         $(tabContent(tray.TrayID)).prependTo('#tray-tab-content');
@@ -1085,9 +1087,11 @@ define([
                 });
         };
 
-    var tabElement = function(id, title) {
+    var tabElement = function(id, title, customClass) {
         return '<li class="tray-data"><a href="#tab' +
             id +
+            '" class="' + 
+            customClass + 
             '" data-toggle="tab">' +
             title +
             '</a></li>';

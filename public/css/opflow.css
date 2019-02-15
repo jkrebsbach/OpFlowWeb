@@ -636,3 +636,7 @@ thead.fixedHeader th {
     color: red;
     text-decoration: line-through;
 }
+
+.nav-tabs li a.collection-tab {
+    background-color: #ADD8E6;
+}
