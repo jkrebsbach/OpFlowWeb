@@ -268,6 +268,10 @@ define([
                         function (index, itemCountRowElement) {
                             var $itemCountRow = $(itemCountRowElement);
 
+                            if (itemType == 'collection') {
+                                trayId = $itemCountRow.data('tray-id');
+                            }
+
                             itemCount = {
                                 ItemID: $itemCountRow.data('item-id'),
                                 TrayID: trayId,
@@ -280,7 +284,7 @@ define([
                                 itemCount.Usage = customUsage;
                             }
 
-                            if (itemType == 'tray')
+                            if (itemType == 'tray' || itemType == 'collection')
                                 updatedInstrumentCounts.push(itemCount);
                             else
                                 updatedItemCounts.push(itemCount);
@@ -1058,7 +1062,7 @@ define([
                         $(tabElement(collection.ItemID, collection.ItemDescription, 'collection-tab')).prependTo('#tray-tab-list');
 
                         // create the tab content
-                        $(tabContent(collection.ItemID)).prependTo('#tray-tab-content');
+                        $(tabContent(collection.ItemID, 'collection')).prependTo('#tray-tab-content');
 
                         setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + collection.ItemID + '"]'),
                             { ItemType: 'COLLECTION', Items: collection.CollectionItems, TrayOpened: (collection.CollectionItems.length > 0) });
@@ -1070,7 +1074,7 @@ define([
                         $(tabElement(tray.TrayID, tray.TrayItems[0].ItemType, 'tray-tab')).prependTo('#tray-tab-list');
 
                         // create the tab content
-                        $(tabContent(tray.TrayID)).prependTo('#tray-tab-content');
+                        $(tabContent(tray.TrayID, 'tray')).prependTo('#tray-tab-content');
 
                         setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.TrayID + '"]'),
                             { ItemType: 'INSTRUMENT', Items: tray.TrayItems, TrayOpened: tray.TrayOpened });
@@ -1097,10 +1101,12 @@ define([
             '</a></li>';
     };
 
-    var tabContent = function(id) {
+    var tabContent = function(id, itemType) {
         return  '<div class="tab-pane tray-data" id="tab' +
             id +
-            '" data-type="tray" data-tray-id="' +
+            '" data-type="' +
+            itemType +
+            '" data-tray-id="' +
             id +
             '"></div>';
     };
