@@ -82,7 +82,9 @@ define([
         var compiledFlowStepTemplate = hbr.compile(flowStepTemplate);
         var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
         var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
+    var compiledCardTemplate = hbr.compile(cardTemplate);
 
+            
         /**
          * Initialize the page.
          * @return void
@@ -575,16 +577,29 @@ define([
                 return;
             }
 
-            var compiledCardTemplate = hbr.compile(cardTemplate);
-
-            cards.get(surgery.CardID, function (data) {
-                var context = { cardData: data[0] };
-                cards.getCardItems(surgery.CardID, function (items) {
-                    context.items = items;
+            surgery.getCardItems(surgery.SurgeryID, function (items) {
                     $('.card-target').each(function () {
-                        $(this).html(compiledCardTemplate(context));
+                        var groups = _.groupBy(items, 'ItemType');
+                        var groupData = new Array();
+                        groupData.push({
+                            GroupName: 'Equipment',
+                            Items: groups.EQUIPMENT
+                        });
+                        groupData.push({
+                            GroupName: 'Instrument',
+                            Items: groups.INSTRUMENT
+                        });
+                        groupData.push({
+                            GroupName: 'Medication',
+                            Items: groups.MEDICATION
+                        });
+                        groupData.push({
+                            GroupName: 'Supply',
+                            Items: groups.SUPPLY
+                        });
+                        
+                        $(this).html(compiledCardTemplate(groupData));
                     });
-                });
             });
         };
 

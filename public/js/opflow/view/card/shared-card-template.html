@@ -1,121 +1,53 @@
 <!-- Card tab template -->
 <div class="row">
+    {{#each this}}
     <div class="col col-6 col-lg-6">
         <div class="panel panel-info">
-            <div class="panel-heading">Equipment</div>
+            <div class="panel-heading">{{GroupName}}</div>
             <div class="panel-body simple-panel">
                 <table class="app-data-table">
                     <thead>
                     <tr>
                         <th class="description">Description</th>
+                        <th></th>
+                        <th></th>
                         <th class="quantity text-right">Open</th>
+                        <th></th>
                         <th class="hold text-right">Hold</th>
                         <th class="cost text-right">Cost</th>
                     </tr>
                     </thead>
                     <tbody>
-                    {{#each items}}
-                    {{#ifvalue this.ItemType value="EQUIPMENT"}}
+                    {{#each Items}}
                     <tr>
                         <td>{{this.ItemDescription}}</td>
+                        <td class="col-1 text-right remove-sign">
+                            {{#ifvalue QtySource value='S'}}
+                            Surgery Edit
+                            {{/ifvalue}}
+                            {{#ifvalue QtySource value='R'}}
+                            Open Request
+                            {{/ifvalue}}
+                        </td>
+                        <td class="col-1 text-right adjusted-value">
+                            {{#if ValueChanged}}
+                            &nbsp;{{this.QtyOpenOrig}}&nbsp;
+                            {{/if}}
+                        </td>
                         <td class="text-right">{{this.QtyOpen}}</td>
+                        <td class="col-1 text-right adjusted-value">
+                            {{#if ValueChanged}}
+                            &nbsp;{{this.QtyHoldOrig}}&nbsp;
+                            {{/if}}
+                        </td>
                         <td class="text-right">{{this.QtyHold}}</td>
                         <td class="text-right">${{formatNumber this.UnitCost 2}}</td>
                     </tr>
-                    {{/ifvalue}}
                     {{/each}}
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-    <div class="col col-6 col-lg-6">
-        <div class="panel panel-info">
-            <div class="panel-heading">Instrument</div>
-            <div class="panel-body simple-panel">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th class="description">Description</th>
-                        <th class="quantity text-right">Open</th>
-                        <th class="hold text-right">Hold</th>
-                        <th class="cost text-right">Cost</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {{#each items}}
-                    {{#ifvalue this.ItemType value="INSTRUMENT"}}
-                    <tr>
-                        <td>{{this.ItemDescription}}</td>
-                        <td class="text-right">{{this.QtyOpen}}</td>
-                        <td class="text-right">{{this.QtyHold}}</td>
-                        <td class="text-right">${{formatNumber this.UnitCost 2}}</td>
-                    </tr>
-                    {{/ifvalue}}
-                    {{/each}}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="row">
-    <div class="col col-6 col-lg-6">
-        <div class="panel panel-info">
-            <div class="panel-heading">Medication</div>
-            <div class="panel-body simple-panel">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th class="description">Description</th>
-                        <th class="quantity text-right">Open</th>
-                        <th class="hold text-right">Hold</th>
-                        <th class="cost text-right">Cost</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {{#each items}}
-                    {{#ifvalue this.ItemType value="MEDICATION"}}
-                    <tr>
-                        <td>{{this.ItemDescription}}</td>
-                        <td class="text-right">{{this.QtyOpen}}</td>
-                        <td class="text-right">{{this.QtyHold}}</td>
-                        <td class="text-right">${{formatNumber this.UnitCost 2}}</td>
-                    </tr>
-                    {{/ifvalue}}
-                    {{/each}}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    <div class="col col-6 col-lg-6">
-        <div class="panel panel-info">
-            <div class="panel-heading">Supply</div>
-            <div class="panel-body simple-panel">
-                <table class="app-data-table">
-                    <thead>
-                    <tr>
-                        <th class="description">Description</th>
-                        <th class="quantity text-right">Open</th>
-                        <th class="hold text-right">Hold</th>
-                        <th class="cost text-right">Cost</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {{#each items}}
-                    {{#ifvalue this.ItemType value="SUPPLY"}}
-                    <tr>
-                        <td>{{this.ItemDescription}}</td>
-                        <td class="text-right">{{this.QtyOpen}}</td>
-                        <td class="text-right">{{this.QtyHold}}</td>
-                        <td class="text-right">${{formatNumber this.UnitCost 2}}</td>
-                    </tr>
-                    {{/ifvalue}}
-                    {{/each}}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+    {{/each}}
 </div>
