@@ -8,7 +8,7 @@
     </h4>
 </div>
     {{#each this.Questions}}
-    <div class="row">
+    <div class="row tray-question" data-item-id="{{this.CollectionItemID}}" data-question-id="{{this.QuestionID}}">
         <div class="col-xs-6">
             {{this.Question}}
         </div>

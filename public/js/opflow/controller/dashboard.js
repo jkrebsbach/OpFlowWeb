@@ -269,6 +269,7 @@ define([
         var updateSurgeryItemUseCounts = function () {
             var updatedItemCounts = new Array();
             var updatedInstrumentCounts = new Array();
+            var updatedAnswers = new Array();
 
             $.each($('#tray-tab-content div.tab-pane'),
                 function (typeIndex, itemTypeElement) {
@@ -284,7 +285,7 @@ define([
                                 trayId = $itemCountRow.data('tray-id');
                             }
 
-                            itemCount = {
+                            var itemCount = {
                                 ItemID: $itemCountRow.data('item-id'),
                                 TrayID: trayId,
                                 UsageType: $itemCountRow.find('.item-usage-type').val(),
@@ -302,11 +303,23 @@ define([
                                 updatedItemCounts.push(itemCount);
                         });
 
+                    
+                    $.each($currentType.find('div.tray-question'),
+                        function (index, trayQuestionElement) {
+                            var $trayQuestion = $(trayQuestionElement);
+
+                            var trayQuestion = {
+                                QuestionID: $trayQuestion.data('question-id'),
+                                Answer: $trayQuestion.find('input').val()
+                            };
+    
+                            updatedAnswers.push(trayQuestion);
+                        });
                 });
 
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, function (data) {
+            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedAnswers, function (data) {
                 window.location.reload();
             });
         };
