@@ -1,0 +1,20 @@
+<div>
+<div class="row">
+    <h4 class="col-xs-6">
+            Question
+    </h4>
+    <h4 class="col-xs-6">
+        Answer
+    </h4>
+</div>
+    {{#each this.Questions}}
+    <div class="row">
+        <div class="col-xs-6">
+            {{this.Question}}
+        </div>
+        <div class="col-xs-6">
+            <input type="text" value="{{this.Answer}}" class="form-control" />
+        </div>
+    </div>
+    {{/each}}
+</div>

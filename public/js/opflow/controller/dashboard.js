@@ -12,6 +12,7 @@ define([
     'text!opflow/view/dashboard/flow-step-template.html',
     'text!opflow/view/dashboard/card-historical-usage-template.html',
     'text!opflow/view/dashboard/use-counts.html',
+    'text!opflow/view/dashboard/tray-questions.html',
     'opflow/controller/debrief',
     'opflow/controller/surgery-procedure',
     'opflow/controller/surgery-surgeon',
@@ -44,6 +45,7 @@ define([
     flowStepTemplate,
     cardHistoricalUsageTemplate,
     cardItemUseCountTemplate,
+    trayQuestionsTemplate,
     debriefController,
     surgeryProcedureController,
     surgerySurgeonController,
@@ -79,6 +81,7 @@ define([
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
         var compiledFlowStepTemplate = hbr.compile(flowStepTemplate);
         var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+        var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
 
         /**
          * Initialize the page.
@@ -655,6 +658,9 @@ define([
 
             var step = _.find(steps, { StepID: stepId });
 
+            if (step == null)
+                return;
+
             var imageContent = hbr.compile($('#media-image-template').html());
             $('.media-images').html(imageContent(step.FlowImages));
 
@@ -1097,10 +1103,14 @@ define([
                     $.each(data.Collections, function (trayIndex, collection) {
                         // create the tab
                         
+                        $(tabElement(collection.ItemID + 'metric', collection.ItemDescription + ' Metrics', 'collection-tab')).prependTo('#tray-tab-list');
                         $(tabElement(collection.ItemID, collection.ItemDescription, 'collection-tab')).prependTo('#tray-tab-list');
-
+                        
                         // create the tab content
+                        $(tabContent(collection.ItemID + 'metric', 'collection')).prependTo('#tray-tab-content');
                         $(tabContent(collection.ItemID, 'collection')).prependTo('#tray-tab-content');
+
+                        $('#tab' + collection.ItemID + 'metric').html(compiledTrayQuestionsTemplate(collection));
 
                         setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + collection.ItemID + '"]'),
                             { ItemType: 'COLLECTION', Items: collection.CollectionItems, TrayOpened: (collection.CollectionItems.length > 0) });
