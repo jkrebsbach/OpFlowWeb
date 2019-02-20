@@ -67,21 +67,23 @@ define([
     roomSummaryTemplate,
     cardTemplate,
     flowStepInstructionsTemplate
-) {
-        // Which card, flow, patient, and room are assigned to this surgery
-        var surgeryId = window.currentSurgeryId();
+) 
+{
+    // Which card, flow, patient, and room are assigned to this surgery
+    var surgeryId = window.currentSurgeryId();
 
-        var roomSetup;
+    var roomSetup;
 
-        var flowSteps = null;
-        var curStep = null;
-        var remainingTime = 0;
-        var surgeryItemCounts = null;
+    var flowSteps = null;
+    var trays = null;
+    var collections = null;
+    var curStep = null;
+    var remainingTime = 0;
 
-        var compiledHeaderTemplate = hbr.compile(headerTemplate);
-        var compiledFlowStepTemplate = hbr.compile(flowStepTemplate);
-        var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
-        var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
+    var compiledHeaderTemplate = hbr.compile(headerTemplate);
+    var compiledFlowStepTemplate = hbr.compile(flowStepTemplate);
+    var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+    var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
     var compiledCardTemplate = hbr.compile(cardTemplate);
 
             
@@ -134,6 +136,11 @@ define([
             // Event handler to update totals when custom usage changes
             $('#select-counts-modal').on('input', 'input.custom-item-added', function (e) {
                 calculateTotals();
+            });
+            
+            // Event handler to update totals when custom usage changes
+            $('#new-tray-modal').on('change', 'select.new-tray-category', function (e) {
+                updateNewTrayOptions();
             });
 
             // Event handler to update totals when counts change
@@ -889,18 +896,40 @@ define([
         };
 
     var showNewItemSurgeryTrayModel = function(button) {
-        
         $('#new-tray-modal').modal('show');
 
-        item.find('collection', null, null, function (traySets) {
-                var $newTraySelect = $('select.new-tray-select');
-                $newTraySelect.empty();
+        if (trays == null) {
+            item.find('tray', null, null, function (trayResult) {
+                trays = trayResult;
+                item.find('collection', null, null, function (trayCollectionResult) {
+                    collections = trayCollectionResult;
+                    updateNewTrayOptions();
+                });
+            });
+        } else {
+            updateNewTrayOptions();
+        }
+    };
+
+    var updateNewTrayOptions = function() {
+        var options;
+        var category = $('select.new-tray-category').val();
+        if (category == 'tray') {
+            options = trays;
+        } else if (category == 'collection') {
+            options = collections;
+        } else {
+            options = _.union(trays, collections);
+            options = _.sortBy(options, 'ItemDescription');
+        }
+        
+        var $newTraySelect = $('select.new-tray-select');
+        $newTraySelect.empty();
                 
-                $.each(traySets,
-                    function (index, traySet) {
-                        $newTraySelect.append($('<option></option>').val(traySet.ItemID)
-                            .html(traySet.ItemDescription));
-                    });
+        $.each(options,
+            function (index, traySet) {
+                $newTraySelect.append($('<option></option>').val(traySet.ItemID)
+                    .html(traySet.ItemDescription));
             });
     };
 
@@ -1123,7 +1152,6 @@ define([
                 function (data) {
                     // reset sliders
                     slidersObjects = {};
-                    surgeryItemCounts = data;
 
                     setupTab($('#tray-tab-content #supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
                     setupTab($('#tray-tab-content #instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
