@@ -957,7 +957,7 @@ define([
                 trayId = tokens[1];
             }
 
-            surgery.addSurgeryItemUse(surgeryId,
+            surgery.addSurgeryItem(surgeryId,
                 trayId,
                 itemId,
                 quantity,
@@ -970,10 +970,12 @@ define([
         };
 
     var addNewTraySurgeryUse = function(button) {
-        var trayCollectionId = $('.new-tray-select').val();
+        var itemId = $('.new-tray-select').val();
 
-        surgery.addSurgeryTrayCollection(surgeryId,
-            trayCollectionId,
+        surgery.addSurgeryItem(surgeryId,
+            null,
+            itemId,
+            null,
             function () {
                 $('#new-tray-modal').modal('hide');
 
