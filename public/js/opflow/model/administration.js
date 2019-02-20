@@ -62,9 +62,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          * @param successCallback
          */
         getVendorTrayHistory: function (specialtyId, userId, cardId, 
-            beginDate, endDate, itemId, successCallback) {
-            opflowXhr.get(
-                '/api/item/trayHistory?' + $.param(
+            beginDate, endDate, itemId, questions, successCallback) {
+            opflowXhr.post(
+                '/api/administration/trayHistory?' + $.param(
                 {
                     specialtyId: specialtyId,
                     userId: userId,
@@ -73,7 +73,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     endDate: endDate,
                     itemId: itemId
                 }),
-                {},
+                {
+                    Questions: questions
+                },
                 successCallback
             );
         },

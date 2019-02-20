@@ -11,11 +11,13 @@ define(['jquery',
     'opflow/model/specialty',
     'opflow/model/users',
     'text!opflow/view/vendor-tray-history/app-content-header.html',
-    'text!opflow/view/vendor-tray-history/list.html'],
-    function ($, hbr, moment, datepicker, admin, card, item, specialties, users, headerTemplate, listTemplate) {
+    'text!opflow/view/vendor-tray-history/list.html',
+    'text!opflow/view/vendor-tray-history/tray-question-template.html'],
+    function ($, hbr, moment, datepicker, admin, card, item, specialties, users, headerTemplate, listTemplate, trayQuestionTemplate) {
         
         var compiledHeader = hbr.compile(headerTemplate);
         var compiledListTemplate = hbr.compile(listTemplate);
+        var compiledQuestionTemplate = hbr.compile(trayQuestionTemplate);
 
         /**
          * Initialize the page.
@@ -25,6 +27,7 @@ define(['jquery',
 
             $('#content-app-heading').on('change', '.specialty-select', updateSpecialty);
             $('#content-app-heading').on('change', '.surgeon-select', updateSurgeon);
+            $('#content-app-heading').on('change', '.category-select', updateQuestions);
 
             $('#content-app-heading').on('click', '#searchButton', getTrayHistory);
 
@@ -91,6 +94,20 @@ define(['jquery',
             });
         };
 
+        var updateQuestions = function() {
+            var $questionDiv = $('.tray-questions');
+            $questionDiv.empty();
+            
+            var itemId = $('.category-select').val();
+            if (itemId == '') {
+                return;
+            }
+            
+            item.getTrayQuestions(itemId, function(questions) {
+                $('.tray-questions').html(compiledQuestionTemplate(questions));
+            });
+        };
+
         var getTrayHistory = function() {
             var specialtyId = $('.specialty-select').val();
             var userId = $('.surgeon-select').val();
@@ -99,8 +116,24 @@ define(['jquery',
             var endDate = $('.search-end').val();
             var itemId = $('.search-collection').val();
 
+            var questions = new Array();
+            $.each($('.question-row'), function() {
+                var $row = $(this);
+                var questionId = $row.data('question-id');
+                var answer = $row.find('select.question-answer').val();
+
+                if (answer != '') {
+                    questions.push(
+                        {
+                            QuestionID: questionId,
+                            Answer: answer
+                        });
+                }
+            });
+
             admin.getVendorTrayHistory(
                 specialtyId, userId, cardId, beginDate, endDate, itemId,
+                questions,
                 function(data) {
                     
                     // Insert the compiled app-header-template into the DOM.

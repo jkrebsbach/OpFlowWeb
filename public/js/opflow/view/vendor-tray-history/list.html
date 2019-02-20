@@ -2,28 +2,46 @@
     <thead>
         <tr>
             <th>
-                Surgery Date
+                Specialty
             </th>
             <th>
-                Question
+                Surgeon
             </th>
             <th>
-                Answer
+                Category
+            </th>
+            <th>
+                Tray
+            </th>
+            <th>
+                Instrument
+            </th>
+            <th>
+                Avg Used
             </th>
         </tr>
     </thead>
     <tbody id="listBody">
         <!-- Here is the layout of what the table looks like -->
         {{#each this}}
-        <tr class="read-row" data-item-id="{{this.ItemID}}">
+        <tr class="read-row">
             <td>
-                {{formatDate this.SurgeryDate 'M/D/YYYY'}}
+                {{SpecialtyDescription}}
             </td>
             <td>
-                {{this.Question}}
+                {{SurgeonName}}
             </td>
             <td>
-                {{this.Answer}}
+                {{CollectionDescription}}
+            </td>
+            <td>
+                {{TrayName}}
+            </td>
+            <td>
+                {{InstrumentDescription}}
+            </td>
+            <td>
+                {{AvgUsed}}
             </td>
         </tr>
         {{/each}}

@@ -53,6 +53,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getTrayQuestions: function(itemId, successCallback) {
+            opflowXhr.get(
+                '/api/item/trayQuestions',
+                {
+                    itemId: itemId
+                },
+                successCallback
+            );
+        },
+
         /**
          * Adds the specified item to the specified card and updates the open and hold quantities.
          * @param cardId

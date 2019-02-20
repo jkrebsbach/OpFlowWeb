@@ -1,0 +1,13 @@
+{{#each this}}
+<div class="row question-row" data-question-id="{{QuestionID}}">
+    <div class="content-app-heading-table-label col-xs-6">{{Question}}</div>
+    <div class="content-app-heading-table-label col-xs-6">
+        <select class="form-control question-answer">
+            <option value="">Select...</option>
+            {{#each Answers}}
+            <option value="{{Answer}}">{{Answer}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+{{/each}}
