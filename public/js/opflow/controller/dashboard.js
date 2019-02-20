@@ -1161,8 +1161,8 @@ define([
                     $.each(data.Collections, function (trayIndex, collection) {
                         // create the tab
                         
-                        $(tabElement(collection.ItemID + 'metric', collection.ItemDescription + ' Metrics', 'collection-tab')).prependTo('#tray-tab-list');
-                        $(tabElement(collection.ItemID, collection.ItemDescription, 'collection-tab')).prependTo('#tray-tab-list');
+                        $(tabElement(collection.ItemID + 'metric', collection.CollectionItems[0].TrayName + ' Metrics', 'collection-tab')).prependTo('#tray-tab-list');
+                        $(tabElement(collection.ItemID, collection.CollectionItems[0].TrayName, 'collection-tab')).prependTo('#tray-tab-list');
                         
                         // create the tab content
                         $(tabContent(collection.ItemID + 'metric', 'collection')).prependTo('#tray-tab-content');
@@ -1177,7 +1177,7 @@ define([
                     $.each(data.Trays, function (trayIndex, tray) {
                         // create the tab
                         
-                        $(tabElement(tray.TrayID, tray.TrayItems[0].ItemType, 'tray-tab')).prependTo('#tray-tab-list');
+                        $(tabElement(tray.TrayID, tray.TrayItems[0].TrayName, 'tray-tab')).prependTo('#tray-tab-list');
 
                         // create the tab content
                         $(tabContent(tray.TrayID, 'tray')).prependTo('#tray-tab-content');
