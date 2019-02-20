@@ -145,9 +145,17 @@ define([
          * @param id
          * @param successCallback
          */
-        getEditFeedback: function (successCallback) {
+        getEditFeedback: function (specialtyId, userId, cardId, beginDate, endDate,
+            successCallback) {
             opflowXhr.get(
-                '/api/card/feedback',
+                '/api/card/feedback?' + $.param(
+                {
+                    specialtyId: specialtyId,
+                    userId: userId,
+                    cardId: cardId,
+                    beginDate: beginDate,
+                    endDate: endDate
+                }),
                 {
                 },
                 successCallback

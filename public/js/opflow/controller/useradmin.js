@@ -141,7 +141,7 @@ define(['jquery',
                 });
         };
 
-        var deleteUser = function (deleteButton) {
+        var deleteUser = function(deleteButton) {
             var confirmDelete = confirm('Delete this user?');
 
             if (!confirmDelete)
@@ -149,11 +149,11 @@ define(['jquery',
 
             var userId = deleteButton.data('user-id');
 
-            users.deleteUser(userId, function () {
-                searchUsersByOption();
-            });
-            
-        }
+            users.deleteUser(userId,
+                function() {
+                    searchUsersByOption();
+                });
+        };
 
         var populateSpecialtyDropdowns = function () {
             var $specialtySelects = $('.specialty-select');
@@ -247,9 +247,10 @@ define(['jquery',
         };
 
         var checkEmail = function(email) {
-            var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            var re =
+                /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
             return re.test(String(email).toLowerCase());
-        }
+        };
 
         var saveNewUser = function() {
             var fname = $('#new-user-fname').val();
@@ -274,13 +275,22 @@ define(['jquery',
                 return;
             }
 
-            users.createUser(fname, lname, initials, title, email, phone, roleId, specialtyId, password, function (data) {
-                $('#add-user-modal').modal('hide');
+            users.createUser(fname,
+                lname,
+                initials,
+                title,
+                email,
+                phone,
+                roleId,
+                specialtyId,
+                password,
+                function(data) {
+                    $('#add-user-modal').modal('hide');
 
-                // refresh user table as appropriate
-                searchUsersByOption();
-            });
-        }
+                    // refresh user table as appropriate
+                    searchUsersByOption();
+                });
+        };
 
         var changePassword = function(userId) {
             var password = $('#new-password').val();
@@ -292,15 +302,18 @@ define(['jquery',
                 return;
             }
 
-            users.resetPassword(userId, password, confirm, function () {
-                $('#reset-password-modal').modal('hide');
+            users.resetPassword(userId,
+                password,
+                confirm,
+                function() {
+                    $('#reset-password-modal').modal('hide');
 
-                alert('Password changed successfully.');
+                    alert('Password changed successfully.');
 
-                // refresh user table as appropriate
-                searchUsersByOption();
-            });
-        }
+                    // refresh user table as appropriate
+                    searchUsersByOption();
+                });
+        };
 
     // Initialize the page.
     init();

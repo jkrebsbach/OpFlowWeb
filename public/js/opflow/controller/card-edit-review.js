@@ -27,7 +27,7 @@ define(['jquery',
             $('#content-app-heading').on('change', '.specialty-select', updateSpecialty);
             $('#content-app-heading').on('change', '.surgeon-select', updateSurgeon);
 
-            $('#content-app-heading').on('click', '#searchButton', getCardEditFeedback());
+            $('#content-app-heading').on('click', '#searchButton', getCardEditFeedback);
 
             refreshPage();
         };
@@ -78,6 +78,7 @@ define(['jquery',
             }
             
             card.search(surgeonId, null, function(cards) {
+                $cardSelect.append('<option value="">Select...</option>');
                 
                 $.each(cards, function() {
                     $cardSelect.append('<option value="' + this.CardID + '">' +  this.CardDescription + '</option>');
@@ -93,6 +94,7 @@ define(['jquery',
             var endDate = $('.search-end').val();
 
             card.getEditFeedback(
+                specialtyId, userId, cardId, beginDate, endDate,
                 function(data) {
                     
                     // Insert the compiled app-header-template into the DOM.
