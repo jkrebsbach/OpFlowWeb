@@ -2,75 +2,28 @@
     <thead>
         <tr>
             <th>
-                Surgeon
+                Surgery Date
             </th>
             <th>
-                Specialty
+                Question
             </th>
             <th>
-                Card
+                Answer
             </th>
-            <th>
-                Item
-            </th>
-            <th>
-                Type
-            </th>
-            <th>
-                Open
-            </th>
-            <th>
-                Hold
-            </th>
-            <th>
-                Cost
-            </th>
-            <th>
-                Request Date
-            </th>
-            <th></th>
         </tr>
     </thead>
     <tbody id="listBody">
         <!-- Here is the layout of what the table looks like -->
         {{#each this}}
-        <tr class="read-row" data-item-id="{{this.CardFeedbackID}}">
+        <tr class="read-row" data-item-id="{{this.ItemID}}">
             <td>
-                {{this.SurgeonName}}
+                {{formatDate this.SurgeryDate 'M/D/YYYY'}}
             </td>
             <td>
-                {{this.SpecialtyName}}
+                {{this.Question}}
             </td>
             <td>
-                {{this.CardName}}
-            </td>
-            <td>
-                {{this.ItemDescription}}
-            </td>
-            <td>
-                {{this.ItemType}}
-            </td>
-            <td>
-                <div class="adjusted-value">
-                    {{this.QtyOpenOrig}}
-                </div>
-                - {{this.QtyOpen}}
-            </td>
-            <td>
-                <div class="adjusted-value">
-                    {{this.QtyHoldOrig}}
-                </div>
-                - {{this.QtyHold}}
-            </td>
-            <td>
-                {{this.QtyOpenCost}}
-            </td>
-            <td>
-                {{formatDate this.RequestDate 'M/D/YYYY HH:mm'}}
-            </td>
-            <td>
-                <a href="#" class="accept-edit-item"><em class="fa fa-check"></em></a>
-                <a href="#" class="reject-edit-item"><em class="fa fa-trash-o"></em></a>
+                {{this.Answer}}
             </td>
         </tr>
         {{/each}}
