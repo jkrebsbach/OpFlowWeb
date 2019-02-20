@@ -30,6 +30,7 @@ define(['jquery',
             $('#content-app-heading').on('change', '.category-select', updateQuestions);
 
             $('#content-app-heading').on('click', '#searchButton', getTrayHistory);
+            $('#content-app-heading').on('click', '#clearButton', clearFilters);
 
             refreshPage();
         };
@@ -107,6 +108,19 @@ define(['jquery',
                 $('.tray-questions').html(compiledQuestionTemplate(questions));
             });
         };
+        
+        var clearFilters = function() {
+            $('.specialty-select').val('');
+            $('.surgeon-select').val('');
+            $('.card-select').val('');
+            $('.search-begin').val('');
+            $('.search-end').val('');
+            $('.category-select').val('');
+
+            updateSpecialty();
+            updateSurgeon();
+            updateQuestions();
+        };
 
         var getTrayHistory = function() {
             var specialtyId = $('.specialty-select').val();
@@ -114,7 +128,7 @@ define(['jquery',
             var cardId = $('.card-select').val();
             var beginDate = $('.search-begin').val();
             var endDate = $('.search-end').val();
-            var itemId = $('.search-collection').val();
+            var itemId = $('.category-select').val();
 
             var questions = new Array();
             $.each($('.question-row'), function() {

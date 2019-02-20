@@ -28,6 +28,7 @@ define(['jquery',
             $('#content-app-heading').on('change', '.surgeon-select', updateSurgeon);
 
             $('#content-app-heading').on('click', '#searchButton', getCardEditFeedback);
+            $('#content-app-heading').on('click', '#clearButton', clearFilters);
 
             refreshPage();
         };
@@ -84,6 +85,17 @@ define(['jquery',
                     $cardSelect.append('<option value="' + this.CardID + '">' +  this.CardDescription + '</option>');
                 });
             });
+        };
+        
+        var clearFilters = function() {
+            $('.specialty-select').val('');
+            $('.surgeon-select').val('');
+            $('.card-select').val('');
+            $('.search-begin').val('');
+            $('.search-end').val('');
+
+            updateSpecialty();
+            updateSurgeon();
         };
 
         var getCardEditFeedback = function() {
