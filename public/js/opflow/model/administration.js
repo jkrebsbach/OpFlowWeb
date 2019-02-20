@@ -57,6 +57,28 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
+         * Pass a list of surgery items for the card to the success callback
+         * @param id
+         * @param successCallback
+         */
+        getVendorTrayHistory: function (specialtyId, userId, cardId, 
+            beginDate, endDate, itemId, successCallback) {
+            opflowXhr.get(
+                '/api/item/trayHistory?' + $.param(
+                {
+                    specialtyId: specialtyId,
+                    userId: userId,
+                    cardId: cardId,
+                    beginDate: beginDate,
+                    endDate: endDate,
+                    itemId: itemId
+                }),
+                {},
+                successCallback
+            );
+        },
+
+        /**
          * Passes the Surgery object having the specified id to the success callback.
          * @param id
          * @param function successCallback
