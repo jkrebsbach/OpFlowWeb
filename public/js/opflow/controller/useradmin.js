@@ -23,39 +23,53 @@ define(['jquery',
 
         var init = function() {
 
-            $("#content-app-heading").on("click", '#searchButton', function () {
-                searchUsersByOption();
-            });
+            $("#content-app-heading").on("click",
+                '#searchButton',
+                function() {
+                    searchUsersByOption();
+                });
 
-            $("#content-app-heading").on("click", '#clearButton', function(){
-                $("#specialty").val(null);
-                $("#role").val(null);
-                $("#lastName").val(null);
-            });
+            $("#content-app-heading").on("click",
+                '#clearButton',
+                function() {
+                    $("#specialty").val(null);
+                    $("#role").val(null);
+                    $("#lastName").val(null);
+                });
 
-            $('.action-buttons-table').on("click", '#new-user-button', function () {
-                showNewUserModal();
-            });
+            $('.action-buttons-table').on("click",
+                '#new-user-button',
+                function() {
+                    showNewUserModal();
+                });
 
-            $('#add-user-modal').on("click", '#save-user-button', function () {
-                saveNewUser();
-            });
+            $('#add-user-modal').on("click",
+                '#save-user-button',
+                function() {
+                    saveNewUser();
+                });
 
-            $('#reset-password-modal').on("click", '#change-password-button', function () {
-                changePassword(resetPasswordId);
-            });
+            $('#reset-password-modal').on("click",
+                '#change-password-button',
+                function() {
+                    changePassword(resetPasswordId);
+                });
 
-            $('#search-list-target').on("click", 'i.delete-user-button', function () {
-                deleteUser($(this));
-            });
+            $('#search-list-target').on("click",
+                'i.delete-user-button',
+                function() {
+                    deleteUser($(this));
+                });
 
             // Event handler to edit card items
             $('#search-list-target').on('click', '.show-edit-item', showEditItem);
 
-            $('#search-list-target').on("click", 'button.reset-password-button', function () {
-                resetPasswordId = $(this).data('user-id'); //Have to store this as global for now...
-                showResetPasswordModal();
-            });
+            $('#search-list-target').on("click",
+                'button.reset-password-button',
+                function() {
+                    resetPasswordId = $(this).data('user-id'); //Have to store this as global for now...
+                    showResetPasswordModal();
+                });
 
             // Asynchronously load and compile the content-app-header template for this page.
             var compiledHeader = hbr.compile(template);
@@ -63,7 +77,7 @@ define(['jquery',
             $('#content-app-heading').html(compiledHeader(context));
 
             refreshPage();
-        }
+        };
 
         var refreshPage = function () {
 

@@ -6,9 +6,13 @@ define(['jquery',
     'moment',
     'datepicker',
     'opflow/model/cards',
+    'opflow/model/specialty',
+    'opflow/model/users',
+    'text!opflow/view/card-edit-review/app-content-header.html',
     'text!opflow/view/card-edit-review/list.html'],
-    function ($, hbr, moment, datepicker, card, listTemplate) {
-
+    function ($, hbr, moment, datepicker, card, specialties, users, headerTemplate, listTemplate) {
+        
+        var compiledHeader = hbr.compile(headerTemplate);
         var compiledListTemplate = hbr.compile(listTemplate);
 
         /**
@@ -20,11 +24,74 @@ define(['jquery',
             $('#search-list-target').on('click', '.accept-edit-item', acceptEditItem);
             $('#search-list-target').on('click', '.reject-edit-item', rejectEditItem);
 
+            $('#content-app-heading').on('change', '.specialty-select', updateSpecialty);
+            $('#content-app-heading').on('change', '.surgeon-select', updateSurgeon);
+
+            $('#content-app-heading').on('click', '#searchButton', getCardEditFeedback());
+
+            refreshPage();
+        };
+
+        var refreshPage = function() {
             getCardEditFeedback();
 
+            specialties.get(function(specialties) {
+                $('#content-app-heading').html(compiledHeader(specialties));
+                
+                $('.datepicker').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
+            });
+        };
+
+        var updateSpecialty = function() {
+            var $surgeonSelect = $('.surgeon-select');
+            $('.surgeon-select').empty();
+            
+            var specialtyId = $('.specialty-select').val();
+            if (specialtyId == '') {
+                $surgeonSelect.append('<option value="">Select specialty...</option>');
+                $('.card-select').empty();
+                return;
+            }
+
+            users.searchUsersByOption(null, null, specialtyId, function(users) {
+                $surgeonSelect.append('<option value="">Select...</option>');
+                
+                $.each(users, function() {
+                    $surgeonSelect.append('<option value="' + this.UserID + '">' + 
+                        this.LastName + ', ' + this.FirstName + '</option>');
+                });
+
+                updateSurgeon();
+            });
+        };
+
+        var updateSurgeon = function() {
+            var $cardSelect = $('.card-select');
+            $cardSelect.empty();
+            
+            var surgeonId = $('.surgeon-select').val();
+            if (surgeonId == '') {
+                $cardSelect.append('<option value="">Select surgeon...</option>');
+                return;
+            }
+            
+            card.search(surgeonId, null, function(cards) {
+                
+                $.each(cards, function() {
+                    $cardSelect.append('<option value="' + this.CardID + '">' +  this.CardDescription + '</option>');
+                });
+            });
         };
 
         var getCardEditFeedback = function() {
+            var specialtyId = $('.specialty-select').val();
+            var userId = $('.surgeon-select').val();
+            var cardId = $('.card-select').val();
+            var beginDate = $('.search-begin').val();
+            var endDate = $('.search-end').val();
+
             card.getEditFeedback(
                 function(data) {
                     

@@ -1,0 +1,62 @@
+<div class="row">
+    <div class="col col-12 col-lg-12">
+        <table class="content-app-heading-table">
+            <tbody>
+                <tr>
+                    <td class="content-app-heading-table-label" style="min-width: 100px;">Specialty</td>
+                    <td>
+                        
+                        <select class="specialty-select form-control" style="width:100%;min-width: 100px;">
+                            <option value="">Select specialty...</option>
+                            {{#each this}}
+                            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                    <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">Surgeon</td>
+                    <td>
+                        <select class="surgeon-select form-control" style="width:100%;min-width: 100px;">
+                            <option value="">Select specialty...</option>
+                        </select>
+                    </td>
+                    <td class="content-app-heading-table-label" style="min-width: 100px; padding-left: 15px">Card</td>
+                    <td>
+                        <select id="role" class="card-select form-control" style="width:100%;min-width: 100px;">
+                            <option value="">Select surgeon...</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="content-app-heading-table-label" style="min-width: 100px;">Change Begin Date</td>
+                    <td>
+                        <div class="input-group date datepicker">
+                            <input class="search-start form-control" type="text">
+                            <div class="input-group-addon" title="Calendar view">
+                                <i class="fa fa-calendar" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="content-app-heading-table-label" style="min-width: 100px;">Change End Date</td>
+                    <td>
+                        <div class="input-group date datepicker">
+                            <input class="search-end form-control" type="text">
+                            <div class="input-group-addon" title="Calendar view">
+                                <i class="fa fa-calendar" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="padding-left: 15px;">
+                        <button class="btn btn-default" id="searchButton" type="button" style="min-width: 100px;">
+                            Search
+                        </button>
+                    </td>
+                    <td>
+                        <button class="btn btn-default" id="clearButton" type="button" style="min-width: 100px;">
+                            Clear
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
