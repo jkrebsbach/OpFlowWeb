@@ -74,6 +74,7 @@ define([
 
     var roomSetup;
 
+    var activeCountTab = null;
     var flowSteps = null;
     var trays = null;
     var collections = null;
@@ -1004,6 +1005,10 @@ define([
                 quantity,
                 function () {
                     $('#new-item-modal').modal('hide');
+                    $('.new-item-quantity').val('0');
+
+                    $('#select-counts-modal').modal('hide');
+                    $('#select-counts-modal').modal('show');
 
                     $('.tray-data').remove();
                     setupItemCountTabs();
@@ -1019,6 +1024,9 @@ define([
             null,
             function () {
                 $('#new-tray-modal').modal('hide');
+
+                $('#select-counts-modal').modal('hide');
+                $('#select-counts-modal').modal('show');
 
                 $('.tray-data').remove();
                 setupItemCountTabs();
@@ -1190,7 +1198,6 @@ define([
          * Setup tray and other item count tabs
          * */
         var setupItemCountTabs = function () {
-
             surgery.getCardItemCounts(surgery.SurgeryID,
                 function (data) {
                     // reset sliders
@@ -1228,12 +1235,17 @@ define([
 
                     });
                     
-                    // make the first tab active
-                    $('#tray-tab-list a:first').tab('show');
+                    // make appropriate tab active
+                    if (activeCountTab == null)
+                        $('#tray-tab-list a:first').tab('show');
+                    else {
+                        $('.tray-data a[href="' + activeCountTab + '"]').tab('show');
+                    }
 
                     $('#select-counts-modal').on('shown.bs.tab', function (e) {
                         // https://github.com/seiyria/bootstrap-slider/issues/396 - seiyria ticks not rendering in modal properly
                         initSliders();
+                        activeCountTab = e.target.hash;
                     });
                 });
         };
