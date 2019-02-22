@@ -271,7 +271,6 @@ define([
 
             if ($activeTab.length > 0 && slidersObjects[$activeTab.attr('id')] == null) {
                 $activeTab.find('.slider').slider({});
-
                 slidersObjects[$activeTab.attr('id')] = true;
             }
         };
@@ -1203,8 +1202,8 @@ define([
                     $.each(data.Collections, function (trayIndex, collection) {
                         // create the tab
                         
-                        $(tabElement(collection.ItemID + 'metric', collection.CollectionItems[0].TrayName + ' Metrics', 'collection-tab')).prependTo('#tray-tab-list');
-                        $(tabElement(collection.ItemID, collection.CollectionItems[0].TrayName, 'collection-tab')).prependTo('#tray-tab-list');
+                        $(tabElement(collection.ItemID + 'metric', collection.ItemDescription + ' Metrics', 'collection-tab')).prependTo('#tray-tab-list');
+                        $(tabElement(collection.ItemID, collection.ItemDescription, 'collection-tab')).prependTo('#tray-tab-list');
                         
                         // create the tab content
                         $(tabContent(collection.ItemID + 'metric', 'collection')).prependTo('#tray-tab-content');
