@@ -1,11 +1,23 @@
-<div class="tray-opened-panel">
-    Tray Opened
-    <label class="switch switch-sm" title="Has tray been opened">
-        <input type="checkbox" class="tray-opened-flag" />
-        <span></span>
-    </label>
+<div class="row">
+    <div class="col-xs-2">
+        <div class="tray-opened-panel">
+            Tray Opened
+            <label class="switch switch-sm" title="Has tray been opened">
+                <input type="checkbox" class="tray-opened-flag" />
+                <span></span>
+            </label>
+        </div>
+    </div>
+    <div class="col-xs-2">
+        <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}">ADD NEW ITEM</button>
+    </div>
+    <div class="col-xs-6">
+        Filter:
+        <input type="text" class=" filter-text form-control" style="display: inline; width: 200px;"/>
+        <button class="btn btn-success apply-filter-btn" type="button" data-item-type="{{ItemType}}">FILTER</button>
+        <button class="btn btn-success clear-filter-btn" type="button" data-item-type="{{ItemType}}">CLEAR</button>
+    </div>
 </div>
-<button class="btn btn-success new-item-button" type="button" data-item-type="{{ItemType}}">ADD NEW ITEM</button>
 <table class="table table-hover">
     <thead>
         <tr>
@@ -34,7 +46,7 @@
     <tbody>
         {{#each this.Items}}
         <tr data-item-id="{{this.ItemID}}" data-tray-id="{{this.TrayID}}" class="item-usage-count">
-            <td class="col col-3 col-lg-3">
+            <td class="col col-3 col-lg-3 item-description">
                 {{this.ItemDescription}}
             </td>
             <td class="col col-1">

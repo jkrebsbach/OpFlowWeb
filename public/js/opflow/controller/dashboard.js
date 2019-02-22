@@ -100,22 +100,58 @@ define([
                 screenfull.exit();
             });
 
+            var $selectCountsModal = $('#select-counts-modal');
+
             // Event handler for Update Item Use Count button
-            $('#select-counts-modal').on('click', '.update-use-count-button', function (e) {
+            $selectCountsModal.on('click', '.update-use-count-button', function (e) {
                 updateSurgeryItemUseCounts();
             });
 
             // Event handler for New Item For Use button
-            $('#select-counts-modal').on('click', '.new-item-button', function (e) {
+            $selectCountsModal.on('click', '.new-item-btn', function (e) {
                 showNewItemSurgeryUseModel($(this));
             });
 
             // Event handler for New Item For Use button
-            $('#select-counts-modal').on('click', '.new-tray-button', function (e) {
+            $selectCountsModal.on('click', '.new-tray-button', function (e) {
                 showNewItemSurgeryTrayModel($(this));
             });
 
-            $('#new-item-modal').on('click', '.add-new-item-button', function (e) {
+            // Event handler for select-all switch command
+            $selectCountsModal.on('click', '.select-all', function (e) {
+                toggleSelectAll($(this));
+            });
+
+            // Event handler for select-all switch command
+            $selectCountsModal.on('click', '.apply-filter-btn', function (e) {
+                applyItemFilter($(this));
+            });
+
+            // Event handler for select-all switch command
+            $selectCountsModal.on('click', '.clear-filter-btn', function (e) {
+                clearItemFilter($(this));
+            });
+
+            // Event handler to update totals on slider changes command
+            $selectCountsModal.on('slideStop', '.slider', function (e) {
+                calculateTotals();
+            });
+
+            // Event handler to update totals when custom usage changes
+            $selectCountsModal.on('input', 'input.custom-item-added', function (e) {
+                calculateTotals();
+            });
+            
+            // Event handler to update totals when counts change
+            $selectCountsModal.on('click', 'input.item-count-pass', function (e) {
+                calculateTotals();
+            });
+
+            $selectCountsModal.on('click', '.tray-opened-flag', function (e) {
+                toggleTrayOpen($(this));
+            });
+
+            $('#new-item-modal').on('click', '.add-new-item-btn', function (e) {
                 addNewItemSurgeryUse($(this));
             });
 
@@ -123,29 +159,9 @@ define([
                 addNewTraySurgeryUse($(this));
             });
 
-            // Event handler for select-all switch command
-            $('#select-counts-modal').on('click', '.select-all', function (e) {
-                toggleSelectAll($(this));
-            });
-
-            // Event handler to update totals on slider changes command
-            $('#select-counts-modal').on('slideStop', '.slider', function (e) {
-                calculateTotals();
-            });
-
-            // Event handler to update totals when custom usage changes
-            $('#select-counts-modal').on('input', 'input.custom-item-added', function (e) {
-                calculateTotals();
-            });
-            
             // Event handler to update totals when custom usage changes
             $('#new-tray-modal').on('change', 'select.new-tray-category', function (e) {
                 updateNewTrayOptions();
-            });
-
-            // Event handler to update totals when counts change
-            $('#select-counts-modal').on('click', 'input.item-count-pass', function (e) {
-                calculateTotals();
             });
 
             //// Event handler for Select Flow Step button
@@ -209,10 +225,6 @@ define([
 
             $('#custom-delay-reason-modal').on('click', '.add-delay-reason-button', function (e) {
                 addCustomDelayReason();
-            });
-
-            $('#select-counts-modal').on('click', '.tray-opened-flag', function (e) {
-                toggleTrayOpen($(this));
             });
 
             // Event handler for Toggle Delay button
@@ -390,15 +402,45 @@ define([
             }
         };
 
-        /**
-         * Refresh all tabs on the page.
-         */
-        var toggleSelectAll = function (toggleSwitch) {
-            var countIndex = toggleSwitch.data('count-index');
+        var toggleSelectAll = function ($toggleSwitch) {
+            var countIndex = $toggleSwitch.data('count-index');
             var $activeTab = $('#select-counts-modal div.tab-pane.active');
 
             $activeTab.find('input[data-count-index="' + countIndex + '"]')
                 .prop('checked', toggleSwitch.is(':checked'));
+        };
+
+        var applyItemFilter = function ($filterButton) {
+            var $panel = $filterButton.closest('.tab-pane');
+            var filterText = $panel.find('.filter-text').val();
+            applyFilter(filterText, $panel);
+        };
+
+        var clearItemFilter = function ($filterButton) {
+            var $panel = $filterButton.closest('.tab-pane');
+            $panel.find('.filter-text').val('');
+            
+            applyFilter('', $panel);
+        };
+
+        var applyFilter = function (filterText, $panel) {
+            filterText = filterText.toLowerCase();
+
+            // foreach row in panel
+            $.each($panel.find('.item-usage-count'), function() {
+                var $itemRow = $(this);
+                if (filterText == '') {
+                    $itemRow.show();
+                    return;
+                }
+
+                var itemDesc = $itemRow.find('.item-description').text();
+                var showItem = (itemDesc.toLowerCase().indexOf(filterText) !== -1);
+                if (showItem)
+                    $itemRow.show();
+                else
+                    $itemRow.hide();
+            });
         };
 
         /**
@@ -867,8 +909,8 @@ define([
             var trayId = button.closest('.tab-pane').data('tray-id');
 
             $('#new-item-modal').modal('show');
-            $('.add-new-item-button').attr('data-tray-id', trayId);
-            $('.add-new-item-button').attr('data-item-type', itemType);
+            $('.add-new-item-btn').attr('data-tray-id', trayId);
+            $('.add-new-item-btn').attr('data-item-type', itemType);
 
             item.find(itemType,
                 trayId,
