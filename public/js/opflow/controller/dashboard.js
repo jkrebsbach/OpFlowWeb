@@ -1036,22 +1036,22 @@ define([
         var $modal = $('#new-item-modal');
 
         var trayId = $modal.find('.vendor-tray-name').val();
-        var itemDescription = $modal.find('.vendor-item-description').val();
-        var itemNbr = $modal.find('.vendor-item-nbr').val();
+        var instrumentName = $modal.find('.vendor-item-description').val();
+        var instrumentNbr = $modal.find('.vendor-item-nbr').val();
         var quantity = $modal.find('.vendor-quantity').val();
 
-        if (itemDescription == '') {
-            alert('Please provide item name');
+        if (instrumentName == '') {
+            alert('Please provide instrument name');
             return;
         }
         
         if (quantity == '') {
-            alert('Please provide tray item quantity');
+            alert('Please provide tray instrument quantity');
             return;
         }
 
-        item.createTrayInstrument(trayId, itemDescription, itemNbr, quantity, function (data) {
-            $modal.hide();
+        item.createTrayInstrument(trayId, instrumentName, instrumentNbr, quantity, function (data) {
+            $modal.modal('hide');
 
             reloadCountsModal();
         });
