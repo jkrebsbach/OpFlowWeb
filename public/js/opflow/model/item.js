@@ -37,10 +37,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getTrayExport: function (trayId, itemType, successCallback) {
+        getTrayExport: function (surgeryId, trayId, itemType, successCallback) {
             opflowXhr.getFile(
                 '/api/item/trayExport',
                 {
+                    surgeryId: surgeryId,
                     trayId: trayId,
                     itemType: itemType
                 },
@@ -74,6 +75,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 {
                     OpenQty: openQty,
                     HoldQty: holdQty
+                },
+                successCallback
+            );
+        },
+
+        createTrayInstrument: function(trayId, instrumentDescription, instrumentNbr, quantity, successCallback) {
+            opflowXhr.put(
+                '/api/item/trayInstrument?trayId=' + trayId,
+                {
+                    InstrumentDescription: instrumentDescription,
+                    InstrumentNbr: instrumentNbr,
+                    Quantity: quantity
                 },
                 successCallback
             );

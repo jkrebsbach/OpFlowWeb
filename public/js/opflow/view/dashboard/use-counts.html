@@ -62,6 +62,9 @@
         <tr data-item-id="{{this.ItemID}}" data-tray-id="{{this.TrayID}}" class="item-usage-count">
             <td class="col col-3 col-lg-3 item-description">
                 {{this.ItemDescription}}
+                {{#if this.CollectionItemID}}
+                - {{this.TrayName}}
+                {{/if}}
             </td>
             <td class="col col-1">
                 {{this.Quantity}}

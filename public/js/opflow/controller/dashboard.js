@@ -155,6 +155,10 @@ define([
                 addNewItemSurgeryUse($(this));
             });
             
+            $('#new-item-modal').on('click', '.create-new-item-btn', function (e) {
+                createNewItemSurgeryUse($(this));
+            });
+            
             $('#new-item-modal').on('click', '.new-vendor-item-btn', function (e) {
                 showNewVendorItem($(this));
             });
@@ -941,7 +945,7 @@ define([
         var trayId = $button.closest('.tab-pane').data('tray-id');
         var itemType = $button.closest('.tab-pane').data('type');
 
-        item.getTrayExport(trayId, itemType, function (data) {
+        item.getTrayExport(surgeryId, trayId, itemType, function (data) {
             //var base64 = contentType + ';base64,' + window.base64Encode(data);
             var contentType = 'application/csv';
             var filename = 'TrayItemExport.csv';
@@ -1016,13 +1020,42 @@ define([
                     $('#new-item-modal').modal('hide');
                     $('.new-item-quantity').val('0');
 
-                    $('#select-counts-modal').modal('hide');
-                    $('#select-counts-modal').modal('show');
-
-                    $('.tray-data').remove();
-                    setupItemCountTabs();
+                    reloadCountsModal();
                 });
         };
+
+    var reloadCountsModal = function() {
+        $('#select-counts-modal').modal('hide');
+        $('#select-counts-modal').modal('show');
+
+        $('.tray-data').remove();
+        setupItemCountTabs();
+    };
+
+    var createNewItemSurgeryUse = function($button) {
+        var $modal = $('#new-item-modal');
+
+        var trayId = $modal.find('.vendor-tray-name').val();
+        var itemDescription = $modal.find('.vendor-item-description').val();
+        var itemNbr = $modal.find('.vendor-item-nbr').val();
+        var quantity = $modal.find('.vendor-quantity').val();
+
+        if (itemDescription == '') {
+            alert('Please provide item name');
+            return;
+        }
+        
+        if (quantity == '') {
+            alert('Please provide tray item quantity');
+            return;
+        }
+
+        item.createTrayInstrument(trayId, itemDescription, itemNbr, quantity, function (data) {
+            $modal.hide();
+
+            reloadCountsModal();
+        });
+    };
 
     var showNewVendorItem = function($button) {
         var $modal = $('#new-item-modal');
@@ -1057,11 +1090,7 @@ define([
             function () {
                 $('#new-tray-modal').modal('hide');
 
-                $('#select-counts-modal').modal('hide');
-                $('#select-counts-modal').modal('show');
-
-                $('.tray-data').remove();
-                setupItemCountTabs();
+                reloadCountsModal();
             });
     };
 
