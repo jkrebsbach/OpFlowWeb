@@ -48,11 +48,6 @@ define(['jquery', 'deployment'], function($, deployment) {
                 type: 'GET',
                 url: apiBaseUrl + apiEndpoint,
                 data: params,
-                responseType:'blob',
-                xhrFields:{
-                    responseType: 'blob'
-                },
-                //mimeType: 'text/plain; charset=x-user-defined',
                 cache: false,
                 xhr: function(){
                     var xhr = new XMLHttpRequest();
