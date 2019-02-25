@@ -26,6 +26,7 @@ requirejs.config({
         select2: '../vendor/select2/dist/js/select2',
         lightbox: '../vendor/lightbox/js/lightbox.min',
         text: 'vendor/text/text',
+        downloadjs: '../vendor/download.js/download',
         bootstrap: '../vendor/bootstrap/dist/js/bootstrap',
         slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'
     },

@@ -315,7 +315,6 @@ define([
                 $(this).closest('.card-import-section').remove();
             });
 
-        // Event handler for Add Item buttons
         $tabsTarget.on('click',
             '.new-item-btn',
             function(e) {
@@ -323,7 +322,6 @@ define([
                 showAddItemModal($(this).data('item-type'));
             });
 
-        // Event handler for Save New Item button
         $('#add-item-btn').on('click',
             function(e) {
                 e.preventDefault();
@@ -338,7 +336,6 @@ define([
                 );
             });
 
-        // Event handler for Add Surgeon button
         $('#content-app-heading').on('click',
             '#add-surgeon-btn',
             function(e) {

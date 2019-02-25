@@ -43,6 +43,30 @@ define(['jquery', 'deployment'], function($, deployment) {
             });
         },
 
+        getFile: function (apiEndpoint, params, successCallback, theErrorHandler) {
+            $.ajax({
+                type: 'GET',
+                url: apiBaseUrl + apiEndpoint,
+                data: params,
+                responseType:'blob',
+                xhrFields:{
+                    responseType: 'blob'
+                },
+                //mimeType: 'text/plain; charset=x-user-defined',
+                cache: false,
+                xhr: function(){
+                    var xhr = new XMLHttpRequest();
+                    xhr.responseType = 'blob';
+                    return xhr;
+                },
+                headers: {
+                    "Authorization": "Bearer " + localStorage.access_token
+                },
+                success: successCallback,
+                error: theErrorHandler
+            });
+        },
+
         /**
          * Perform an AJAX post request and call the successCallback on success.
          * @param apiEndpoint
@@ -150,6 +174,10 @@ define(['jquery', 'deployment'], function($, deployment) {
          */
         get: function(apiEndpoint, params, successCallback) {
             _methods.get(apiEndpoint, params, successCallback, errorHandler);
+        },
+
+        getFile: function (apiEndpoint, params, successCallback) {
+            _methods.getFile(apiEndpoint, params, successCallback, errorHandler);
         },
 
         /**

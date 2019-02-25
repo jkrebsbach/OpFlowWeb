@@ -4,12 +4,14 @@
 define([
     'jquery',
     'handlebars',
+    'downloadjs',
     'lodash',
     'select2',
     'slider',
     'moment',
     'text!opflow/view/dashboard/app-content-header.html',
     'text!opflow/view/dashboard/flow-step-template.html',
+    'text!opflow/view/dashboard/new-item-modal-template.html',
     'text!opflow/view/dashboard/card-historical-usage-template.html',
     'text!opflow/view/dashboard/use-counts.html',
     'text!opflow/view/dashboard/tray-questions.html',
@@ -37,12 +39,14 @@ define([
 ], function (
     $,
     hbr,
+    downloadjs,
     lodash,
     select2,
     slider,
     moment,
     headerTemplate,
     flowStepTemplate,
+    newItemModalTemplate,
     cardHistoricalUsageTemplate,
     cardItemUseCountTemplate,
     trayQuestionsTemplate,
@@ -86,7 +90,7 @@ define([
     var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
     var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
     var compiledCardTemplate = hbr.compile(cardTemplate);
-
+    var compiledNewItemModalTemplate = hbr.compile(newItemModalTemplate);
             
         /**
          * Initialize the page.
@@ -103,47 +107,42 @@ define([
 
             var $selectCountsModal = $('#select-counts-modal');
 
-            // Event handler for Update Item Use Count button
             $selectCountsModal.on('click', '.update-use-count-button', function (e) {
                 updateSurgeryItemUseCounts();
             });
 
-            // Event handler for New Item For Use button
             $selectCountsModal.on('click', '.new-item-btn', function (e) {
                 showNewItemSurgeryUseModel($(this));
             });
 
-            // Event handler for New Item For Use button
+            $selectCountsModal.on('click', '.export-item-btn', function (e) {
+                exportItemCsv($(this));
+            });
+
             $selectCountsModal.on('click', '.new-tray-button', function (e) {
                 showNewItemSurgeryTrayModel($(this));
             });
 
-            // Event handler for select-all switch command
             $selectCountsModal.on('click', '.select-all', function (e) {
                 toggleSelectAll($(this));
             });
 
-            // Event handler for select-all switch command
             $selectCountsModal.on('click', '.apply-filter-btn', function (e) {
                 applyItemFilter($(this));
             });
 
-            // Event handler for select-all switch command
             $selectCountsModal.on('click', '.clear-filter-btn', function (e) {
                 clearItemFilter($(this));
             });
 
-            // Event handler to update totals on slider changes command
             $selectCountsModal.on('slideStop', '.slider', function (e) {
                 calculateTotals();
             });
 
-            // Event handler to update totals when custom usage changes
             $selectCountsModal.on('input', 'input.custom-item-added', function (e) {
                 calculateTotals();
             });
             
-            // Event handler to update totals when counts change
             $selectCountsModal.on('click', 'input.item-count-pass', function (e) {
                 calculateTotals();
             });
@@ -904,13 +903,19 @@ define([
         /**
          * Displays the New Item For Surgery Use modal
          */
-        var showNewItemSurgeryUseModel = function (button) {
-            var itemType = button.data('item-type');
-            var trayId = button.closest('.tab-pane').data('tray-id');
+        var showNewItemSurgeryUseModel = function ($button) {
+            var itemType = $button.data('item-type');
+            var trayId = $button.closest('.tab-pane').data('tray-id');
 
-            $('#new-item-modal').modal('show');
-            $('.add-new-item-btn').attr('data-tray-id', trayId);
-            $('.add-new-item-btn').attr('data-item-type', itemType);
+            var $modal = $('#new-item-modal');
+            $modal.modal('show');
+            var $modalBody = $modal.find('.modal-body');
+            $modalBody.html('Loading...');
+
+            var tab = {
+                TrayID: trayId,
+                ItemType: itemType
+            };
 
             item.find(itemType,
                 trayId,
@@ -918,26 +923,29 @@ define([
                 function (items) {
                     items = _.sortBy(items, 'ItemDescription');
 
-                    var $newItemSelect = $('select.new-item-select');
-                    $newItemSelect.empty();
-                    $('input.new-item-quantity').val();
+                    var context = {
+                        Tab: tab,
+                        Items: items
+                    };
 
-                    $.each(items,
-                        function (index, currentItem) {
-                            if (currentItem.TrayName == null) {
-                                $newItemSelect.append($('<option></option>').val(currentItem.ItemID)
-                                    .html(currentItem.ItemDescription));
-                            } else {
-                                $newItemSelect.append($('<option></option>')
-                                    .val(currentItem.ItemID + '|' + currentItem.TrayID)
-                                    .html(currentItem.ItemDescription + ' - ' + currentItem.TrayName));
-                            }
-
-                        });
+                    $modal.find('.modal-body').html(compiledNewItemModalTemplate(context));
+                    $modal.find('.select2Theme').select2({ width: '300px' });
                 });
         };
 
-    var showNewItemSurgeryTrayModel = function(button) {
+    var exportItemCsv = function($button) {
+        var trayId = $button.closest('.tab-pane').data('tray-id');
+        var itemType = $button.closest('.tab-pane').data('type');
+
+        item.getTrayExport(trayId, itemType, function (data) {
+            //var base64 = contentType + ';base64,' + window.base64Encode(data);
+            var contentType = 'application/csv';
+            var filename = 'TrayItemExport.csv';
+            download(data, filename, contentType);
+        });
+    };
+
+    var showNewItemSurgeryTrayModel = function($button) {
         $('#new-tray-modal').modal('show');
 
         if (trays == null) {
@@ -975,9 +983,6 @@ define([
             });
     };
 
-        /***
-         * Add new item to surgery for use
-         */
         var addNewItemSurgeryUse = function (button) {
             var quantity = $('.new-item-quantity').val();
             var itemId = $('.new-item-select').val();
@@ -1033,9 +1038,6 @@ define([
             });
     };
 
-        /**
-         * Adjust the needle/sharps count
-         */
         var adjustCounts = function (countType, increment) {
             var input = '#' + countType + '-count-input';
             var newVal = parseInt($(input).val()) + increment;
@@ -1062,9 +1064,6 @@ define([
             });
         };
 
-        /*
-         * Advance to the next step
-         */
         var nextFlowStep = function () {
             var curTime = moment().format('YYYY-MM-DDTHH:mm:ss');
 
