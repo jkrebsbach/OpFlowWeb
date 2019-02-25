@@ -16,6 +16,7 @@ define([
     'text!opflow/view/dashboard/use-counts.html',
     'text!opflow/view/dashboard/tray-questions.html',
     'opflow/controller/debrief',
+    'opflow/controller/card-item-edit',
     'opflow/controller/surgery-procedure',
     'opflow/controller/surgery-surgeon',
     'opflow/controller/team-assignment-partial',
@@ -51,6 +52,7 @@ define([
     cardItemUseCountTemplate,
     trayQuestionsTemplate,
     debriefController,
+    cardItemEditController,
     surgeryProcedureController,
     surgerySurgeonController,
     teamAssignmentController,
@@ -233,6 +235,11 @@ define([
 
             $('#custom-delay-reason-modal').on('click', '.add-delay-reason-button', function (e) {
                 addCustomDelayReason();
+            });
+
+            // Event handler for Select Card modal
+            $('#card-items').on('click', '#edit-card-item-modal-link', function (e) {
+                showEditCardModal();
             });
 
             // Event handler for Toggle Delay button
@@ -463,6 +470,7 @@ define([
 
                     surgery.map(data);
 
+                    $('#card-description').text(surgery.CardDescription);
                     debriefController.loadDebriefSurgery(surgery);
                     surgeryProcedureController.loadProcedureEditSurgery(surgery);
                     surgerySurgeonController.loadSurgeonEditSurgery(surgery);
@@ -471,7 +479,7 @@ define([
                     flowPartial.setFlowId(surgery.FlowID);
                     flowPartial.setSurgeryId(surgery.SurgeryID);
                     flowPartial.refreshPage(null);
-
+                    
                     // Populate page header
                     curStep = null;
 
@@ -908,9 +916,6 @@ define([
             });
         };
 
-        /**
-         * Displays the New Item For Surgery Use modal
-         */
         var showNewItemSurgeryUseModel = function ($button) {
             var itemType = $button.data('item-type');
             var trayId = $button.closest('.tab-pane').data('tray-id');
@@ -1224,6 +1229,15 @@ define([
                     $('#custom-delay-reason-modal').modal('hide');
                     $('#delay-resume-modal').modal('hide');
                 });
+        };
+
+        /**
+         * Displays the Edit Card Item modal
+         */
+        var showEditCardModal = function () {
+            $('#edit-card-modal').modal('show');
+
+            cardItemEditController.showSurgeryEditCard(surgery.SurgeryID, surgery.CardID);
         };
 
         var toggleTrayOpen = function ($checkbox) {

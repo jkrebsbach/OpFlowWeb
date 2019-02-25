@@ -146,7 +146,7 @@
                         <ul class="nav nav-tabs">
                             <li class="active"><a data-toggle="tab" href="#main">Main</a></li>
                             <li><a data-toggle="tab" href="#instructions">Instructions</a></li>
-                            <li><a data-toggle="tab" href="#cardItems">Card Items</a></li>
+                            <li><a data-toggle="tab" href="#card-items">Card Items</a></li>
                             <li><a data-toggle="tab" href="#media">Media</a></li>
                             <li><a data-toggle="tab" href="#equipment">Equipment</a></li>
                             <li><a data-toggle="tab" href="#room">Room</a></li>
@@ -185,7 +185,19 @@
                                 <!-- END COMMENTS TAB -->
 
                             </div>
-                            <div id="cardItems" class="tab-pane fade in">
+                            <div id="card-items" class="tab-pane fade in">
+                                <div class="row">
+                                    <div class="col col-10 col-lg-10 pull-left">
+                                        <h3>
+                                            Card:  <span id="card-description"></span>
+                                        </h3>
+                                    </div>
+                                    <div class="col col-2 col-lg-2 pull-right">
+                                        <button type="button" class="btn btn-success" id="edit-card-item-modal-link">
+                                                Edit Items
+                                        </button>
+                                    </div>
+                                </div>
 
                                 <!-- CARD ITEMS TAB -->
                                 <div class="card-target"></div>
