@@ -1025,7 +1025,26 @@ define([
         };
 
     var showNewVendorItem = function($button) {
-        alert('here');
+        var $modal = $('#new-item-modal');
+        $modal.find('.edit-item-field').show();
+
+        var trayId = $button.data('tray-id');
+        
+        $('.new-vendor-item-btn').hide();
+
+        item.getCollectionTrays(trayId, function(trays) {
+            var $vendorTraySelect = $modal.find('.vendor-tray-name');
+            $vendorTraySelect.empty();
+            
+            $.each(trays, function (index, tray) {
+                    $vendorTraySelect.append($('<option></option>').val(tray.TrayID)
+                        .html(tray.TrayName));
+                });
+
+            $modal.find('.vendor-item-description').val('');
+            $modal.find('.vendor-item-nbr').val('');
+            $modal.find('.vendor-quantity').val('');
+        });
     };
 
     var addNewTraySurgeryUse = function(button) {

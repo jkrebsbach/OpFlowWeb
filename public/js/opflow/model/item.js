@@ -48,6 +48,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getCollectionTrays: function(itemId, successCallback) {
+            opflowXhr.get(
+                '/api/item/collectionTrays',
+                {
+                    itemId: itemId
+                },
+                successCallback
+            );
+        },
+
         getTrayQuestions: function(itemId, successCallback) {
             opflowXhr.get(
                 '/api/item/trayQuestions',

@@ -25,9 +25,12 @@
         <button class="btn btn-success apply-filter-btn" type="button">FILTER</button>
         <button class="btn btn-success clear-filter-btn" type="button">CLEAR</button>
     </div>
+    
+    {{#ifvalue ItemType value='COLLECTION'}}
     <div class="col-xs-2">
         <button class="btn btn-success export-item-btn" type="button" data-item-type="{{ItemType}}">EXPORT CSV</button>
     </div>
+    {{/ifvalue}}
 </div>
 <table class="table table-hover">
     <thead>
