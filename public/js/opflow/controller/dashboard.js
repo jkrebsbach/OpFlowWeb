@@ -154,6 +154,10 @@ define([
             $('#new-item-modal').on('click', '.add-new-item-btn', function (e) {
                 addNewItemSurgeryUse($(this));
             });
+            
+            $('#new-item-modal').on('click', '.new-vendor-item-btn', function (e) {
+                showNewVendorItem($(this));
+            });
 
             $('#new-tray-modal').on('click', '.add-new-tray-button', function (e) {
                 addNewTraySurgeryUse($(this));
@@ -983,12 +987,12 @@ define([
             });
     };
 
-        var addNewItemSurgeryUse = function (button) {
+        var addNewItemSurgeryUse = function ($button) {
             var quantity = $('.new-item-quantity').val();
             var itemId = $('.new-item-select').val();
 
-            var itemType = button.data('item-type');
-            var trayId = button.data('tray-id');
+            var itemType = $button.data('item-type');
+            var trayId = $button.data('tray-id');
             if (trayId == '')
                 trayId = null;
 
@@ -1019,6 +1023,10 @@ define([
                     setupItemCountTabs();
                 });
         };
+
+    var showNewVendorItem = function($button) {
+        alert('here');
+    };
 
     var addNewTraySurgeryUse = function(button) {
         var itemId = $('.new-tray-select').val();

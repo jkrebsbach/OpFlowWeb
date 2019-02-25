@@ -14,7 +14,7 @@
             <select class="form-control select2Theme new-item-select">
                 {{#each this.Items}}
                 {{#if this.TrayName}}
-                <option value="{{this.ItemID}}|{{this.TrayID}}">{{this.ItemDescription}}</option>
+                <option value="{{this.ItemID}}|{{this.TrayID}}">{{this.ItemDescription}} - {{this.TrayName}}</option>
                 {{else}}
                 <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
                 {{/if}}
