@@ -10,26 +10,18 @@
     </tr>
     </thead>
     <tbody>
+    {{#each this}}
     <tr>
-        <td>Clamp</td>
-        <td>Vascular</td>
-        <td>4</td>
-        <td>N</td>
-        <td>2</td>
+        <td>{{InstrumentName}}</td>
+        <td>{{TrayName}}</td>
+        <td>{{QtyOpen}}</td>
+        <td></td>
+        <td>{{QtyUsed}}</td>
         <td>
-            <input type="checkbox" />
+            <input type="checkbox"/>
         </td>
     </tr>
-    <tr>
-        <td>Clamp</td>
-        <td>Vascular</td>
-        <td>4</td>
-        <td>N</td>
-        <td>2</td>
-        <td>
-            <input type="checkbox" />
-        </td>
-    </tr>
+    {{/each}}
     </tbody>
 </table>
                                 
