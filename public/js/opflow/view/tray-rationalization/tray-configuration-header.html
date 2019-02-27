@@ -1,12 +1,36 @@
 <div class="row">
     <div class="col-sm-3">Specialty</div>
-    <div class="col-sm-3">MULTI-SELECT</div>
+    <div class="col-sm-3">
+        <select id="config-specialty" class="select2" multiple="multiple">
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
     <div class="col-sm-3">Tray</div>
-    <div class="col-sm-3">MULTI-SELECT</div>
+    <div class="col-sm-3">
+        <select id="config-specialty" class="select2" multiple="multiple">
+            {{#each Trays}}
+            <option value="{{ItemMasterID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
 </div>
 <div class="row">
     <div class="col-sm-3">Surgeon</div>
-    <div class="col-sm-3">MULTI-SELECT</div>
+    <div class="col-sm-3">
+        <select id="config-specialty" class="select2" multiple="multiple">
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
     <div class="col-sm-3">Card</div>
-    <div class="col-sm-3">MULTI-SELECT</div>
+    <div class="col-sm-3">
+        <select id="config-specialty" class="select2" multiple="multiple">
+            {{#each Cards}}
+            <option value="{{CardID}}">{{OwnerLastName}} - {{CardDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
 </div>

@@ -27,6 +27,9 @@
     <!-- =============== PAGE VENDOR STYLES ===============-->
     <!-- WEATHER ICONS-->
     <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- SELECT2-->
+    <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
+    <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
     <!-- =============== BOOTSTRAP STYLES ===============-->
     <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
     <!-- =============== APP STYLES ===============-->
@@ -51,7 +54,7 @@
         var OpFlow = OpFlow || {};
         // Load global modules -- do not edit this line
         // Functionality that is common to all pages in the app is managed from the global.js module.
-        require(['/js/global.js'], function() {
+        require(['/js/global.js'], function () {
             require(['opflow/controller/tray-rationalization']);
         });
     </script>
@@ -152,8 +155,6 @@
                             <div id="config" class="tab-pane fade in active">
                                 <div id="tray-configuration-header"></div>
                                 <div id="tray-configuration-list"></div>
-                                
-                                <button class="btn btn-success">Add Items to Proposed Tray</button>
                             </div>
                             <div id="compare" class="tab-pane fade in">
                                 <div id="tray-comparison-header"></div>
@@ -164,8 +165,6 @@
                             <div id="detail" class="tab-pane fade in">
                                 <div id="tray-detail-header"></div>
                                 <div id="tray-detail-list"></div>
-
-                                <button class="btn btn-success">Update Proposed Tray</button>
                             </div>
                         </div>
                     </div>

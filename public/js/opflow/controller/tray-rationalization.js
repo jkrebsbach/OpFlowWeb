@@ -5,6 +5,7 @@ define(['jquery',
         'handlebars', 
         'moment',
         'datepicker',
+        'select2',
         'opflow/model/administration',
         'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-list.html',  
@@ -12,7 +13,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-comparison-list.html',  
         'text!opflow/view/tray-rationalization/tray-detail-header.html', 
         'text!opflow/view/tray-rationalization/tray-detail-list.html' ], 
-    function($, hbr, moment, datepicker, admin, 
+    function($, hbr, moment, datepicker, select2, admin, 
         configurationHeadertemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate) {
@@ -30,11 +31,9 @@ define(['jquery',
      */
     var init = function() {
 
-        $("#content-app-heading").on("click",
-            '#searchButton',
-            function() {
-                searchUsersByOption();
-            });
+        $('#tray-configuration-list').on('change', '.select2', loadConfiguration);
+        $('#tray-comparison-list').on('change', '.select2', loadComparison);
+        $('#tray-detail-list').on('change', '.select2', loadDetail);
 
         refreshPage();
     };
@@ -42,12 +41,47 @@ define(['jquery',
     var refreshPage = function () {
 
         admin.getTrayRationalization(function(data) {
-            
-            // Asynchronously load and compile the content-app-header template for this page.
-            var context = { opflow: OpFlow };
-            $('#content-app-heading').html(compiledConfigHdr(context));
+            $('#tray-configuration-header').html(compiledConfigHdr(data));
+            $('#tray-comparison-header').html(compiledCompareHdr(data));
+            $('#tray-detail-header').html(compiledDetailHdr(data));
+
+            var $selectDivs = $('.select2');
+            $selectDivs.select2({width: '400px'});
+
+            $selectDivs.on('change', function(e) {
+                var $target = (e.target);
+
+                var tab = $target.closest('.tab-pane').id;
+                switch (tab) {
+                    case 'config':
+                        loadConfiguration();
+                        break;
+                    case 'compare':
+                        loadComparison();
+                        break;
+                    case 'detail':
+                        loadDetail();
+                        break;
+                }
+            });
         });
     };
+
+        var loadConfiguration = function() {
+            admin.getTrayRationalizationConfig(function(data) {
+                $('#tray-configuration-list').html(compiledConfigList(data));
+            });
+        };
+
+        var loadComparison = function() {
+            var data = {};
+            $('#tray-comparison-list').html(compiledCompareList(data));
+        };
+
+        var loadDetail = function() {
+            var data = {};
+            $('#tray-detail-list').html(compiledDetailList(data));
+        };
 
     // Initialize the page.
     init();
