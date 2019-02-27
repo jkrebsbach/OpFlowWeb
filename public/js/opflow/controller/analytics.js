@@ -6,19 +6,15 @@ define([
     'handlebars',
     'lodash',
     'opflow/model/analytics',
-    'text!opflow/view/analytics/app-content-header.html',
-    'text!opflow/view/analytics/tray-rationalization-template.html'
+    'text!opflow/view/analytics/app-content-header.html'
 ], function(
     $,
     hbr,
     lodash,
     analytics,
-    headerTemplate,
-    trayRationalizationTemplate
+    headerTemplate
 ) {
 
-    var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
-    
     var init = function() {
         var $contentAppHeading = $('#content-app-heading');
 
