@@ -65,10 +65,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
-        getTrayRationalizationConfig: function (successCallback) {
-            opflowXhr.get(
+        trayRationalizationConfig: function (specialties, trays, surgeons, cards, successCallback) {
+            opflowXhr.post(
                 '/api/administration/trayRationalizationConfig',
                 {
+                    Specialties: specialties,
+                    Trays: trays,
+                    Surgeons: surgeons,
+                    Cards: cards
                 },
                 successCallback
             );
@@ -93,11 +97,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        /**
-         * Passes the Surgery object having the specified id to the success callback.
-         * @param id
-         * @param function successCallback
-         */
         caseOverview: function (beginDate, endDate, specialtyId, bundleId, successCallback) {
             opflowXhr.get(
                 '/api/administration/caseOverview?' + $.param(

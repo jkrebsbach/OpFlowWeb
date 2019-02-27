@@ -68,7 +68,12 @@ define(['jquery',
     };
 
         var loadConfiguration = function() {
-            admin.getTrayRationalizationConfig(function(data) {
+            var specialties = $('#config-specialty').val();
+            var trays = $('#config-tray').val();
+            var surgeons = $('#config-surgeon').val();
+            var cards = $('#config-card').val();
+
+            admin.trayRationalizationConfig(specialties, trays, surgeons, cards, function(data) {
                 $('#tray-configuration-list').html(compiledConfigList(data));
             });
         };

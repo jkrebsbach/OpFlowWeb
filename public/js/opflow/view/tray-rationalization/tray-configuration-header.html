@@ -9,7 +9,7 @@
     </div>
     <div class="col-sm-3">Tray</div>
     <div class="col-sm-3">
-        <select id="config-specialty" class="select2" multiple="multiple">
+        <select id="config-tray" class="select2" multiple="multiple">
             {{#each Trays}}
             <option value="{{ItemMasterID}}">{{ItemDescription}}</option>
             {{/each}}
@@ -19,7 +19,7 @@
 <div class="row">
     <div class="col-sm-3">Surgeon</div>
     <div class="col-sm-3">
-        <select id="config-specialty" class="select2" multiple="multiple">
+        <select id="config-surgeon" class="select2" multiple="multiple">
             {{#each Surgeons}}
             <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
             {{/each}}
@@ -27,7 +27,7 @@
     </div>
     <div class="col-sm-3">Card</div>
     <div class="col-sm-3">
-        <select id="config-specialty" class="select2" multiple="multiple">
+        <select id="config-card" class="select2" multiple="multiple">
             {{#each Cards}}
             <option value="{{CardID}}">{{OwnerLastName}} - {{CardDescription}}</option>
             {{/each}}
