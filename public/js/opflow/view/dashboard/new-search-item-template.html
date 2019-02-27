@@ -1,0 +1,19 @@
+<div class="row">
+    <div class="col col-5 col-sm-5">
+        <select class="form-control select2Theme new-item-select">
+            {{#each this.Items}}
+            {{#if this.TrayName}}
+            <option value="{{this.ItemID}}|{{this.TrayID}}">{{this.ItemDescription}} - {{this.TrayName}}</option>
+            {{else}}
+            <option value="{{this.ItemID}}">{{this.ItemDescription}}</option>
+            {{/if}}
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-5 col-sm-5">
+        <input type="number" class="form-control new-item-quantity" style="width: 50%; display: inline;" value="1" />
+        <a class="pull-right nav-link extra-search-item-btn" href="#">
+            <em class="fa fa-plus"></em>
+        </a>
+    </div>
+</div>

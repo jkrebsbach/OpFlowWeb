@@ -14,6 +14,8 @@ define([
     'text!opflow/view/dashboard/new-item-modal-template.html',
     'text!opflow/view/dashboard/card-historical-usage-template.html',
     'text!opflow/view/dashboard/use-counts.html',
+    'text!opflow/view/dashboard/new-search-item-template.html',
+    'text!opflow/view/dashboard/new-create-item-template.html',
     'text!opflow/view/dashboard/tray-questions.html',
     'opflow/controller/debrief',
     'opflow/controller/card-item-edit',
@@ -50,6 +52,8 @@ define([
     newItemModalTemplate,
     cardHistoricalUsageTemplate,
     cardItemUseCountTemplate,
+    newSearchItemTemplate,
+    newCreateItemTemplate,
     trayQuestionsTemplate,
     debriefController,
     cardItemEditController,
@@ -90,6 +94,8 @@ define([
     var compiledHeaderTemplate = hbr.compile(headerTemplate);
     var compiledFlowStepTemplate = hbr.compile(flowStepTemplate);
     var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+    var compiledNewSearchItemTemplate = hbr.compile(newSearchItemTemplate);
+    var compiledNewCreateItemTemplate = hbr.compile(newCreateItemTemplate);
     var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
     var compiledCardTemplate = hbr.compile(cardTemplate);
     var compiledNewItemModalTemplate = hbr.compile(newItemModalTemplate);
@@ -156,9 +162,21 @@ define([
             $('#new-item-modal').on('click', '.add-new-item-btn', function (e) {
                 addNewItemSurgeryUse($(this));
             });
+
+            $('#new-item-modal').on('click', '.extra-search-item-btn', function (e) {
+                e.preventDefault();
+
+                extraNewItemSurgeryUse($(this));
+            });
             
             $('#new-item-modal').on('click', '.create-new-item-btn', function (e) {
                 createNewItemSurgeryUse($(this));
+            });
+            
+            $('#new-item-modal').on('click', '.extra-create-item-btn', function (e) {
+                e.preventDefault();
+
+                extraCreateNewItemSurgeryUse($(this));
             });
             
             $('#new-item-modal').on('click', '.new-vendor-item-btn', function (e) {
@@ -1029,6 +1047,12 @@ define([
                 });
         };
 
+    var extraNewItemSurgeryUse = function($button) {
+        var $pnl = $('#new-item-modal').find('.search-item-pnl');
+
+        $pnl.append(compiledNewSearchItemTemplate({}));
+    };
+
     var reloadCountsModal = function() {
         $('#select-counts-modal').modal('hide');
         $('#select-counts-modal').modal('show');
@@ -1062,6 +1086,12 @@ define([
         });
     };
 
+    var extraCreateNewItemSurgeryUse = function($button) {
+        var $pnl = $('#new-item-modal').find('.create-item-pnl');
+
+        $pnl.append(compiledNewCreateItemTemplate({}));
+    };
+
     var showNewVendorItem = function($button) {
         var $modal = $('#new-item-modal');
         $modal.find('.edit-item-field').show();
@@ -1081,7 +1111,7 @@ define([
 
             $modal.find('.vendor-item-description').val('');
             $modal.find('.vendor-item-nbr').val('');
-            $modal.find('.vendor-quantity').val('');
+            $modal.find('.vendor-quantity').val('1');
         });
     };
 
