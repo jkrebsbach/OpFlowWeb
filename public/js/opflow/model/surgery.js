@@ -413,7 +413,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param quantity
          * @param successCallback
          */
-        addSurgeryItem: function (surgeryId, trayId, itemId, quantity, successCallback)
+        addSurgeryItem: function (surgeryId, items, successCallback)
         {
             opflowXhr.post(
                 '/api/surgery/addSurgeryItemUse?' + $.param(
@@ -421,9 +421,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                         surgeryId: surgeryId
                     }),
                 {
-                    TrayID: trayId,
-                    ItemID: itemId,
-                    Quantity: quantity
+                    Items: items
                 },
                 successCallback
             );

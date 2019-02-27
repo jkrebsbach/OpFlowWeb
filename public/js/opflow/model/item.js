@@ -80,13 +80,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        createTrayInstrument: function(trayId, instrumentName, instrumentNbr, quantity, successCallback) {
+        createTrayInstrument: function(trayId, instruments, successCallback) {
             opflowXhr.put(
                 '/api/item/trayInstrument?trayId=' + trayId,
                 {
-                    instrumentName: instrumentName,
-                    InstrumentNbr: instrumentNbr,
-                    Quantity: quantity
+                    Instruments: instruments
                 },
                 successCallback
             );

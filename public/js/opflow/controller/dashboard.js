@@ -169,6 +169,12 @@ define([
                 extraNewItemSurgeryUse($(this));
             });
             
+            $('#new-item-modal').on('click', '.delete-search-item-btn', function (e) {
+                e.preventDefault();
+
+                deleteNewItemSurgeryUse($(this));
+            });
+            
             $('#new-item-modal').on('click', '.create-new-item-btn', function (e) {
                 createNewItemSurgeryUse($(this));
             });
@@ -177,6 +183,12 @@ define([
                 e.preventDefault();
 
                 extraCreateNewItemSurgeryUse($(this));
+            });
+            
+            $('#new-item-modal').on('click', '.delete-create-item-btn', function (e) {
+                e.preventDefault();
+
+                deleteCreateNewItemSurgeryUse($(this));
             });
             
             $('#new-item-modal').on('click', '.new-vendor-item-btn', function (e) {
@@ -934,6 +946,7 @@ define([
             });
         };
 
+    var modalItems = null;
         var showNewItemSurgeryUseModel = function ($button) {
             var itemType = $button.data('item-type');
             var trayId = $button.closest('.tab-pane').data('tray-id');
@@ -953,6 +966,8 @@ define([
                 null,
                 function (items) {
                     items = _.sortBy(items, 'ItemDescription');
+                    
+                    modalItems = items;
 
                     var context = {
                         Tab: tab,
@@ -1015,30 +1030,40 @@ define([
     };
 
         var addNewItemSurgeryUse = function ($button) {
-            var quantity = $('.new-item-quantity').val();
-            var itemId = $('.new-item-select').val();
+            var items = new Array();
 
-            var itemType = $button.data('item-type');
-            var trayId = $button.data('tray-id');
-            if (trayId == '')
-                trayId = null;
+            $.each($('.search-item-pnl .extra-item'), function() {
+                var $searchItem = $(this);
 
-            if (quantity == '') {
-                alert('Please enter quantity');
-                return;
-            }
+                var quantity = $searchItem.find('.new-item-quantity').val();
+                var itemId = $searchItem.find('.new-item-select').val();
 
-            if (itemType == 'COLLECTION') {
-                // parse tray & item out from select val
-                var tokens = itemId.split('|');
-                itemId = tokens[0];
-                trayId = tokens[1];
-            }
+                var itemType = $button.data('item-type');
+                var trayId = $button.data('tray-id');
+                if (trayId == '')
+                    trayId = null;
 
+                if (quantity == '') {
+                    alert('Please enter quantity');
+                    return;
+                }
+
+                if (itemType == 'COLLECTION') {
+                    // parse tray & item out from select val
+                    var tokens = itemId.split('|');
+                    itemId = tokens[0];
+                    trayId = tokens[1];
+                }
+
+                items.push({
+                    TrayID: trayId,
+                    ItemID: itemId,
+                    Quantity: quantity
+                });
+            });
+            
             surgery.addSurgeryItem(surgeryId,
-                trayId,
-                itemId,
-                quantity,
+                items,
                 function () {
                     $('#new-item-modal').modal('hide');
                     $('.new-item-quantity').val('0');
@@ -1048,9 +1073,21 @@ define([
         };
 
     var extraNewItemSurgeryUse = function($button) {
+        var context = {
+            Items: modalItems
+        };
+
         var $pnl = $('#new-item-modal').find('.search-item-pnl');
 
-        $pnl.append(compiledNewSearchItemTemplate({}));
+        $pnl.append(compiledNewSearchItemTemplate(context));
+
+        $pnl.constructor('.select2Theme').select2({ width: '300px' });
+    };
+
+    var deleteNewItemSurgeryUse = function($button) {
+        var $row = $button.closest('.extra-item');
+
+        $row.remove();
     };
 
     var reloadCountsModal = function() {
@@ -1063,23 +1100,35 @@ define([
 
     var createNewItemSurgeryUse = function($button) {
         var $modal = $('#new-item-modal');
-
         var trayId = $modal.find('.vendor-tray-name').val();
-        var instrumentName = $modal.find('.vendor-item-description').val();
-        var instrumentNbr = $modal.find('.vendor-item-nbr').val();
-        var quantity = $modal.find('.vendor-quantity').val();
+            
+        var items = new Array();
 
-        if (instrumentName == '') {
-            alert('Please provide instrument name');
-            return;
-        }
+        $.each($('.create-item-pnl .extra-item'), function() {
+            var $extraItem = $(this);
+
+            var instrumentName = $modal.find('.vendor-item-description').val();
+            var instrumentNbr = $modal.find('.vendor-item-nbr').val();
+            var quantity = $modal.find('.vendor-quantity').val();
+
+            if (instrumentName == '') {
+                alert('Please provide instrument name');
+                return;
+            }
         
-        if (quantity == '') {
-            alert('Please provide tray instrument quantity');
-            return;
-        }
+            if (quantity == '') {
+                alert('Please provide tray instrument quantity');
+                return;
+            }
 
-        item.createTrayInstrument(trayId, instrumentName, instrumentNbr, quantity, function (data) {
+            items.push({
+                InstrumentName: instrumentName,
+                InstrumentNbr: instrumentNbr,
+                Quantity: quantity
+            });
+        });
+
+        item.createTrayInstrument(trayId, items, function (data) {
             $modal.modal('hide');
 
             reloadCountsModal();
@@ -1088,8 +1137,14 @@ define([
 
     var extraCreateNewItemSurgeryUse = function($button) {
         var $pnl = $('#new-item-modal').find('.create-item-pnl');
-
         $pnl.append(compiledNewCreateItemTemplate({}));
+        
+    };
+
+    var deleteCreateNewItemSurgeryUse = function($button) {
+        var $row = $button.closest('.extra-item');
+
+        $row.remove();
     };
 
     var showNewVendorItem = function($button) {
