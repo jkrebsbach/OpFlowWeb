@@ -119,9 +119,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        newProposedTray: function(trayName, instruments, successCallback) {
+        addProposedTrayItems: function(proposedTrayId, trayName, instruments, successCallback) {
             opflowXhr.post(
-                '/api/administration/proposedTray',
+                '/api/administration/proposedTray?' + $.param({
+                    proposedTrayId: proposedTrayId
+                }),
                 {
                     TrayName: trayName,
                     Instruments: instruments
@@ -133,6 +135,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         getProposedTrays: function(successCallback) {
             opflowXhr.get(
                 '/api/administration/proposedTray',
+                {
+                },
+                successCallback
+            );
+        },
+
+        getProposedTrayInstruments: function(proposedTrayId, successCallback) {
+            opflowXhr.get(
+                '/api/administration/proposedTrayInstrument?' + $.param({
+                    proposedTrayId: proposedTrayId
+                }),
                 {
                 },
                 successCallback

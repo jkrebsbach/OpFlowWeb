@@ -201,12 +201,12 @@
         </footer>
     </div>
 
-    <!-- Dashboard help modal -->
+
     <div class="modal" id="new-tray-modal" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <div id="lightbox-modal-title" class="modal-title">
+                    <div class="modal-title">
                         <div class="row">
                             <div class="col col-10 col-lg-10 p-lg">
                                 <h5 class="modal-title">New Proposed Tray</h5>
@@ -221,28 +221,81 @@
                 </div>
                 <div class="modal-body">
                     <div class="container">
-                        <div class="row read-item-field">
-                            <div class="col-sm-3">
-                                Add to Proposed Tray:
+                        <div class="read-item-field">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    Add to Proposed Tray:
+                                </div>
+                                <div class="col-sm-7">
+                                    <select class="proposed-tray-select form-control"></select>
+                                </div>
+                                <div class="col-sm-2">
+                                    <button class="btn btn-info new-tray-btn">New Tray</button>
+                                </div>
                             </div>
-                            <div class="col-sm-7">
-                                <select class="proposed-tray-select form-control"></select>
+                            <div class="row">
+                                <div class="proposed-tray-instruments"></div>
                             </div>
-                            <div class="col-sm-2">
-                                <button class="btn btn-info new-tray-btn">New Tray</button>
+                            <div class="row">
+                                <button class="btn btn-success add-tray-item-btn" data-type="ADD">Add Items</button>
                             </div>
                         </div>
-                        <div class="row edit-item-field">
-                            <div class="col-sm-3">
-                                New Tray Name:
+                        <div class="edit-item-field">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    New Tray Name:
+                                </div>
+                                <div class="col-sm-7">
+                                    <input type="text" class="new-tray-name form-control" />
+                                </div>
+                                <div class="col-sm-2">
+                                    <button class="btn btn-info existing-tray-btn">Existing Tray</button>
+                                </div>
                             </div>
-                            <div class="col-sm-9">
-                                <input type="text" class="new-tray-name form-control" />
+                            <hr />
+                            <div class="row">
+                                <button class="btn btn-success add-tray-item-btn" data-type="NEW">Add Items</button>
                             </div>
                         </div>
-                        <hr />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="review-tray-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
                         <div class="row">
-                            <button id="create-tray-btn" class="btn btn-success">Create</button>
+                            <div class="col col-10 col-lg-10 p-lg">
+                                <h5 class="modal-title">Review Proposed Tray</h5>
+                            </div>
+                            <div class="col col-2 col-lg-2 p-lg">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="container">
+
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a data-toggle="tab" href="#items">Tray Items</a></li>
+                            <li><a data-toggle="tab" href="#cards">Card List</a></li>
+                        </ul>
+                        <div class="tab-content">
+                            <div id="items" class="tab-pane fade in active">
+                                These are the items in the proposed tray
+                            </div>
+                            <div id="cards" class="tab-pane fade in">
+                                These are the cards covered by the tray
+                            </div>
                         </div>
                     </div>
                 </div>

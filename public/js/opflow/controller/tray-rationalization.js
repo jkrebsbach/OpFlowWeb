@@ -13,11 +13,13 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-comparison-header.html', 
         'text!opflow/view/tray-rationalization/tray-comparison-list.html',  
         'text!opflow/view/tray-rationalization/tray-detail-header.html', 
-        'text!opflow/view/tray-rationalization/tray-detail-list.html' ], 
+        'text!opflow/view/tray-rationalization/tray-detail-list.html', 
+        'text!opflow/view/tray-rationalization/proposed-tray-instruments.html' ], 
     function($, hbr, moment, lodash, datepicker, select2, admin, 
         configurationHeadertemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
-        detailHeadertemplate, detailListTemplate) {
+        detailHeadertemplate, detailListTemplate,
+        proposedTrayInstruments) {
 
         var compiledConfigHdr = hbr.compile(configurationHeadertemplate);
         var compiledConfigList = hbr.compile(configurationListTemplate);
@@ -25,6 +27,8 @@ define(['jquery',
         var compiledCompareList = hbr.compile(comparisonListTemplate);
         var compiledDetailHdr = hbr.compile(detailHeadertemplate);
         var compiledDetailList = hbr.compile(detailListTemplate);
+
+        var compiledProposedTrayInstruments = hbr.compile(proposedTrayInstruments);
 
         var surgeons = null;
 
@@ -37,10 +41,13 @@ define(['jquery',
         $('#tray-configuration-list').on('click', ' .add-tray-btn', addProposedTray);
         
         $('.new-tray-btn').on('click', showNewProposedTray);
+        $('.existing-tray-btn').on('click', showExistingProposedTray);
 
-        $('#create-tray-btn').on('click', createProposedTray);
+        $('.add-tray-item-btn').on('click', createProposedTray);
 
         $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
+        
+        $('#new-tray-modal').on('change', '.proposed-tray-select', loadProposedInstruments);
 
         refreshPage();
     };
@@ -74,6 +81,14 @@ define(['jquery',
             loadComparison();
         });
     };
+        
+        var loadProposedInstruments = function() {
+            var proposedTrayId = $('.proposed-tray-select').val();
+
+            admin.getProposedTrayInstruments(proposedTrayId, function(data) {
+                $('.proposed-tray-instruments').html(compiledProposedTrayInstruments(data));
+            });
+        };
 
         var getConfigInstruments = function() {
             var instruments = new Array();
@@ -116,6 +131,8 @@ define(['jquery',
                         .attr('value', this.TrayID)
                         .text(this.TrayName));
                 });
+
+                loadProposedInstruments();
             });
         };
 
@@ -124,9 +141,21 @@ define(['jquery',
             $('#new-tray-modal').find('.edit-item-field').show();
         };
 
+        var showExistingProposedTray = function(e) {
+            $('#new-tray-modal').find('.read-item-field').show();
+            $('#new-tray-modal').find('.edit-item-field').hide();
+        };
+
         var createProposedTray = function(e) {
+            var $button = $(e.target);
+            var type = $button.data('type');
+
+            var proposedTrayId = $('.proposed-tray-select').val();
             var trayName = $('.new-tray-name').val();
             var instruments = getConfigInstruments();
+
+            if (type == 'NEW')
+                proposedTrayId = null;
 
             if (trayName == '') {
                 alert('Please provide name for new tray');
@@ -135,11 +164,9 @@ define(['jquery',
 
             $('#new-tray-modal').modal('hide');
 
-            admin.newProposedTray(trayName, instruments, function(data) {
-                $('.nav-tabs a[href="#compare"]').tab('show');
-
-                var proposedTrayId = data;
-                reloadProposedTrays(proposedTrayId);
+            admin.addProposedTrayItems(proposedTrayId, trayName, instruments, function(data) {
+                
+                $('#review-tray-modal').modal('show');
             });
         };
 
@@ -184,22 +211,6 @@ define(['jquery',
                 });
             }
             
-        };
-
-        var reloadProposedTrays = function(proposalId) {
-            admin.getProposedTrays(function(trays) {
-                var $traySelect = $('#tray-comparison-header .config-tray');
-                $traySelect.empty();
-  
-                $.each(trays, function() {
-                    $traySelect.append($('<option></option')
-                        .attr('value', this.TrayID)
-                        .text(this.TrayName));
-                });
-
-                $traySelect.val(proposalId);
-                loadComparison();
-            });
         };
 
         var loadConfiguration = function() {
