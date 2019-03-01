@@ -34,9 +34,11 @@ define(['jquery',
      */
     var init = function() {
 
-        $('#tray-configuration-list').on('change', '.select2', loadConfiguration);
-        $('#tray-comparison-list').on('change', '.select2', loadComparison);
-        $('#tray-detail-list').on('change', '.select2', loadDetail);
+        $('#tray-configuration-list').on('click', ' .new-tray-btn', newProposedTray);
+        
+        $('#create-tray-btn').on('click', createProposedTray);
+
+        $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
 
         refreshPage();
     };
@@ -61,13 +63,61 @@ define(['jquery',
                 .on('change', loadConfiguration);
 
             
-            $('#tray-comparison-header .config-tray').select2({ width: '400px' })
+            $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
                 .on('change', loadComparison);
             
             $('#tray-detail-header .config-tray').select2({ width: '400px' })
                 .on('change', loadDetail);
         });
     };
+
+        var getConfigInstruments = function() {
+            var instruments = new Array();
+            $.each($('#tray-configuration-list .config-row'),
+                function() {
+                    var $row = $(this);
+                    var $checkbox = $row.find('.config-item-chk');
+                    if ($checkbox.prop('checked')) {
+                        instruments.push({
+                            InstrumentID: $row.data('instrument-id'),
+                            Quantity: $row.data('quantity')
+                        });
+                    }
+                });
+
+            return instruments;
+        };
+
+        var newProposedTray = function(e) {
+            var instruments = getConfigInstruments();
+
+            if (instruments.length == 0) {
+                alert('No instruments selected for tray');
+                return;
+            }
+
+            $('.new-tray-name').val('');
+            $('#new-tray-modal').modal('show');
+        };
+
+        var createProposedTray = function(e) {
+            var trayName = $('.new-tray-name').val();
+            var instruments = getConfigInstruments();
+
+            if (trayName == '') {
+                alert('Please provide name for new tray');
+                return;
+            }
+
+            $('#new-tray-modal').modal('hide');
+
+            admin.newProposedTray(trayName, instruments, function(data) {
+                $('.nav-tabs a[href="#compare"]').tab('show');
+
+                var proposedTrayId = data;
+                reloadProposedTrays(proposedTrayId);
+            });
+        };
 
     var specialtyChanged = function(e) {
         var specialties = $(e.target).val();
@@ -112,6 +162,22 @@ define(['jquery',
             
         };
 
+        var reloadProposedTrays = function(proposalId) {
+            admin.getProposedTrays(function(trays) {
+                var $traySelect = $('#tray-comparison-header .config-tray');
+                $traySelect.empty();
+  
+                $.each(trays, function() {
+                    $traySelect.append($('<option></option')
+                        .attr('value', this.TrayID)
+                        .text(this.TrayName));
+                });
+
+                $traySelect.val(proposalId);
+                loadComparison();
+            });
+        };
+
         var loadConfiguration = function() {
             var $header = $('#tray-configuration-header');
             
@@ -126,8 +192,13 @@ define(['jquery',
         };
 
         var loadComparison = function() {
-            var data = {};
-            $('#tray-comparison-list').html(compiledCompareList(data));
+            var trayProposalId = $('.compare-tray').val();
+            var overlap = $('.compare-overlap').val();
+            var buffer = $('.compare-buffer').val();
+
+            admin.trayRationalizationCompare(trayProposalId, overlap, buffer, function(data) {
+                $('#tray-comparison-list').html(compiledCompareList(data));
+            });
         };
 
         var loadDetail = function() {

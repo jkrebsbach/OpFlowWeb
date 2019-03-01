@@ -1,16 +1,16 @@
 <div class="row">
     <div class="col-sm-3">Tray Summary Comparison</div>
     <div class="col-sm-3">
-        <select class="select2 config-tray">
+        <select class="select2 compare-tray">
             <option value="">All Trays</option>
-            {{#each Trays}}
-            <option value="{{ItemMasterID}}">{{ItemDescription}}</option>
+            {{#each ProposedTrays}}
+            <option value="{{TrayID}}">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>
     <div class="col-sm-3">% of Same Instruments</div>
     <div class="col-sm-3">
-        <select class="form-control">
+        <select class="form-control compare-overlap compare-select">
             <option value="30">30%</option>
             <option value="40">40%</option>
             <option value="50">50%</option>
@@ -25,7 +25,7 @@
 <div class="row">
     <div class="col-sm-3">% Buffer size for used instruments</div>
     <div class="col-sm-3">
-        <select class="form-control">
+        <select class="form-control compare-buffer compare-select">
             <option value="5">5%</option>
             <option value="10">10%</option>
             <option value="15">15%</option>

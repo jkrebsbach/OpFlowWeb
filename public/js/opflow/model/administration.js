@@ -87,6 +87,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+        
+        trayRationalizationCompare: function (trayProposalId, overlap, buffer, successCallback) {
+            opflowXhr.post(
+                '/api/administration/trayRationalizationCompare',
+                {
+                    TrayProposalID: trayProposalId,
+                    Overlap: overlap,
+                    Buffer: buffer
+                },
+                successCallback
+            );
+        },
 
         getVendorTrayHistory: function (specialtyId, userId, cardId, 
             beginDate, endDate, itemId, questions, successCallback) {
@@ -102,6 +114,26 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 }),
                 {
                     Questions: questions
+                },
+                successCallback
+            );
+        },
+
+        newProposedTray: function(trayName, instruments, successCallback) {
+            opflowXhr.post(
+                '/api/administration/proposedTray',
+                {
+                    TrayName: trayName,
+                    Instruments: instruments
+                },
+                successCallback
+            );
+        },
+
+        getProposedTrays: function(successCallback) {
+            opflowXhr.get(
+                '/api/administration/proposedTray',
+                {
                 },
                 successCallback
             );

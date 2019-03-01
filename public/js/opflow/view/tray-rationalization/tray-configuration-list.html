@@ -11,18 +11,18 @@
     </thead>
     <tbody>
     {{#each this}}
-    <tr>
+    <tr class="config-row" data-instrument-id="{{InstrumentID}}" data-quantity="{{QtyOpen}}">
         <td>{{InstrumentName}}</td>
         <td>{{TrayName}}</td>
         <td>{{QtyOpen}}</td>
         <td></td>
         <td>{{AvgUsed}}</td>
         <td>
-            <input type="checkbox"/>
+            <input type="checkbox" class="config-item-chk"/>
         </td>
     </tr>
     {{/each}}
     </tbody>
 </table>
                                 
-<button class="btn btn-success">Add Items to Proposed Tray</button>
+<button class="btn btn-success new-tray-btn">Add Items to Proposed Tray</button>
