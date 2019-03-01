@@ -1173,10 +1173,14 @@ define([
     var addNewTraySurgeryUse = function(button) {
         var itemId = $('.new-tray-select').val();
 
+        var items = [{
+            TrayID: null,
+            ItemID: itemId,
+            Quantity: null
+        }];
+
         surgery.addSurgeryItem(surgeryId,
-            null,
-            itemId,
-            null,
+            items,
             function () {
                 $('#new-tray-modal').modal('hide');
 
