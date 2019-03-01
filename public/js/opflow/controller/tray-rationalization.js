@@ -113,10 +113,12 @@ define(['jquery',
         };
 
         var loadConfiguration = function() {
-            var specialties = $('#config-specialty').val();
-            var trays = $('#config-tray').val();
-            var surgeons = $('#config-surgeon').val();
-            var cards = $('#config-card').val();
+            var $header = $('#tray-configuration-header');
+            
+            var specialties = $header.find('.config-specialty').val();
+            var trays = $header.find('.config-tray').val();
+            var surgeons = $header.find('.config-surgeon').val();
+            var cards = $header.find('.config-card').val();
 
             admin.trayRationalizationConfig(specialties, trays, surgeons, cards, function(data) {
                 $('#tray-configuration-list').html(compiledConfigList(data));
