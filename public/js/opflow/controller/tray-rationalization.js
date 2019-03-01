@@ -4,6 +4,7 @@
 define(['jquery', 
         'handlebars', 
         'moment',
+        'lodash',
         'datepicker',
         'select2',
         'opflow/model/administration',
@@ -13,7 +14,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-comparison-list.html',  
         'text!opflow/view/tray-rationalization/tray-detail-header.html', 
         'text!opflow/view/tray-rationalization/tray-detail-list.html' ], 
-    function($, hbr, moment, datepicker, select2, admin, 
+    function($, hbr, moment, lodash, datepicker, select2, admin, 
         configurationHeadertemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate) {
@@ -24,6 +25,8 @@ define(['jquery',
         var compiledCompareList = hbr.compile(comparisonListTemplate);
         var compiledDetailHdr = hbr.compile(detailHeadertemplate);
         var compiledDetailList = hbr.compile(detailListTemplate);
+
+        var surgeons = null;
 
     /**
      * Initialize the page.
@@ -41,31 +44,73 @@ define(['jquery',
     var refreshPage = function () {
 
         admin.getTrayRationalization(function(data) {
+            surgeons = data.Surgeons;
+            
             $('#tray-configuration-header').html(compiledConfigHdr(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
 
-            var $selectDivs = $('.select2');
-            $selectDivs.select2({width: '400px'});
+            
+            $('#tray-configuration-header .config-specialty').select2({ width: '400px' })
+                .on('change', specialtyChanged);
+            $('#tray-configuration-header .config-tray').select2({ width: '400px' })
+                .on('change', loadConfiguration);
+            $('#tray-configuration-header .config-surgeon').select2({ width: '400px' })
+                .on('change', surgeonChanged);
+            $('#tray-configuration-header .config-card').select2({ width: '400px' })
+                .on('change', loadConfiguration);
 
-            $selectDivs.on('change', function(e) {
-                var $target = (e.target);
-
-                var tab = $target.closest('.tab-pane').id;
-                switch (tab) {
-                    case 'config':
-                        loadConfiguration();
-                        break;
-                    case 'compare':
-                        loadComparison();
-                        break;
-                    case 'detail':
-                        loadDetail();
-                        break;
-                }
-            });
+            
+            $('#tray-comparison-header .config-tray').select2({ width: '400px' })
+                .on('change', loadComparison);
+            
+            $('#tray-detail-header .config-tray').select2({ width: '400px' })
+                .on('change', loadDetail);
         });
     };
+
+    var specialtyChanged = function(e) {
+        var specialties = $(e.target).val();
+
+        var $surgeonSelect = $('#tray-configuration-header .config-surgeon');
+        $surgeonSelect.empty();
+
+        $.each(surgeons, function() {
+            var specialtyId = (this.SpecialtyID == null ? null : this.SpecialtyID.toString());
+
+            if (specialties == null ||
+                _.indexOf(specialties, specialtyId) > -1) {
+
+                $surgeonSelect.append($('<option></option')
+                    .attr('value', this.UserID)
+                    .text(this.LastName + ', ' + this.FirstName));
+            }
+        });
+
+        loadConfiguration();
+    };
+
+        var surgeonChanged = function(e) {
+            var surgeons = $(e.target).val();
+
+            var $cardSelect = $('#tray-configuration-header .config-card');
+            $cardSelect.empty();
+
+            loadConfiguration();
+
+            if (surgeons == null) {
+                $cardSelect.append('<option value="">Select surgeon</option>');
+            } else {
+                admin.surgeonCards(surgeons, function(cards) {
+                    $.each(cards, function() {
+                        $cardSelect.append($('<option></option')
+                            .attr('value', this.CardID)
+                            .text(this.OwnerLastName + ' - ' + this.CardDescription));
+                    }); 
+                });
+            }
+            
+        };
 
         var loadConfiguration = function() {
             var specialties = $('#config-specialty').val();
