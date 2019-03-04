@@ -10,21 +10,15 @@
     </tr>
     </thead>
     <tbody>
+    {{#each this}}
     <tr>
-        <td>Vascular Minor</td>
-        <td>Vascular</td>
-        <td>60</td>
-        <td>34</td>
-        <td>24</td>
-        <td>16</td>
+        <td>{{ProposedTrayName}}</td>
+        <td>{{ExistingTrayName}}</td>
+        <td>{{CommonInstruments}}</td>
+        <td>{{CurrentCards}}</td>
+        <td>{{SatisfiedCards}}</td>
+        <td>{{BufferedCards}}</td>
     </tr>
-    <tr>
-        <td>Vascular Minor</td>
-        <td>Aortic</td>
-        <td>9</td>
-        <td>21</td>
-        <td>21</td>
-        <td>21</td>
-    </tr>
+    {{/each}}
     </tbody>
 </table>
