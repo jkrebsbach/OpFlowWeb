@@ -82,10 +82,11 @@ define(['jquery',
             $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
                 .on('change', loadComparison);
             
-            $('#tray-detail-header .config-tray').select2({ width: '400px' })
+            $('#tray-detail-header .detail-card').select2({ width: '400px' })
                 .on('change', loadDetail);
 
             loadComparison();
+            loadDetail();
         });
     };
         
@@ -251,8 +252,11 @@ define(['jquery',
         };
 
         var loadDetail = function() {
-            var data = {};
-            $('#tray-detail-list').html(compiledDetailList(data));
+            var cardId = $('.detail-card').val();
+            
+            trayRationalization.trayRationalizationDetail(cardId, function(data) {
+                $('#tray-detail-list').html(compiledDetailList(data));
+            });
         };
 
     // Initialize the page.

@@ -1,0 +1,10 @@
+<div class="row">
+    <div class="col-sm-3">Card</div>
+    <div class="col-sm-3">
+        <select class="select2 detail-card">
+            {{#each Cards}}
+            <option value="{{CardID}}">{{OwnerLastName}} - {{CardDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>

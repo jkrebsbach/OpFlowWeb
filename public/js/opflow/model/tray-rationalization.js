@@ -53,6 +53,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
+        trayRationalizationDetail: function (cardId, successCallback) {
+            opflowXhr.post(
+                '/api/administration/trayRationalizationDetail',
+                {
+                    CardID: cardId
+                },
+                successCallback
+            );
+        },
+        
         surgeonCards: function (surgeons, successCallback) {
             opflowXhr.post(
                 '/api/administration/surgeonCards',

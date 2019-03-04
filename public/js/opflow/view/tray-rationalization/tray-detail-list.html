@@ -3,45 +3,29 @@
         <tr>
             <th>Existing Tray</th>
             <th>Instrument Name</th>
-            <th>Qty Open</th>
-            <th>Hold</th>
+            <th>Qty</th>
             <th>Proposed Tray</th>
             <th>Status</th>
             <th>Open</th>
-            <th>Hold</th>
             <th>Peel Pack</th>
             <th>Add to Proposed Tray</th>
         </tr>
     </thead>
     <tbody>
-        <tr>
-            <td>Vascular</td>
-            <td>9 inch Clamp</td>
-            <td>3</td>
-            <td>N</td>
-            <td>Vascular Minor</td>
-            <td>In Tray</td>
-            <td></td>
-            <td></td>
-            <td>Y</td>
-            <td>
-                <input type="checkbox" />
-            </td>
-        </tr>
-        <tr>
-            <td>Vascular</td>
-            <td>6 inch Clamp</td>
-            <td>2</td>
-            <td>N</td>
-            <td>Vascular Minor</td>
-            <td>In Tray</td>
-            <td></td>
-            <td></td>
-            <td>Y</td>
-            <td>
-                <input type="checkbox" />
-            </td>
-        </tr>
+    {{#each this}}
+    <tr>
+        <td>{{ExistingTrayName}}</td>
+        <td>{{InstrumentName}}</td>
+        <td>{{ExistingQuantity}}</td>
+        <td>{{ProposedTrayName}}</td>
+        <td>In Tray</td>
+        <td>{{ProposedQuantity}}</td>
+        <td>Y</td>
+        <td>
+            <input type="checkbox"/>
+        </td>
+    </tr>
+    {{/each}}
     </tbody>
 </table>
 
