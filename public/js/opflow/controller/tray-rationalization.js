@@ -180,6 +180,7 @@ define(['jquery',
                     $proposed.empty();
 
                     $proposed.append($('<option></option')
+                        .attr('value', '')
                         .text('Select tray...'));
 
                     $.each(trays, function() {
@@ -203,6 +204,7 @@ define(['jquery',
                 $proposed.empty();
 
                 $proposed.append($('<option></option')
+                    .attr('value', '')
                     .text('Select tray...'));
 
                 $.each(trays, function() {
@@ -210,6 +212,8 @@ define(['jquery',
                         .attr('value', this.TrayID)
                         .text(this.TrayName));
                 });
+                
+                $('#review-tray-modal .proposal-detail').html('Select tray...');
             });
         };
 
@@ -218,8 +222,10 @@ define(['jquery',
             var $proposed = $modal.find('.manage-tray-select');
             var proposedTrayId = $proposed.val();
 
-            if (proposedTrayId == '')
+            if (proposedTrayId == '') {
+                $('#review-tray-modal .proposal-detail').html('Select tray...');
                 return;
+            }
 
             trayRationalization.getManageProposedTray(proposedTrayId, function(data) {
                 $('#review-tray-modal .proposal-detail').html(compiledManageProposal(data));
