@@ -203,8 +203,8 @@ define(['jquery',
 
         var surgeonChanged = function(e) {
             var surgeons = $(e.target).val();
-
-            var $cardSelect = $('#tray-configuration-header .config-card');
+            
+            var $cardSelect = $('#configure-tray-modal .config-card');
             $cardSelect.empty();
 
             loadConfigurationItems();
