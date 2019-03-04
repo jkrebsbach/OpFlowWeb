@@ -11,16 +11,26 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         
         getTrayRationalization: function (successCallback) {
             opflowXhr.get(
-                '/api/administration/trayRationalization',
+                '/api/trayproposal/trayRationalization',
                 {
                 },
                 successCallback
             );
         },
 
+        getProposedTrays: function(successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/proposedTray',
+                {
+                },
+                successCallback
+            );
+            
+        },
+
         getManageProposedTray: function(proposedTrayId, successCallback) {
             opflowXhr.get(
-                '/api/administration/proposedTray/' + proposedTrayId,
+                '/api/trayproposal/proposedTray/' + proposedTrayId,
                 {
                 },
                 successCallback
@@ -30,7 +40,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         
         trayRationalizationConfig: function (specialties, trays, surgeons, cards, successCallback) {
             opflowXhr.post(
-                '/api/administration/trayRationalizationConfig',
+                '/api/trayproposal/trayRationalizationConfig',
                 {
                     Specialties: specialties,
                     Trays: trays,
@@ -43,7 +53,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         
         trayRationalizationCompare: function (trayId, overlap, buffer, successCallback) {
             opflowXhr.post(
-                '/api/administration/trayRationalizationCompare',
+                '/api/trayproposal/trayRationalizationCompare',
                 {
                     TrayID: trayId,
                     Overlap: overlap,
@@ -55,7 +65,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         
         trayRationalizationDetail: function (cardId, successCallback) {
             opflowXhr.post(
-                '/api/administration/trayRationalizationDetail',
+                '/api/trayproposal/trayRationalizationDetail',
                 {
                     CardID: cardId
                 },
@@ -65,7 +75,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         
         surgeonCards: function (surgeons, successCallback) {
             opflowXhr.post(
-                '/api/administration/surgeonCards',
+                '/api/trayproposal/surgeonCards',
                 {
                     Surgeons: surgeons
                 },
@@ -75,21 +85,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         addProposedTrayItems: function(proposedTrayId, trayName, instruments, successCallback) {
             opflowXhr.post(
-                '/api/administration/proposedTray?' + $.param({
+                '/api/trayproposal/proposedTray?' + $.param({
                     proposedTrayId: proposedTrayId
                 }),
                 {
                     TrayName: trayName,
                     Instruments: instruments
-                },
-                successCallback
-            );
-        },
-
-        getProposedTrays: function(successCallback) {
-            opflowXhr.get(
-                '/api/administration/proposedTray',
-                {
                 },
                 successCallback
             );

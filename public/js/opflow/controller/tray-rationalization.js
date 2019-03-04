@@ -40,10 +40,7 @@ define(['jquery',
      */
     var init = function() {
 
-        $('#tray-configuration-header').on('click', '.manage-tray-btn',
-            function(e) {
-                showManageProposal(1);
-            });
+        $('#tray-configuration-header').on('click', '.manage-tray-btn', manageProposals);
         
         $('#tray-configuration-list').on('click', ' .add-tray-btn', addProposedTray);
         
@@ -56,6 +53,8 @@ define(['jquery',
         
         $('#new-tray-modal').on('change', '.proposed-tray-select', loadProposedInstruments);
 
+        $('#review-tray-modal').on('change', '.manage-tray-select', setupManageProposal);
+        
         refreshPage();
     };
 
@@ -173,15 +172,61 @@ define(['jquery',
             $('#new-tray-modal').modal('hide');
 
             trayRationalization.addProposedTrayItems(proposedTrayId, trayName, instruments, function(data) {
-                showManageProposal(data);
+                var $modal = $('#review-tray-modal');
+                $modal.modal('show');
+            
+                trayRationalization.getProposedTrays(function(trays) {
+                    var $proposed = $modal.find('.manage-tray-select');
+                    $proposed.empty();
+
+                    $proposed.append($('<option></option')
+                        .text('Select tray...'));
+
+                    $.each(trays, function() {
+                        $proposed.append($('<option></option')
+                            .attr('value', this.TrayID)
+                            .text(this.TrayName));
+                    });
+
+                    $proposed.val(data);
+                    setupManageProposal();
+                });
+            });
+        };
+        
+        var manageProposals = function(e) {
+            var $modal = $('#review-tray-modal');
+            $modal.modal('show');
+            
+            trayRationalization.getProposedTrays(function(trays) {
+                var $proposed = $modal.find('.manage-tray-select');
+                $proposed.empty();
+
+                $proposed.append($('<option></option')
+                    .text('Select tray...'));
+
+                $.each(trays, function() {
+                    $proposed.append($('<option></option')
+                        .attr('value', this.TrayID)
+                        .text(this.TrayName));
+                });
             });
         };
 
-        var showManageProposal = function(proposedTrayId) {
-            $('#review-tray-modal').modal('show');
+        var setupManageProposal = function() {
+            var $modal = $('#review-tray-modal');
+            var $proposed = $modal.find('.manage-tray-select');
+            var proposedTrayId = $proposed.val();
+
+            if (proposedTrayId == '')
+                return;
 
             trayRationalization.getManageProposedTray(proposedTrayId, function(data) {
-                $('#review-tray-modal .container').html(compiledManageProposal(data));
+                $('#review-tray-modal .proposal-detail').html(compiledManageProposal(data));
+
+                if (proposedTrayId != null) {
+                    $('.manage-tray-select').val(proposedTrayId);
+                }
             });
         };
 
