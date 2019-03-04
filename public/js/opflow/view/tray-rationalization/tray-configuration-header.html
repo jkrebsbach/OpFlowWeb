@@ -1,8 +1,10 @@
 <div class="row">
+    <button class="btn btn-info new-tray-btn">New Tray Proposal</button>
+</div>
+<div class="row">
     <div class="col-xs-3">Proposal:</div>
     <div class="col-xs-6">
         <select class="form-control configure-tray-select">
-            <option value="">New Tray</option>
             {{#each Proposals}}
             <option value="{{TrayID}}">{{TrayName}}</option>
             {{/each}}

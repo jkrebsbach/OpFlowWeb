@@ -11,16 +11,20 @@
             <thead>
                 <tr>
                     <th>Instrument Name</th>
+                    <th>Source Tray</th>
+                    <th>Avg Used</th>
                     <th>Quantity</th>
                     <th></th>
                 </tr>
             </thead>
             <tbody>
                 {{#each Instruments}}
-                <tr data-item-id="{{ItemID}}">
-                    <td>{{ItemDescription}}</td>
+                <tr data-item-id="{{InstrumentID}}">
+                    <td>{{InstrumentName}}</td>
+                    <td>{{TrayName}}</td>
+                    <td>{{AvgUsed}}</td>
                     <td>
-                        <input class="form-control" type="number" value="{{Quantity}}"/>
+                        <input class="form-control" type="number" value="{{Quantity}}" />
                     </td>
                     <td>
                         <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>

@@ -3,19 +3,17 @@
         <tr>
             <th>Instrument Name</th>
             <th>Tray</th>
-            <th>Qty Open</th>
-            <th>Qty Hold</th>
+            <th>Quantity</th>
             <th>Avg Qty Used</th>
             <th>Flag for New Tray</th>
         </tr>
     </thead>
     <tbody>
         {{#each this}}
-        <tr class="config-row" data-instrument-id="{{InstrumentID}}" data-quantity="{{QtyOpen}}">
+        <tr class="config-row" data-instrument-id="{{InstrumentID}}" data-tray-item-id="{{TrayItemID}}" data-quantity="{{Quantity}}">
             <td>{{InstrumentName}}</td>
             <td>{{TrayName}}</td>
-            <td>{{QtyOpen}}</td>
-            <td></td>
+            <td>{{Quantity}}</td>
             <td>{{AvgUsed}}</td>
             <td>
                 <input type="checkbox" class="config-item-chk" />

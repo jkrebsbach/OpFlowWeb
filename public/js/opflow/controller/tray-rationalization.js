@@ -46,6 +46,7 @@ define(['jquery',
 
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '.manage-tray-btn', manageProposals);
+        $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
         
         $('#configure-tray-modal').on('click', ' .add-tray-btn', addProposedTrayInstruments);
         
@@ -71,6 +72,7 @@ define(['jquery',
             $('#tray-detail-header .detail-card').select2({ width: '400px' })
                 .on('change', loadDetail);
 
+            setupConfiguration();
             loadComparison();
             loadDetail();
         });
@@ -85,6 +87,7 @@ define(['jquery',
                     if ($checkbox.prop('checked')) {
                         instruments.push({
                             InstrumentID: $row.data('instrument-id'),
+                            TrayItemID: $row.data('tray-item-id'),
                             Quantity: $row.data('quantity')
                         });
                     }
@@ -102,9 +105,10 @@ define(['jquery',
             }
 
             var trayName = $('.new-tray-name').val();
+            var $proposalDetail = $('.proposal-header');
             var proposedTrayId = $proposalDetail.data('proposed-tray-id');
 
-            if (proposedTrayId == '' && trayName == '') {
+            if (proposedTrayId == null && trayName == '') {
                 alert('No name for new tray');
                 return;
             }
@@ -115,12 +119,19 @@ define(['jquery',
             });
         };
 
+        var createProposal = function(e) {
+            showConfigureModal(null);
+        };
         var manageProposals = function(e) {
+            var proposedTrayId = $('.configure-tray-select').val();
+            showConfigureModal(proposedTrayId);
+        };
+
+        var showConfigureModal = function(proposedTrayId) {
             var $modal = $('#configure-tray-modal');
             $modal.modal('show');
 
-            var proposedTrayId = $('.configure-tray-select').val();
-            if (proposedTrayId == '') {
+            if (proposedTrayId == null) {
                 $('.config-new-tray').show();
                 $('.config-edit-tray').hide();
 
@@ -138,6 +149,8 @@ define(['jquery',
                 Trays: trays,
                 Surgeons: surgeons
             };
+
+            $('.proposal-detail').html('');
 
             var $proposalDetail = $('.proposal-header');
             $proposalDetail.html(compiledManageProposal(context));
@@ -159,10 +172,8 @@ define(['jquery',
             var $proposed = $('.configure-tray-select');
             var proposedTrayId = $proposed.val();
 
-            if (proposedTrayId == '') {
-                $('#tray-configuration-list').html('NEW TRAY');
+            if (proposedTrayId == null)
                 return;
-            }
 
             trayRationalization.getManageProposedTray(proposedTrayId, function(data) {
                 $('#tray-configuration-list').html(compiledConfigList(data));
