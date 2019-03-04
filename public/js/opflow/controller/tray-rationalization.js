@@ -47,7 +47,7 @@ define(['jquery',
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '.manage-tray-btn', manageProposals);
         
-        $('#tray-configuration-list').on('click', ' .add-tray-btn', addProposedTray);
+        $('#configure-tray-modal').on('click', ' .add-tray-btn', addProposedTrayInstruments);
         
         $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
 
@@ -78,7 +78,7 @@ define(['jquery',
 
         var getConfigInstruments = function() {
             var instruments = new Array();
-            $.each($('#tray-configuration-list .config-row'),
+            $.each($('#configure-tray-modal .config-row'),
                 function() {
                     var $row = $(this);
                     var $checkbox = $row.find('.config-item-chk');
@@ -93,7 +93,7 @@ define(['jquery',
             return instruments;
         };
 
-        var addProposedTray = function(e) {
+        var addProposedTrayInstruments = function(e) {
             var instruments = getConfigInstruments();
 
             if (instruments.length == 0) {
@@ -102,7 +102,8 @@ define(['jquery',
             }
 
             var trayName = $('.new-tray-name').val();
-            var proposedTrayId = $('.add-tray-btn').data('proposed-tray-id');
+            var proposedTrayId = $proposalDetail.data('proposed-tray-id');
+
             if (proposedTrayId == '' && trayName == '') {
                 alert('No name for new tray');
                 return;
@@ -132,8 +133,6 @@ define(['jquery',
                 $('.edit-tray-name').text(trayName);
             }
 
-            $('.add-tray-btn').data('proposed-tray-id', proposedTrayId);
-
             var context = {
                 Specialties: specialties,
                 Trays: trays,
@@ -142,6 +141,8 @@ define(['jquery',
 
             var $proposalDetail = $('.proposal-header');
             $proposalDetail.html(compiledManageProposal(context));
+
+            $proposalDetail.data('proposed-tray-id', proposedTrayId);
             
             $proposalDetail.find('.config-specialty').select2({ width: '400px' })
                 .on('change', specialtyChanged);
