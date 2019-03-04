@@ -1,28 +1,80 @@
-<table class="table">
-    <thead>
-    <tr>
-        <th>Instrument Name</th>
-        <th>Tray</th>
-        <th>Qty Open</th>
-        <th>Qty Hold</th>
-        <th>Avg Qty Used</th>
-        <th>Flag for New Tray</th>
-    </tr>
-    </thead>
-    <tbody>
-    {{#each this}}
-    <tr class="config-row" data-instrument-id="{{InstrumentID}}" data-quantity="{{QtyOpen}}">
-        <td>{{InstrumentName}}</td>
-        <td>{{TrayName}}</td>
-        <td>{{QtyOpen}}</td>
-        <td></td>
-        <td>{{AvgUsed}}</td>
-        <td>
-            <input type="checkbox" class="config-item-chk"/>
-        </td>
-    </tr>
-    {{/each}}
-    </tbody>
-</table>
-                                
-<button class="btn btn-success add-tray-btn">Add Items to Proposed Tray</button>
+<ul class="nav nav-tabs">
+    <li class="active"><a data-toggle="tab" href="#items">Tray Items</a></li>
+    <li><a data-toggle="tab" href="#cards">Card List</a></li>
+</ul>
+<div class="tab-content">
+    <div id="items" class="tab-pane fade in active">
+        These are the instruments in the proposed tray
+
+        <table class="table">
+            <thead>
+            <thead>
+                <tr>
+                    <th>Instrument Name</th>
+                    <th>Quantity</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each Instruments}}
+                <tr data-item-id="{{ItemID}}">
+                    <td>{{ItemDescription}}</td>
+                    <td>
+                        <input class="form-control" type="number" value="{{Quantity}}"/>
+                    </td>
+                    <td>
+                        <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+        <div class="row">
+            <div class="col-xs-6">
+                <button class="btn btn-info">Save Tray Configuration</button>
+            </div>
+            <div class="col-xs-6">
+                <button class="btn btn-info">Export to CSV</button>
+            </div>
+        </div>
+    </div>
+    <div id="cards" class="tab-pane fade in">
+        These are the cards covered by the proposed tray
+
+        <table class="table">
+            <thead>
+            <thead>
+                <tr>
+                    <th>Specialty</th>
+                    <th>Card</th>
+                    <th>Surgeon</th>
+                    <th># Times used</th>
+                    <th>Tray name</th>
+                    <th>% Overlap</th>
+                    <th>Replace</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each Cards}}
+                <tr>
+                    <td>{{SpecialtyName}}</td>
+                    <td>{{CardDescription}}</td>
+                    <td>{{SurgeonName}}</td>
+                    <td>{{TimesUsed}}</td>
+                    <td>{{TrayName}}</td>
+                    <td>{{Overlap}}</td>
+                    <td><input type="checkbox" /></td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+        <div class="row">
+            <div class="col-xs-6">
+                <button class="btn btn-info">Save Tray to Card Assignment</button>
+            </div>
+            <div class="col-xs-6">
+                <button class="btn btn-info">Export to CSV</button>
+            </div>
+        </div>
+    </div>
+</div>

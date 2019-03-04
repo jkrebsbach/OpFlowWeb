@@ -1,74 +1,37 @@
-<ul class="nav nav-tabs">
-    <li class="active"><a data-toggle="tab" href="#items">Tray Items</a></li>
-    <li><a data-toggle="tab" href="#cards">Card List</a></li>
-</ul>
-<div class="tab-content">
-    <div id="items" class="tab-pane fade in active">
-        These are the instruments in the proposed tray
-
-        <table class="table">
-            <thead>
-            <thead>
-            <tr>
-                <th>Instrument Name</th>
-                <th>Quantity</th>
-            </tr>
-            </thead>
-            <tbody>
-            {{#each Instruments}}
-            <tr data-item-id="{{ItemID}}">
-                <td>{{ItemDescription}}</td>
-                <td>{{Quantity}}</td>
-            </tr>
-            {{/each}}
-            </tbody>
-        </table>
-        <div class="row">
-            <div class="col-xs-6">
-                <button class="btn btn-info">Save Tray Configuration</button>
-            </div>
-            <div class="col-xs-6">
-                <button class="btn btn-info">Export to CSV</button>
-            </div>
-        </div>
-    </div>
-    <div id="cards" class="tab-pane fade in">
-        These are the cards covered by the proposed tray
-
-        <table class="table">
-            <thead>
-            <thead>
-                <tr>
-                    <th>Specialty</th>
-                    <th>Card</th>
-                    <th>Surgeon</th>
-                    <th># Times used</th>
-                    <th>Tray name</th>
-                    <th>% Overlap</th>
-                    <th>Replace</th>
-                </tr>
-            </thead>
-            <tbody>
-                {{#each Cards}}
-                <tr>
-                    <td>{{SpecialtyName}}</td>
-                    <td>{{CardDescription}}</td>
-                    <td>{{SurgeonName}}</td>
-                    <td>{{TimesUsed}}</td>
-                    <td>{{TrayName}}</td>
-                    <td>{{Overlap}}</td>
-                    <td><input type="checkbox"/></td>
-                </tr>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-3">Specialty</div>
+        <div class="col-sm-3">
+            <select class="select2 config-specialty" multiple="multiple">
+                {{#each Specialties}}
+                <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
                 {{/each}}
-            </tbody>
-        </table>
-        <div class="row">
-            <div class="col-xs-6">
-                <button class="btn btn-info">Save Tray to Card Assignment</button>
-            </div>
-            <div class="col-xs-6">
-                <button class="btn btn-info">Export to CSV</button>
-            </div>
+            </select>
+        </div>
+        <div class="col-sm-3">Tray</div>
+        <div class="col-sm-3">
+            <select class="select2 config-tray" multiple="multiple">
+                {{#each Trays}}
+                <option value="{{ItemMasterID}}">{{ItemDescription}}</option>
+                {{/each}}
+            </select>
         </div>
     </div>
+    <div class="row">
+        <div class="col-sm-3">Surgeon</div>
+        <div class="col-sm-3">
+            <select class="select2 config-surgeon" multiple="multiple">
+                {{#each Surgeons}}
+                <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-sm-3">Card</div>
+        <div class="col-sm-3">
+            <select class="select2 config-card" multiple="multiple">
+                <option value="">Select surgeon</option>
+            </select>
+        </div>
+    </div>
+
 </div>

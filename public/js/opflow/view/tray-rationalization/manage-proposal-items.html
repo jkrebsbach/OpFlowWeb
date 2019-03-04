@@ -1,0 +1,28 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Instrument Name</th>
+            <th>Tray</th>
+            <th>Qty Open</th>
+            <th>Qty Hold</th>
+            <th>Avg Qty Used</th>
+            <th>Flag for New Tray</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr class="config-row" data-instrument-id="{{InstrumentID}}" data-quantity="{{QtyOpen}}">
+            <td>{{InstrumentName}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{QtyOpen}}</td>
+            <td></td>
+            <td>{{AvgUsed}}</td>
+            <td>
+                <input type="checkbox" class="config-item-chk" />
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<button class="btn btn-success add-tray-btn">Add Items to Proposed Tray</button>

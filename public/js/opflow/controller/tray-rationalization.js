@@ -15,12 +15,13 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-detail-header.html', 
         'text!opflow/view/tray-rationalization/tray-detail-list.html', 
         'text!opflow/view/tray-rationalization/proposed-tray-instruments.html', 
-        'text!opflow/view/tray-rationalization/manage-proposal-template.html' ], 
+        'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
+        'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, moment, lodash, datepicker, select2, trayRationalization, 
         configurationHeadertemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate,
-        proposedTrayInstruments, manageProposalTemplate) {
+        proposedTrayInstruments, manageProposalTemplate, manageProposalItems) {
 
         var compiledConfigHdr = hbr.compile(configurationHeadertemplate);
         var compiledConfigList = hbr.compile(configurationListTemplate);
@@ -31,7 +32,10 @@ define(['jquery',
 
         var compiledProposedTrayInstruments = hbr.compile(proposedTrayInstruments);
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
+        var compiledManageProposalItems = hbr.compile(manageProposalItems);
 
+        var specialties = null;
+        var trays = null;
         var surgeons = null;
 
     /**
@@ -40,44 +44,27 @@ define(['jquery',
      */
     var init = function() {
 
+        $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '.manage-tray-btn', manageProposals);
         
         $('#tray-configuration-list').on('click', ' .add-tray-btn', addProposedTray);
         
-        $('.new-tray-btn').on('click', showNewProposedTray);
-        $('.existing-tray-btn').on('click', showExistingProposedTray);
-
-        $('.add-tray-item-btn').on('click', createProposedTray);
-
         $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
-        
-        $('#new-tray-modal').on('change', '.proposed-tray-select', loadProposedInstruments);
 
-        $('#review-tray-modal').on('change', '.manage-tray-select', setupManageProposal);
-        
         refreshPage();
     };
 
     var refreshPage = function () {
 
         trayRationalization.getTrayRationalization(function(data) {
+            specialties = data.Specialties;
             surgeons = data.Surgeons;
+            trays = data.Trays;
             
             $('#tray-configuration-header').html(compiledConfigHdr(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
 
-            
-            $('#tray-configuration-header .config-specialty').select2({ width: '400px' })
-                .on('change', specialtyChanged);
-            $('#tray-configuration-header .config-tray').select2({ width: '400px' })
-                .on('change', loadConfiguration);
-            $('#tray-configuration-header .config-surgeon').select2({ width: '400px' })
-                .on('change', surgeonChanged);
-            $('#tray-configuration-header .config-card').select2({ width: '400px' })
-                .on('change', loadConfiguration);
-
-            
             $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
                 .on('change', loadComparison);
             
@@ -88,14 +75,6 @@ define(['jquery',
             loadDetail();
         });
     };
-        
-        var loadProposedInstruments = function() {
-            var proposedTrayId = $('.proposed-tray-select').val();
-
-            trayRationalization.getProposedTray(proposedTrayId, function(data) {
-                $('.proposed-tray-instruments').html(compiledProposedTrayInstruments(data.Instruments));
-            });
-        };
 
         var getConfigInstruments = function() {
             var instruments = new Array();
@@ -122,117 +101,70 @@ define(['jquery',
                 return;
             }
 
-            var $modal = $('#new-tray-modal');
-            $modal.find('.read-item-field').show();
-            $modal.find('.edit-item-field').hide();
-
-            $('.new-tray-name').val('');
-            $modal.modal('show');
-
-            trayRationalization.getProposedTrays(function(trays) {
-                var $proposed = $modal.find('.proposed-tray-select');
-                $proposed.empty();
-
-                $.each(trays, function() {
-                    $proposed.append($('<option></option')
-                        .attr('value', this.TrayID)
-                        .text(this.TrayName));
-                });
-
-                loadProposedInstruments();
-            });
-        };
-
-        var showNewProposedTray = function(e) {
-            $('#new-tray-modal').find('.read-item-field').hide();
-            $('#new-tray-modal').find('.edit-item-field').show();
-        };
-
-        var showExistingProposedTray = function(e) {
-            $('#new-tray-modal').find('.read-item-field').show();
-            $('#new-tray-modal').find('.edit-item-field').hide();
-        };
-
-        var createProposedTray = function(e) {
-            var $button = $(e.target);
-            var type = $button.data('type');
-
-            var proposedTrayId = $('.proposed-tray-select').val();
             var trayName = $('.new-tray-name').val();
-            var instruments = getConfigInstruments();
-
-            if (type == 'NEW')
-                proposedTrayId = null;
-
-            if (trayName == '') {
-                alert('Please provide name for new tray');
+            var proposedTrayId = $('.add-tray-btn').data('proposed-tray-id');
+            if (proposedTrayId == '' && trayName == '') {
+                alert('No name for new tray');
                 return;
             }
 
-            $('#new-tray-modal').modal('hide');
-
             trayRationalization.addProposedTrayItems(proposedTrayId, trayName, instruments, function(data) {
-                var $modal = $('#review-tray-modal');
-                $modal.modal('show');
-            
-                trayRationalization.getProposedTrays(function(trays) {
-                    var $proposed = $modal.find('.manage-tray-select');
-                    $proposed.empty();
-
-                    $proposed.append($('<option></option')
-                        .attr('value', '')
-                        .text('Select tray...'));
-
-                    $.each(trays, function() {
-                        $proposed.append($('<option></option')
-                            .attr('value', this.TrayID)
-                            .text(this.TrayName));
-                    });
-
-                    $proposed.val(data);
-                    setupManageProposal();
-                });
+                $('#configure-tray-modal').modal('hide');
+                refreshPage();
             });
         };
-        
+
         var manageProposals = function(e) {
-            var $modal = $('#review-tray-modal');
+            var $modal = $('#configure-tray-modal');
             $modal.modal('show');
+
+            var proposedTrayId = $('.configure-tray-select').val();
+            if (proposedTrayId == '') {
+                $('.config-new-tray').show();
+                $('.config-edit-tray').hide();
+
+                $('.new-tray-name').val('');
+            } else {
+                $('.config-new-tray').hide();
+                $('.config-edit-tray').show();
+
+                var trayName = $('.configure-tray-select option:selected').text();
+                $('.edit-tray-name').text(trayName);
+            }
+
+            $('.add-tray-btn').data('proposed-tray-id', proposedTrayId);
+
+            var context = {
+                Specialties: specialties,
+                Trays: trays,
+                Surgeons: surgeons
+            };
+
+            var $proposalDetail = $('.proposal-header');
+            $proposalDetail.html(compiledManageProposal(context));
             
-            trayRationalization.getProposedTrays(function(trays) {
-                var $proposed = $modal.find('.manage-tray-select');
-                $proposed.empty();
-
-                $proposed.append($('<option></option')
-                    .attr('value', '')
-                    .text('Select tray...'));
-
-                $.each(trays, function() {
-                    $proposed.append($('<option></option')
-                        .attr('value', this.TrayID)
-                        .text(this.TrayName));
-                });
-                
-                $('#review-tray-modal .proposal-detail').html('Select tray...');
-            });
+            $proposalDetail.find('.config-specialty').select2({ width: '400px' })
+                .on('change', specialtyChanged);
+            $proposalDetail.find('.config-tray').select2({ width: '400px' })
+                .on('change', loadConfigurationItems);
+            $proposalDetail.find('.config-surgeon').select2({ width: '400px' })
+                .on('change', surgeonChanged);
+            $proposalDetail.find('.config-card').select2({ width: '400px' })
+                .on('change', loadConfigurationItems);
         };
 
-        var setupManageProposal = function() {
-            var $modal = $('#review-tray-modal');
-            var $proposed = $modal.find('.manage-tray-select');
+        var setupConfiguration = function() {
+            var $modal = $('#configure-tray-modal');
+            var $proposed = $('.configure-tray-select');
             var proposedTrayId = $proposed.val();
 
             if (proposedTrayId == '') {
-                $('#review-tray-modal .proposal-detail').html('Select tray...');
+                $('#tray-configuration-list').html('NEW TRAY');
                 return;
             }
 
             trayRationalization.getManageProposedTray(proposedTrayId, function(data) {
-                $('#review-tray-modal .proposal-detail').html(compiledManageProposal(data));
-
-                if (proposedTrayId != null) {
-                    $('.manage-tray-select').val(proposedTrayId);
-                }
+                $('#tray-configuration-list').html(compiledConfigList(data));
             });
         };
 
@@ -254,7 +186,7 @@ define(['jquery',
             }
         });
 
-        loadConfiguration();
+        loadConfigurationItems();
     };
 
         var surgeonChanged = function(e) {
@@ -263,7 +195,7 @@ define(['jquery',
             var $cardSelect = $('#tray-configuration-header .config-card');
             $cardSelect.empty();
 
-            loadConfiguration();
+            loadConfigurationItems();
 
             if (surgeons == null) {
                 $cardSelect.append('<option value="">Select surgeon</option>');
@@ -279,8 +211,8 @@ define(['jquery',
             
         };
 
-        var loadConfiguration = function() {
-            var $header = $('#tray-configuration-header');
+        var loadConfigurationItems = function() {
+            var $header = $('#configure-tray-modal');
             
             var specialties = $header.find('.config-specialty').val();
             var trays = $header.find('.config-tray').val();
@@ -288,7 +220,7 @@ define(['jquery',
             var cards = $header.find('.config-card').val();
 
             trayRationalization.trayRationalizationConfig(specialties, trays, surgeons, cards, function(data) {
-                $('#tray-configuration-list').html(compiledConfigList(data));
+                $('#configure-tray-modal .proposal-detail').html(compiledManageProposalItems(data));
             });
         };
 
