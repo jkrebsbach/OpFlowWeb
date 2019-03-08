@@ -152,6 +152,7 @@ define([
 
                     $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
 
+                    flowId = cardData.TemplateFlowID;
 
                     // Fetch flow data
                     if (flowId != null && flowId != 0) {
@@ -166,8 +167,6 @@ define([
                                 debriefController.assignRefreshCommand(flowPartial.refreshPage);
                             });
                     }
-
-                    flowId = cardData.TemplateFlowID;
 
                     compiledHeaderTemplateContext = {
                         cardData: cardData,
