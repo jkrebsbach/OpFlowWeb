@@ -104,6 +104,11 @@ define([
             showEditCardModal();
         });
 
+        // Event handler for Select Card modal
+        $('#surgery-tab-panels-container').on('click', '#add-card-item-modal-link', function (e) {
+            showAddCardItemModal();
+        });
+
         // Event handler for Select Room modal
         $('#select-room-setup-modal').on('click', '.select-room-setup-btn', function(e) {
             assignRoomSetupToSurgery($(this).data('id'));
@@ -184,27 +189,24 @@ define([
         window.location.hash = '';
     };
 
-    /**
-     * Displays the Select Card modal
-     */
     var showSelectCardModal = function() {
         $('#select-card-modal').modal('show');
 
         cardListController.showSurgerySelectCard(surgery.UserID, surgery.BundleID);
     };
 
-    /**
-     * Displays the Edit Card Item modal
-     */
     var showEditCardModal = function () {
         $('#edit-card-modal').modal('show');
 
         cardItemEditController.showSurgeryEditCard(surgery.SurgeryID, surgery.CardID);
     };
 
-    /**
-     * Displays the Select Room modal
-     */
+    var showAddCardItemModal = function () {
+        $('#add-card-item-modal').modal('show');
+
+        cardItemEditController.showSurgeryAddItem(surgery.SurgeryID, surgery.CardID);
+    };
+
     var showSelectRoomSetupModal = function() {
         $('#select-room-setup-modal').modal('show');
 

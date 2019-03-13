@@ -272,6 +272,11 @@ define([
                 showEditCardModal();
             });
 
+            // Event handler for Select Card modal
+            $('#card-items').on('click', '#add-card-item-modal-link', function (e) {
+                showAddCardItemModal();
+            });
+
             // Event handler for Toggle Delay button
             $('#dashboard-help-btn').on('click', function (e) {
                 $('#dashboard-help-modal').modal('show');
@@ -1320,13 +1325,16 @@ define([
                 });
         };
 
-        /**
-         * Displays the Edit Card Item modal
-         */
         var showEditCardModal = function () {
             $('#edit-card-modal').modal('show');
 
             cardItemEditController.showSurgeryEditCard(surgery.SurgeryID, surgery.CardID);
+        };
+
+        var showAddCardItemModal = function () {
+            $('#add-card-item-modal').modal('show');
+
+            cardItemEditController.showSurgeryAddItem(surgery.SurgeryID, surgery.CardID);
         };
 
         var toggleTrayOpen = function ($checkbox) {
