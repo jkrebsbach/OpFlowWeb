@@ -21,7 +21,7 @@
                         <tbody>
                             {{#each Items}}
                             <tr class="item-edit-row" data-item-id="{{this.ItemID}}" data-open="{{this.QtyOpen}}" data-hold="{{this.QtyHold}}" data-cost="{{this.UnitCost}}">
-                                <td class="col-2">{{this.ItemDescription}}</td>
+                                <td class="col-2 {{#if DeleteItem}} adjusted-value{{/if}}">{{this.ItemDescription}}</td>
                                 <td class="col-1 text-right remove-sign">
                                     {{#ifvalue QtySource value='S'}}
                                     Surgery Edit
@@ -39,7 +39,7 @@
                                     <div class="read-item-field">
                                         {{this.QtyOpen}}
                                     </div>
-                                    <input type="text" class="narrow-input edit-item-field open-edit" value="{{this.QtyOpen}}" />
+                                    <input type="number" class="narrow-input edit-item-field open-edit" value="{{this.QtyOpen}}" />
                                 </td>
                                 <td class="col-1 text-right adjusted-value">
                                     {{#if ValueChanged}}

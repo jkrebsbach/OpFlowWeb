@@ -44,7 +44,10 @@ define([
                 return;
 
             var $itemRow = $(e.target).closest('.item-edit-row');
-            deleteData.push($itemRow.data('item-id'));
+            deleteData.push({
+                ItemID: $itemRow.data('item-id'),
+                DeleteItem: true
+            });
             $itemRow.remove();
         });
 
@@ -67,7 +70,7 @@ define([
                 }
             });
 
-            if (editData.length == 0) {
+            if (editData.length == 0 && deleteData.length == 0) {
                 alert('No changes detected');
                 return;
             }
@@ -79,9 +82,9 @@ define([
             e.preventDefault();
 
             var target = $(e.target).data('target');
+            var edits = _.merge(editData, deleteData);
 
-            cards.updateQuantityRequest(_surgeryId, _cardId, target, 
-                editData, deleteData, function (data) {
+            cards.updateQuantityRequest(_surgeryId, _cardId, target, edits, function (data) {
                     window.location.reload();
                 });
         });

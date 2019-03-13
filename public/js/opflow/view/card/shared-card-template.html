@@ -20,7 +20,7 @@
                     <tbody>
                     {{#each Items}}
                     <tr>
-                        <td>{{this.ItemDescription}}</td>
+                        <td {{#if DeleteItem}}class="adjusted-value"{{/if}}>{{this.ItemDescription}}
                         <td class="col-1 text-right remove-sign">
                             {{#ifvalue QtySource value='S'}}
                             Surgery Edit
