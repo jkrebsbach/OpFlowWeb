@@ -194,6 +194,78 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        /**
+         * Uplodate new flow image
+         */
+        newFlowImage: function (flowId, stepId, roleId, comment, filePayload, successCallback) {
+            opflowXhr.putFile(
+                '/api/flow/flowImage?' + $.param(
+                    {
+                        FlowID: flowId,
+                        StepID: stepId,
+                        RoleID: roleId,
+                        Comment: comment
+                    }),
+                filePayload,
+                successCallback
+            );
+        },
+
+        /**
+         * Delete flow image
+         */
+        deleteFlowImage: function (flowImageId, flowId, successCallback) {
+            opflowXhr.delete(
+                '/api/flow/flowImage?' + $.param(
+                    {
+                        flowImageId: flowImageId,
+                        flowId: flowId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Post revisions to flow image
+         */
+        updateFlowImage: function (flowImageId, comment, stepId, roleId, successCallback) {
+            opflowXhr.post(
+                '/api/flow/flowImage?' + $.param(
+                    {
+                        flowImageId: flowImageId
+                    }
+                ),
+                {
+                    Comment: comment,
+                    StepID: stepId,
+                    RoleID: roleId
+                },
+                successCallback
+            );
+        },
+
+        /**
+         * Post revisions to flow image
+         */
+        rotateFlowImage: function (flowImageId, flowId, direction, successCallback) {
+            opflowXhr.put(
+                '/api/flow/rotateFlowImage?' +
+                $.param(
+                    {
+                        flowImageId: flowImageId,
+                        flowId: flowId,
+                        direction: direction
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
         copyImage: function(flowId, flowImageId, stepId, successCallback, errorCallback) {
             opflowXhr.withErrorHandler(
                 'post',

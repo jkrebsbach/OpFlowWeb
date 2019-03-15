@@ -385,7 +385,7 @@ define([
                 return;
             }
 
-            flowModel.removeImage(flowId, $btn.data('image-id'), function(data) {
+            flowModel.deleteFlowImage($btn.data('image-id'), flowId, function(data) {
                 $btn.closest('tr').remove();
             });
         });

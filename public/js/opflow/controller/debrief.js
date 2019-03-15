@@ -279,7 +279,7 @@ define([
             var direction = rotateButton.data('direction');
 
             if (type == 'flow') {
-                debrief.rotateFlowImage(itemId,
+                flows.rotateFlowImage(itemId,
                     flow.FlowID,
                     direction,
                     function() {
@@ -332,7 +332,7 @@ define([
             } else if (type === 'surgery') {
                 debrief.deleteSurgeryPhrase(surgery.SurgeryID, phraseId, debriefUpdateSuccess);
             } else if (type == 'flow-image') {
-                debrief.deleteFlowImage(phraseId, flow.FlowID, debriefUpdateSuccess);
+                flows.deleteFlowImage(phraseId, flow.FlowID, debriefUpdateSuccess);
             } else if (type == 'case-image') {
                 debrief.deleteSurgeryImage(phraseId, surgery.SurgeryID, debriefUpdateSuccess);
             } else if (type == 'surgeon') {
@@ -385,7 +385,7 @@ define([
             else if (itemType == 'surgeon')
                 debrief.updateSurgeonNote(itemId, comments, stepId, roleId, function () { });
             else if (itemType == 'flow-image')
-                debrief.updateFlowImage(itemId, comments, stepId, roleId, function () { });
+                flows.updateFlowImage(itemId, comments, stepId, roleId, function () { });
             else if (itemType == 'case-image')
                 debrief.updateSurgeryImage(itemId, comments, stepId, roleId, function () { });
         };
@@ -551,7 +551,7 @@ define([
                 formData.append('filename', file, file.name);
 
                 // insert new smart phrase
-                debrief.newFlowImage(flow.FlowID,
+                flows.newFlowImage(flow.FlowID,
                     stepId,
                     roleId,
                     itemText,
