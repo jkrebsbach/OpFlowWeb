@@ -86,7 +86,7 @@ define([
 
             $.each(flowImages, function (index, flowImage) {
                 var flowImageId = $(flowImage).data('id');
-                debrief.getFlowImage(flowId, flowImageId, function(data) {
+                flows.getFlowImage(flowId, flowImageId, function(data) {
                     $(flowImage).attr('src', data.DocumentBytes);
                 });
             });

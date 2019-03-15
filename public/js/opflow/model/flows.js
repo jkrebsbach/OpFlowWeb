@@ -69,6 +69,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        getFlowImage: function (flowId, flowImageId, successCallback) {
+            opflowXhr.withErrorHandler(
+                'get',
+                '/api/image/flowImage?' + $.param(
+                    {
+                        flowId: flowId,
+                        flowImageId: flowImageId
+                    }),
+                {},
+                successCallback,
+                successCallback
+            );
+        },
+
         /**
          * Passes the flow timings for flow steps of current surgery to the success callback.
          * @param flowId

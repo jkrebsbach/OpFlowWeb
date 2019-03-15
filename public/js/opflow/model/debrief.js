@@ -72,23 +72,6 @@ define([
         },
 
         /**
-         * Get flow image
-         */
-        getFlowImage: function (flowId, flowImageId, successCallback) {
-            opflowXhr.withErrorHandler(
-                'get',
-                '/api/image/flowImage?' + $.param(
-                    {
-                        flowId: flowId,
-                        flowImageId: flowImageId
-                    }),
-                {},
-                successCallback,
-                successCallback
-            );
-        },
-
-        /**
          * Get surgery image
          */
         getSurgeryImage: function (surgeryId, surgeryImageId, successCallback) {

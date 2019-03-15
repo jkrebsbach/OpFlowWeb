@@ -47,14 +47,13 @@ define([
                         return;
                     }
 
-                    flowModel.getDetailsWithoutSurgery(theFlowId, function(data) {
-                        flowId = theFlowId;
-                        flowDescription = data.Flow.FlowDescription;
-                        steps = data.Steps;
-                        successCallback();
-                    });
-
-
+                    flowModel.getDetailsWithoutSurgery(theFlowId,
+                        function(data) {
+                            flowId = theFlowId;
+                            flowDescription = data.Flow.FlowDescription;
+                            steps = data.Steps;
+                            successCallback();
+                        });
                 },
 
                 /**
@@ -69,7 +68,7 @@ define([
                  * Returns a flattened array of instructions for the flow, from all steps, ordered by StepID, FlowInstruction
                  * @return {Array}
                  */
-                getInstructions: function(stepId) {
+                getComparison: function(stepId) {
 
                     if (!Array.isArray(steps)) {
                         return [];
@@ -77,34 +76,41 @@ define([
 
                     // Flatten the array of steps.FlowInstructions.FlowInstructions.
                     var instructions = [];
+                    var images = [];
                     for (var i = 0; i < steps.length; i++) {
-
-                        if (!Array.isArray(steps[i].RoleInstructions)) {
-                            continue;
-                        }
 
                         if (!(stepId == null || stepId == '') && steps[i].StepID != stepId) {
                             continue;
                         }
 
-                        for (var j = 0; j < steps[i].RoleInstructions.length; j++) {
+                        var step = steps[i];
+                        images = step.FlowImages;
+                        
+                        if (!Array.isArray(step.RoleInstructions)) {
+                            continue;
+                        }
 
-                            if (!Array.isArray(steps[i].RoleInstructions[j].FlowInstructions)) {
+                        for (var j = 0; j < step.RoleInstructions.length; j++) {
+
+                            if (!Array.isArray(step.RoleInstructions[j].FlowInstructions)) {
                                 continue;
                             }
 
-                            for (var k = 0; k < steps[i].RoleInstructions[j].FlowInstructions.length; k++) {
+                            for (var k = 0; k < step.RoleInstructions[j].FlowInstructions.length; k++) {
                                 instructions.push({
-                                    StepID: steps[i].StepID,
-                                    StepDescription: steps[i].StepDescription,
-                                    SmartPhraseID:  steps[i].RoleInstructions[j].FlowInstructions[k].SmartPhraseID,
-                                    StepInstruction:  steps[i].RoleInstructions[j].FlowInstructions[k].StepInstruction
+                                    StepID: step.StepID,
+                                    StepDescription: step.StepDescription,
+                                    SmartPhraseID: step.RoleInstructions[j].FlowInstructions[k].SmartPhraseID,
+                                    StepInstruction: step.RoleInstructions[j].FlowInstructions[k].StepInstruction
                                 });
                             }
                         }
                     }
 
-                    return _.sortBy(instructions, [function(o) { return (o.StepDescription + o.StepInstruction); }]);
+                    return {
+                        instructions: _.sortBy(instructions, [function(o) { return (o.StepDescription + o.StepInstruction); }]),
+                        images: images
+                    };
                 },
 
                 /**
@@ -122,7 +128,7 @@ define([
                 getId: function() {
                     return flowId;
                 }
-            }
+            };
         }
     };
 });

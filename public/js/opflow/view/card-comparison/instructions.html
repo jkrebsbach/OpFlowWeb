@@ -1,3 +1,4 @@
+<h4>Instructions</h4>
 <table class="table">
     <thead>
         <tr>
@@ -13,17 +14,50 @@
     </thead>
     <tbody>
         {{#each instructions}}
-            <tr>
-                <td>
-                    <input type="checkbox" value="{{this.SmartPhraseID}}" class="selected-smart-phrase">
-                </td>
-                <td>{{this.StepDescription}}</td>
-                <td class="flow-step-instruction">{{this.StepInstruction}}</td>
-                <td colspan="2">
-                    <a class="btn btn-xs btn-danger delete-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Remove</a>
-                    <a class="btn btn-xs btn-primary copy-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Copy To Other Flow</a>
-                </td>
-            </tr>
+        <tr>
+            <td>
+                <input type="checkbox" value="{{this.SmartPhraseID}}" class="selected-smart-phrase">
+            </td>
+            <td>{{this.StepDescription}}</td>
+            <td class="flow-step-instruction">{{this.StepInstruction}}</td>
+            <td colspan="2">
+                <a class="btn btn-xs btn-danger delete-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Remove</a>
+                <a class="btn btn-xs btn-primary copy-instruction-btn" href="#" data-smartphrase-id="{{this.SmartPhraseID}}">Copy To Other Flow</a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<hr />
+<h4>Images</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <input type="checkbox" class="select-all-images"> Select All
+            </th>
+            <th>Step</th>
+            <th>Image</th>
+            <th class="text-right">
+                <a href="#" class="copy-all-image btn btn-sm btn-default">Copy All Selected</a>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each images}}
+        <tr>
+            <td>
+                <input type="checkbox" value="{{this.FlowImageID}}" class="selected-image">
+            </td>
+            <td>{{this.ImageComment}}</td>
+            <td class="flow-step-image">
+                <img src="#" data-id="{{this.FlowImageID}}" data-flow-id="{{this.FlowID}}" class="img-thumbnail flow-image lightbox-ref">
+            </td>
+            <td colspan="2">
+                <a class="btn btn-xs btn-danger delete-image-btn" href="#" data-image-id="{{this.FlowImageID}}">Remove</a>
+                <a class="btn btn-xs btn-primary copy-image-btn" href="#" data-image-id="{{this.FlowImageID}}">Copy To Other Flow</a>
+            </td>
+        </tr>
         {{/each}}
     </tbody>
 </table>

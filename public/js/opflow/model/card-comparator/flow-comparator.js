@@ -55,8 +55,25 @@ define([
         }
 
         // Re-populate the flow steps for both flows.
-        $('#flow-a-details-target').html(compiledInstructionsTemplate({ instructions: a.getInstructions(stepId) }));
-        $('#flow-b-details-target').html(compiledInstructionsTemplate({ instructions: b.getInstructions(stepId) }));
+        $('#flow-a-details-target').html(compiledInstructionsTemplate( a.getComparison(stepId) ));
+        $('#flow-b-details-target').html(compiledInstructionsTemplate( b.getComparison(stepId) ));
+
+        var flowImages = $('img.flow-image');
+        $.each(flowImages,
+            function (index, flowImage) {
+                var flowImageId = $(flowImage).data('id');
+                var flowId;
+                if ($(flowImage).closest('.flow-details').attr('id') == 'flow-a-details-target')
+                    flowId = a.getId();
+                else
+                    flowId = b.getId();
+
+                flowModel.getFlowImage(flowId,
+                    flowImageId,
+                    function (data) {
+                        $(flowImage).attr('src', data.DocumentBytes);
+                    });
+            });
     };
 
     // Public API

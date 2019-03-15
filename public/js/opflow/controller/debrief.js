@@ -4,6 +4,7 @@
 define([
         'jquery',
         'opflow/model/debrief',
+        'opflow/model/flows',
         'handlebars',
         'text!opflow/view/debrief/debrief-modals.html',
         'text!opflow/view/debrief/surgery-debrief.html',
@@ -12,6 +13,7 @@ define([
     function (
         $,
         debrief,
+        flows,
         hbr,
         debriefModalsTemplate,
         surgeryDebriefTemplate,
@@ -181,7 +183,7 @@ define([
 
                     $.each(flowImages, function (index, flowImage) {
                         var flowImageId = $(flowImage).data('id');
-                        debrief.getFlowImage(flow.FlowID, flowImageId, function (data) {
+                        flows.getFlowImage(flow.FlowID, flowImageId, function (data) {
                             $(flowImage).attr('src', data.DocumentBytes);
                         });
                     });

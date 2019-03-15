@@ -17,7 +17,6 @@ define([
     'text!opflow/view/dashboard/new-search-item-template.html',
     'text!opflow/view/dashboard/new-create-item-template.html',
     'text!opflow/view/dashboard/tray-questions.html',
-    'opflow/controller/debrief',
     'opflow/controller/card-item-edit',
     'opflow/controller/surgery-procedure',
     'opflow/controller/surgery-surgeon',
@@ -62,7 +61,6 @@ define([
     teamAssignmentController,
     cards,
     dashboard,
-    debrief,
     flows,
     item,
     room,
@@ -798,7 +796,7 @@ define([
             $.each(flowImages,
                 function (index, flowImage) {
                     var flowImageId = $(flowImage).data('id');
-                    debrief.getFlowImage(surgery.FlowID,
+                    flows.getFlowImage(surgery.FlowID,
                         flowImageId,
                         function (data) {
                             $(flowImage).attr('src', data.DocumentBytes);
