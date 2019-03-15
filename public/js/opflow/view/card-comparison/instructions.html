@@ -37,6 +37,8 @@
                 <input type="checkbox" class="select-all-images"> Select All
             </th>
             <th>Step</th>
+            <th>Role</th>
+            <th>Comment</th>
             <th>Image</th>
             <th class="text-right">
                 <a href="#" class="copy-all-image btn btn-sm btn-default">Copy All Selected</a>
@@ -49,6 +51,8 @@
             <td>
                 <input type="checkbox" value="{{this.FlowImageID}}" class="selected-image">
             </td>
+            <td>{{this.FlowStep}}</td>
+            <td>{{this.RoleName}}</td>
             <td>{{this.ImageComment}}</td>
             <td class="flow-step-image">
                 <img src="#" data-id="{{this.FlowImageID}}" data-flow-id="{{this.FlowID}}" class="img-thumbnail flow-image lightbox-ref">

@@ -119,6 +119,7 @@ define([
         // Event handler for Copy Instruction button
         var $flowDetails = $('.flow-details');
         $flowDetails.on('click', '.copy-instruction-btn', function(e) {
+            e.preventDefault();
             var $btn = $(e.target);
             var $container = $(this).closest('.flow-details');
             var smartPhraseId = $btn.data('smartphrase-id');
@@ -144,6 +145,7 @@ define([
                 $flowStepsSelect.append(html);
             });
             $flowStepsSelect.val($('input[name=steps-radio]:checked').val());
+            $('.copy-type').text('instruction');
             $('#copy-instruction-modal').modal('show');
 
             // Event handler for Copy To Flow button
@@ -171,6 +173,7 @@ define([
 
         // Event handler for Copy All Instructions button click
         $flowDetails.on('click', '.copy-all', function(e) {
+            e.preventDefault();
             var $container = $(this).closest('.flow-details');
             var smartPhraseIds = [];
             var validFlowSteps = [];
@@ -195,6 +198,7 @@ define([
                 $flowStepsSelect.append(html);
             });
             $flowStepsSelect.val($('input[name=steps-radio]:checked').val());
+            $('.copy-type').text('instruction');
             $('#copy-instruction-modal').modal('show');
 
             $container.find('.selected-smart-phrase:checked').each(function() {
@@ -255,6 +259,7 @@ define([
 
         // Event handler for Copy Instruction button
         $flowDetails.on('click', '.copy-image-btn', function(e) {
+            e.preventDefault();
             var $btn = $(e.target);
             var $container = $(this).closest('.flow-details');
             var imageId = $btn.data('image-id');
@@ -280,12 +285,13 @@ define([
                 $flowStepsSelect.append(html);
             });
             $flowStepsSelect.val($('input[name=steps-radio]:checked').val());
+            $('.copy-type').text('image');
             $('#copy-instruction-modal').modal('show');
 
             // Event handler for Copy To Flow button
             $('#copy-to-flow-btn').on('click', function(e) {
                 e.preventDefault();
-                flowModel.addImage(
+                flowModel.copyImage(
                     copyToFlowId,
                     imageId,
                     $flowStepsSelect.val(),
@@ -306,7 +312,8 @@ define([
         });
 
         // Event handler for Copy All Instructions button click
-        $flowDetails.on('click', '.copy-all-images', function(e) {
+        $flowDetails.on('click', '.copy-all-image', function(e) {
+            e.preventDefault();
             var $container = $(this).closest('.flow-details');
             var imageIds = [];
             var validFlowSteps = [];
@@ -331,6 +338,7 @@ define([
                 $flowStepsSelect.append(html);
             });
             $flowStepsSelect.val($('input[name=steps-radio]:checked').val());
+            $('.copy-type').text('image');
             $('#copy-instruction-modal').modal('show');
 
             $container.find('.selected-image:checked').each(function() {
@@ -340,7 +348,7 @@ define([
             // Event handler for Copy To Flow button
             $('#copy-to-flow-btn').on('click', function(e) {
                 e.preventDefault();
-                flowModel.addBatchImages(
+                flowModel.copyBatchImages(
                     copyToFlowId,
                     imageIds,
                     $flowStepsSelect.val(),

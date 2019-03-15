@@ -154,7 +154,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         addInstruction: function(flowId, smartPhraseId, stepId, successCallback, errorCallback) {
             opflowXhr.withErrorHandler(
                 'post',
-                '/api/flow/flowPhrase?' + $.param(
+                '/api/flow/flowPhrase?' +
+                $.param(
                     {
                         flowId: flowId,
                         smartPhraseId: smartPhraseId,
@@ -164,7 +165,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 {},
                 successCallback,
                 errorCallback
-            )
+            );
         },
 
         /**
@@ -178,18 +179,54 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         addBatchInstructions: function(flowId, smartPhraseIds, stepId, successCallback, errorCallback) {
             opflowXhr.withErrorHandler(
                 'post',
-                '/api/flow/flowPhraseBatch?' + $.param(
+                '/api/flow/flowPhraseBatch?' +
+                $.param(
                     {
                         flowId: flowId,
                         stepId: stepId
                     }
                 ),
                 {
-                    SmartPhraseIDList: smartPhraseIds
+                    IDList: smartPhraseIds
                 },
                 successCallback,
                 errorCallback
-            )
+            );
+        },
+
+        copyImage: function(flowId, flowImageId, stepId, successCallback, errorCallback) {
+            opflowXhr.withErrorHandler(
+                'post',
+                '/api/flow/copyImage?' +
+                $.param(
+                    {
+                        flowId: flowId,
+                        flowImageId: flowImageId,
+                        stepId: stepId
+                    }
+                ),
+                {},
+                successCallback,
+                errorCallback
+            );
+        },
+
+        copyBatchImages: function(flowId, flowImageIds, stepId, successCallback, errorCallback) {
+            opflowXhr.withErrorHandler(
+                'post',
+                '/api/flow/copyImageBatch?' +
+                $.param(
+                    {
+                        flowId: flowId,
+                        stepId: stepId
+                    }
+                ),
+                {
+                    IDList: flowImageIds
+                },
+                successCallback,
+                errorCallback
+            );
         },
 
         /**
