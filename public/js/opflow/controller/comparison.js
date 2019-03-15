@@ -248,7 +248,143 @@ define([
 
         $flowDetails.on('click', '.select-all-instructions', function(e) {
             var $this = $(this);
-            $this.closest('table').find('input[type="checkbox"]').each(function() {
+            $this.closest('table').find('input.selected-smart-phrase[type="checkbox"]').each(function() {
+                $(this).prop('checked', $this.is(':checked'));
+            });
+        });
+
+        // Event handler for Copy Instruction button
+        $flowDetails.on('click', '.copy-image-btn', function(e) {
+            var $btn = $(e.target);
+            var $container = $(this).closest('.flow-details');
+            var imageId = $btn.data('image-id');
+            var validFlowSteps = [];
+            var copyToFlowId;
+
+            var $copyToFlowBtn = $('#copy-to-flow-btn');
+            $copyToFlowBtn.off();
+
+            if ($container.attr('id') == 'flow-a-details-target') {
+                copyToFlowId = flowComparator.getFlowB().getId();
+                validFlowSteps = flowComparator.getFlowB().getSteps();
+            } else {
+                copyToFlowId = flowComparator.getFlowA().getId();
+                validFlowSteps = flowComparator.getFlowA().getSteps();
+            }
+
+            // Ask which step to apply the instruction to and display the modal.  Select the currently visible step by default.
+            var $flowStepsSelect = $('#flow-steps');
+            $flowStepsSelect.find('option').remove();
+            $.each(validFlowSteps, function() {
+                var html = '<option value="' + this.StepID + '">' + this.StepDescription + '</option>';
+                $flowStepsSelect.append(html);
+            });
+            $flowStepsSelect.val($('input[name=steps-radio]:checked').val());
+            $('#copy-instruction-modal').modal('show');
+
+            // Event handler for Copy To Flow button
+            $('#copy-to-flow-btn').on('click', function(e) {
+                e.preventDefault();
+                flowModel.addImage(
+                    copyToFlowId,
+                    imageId,
+                    $flowStepsSelect.val(),
+                    function() {
+
+                        // Refresh list of instructions for the card to which the instruction was copied.
+                        if ($container.attr('id') == 'flow-a-details-target') {
+                            flowComparator.loadFlowB(copyToFlowId);
+                        } else {
+                            flowComparator.loadFlowA(copyToFlowId);
+                        }
+                    },
+                    function(data) {
+                        alert(data.responseText);
+                    }
+                );
+            });
+        });
+
+        // Event handler for Copy All Instructions button click
+        $flowDetails.on('click', '.copy-all-images', function(e) {
+            var $container = $(this).closest('.flow-details');
+            var imageIds = [];
+            var validFlowSteps = [];
+            var copyToFlowId;
+
+            var $copyToFlowBtn = $('#copy-to-flow-btn');
+            $copyToFlowBtn.off();
+
+            if ($container.attr('id') == 'flow-a-details-target') {
+                copyToFlowId = flowComparator.getFlowB().getId();
+                validFlowSteps = flowComparator.getFlowB().getSteps();
+            } else {
+                copyToFlowId = flowComparator.getFlowA().getId();
+                validFlowSteps = flowComparator.getFlowA().getSteps();
+            }
+
+            // Ask which step to apply the instruction to and display the modal.  Select the currently visible step by default.
+            var $flowStepsSelect = $('#flow-steps');
+            $flowStepsSelect.find('option').remove();
+            $.each(validFlowSteps, function() {
+                var html = '<option value="' + this.StepID + '">' + this.StepDescription + '</option>';
+                $flowStepsSelect.append(html);
+            });
+            $flowStepsSelect.val($('input[name=steps-radio]:checked').val());
+            $('#copy-instruction-modal').modal('show');
+
+            $container.find('.selected-image:checked').each(function() {
+                imageIds.push($(this).val());
+            });
+
+            // Event handler for Copy To Flow button
+            $('#copy-to-flow-btn').on('click', function(e) {
+                e.preventDefault();
+                flowModel.addBatchImages(
+                    copyToFlowId,
+                    imageIds,
+                    $flowStepsSelect.val(),
+                    function() {
+
+                        // Refresh list of instructions for the card to which the instruction was copied.
+                        if ($container.attr('id') == 'flow-a-details-target') {
+                            flowComparator.loadFlowB(copyToFlowId);
+                        } else {
+                            flowComparator.loadFlowA(copyToFlowId);
+                        }
+                    },
+                    function(data) {
+                        alert(data.responseText);
+                    }
+                );
+            });
+        });
+
+        $flowDetails.on('click', '.delete-image-btn', function(e) {
+            e.preventDefault();
+            var $btn = $(e.target);
+            var $container = $(this).closest('.flow-details');
+            var flowId;
+
+            if ($container.attr('id') == 'flow-a-details-target') {
+                flowId = flowComparator.getFlowA().getId();
+            } else {
+                flowId = flowComparator.getFlowB().getId();
+            }
+
+            var reallyDelete = window.confirm('Are you sure you want to remove this image?');
+            if (!reallyDelete) {
+                return;
+            }
+
+            flowModel.removeImage(flowId, $btn.data('image-id'), function(data) {
+                $btn.closest('tr').remove();
+            });
+        });
+
+        $flowDetails.on('click', '.select-all-images', function(e) {
+            var $this = $(this);
+            $this.closest('table').find('input.selected-image[type="checkbox"]').each(function() {
                 $(this).prop('checked', $this.is(':checked'));
             });
         });
