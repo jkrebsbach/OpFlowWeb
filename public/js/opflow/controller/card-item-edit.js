@@ -119,15 +119,16 @@ define([
         });
 
         $('#add-card-item-modal').on('click', '.add-card-item-btn', function (e) {
+            var itemType = $('#add-card-item-modal').find('.new-card-item-type').val();
             var itemId = $('#add-card-item-modal').find('.new-card-item-select').val();
-            var qtyOpen = $('#add-card-item-modal').find('.new-card-qty-open').val();
-            var qtyHold = $('#add-card-item-modal').find('.new-card-qty-hold').val();
+            var qtyOpen = $('#add-card-item-modal').find('.new-card-item-qty-open').val();
+            var qtyHold = $('#add-card-item-modal').find('.new-card-item-qty-hold').val();
 
             if (itemId == '') {
                 alert('Please select new item');
                 return;
             }
-            if (qtyOpen == '' || qtyHold) {
+            if (itemType != 'Tray' && (qtyOpen == '' || qtyHold == '')) {
                 alert('Please provide new item quantity');
                 return;
             }
