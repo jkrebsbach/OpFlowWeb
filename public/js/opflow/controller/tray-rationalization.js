@@ -3,6 +3,7 @@
  */
 define(['jquery', 
         'handlebars', 
+        'downloadjs',
         'moment',
         'lodash',
         'datepicker',
@@ -17,7 +18,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/proposed-tray-instruments.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
-    function($, hbr, moment, lodash, datepicker, select2, trayRationalization, 
+    function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
         configurationHeadertemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate,
@@ -47,6 +48,8 @@ define(['jquery',
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '.manage-tray-btn', manageProposals);
         $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
+        
+        $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
         
         $('#configure-tray-modal').on('click', ' .add-tray-btn', addProposedTrayInstruments);
         
@@ -177,6 +180,19 @@ define(['jquery',
 
             trayRationalization.getManageProposedTray(proposedTrayId, function(data) {
                 $('#tray-configuration-list').html(compiledConfigList(data));
+            });
+        };
+
+        var exportTrayConfiguration = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+            
+            if (proposedTrayId == null || proposedTrayId == '')
+                return;
+
+            trayRationalization.getProposedTrayExport(proposedTrayId, function(data) {
+                var filename = 'TrayRationalization.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
             });
         };
 
