@@ -48,10 +48,11 @@ define(['jquery',
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '.manage-tray-btn', manageProposals);
         $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
-        $('#tray-configuration-header').on('click', '.refresh-config-btn', setupConfiguration);
         
         $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
         $('#tray-configuration-list').on('click', '.export-configuration-card-btn', exportCardConfiguration);
+        $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
+        $('#tray-configuration-list').on('click', '.refresh-config-btn', setupConfiguration);
         
         $('#configure-tray-modal').on('click', ' .add-tray-btn', addProposedTrayInstruments);
         
@@ -180,8 +181,9 @@ define(['jquery',
             if (proposedTrayId == null)
                 return;
             $('.config-tray-name').text($proposed.find('option:selected').text());
+            var overlapPcnt = $('.config-overlap-pcnt').val();
 
-            trayRationalization.getManageProposedTray(proposedTrayId, function(data) {
+            trayRationalization.getManageProposedTray(proposedTrayId, overlapPcnt, function(data) {
                 $('#tray-configuration-list').html(compiledConfigList(data));
             });
         };
