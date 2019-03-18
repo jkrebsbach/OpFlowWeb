@@ -178,6 +178,7 @@ define(['jquery',
 
             if (proposedTrayId == null)
                 return;
+            $('.config-tray-name').text($proposed.find('option:selected').text());
 
             trayRationalization.getManageProposedTray(proposedTrayId, function(data) {
                 $('#tray-configuration-list').html(compiledConfigList(data));
