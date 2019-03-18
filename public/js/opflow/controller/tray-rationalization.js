@@ -38,6 +38,7 @@ define(['jquery',
         var specialties = null;
         var trays = null;
         var surgeons = null;
+        var cards = null;
 
     /**
      * Initialize the page.
@@ -58,7 +59,7 @@ define(['jquery',
         
         $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
 
-        $('#tray-detail-header').on('change', '.detail-specialty', loadComparison);
+        $('#tray-detail-header').on('change', '.detail-specialty', changeDetailSpecialty);
         $('#tray-detail-header').on('change', '.detail-card', loadDetail);
         
         refreshPage();
@@ -70,6 +71,7 @@ define(['jquery',
             specialties = data.Specialties;
             surgeons = data.Surgeons;
             trays = data.Trays;
+            cards = data.Cards;
             
             $('#tray-configuration-header').html(compiledConfigHdr(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
@@ -297,6 +299,29 @@ define(['jquery',
             });
         };
 
+        var changeDetailSpecialty = function() {
+            var filterCards = cards;
+            var specialtyId = $('.detail-specialty').val();
+            var $cards = $('.detail-card');
+            var cardId = $cards.val();
+
+            if (specialtyId != '') {
+                filterCards = _.filter(cards, { SpecialtyID: parseInt(specialtyId) });
+            }
+
+            $cards.empty();
+            $.each(filterCards, function(idx, filterCard) {
+                $cards.append($('<option>', {
+                    value: filterCard.CardID,
+                    text: filterCard.CardDescription
+                }));
+            });
+
+            $cards.val(cardId);
+
+            loadDetail();
+        };
+
         var loadComparison = function() {
             var trayId = $('.compare-tray').val();
             var overlap = $('.compare-overlap').val();
@@ -310,7 +335,10 @@ define(['jquery',
         var loadDetail = function() {
             var specialtyId = $('.detail-specialty').val();
             var cardId = $('.detail-card').val();
-            
+
+            if (cardId == null || cardId == '')
+                return;
+
             trayRationalization.trayRationalizationDetail(specialtyId, cardId, function(data) {
                 $('#tray-detail-list').html(compiledDetailList(data));
             });
