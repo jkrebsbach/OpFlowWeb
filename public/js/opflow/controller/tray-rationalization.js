@@ -212,7 +212,8 @@ define(['jquery',
                 return;
 
             trayRationalization.getProposedTrayExport(proposedTrayId, function(data) {
-                var filename = 'TrayRationalization.csv';
+                var proposedName = $('.configure-tray-select option:selected').text();
+                var filename = proposedName + ' Proposed Tray Configuration.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
             });
@@ -239,7 +240,8 @@ define(['jquery',
             });
 
             trayRationalization.getCardListExport(proposedTrayId, trays, function(data) {
-                var filename = 'CardListExport.csv';
+                var proposedName = $('.configure-tray-select option:selected').text();
+                var filename = proposedName + ' Proposed Card Assignments.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
             });
@@ -329,7 +331,8 @@ define(['jquery',
             var cardId = $('.configure-tray-select').val();
             
             trayRationalization.getProposedTrayDetail(specialtyId, cardId, function(data) {
-                var filename = 'TrayDetail.csv';
+                var proposedName = $('.configure-tray-select option:selected').text();
+                var filename = proposedName + ' Proposed Detail Item Assignment.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
             });
