@@ -58,6 +58,9 @@ define(['jquery',
         
         $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
 
+        $('#tray-detail-header').on('change', '.detail-specialty', loadComparison);
+        $('#tray-detail-header').on('change', '.detail-card', loadDetail);
+        
         refreshPage();
     };
 
@@ -305,9 +308,10 @@ define(['jquery',
         };
 
         var loadDetail = function() {
+            var specialtyId = $('.detail-specialty').val();
             var cardId = $('.detail-card').val();
             
-            trayRationalization.trayRationalizationDetail(cardId, function(data) {
+            trayRationalization.trayRationalizationDetail(specialtyId, cardId, function(data) {
                 $('#tray-detail-list').html(compiledDetailList(data));
             });
         };

@@ -1,32 +1,32 @@
 <table class="table">
     <thead>
         <tr>
-            <th>Existing Tray</th>
-            <th>Instrument Name</th>
-            <th>Qty</th>
-            <th>Proposed Tray</th>
-            <th>Status</th>
-            <th>Open</th>
-            <th>Peel Pack</th>
-            <th>Add to Proposed Tray</th>
+            <th>Surgeon</th>
+            <th>Card</th>
+            <th>Instrument</th>
+            <th>Qty Open</th>
+            <th>Avg Used</th>
+            <th>Peel Pack Qty</th>
+            <th>Peel Pack Status</th>
         </tr>
     </thead>
     <tbody>
     {{#each this}}
-    <tr>
-        <td>{{ExistingTrayName}}</td>
-        <td>{{InstrumentName}}</td>
-        <td>{{ExistingQuantity}}</td>
-        <td>{{ProposedTrayName}}</td>
-        <td>In Tray</td>
-        <td>{{ProposedQuantity}}</td>
-        <td>Y</td>
-        <td>
-            <input type="checkbox"/>
-        </td>
-    </tr>
+        <tr>
+            <td>{{SurgeonName}}</td>
+            <td>{{CardName}}</td>
+            <td>{{InstrumentName}}</td>
+            <td>{{QtyOpen}}</td>
+            <td>{{AvgUsed}}</td>
+            <td>{{PeelPackQty}}</td>
+            <td>{{PeelPackStatus}}</td>
+            <td>Y</td>
+            <td>
+                <input type="checkbox" />
+            </td>
+        </tr>
     {{/each}}
     </tbody>
 </table>
 
-<button class="btn btn-success">Update Proposed Tray</button>
+<button class="btn btn-success">Export CSV</button>
