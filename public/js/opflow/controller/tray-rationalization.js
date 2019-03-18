@@ -88,12 +88,12 @@ define(['jquery',
             $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
                 .on('change', loadComparison);
             
-            $('#tray-detail-header .detail-card').select2({ width: '400px' })
+            $('#tray-detail-header .select2').select2({ width: '400px' })
                 .on('change', loadDetail);
 
             setupConfiguration();
             loadComparison();
-            loadDetail();
+            changeDetailSpecialty();
         });
     };
 
@@ -320,6 +320,12 @@ define(['jquery',
             }
 
             $cards.empty();
+            
+            $cards.append($('<option>', {
+                value: '',
+                text: 'Any'
+            }));
+
             $.each(filterCards, function(idx, filterCard) {
                 $cards.append($('<option>', {
                     value: filterCard.CardID,
@@ -333,10 +339,10 @@ define(['jquery',
         };
 
         var exportTrayDetail = function() {
-            var specialtyId = $('.configure-tray-select').val();
-            var cardId = $('.configure-tray-select').val();
+            var cardId = $('.detail-card').val();
+            var trayId = $('.detail-tray').val();
             
-            trayRationalization.getProposedTrayDetail(specialtyId, cardId, function(data) {
+            trayRationalization.getProposedTrayDetail(cardId, trayId, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
                 var filename = proposedName + ' Proposed Detail Item Assignment.csv';
                 var contentType = 'data: application/csv';
@@ -374,11 +380,14 @@ define(['jquery',
         var loadDetail = function() {
             var specialtyId = $('.detail-specialty').val();
             var cardId = $('.detail-card').val();
+            var trayId = $('.detail-tray').val();
 
-            if (cardId == null || cardId == '')
+            if (cardId == '' && trayId == '') {
+                $('#tray-detail-list').text('Please select a card or tray for analysis');
                 return;
+            }
 
-            trayRationalization.trayRationalizationDetail(specialtyId, cardId, function(data) {
+            trayRationalization.trayRationalizationDetail(cardId, trayId, function(data) {
                 $('#tray-detail-list').html(compiledDetailList(data));
             });
         };

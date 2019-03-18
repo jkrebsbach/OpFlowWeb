@@ -2,7 +2,6 @@
     <div class="col-sm-3">Specialty</div>
     <div class="col-sm-3">
         <select class="detail-specialty form-control">
-            <option value="">All</option>
             {{#each Specialties}}
             <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
             {{/each}}
@@ -10,9 +9,16 @@
     </div>
     <div class="col-sm-3">Card</div>
     <div class="col-sm-3">
-        <select class="select2 detail-card">
-            {{#each Cards}}
-            <option value="{{CardID}}">{{OwnerLastName}} - {{CardDescription}}</option>
+        <select class="select2 detail-card"></select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">Tray</div>
+    <div class="col-sm-3">
+        <select class="select2 detail-tray">
+            <option value="">Any</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
         </select>
     </div>
