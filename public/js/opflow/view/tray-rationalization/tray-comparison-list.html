@@ -1,24 +1,26 @@
 <table class="table">
     <thead>
-    <tr>
-        <th>Proposed Tray</th>
-        <th>Existing Tray</th>
-        <th># of Common Instruments</th>
-        <th># of Cards Using Existing Tray</th>
-        <th># of Cards Satisfied by Proposed Unique Instruments Usage</th>
-        <th># of Cards Satisfied by buffered trays</th>
-    </tr>
+        <tr>
+            <th>Proposed Tray</th>
+            <th>Existing Tray</th>
+            <th># of Common Instruments</th>
+            <th>OverlapPcnt</th>
+            <th># of Cards Using Existing Tray</th>
+            <th># of Cards Satisfied by Proposed Unique Instruments Usage</th>
+            <th># of Cards Satisfied by buffered trays</th>
+        </tr>
     </thead>
     <tbody>
     {{#each this}}
-    <tr>
-        <td>{{ProposedTrayName}}</td>
-        <td>{{ExistingTrayName}}</td>
-        <td>{{CommonInstruments}}</td>
-        <td>{{CurrentCards}}</td>
-        <td>{{SatisfiedCards}}</td>
-        <td>{{BufferedCards}}</td>
-    </tr>
+        <tr>
+            <td>{{ProposedTrayName}}</td>
+            <td>{{ExistingTrayName}}</td>
+            <td>{{CommonInstruments}}</td>
+            <td>{{formatNumber OverlapPcnt 2}} %</td>
+            <td>{{CurrentCards}}</td>
+            <td>{{SatisfiedCards}}</td>
+            <td>{{BufferedCards}}</td>
+        </tr>
     {{/each}}
     </tbody>
 </table>
