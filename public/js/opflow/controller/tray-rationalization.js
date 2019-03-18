@@ -69,7 +69,7 @@ define(['jquery',
         refreshPage();
     };
 
-    var refreshPage = function () {
+    var refreshPage = function (proposedTrayId) {
 
         trayRationalization.getTrayRationalization(function(data) {
             specialties = data.Specialties;
@@ -80,6 +80,10 @@ define(['jquery',
             $('#tray-configuration-header').html(compiledConfigHdr(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
+
+            if (proposedTrayId != null) {
+                $('.configure-tray-select').val(proposedTrayId);
+            }
 
             $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
                 .on('change', loadComparison);
@@ -128,9 +132,9 @@ define(['jquery',
                 return;
             }
 
-            trayRationalization.addProposedTrayItems(proposedTrayId, trayName, instruments, function(data) {
+            trayRationalization.addProposedTrayItems(proposedTrayId, trayName, instruments, function(proposedTrayId) {
                 $('#configure-tray-modal').modal('hide');
-                refreshPage();
+                refreshPage(proposedTrayId);
             });
         };
 
