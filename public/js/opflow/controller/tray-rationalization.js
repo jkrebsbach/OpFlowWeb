@@ -59,6 +59,8 @@ define(['jquery',
         
         $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
 
+        $('#tray-comparison-list').on('click', '.sort-arrow', sortComparison);
+
         $('#tray-detail-header').on('change', '.detail-specialty', changeDetailSpecialty);
         $('#tray-detail-header').on('change', '.detail-card', loadDetail);
         
@@ -338,12 +340,29 @@ define(['jquery',
             });
         };
 
+        var compareSortField = null;
+        var compareSortDir = null;
+
+        var sortComparison = function(e) {
+            e.preventDefault();
+
+            var $target = $(this);
+            compareSortField = $target.data('sort-by');
+            compareSortDir = $target.data('sort-dir');
+
+            loadComparison();
+        };
+
         var loadComparison = function() {
             var trayId = $('.compare-tray').val();
             var overlap = $('.compare-overlap').val();
             var buffer = $('.compare-buffer').val();
 
             trayRationalization.trayRationalizationCompare(trayId, overlap, buffer, function(data) {
+                if (compareSortField != null) {
+                    data = _.orderBy(data, [compareSortField], [compareSortDir]);
+                }
+            
                 $('#tray-comparison-list').html(compiledCompareList(data));
             });
         };
