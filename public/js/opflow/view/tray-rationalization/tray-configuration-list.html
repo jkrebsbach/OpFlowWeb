@@ -60,14 +60,14 @@
             </thead>
             <tbody>
                 {{#each Cards}}
-                <tr>
+                <tr class="configuration-card-row" data-card-id="{{CardID}}" data-tray-id="{{TrayID}}">
                     <td>{{SpecialtyName}}</td>
                     <td>{{CardDescription}}</td>
                     <td>{{SurgeonName}}</td>
                     <td>{{TimesUsed}}</td>
                     <td>{{TrayName}}</td>
                     <td>{{formatNumber Overlap 2}} %</td>
-                    <td><input type="checkbox" /></td>
+                    <td><input type="checkbox" class="configuration-card-chk" /></td>
                 </tr>
                 {{/each}}
             </tbody>
@@ -75,6 +75,7 @@
         <div class="row">
             <div class="col-xs-6">
                 <button class="btn btn-info">Save Tray to Card Assignment</button>
+                <button class="btn btn-info export-configuration-card-btn">Export Assignments</button>
             </div>
         </div>
     </div>

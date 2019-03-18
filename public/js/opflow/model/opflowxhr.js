@@ -62,12 +62,26 @@ define(['jquery', 'deployment'], function($, deployment) {
             });
         },
 
-        /**
-         * Perform an AJAX post request and call the successCallback on success.
-         * @param apiEndpoint
-         * @param params
-         * @param successCallback
-         */
+        putFileRequest: function (apiEndpoint, params, successCallback, theErrorHandler) {
+            $.ajax({
+                type: 'PUT',
+                url: apiBaseUrl + apiEndpoint,
+                data: params,
+                //mimeType: 'text/plain; charset=x-user-defined',
+                cache: false,
+                xhr: function(){
+                    var xhr = new XMLHttpRequest();
+                    xhr.responseType = 'blob';
+                    return xhr;
+                },
+                headers: {
+                    "Authorization": "Bearer " + localStorage.access_token
+                },
+                success: successCallback,
+                error: theErrorHandler
+            });
+        },
+
         post: function(apiEndpoint, params, successCallback, theErrorHandler) {
             $.ajax({
                 type: 'POST',
@@ -82,12 +96,6 @@ define(['jquery', 'deployment'], function($, deployment) {
             });
         },
 
-        /**
-         * Perform an AJAX post request and call the successCallback on success.
-         * @param apiEndpoint
-         * @param params
-         * @param successCallback
-         */
         putFile: function (apiEndpoint, file, successCallback, theErrorHandler) {
             $.ajax({
                 type: 'PUT',
@@ -103,13 +111,6 @@ define(['jquery', 'deployment'], function($, deployment) {
             });
         },
 
-
-        /**
-         * Perform an AJAX put request and call the successcallback on success.
-         * @param apiEndpoint
-         * @param params
-         * @param successCallback
-         */
         put: function(apiEndpoint, params, successCallback, theErrorHandler) {
 
             var xhr = $.ajax({
@@ -173,6 +174,16 @@ define(['jquery', 'deployment'], function($, deployment) {
 
         getFile: function (apiEndpoint, params, successCallback) {
             _methods.getFile(apiEndpoint, params, successCallback, errorHandler);
+        },
+
+        /**
+         * Perform an AJAX get request and call the successCallback on success.
+         * @param apiEndpoint
+         * @param params
+         * @param successCallback
+         */
+        putFileRequest: function (apiEndpoint, params, successCallback) {
+            _methods.putFileRequest(apiEndpoint, params, successCallback, errorHandler);
         },
 
         /**

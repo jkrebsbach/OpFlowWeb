@@ -45,6 +45,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        getCardListExport: function(proposedTrayId, trays, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/trayproposal/cardList/csv/' + proposedTrayId,
+                {
+                    Trays: trays
+                },
+                successCallback
+            );
+        },
         
         trayRationalizationConfig: function (specialties, trays, surgeons, cards, successCallback) {
             opflowXhr.post(

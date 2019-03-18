@@ -50,6 +50,7 @@ define(['jquery',
         $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
         
         $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
+        $('#tray-configuration-list').on('click', '.export-configuration-card-btn', exportCardConfiguration);
         
         $('#configure-tray-modal').on('click', ' .add-tray-btn', addProposedTrayInstruments);
         
@@ -191,6 +192,33 @@ define(['jquery',
 
             trayRationalization.getProposedTrayExport(proposedTrayId, function(data) {
                 var filename = 'TrayRationalization.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
+            });
+        };
+
+        var exportCardConfiguration = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+            
+            if (proposedTrayId == null || proposedTrayId == '')
+                return;
+
+            var trays = new Array();
+            $.each($('.configuration-card-row'), function() {
+                var $cardRow = $(this);
+
+                var exportItem = $cardRow.find('.configuration-card-chk').is(':checked');
+                if (!exportItem)
+                    return;
+
+                trays.push({
+                    CardID: $cardRow.data('card-id'),
+                    TrayID: $cardRow.data('tray-id')
+                });
+            });
+
+            trayRationalization.getCardListExport(proposedTrayId, trays, function(data) {
+                var filename = 'CardListExport.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
             });
