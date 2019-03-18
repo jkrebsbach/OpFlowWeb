@@ -48,6 +48,7 @@ define(['jquery',
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '.manage-tray-btn', manageProposals);
         $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
+        $('#tray-configuration-header').on('click', '.refresh-config-btn', setupConfiguration);
         
         $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
         $('#tray-configuration-list').on('click', '.export-configuration-card-btn', exportCardConfiguration);
