@@ -174,17 +174,27 @@ define(['jquery',
         };
 
         var setupConfiguration = function() {
-            var $modal = $('#configure-tray-modal');
             var $proposed = $('.configure-tray-select');
             var proposedTrayId = $proposed.val();
 
             if (proposedTrayId == null)
                 return;
+
             $('.config-tray-name').text($proposed.find('option:selected').text());
-            var overlapPcnt = $('.config-overlap-pcnt').val();
+            var overlapPcnt =  $('.config-overlap-pcnt').val();
+            var configurationTab = $('#tray-configuration-list .nav-tabs li.active a').attr('href');
+
+            $('#tray-configuration-list').text('Loading ...');
 
             trayRationalization.getManageProposedTray(proposedTrayId, overlapPcnt, function(data) {
                 $('#tray-configuration-list').html(compiledConfigList(data));
+                if (overlapPcnt != null) {
+                    $('.config-overlap-pcnt').val(overlapPcnt);
+                }
+                
+                if (configurationTab != null) {
+                    $('#tray-configuration-list a[href="' + configurationTab + '"]').tab('show');
+                }
             });
         };
 
