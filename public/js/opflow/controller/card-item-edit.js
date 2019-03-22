@@ -98,8 +98,46 @@ define([
                 text: 'Loading...'
             }));
 
-            var itemType = $('#add-card-item-modal').find('.new-card-item-type').val();
+            var itemType = $(this).val();
 
+            if (itemType == 'TrayInstrument') {
+                $('.tray-instrument-pnl').show();
+                $('.new-card-item-qty-hold-pnl').hide();
+                $('.new-card-item-qty-hold').val('');
+            
+                item.find('Tray',
+                    null,
+                    null,
+                    function (items) {
+                        items = _.sortBy(items, 'ItemDescription');
+                    
+                        var $traySelect = $('#add-card-item-modal').find('.new-card-item-tray');
+                        $traySelect.empty().append($('<option>', {
+                            value: '',
+                            text: 'Select tray'
+                        }));
+
+                        $.each(items, function (i, itemOption) {
+                            $traySelect.append($('<option>', {
+                                value: itemOption.ItemID,
+                                text: itemOption.ItemDescription
+                            }));
+                        });
+
+                        $itemSelect.empty().append($('<option>', {
+                            value: '',
+                            text: 'Select tray'
+                        }));
+
+                        $traySelect.select2();
+                    });
+
+                return;
+            } 
+            
+            $('.tray-instrument-pnl').hide();
+            $('.new-card-item-qty-hold-pnl').show();
+            
             item.find(itemType,
                 null,
                 null,
@@ -118,11 +156,38 @@ define([
                 });
         });
 
+        $('#add-card-item-modal').on('change', '.new-card-item-tray', function(e) {
+            var $itemSelect = $('#add-card-item-modal').find('.new-card-item-select');
+            $itemSelect.empty();
+            $itemSelect.append($('<option>', {
+                value: '',
+                text: 'Loading...'
+            }));
+
+            var trayId = $(this).val();
+            
+            item.getTrayItems(trayId, function (items) {
+                items = _.sortBy(items, 'ItemDescription');
+                    
+                $itemSelect.empty();
+                $.each(items, function (i, itemOption) {
+                    $itemSelect.append($('<option>', {
+                        value: itemOption.ItemID,
+                        text: itemOption.ItemDescription
+                    }));
+                });
+
+                $itemSelect.select2();
+            });
+        });
+
         $('#add-card-item-modal').on('click', '.add-card-item-btn', function (e) {
-            var itemType = $('#add-card-item-modal').find('.new-card-item-type').val();
-            var itemId = $('#add-card-item-modal').find('.new-card-item-select').val();
-            var qtyOpen = $('#add-card-item-modal').find('.new-card-item-qty-open').val();
-            var qtyHold = $('#add-card-item-modal').find('.new-card-item-qty-hold').val();
+            var $modal = $('#add-card-item-modal');
+            var itemType = $modal.find('.new-card-item-type').val();
+            var trayId = $modal.find('.new-card-item-select').val();
+            var itemId = $modal.find('.new-card-item-select').val();
+            var qtyOpen = $modal.find('.new-card-item-qty-open').val();
+            var qtyHold = $modal.find('.new-card-item-qty-hold').val();
 
             if (itemId == '') {
                 alert('Please select new item');
@@ -135,10 +200,17 @@ define([
 
             editData = new Array();
             editData.push({
-                        ItemID: itemId,
-                        OpenQty: qtyOpen,
-                        HoldQty: qtyHold
-                    });
+                TrayID: trayId,
+                ItemID: itemId,
+                OpenQty: qtyOpen,
+                HoldQty: qtyHold
+            });
+
+            if (itemType == 'TrayInstrument') {
+                $('.save-target-btn[data-target="C"]').hide();
+            } else {
+                $('.save-target-btn[data-target="C"]').show();
+            }
 
             $('#edit-card-target-modal').modal('show');
         });
