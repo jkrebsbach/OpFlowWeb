@@ -54,6 +54,7 @@ define(['jquery',
         $('#tray-configuration-list').on('click', '.export-configuration-card-btn', exportCardConfiguration);
         $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
         $('#tray-configuration-list').on('click', '.refresh-config-btn', setupConfiguration);
+        $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
         
         $('#configure-tray-modal').on('click', ' .add-tray-btn', addProposedTrayInstruments);
         
@@ -209,6 +210,11 @@ define(['jquery',
                     $('#tray-configuration-list a[href="' + configurationTab + '"]').tab('show');
                 }
             });
+        };
+
+        var toggleConfigurationCard = function(e) {
+            var isChecked = $(this).is(':checked');
+            $('.configuration-card-chk').prop('checked', isChecked);
         };
 
         var exportTrayConfiguration = function() {
