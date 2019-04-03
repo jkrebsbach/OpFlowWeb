@@ -106,6 +106,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
+        trayRationalizationOverlap: function (proposedTrayId, trays, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/trayRationalizationOverlap?' + $.param({
+                    proposedTrayId: proposedTrayId
+                }),
+                {
+                    Trays: trays
+                },
+                successCallback
+            );
+        },
+        
         surgeonCards: function (surgeons, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/surgeonCards',

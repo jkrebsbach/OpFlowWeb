@@ -41,6 +41,10 @@
     <!-- =============== VENDOR SCRIPTS ===============-->
     <!-- JQUERY-->
     <script src="../vendor/jquery/dist/jquery.js"></script>
+    <!-- D3-->
+    <script src="../vendor/d3/d3.min.js"></script>
+    <!-- Venn -->
+    <script src="../vendor/venn/venn.min.js"></script>
     <!-- DOWNLOAD-->
     <script src="../vendor/download.js/download.js"></script>
     <!-- MODERNIZR-->
@@ -147,26 +151,43 @@
                         <!--  at your discretion.  -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
-
+                        
                         <ul class="nav nav-tabs">
                             <li class="active"><a data-toggle="tab" href="#config">Tray Configuration</a></li>
                             <li><a data-toggle="tab" href="#compare">Tray Comparison</a></li>
                             <li><a data-toggle="tab" href="#detail">Tray Comparison - Detailed</a></li>
+                            <li><a data-toggle="tab" href="#venn">Venn Diagram</a></li>
                         </ul>
                         <div class="tab-content">
-                            <div id="config" class="tab-pane fade in active">
+                            <div id="config" class="tab-pane active">
                                 <div id="tray-configuration-header"></div>
                                 <div id="tray-configuration-list"></div>
                             </div>
-                            <div id="compare" class="tab-pane fade in">
+                            <div id="compare" class="tab-pane">
                                 <h4>Tray Comparison for <span class="config-tray-name">NOT SELECT</span></h4>
                                 <div id="tray-comparison-header"></div>
                                 <div id="tray-comparison-list"></div>
                             </div>
-                            <div id="detail" class="tab-pane fade in">
+                            <div id="detail" class="tab-pane">
                                 <h4>Detailed Comparison for <span class="config-tray-name">NOT SELECT</span></h4>
                                 <div id="tray-detail-header"></div>
                                 <div id="tray-detail-list"></div>
+                            </div>
+                            <div id="venn" class="tab-pane">
+                                <h4>Overlap Analysis for <span class="config-tray-name">NOT SELECT</span></h4>
+                                <div id="tray-venn-header"></div>
+                                <div id="venn-panel">
+                                    <svg id="venn-canvas" width="1500" height="800">
+                                        <ellipse cx="355" cy="400" rx="350" ry="350" stroke="green" stroke-width="2" fill="white" style="fill-opacity: .25" />
+                                        <ellipse cx="645" cy="400" rx="350" ry="350" stroke="purple" stroke-width="2" fill="white" style="fill-opacity: .25" />
+                                        <text x="100" y="200" font-weight="bolder">Proposed</text>
+                                        <text x="700" y="200" font-weight="bolder">Trays</text>
+                                        <text x="400" y="200" font-weight="bolder">Shared</text>
+                                        <text class="venn-proposed" x="100" y="220"></text>
+                                        <text class="venn-trays" x="700" y="220"></text>
+                                        <text class="venn-shared" x="400" y="220"></text>
+                                    </svg>
+                                </div>
                             </div>
                         </div>
                     </div>

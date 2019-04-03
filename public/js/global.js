@@ -24,6 +24,8 @@ requirejs.config({
         handlebars: '../vendor/handlebars/handlebars',
         lodash: '../vendor/lodash/lodash.min',
         select2: '../vendor/select2/dist/js/select2',
+        d3: '../vendor/d3/d3.min',
+        venn: '../vendor/venn/venn.min',
         lightbox: '../vendor/lightbox/js/lightbox.min',
         text: 'vendor/text/text',
         downloadjs: '../vendor/download.js/download',
@@ -33,6 +35,7 @@ requirejs.config({
     urlArgs: 'v=1.41',
     shim: {
         bootstrap: { deps: ['jquery'] },
+        venn: { deps: ['d3'] },
         signalr_core: { deps: ['jquery'], exports: '$.connection' },
         signalr_hubs: { deps: ['signalr_core'] }
     }

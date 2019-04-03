@@ -14,14 +14,15 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-comparison-header.html', 
         'text!opflow/view/tray-rationalization/tray-comparison-list.html',  
         'text!opflow/view/tray-rationalization/tray-detail-header.html', 
-        'text!opflow/view/tray-rationalization/tray-detail-list.html', 
+        'text!opflow/view/tray-rationalization/tray-detail-list.html',    
+        'text!opflow/view/tray-rationalization/tray-venn-header.html', 
         'text!opflow/view/tray-rationalization/proposed-tray-instruments.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
         configurationHeadertemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
-        detailHeadertemplate, detailListTemplate,
+        detailHeadertemplate, detailListTemplate, vennHeaderTemplate,
         proposedTrayInstruments, manageProposalTemplate, manageProposalItems) {
 
         var compiledConfigHdr = hbr.compile(configurationHeadertemplate);
@@ -30,7 +31,8 @@ define(['jquery',
         var compiledCompareList = hbr.compile(comparisonListTemplate);
         var compiledDetailHdr = hbr.compile(detailHeadertemplate);
         var compiledDetailList = hbr.compile(detailListTemplate);
-
+        var compiledVennHdr = hbr.compile(vennHeaderTemplate);
+        
         var compiledProposedTrayInstruments = hbr.compile(proposedTrayInstruments);
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
         var compiledManageProposalItems = hbr.compile(manageProposalItems);
@@ -81,6 +83,7 @@ define(['jquery',
             $('#tray-configuration-header').html(compiledConfigHdr(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
+            $('#tray-venn-header').html(compiledVennHdr(data));
 
             if (proposedTrayId != null) {
                 $('.configure-tray-select').val(proposedTrayId);
@@ -91,6 +94,9 @@ define(['jquery',
             
             $('#tray-detail-header .select2').select2({ width: '400px' })
                 .on('change', loadDetail);
+
+            $('#tray-venn-header .select2').select2({ width: '400px' })
+                .on('change', loadVenn);
 
             setupConfiguration();
             loadComparison();
@@ -396,6 +402,54 @@ define(['jquery',
             trayRationalization.trayRationalizationDetail(cardId, trayId, function(data) {
                 $('#tray-detail-list').html(compiledDetailList(data));
             });
+        };
+
+        var loadVenn = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+            var trayId = $('.venn-tray').val();
+
+            if (trayId == '') {
+                $('#venn-panel').html('Please select a card or tray for analysis');
+                return;
+            }
+
+            $('#venn-canvas .venn-data');
+            
+            trayRationalization.trayRationalizationOverlap(proposedTrayId, trayId, function(data) {
+                vennProposedString(100, data.Proposed);
+                vennTrayString(700, data.Trays);
+                vennTrayString(400, data.Shared);
+            });
+        };
+
+        var vennProposedString = function(x, items) {
+            var canvas = d3.select('svg');
+            var y = 220;
+
+            $.each(items,
+                function(idx, item) {
+                    canvas.append('text')
+                        .attr('x', x)
+                        .attr('y', y)
+                        .text(item.InstrumentName);
+
+                    y += 20;
+                });
+        };
+
+        var vennTrayString = function(x, items) {
+            var canvas = d3.select('svg');
+            var y = 220;
+
+            $.each(items,
+                function(idx, item) {
+                    canvas.append('text')
+                        .attr('x', x)
+                        .attr('y', y)
+                        .text(item.TrayName + ' - '+ item.ItemDescription);
+
+                    y += 20;
+                });
         };
 
     // Initialize the page.
