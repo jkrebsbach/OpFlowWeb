@@ -640,3 +640,7 @@ thead.fixedHeader th {
 .nav-tabs li a.collection-tab {
     background-color: #ADD8E6;
 }
+
+.venn-data {
+    cursor: pointer;
+}

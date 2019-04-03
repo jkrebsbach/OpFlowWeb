@@ -68,7 +68,9 @@ define(['jquery',
         $('#tray-detail-header').on('change', '.detail-card', loadDetail);
         
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
-        
+
+        $('#venn-canvas').on('click', '.venn-data', editVennData);
+
         refreshPage();
     };
 
@@ -404,6 +406,10 @@ define(['jquery',
             });
         };
 
+        var editVennData = function() {
+            alert('Load the modal for editing');
+        };
+
         var loadVenn = function() {
             var proposedTrayId = $('.configure-tray-select').val();
             var trays = $('.venn-tray').val();
@@ -417,13 +423,13 @@ define(['jquery',
             $('#venn-panel').html('');
             
             trayRationalization.trayRationalizationOverlap(proposedTrayId, trays, function(data) {
-                vennProposedString(100, data.Proposed);
-                vennTrayString(700, data.Trays);
-                vennTrayString(400, data.Shared);
+                vennProposedString(100, data.Proposed, 'venn-data venn-proposed');
+                vennTrayString(750, data.Trays, 'venn-data venn-tray');
+                vennTrayString(400, data.Shared, 'venn-data venn-shared');
             });
         };
 
-        var vennProposedString = function(x, items) {
+        var vennProposedString = function(x, items, className) {
             var canvas = d3.select('svg');
             var y = 220;
 
@@ -432,14 +438,15 @@ define(['jquery',
                     canvas.append('text')
                         .attr('x', x)
                         .attr('y', y)
-                        .attr('class', 'venn-data')
-                        .text(item.InstrumentName);
+                        .attr('fill', 'blue')
+                        .attr('class', className)
+                        .text(item.InstrumentName + ' - ' + item.Quantity);
 
                     y += 20;
                 });
         };
 
-        var vennTrayString = function(x, items) {
+        var vennTrayString = function(x, items, className) {
             var canvas = d3.select('svg');
             var y = 220;
 
@@ -448,8 +455,9 @@ define(['jquery',
                     canvas.append('text')
                         .attr('x', x)
                         .attr('y', y)
-                        .attr('class', 'venn-data')
-                        .text(item.TrayName + ' - '+ item.ItemDescription);
+                        .attr('fill', 'blue')
+                        .attr('class', className)
+                        .text(item.TrayName + ' - '+ item.ItemDescription + ' - ' + item.Quantity);
 
                     y += 20;
                 });
