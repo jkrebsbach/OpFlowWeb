@@ -407,7 +407,15 @@ define(['jquery',
         };
 
         var editVennData = function() {
-            alert('Load the modal for editing');
+            var instrumentId = $(this).data('instrument-id');
+            var trayId = $(this).data('tray-id');
+            var quantity = $(this).data('quantity');
+            var instrument = $(this).data('instrument');
+
+            var $modal = $('#edit-tray-instrument-modal');
+            $modal.modal('show');
+            $modal.find('.edit-instrument-name').val(instrument);
+            $modal.find('.edit-instrument-quantity').val(quantity);
         };
 
         var loadVenn = function() {
@@ -440,6 +448,9 @@ define(['jquery',
                         .attr('y', y)
                         .attr('fill', 'blue')
                         .attr('class', className)
+                        .attr('data-instrument-id', item.InstrumentID)
+                        .attr('data-quantity', item.Quantity)
+                        .attr('data-instrument', item.InstrumentName)
                         .text(item.InstrumentName + ' - ' + item.Quantity);
 
                     y += 20;
@@ -457,6 +468,10 @@ define(['jquery',
                         .attr('y', y)
                         .attr('fill', 'blue')
                         .attr('class', className)
+                        .attr('data-instrument-id', item.InstrumentID)
+                        .attr('data-tray-id', item.TrayItemID)
+                        .attr('data-quantity', item.Quantity)
+                        .attr('data-instrument', item.ItemDescription)
                         .text(item.TrayName + ' - '+ item.ItemDescription + ' - ' + item.Quantity);
 
                     y += 20;
