@@ -432,6 +432,7 @@ define(['jquery',
                     canvas.append('text')
                         .attr('x', x)
                         .attr('y', y)
+                        .attr('class', 'venn-data')
                         .text(item.InstrumentName);
 
                     y += 20;
@@ -447,6 +448,7 @@ define(['jquery',
                     canvas.append('text')
                         .attr('x', x)
                         .attr('y', y)
+                        .attr('class', 'venn-data')
                         .text(item.TrayName + ' - '+ item.ItemDescription);
 
                     y += 20;
