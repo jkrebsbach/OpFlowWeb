@@ -411,15 +411,19 @@ define(['jquery',
         };
 
         var editVennData = function() {
-            var instrumentId = $(this).data('instrument-id');
-            var trayId = $(this).data('tray-id');
-            var quantity = $(this).data('quantity');
-            var instrument = $(this).data('instrument');
+            var $button = $(this);
+            var instrumentId = $button.data('instrument-id');
+            var trayId = $button.data('tray-id');
+            var quantity = $button.data('quantity');
+            var instrument = $button.data('instrument');
 
             var $modal = $('#edit-tray-instrument-modal');
             $modal.modal('show');
             $modal.find('.edit-instrument-name').val(instrument);
             $modal.find('.edit-instrument-quantity').val(quantity);
+            
+            var tray = $button.hasClass('venn-tray');
+            $modal.find('.edit-proposed-item-btn').text(tray ? 'Add to Proposed Tray' : 'Save');
 
             $modal.find('.edit-proposed-item-btn').data('instrument-id', instrumentId);
             $modal.find('.edit-proposed-item-btn').data('tray-id', trayId);

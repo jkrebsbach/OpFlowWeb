@@ -1,15 +1,16 @@
 <table class="table">
     <thead>
-    <tr>
-        <th>Tray Name</th>
-        <th># Instances</th>
-        <th># Instruments</th>
-        <th>Cost Per Tray</th>
-        <th>Cost of All Trays</th>
-        <th># time processed per week (Avg)</th>
-        <th># time processed per week (Min)</th>
-        <th># time processed per week (Max)</th>
-    </tr>
+        <tr>
+            <th>Tray Name</th>
+            <th># Instances</th>
+            <th># Instruments</th>
+            <th>Cost Per Tray</th>
+            <th>Cost of All Trays</th>
+            <th># time processed per week (Avg)</th>
+            <th># time processed per week (Min)</th>
+            <th># time processed per week (Max)</th>
+            <th>Overlap Pcnt</th>
+        </tr>
     </thead>
     <tbody>
     {{#each this.TraySummary}}
@@ -17,11 +18,16 @@
         <td>{{TrayName}}</td>
         <td>{{NbrInstances}}</td>
         <td>{{NbrInstruments}}</td>
-        <td>{{CostPerTray}}</td>
-        <td>{{CostAllTrays}}</td>
+        <td>${{CostPerTray}}</td>
+        <td>${{CostAllTrays}}</td>
         <td>{{ProcessedAvg}}</td>
         <td>{{ProcessedMin}}</td>
         <td>{{ProcessedMax}}</td>
+        <td>
+            {{#if OverlapPcnt}}
+            {{formatNumber OverlapPcnt 2}} %
+            {{/if}}
+        </td>
     </tr>
     {{/each}}
     </tbody>
