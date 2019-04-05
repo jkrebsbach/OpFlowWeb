@@ -70,6 +70,7 @@ define(['jquery',
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
+        $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
 
         refreshPage();
     };
@@ -103,6 +104,7 @@ define(['jquery',
             setupConfiguration();
             loadComparison();
             changeDetailSpecialty();
+            loadVenn();
         });
     };
 
@@ -416,6 +418,37 @@ define(['jquery',
             $modal.modal('show');
             $modal.find('.edit-instrument-name').val(instrument);
             $modal.find('.edit-instrument-quantity').val(quantity);
+
+            $modal.find('.edit-proposed-item-btn').data('instrument-id', instrumentId);
+            $modal.find('.edit-proposed-item-btn').data('tray-id', trayId);
+        };
+
+        var editProposedItem = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+            var proposedTrayName = $('.configure-tray-select option:selected').text();
+            var $modal = $('#edit-tray-instrument-modal');
+            var $button = $(this);
+            
+            var instrumentId = $button.data('instrument-id');
+            var trayId = $button.data('tray-id');
+            var quantity = $modal.find('.edit-instrument-quantity').val();
+
+            if (quantity == '') {
+                alert('Please provide desired quantity');
+                return;
+            }
+
+             var instruments = [{
+                            InstrumentID: instrumentId,
+                            TrayItemID: trayId,
+                            Quantity: quantity
+                        }];
+
+            
+            trayRationalization.addProposedTrayItems(proposedTrayId, proposedTrayName, instruments, function(proposedTrayId) {
+                $modal.modal('hide');
+                refreshPage(proposedTrayId);
+            });
         };
 
         var loadVenn = function() {
@@ -432,8 +465,8 @@ define(['jquery',
             
             trayRationalization.trayRationalizationOverlap(proposedTrayId, trays, function(data) {
                 vennProposedString(100, data.Proposed, 'venn-data venn-proposed');
-                vennTrayString(750, data.Trays, 'venn-data venn-tray');
-                vennTrayString(400, data.Shared, 'venn-data venn-shared');
+                vennTrayString(875, data.Trays, 'venn-data venn-tray');
+                vennTrayString(475, data.Shared, 'venn-data venn-shared');
             });
         };
 
