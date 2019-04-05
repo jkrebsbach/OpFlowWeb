@@ -457,7 +457,7 @@ define(['jquery',
             var proposedTrayId = $('.configure-tray-select').val();
             var trays = $('.venn-tray').val();
 
-            $('#venn-canvas .venn-data').remove();
+            $('#venn-canvas').find('.venn-data,.venn-header').remove();
             
             if (trays == null || trays[0] == '') {
                 $('#venn-summary').html('Please select a card or tray for analysis');
@@ -467,47 +467,37 @@ define(['jquery',
                 $('#venn-summary').html(compiledVennList(data));
             
                 vennProposedString(100, data.Proposed, 'venn-data venn-proposed');
-                vennTrayString(875, data.Trays, 'venn-data venn-tray');
-                vennTrayString(475, data.Shared, 'venn-data venn-shared');
+                vennProposedString(875, data.Trays, 'venn-data venn-tray');
+                vennProposedString(475, data.Shared, 'venn-data venn-shared');
             });
         };
 
-        var vennProposedString = function(x, items, className) {
+        var vennProposedString = function(x, trays, className) {
             var canvas = d3.select('svg');
             var y = 220;
-
-            $.each(items,
-                function(idx, item) {
+            
+            $.each(trays, function(i, tray) {
                     canvas.append('text')
                         .attr('x', x)
                         .attr('y', y)
-                        .attr('fill', 'blue')
-                        .attr('class', className)
-                        .attr('data-instrument-id', item.InstrumentID)
-                        .attr('data-quantity', item.Quantity)
-                        .attr('data-instrument', item.InstrumentName)
-                        .text(item.InstrumentName + ' - ' + item.Quantity);
-
+                        .attr('fill', 'green')
+                        .attr('class', 'venn-header')
+                        .text(tray.TrayName);
                     y += 20;
-                });
-        };
 
-        var vennTrayString = function(x, items, className) {
-            var canvas = d3.select('svg');
-            var y = 220;
+                    $.each(tray.Instruments, function(idx, item) {
+                            canvas.append('text')
+                                .attr('x', x)
+                                .attr('y', y)
+                                .attr('fill', 'blue')
+                                .attr('class', className)
+                                .attr('data-instrument-id', item.InstrumentID)
+                                .attr('data-quantity', item.Quantity)
+                                .attr('data-instrument', item.InstrumentName)
+                                .text(item.InstrumentName + ' - ' + item.Quantity);
 
-            $.each(items,
-                function(idx, item) {
-                    canvas.append('text')
-                        .attr('x', x)
-                        .attr('y', y)
-                        .attr('fill', 'blue')
-                        .attr('class', className)
-                        .attr('data-instrument-id', item.InstrumentID)
-                        .attr('data-tray-id', item.TrayItemID)
-                        .attr('data-quantity', item.Quantity)
-                        .attr('data-instrument', item.ItemDescription)
-                        .text(item.TrayName + ' - '+ item.ItemDescription + ' - ' + item.Quantity);
+                            y += 20;
+                        });
 
                     y += 20;
                 });
