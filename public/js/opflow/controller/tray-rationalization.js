@@ -509,7 +509,7 @@ define(['jquery',
                         var text = canvas.append('text')
                             .attr('x', x)
                             .attr('y', y)
-                            .attr('fill', 'blue')
+                            .attr('fill', item.Warning ? 'red' : 'blue')
                             .attr('class', className)
                             .attr('data-instrument-id', item.InstrumentID)
                             .attr('data-tray-id', item.TrayItemID)
@@ -517,19 +517,6 @@ define(['jquery',
                             .attr('data-instrument', item.InstrumentName)
                             .text(item.InstrumentName + ' - ' + item.Quantity + ' - ' + item.AvgUsed + ' - $' + item.InstrumentCost);
 
-                        if (item.Warning) {
-                            var bbox = text.node().getBBox();
-                            var padding = 2;
-
-                            var rect = canvas.append("rect", "text")
-                                .attr("x", bbox.x - padding)
-                                .attr("y", bbox.y - padding)
-                                .attr('class', 'venn-header')
-                                .attr("width", bbox.width + (padding * 2))
-                                .attr("height", bbox.height + (padding * 2))
-                                .style("fill", "red")
-                                .lower();
-                        }
                         y += 20;
                     });
 
