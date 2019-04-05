@@ -484,6 +484,13 @@ define(['jquery',
                         .attr('class', 'venn-header')
                         .text(tray.TrayName);
                     y += 20;
+                    canvas.append('text')
+                        .attr('x', x)
+                        .attr('y', y)
+                        .attr('fill', 'green')
+                        .attr('class', 'venn-header')
+                        .text('Instrument - Quantity - Used - Cost');
+                    y += 20;
 
                     $.each(tray.Instruments, function(idx, item) {
                             canvas.append('text')
