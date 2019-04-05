@@ -512,6 +512,7 @@ define(['jquery',
                             .attr('fill', 'blue')
                             .attr('class', className)
                             .attr('data-instrument-id', item.InstrumentID)
+                            .attr('data-tray-id', item.TrayItemID)
                             .attr('data-quantity', item.Quantity)
                             .attr('data-instrument', item.InstrumentName)
                             .text(item.InstrumentName + ' - ' + item.Quantity + ' - ' + item.AvgUsed + ' - $' + item.InstrumentCost);
@@ -523,6 +524,7 @@ define(['jquery',
                             var rect = canvas.append("rect", "text")
                                 .attr("x", bbox.x - padding)
                                 .attr("y", bbox.y - padding)
+                                .attr('class', 'venn-header')
                                 .attr("width", bbox.width + (padding * 2))
                                 .attr("height", bbox.height + (padding * 2))
                                 .style("fill", "red")
