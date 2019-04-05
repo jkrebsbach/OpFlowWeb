@@ -467,8 +467,8 @@ define(['jquery',
                 $('#venn-summary').html(compiledVennList(data));
             
                 vennProposedString(100, data.Proposed, 'venn-data venn-proposed');
-                vennProposedString(875, data.Trays, 'venn-data venn-tray');
-                vennProposedString(475, data.Shared, 'venn-data venn-shared');
+                vennProposedString(910, data.Trays, 'venn-data venn-tray');
+                vennProposedString(500, data.Shared, 'venn-data venn-shared');
             });
         };
 
@@ -494,7 +494,7 @@ define(['jquery',
                                 .attr('data-instrument-id', item.InstrumentID)
                                 .attr('data-quantity', item.Quantity)
                                 .attr('data-instrument', item.InstrumentName)
-                                .text(item.InstrumentName + ' - ' + item.Quantity);
+                                .text(item.InstrumentName + ' - ' + item.Quantity + ' - ' + item.AvgUsed + ' - $' + item.InstrumentCost);
 
                             y += 20;
                         });
