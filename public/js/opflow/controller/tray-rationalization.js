@@ -15,14 +15,15 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-comparison-list.html',  
         'text!opflow/view/tray-rationalization/tray-detail-header.html', 
         'text!opflow/view/tray-rationalization/tray-detail-list.html',    
-        'text!opflow/view/tray-rationalization/tray-venn-header.html', 
+        'text!opflow/view/tray-rationalization/tray-venn-header.html',    
+        'text!opflow/view/tray-rationalization/tray-venn-list.html', 
         'text!opflow/view/tray-rationalization/proposed-tray-instruments.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
         configurationHeadertemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
-        detailHeadertemplate, detailListTemplate, vennHeaderTemplate,
+        detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate,
         proposedTrayInstruments, manageProposalTemplate, manageProposalItems) {
 
         var compiledConfigHdr = hbr.compile(configurationHeadertemplate);
@@ -32,6 +33,7 @@ define(['jquery',
         var compiledDetailHdr = hbr.compile(detailHeadertemplate);
         var compiledDetailList = hbr.compile(detailListTemplate);
         var compiledVennHdr = hbr.compile(vennHeaderTemplate);
+        var compiledVennList = hbr.compile(vennListTemplate);
         
         var compiledProposedTrayInstruments = hbr.compile(proposedTrayInstruments);
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
@@ -458,12 +460,12 @@ define(['jquery',
             $('#venn-canvas .venn-data').remove();
             
             if (trays == null || trays[0] == '') {
-                $('#venn-panel').html('Please select a card or tray for analysis');
+                $('#venn-summary').html('Please select a card or tray for analysis');
                 return;
             }
-            $('#venn-panel').html('');
-            
             trayRationalization.trayRationalizationOverlap(proposedTrayId, trays, function(data) {
+                $('#venn-summary').html(compiledVennList(data));
+            
                 vennProposedString(100, data.Proposed, 'venn-data venn-proposed');
                 vennTrayString(875, data.Trays, 'venn-data venn-tray');
                 vennTrayString(475, data.Shared, 'venn-data venn-shared');
