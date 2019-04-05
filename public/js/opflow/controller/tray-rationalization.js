@@ -78,6 +78,8 @@ define(['jquery',
     };
 
     var refreshPage = function (proposedTrayId) {
+        var tray1 = $('.venn-tray-1').val();
+        var tray2 = $('.venn-tray-2').val();
 
         trayRationalization.getTrayRationalization(function(data) {
             specialties = data.Specialties;
@@ -89,6 +91,9 @@ define(['jquery',
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
             $('#tray-venn-header').html(compiledVennHdr(data));
+
+            $('.venn-tray-1').val(tray1);
+            $('.venn-tray-2').val(tray2);
 
             if (proposedTrayId != null) {
                 $('.configure-tray-select').val(proposedTrayId);
