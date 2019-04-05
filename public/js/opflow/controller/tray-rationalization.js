@@ -506,18 +506,30 @@ define(['jquery',
                     y += 20;
 
                     $.each(tray.Instruments, function(idx, item) {
-                            canvas.append('text')
-                                .attr('x', x)
-                                .attr('y', y)
-                                .attr('fill', 'blue')
-                                .attr('class', className)
-                                .attr('data-instrument-id', item.InstrumentID)
-                                .attr('data-quantity', item.Quantity)
-                                .attr('data-instrument', item.InstrumentName)
-                                .text(item.InstrumentName + ' - ' + item.Quantity + ' - ' + item.AvgUsed + ' - $' + item.InstrumentCost);
+                        var text = canvas.append('text')
+                            .attr('x', x)
+                            .attr('y', y)
+                            .attr('fill', 'blue')
+                            .attr('class', className)
+                            .attr('data-instrument-id', item.InstrumentID)
+                            .attr('data-quantity', item.Quantity)
+                            .attr('data-instrument', item.InstrumentName)
+                            .text(item.InstrumentName + ' - ' + item.Quantity + ' - ' + item.AvgUsed + ' - $' + item.InstrumentCost);
 
-                            y += 20;
-                        });
+                        if (item.Warning) {
+                            var bbox = text.node().getBBox();
+                            var padding = 2;
+
+                            var rect = canvas.append("rect", "text")
+                                .attr("x", bbox.x - padding)
+                                .attr("y", bbox.y - padding)
+                                .attr("width", bbox.width + (padding * 2))
+                                .attr("height", bbox.height + (padding * 2))
+                                .style("fill", "red")
+                                .lower();
+                        }
+                        y += 20;
+                    });
 
                     y += 20;
                 });
