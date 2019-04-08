@@ -24,8 +24,9 @@
         <td>{{ProcessedMin}}</td>
         <td>{{ProcessedMax}}</td>
         <td>
-            {{#if OverlapPcnt}}
+            {{#if CommonInstruments}}
             {{formatNumber OverlapPcnt 2}} %
+            ({{UsedInstruments}} / {{CommonInstruments}})
             {{/if}}
         </td>
     </tr>
