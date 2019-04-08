@@ -500,9 +500,9 @@ define(['jquery',
             trayRationalization.trayRationalizationOverlap(proposedTrayId, trays, function(data) {
                 $('#venn-summary').html(compiledVennList(data));
             
-                vennProposedString(100, data.Proposed, 'venn-data venn-proposed');
-                vennProposedString(910, data.Trays, 'venn-data venn-tray');
-                vennProposedString(500, data.Shared, 'venn-data venn-shared');
+                vennProposedString(200, data.Proposed, 'venn-data venn-proposed');
+                vennProposedString(1250, data.Trays, 'venn-data venn-tray');
+                vennProposedString(800, data.Shared, 'venn-data venn-shared');
             });
         };
 
