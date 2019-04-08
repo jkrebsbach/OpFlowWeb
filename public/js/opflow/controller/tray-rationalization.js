@@ -17,13 +17,17 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-detail-list.html',    
         'text!opflow/view/tray-rationalization/tray-venn-header.html',    
         'text!opflow/view/tray-rationalization/tray-venn-list.html', 
+        'text!opflow/view/tray-rationalization/tray-audit-header.html',    
+        'text!opflow/view/tray-rationalization/tray-audit-list.html', 
+        'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
         'text!opflow/view/tray-rationalization/proposed-tray-instruments.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
         configurationHeadertemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
-        detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate,
+        detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
+        auditHeaderTemplate, auditListTemplate, auditSearchModal,
         proposedTrayInstruments, manageProposalTemplate, manageProposalItems) {
 
         var compiledConfigHdr = hbr.compile(configurationHeadertemplate);
@@ -34,7 +38,10 @@ define(['jquery',
         var compiledDetailList = hbr.compile(detailListTemplate);
         var compiledVennHdr = hbr.compile(vennHeaderTemplate);
         var compiledVennList = hbr.compile(vennListTemplate);
-        
+        var compiledAuditHdr = hbr.compile(auditHeaderTemplate);
+        var compiledAuditList = hbr.compile(auditListTemplate);
+        var compiledAuditSearch = hbr.compile(auditSearchModal);
+
         var compiledProposedTrayInstruments = hbr.compile(proposedTrayInstruments);
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
         var compiledManageProposalItems = hbr.compile(manageProposalItems);
@@ -72,6 +79,9 @@ define(['jquery',
         
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
 
+        $('#tray-audit-header').on('click', '.add-case-btn', showSearchAuditCase);
+        $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
+
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
         $('#edit-tray-proposal-modal').on('click', '.edit-proposed-tray-btn', saveEditTrayProposal);
@@ -93,9 +103,16 @@ define(['jquery',
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
             $('#tray-venn-header').html(compiledVennHdr(data));
+            $('#tray-audit-header').html(compiledAuditHdr(data));
+            
+            $('#tray-audit-modal').html(compiledAuditSearch(data));
 
             $('.venn-tray-1').val(tray1);
             $('.venn-tray-2').val(tray2);
+
+            $('.datepicker').datetimepicker({
+                format: 'MM/DD/YYYY'
+            });
 
             if (proposedTrayId != null) {
                 $('.configure-tray-select').val(proposedTrayId);
@@ -114,6 +131,7 @@ define(['jquery',
             loadComparison();
             changeDetailSpecialty();
             loadVenn();
+            loadAudit(data.Audits);
         });
     };
 
@@ -543,6 +561,20 @@ define(['jquery',
 
                     y += 20;
                 });
+        };
+
+        var loadAudit = function(audits) {
+            var proposedTrayId = $('.configure-tray-select').val();
+        
+            $('#tray-audit-list').html(compiledAuditList(audits));
+        };
+
+        var showSearchAuditCase = function() {
+            $('#tray-audit-modal').modal('show');
+        };
+
+        var searchAuditCase = function() {
+            $('#tray-audit-search-pnl').html('SEARCH RESULTS HERE');
         };
 
     // Initialize the page.

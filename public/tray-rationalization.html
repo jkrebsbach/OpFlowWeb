@@ -155,6 +155,7 @@
                             <li><a data-toggle="tab" href="#compare">Tray Comparison</a></li>
                             <li><a data-toggle="tab" href="#detail">Tray Comparison - Detailed</a></li>
                             <li><a data-toggle="tab" href="#venn">Venn Diagram</a></li>
+                            <li><a data-toggle="tab" href="#audit">Audits</a></li>
                         </ul>
                         <div class="tab-content">
                             <div id="config" class="tab-pane active">
@@ -174,8 +175,7 @@
                             <div id="venn" class="tab-pane">
                                 <h4>Overlap Analysis for <span class="config-tray-name">NOT SELECT</span></h4>
                                 <div id="tray-venn-header"></div>
-                                <div id="venn-summary">
-                                </div>
+                                <div id="venn-summary"></div>
                                 <svg id="venn-canvas" width="1800" height="2400">
                                     <circle cx="605" cy="605" r="600" stroke="green" stroke-width="2" fill="white" style="fill-opacity: .25" />
                                     <circle cx="1200" cy="605" r="600" stroke="purple" stroke-width="2" fill="white" style="fill-opacity: .25" />
@@ -183,6 +183,11 @@
                                     <text x="1250" y="200" font-weight="bolder">Trays</text>
                                     <text x="800" y="200" font-weight="bolder">Shared</text>
                                 </svg>
+                            </div>
+                            <div id="audit" class="tab-pane">
+                                <h4>Audit Analysis for <span class="config-tray-name">NOT SELECT</span></h4>
+                                <div id="tray-audit-header"></div>
+                                <div id="tray-audit-list"></div>
                             </div>
                         </div>
                     </div>
@@ -356,6 +361,10 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <div class="modal" id="tray-audit-modal" role="dialog" aria-hidden="true">
+        
     </div>
 
     <!-- =============== APP SCRIPTS ===============-->
