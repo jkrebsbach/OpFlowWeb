@@ -20,6 +20,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-header.html',    
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
+        'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
         'text!opflow/view/tray-rationalization/proposed-tray-instruments.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
@@ -27,7 +28,7 @@ define(['jquery',
         configurationHeadertemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
-        auditHeaderTemplate, auditListTemplate, auditSearchModal,
+        auditHeaderTemplate, auditListTemplate, auditSearchModal, auditCaseListTemplate,
         proposedTrayInstruments, manageProposalTemplate, manageProposalItems) {
 
         var compiledConfigHdr = hbr.compile(configurationHeadertemplate);
@@ -41,6 +42,7 @@ define(['jquery',
         var compiledAuditHdr = hbr.compile(auditHeaderTemplate);
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
+        var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
 
         var compiledProposedTrayInstruments = hbr.compile(proposedTrayInstruments);
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
@@ -81,6 +83,7 @@ define(['jquery',
 
         $('#tray-audit-header').on('click', '.add-case-btn', showSearchAuditCase);
         $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
+        $('#tray-audit-modal').on('click', '.select-case-btn', addAuditCase);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
@@ -105,6 +108,7 @@ define(['jquery',
             $('#tray-venn-header').html(compiledVennHdr(data));
             $('#tray-audit-header').html(compiledAuditHdr(data));
             
+            $('#tray-audit-list').html(compiledAuditList(data.Audits));
             $('#tray-audit-modal').html(compiledAuditSearch(data));
 
             $('.venn-tray-1').val(tray1);
@@ -131,7 +135,6 @@ define(['jquery',
             loadComparison();
             changeDetailSpecialty();
             loadVenn();
-            loadAudit(data.Audits);
         });
     };
 
@@ -563,18 +566,34 @@ define(['jquery',
                 });
         };
 
-        var loadAudit = function(audits) {
-            var proposedTrayId = $('.configure-tray-select').val();
-        
-            $('#tray-audit-list').html(compiledAuditList(audits));
-        };
-
         var showSearchAuditCase = function() {
             $('#tray-audit-modal').modal('show');
         };
 
         var searchAuditCase = function() {
-            $('#tray-audit-search-pnl').html('SEARCH RESULTS HERE');
+            var surgeonUserId = $('.audit-case-surgeon').val();
+            var specialtyId = $('.audit-case-specialty').val();
+            var trayId = $('.audit-case-tray').val();
+            var cardId = $('.audit-case-card').val();
+            var serviceDate = $('.audit-case-date').val();
+            
+            $('#tray-audit-search-pnl').html('Searching...');
+
+            trayRationalization.searchCases(surgeonUserId,
+                specialtyId,
+                trayId,
+                cardId,
+                serviceDate,
+                function(data) {
+                    $('#tray-audit-search-pnl').html(compiledAuditCaseList(data));
+                });
+        };
+
+        var addAuditCase = function() {
+            $('#tray-audit-modal').modal('hide');
+
+            var proposedTrayId = $('.configure-tray-select').val();
+            refreshPage(proposedTrayId);
         };
 
     // Initialize the page.

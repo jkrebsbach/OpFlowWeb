@@ -1,0 +1,26 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Surgery Date
+            </th>
+            <th>
+                OR
+            </th>
+            <th>
+                
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+    {{#each this}}
+        <tr>
+            <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
+            <td>{{RoomDescription}}</td>
+            <td>
+                <button class="btn btn-info select-case-btn">Add Case</button>
+            </td>
+        </tr>
+    {{/each}}
+    </tbody>
+</table>

@@ -69,6 +69,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        searchCases: function (surgeonUserId, specialtyId, trayId, cardId, serviceDate, successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/searchCases',
+                {
+                    surgeonUserId: surgeonUserId,
+                    specialtyId: specialtyId,
+                    trayId: trayId,
+                    cardId: cardId,
+                    serviceDate: serviceDate
+                },
+                successCallback
+            );
+        },
         
         trayRationalizationConfig: function (specialties, trays, surgeons, cards, successCallback) {
             opflowXhr.post(
