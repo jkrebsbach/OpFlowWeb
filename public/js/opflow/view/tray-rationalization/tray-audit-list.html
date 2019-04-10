@@ -18,7 +18,15 @@
                 {{#if Audited}}
                     Audited
                 {{else}}
-                <button type="button" class="btn btn-success case-audited-btn" data-surgery-id="{{SurgeryID}}">Mark Audited</button>
+                <div class="col-sm-6">
+                <select class="form-control audit-user">
+                    <option value=""></option>
+                    {{#each ScrubTechs}}
+                    <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                    {{/each}}
+                </select>
+                </div>
+                <button type="button" class="btn btn-success col-sm-6 case-audited-btn" data-surgery-id="{{SurgeryID}}">Mark Audited</button>
                 {{/if}}
             </td>
         </tr>

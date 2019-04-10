@@ -657,16 +657,23 @@ define(['jquery',
             var proposedTrayId = $('.configure-tray-select').val();
             var surgeryId = $(this).data('surgery-id');
 
-            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, false, function(data) {
+            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, null, function(data) {
                 refreshPage(proposedTrayId);
             });
         };
 
         var markCaseAudited = function() {
             var proposedTrayId = $('.configure-tray-select').val();
+            var $row = $(this).closest('tr');
             var surgeryId = $(this).data('surgery-id');
+            var auditUserId = $row.find('.audit-user').val();
 
-            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, true, function(data) {
+            if (auditUserId == '') {
+                alert('Please select auditing user');
+                return;
+            }
+
+            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, auditUserId, function(data) {
                 refreshPage(proposedTrayId);
             });
         };
