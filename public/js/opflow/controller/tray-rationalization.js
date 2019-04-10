@@ -9,6 +9,7 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/model/tray-rationalization',
+        'text!opflow/view/tray-rationalization/tray-status-log.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-list.html',  
         'text!opflow/view/tray-rationalization/tray-comparison-header.html', 
@@ -24,13 +25,15 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
-        configurationHeadertemplate, configurationListTemplate, 
+        statusLogTemplate,
+        configurationHeaderTemplate, configurationListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
         auditHeaderTemplate, auditListTemplate, auditSearchModal, auditCaseListTemplate,
         manageProposalTemplate, manageProposalItems) {
 
-        var compiledConfigHdr = hbr.compile(configurationHeadertemplate);
+        var compiledStatusLogTemplate = hbr.compile(statusLogTemplate);
+        var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigList = hbr.compile(configurationListTemplate);
         var compiledCompareHdr = hbr.compile(comparisonHeadertemplate);
         var compiledCompareList = hbr.compile(comparisonListTemplate);
@@ -253,7 +256,7 @@ define(['jquery',
             $('#tray-configuration-list').text('Loading ...');
 
             trayRationalization.getManageProposedTray(proposedTrayId, overlapPcnt, function(data) {
-                $('#proposed-tray-status').text(data.ProposedTray.StatusName);
+                $('#proposed-tray-status').html(compiledStatusLogTemplate(data));
                 
                 $('.edit-tray-status').val(data.ProposedTray.Status);
                 $('.edit-tray-name').val(data.ProposedTray.TrayName);
