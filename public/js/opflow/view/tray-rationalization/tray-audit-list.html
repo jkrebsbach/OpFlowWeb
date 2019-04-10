@@ -7,6 +7,10 @@
             <th>
                 OR
             </th>
+            <th>
+                Auditor
+            </th>
+            <td></td>
         </tr>
     </thead>
     <tbody>
@@ -15,17 +19,20 @@
             <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
             <td>{{RoomDescription}}</td>
             <td>
-                {{#if Audited}}
-                    Audited
+                {{#if AuditUserID}}
+                {{AuditUser}}
                 {{else}}
-                <div class="col-sm-6">
                 <select class="form-control audit-user">
                     <option value=""></option>
                     {{#each ScrubTechs}}
                     <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
                     {{/each}}
                 </select>
-                </div>
+                {{/if}}
+            </td>
+            <td>
+                {{#if AuditUserID}}
+                {{else}}
                 <button type="button" class="btn btn-success col-sm-6 case-audited-btn" data-surgery-id="{{SurgeryID}}">Mark Audited</button>
                 {{/if}}
             </td>
