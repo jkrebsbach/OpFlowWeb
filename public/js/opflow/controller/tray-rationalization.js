@@ -82,6 +82,7 @@ define(['jquery',
         $('#tray-audit-header').on('click', '.add-case-btn', showSearchAuditCase);
         $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
         $('#tray-audit-modal').on('click', '.select-case-btn', addAuditCase);
+        $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
@@ -593,7 +594,16 @@ define(['jquery',
             var proposedTrayId = $('.configure-tray-select').val();
             var surgeryId = $(this).data('surgery-id');
 
-            trayRationalization.addCaseAudit(proposedTrayId, surgeryId, function(data) {
+            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, false, function(data) {
+                refreshPage(proposedTrayId);
+            });
+        };
+
+        var markCaseAudited = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+            var surgeryId = $(this).data('surgery-id');
+
+            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, true, function(data) {
                 refreshPage(proposedTrayId);
             });
         };
