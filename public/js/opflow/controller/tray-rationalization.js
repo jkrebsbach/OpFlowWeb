@@ -82,6 +82,7 @@ define(['jquery',
         $('#tray-audit-header').on('click', '.add-case-btn', showSearchAuditCase);
         $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
         $('#tray-audit-modal').on('click', '.select-case-btn', addAuditCase);
+        $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
         $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
@@ -355,7 +356,6 @@ define(['jquery',
                     }); 
                 });
             }
-            
         };
 
         var loadConfigurationItems = function() {
@@ -563,6 +563,26 @@ define(['jquery',
 
                     y += 20;
                 });
+        };
+
+        var auditSurgeonChanged = function(e) {
+            var surgeonId = $(e.target).val();
+            
+            var $cardSelect = $('#tray-audit-modal .audit-case-card');
+            $cardSelect.empty();
+
+            if (surgeonId == '') {
+                $cardSelect.append('<option value="">Select surgeon</option>');
+            } else {
+                $cardSelect.append('<option value=""></option>');
+                trayRationalization.surgeonCards([surgeonId], function(cards) {
+                    $.each(cards, function() {
+                        $cardSelect.append($('<option></option')
+                            .attr('value', this.CardID)
+                            .text(this.OwnerLastName + ' - ' + this.CardDescription));
+                    }); 
+                });
+            }
         };
 
         var showSearchAuditCase = function() {

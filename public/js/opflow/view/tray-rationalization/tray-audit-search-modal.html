@@ -35,7 +35,7 @@
                     <select type="text" class="form-control audit-case-tray">
                         <option value=""></option>
                         {{#each Trays}}
-                        <option value="{{TrayID}}">{{ItemDescription}}</option>
+                        <option value="{{ItemID}}">{{ItemDescription}}</option>
                         {{/each}}
                     </select>
                 </div>
@@ -56,7 +56,9 @@
                     Card
                 </div>
                 <div class="col-xs-4">
-                    <select type="number" class="form-control audit-case-card"></select>
+                    <select type="number" class="form-control audit-case-card">
+                        <option value="">Select surgeon</option>
+                    </select>
                 </div>
             </div>
             <div class="row">
