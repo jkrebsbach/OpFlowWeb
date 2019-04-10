@@ -345,14 +345,18 @@ define(['jquery',
                 var $cardRow = $(this);
 
                 var exportItem = $cardRow.find('.configuration-card-chk').is(':checked');
-                if (!exportItem)
-                    return;
-
-                trays.push({
-                    CardID: $cardRow.data('card-id'),
-                    TrayID: $cardRow.data('tray-id')
-                });
+                if (exportItem) {
+                    trays.push({
+                        CardID: $cardRow.data('card-id'),
+                        TrayID: $cardRow.data('tray-id')
+                    });
+                }
             });
+
+            if (trays.length == 0) {
+                alert('No trays selected');
+                return;
+            }
 
             trayRationalization.getCardListExport(proposedTrayId, trays, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
