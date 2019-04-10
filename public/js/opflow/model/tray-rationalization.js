@@ -179,6 +179,30 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        updateProposedTrayItems: function(trayProposalId, instruments, successCallback) {
+            opflowXhr.put(
+                '/api/trayproposal/proposedTrayInstruments?' + $.param({
+                    trayProposalId: trayProposalId
+                }),
+                {
+                    Instruments: instruments
+                },
+                successCallback
+            );
+        },
+
+        deleteProposedTrayItem: function(trayProposalId, instrumentId, successCallback) {
+            opflowXhr.delete(
+                '/api/trayproposal/proposedTrayInstruments?' + $.param({
+                    trayProposalId: trayProposalId,
+                    instrumentId: instrumentId
+                }),
+                {
+                },
+                successCallback
+            );
         }
     };
 });

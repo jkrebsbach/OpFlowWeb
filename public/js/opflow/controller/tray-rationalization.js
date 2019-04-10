@@ -62,11 +62,13 @@ define(['jquery',
         $('#tray-configuration-header').on('click', '.edit-proposed-tray-btn', editTrayProposal);
         $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
         
+        $('#tray-configuration-list').on('click', '.save-configuration-btn', saveTrayConfigurationInstruments);
         $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
         $('#tray-configuration-list').on('click', '.export-configuration-card-btn', exportCardConfiguration);
         $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
         $('#tray-configuration-list').on('click', '.refresh-config-btn', setupConfiguration);
         $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
+        $('#tray-configuration-list').on('click', '.item-delete', deleteProposedTrayInstrument);
         
         $('#configure-tray-modal').on('click', ' .add-tray-btn', addProposedTrayInstruments);
         
@@ -272,6 +274,47 @@ define(['jquery',
         var toggleConfigurationCard = function(e) {
             var isChecked = $(this).is(':checked');
             $('.configuration-card-chk').prop('checked', isChecked);
+        };
+
+        var deleteProposedTrayInstrument = function(e) {
+            e.preventDefault();
+
+            var trayProposalId = $('.configure-tray-select').val();
+            var instrumentId = $(this).data('instrument-id');
+            var proceed = confirm('Delete this instrument from proposed tray?');
+
+            if (!proceed) {
+                return;
+            }
+
+            trayRationalization.deleteProposedTrayItem(trayProposalId, instrumentId, function(data) {
+                refreshPage(trayProposalId);
+            });
+        };
+
+        var saveTrayConfigurationInstruments = function() {
+            var trayProposalId = $('.configure-tray-select').val();
+            var instruments = new Array();
+            var proceed = true;
+            $.each($('.tray-configuration-instruments tr'), function(idx, row) {
+                var $row = $(row);
+                var instrumentId = $row.data('instrument-id');
+                var quantity = $row.find('.config-quantity').val();
+                var reason = $row.find('.config-reason').val();
+                
+                instruments.push({
+                    InstrumentID: instrumentId,
+                    Quantity: quantity,
+                    Reason: reason
+                });
+            });
+
+            if (!proceed)
+                return;
+
+            trayRationalization.updateProposedTrayItems(trayProposalId, instruments, function(data) {
+                alert('Saved');
+            });
         };
 
         var exportTrayConfiguration = function() {
