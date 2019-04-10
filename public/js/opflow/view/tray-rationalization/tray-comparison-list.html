@@ -71,7 +71,10 @@
             <td>{{ProposedTrayName}}</td>
             <td>{{ExistingTrayName}}</td>
             <td>{{CommonInstruments}}</td>
-            <td>{{formatNumber OverlapPcnt 2}} %</td>
+            <td>
+                {{formatNumber OverlapPcnt 2}} %
+                ({{UsedInstruments}} / {{CommonInstruments}})
+            </td>
             <td>{{CurrentCards}}</td>
             <td>{{SatisfiedCards}}</td>
             <td>{{BufferedCards}}</td>
