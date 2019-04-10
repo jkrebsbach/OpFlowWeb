@@ -21,7 +21,6 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
         'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
-        'text!opflow/view/tray-rationalization/proposed-tray-instruments.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
@@ -29,7 +28,7 @@ define(['jquery',
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
         auditHeaderTemplate, auditListTemplate, auditSearchModal, auditCaseListTemplate,
-        proposedTrayInstruments, manageProposalTemplate, manageProposalItems) {
+        manageProposalTemplate, manageProposalItems) {
 
         var compiledConfigHdr = hbr.compile(configurationHeadertemplate);
         var compiledConfigList = hbr.compile(configurationListTemplate);
@@ -44,7 +43,6 @@ define(['jquery',
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
 
-        var compiledProposedTrayInstruments = hbr.compile(proposedTrayInstruments);
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
         var compiledManageProposalItems = hbr.compile(manageProposalItems);
 
@@ -107,8 +105,6 @@ define(['jquery',
             $('#tray-detail-header').html(compiledDetailHdr(data));
             $('#tray-venn-header').html(compiledVennHdr(data));
             $('#tray-audit-header').html(compiledAuditHdr(data));
-            
-            $('#tray-audit-list').html(compiledAuditList(data.Audits));
             $('#tray-audit-modal').html(compiledAuditSearch(data));
 
             $('.venn-tray-1').val(tray1);
@@ -259,6 +255,8 @@ define(['jquery',
                 $('.edit-tray-name').val(data.ProposedTray.TrayName);
 
                 $('#tray-configuration-list').html(compiledConfigList(data));
+                $('#tray-audit-list').html(compiledAuditList(data.Audits));
+
                 if (overlapPcnt != null) {
                     $('.config-overlap-pcnt').val(overlapPcnt);
                 }
@@ -593,7 +591,11 @@ define(['jquery',
             $('#tray-audit-modal').modal('hide');
 
             var proposedTrayId = $('.configure-tray-select').val();
-            refreshPage(proposedTrayId);
+            var surgeryId = $(this).data('surgery-id');
+
+            trayRationalization.addCaseAudit(proposedTrayId, surgeryId, function(data) {
+                refreshPage(proposedTrayId);
+            });
         };
 
     // Initialize the page.
