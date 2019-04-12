@@ -644,3 +644,15 @@ thead.fixedHeader th {
 .venn-data {
     cursor: pointer;
 }
+
+.history-row {
+    display: none;
+}
+
+.item-history-U td {
+    background: lightgray;
+}
+
+.item-history-D td {
+    background: red;
+}

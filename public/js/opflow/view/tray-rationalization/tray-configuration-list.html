@@ -4,47 +4,70 @@
 </ul>
 <div class="tab-content">
     <div id="items" class="tab-pane fade in active">
-        These are the instruments in the proposed tray
-
+        <div class="col-xs-8">
+            These are the instruments in the proposed tray
+        </div>
+        <div class="col-xs-4">
+            Show History
+            <label class="switch switch-sm">
+                <input id="proposal-history-switch" type="checkbox">
+                <span></span>
+            </label>
+        </div>
         <table class="table">
             <thead>
             <thead>
-                <tr>
-                    <th>Instrument Name</th>
-                    <th>Source Tray</th>
-                    <th>Avg Used</th>
-                    <th>Quantity</th>
-                    <th>Reason Code</th>
-                    <th></th>
-                </tr>
+            <tr>
+                <th>Instrument Name</th>
+                <th>Source Tray</th>
+                <th>Avg Used</th>
+                <th>Quantity</th>
+                <th>Reason Code</th>
+                <th></th>
+            </tr>
             </thead>
             <tbody class="tray-configuration-instruments">
-                {{#each Instruments}}
-                <tr data-instrument-id="{{InstrumentID}}">
-                    <td>{{InstrumentName}}</td>
-                    <td>{{TrayName}}</td>
-                    <td>{{AvgUsed}}</td>
-                    <td>
-                        <input class="form-control config-quantity" type="number" value="{{Quantity}}" />
-                    </td>
-                    <td>
+            {{#each Instruments}}
+            <tr data-instrument-id="{{InstrumentID}}" 
+                {{#if HistoryType}}
+                    class="history-row item-history-{{HistoryType}}"
+                {{/if}}
+                >
+                <td>{{InstrumentName}}</td>
+                <td>{{TrayName}}</td>
+                <td>{{AvgUsed}}</td>
+                <td>
+                    {{#if HistoryType}}
+                        {{Quantity}}
+                    {{else}}
+                        <input class="form-control config-quantity" type="number" value="{{Quantity}}"/>
+                    {{/if}}
+                </td>
+                <td>
+                    {{#if HistoryType}}
+                    {{Reason}}
+                    {{else}}
                         {{#if AvgUsed}}
                         Usage
-                        <input type="hidden" class="config-reason" value="U"/>
+                        <input type="hidden" class="config-reason" value="U" />
                         {{else}}
                         <select class="form-control config-reason">
                             <option value=""></option>
-                            <option value="U" {{#ifvalue Reason value='U'}}selected="selected"{{/ifvalue}}>Usage</option>
-                            <option value="S" {{#ifvalue Reason value='S'}}selected="selected"{{/ifvalue}}>Safety</option>
-                            <option value="B" {{#ifvalue Reason value='B'}}selected="selected"{{/ifvalue}}>Buffer</option>
+                            <option value="U" {{#ifvalue Reason value='U'}} selected="selected" {{/ifvalue}}>Usage</option>
+                            <option value="S" {{#ifvalue Reason value='S'}} selected="selected" {{/ifvalue}}>Safety</option>
+                            <option value="B" {{#ifvalue Reason value='B'}} selected="selected" {{/ifvalue}}>Buffer</option>
                         </select>
                         {{/if}}
-                    </td>
-                    <td>
-                        <a href="#" class="item-delete" data-instrument-id="{{InstrumentID}}"><em class="fa fa-trash"></em></a>
-                    </td>
-                </tr>
-                {{/each}}
+                    {{/if}}
+                </td>
+                <td>
+                    {{#if HistoryType}}
+                    {{else}}
+                    <a href="#" class="item-delete" data-instrument-id="{{InstrumentID}}"><em class="fa fa-trash"></em></a>
+                    {{/if}}
+                </td>
+            </tr>
+            {{/each}}
             </tbody>
         </table>
         <div class="row">

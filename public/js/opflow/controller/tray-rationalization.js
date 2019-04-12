@@ -72,6 +72,7 @@ define(['jquery',
         $('#tray-configuration-list').on('click', '.refresh-config-btn', setupConfiguration);
         $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
         $('#tray-configuration-list').on('click', '.item-delete', deleteProposedTrayInstrument);
+        $('#tray-configuration-list').on('click', '#proposal-history-switch', toggleHistoryVisibility);
         
         $('#configure-tray-modal').on('click', ' .add-tray-btn', addProposedTrayInstruments);
         
@@ -97,7 +98,7 @@ define(['jquery',
         refreshPage();
     };
 
-    var refreshPage = function (proposedTrayId) {
+    var refreshPage = function (trayProposalId) {
         var tray1 = $('.venn-tray-1').val();
         var tray2 = $('.venn-tray-2').val();
 
@@ -121,8 +122,8 @@ define(['jquery',
                 format: 'MM/DD/YYYY'
             });
 
-            if (proposedTrayId != null) {
-                $('.configure-tray-select').val(proposedTrayId);
+            if (trayProposalId != null) {
+                $('.configure-tray-select').val(trayProposalId);
             }
 
             $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
@@ -295,6 +296,15 @@ define(['jquery',
             });
         };
 
+        var toggleHistoryVisibility = function() {
+            var toggle = $(this).is(':checked');
+            if (toggle) {
+                $('.history-row').show();
+            } else {
+                $('.history-row').hide();
+            }
+        }
+
         var saveTrayConfigurationInstruments = function() {
             var trayProposalId = $('.configure-tray-select').val();
             var instruments = new Array();
@@ -316,6 +326,7 @@ define(['jquery',
                 return;
 
             trayRationalization.updateProposedTrayItems(trayProposalId, instruments, function(data) {
+                refreshPage(trayProposalId);
                 alert('Saved');
             });
         };
