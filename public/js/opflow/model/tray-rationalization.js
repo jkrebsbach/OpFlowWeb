@@ -132,12 +132,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
-        updateCaseAudit: function (trayProposalId, surgeryId, auditUserId, successCallback) {
+        updateCaseAudit: function (trayProposalId, surgeryId, scrubTechUserId, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/caseAudit?' + $.param({
                     trayProposalId: trayProposalId,
                     surgeryId: surgeryId,
-                    auditUserId: auditUserId
+                    scrubTechUserId: scrubTechUserId
                 }),
                 {
                 },

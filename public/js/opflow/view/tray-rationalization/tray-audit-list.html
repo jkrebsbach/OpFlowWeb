@@ -11,9 +11,14 @@
                 Status at Audit
             </th>
             <th>
+                Surgeon
+            </th>
+            <th>
+                Scrub Tech
+            </th>
+            <th>
                 Auditor
             </th>
-            <td></td>
         </tr>
     </thead>
     <tbody>
@@ -22,11 +27,12 @@
             <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
             <td>{{RoomDescription}}</td>
             <td>{{TrayStatus}}</td>
+            <td>{{SurgeonName}}</td>
             <td>
                 {{#if AuditUserID}}
-                {{AuditUser}}
+                {{ScrubTechUser}}
                 {{else}}
-                <select class="form-control audit-user">
+                <select class="form-control scrub-tech-user" data-original-value="{{ScrubTechUserID}}">
                     <option value=""></option>
                     {{#each ScrubTechs}}
                     <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
@@ -36,6 +42,7 @@
             </td>
             <td>
                 {{#if AuditUserID}}
+                {{AuditUser}}
                 {{else}}
                 <button type="button" class="btn btn-success col-sm-6 case-audited-btn" data-surgery-id="{{SurgeryID}}">Mark Audited</button>
                 {{/if}}

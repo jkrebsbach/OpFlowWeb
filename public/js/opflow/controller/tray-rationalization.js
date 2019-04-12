@@ -689,14 +689,14 @@ define(['jquery',
             var proposedTrayId = $('.configure-tray-select').val();
             var $row = $(this).closest('tr');
             var surgeryId = $(this).data('surgery-id');
-            var auditUserId = $row.find('.audit-user').val();
+            var scrubTechUserId = $row.find('.scrub-tech-user').val();
 
             if (auditUserId == '') {
-                alert('Please select auditing user');
+                alert('Please select auditing scrub technician');
                 return;
             }
 
-            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, auditUserId, function(data) {
+            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, scrubTechUserId, function(data) {
                 refreshPage(proposedTrayId);
             });
         };
