@@ -691,7 +691,7 @@ define(['jquery',
             var surgeryId = $(this).data('surgery-id');
             var scrubTechUserId = $row.find('.scrub-tech-user').val();
 
-            if (auditUserId == '') {
+            if (scrubTechUserId == '') {
                 alert('Please select auditing scrub technician');
                 return;
             }
