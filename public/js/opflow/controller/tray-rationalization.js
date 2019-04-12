@@ -11,7 +11,8 @@ define(['jquery',
         'opflow/model/tray-rationalization',
         'text!opflow/view/tray-rationalization/tray-status-log.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
-        'text!opflow/view/tray-rationalization/tray-configuration-list.html',  
+        'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',   
+        'text!opflow/view/tray-rationalization/tray-configuration-card-list.html',  
         'text!opflow/view/tray-rationalization/tray-comparison-header.html', 
         'text!opflow/view/tray-rationalization/tray-comparison-list.html',  
         'text!opflow/view/tray-rationalization/tray-detail-header.html', 
@@ -26,7 +27,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
         statusLogTemplate,
-        configurationHeaderTemplate, configurationListTemplate, 
+        configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
         auditHeaderTemplate, auditListTemplate, auditSearchModal, auditCaseListTemplate,
@@ -34,7 +35,8 @@ define(['jquery',
 
         var compiledStatusLogTemplate = hbr.compile(statusLogTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
-        var compiledConfigList = hbr.compile(configurationListTemplate);
+        var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
+        var compiledConfigCardList = hbr.compile(configurationCardListTemplate);
         var compiledCompareHdr = hbr.compile(comparisonHeadertemplate);
         var compiledCompareList = hbr.compile(comparisonListTemplate);
         var compiledDetailHdr = hbr.compile(detailHeadertemplate);
@@ -254,7 +256,7 @@ define(['jquery',
             var overlapPcnt =  $('.config-overlap-pcnt').val();
             var configurationTab = $('#tray-configuration-list .nav-tabs li.active a').attr('href');
 
-            $('#tray-configuration-list').text('Loading ...');
+            $('#tray-configuration-list #items').text('Loading ...');
 
             trayRationalization.getManageProposedTray(proposedTrayId, overlapPcnt, function(data) {
                 $('#proposed-tray-status').html(compiledStatusLogTemplate(data));
@@ -262,8 +264,9 @@ define(['jquery',
                 $('.edit-tray-status').val(data.ProposedTray.Status);
                 $('.edit-tray-name').val(data.ProposedTray.TrayName);
 
-                $('#tray-configuration-list').html(compiledConfigList(data));
-                $('#tray-audit-list').html(compiledAuditList(data.Audits));
+                $('#tray-configuration-list #items').html(compiledConfigItemList(data));
+                $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
+                $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data.Audits));
 
                 if (overlapPcnt != null) {
                     $('.config-overlap-pcnt').val(overlapPcnt);

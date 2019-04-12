@@ -155,12 +155,30 @@
                             <li><a data-toggle="tab" href="#compare">Tray Comparison</a></li>
                             <li><a data-toggle="tab" href="#detail">Tray Comparison - Detailed</a></li>
                             <li><a data-toggle="tab" href="#venn">Venn Diagram</a></li>
-                            <li><a data-toggle="tab" href="#audit">Audits</a></li>
+                            <li><a data-toggle="tab" href="#audit-summary">Audit Summary</a></li>
                         </ul>
                         <div class="tab-content">
                             <div id="config" class="tab-pane active">
                                 <div id="tray-configuration-header"></div>
-                                <div id="tray-configuration-list"></div>
+                                <div id="tray-configuration-list">
+                                    <ul class="nav nav-tabs">
+                                        <li class="active"><a data-toggle="tab" href="#items">Tray Items</a></li>
+                                        <li><a data-toggle="tab" href="#cards">Card List</a></li>
+                                        <li><a data-toggle="tab" href="#audits">Audits</a></li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div id="items" class="tab-pane fade in active">
+
+                                        </div>
+                                        <div id="cards" class="tab-pane fade in">
+
+                                        </div>
+                                        <div id="audits" class="tab-pane fade in">
+                                            <div id="tray-audit-header"></div>
+                                            <div id="tray-audit-list"></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <div id="compare" class="tab-pane">
                                 <h4>Tray Comparison for <span class="config-tray-name">NOT SELECT</span></h4>
@@ -184,10 +202,8 @@
                                     <text x="800" y="200" font-weight="bolder">Shared</text>
                                 </svg>
                             </div>
-                            <div id="audit" class="tab-pane">
-                                <h4>Audit Analysis for <span class="config-tray-name">NOT SELECT</span></h4>
-                                <div id="tray-audit-header"></div>
-                                <div id="tray-audit-list"></div>
+                            <div id="audit-summary" class="tab-pane">
+                                Audit Summary
                             </div>
                         </div>
                     </div>

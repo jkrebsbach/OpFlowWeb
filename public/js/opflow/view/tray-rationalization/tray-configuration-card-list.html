@@ -1,0 +1,50 @@
+<div>
+    Overlap Pcnt: <select class="config-overlap-pcnt form-control">
+        <option value="0">Any %</option>
+        <option value="50">50 %</option>
+        <option value="60">60 %</option>
+        <option value="70">70 %</option>
+        <option value="80">80 %</option>
+        <option value="90">90 %</option>
+        <option value="100">100 %</option>
+    </select>
+    <button class="btn btn-info refresh-config-btn">Refresh</button>
+</div>
+        These are the cards covered by the proposed tray
+
+<table class="table">
+    <thead>
+    <thead>
+        <tr>
+            <th>Specialty</th>
+            <th>Card</th>
+            <th>Surgeon</th>
+            <th>Tray name</th>
+            <th>% Overlap</th>
+            <th>Counts</th>
+            <th>
+                Replace<br />
+                <input type="checkbox" class="configuration-all-chk" />
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Cards}}
+        <tr class="configuration-card-row" data-card-id="{{CardID}}" data-tray-id="{{TrayID}}">
+            <td>{{SpecialtyName}}</td>
+            <td>{{CardDescription}}</td>
+            <td>{{SurgeonName}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{formatNumber OverlapPcnt 2}} % ({{UsedInstruments}} / {{CommonInstruments}})</td>
+            <td>{{TimesUsed}}</td>
+            <td><input type="checkbox" class="configuration-card-chk" /></td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<div class="row">
+    <div class="col-xs-6">
+        <button class="btn btn-info">Save Tray to Card Assignment</button>
+        <button class="btn btn-info export-configuration-card-btn">Export Assignments</button>
+    </div>
+</div>
