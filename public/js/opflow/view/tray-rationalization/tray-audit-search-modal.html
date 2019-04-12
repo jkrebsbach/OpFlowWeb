@@ -21,7 +21,7 @@
                     Specialty
                 </div>
                 <div class="col-xs-4">
-                    <select type="text" class="form-control audit-case-specialty">
+                    <select type="text" class="form-control audit-case-specialty select2">
                         <option value=""></option>
                         {{#each Specialties}}
                         <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
@@ -32,7 +32,7 @@
                     Tray
                 </div>
                 <div class="col-xs-4">
-                    <select type="text" class="form-control audit-case-tray">
+                    <select type="text" class="form-control audit-case-tray select2">
                         <option value=""></option>
                         {{#each Trays}}
                         <option value="{{ItemID}}">{{ItemDescription}}</option>
@@ -45,7 +45,7 @@
                     Surgeon
                 </div>
                 <div class="col-xs-4">
-                    <select type="number" class="form-control audit-case-surgeon">
+                    <select type="number" class="form-control audit-case-surgeon select2">
                         <option value=""></option>
                         {{#each Surgeons}}
                         <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
@@ -56,7 +56,7 @@
                     Card
                 </div>
                 <div class="col-xs-4">
-                    <select type="number" class="form-control audit-case-card">
+                    <select type="number" class="form-control audit-case-card select2">
                         <option value="">Select surgeon</option>
                     </select>
                 </div>

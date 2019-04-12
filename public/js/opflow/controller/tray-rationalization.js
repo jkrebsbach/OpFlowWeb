@@ -137,6 +137,8 @@ define(['jquery',
             $('#tray-venn-header .select2').select2({ width: '400px' })
                 .on('change', loadVenn);
 
+            $('#tray-audit-modal .select2').select2({ width: '400px' });
+
             setupConfiguration();
             loadComparison();
             changeDetailSpecialty();
