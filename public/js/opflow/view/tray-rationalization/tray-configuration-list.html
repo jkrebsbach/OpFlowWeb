@@ -17,14 +17,15 @@
         <table class="table">
             <thead>
             <thead>
-            <tr>
-                <th>Instrument Name</th>
-                <th>Source Tray</th>
-                <th>Avg Used</th>
-                <th>Quantity</th>
-                <th>Reason Code</th>
-                <th></th>
-            </tr>
+                <tr>
+                    <th>Instrument Name</th>
+                    <th>Source Tray</th>
+                    <th>Avg Used</th>
+                    <th>Edited</th>
+                    <th>Quantity</th>
+                    <th>Reason Code</th>
+                    <th></th>
+                </tr>
             </thead>
             <tbody class="tray-configuration-instruments">
             {{#each Instruments}}
@@ -36,6 +37,7 @@
                 <td>{{InstrumentName}}</td>
                 <td>{{TrayName}}</td>
                 <td>{{AvgUsed}}</td>
+                <td>{{formatDate UpdTimestamp 'MM/DD/YYYY hh:mm'}}</td>
                 <td>
                     {{#if HistoryType}}
                         {{Quantity}}
