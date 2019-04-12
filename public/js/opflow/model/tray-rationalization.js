@@ -203,6 +203,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        getAuditSummary: function(successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/auditSummary',
+                {
+                },
+                successCallback
+            );
         }
     };
 });

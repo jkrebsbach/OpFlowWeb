@@ -1,0 +1,44 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Proposed Tray Name
+            </th>
+            <th>
+                Source Trays
+            </th>
+            <th>
+                Surgery Date
+            </th>
+            <th>
+                Surgeon
+            </th>
+            <th>
+                OR
+            </th>
+            <th>
+                Scrub Tech
+            </th>
+            <th>
+                Auditor
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+    {{#each this}}
+        <tr>
+            <td>{{ProposedTrayName}}</td>
+            <td>
+                {{#each SourceTrays}}
+                <p>{{TrayName}}</p>
+                {{/each}}
+            </td>
+            <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
+            <td>{{SurgeonName}}</td>
+            <td>{{RoomDescription}}</td>
+            <td>{{ScrubTechUser}}</td>
+            <td>{{AuditUser}}</td>
+        </tr>
+    {{/each}}
+    </tbody>
+</table>

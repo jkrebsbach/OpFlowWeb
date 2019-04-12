@@ -23,6 +23,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
         'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
+        'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
@@ -31,6 +32,7 @@ define(['jquery',
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
         auditHeaderTemplate, auditListTemplate, auditSearchModal, auditCaseListTemplate,
+        auditSummaryListTemplate,
         manageProposalTemplate, manageProposalItems) {
 
         var compiledStatusLogTemplate = hbr.compile(statusLogTemplate);
@@ -47,6 +49,7 @@ define(['jquery',
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
+        var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
 
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
         var compiledManageProposalItems = hbr.compile(manageProposalItems);
@@ -143,6 +146,7 @@ define(['jquery',
             loadComparison();
             changeDetailSpecialty();
             loadVenn();
+            loadAuditSummary();
         });
     };
 
@@ -308,7 +312,7 @@ define(['jquery',
             } else {
                 $('.history-row').hide();
             }
-        }
+        };
 
         var saveTrayConfigurationInstruments = function() {
             var trayProposalId = $('.configure-tray-select').val();
@@ -701,8 +705,14 @@ define(['jquery',
             });
         };
 
-    // Initialize the page.
-    init();
+        var loadAuditSummary = function() {
+            trayRationalization.getAuditSummary(function(data) {
+                $('#tray-audit-summary-list').html(compiledAuditSummaryList(data));
+            });
+        };
+    
+        // Initialize the page.
+        init();
 
     // Public API
     return {};
