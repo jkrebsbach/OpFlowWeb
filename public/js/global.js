@@ -213,9 +213,10 @@ requirejs(['jquery',
         });
     };
         var loadUser = function (currentUser) {
-            var isAdmin = currentUser.RoleType == 'Admin';
+            var isInternal = currentUser.RoleType == 'Internal';
+            var isAdmin = (currentUser.RoleType == 'Admin' || isInternal);
             var isCardUser = // Surgeon, PA, or Admin
-                (currentUser.RoleID == 1 || currentUser.RoleID == 5 || currentUser.RoleID == 9);
+                (currentUser.RoleID == 1 || currentUser.RoleID == 5 || isAdmin);
 
             // Setup navigation bar per user permissions
             var context =
@@ -223,14 +224,18 @@ requirejs(['jquery',
                 PageName: $('#page-topnav').data('page'),
                 UserName: (currentUser.Title || '') + ' ' + (currentUser.LastName || ''),
                 LocationName: currentUser.LocationName,
-                IsAdmin: isAdmin ? 'Y' : 'N',
-                IsCardUser: isCardUser ? 'Y' : 'N'
+                IsAdmin: isAdmin,
+                IsInternal: isInternal,
+                IsCardUser: isCardUser
             };
 
             var compiledNavigationTemplate = hbr.compile(navigationTemplate);
             $('#page-topnav').html(compiledNavigationTemplate(context));
 
             // Check for element decoration indicating a restricted page
+            if (!isInternal && $('.opflow-restricted-page').length > 0) {
+                window.location = '/Home.html';
+            }
             if (!isAdmin && $('.admin-restricted-page').length > 0) {
                 window.location = '/Home.html';
             }

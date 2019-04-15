@@ -9,19 +9,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
     // Public API
     return {
 
-        /**
-         * Returns an empty Administration object.
-         * @return Administration
-         */
         new: function () {
             return administration();
         },
 
-        /**
-         * Passes the Surgery object having the specified id to the success callback.
-         * @param id
-         * @param function successCallback
-         */
         getImportTypes: function (successCallback) {
             opflowXhr.get(
                 '/api/administration/importTypes',
@@ -31,11 +22,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        /**
-         * Passes the Surgery object having the specified id to the success callback.
-         * @param id
-         * @param function successCallback
-         */
         getImportDetails: function (importTypeId, successCallback) {
             opflowXhr.get(
                 '/api/administration/importDetails',
