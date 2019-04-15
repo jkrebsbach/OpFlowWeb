@@ -9,13 +9,14 @@ define([
     'text!opflow/view/opflow-admin/app-content-header.html'
 ], function ($, hbr, lodash, internal, headerTemplate) {
 
-    var importTypes;
+    var _providers;
     var compiledHeaderTemplate = hbr.compile(headerTemplate);
 
     var init = function () {
 
         // Event handler for import type change
-        $('.main-content-row').on('change', '.import-data-type', updateLocation);
+        $('.main-content-row').on('click', '#assign-update-btn', updateAssignedLocation);
+        $('.admin-div').on('change', '#assign-provider', updateProvider);
 
         // Populate the page with data
         refreshPage();
@@ -26,18 +27,39 @@ define([
      */
     var refreshPage = function() {
         internal.getSetup(function(data) {
-            $('.admin-div').html(compiledHeaderTemplate(data));
+            _providers = data;
+
+            var provider = _.find(data, { ProviderID: OpFlow.AuthorizedUser.ProviderID });
+            var context = {
+                Providers: data,
+                Locations: provider.Locations
+            };
+
+            $('.admin-div').html(compiledHeaderTemplate(context));
+
+            $('#assign-provider').val(OpFlow.AuthorizedUser.ProviderID);
+            $('#assign-location').val(OpFlow.AuthorizedUser.LocationID);
         });
     };
 
-    var updateLocation = function() {
-        var $importTypeSelect = $('select.import-data-type');
-        var importId = parseInt($importTypeSelect.val());
+    var updateProvider = function() {
+        var $providerSelect = $('#assign-provider');
+        var providerId = parseInt($providerSelect.val());
 
-        var importType = _.find(importTypes, { ImportID: importId });
+        var provider = _.find(_providers, { ProviderID: providerId });
 
-        $('.import-type-comments').text(importType.Comments);
+        var context = {
+            Providers: _providers,
+            Locations: provider.Locations
+        };
 
+        $('.admin-div').html(compiledHeaderTemplate(context));
+        $('#assign-provider').val(providerId);
+    };
+
+    var updateAssignedLocation = function() {
+        var locationId = $('#assign-location').val();
+        
         internal.setLocation(locationId, function(data) {
             alert('Please sign out to refresh user info');
         });

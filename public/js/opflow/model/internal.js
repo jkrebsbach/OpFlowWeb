@@ -20,7 +20,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
-        }
+        },
 
+        setLocation: function (locationId, successCallback) {
+            opflowXhr.put(
+                '/api/internal/location?' + $.param({
+                    locationId: locationId
+                }),
+                {
+                },
+                successCallback
+            );
+        }
     };
 });
