@@ -92,7 +92,7 @@ define(['jquery',
 
         $('#tray-audit-header').on('click', '.add-case-btn', showSearchAuditCase);
         $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
-        $('#tray-audit-modal').on('click', '.select-case-btn', addAuditCase);
+        $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
         $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
         $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
 
@@ -680,13 +680,25 @@ define(['jquery',
                 });
         };
 
-        var addAuditCase = function() {
+        var addAuditCases = function() {
+            var surgeries = new Array();
+            $.each($('#tray-audit-search-pnl input'), function(idx, row) {
+                var checked = $(this).is(':checked');
+                if (checked) {
+                    surgeries.push($(this).data('surgery-id'));
+                }
+            });
+            
+            if (surgeries.length == 0) {
+                alert('No cases selected');
+                return;
+            }
+
             $('#tray-audit-modal').modal('hide');
 
             var proposedTrayId = $('.configure-tray-select').val();
-            var surgeryId = $(this).data('surgery-id');
-
-            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, null, function(data) {
+            
+            trayRationalization.addCaseAudit(proposedTrayId, surgeries, function(data) {
                 refreshPage(proposedTrayId);
             });
         };
