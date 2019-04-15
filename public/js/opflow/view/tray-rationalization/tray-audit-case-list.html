@@ -8,7 +8,16 @@
                 OR
             </th>
             <th>
-                
+                Procedure
+            </th>
+            <th>
+                Surgeon
+            </th>
+            <th>
+                Trays
+            </th>
+            <th>
+
             </th>
         </tr>
     </thead>
@@ -17,6 +26,13 @@
         <tr>
             <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
             <td>{{RoomDescription}}</td>
+            <td>{{ProcedureDescription}}</td>
+            <td>{{SurgeonName}}</td>
+            <td>
+                {{#each Trays}}
+                <p>{{TrayName}}</p>
+                {{/each}}
+            </td>
             <td>
                 <button class="btn btn-info select-case-btn" data-surgery-id="{{SurgeryID}}">Add Case</button>
             </td>

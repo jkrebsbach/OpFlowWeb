@@ -664,7 +664,8 @@ define(['jquery',
             var specialtyId = $('.audit-case-specialty').val();
             var trayId = $('.audit-case-tray').val();
             var cardId = $('.audit-case-card').val();
-            var serviceDate = $('.audit-case-date').val();
+            var beginDate = $('.audit-case-begin-date').val();
+            var endDate = $('.audit-case-end-date').val();
             
             $('#tray-audit-search-pnl').html('Searching...');
 
@@ -672,7 +673,8 @@ define(['jquery',
                 specialtyId,
                 trayId,
                 cardId,
-                serviceDate,
+                beginDate,
+                endDate,
                 function(data) {
                     $('#tray-audit-search-pnl').html(compiledAuditCaseList(data));
                 });
