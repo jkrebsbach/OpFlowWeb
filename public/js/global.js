@@ -145,7 +145,7 @@ requirejs(['jquery',
             window.history.go(-1);
         });
 
-        $('#current-user-name').on('click', '#sign-out-button',
+        $('#page-topnav').on('click', '#sign-out-button',
             function (e) {
                 // Clear the access token from local storage
                 localStorage.access_token = null;
@@ -217,15 +217,12 @@ requirejs(['jquery',
             var isCardUser = // Surgeon, PA, or Admin
                 (currentUser.RoleID == 1 || currentUser.RoleID == 5 || currentUser.RoleID == 9);
 
-            // Display logout prompt
-            var userName =
-                (currentUser.Title || '') + ' ' + (currentUser.LastName || '');
-
             // Setup navigation bar per user permissions
             var context =
             {
                 PageName: $('#page-topnav').data('page'),
-                Username: userName,
+                UserName: (currentUser.Title || '') + ' ' + (currentUser.LastName || ''),
+                LocationName: currentUser.LocationName,
                 IsAdmin: isAdmin ? 'Y' : 'N',
                 IsCardUser: isCardUser ? 'Y' : 'N'
             };
