@@ -217,24 +217,21 @@ requirejs(['jquery',
             var isCardUser = // Surgeon, PA, or Admin
                 (currentUser.RoleID == 1 || currentUser.RoleID == 5 || currentUser.RoleID == 9);
 
+            // Display logout prompt
+            var userName =
+                (currentUser.Title || '') + ' ' + (currentUser.LastName || '');
+
             // Setup navigation bar per user permissions
             var context =
             {
+                PageName: $('#page-topnav').data('page'),
+                Username: userName,
                 IsAdmin: isAdmin ? 'Y' : 'N',
                 IsCardUser: isCardUser ? 'Y' : 'N'
             };
 
             var compiledNavigationTemplate = hbr.compile(navigationTemplate);
-            $('#application-navbar').html(compiledNavigationTemplate(context));
-
-            // Display logout prompt
-            var authenticationToken =
-                (currentUser.Title || '') +
-                ' ' +
-                (currentUser.LastName || '') +
-                ' <a href="#" id="sign-out-button">[SignOut]</a>';
-
-            $('#current-user-name').append(authenticationToken);
+            $('#page-topnav').html(compiledNavigationTemplate(context));
 
             // Check for element decoration indicating a restricted page
             if (!isAdmin && $('.admin-restricted-page').length > 0) {

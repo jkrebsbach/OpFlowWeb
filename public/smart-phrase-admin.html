@@ -67,44 +67,7 @@
 <body class="admin-restricted-page">
     <div class="wrapper">
         <!-- top navbar-->
-        <header class="topnavbar-wrapper">
-
-
-
-            <!--  -----------------------------------------------------------------------------------------------------------    -->
-            <!--  -----------------------------------------------------------------------------------------------------------    -->
-            <!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
-            <!--  Do not edit the contents of this <header> for now.  This will soon be factored out into a Handlebars template. -->
-            <!--  -----------------------------------------------------------------------------------------------------------    -->
-            <!--  -----------------------------------------------------------------------------------------------------------    -->
-
-
-
-
-            <nav class="navbar navbar-fixed-top">
-                <div class="app-navbar row">
-                    <div class="col col-2 col-lg-2">
-                        <div class="pull-left">
-                            <a href="/home.html">
-                                <div class="app-logo">
-                                    <img class="img-responsive" src="img/logo_2.png" alt="App Logo">
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col col-3 col-lg-3 navbar-supplement">
-                    </div>
-                    <div class="col col-2 col-lg-2 page-title">
-                        <h1>Smart Phrase Admin</h1>
-                    </div>
-                    <div class="col col-4 col-lg-4 navbar-supplement text-right">
-                        <strong><span id="current-user-name"></span></strong>
-                    </div>
-                    <div id="application-navbar" class="col col-1 col-lg-1">
-                    </div>
-                </div>
-            </nav>
-
+        <header id="page-topnav" class="topnavbar-wrapper" data-page="Smart Phrase Admin">
         </header>
 
 
@@ -119,14 +82,13 @@
                     <!--  OPFLOW                                -->
                     <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
                     <!--
-                    This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
-                    /public/cards.html
-                    /public/js/opflow/controller/cards.js
-                    /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
-                                                                                appropriate directory in /public/js/opflow/views following
-                                                                                the example for the header for the cards page.
+                This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+                /public/js/opflow/controller/cards.js
+                /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                                            appropriate directory in /public/js/opflow/views following
+                                                                            the example for the header for the cards page.
 
-                    -->
+                -->
                     <!--  -----------------------------------------------------------------------------------------------------------    -->
                     <!--  -----------------------------------------------------------------------------------------------------------    -->
 
@@ -144,7 +106,7 @@
                         <!--  OPFLOW                                 -->
                         <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
                         <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
-                         <!-- (as we do for example on the cards.html page) is  -->
+                     <!-- (as we do for example on the card.html page) is  -->
                         <!--  at your discretion.  -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->

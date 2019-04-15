@@ -121,9 +121,9 @@ body { padding-top: 50px; }
 }
 
 .navbar-supplement {
-    padding-top: 25px;
     color: #23B7E5;
     font-size: 14pt;
+    font-weight: bold;
 }
 
 .navbar-supplement td {

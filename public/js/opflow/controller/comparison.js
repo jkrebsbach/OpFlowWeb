@@ -1,5 +1,5 @@
 /**
- * /cards.html page.
+ * /comparison.html page.
  */
 define([
     'jquery',

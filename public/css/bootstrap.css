@@ -6721,3 +6721,9 @@ button.close {
     display: none !important;
   }
 }
+.float-left {
+    float: left;
+}
+.float-right {
+    float: right;
+}
