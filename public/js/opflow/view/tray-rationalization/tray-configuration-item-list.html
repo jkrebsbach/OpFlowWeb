@@ -14,7 +14,8 @@
         <tr>
             <th>Instrument Name</th>
             <th>Source Tray</th>
-            <th>Avg Used</th>
+            <th>Avg Qty Used</th>
+            <th>Avg Per Case</th>
             <th>Edited</th>
             <th>Quantity</th>
             <th>Reason Code</th>
@@ -23,26 +24,26 @@
     </thead>
     <tbody class="tray-configuration-instruments">
     {{#each Instruments}}
-    <tr data-instrument-id="{{InstrumentID}}" 
-        {{#if HistoryType}}
+        <tr data-instrument-id="{{InstrumentID}}"
+            {{#if HistoryType}}
             class="history-row item-history-{{HistoryType}}"
-        {{/if}}
-        >
-        <td>{{InstrumentName}}</td>
-        <td>{{TrayName}}</td>
-        <td>{{formatNumber AvgUsed 2}}</td>
-        <td>{{formatDate UpdTimestamp 'MM/DD/YYYY hh:mm'}}</td>
-        <td>
-            {{#if HistoryType}}
+            {{/if}}>
+            <td>{{InstrumentName}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{formatNumber AvgUsed 2}}</td>
+            <td>{{formatNumber AvgPerCase 2}}</td>
+            <td>{{formatDate UpdTimestamp 'MM/DD/YYYY hh:mm'}}</td>
+            <td>
+                {{#if HistoryType}}
                 {{Quantity}}
-            {{else}}
-                <input class="form-control config-quantity" type="number" value="{{Quantity}}"/>
-            {{/if}}
-        </td>
-        <td>
-            {{#if HistoryType}}
-            {{Reason}}
-            {{else}}
+                {{else}}
+                <input class="form-control config-quantity" type="number" value="{{Quantity}}" />
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{Reason}}
+                {{else}}
                 {{#if AvgUsed}}
                 Usage
                 <input type="hidden" class="config-reason" value="U" />
@@ -54,15 +55,15 @@
                     <option value="B" {{#ifvalue Reason value='B'}} selected="selected" {{/ifvalue}}>Buffer</option>
                 </select>
                 {{/if}}
-            {{/if}}
-        </td>
-        <td>
-            {{#if HistoryType}}
-            {{else}}
-            <a href="#" class="item-delete" data-instrument-id="{{InstrumentID}}"><em class="fa fa-trash"></em></a>
-            {{/if}}
-        </td>
-    </tr>
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{else}}
+                <a href="#" class="item-delete" data-instrument-id="{{InstrumentID}}"><em class="fa fa-trash"></em></a>
+                {{/if}}
+            </td>
+        </tr>
     {{/each}}
     </tbody>
 </table>

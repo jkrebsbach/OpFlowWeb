@@ -5,6 +5,7 @@
             <th>Tray</th>
             <th>Quantity</th>
             <th>Avg Qty Used</th>
+            <th>Avg Per Case</th>
             <th>Flag for New Tray</th>
         </tr>
     </thead>
@@ -14,7 +15,8 @@
             <td>{{InstrumentName}}</td>
             <td>{{TrayName}}</td>
             <td>{{Quantity}}</td>
-            <td>{{AvgUsed}}</td>
+            <td>{{formatNumber AvgUsed 2}}</td>
+            <td>{{formatNumber AvgPerCase 2}}</td>
             <td>
                 <input type="checkbox" class="config-item-chk" />
             </td>
