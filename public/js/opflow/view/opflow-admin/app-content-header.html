@@ -19,4 +19,21 @@
     <div class="row">
         <button id="assign-update-btn" class="btn btn-success">Update</button>
     </div>
+    <hr />
+    <h5 class="row">Create New Location:</h5>
+    <div class="row">
+        <label for="create-provider">Provider:</label>
+        <select id="create-provider" class="form-control select2">
+            {{#each Providers}}
+            <option>{{ProviderName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="row">
+        <label for="create-location">Location:</label>
+        <input type="text" id="create-location" class="form-control" />
+    </div>
+    <div class="row">
+        <button id="location-create-btn" class="btn btn-success">Create New Location</button>
+    </div>
 </div>

@@ -80,7 +80,7 @@ define([
                         }); 
                     }
                 } else {
-                    location.reload();
+                    window.location.reload();
                 }
             }
         );

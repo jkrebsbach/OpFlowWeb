@@ -70,7 +70,7 @@ define(['jquery',
             });
             $('#savenew-button').click(function () {
                 saveSurgery(function (data) {
-                    location.reload(true);
+                    window.location.reload(true);
                 });
 
             });

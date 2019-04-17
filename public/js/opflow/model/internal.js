@@ -32,6 +32,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        addLocation: function (provider, location, successCallback) {
+            opflowXhr.post(
+                '/api/internal/location',
+                {
+                    Provider: provider,
+                    Location: location
+                },
+                successCallback
+            );
         }
     };
 });
