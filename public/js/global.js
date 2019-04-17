@@ -194,7 +194,7 @@ requirejs(['jquery',
 
 
         // Enable submenus on the global navigation menu
-        $('#application-navbar').on('click', '.dropdown-menu a.dropdown-toggle', function(e) {
+        $('#page-topnav').on('click', '.dropdown-menu a.dropdown-toggle', function(e) {
             if (!$(this).next().hasClass('show')) {
                 $(this).parents('.dropdown-menu').first().find('.show').removeClass("show");
             }

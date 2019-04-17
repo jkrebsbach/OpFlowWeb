@@ -22,9 +22,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        setLocation: function (locationId, successCallback) {
+        setLocation: function (providerId, locationId, successCallback) {
             opflowXhr.put(
                 '/api/internal/location?' + $.param({
+                    providerId: providerId,
                     locationId: locationId
                 }),
                 {

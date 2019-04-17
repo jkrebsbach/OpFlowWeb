@@ -58,9 +58,10 @@ define([
     };
 
     var updateAssignedLocation = function() {
+        var providerId = $('#assign-provider').val();
         var locationId = $('#assign-location').val();
         
-        internal.setLocation(locationId, function(data) {
+        internal.setLocation(providerId, locationId, function(data) {
             alert('Please sign out to refresh user info');
         });
     };
