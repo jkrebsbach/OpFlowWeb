@@ -641,7 +641,7 @@ thead.fixedHeader th {
     background-color: #ADD8E6;
 }
 
-.venn-data {
+.venn-data, .audit-summary-row {
     cursor: pointer;
 }
 

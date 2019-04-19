@@ -158,6 +158,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
+        deleteCaseAudit: function (trayProposalId, surgeryId, successCallback) {
+            opflowXhr.delete(
+                '/api/trayproposal/caseAudit?' + $.param({
+                    trayProposalId: trayProposalId,
+                    surgeryId: surgeryId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+        
         surgeonCards: function (surgeons, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/surgeonCards',

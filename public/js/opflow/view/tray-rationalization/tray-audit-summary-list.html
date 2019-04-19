@@ -2,13 +2,13 @@
     <thead>
         <tr>
             <th>
+                Surgery Date
+            </th>
+            <th>
                 Proposed Tray Name
             </th>
             <th>
                 Source Trays
-            </th>
-            <th>
-                Surgery Date
             </th>
             <th>
                 Surgeon
@@ -26,14 +26,14 @@
     </thead>
     <tbody>
     {{#each this}}
-        <tr>
+        <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}">
+            <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
             <td>{{ProposedTrayName}}</td>
             <td>
                 {{#each SourceTrays}}
                 <p>{{TrayName}}</p>
                 {{/each}}
             </td>
-            <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
             <td>{{SurgeonName}}</td>
             <td>{{RoomDescription}}</td>
             <td>{{ScrubTechUser}}</td>

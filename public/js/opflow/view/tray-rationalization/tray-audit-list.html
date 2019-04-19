@@ -45,6 +45,9 @@
                 {{AuditUser}}
                 {{else}}
                 <button type="button" class="btn btn-success col-sm-6 case-audited-btn" data-surgery-id="{{SurgeryID}}">Mark Audited</button>
+                <a class="nav-link delete-audit-btn" href="#" data-surgery-id="{{SurgeryID}}" style="padding-left: 10px;">
+                    <em class="fa fa-trash"></em>
+                </a>
                 {{/if}}
             </td>
         </tr>

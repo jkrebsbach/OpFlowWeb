@@ -95,10 +95,13 @@ define(['jquery',
         $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
         $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
         $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
+        $('#tray-audit-list').on('click', '.delete-audit-btn', deleteCaseAudit);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
         $('#edit-tray-proposal-modal').on('click', '.edit-proposed-tray-btn', saveEditTrayProposal);
+        
+        $('#audit-summary').on('click', '.audit-summary-row', loadAuditSurgery);
 
         refreshPage();
     };
@@ -211,6 +214,11 @@ define(['jquery',
                 refreshPage(trayProposalId);
             });
         };
+        var loadAuditSurgery = function(e) {
+            var surgeryId = $(this).data('surgery-id');
+            window.location.href = '/dashboard.html?surgeryId=' + surgeryId;
+        };
+
         var showConfigureModal = function(proposedTrayId) {
             var $modal = $('#configure-tray-modal');
             $modal.modal('show');
@@ -717,6 +725,23 @@ define(['jquery',
             trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, scrubTechUserId, function(data) {
                 refreshPage(proposedTrayId);
             });
+        };
+
+        var deleteCaseAudit = function(e) {
+            e.preventDefault();
+            var proceed = confirm('Delete this case?');
+
+            if (!proceed)
+                return;
+            
+            var proposedTrayId = $('.configure-tray-select').val();
+            var surgeryId = $(this).data('surgery-id');
+            
+            trayRationalization.deleteCaseAudit(proposedTrayId,
+                surgeryId,
+                function(data) {
+                    refreshPage(proposedTrayId);
+                });
         };
 
         var loadAuditSummary = function() {
