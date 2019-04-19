@@ -16,6 +16,7 @@
             <th>Source Tray</th>
             <th>Avg Qty Used</th>
             <th>Avg Per Case</th>
+            <th>Case Usage Pcnt</th>
             <th>Edited</th>
             <th>Quantity</th>
             <th>Reason Code</th>
@@ -32,6 +33,7 @@
             <td>{{TrayName}}</td>
             <td>{{formatNumber AvgUsed 2}}</td>
             <td>{{formatNumber AvgPerCase 2}}</td>
+            <td>{{formatNumber CaseUsagePcnt 2}}% ({{UsedCases}} / {{TrayCases}})</td>
             <td>{{formatDate UpdTimestamp 'MM/DD/YYYY hh:mm'}}</td>
             <td>
                 {{#if HistoryType}}
@@ -68,10 +70,13 @@
     </tbody>
 </table>
 <div class="row">
-            <div class="col-xs-6">
-                <button class="btn btn-info save-configuration-btn">Save Tray Configuration</button>
-            </div>
-            <div class="col-xs-6">
-                <button class="btn btn-info export-configuration-btn">Export to CSV</button>
-            </div>
-        </div>
+    <div class="col-xs-4">
+        <button class="btn btn-info save-configuration-btn">Save Tray Configuration</button>
+    </div>
+    <div class="col-xs-4">
+        <button class="btn btn-info export-configuration-btn" data-type="surgical">Export Surgical CSV</button>
+    </div>
+    <div class="col-xs-4">
+        <button class="btn btn-info export-configuration-btn" data-type="specialist">Export Specialist CSV</button>
+    </div>
+</div>

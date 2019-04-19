@@ -6,6 +6,7 @@
             <th>Quantity</th>
             <th>Avg Qty Used</th>
             <th>Avg Per Case</th>
+            <th>Case Usage Pcnt</th>
             <th>Flag for New Tray</th>
         </tr>
     </thead>
@@ -17,6 +18,7 @@
             <td>{{Quantity}}</td>
             <td>{{formatNumber AvgUsed 2}}</td>
             <td>{{formatNumber AvgPerCase 2}}</td>
+            <td>{{formatNumber CaseUsagePcnt 2}}% ({{UsedCases}} / {{TrayCases}})</td>
             <td>
                 <input type="checkbox" class="config-item-chk" />
             </td>

@@ -39,9 +39,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getProposedTrayExport: function(trayProposalId, successCallback) {
+        getProposedTrayExport: function(trayProposalId, type, successCallback) {
             opflowXhr.getFile(
-                '/api/trayproposal/proposedTray/csv/' + trayProposalId,
+                '/api/trayproposal/proposedTray/csv/' + trayProposalId + '?' + $.param({
+                    type: type
+                }),
                 {
                 },
                 successCallback

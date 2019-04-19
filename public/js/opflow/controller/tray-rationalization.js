@@ -354,9 +354,11 @@ define(['jquery',
             if (proposedTrayId == null || proposedTrayId == '')
                 return;
 
-            trayRationalization.getProposedTrayExport(proposedTrayId, function(data) {
+            var type = $(this).data('type');
+            trayRationalization.getProposedTrayExport(proposedTrayId, type, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
-                var filename = proposedName + ' Proposed Tray Configuration.csv';
+                var filename = (type == 'surgical' ? proposedName + ' Proposed Tray Configuration - SURGICAL TECH.csv'
+                    : proposedName + ' Proposed Tray Configuration - SPECIALIST.csv');
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
             });
