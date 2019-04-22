@@ -14,6 +14,15 @@ define([
 
     // Public API
     return {
+        
 
+        getReports: function(successCallback) {
+            opflowXhr.get(
+                '/api/analytics',
+                {
+                },
+                successCallback
+            );
+        }
     };
 });

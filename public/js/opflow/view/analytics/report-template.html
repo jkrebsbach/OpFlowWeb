@@ -1,0 +1,22 @@
+<div class="panel-group" id="accordion">
+    {{#each this}}
+    <div class="panel panel-default b0">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion" href="#{{TableID}}">
+                    <small>
+                        <em class="fa fa-plus text-primary mr"></em>
+                    </small>
+                    <span>{{TableName}}</span>
+                </a>
+            </h4>
+        </div>
+        <div class="panel-collapse collapse" id="{{TableID}}">
+            <div class="panel-body">
+                <iframe src="{{PowerBILink}}"
+                        width="1520" height="600" frameborder="0" allowFullScreen="true"></iframe>
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</div>
