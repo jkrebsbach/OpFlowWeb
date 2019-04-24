@@ -26,12 +26,12 @@
     </thead>
     <tbody>
     {{#each this}}
-        <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}">
+        <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}" data-specialty-id="{{SpecialtyID}}">
             <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
             <td>{{ProposedTrayName}}</td>
             <td>
                 {{#each SourceTrays}}
-                <p>{{TrayName}}</p>
+                <p class="source-tray" data-tray-id="{{TrayID}}">{{TrayName}}</p>
                 {{/each}}
             </td>
             <td>{{SurgeonName}}</td>
