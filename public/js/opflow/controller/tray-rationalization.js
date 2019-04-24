@@ -302,6 +302,10 @@ define(['jquery',
             $('#tray-configuration-list #items').text('Loading ...');
 
             trayRationalization.getManageProposedTray(proposedTrayId, overlapPcnt, function(data) {
+                
+                var activeInstruments = _.filter(data.Instruments, instrument => instrument.HistoryType == null);
+                data.Quantity = _.sumBy(activeInstruments, 'Quantity');
+
                 $('#proposed-tray-status').html(compiledStatusLogTemplate(data));
                 
                 $('.edit-tray-status').val(data.ProposedTray.Status);
