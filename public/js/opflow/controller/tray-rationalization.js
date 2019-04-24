@@ -98,6 +98,7 @@ define(['jquery',
         $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
         $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
         $('#tray-audit-list').on('click', '.delete-audit-btn', deleteCaseAudit);
+        $('#tray-audit-list').on('click', '#tray-audit-update-btn', updateAuditDetails);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
@@ -777,6 +778,27 @@ define(['jquery',
                 function(data) {
                     refreshPage(proposedTrayId);
                 });
+        };
+
+        var updateAuditDetails = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+
+            var audits = new Array();
+            $.each($('#tray-audit-list .audit-summary-row'),
+                function(idx, row) {
+                    var $row = $(row);
+                    audits.push({
+                        SurgeryID: $row.data('surgery-id'),
+                        CptCode1: $row.find('.cpt-code-1').val(),
+                        CptCode2: $row.find('.cpt-code-2').val(),
+                        CptCode3: $row.find('.cpt-code-3').val(),
+                        Comments: $row.find('.audit-comments').val()
+                });
+            });
+
+            trayRationalization.updateTrayAuditDetails(proposedTrayId, audits, function(data) {
+                refreshPage(proposedTrayId);
+            });
         };
 
         var loadAuditSummary = function() {

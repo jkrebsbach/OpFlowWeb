@@ -220,6 +220,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateTrayAuditDetails: function(trayProposalId, audits, successCallback) {
+            opflowXhr.put(
+                '/api/trayproposal/auditDetails?' + $.param({
+                    trayProposalId: trayProposalId
+                }),
+                {
+                    Audits: audits
+                },
+                successCallback
+            );
+        },
+
         deleteProposedTrayItem: function(trayProposalId, instrumentId, successCallback) {
             opflowXhr.delete(
                 '/api/trayproposal/proposedTrayInstruments?' + $.param({
