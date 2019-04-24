@@ -123,6 +123,7 @@ define([
                 };
 
                 $('.import-history-container').html(compiledHistoryTemplate(importHistoryContext));
+                $('.import-message-container').html('');
 
                 if (data.ImportLogs.length > 0)
                     updateImportMessages(data.ImportLogs[0].ImportLogID);

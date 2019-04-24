@@ -338,6 +338,7 @@ define([
             var updatedItemCounts = new Array();
             var updatedInstrumentCounts = new Array();
             var updatedAnswers = new Array();
+            var surgeryCpts = new Array();
 
             $.each($('#tray-tab-content div.tab-pane'),
                 function (typeIndex, itemTypeElement) {
@@ -385,9 +386,13 @@ define([
                         });
                 });
 
+            surgeryCpts.push($('#cpt-code-1').val());
+            surgeryCpts.push($('#cpt-code-2').val());
+            surgeryCpts.push($('#cpt-code-3').val());
+
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedAnswers, function (data) {
+            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedAnswers, surgeryCpts, function (data) {
                 window.location.reload();
             });
         };
@@ -1398,7 +1403,11 @@ define([
                             { ItemType: 'INSTRUMENT', Items: tray.TrayItems, TrayOpened: tray.TrayOpened });
 
                     });
-                    
+
+                    $.each(data.CptCodes, function(cptIndex, cptCode) {
+                        $('#cpt-code-' + (cptIndex + 1)).val(cptCode.CptCode);
+                    });
+
                     // make appropriate tab active
                     if (activeCountTab == null)
                         $('#tray-tab-list a:first').tab('show');
