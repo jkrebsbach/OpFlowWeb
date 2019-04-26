@@ -20,3 +20,14 @@
         </select>
     </div>
 </div>
+<div class="row">
+    <div class="col-sm-3">Standardized Tray</div>
+    <div class="col-sm-3">
+        <select class="venn-tray-standard select2">
+            <option value=""></option>
+            {{#each StandardizedTrays}}
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>

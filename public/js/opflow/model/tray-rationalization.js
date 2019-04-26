@@ -123,13 +123,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
-        trayRationalizationOverlap: function (trayProposalId, trays, successCallback) {
+        trayRationalizationOverlap: function (trayProposalId, trays, standardTrayId, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/trayRationalizationOverlap?' + $.param({
                     trayProposalId: trayProposalId
                 }),
                 {
-                    Trays: trays
+                    Trays: trays,
+                    StandardTrayID: standardTrayId
                 },
                 successCallback
             );

@@ -623,17 +623,18 @@ define(['jquery',
             var proposedTrayId = $('.configure-tray-select').val();
             var tray1 = $('.venn-tray-1').val();
             var tray2 = $('.venn-tray-2').val();
+            var standardTrayId = $('.venn-tray-standard').val();
 
             $('#venn-canvas').find('.venn-data,.venn-header').remove();
             
-            if (tray1 == '' && tray2 == '') {
+            if (tray1 == '' && tray2 == '' && standardTrayId == '') {
                 $('#venn-summary').html('Please select a card or tray for analysis');
                 return;
             }
 
             trays = [tray1, tray2];
 
-            trayRationalization.trayRationalizationOverlap(proposedTrayId, trays, function(data) {
+            trayRationalization.trayRationalizationOverlap(proposedTrayId, trays, standardTrayId, function(data) {
                 $('#venn-summary').html(compiledVennList(data));
             
                 vennProposedString(200, data.Proposed, 'venn-data venn-proposed');
