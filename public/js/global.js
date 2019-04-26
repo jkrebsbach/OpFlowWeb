@@ -215,6 +215,7 @@ requirejs(['jquery',
         var loadUser = function (currentUser) {
             var isInternal = currentUser.RoleType == 'Internal';
             var isAdmin = (currentUser.RoleType == 'Admin' || isInternal);
+            var isSales = (currentUser.RoleType == 'Sales' || isAdmin);
             var isCardUser = // Surgeon, PA, or Admin
                 (currentUser.RoleID == 1 || currentUser.RoleID == 5 || isAdmin);
 
@@ -226,7 +227,8 @@ requirejs(['jquery',
                 LocationName: currentUser.LocationName,
                 IsAdmin: isAdmin,
                 IsInternal: isInternal,
-                IsCardUser: isCardUser
+                IsCardUser: isCardUser,
+                IsSales: isSales
             };
 
             var compiledNavigationTemplate = hbr.compile(navigationTemplate);
@@ -237,6 +239,9 @@ requirejs(['jquery',
                 window.location = '/Home.html';
             }
             if (!isAdmin && $('.admin-restricted-page').length > 0) {
+                window.location = '/Home.html';
+            }
+            if (!isSales && $('.sales-restricted-page').length > 0) {
                 window.location = '/Home.html';
             }
             if (!isCardUser && $('.card-user-retricted-page').length > 0) {

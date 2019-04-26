@@ -43,6 +43,14 @@
             <li><a class="dropdown-item" href="/comparison.html">Card Comparison</a></li>
             {{/if}}
             <li><a class="dropdown-item" href="/communicator.html">Communicator</a></li>
+            {{#if IsSales}}
+            <li class="dropdown-submenu">
+                <a class="dropdown-item dropdown-toggle" href="#">Sales<em class="fa fa-caret-right"></em></a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/sales-tool.html">Sales Tool</a></li>
+                </ul>
+            </li>
+            {{/if}}
             {{#if IsAdmin}}
             <li class="dropdown-submenu">
                 <a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
@@ -73,8 +81,8 @@
                 </ul>
             </li>
             {{/if}}
-        </ul>
-    </li>
+            </ul>
+        </li>
     </ul>
 </div>
 </div>

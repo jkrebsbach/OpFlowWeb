@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+<!--  START                                                                                                          -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Bootstrap Admin App + jQuery">
+    <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
+    <title>Operative Flow Technologies</title>
+
+    <!-- =============== VENDOR STYLES ===============-->
+    <!-- FONT AWESOME-->
+    <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
+    <!-- SIMPLE LINE ICONS-->
+    <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
+    <!-- WHIRL (spinners)-->
+    <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
+    <!-- =============== PAGE VENDOR STYLES ===============-->
+    <!-- WEATHER ICONS-->
+    <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- SELECT2-->
+    <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
+    <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
+    <!-- =============== BOOTSTRAP STYLES ===============-->
+    <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
+    <!-- =============== APP STYLES ===============-->
+    <link rel="stylesheet" href="css/app.css" id="maincss">
+
+    <!-- =============== OPFLOW STYLES ===============-->
+    <link rel="stylesheet" href="css/opflow.css">
+
+    <!-- =============== VENDOR SCRIPTS ===============-->
+    <!-- JQUERY-->
+    <script src="../vendor/jquery/dist/jquery.js"></script>
+    <!-- MODERNIZR-->
+    <script src="../vendor/modernizr/modernizr.custom.js"></script>
+    <!-- STORAGE API-->
+    <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
+    <!-- SLIMSCROLL-->
+    <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+
+    <!-- Require.js -->
+    <script src="/js/require.js"></script>
+    <script>
+        var OpFlow = OpFlow || {};
+        // Load global modules -- do not edit this line
+        // Functionality that is common to all pages in the app is managed from the global.js module.
+        require(['/js/global.js'], function() {
+
+            require(['opflow/controller/sales-tool']);
+        });
+    </script>
+
+</head>
+
+<body class="sales-restricted-page">
+    <div class="wrapper">
+        <!-- top navbar-->
+        <header id="page-topnav" class="topnavbar-wrapper" data-page="Sales Tool"></header>
+
+
+        <!-- Main section-->
+        <section>
+            <!-- Page content-->
+            <div class="content-wrapper">
+                <div class="content-app-heading" id="content-app-heading">
+                </div>
+
+
+
+                <div class="row main-content-row">
+                    <div class="col col-12 col-lg-12">
+                        <div class="panel panel-default">
+                            <div class="panel-body">
+
+                                <h3>Key Hospital Metric</h3>
+                                <table class="table">
+                                    <tr>
+                                        <td># of Cases</td>
+                                        <td><input type="number" id="case-count" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Contract Duration</td>
+                                        <td><input type="number" id="duration" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Annual Instrument Re-Purchase/Maintenance</td>
+                                        <td>$<input type="number" id="maintenance" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tray Coverage</td>
+                                        <td>%<input type="number" id="coverage" /></td>
+                                    </tr>
+                                </table>
+
+                                <h3>Labor Rates</h3>
+                                <table class="table">
+                                    <tr>
+                                        <td>Resource Allocation Schedule</td>
+                                        <td>Internal Rate</td>
+                                        <td>$<input type="number" id="internal-rate" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>External Rate</td>
+                                        <td>$<input type="number" id="external-rate" /></td>
+                                    </tr>
+                                </table>
+                                <div class="container">
+                                    <div class="row">
+                                        <button class="btn btn-info" id="generate-value-btn">Generate Value Model</button>
+                                    </div>
+                                </div>
+
+                                <ul class="nav nav-tabs">
+                                    <li class="active"><a data-toggle="tab" href="#calculation">Calculations</a></li>
+                                    <li><a data-toggle="tab" href="#data">Source Data</a></li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div id="calculation" class="tab-pane active">
+                                        Calculations
+                                    </div>
+                                    <div id="data" class="tab-pane">
+                                        <h3>Value</h3>
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Savings</th>
+                                                    <th>Conservative</th>
+                                                    <th>Moderate</th>
+                                                    <th>Aggressive</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>SPD personnel cost</td>
+                                                    <td>$100,000</td>
+                                                    <td>$140,000</td>
+                                                    <td>$180,000</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Instrument Reduction</td>
+                                                    <td>20</td>
+                                                    <td>25</td>
+                                                    <td>30</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Disposables / Card Rationalization</td>
+                                                    <td>$10</td>
+                                                    <td>$25</td>
+                                                    <td>$35</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+                                        <h3>Cost Benefits</h3>
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Savings</th>
+                                                    <th>Conservative</th>
+                                                    <th>Moderate</th>
+                                                    <th>Aggressive</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>SPD personnel cost</td>
+                                                    <td>$100,000</td>
+                                                    <td>$140,000</td>
+                                                    <td>$180,000</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Instrument Reduction</td>
+                                                    <td>20</td>
+                                                    <td>25</td>
+                                                    <td>30</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Disposables / Card Rationalization</td>
+                                                    <td>$10</td>
+                                                    <td>$25</td>
+                                                    <td>$35</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                               
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="content-app-heading content-app-footer">
+                    <div class="row">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- Page footer-->
+        <footer>
+
+
+            <span>&copy; 2018 Operative Flow Technologies</span>
+        </footer>
+    </div>
+
+    <div class="modal" id="add-bundle-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Bundle</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="new-bundle-properties" class="form-horizontal">
+                        <div class="form-group">
+                            <div class="col col-3 col-lg-3">
+                                Bundle Description
+                            </div>
+                            <div class="col col-9 col-lg-9">
+                                <input class="form-control" id="new-bundle-description" type="text" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col col-3 col-lg-3">
+                                Specialty
+                            </div>
+                            <div class="col col-9 col-lg-9">
+                                <select class="form-control item-edit-specialty specialty-select"></select>
+                            </div>
+                        </div>
+                        <div class="form-group bundle-procedures.container">
+                            <label class="col col-3 col-lg-3">
+                                Bundle Procedures
+                            </label>
+                            <div class="col col-9 col-lg-9">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Procedure</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bundle-procedure-list">
+                                        <tr>
+                                            <td>
+                                                <select class="procedure-id select2"></select>
+                                            </td>
+                                            <td>
+                                                REMOVE
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="2">
+                                                <button class="btn btn-default" id="add-procedure-btn">Add Procedure</button>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" id="save-bundle-button" class="btn btn-success">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============== APP SCRIPTS ===============-->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
