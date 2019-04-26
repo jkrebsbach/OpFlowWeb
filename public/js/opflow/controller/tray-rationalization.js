@@ -789,9 +789,11 @@ define(['jquery',
                     var $row = $(row);
                     audits.push({
                         SurgeryID: $row.data('surgery-id'),
-                        CptCode1: $row.find('.cpt-code-1').val(),
-                        CptCode2: $row.find('.cpt-code-2').val(),
-                        CptCode3: $row.find('.cpt-code-3').val(),
+                        SurgeryCpts: [
+                            $row.find('.cpt-code-1').val(),
+                            $row.find('.cpt-code-2').val(),
+                            $row.find('.cpt-code-3').val()
+                        ],
                         Comments: $row.find('.audit-comments').val()
                 });
             });
