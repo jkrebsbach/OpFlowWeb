@@ -365,11 +365,13 @@ define(['jquery',
                 var instrumentId = $row.data('instrument-id');
                 var quantity = $row.find('.config-quantity').val();
                 var reason = $row.find('.config-reason').val();
+                var comments = $row.find('.config-comments').val();
                 
                 instruments.push({
                     InstrumentID: instrumentId,
                     Quantity: quantity,
-                    Reason: reason
+                    Reason: reason,
+                    Comments: comments
                 });
             });
 
