@@ -131,7 +131,7 @@ define(['jquery',
             loadEditBundle(bundle);
         };
 
-        var deleteBundle = function (e) {
+        var deleteBundle = function(e) {
             e.preventDefault();
             var deleteButton = $(this);
             var confirmDelete = confirm('Delete this bundle?');
@@ -141,11 +141,12 @@ define(['jquery',
 
             var bundleId = deleteButton.data('bundle-id');
 
-            bundle.delete(bundleId, function () {
-                searchBundles();
-            });
+            bundle.delete(bundleId,
+                function() {
+                    searchBundles();
+                });
 
-        }
+        };
 
         var searchBundles = function () { // List all defined bundles
             var specialtyId = $('#specialty').val();
