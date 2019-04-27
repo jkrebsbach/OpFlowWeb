@@ -21,18 +21,14 @@ define(['jquery',
             $('.main-content-row').on("click", '#generate-value-btn', function(e) {
                 generateValue();
             });
+            $('.main-content-row').on("change", '#subscription-scale', function(e) {
+                generateValue();
+            });
 
             refreshPage();
         };
 
-        var refreshPage = function() {
-            generateValue();
-        };
-
-        // Initialize the page.
-        init();
-
-        var generateValue = function(e) {
+        var generateValue = function() {
             var numCases = $('#case-count').val();
             var duration = $('#duration').val();
             var maintenance = $('#maintenance').val();
@@ -45,6 +41,13 @@ define(['jquery',
             $('#savings-2').text('$ABC');
             $('#savings-3').text('$ABC');
         };
+
+        var refreshPage = function() {
+            generateValue();
+        };
+
+        // Initialize the page.
+        init();
 
         // Public API
         return {};
