@@ -1,0 +1,36 @@
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Specialty
+    </div>
+    <div class="col col-2 col-lg-2">
+        <select class="rationalization-specialty select2">
+            <option value="">All</option>
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Surgeon
+    </div>
+    <div class="col col-2 col-lg-2">
+        <select class="rationalization-surgeon select2">
+            <option value="">All</option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Tray
+    </div>
+    <div class="col col-2 col-lg-2">
+        <select class="rationalization-tray select2">
+            <option value="">All</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<canvas></canvas>

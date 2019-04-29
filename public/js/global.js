@@ -24,6 +24,7 @@ requirejs.config({
         handlebars: '../vendor/handlebars/handlebars',
         lodash: '../vendor/lodash/lodash.min',
         select2: '../vendor/select2/dist/js/select2',
+        chartjs: '../vendor/chart.js/dist/chart.min',
         d3: '../vendor/d3/d3.min',
         venn: '../vendor/venn/venn.min',
         lightbox: '../vendor/lightbox/js/lightbox.min',

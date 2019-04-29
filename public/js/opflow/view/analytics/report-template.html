@@ -1,5 +1,5 @@
 <div class="panel-group" id="accordion">
-    {{#each this}}
+    {{#each this.Reports}}
     <div class="panel panel-default b0">
         <div class="panel-heading">
             <h4 class="panel-title">
@@ -13,8 +13,12 @@
         </div>
         <div class="panel-collapse collapse" id="{{TableID}}">
             <div class="panel-body">
+                {{#if PowerBILink}}
                 <iframe src="{{PowerBILink}}"
                         width="1520" height="600" frameborder="0" allowFullScreen="true"></iframe>
+                {{else}}
+                <div class="embedded-report" data-report="{{TableName}}"></div>
+                {{/if}}
             </div>
         </div>
     </div>
