@@ -360,18 +360,29 @@ define(['jquery',
             var trayProposalId = $('.configure-tray-select').val();
             var instruments = new Array();
             var proceed = true;
+
+            var sequences = new Array();
+
             $.each($('.tray-configuration-instruments tr'), function(idx, row) {
                 var $row = $(row);
                 var instrumentId = $row.data('instrument-id');
                 var quantity = $row.find('.config-quantity').val();
                 var reason = $row.find('.config-reason').val();
                 var comments = $row.find('.config-comments').val();
+                var sequence = $row.find('.config-sequence').val();
                 
+                if (sequences.include(sequence)) {
+                    alert('Error - Sequence: ' + sequence + ' found multiple times.');
+                    proceed = false;
+                    return false;
+                }
+
                 instruments.push({
                     InstrumentID: instrumentId,
                     Quantity: quantity,
                     Reason: reason,
-                    Comments: comments
+                    Comments: comments,
+                    Sequence: sequence
                 });
             });
 

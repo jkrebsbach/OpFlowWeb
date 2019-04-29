@@ -12,6 +12,7 @@
     <thead>
     <thead>
         <tr>
+            <th>Seq</th>
             <th>Instrument Name</th>
             <th>Source Tray</th>
             <th>Avg Qty Used</th>
@@ -30,6 +31,7 @@
             {{#if HistoryType}}
             class="history-row item-history-{{HistoryType}}"
             {{/if}}>
+            <td><input type="number" value="{{Sequence}}" class="form-control config-sequence" /></td>
             <td>{{InstrumentName}}</td>
             <td>{{TrayName}}</td>
             <td>{{formatNumber AvgUsed 2}}</td>
