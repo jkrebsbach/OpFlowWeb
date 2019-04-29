@@ -65,11 +65,6 @@ define(['jquery',
         var generateMetrics = function() {
             $('.sustain').text('$' + sustainmentBase.toLocaleString());
 
-            var numCases = $('#case-count').val();
-            var duration = $('#duration').val();
-            var maintenance = $('#maintenance').val();
-            var coverage = $('#coverage').val();
-
             var scale = $('#subscription-scale').val();
 
             var internalRate = $('#internal-rate').val();
@@ -109,14 +104,52 @@ define(['jquery',
             $('#tot-year-2').text('$' + yearTotal.toLocaleString());
         };
 
+        var projectSavings = function(index) {
+            var numCases = parseInt($('#case-count').val());
+            var duration = parseInt($('#duration').val());
+            var maintenance = parseInt($('#maintenance').val());
+            var coverage = parseFloat($('#coverage').val()) * 0.01;
+
+            var strPersonnelCost = $('#personnel-' + index).text();
+            var strInstrumentReduction = $('#instrument-' + index).text();
+            var strDisposables = $('#disposable-' + index).text();
+            
+            var personnelCost = parseFloat(strPersonnelCost.replace(/[^0-9 | ^.]/g, ''));
+            var instrumentReduction = parseFloat(strInstrumentReduction.replace(/[^0-9 | ^.]/g, ''));
+            var disposables = parseFloat(strDisposables.replace(/[^0-9 | ^.]/g, ''));
+
+            var savings = numCases * instrumentReduction * coverage +
+                numCases * disposables +
+                personnelCost +
+                maintenance * 0.2 * coverage;
+
+            return savings * duration;
+        };
+
         var generateValue = function() {
             generateLabor();
             generateMetrics();
-           
 
-            $('#savings-1').text('$ABC');
-            $('#savings-2').text('$ABC');
-            $('#savings-3').text('$ABC');
+            var savings1 = projectSavings('1');
+            var savings2 = projectSavings('2');
+            var savings3 = projectSavings('3');
+
+            $('#savings-1').text('$' + savings1.toLocaleString());
+            $('#savings-2').text('$' + savings2.toLocaleString());
+            $('#savings-3').text('$' + savings3.toLocaleString());
+
+            var totalCost = _.sumBy($('.tot-year'), function(o) {
+                return parseFloat($(o).text().replace(/[^0-9 | ^.]/g, ''));
+            });
+            $('.tot-cost').text('$' + totalCost.toLocaleString());
+
+            $('#roi-1').text((savings1 / totalCost * 100).toLocaleString() + '%');
+            $('#roi-2').text((savings2 / totalCost * 100).toLocaleString() + '%');
+            $('#roi-3').text((savings3 / totalCost * 100).toLocaleString() + '%');
+            
+            $('#net-1').text('$' + (savings1 - totalCost).toLocaleString());
+            $('#net-2').text('$' + (savings2 - totalCost).toLocaleString());
+            $('#net-3').text('$' + (savings3 - totalCost).toLocaleString());
         };
 
         var refreshPage = function() {
