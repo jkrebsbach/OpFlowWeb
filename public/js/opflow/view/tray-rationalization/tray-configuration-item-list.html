@@ -30,6 +30,8 @@
         <tr data-instrument-id="{{InstrumentID}}"
             {{#if HistoryType}}
             class="history-row item-history-{{HistoryType}}"
+            {{else}}
+            class="instrument-row"
             {{/if}}>
             <td><input type="number" value="{{Sequence}}" class="form-control config-sequence" /></td>
             <td>{{InstrumentName}}</td>
