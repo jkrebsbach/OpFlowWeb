@@ -215,7 +215,7 @@ requirejs(['jquery',
         var loadUser = function (currentUser) {
             var isInternal = currentUser.RoleType == 'Internal';
             var isAdmin = (currentUser.RoleType == 'Admin' || isInternal);
-            var isSales = (currentUser.RoleType == 'Sales' || isAdmin);
+            var isSales = (currentUser.RoleType == 'Sales');
             var isCardUser = // Surgeon, PA, or Admin
                 (currentUser.RoleID == 1 || currentUser.RoleID == 5 || isAdmin);
 
