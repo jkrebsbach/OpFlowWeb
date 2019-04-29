@@ -35,7 +35,9 @@ define([
 
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
-            
+
+    var trayRationalizationChart;
+
     var init = function() {
         var $contentAppHeading = $('#content-app-heading');
 
@@ -51,45 +53,29 @@ define([
             $trayRationalization.find('.select2').select2({ width: '400px' })
                 .on('change', renderTrayRationalization);
 
-            renderTrayRationalization();
-        });
-    };
-
-    var renderTrayRationalization = function() {
-        var specialtyId = $('.rationalization-specialty').val();
-        var surgeonId = $('.rationalization-surgeon').val();
-        var trayId = $('.rationalization-tray').val();
-
-        analytics.trayRationalization(specialtyId, surgeonId, trayId, function(data) {
-            var $trayRationalization = $('#report-content').find('.embedded-report[data-report="Tray Rationalization"]');
-            
             var ctx = $trayRationalization.find('canvas')[0].getContext('2d');
             var color = Chart.helpers.color;
             var barChartData = {
-                    labels: data.Trays,
                     datasets: [
                         {
                             label: 'Case Count',
                             backgroundColor: color(window.chartColors.red).alpha(0.5).rgbString(),
                             borderColor: window.chartColors.red,
-                            borderWidth: 1,
-                            data: data.CaseCount
+                            borderWidth: 1
                         },
                         {
                             label: 'Max of Instrument Count',
                             backgroundColor: color(window.chartColors.blue).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.blue,
-                            data: data.InstrumentCount
+                            borderColor: window.chartColors.blue
                         },
                         {
                             label: 'Avg of Usage Quantity',
                             backgroundColor: color(window.chartColors.green).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.green,
-                            data: data.UsageQuantity
+                            borderColor: window.chartColors.green
                         }]
                 };
 
-            var barChart = new Chart(ctx,
+            trayRationalizationChart = new Chart(ctx,
                 {
                     type: 'horizontalBar',
                     data: barChartData,
@@ -111,6 +97,24 @@ define([
                         }
                     }
                 });
+
+            renderTrayRationalization();
+        });
+    };
+
+    var renderTrayRationalization = function() {
+        var specialtyId = $('.rationalization-specialty').val();
+        var surgeonId = $('.rationalization-surgeon').val();
+        var trayId = $('.rationalization-tray').val();
+
+        analytics.trayRationalization(specialtyId, surgeonId, trayId, function(data) {
+            trayRationalizationChart.data.labels = data.Trays;
+
+            trayRationalizationChart.data.datasets[0].data = data.CaseCount;
+            trayRationalizationChart.data.datasets[1].data = data.InstrumentCount;
+            trayRationalizationChart.data.datasets[2].data = data.UsageQuantity;
+
+            trayRationalizationChart.update();
         });
     };
     
