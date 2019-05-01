@@ -19,7 +19,6 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-detail-list.html',    
         'text!opflow/view/tray-rationalization/tray-venn-header.html',    
         'text!opflow/view/tray-rationalization/tray-venn-list.html', 
-        'text!opflow/view/tray-rationalization/tray-audit-header.html',    
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
         'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
@@ -32,7 +31,7 @@ define(['jquery',
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
-        auditHeaderTemplate, auditListTemplate, auditSearchModal, auditCaseListTemplate,
+        auditListTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate,
         manageProposalTemplate, manageProposalItems) {
 
@@ -46,7 +45,6 @@ define(['jquery',
         var compiledDetailList = hbr.compile(detailListTemplate);
         var compiledVennHdr = hbr.compile(vennHeaderTemplate);
         var compiledVennList = hbr.compile(vennListTemplate);
-        var compiledAuditHdr = hbr.compile(auditHeaderTemplate);
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
@@ -93,7 +91,7 @@ define(['jquery',
         
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
 
-        $('#tray-audit-header').on('click', '.add-case-btn', showSearchAuditCase);
+        $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
         $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
         $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
         $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
@@ -125,7 +123,6 @@ define(['jquery',
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
             $('#tray-venn-header').html(compiledVennHdr(data));
-            $('#tray-audit-header').html(compiledAuditHdr(data));
             $('#tray-audit-modal').html(compiledAuditSearch(data));
             $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
             

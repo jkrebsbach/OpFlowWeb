@@ -9,6 +9,7 @@ define([
     'chartjs',
     'select2',
     'opflow/model/analytics',
+    'opflow/model/cards',
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
     'text!opflow/view/analytics/report-template.html'
@@ -20,6 +21,7 @@ define([
     chartjs,
     select2,
     analytics,
+    cards,
     countSummaryTemplate,
     trayRationalizationTemplate,
     reportTemplate
@@ -57,6 +59,27 @@ define([
             renderCountSummaryByCard(data);
             renderTrayRationalization(data);
         });
+    };
+
+    var refreshCard = function(surgeonId, $cardSelect) {
+        var surgeon = $cardSelect.data('surgeon-id');
+        if (surgeon == surgeonId)
+            return;
+
+        $cardSelect.data('surgeon-id', surgeonId).html('');
+
+        if (surgeonId == '') {
+            var data = [{ id: '', text: 'Select surgeon' }];
+            $cardSelect.select2({ 'data': data });
+        } else {
+            cards.search(surgeonId, null, function(data) {
+                var options = _.map(data, function(el) {
+                    return { id: el.CardID, text: el.CardDescription };
+                });
+                options.splice(0, 0, { id: '', text: 'All cards'});
+                $cardSelect.select2({ data: options });
+            });
+        }
     };
 
     var renderCountSummary = function(data) {
@@ -113,6 +136,8 @@ define([
         var surgeonId = $countSummary.find('.rationalization-surgeon').val();
         var roomGroupId = $countSummary.find('.rationalization-room-group').val();
         var cardId = $countSummary.find('.rationalization-card').val();
+
+        refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
 
         analytics.countSummary(specialtyId, surgeonId, roomGroupId, cardId, function(data) {
             countSummaryChart.data.labels = data.Specialties;
@@ -178,6 +203,8 @@ define([
         var surgeonId = $countSummary.find('.rationalization-surgeon').val();
         var roomGroupId = $countSummary.find('.rationalization-room-group').val();
         var cardId = $countSummary.find('.rationalization-card').val();
+        
+        refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
 
         analytics.countSummaryByCard(specialtyId, surgeonId, roomGroupId, cardId, function(data) {
             countSummaryByCardChart.data.labels = data.Cards;
