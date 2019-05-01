@@ -20,6 +20,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-venn-header.html',    
         'text!opflow/view/tray-rationalization/tray-venn-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
+        'text!opflow/view/tray-rationalization/tray-count-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
         'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
@@ -31,7 +32,7 @@ define(['jquery',
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
-        auditListTemplate, auditSearchModal, auditCaseListTemplate,
+        auditListTemplate, countListTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate,
         manageProposalTemplate, manageProposalItems) {
 
@@ -46,6 +47,7 @@ define(['jquery',
         var compiledVennHdr = hbr.compile(vennHeaderTemplate);
         var compiledVennList = hbr.compile(vennListTemplate);
         var compiledAuditList = hbr.compile(auditListTemplate);
+        var compiledCountList = hbr.compile(countListTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
@@ -92,6 +94,8 @@ define(['jquery',
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
 
         $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
+        $('#counts').on('click', '.add-case-btn', showSearchCountCase);
+
         $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
         $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
         $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
@@ -313,6 +317,7 @@ define(['jquery',
                 $('#tray-configuration-list #items').html(compiledConfigItemList(data));
                 $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data.Audits));
+                $('#tray-configuration-list #tray-count-list').html(compiledCountList(data.Counts));
 
                 if (overlapPcnt != null) {
                     $('.config-overlap-pcnt').val(overlapPcnt);
@@ -716,6 +721,14 @@ define(['jquery',
         };
 
         var showSearchAuditCase = function() {
+            $('#tray-audit-modal').find('.modal-title').text('Add Case for Audit');
+            $('.add-selected-cases-btn').data('target', 'A');
+            $('#tray-audit-modal').modal('show');
+        };
+
+        var showSearchCountCase = function() {
+            $('#tray-audit-modal').find('.modal-title').text('Add Case for Counting');
+            $('.add-selected-cases-btn').data('target', 'C');
             $('#tray-audit-modal').modal('show');
         };
 
@@ -742,6 +755,8 @@ define(['jquery',
 
         var addAuditCases = function() {
             var surgeries = new Array();
+            var target = $(this).data('target');
+
             $.each($('#tray-audit-search-pnl input'), function(idx, row) {
                 var checked = $(this).is(':checked');
                 if (checked) {
@@ -758,15 +773,17 @@ define(['jquery',
 
             var proposedTrayId = $('.configure-tray-select').val();
             
-            trayRationalization.addCaseAudit(proposedTrayId, surgeries, function(data) {
+            trayRationalization.addCaseAudit(proposedTrayId, surgeries, target, function(data) {
                 refreshPage(proposedTrayId);
             });
         };
 
         var markCaseAudited = function() {
+            var $button = $(this);
             var proposedTrayId = $('.configure-tray-select').val();
-            var $row = $(this).closest('tr');
-            var surgeryId = $(this).data('surgery-id');
+            var $row = $button.closest('tr');
+            var surgeryId = $button.data('surgery-id');
+            var target = $button.data('target');
             var scrubTechUserId = $row.find('.scrub-tech-user').val();
 
             if (scrubTechUserId == '') {
@@ -774,7 +791,7 @@ define(['jquery',
                 return;
             }
 
-            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, scrubTechUserId, function(data) {
+            trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, scrubTechUserId, target, function(data) {
                 refreshPage(proposedTrayId);
             });
         };

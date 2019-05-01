@@ -137,24 +137,26 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
-        addCaseAudit: function (trayProposalId, surgeries, successCallback) {
+        addCaseAudit: function (trayProposalId, surgeries, target, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/caseAudit?' + $.param({
                     trayProposalId: trayProposalId
                 }),
                 {
-                    Surgeries: surgeries
+                    Surgeries: surgeries,
+                    Target: target
                 },
                 successCallback
             );
         },
         
-        updateCaseAudit: function (trayProposalId, surgeryId, scrubTechUserId, successCallback) {
+        updateCaseAudit: function (trayProposalId, surgeryId, scrubTechUserId, target, successCallback) {
             opflowXhr.put(
                 '/api/trayproposal/caseAudit?' + $.param({
                     trayProposalId: trayProposalId,
                     surgeryId: surgeryId,
-                    scrubTechUserId: scrubTechUserId
+                    scrubTechUserId: scrubTechUserId,
+                    target: target
                 }),
                 {
                 },
