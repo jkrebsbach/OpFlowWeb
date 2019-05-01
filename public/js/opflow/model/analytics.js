@@ -23,6 +23,32 @@ define([
             );
         },
 
+        countSummary: function(specialtyId, surgeonId, roomGroupId, cardId, successCallback) {
+            opflowXhr.get(
+                '/api/analytics/countSummary',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    roomGroupId: roomGroupId,
+                    cardId: cardId
+                },
+                successCallback
+            );
+        },
+
+        countSummaryByCard: function(specialtyId, surgeonId, roomGroupId, cardId, successCallback) {
+            opflowXhr.get(
+                '/api/analytics/countSummaryByCard',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    roomGroupId: roomGroupId,
+                    cardId: cardId
+                },
+                successCallback
+            );
+        },
+
         trayRationalization: function(specialtyId, surgeonId, trayId, successCallback) {
             opflowXhr.get(
                 '/api/analytics/trayRationalization',

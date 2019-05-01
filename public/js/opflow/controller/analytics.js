@@ -9,6 +9,7 @@ define([
     'chartjs',
     'select2',
     'opflow/model/analytics',
+    'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
@@ -19,6 +20,7 @@ define([
     chartjs,
     select2,
     analytics,
+    countSummaryTemplate,
     trayRationalizationTemplate,
     reportTemplate
 ) {
@@ -32,10 +34,13 @@ define([
         purple: 'rgb(153, 102, 255)',
         grey: 'rgb(201, 203, 207)'
     };
-
+    
+    var compiledCountSummary = hbr.compile(countSummaryTemplate);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
 
+    var countSummaryChart;
+    var countSummaryByCardChart;
     var trayRationalizationChart;
 
     var init = function() {
@@ -47,11 +52,148 @@ define([
     var refreshPage = function() {
         analytics.getReports(function(data) {
             $('#report-content').html(compiledReportTemplate(data));
+            
+            renderCountSummary(data);
+            renderCountSummaryByCard(data);
+            renderTrayRationalization(data);
+        });
+    };
 
-            var $trayRationalization = $('#report-content').find('.embedded-report[data-report="Tray Rationalization"]');
+    var renderCountSummary = function(data) {
+         var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary"]');
+        $countSummary.html(compiledCountSummary(data.Parameters));
+        $countSummary.find('.select2').select2({ width: '400px' })
+                .on('change', renderCountSummaryData);
+
+            var ctx = $countSummary.find('canvas')[0].getContext('2d');
+            var color = Chart.helpers.color;
+            var barChartData = {
+                    datasets: [
+                        {
+                            label: 'Tray Count',
+                            backgroundColor: color(window.chartColors.red).alpha(0.5).rgbString(),
+                            borderColor: window.chartColors.red,
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Card Count',
+                            backgroundColor: color(window.chartColors.blue).alpha(0.5).rgbString(),
+                            borderColor: window.chartColors.blue
+                        }]
+                };
+
+            countSummaryChart = new Chart(ctx,
+                {
+                    type: 'horizontalBar',
+                    data: barChartData,
+                    options: {
+                        // Elements options apply to all of the options unless overridden in a dataset
+                        // In this case, we are setting the border of each horizontal bar to be 2px wide
+                        elements: {
+                            rectangle: {
+                                borderWidth: 2,
+                            }
+                        },
+                        responsive: true,
+                        legend: {
+                            position: 'right',
+                        },
+                        title: {
+                            display: false
+                        }
+                    }
+                });
+        
+        renderCountSummaryData();
+    };
+
+    var renderCountSummaryData = function() {
+        var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary"]');
+        var specialtyId = $countSummary.find('.rationalization-specialty').val();
+        var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+        var roomGroupId = $countSummary.find('.rationalization-room-group').val();
+        var cardId = $countSummary.find('.rationalization-card').val();
+
+        analytics.countSummary(specialtyId, surgeonId, roomGroupId, cardId, function(data) {
+            countSummaryChart.data.labels = data.Specialties;
+
+            countSummaryChart.data.datasets[0].data = data.TrayCount;
+            countSummaryChart.data.datasets[1].data = data.CardCount;
+
+            countSummaryChart.update();
+        });
+    };
+
+    var renderCountSummaryByCard = function(data) {
+         var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
+        $countSummary.html(compiledCountSummary(data.Parameters));
+        $countSummary.find('.select2').select2({ width: '400px' })
+                .on('change', renderCountSummaryByCardData);
+
+            var ctx = $countSummary.find('canvas')[0].getContext('2d');
+            var color = Chart.helpers.color;
+            var barChartData = {
+                    datasets: [
+                        {
+                            label: 'Tray Count',
+                            backgroundColor: color(window.chartColors.red).alpha(0.5).rgbString(),
+                            borderColor: window.chartColors.red,
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Card Count',
+                            backgroundColor: color(window.chartColors.blue).alpha(0.5).rgbString(),
+                            borderColor: window.chartColors.blue
+                        }]
+                };
+
+            countSummaryByCardChart = new Chart(ctx,
+                {
+                    type: 'horizontalBar',
+                    data: barChartData,
+                    options: {
+                        // Elements options apply to all of the options unless overridden in a dataset
+                        // In this case, we are setting the border of each horizontal bar to be 2px wide
+                        elements: {
+                            rectangle: {
+                                borderWidth: 2,
+                            }
+                        },
+                        responsive: true,
+                        legend: {
+                            position: 'right',
+                        },
+                        title: {
+                            display: false
+                        }
+                    }
+                });
+        
+        renderCountSummaryByCardData();
+    };
+
+    var renderCountSummaryByCardData = function() {
+        var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
+        var specialtyId = $countSummary.find('.rationalization-specialty').val();
+        var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+        var roomGroupId = $countSummary.find('.rationalization-room-group').val();
+        var cardId = $countSummary.find('.rationalization-card').val();
+
+        analytics.countSummaryByCard(specialtyId, surgeonId, roomGroupId, cardId, function(data) {
+            countSummaryByCardChart.data.labels = data.Cards;
+
+            countSummaryByCardChart.data.datasets[0].data = data.TrayCount;
+            countSummaryByCardChart.data.datasets[1].data = data.CardCount;
+
+            countSummaryByCardChart.update();
+        });
+    };
+
+    var renderTrayRationalization = function(data) {
+         var $trayRationalization = $('#report-content').find('.embedded-report[data-report="Tray Rationalization"]');
             $trayRationalization.html(compiledTrayRationalization(data.Parameters));
             $trayRationalization.find('.select2').select2({ width: '400px' })
-                .on('change', renderTrayRationalization);
+                .on('change', renderTrayRationalizationData);
 
             var ctx = $trayRationalization.find('canvas')[0].getContext('2d');
             var color = Chart.helpers.color;
@@ -101,15 +243,15 @@ define([
                         }
                     }
                 });
-
-            renderTrayRationalization();
-        });
+        
+        renderTrayRationalizationData();
     };
 
-    var renderTrayRationalization = function() {
-        var specialtyId = $('.rationalization-specialty').val();
-        var surgeonId = $('.rationalization-surgeon').val();
-        var trayId = $('.rationalization-tray').val();
+    var renderTrayRationalizationData = function() {
+        var $trayRationalization = $('#report-content').find('.embedded-report[data-report="Tray Rationalization"]');
+        var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
+        var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
+        var trayId = $trayRationalization.find('.rationalization-tray').val();
 
         analytics.trayRationalization(specialtyId, surgeonId, trayId, function(data) {
             trayRationalizationChart.data.labels = data.Trays;
