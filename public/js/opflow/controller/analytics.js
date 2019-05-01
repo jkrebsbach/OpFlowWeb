@@ -72,6 +72,11 @@ define([
                             label: 'Avg of Usage Quantity',
                             backgroundColor: color(window.chartColors.green).alpha(0.5).rgbString(),
                             borderColor: window.chartColors.green
+                        },
+                        {
+                            label: 'Tray Opened',
+                            backgroundColor: color(window.chartColors.purple).alpha(0.5).rgbString(),
+                            borderColor: window.chartColors.purple
                         }]
                 };
 
@@ -92,8 +97,7 @@ define([
                             position: 'right',
                         },
                         title: {
-                            display: true,
-                            text: 'Chart.js Horizontal Bar Chart'
+                            display: false
                         }
                     }
                 });
@@ -113,6 +117,7 @@ define([
             trayRationalizationChart.data.datasets[0].data = data.CaseCount;
             trayRationalizationChart.data.datasets[1].data = data.InstrumentCount;
             trayRationalizationChart.data.datasets[2].data = data.UsageQuantity;
+            trayRationalizationChart.data.datasets[3].data = data.TrayOpened;
 
             trayRationalizationChart.update();
         });
