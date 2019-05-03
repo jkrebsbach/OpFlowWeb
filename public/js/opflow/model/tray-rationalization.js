@@ -60,11 +60,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getTrayAuditExport: function(trayProposalId, target, successCallback) {
+        getTrayAuditExport: function(trayProposalId, filter, successCallback) {
             opflowXhr.getFile(
                 '/api/trayproposal/trayAudit/csv?' + $.param({
                     trayProposalId: trayProposalId,
-                    target: target
+                    filter: filter
                 }),
                 {
                 },

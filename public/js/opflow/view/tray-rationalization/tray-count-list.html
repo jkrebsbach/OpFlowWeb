@@ -50,11 +50,11 @@
                 {{/if}}
             </td>
             <td>
-                <textarea class="comments" type="text">{{CountComments}}</textarea>
+                <textarea class="comments" type="text">{{AuditComments}}</textarea>
             </td>
             <td>
-                {{#if CountUserID}}
-                {{CountUser}}
+                {{#if AuditUserID}}
+                {{AuditUser}}
                 {{else}}
                 <button type="button" class="btn btn-success col-sm-6 case-counted-btn" data-surgery-id="{{SurgeryID}}">Mark Counted</button>
                 <a class="nav-link delete-count-btn" href="#" data-surgery-id="{{SurgeryID}}" style="padding-left: 10px;">

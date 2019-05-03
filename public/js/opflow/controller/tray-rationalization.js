@@ -841,7 +841,7 @@ define(['jquery',
         };
 
         var summaryAuditExport = function() {
-            trayRationalization.getTrayAuditExport(null, 'A', function(data) {
+            trayRationalization.getTrayAuditExport(null, null, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
                 var filename = proposedName + ' Audit Summary.csv';
                 var contentType = 'data: application/csv';
