@@ -1,10 +1,13 @@
 {{#each this}}
-    <tr class="surgery-event" data-surgery-id="{{SurgeryID}}" style="{{showPatient}}">
+    <tr class="surgery-event" data-surgery-id="{{SurgeryID}}" style="{{showPatient}}{{showAudit}}">
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{Patient.LastName}}, {{Patient.FirstName}} {{Patient.MiddleInitial}}
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
+            {{#if AuditSurgery}}
+            <p><b>AUDIT</b></p>
+            {{/if}}
         </td>
         <td class="col-md-3 surgery-link" style="cursor: pointer">
             <div class="row">

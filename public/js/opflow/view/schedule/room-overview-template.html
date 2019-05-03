@@ -6,11 +6,18 @@
     {{#each RoomHours}}
     <td>
         {{#each RoomSummary}}
-        <div class="btn btn-default scrolling-data">
+        <div class="btn btn-default scrolling-data"
+             {{#if AuditSurgery}}
+             style="background: pink;"
+             {{/if}}
+             >
             <div style="display: inline-block;">
                 <a style="color: #333;" href="/dashboard.html?surgeryId={{SurgeryID}}">
-                    {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}<br/>
-                    Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: <span style="font-weight:bold">{{CurrentStep}}</span>
+                    {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}<br />
+                    {{#if AuditSurgery}}
+                    <b>AUDIT</b>
+                    {{/if}}
+                    Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: <span style="font-weight: bold">{{CurrentStep}}</span>
                 </a>
             </div>
             <span class="fa fa-comments surgery-chat-btn" style="font-size: x-large; padding-left: 5px;" data-surgery-id="{{SurgeryID}}" data-patient="{{Patient.LastName}}, {{Patient.FirstName}}"></span>

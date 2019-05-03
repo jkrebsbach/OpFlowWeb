@@ -203,7 +203,7 @@ body { padding-top: 50px; }
     font-size: 14pt;
 }
 
-.app-data-table tbody tr:hover, {
+.app-data-table tbody tr:hover {
     background-color: #eeeeee;
 }
 
@@ -655,4 +655,8 @@ thead.fixedHeader th {
 
 .item-history-D td {
     background: pink;
+}
+
+.cpt-input {
+    width: 75px;
 }

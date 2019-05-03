@@ -460,7 +460,8 @@ define(['jquery',
                         firstName = schedule.Patient.FirstName.toLowerCase();
 
                     schedule.showPatient = (patientFilter === '' || lastName.indexOf(patientFilter) !== -1
-                        || firstName.indexOf(patientFilter) !== -1) ? '' : 'display:none';
+                        || firstName.indexOf(patientFilter) !== -1) ? '' : 'display:none;';
+                    schedule.showAudit = schedule.AuditSurgery ? 'background-color:pink;' : '';
                 });
 
                 var compiledHeader = hbr.compile(surgeryTemplate);
