@@ -102,8 +102,10 @@ define(['jquery',
         $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
         $('#tray-audit-list').on('click', '.delete-audit-btn', deleteCaseAudit);
         $('#tray-audit-list').on('click', '#tray-audit-update-btn', updateAuditDetails);
+        $('#tray-audit-list').on('click', '#tray-audit-export-btn', trayAuditExport);
         
         $('#tray-count-list').on('click', '#tray-count-update-btn', updateCountDetails);
+        $('#tray-count-list').on('click', '#tray-count-export-btn', trayCountExport);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
@@ -815,6 +817,27 @@ define(['jquery',
                 });
         };
 
+        var trayAuditExport = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+
+            trayRationalization.getTrayAuditExport(proposedTrayId, 'A', function(data) {
+                var proposedName = $('.configure-tray-select option:selected').text();
+                var filename = proposedName + ' Audit Assignment.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
+            });
+        };
+
+        var trayCountExport = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+
+            trayRationalization.getTrayAuditExport(proposedTrayId, 'C', function(data) {
+                var proposedName = $('.configure-tray-select option:selected').text();
+                var filename = proposedName + ' Count Assignment.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
+            });
+        };
         var updateCountDetails = function() {
             var $container = $(this).closest('.tab-content');
             updateTrayAuditDetails($container, 'C');
