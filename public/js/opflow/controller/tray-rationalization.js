@@ -112,6 +112,7 @@ define(['jquery',
         $('#edit-tray-proposal-modal').on('click', '.edit-proposed-tray-btn', saveEditTrayProposal);
         
         $('#audit-summary').on('click', '.audit-summary-row', loadAuditSurgery);
+        $('#audit-summary').on('click', '#summary-audit-export-btn', summaryAuditExport);
         $('#tray-audit-summary-header').on('change', '.audit-summary-filter', filterAuditSummary);
 
         refreshPage();
@@ -838,6 +839,16 @@ define(['jquery',
                 download(data, filename, contentType);
             });
         };
+
+        var summaryAuditExport = function() {
+            trayRationalization.getTrayAuditExport(null, 'A', function(data) {
+                var proposedName = $('.configure-tray-select option:selected').text();
+                var filename = proposedName + ' Audit Summary.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
+            });
+        };
+
         var updateCountDetails = function() {
             var $container = $(this).closest('.tab-content');
             updateTrayAuditDetails($container, 'C');

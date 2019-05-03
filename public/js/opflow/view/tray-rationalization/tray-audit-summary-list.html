@@ -1,44 +1,47 @@
+
+<button id="tray-count-export-btn" class="btn btn-info">Export CSV</button>
 <table class="table">
     <thead>
-    <tr>
-        <th>
-            Surgery Date
-        </th>
-        <th>
-            Proposed Tray Name
-        </th>
-        <th>
-            Source Trays
-        </th>
-        <th>
-            Surgeon
-        </th>
-        <th>
-            OR
-        </th>
-        <th>
-            Scrub Tech
-        </th>
-        <th>
-            Auditor
-        </th>
-    </tr>
+        <tr>
+            <th>
+                Surgery Date
+            </th>
+            <th>
+                Proposed Tray Name
+            </th>
+            <th>
+                Source Trays
+            </th>
+            <th>
+                Surgeon
+            </th>
+            <th>
+                OR
+            </th>
+            <th>
+                Scrub Tech
+            </th>
+            <th>
+                Auditor
+            </th>
+        </tr>
     </thead>
     <tbody>
-    {{#each this}}
-    <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}" data-specialty-id="{{SpecialtyID}}">
-        <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
-        <td>{{ProposedTrayName}}</td>
-        <td>
-            {{#each SourceTrays}}
-            <p class="source-tray" data-tray-id="{{TrayID}}">{{TrayName}}</p>
-            {{/each}}
-        </td>
-        <td>{{SurgeonName}}</td>
-        <td>{{RoomDescription}}</td>
-        <td>{{ScrubTechUser}}</td>
-        <td>{{AuditUser}}</td>
-    </tr>
-    {{/each}}
+        {{#each this}}
+        <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}" data-specialty-id="{{SpecialtyID}}">
+            <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
+            <td>{{ProposedTrayName}}</td>
+            <td>
+                {{#each SourceTrays}}
+                <p class="source-tray" data-tray-id="{{TrayID}}">{{TrayName}}</p>
+                {{/each}}
+            </td>
+            <td>{{SurgeonName}}</td>
+            <td>{{RoomDescription}}</td>
+            <td>{{ScrubTechUser}}</td>
+            <td>{{AuditUser}}</td>
+        </tr>
+        {{/each}}
     </tbody>
 </table>
+<button id="summary-audit-export-btn" class="btn btn-info">Export CSV</button>
