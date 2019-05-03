@@ -102,6 +102,8 @@ define(['jquery',
         $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
         $('#tray-audit-list').on('click', '.delete-audit-btn', deleteCaseAudit);
         $('#tray-audit-list').on('click', '#tray-audit-update-btn', updateAuditDetails);
+        
+        $('#tray-count-list').on('click', '#tray-count-update-btn', updateCountDetails);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
@@ -813,11 +815,21 @@ define(['jquery',
                 });
         };
 
+        var updateCountDetails = function() {
+            var $container = $(this).closest('.tab-content');
+            updateTrayAuditDetails($container, 'C');
+        };
+
         var updateAuditDetails = function() {
+            var $container = $(this).closest('.tab-content');
+            updateTrayAuditDetails($container, 'A');
+        };
+
+        var updateTrayAuditDetails = function ($container, target) {
             var proposedTrayId = $('.configure-tray-select').val();
 
             var audits = new Array();
-            $.each($('#tray-audit-list .audit-summary-row'),
+            $.each($container.find('.audit-summary-row'),
                 function(idx, row) {
                     var $row = $(row);
                     audits.push({
@@ -827,11 +839,11 @@ define(['jquery',
                             $row.find('.cpt-code-2').val(),
                             $row.find('.cpt-code-3').val()
                         ],
-                        Comments: $row.find('.audit-comments').val()
+                        Comments: $row.find('.comments').val()
                 });
             });
 
-            trayRationalization.updateTrayAuditDetails(proposedTrayId, audits, function(data) {
+            trayRationalization.updateTrayAuditDetails(proposedTrayId, audits, target, function(data) {
                 refreshPage(proposedTrayId);
             });
         };
