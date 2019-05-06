@@ -57,6 +57,7 @@ define(['jquery',
         var compiledManageProposalItems = hbr.compile(manageProposalItems);
 
         var specialties = null;
+        var categories = null;
         var trays = null;
         var surgeons = null;
         var cards = null;
@@ -124,6 +125,7 @@ define(['jquery',
 
         trayRationalization.getTrayRationalization(function(data) {
             specialties = data.Specialties;
+            categories = data.Categories;
             surgeons = data.Surgeons;
             trays = data.Trays;
             cards = data.Cards;
@@ -318,6 +320,7 @@ define(['jquery',
                 var activeInstruments = _.filter(data.Instruments, instrument => instrument.HistoryType == null);
                 data.Quantity = _.sumBy(activeInstruments, 'Quantity');
 
+                data.Categories = categories;
                 $('#proposed-tray-status').html(compiledStatusLogTemplate(data));
                 
                 $('.edit-tray-status').val(data.ProposedTray.Status);
@@ -379,6 +382,10 @@ define(['jquery',
                 var quantity = $row.find('.config-quantity').val();
                 var reason = $row.find('.config-reason').val();
                 var comments = $row.find('.config-comments').val();
+                var categoryId = $row.find('.config-category').val();
+                var subCategory = $row.find('.config-subcategory').val();
+                var description = $row.find('.config-description').val();
+                var range = $row.find('.config-range').val();
                 var sequence = $row.find('.config-sequence').val();
                 
                 if (_.find(instruments, {'Sequence' : sequence}) != null) {
@@ -392,6 +399,10 @@ define(['jquery',
                     Quantity: quantity,
                     Reason: reason,
                     Comments: comments,
+                    CategoryID: categoryId,
+                    SubCategory: subCategory,
+                    Description: description,
+                    Range: range,
                     Sequence: sequence
                 });
             });
@@ -427,25 +438,25 @@ define(['jquery',
             if (proposedTrayId == null || proposedTrayId == '')
                 return;
 
-            var trays = new Array();
+            var selectedTrays = new Array();
             $.each($('.configuration-card-row'), function() {
                 var $cardRow = $(this);
 
                 var exportItem = $cardRow.find('.configuration-card-chk').is(':checked');
                 if (exportItem) {
-                    trays.push({
+                    selectedTrays.push({
                         CardID: $cardRow.data('card-id'),
                         TrayID: $cardRow.data('tray-id')
                     });
                 }
             });
 
-            if (trays.length == 0) {
+            if (selectedTrays.length == 0) {
                 alert('No trays selected');
                 return;
             }
 
-            trayRationalization.getCardListExport(proposedTrayId, trays, function(data) {
+            trayRationalization.getCardListExport(proposedTrayId, selectedTrays, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
                 var filename = proposedName + ' Proposed Card Assignments.csv';
                 var contentType = 'data: application/csv';
@@ -454,7 +465,7 @@ define(['jquery',
         };
 
     var specialtyChanged = function(e) {
-        var specialties = $(e.target).val();
+        var selectedSpecialties = $(e.target).val();
 
         var $surgeonSelect = $('#tray-configuration-header .config-surgeon');
         $surgeonSelect.empty();
@@ -462,8 +473,8 @@ define(['jquery',
         $.each(surgeons, function() {
             var specialtyId = (this.SpecialtyID == null ? null : this.SpecialtyID.toString());
 
-            if (specialties == null ||
-                _.indexOf(specialties, specialtyId) > -1) {
+            if (selectedSpecialties == null ||
+                _.indexOf(selectedSpecialties, specialtyId) > -1) {
 
                 $surgeonSelect.append($('<option></option')
                     .attr('value', this.UserID)
@@ -498,20 +509,20 @@ define(['jquery',
         var loadConfigurationItems = function() {
             var $header = $('#configure-tray-modal');
             
-            var specialties = $header.find('.config-specialty').val();
-            var trays = $header.find('.config-tray').val();
+            var selectedSpecialties = $header.find('.config-specialty').val();
+            var selectedTrays = $header.find('.config-tray').val();
             var surgeons = $header.find('.config-surgeon').val();
-            var cards = $header.find('.config-card').val();
+            var selectedCards = $header.find('.config-card').val();
             var cptCode = $header.find('.config-cpt').val();
 
-            if (specialties == null && trays == null && surgeons == null && cards == null && cptCode == '') {
+            if (selectedSpecialties == null && selectedTrays == null && surgeons == null && selectedCards == null && cptCode == '') {
                 $('#configure-tray-modal .proposal-detail').html('No filter provided');
                 return;
             }
 
             $('#configure-tray-modal .proposal-detail').html('Loading...');
 
-            trayRationalization.trayRationalizationConfig(specialties, trays, surgeons, cards, cptCode, function(data) {
+            trayRationalization.trayRationalizationConfig(selectedSpecialties, selectedTrays, surgeons, selectedCards, cptCode, function(data) {
                 $('#configure-tray-modal .proposal-detail').html(compiledManageProposalItems(data));
             });
         };
