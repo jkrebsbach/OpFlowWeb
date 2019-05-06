@@ -34,7 +34,11 @@
                 {{/each}}
             </td>
             <td>
-                <input type="checkbox" class="select-case-chk" data-surgery-id="{{SurgeryID}}" />
+                {{#if AuditID}}
+                AUDITING
+                {{else}}
+                <input type="checkbox" class="select-case-chk" data-surgery-id="{{SurgeryID}}"/>
+                {{/if}}
             </td>
         </tr>
     {{/each}}

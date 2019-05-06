@@ -21,6 +21,10 @@
             <th>Edited</th>
             <th>Quantity</th>
             <th>Reason Code</th>
+            <th>Category</th>
+            <th>Sub Category</th>
+            <th>Description</th>
+            <th>Range</th>
             <th>Comments</th>
             <th></th>
         </tr>
@@ -33,7 +37,12 @@
             {{else}}
             class="instrument-row"
             {{/if}}>
-            <td><input type="number" value="{{Sequence}}" class="form-control config-sequence" /></td>
+            <td>
+                {{#if HistoryType}}
+                {{else}}
+                <input type="number" value="{{Sequence}}" class="form-control config-sequence" />
+                {{/if}}
+            </td>
             <td>{{InstrumentName}}</td>
             <td>{{TrayName}}</td>
             <td>{{formatNumber AvgUsed 2}}</td>
@@ -62,6 +71,39 @@
                     <option value="B" {{#ifvalue Reason value='B'}} selected="selected" {{/ifvalue}}>Buffer</option>
                 </select>
                 {{/if}}
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{CategoryID}}
+                {{else}}
+                <select class="form-control config-category">
+                    <option value=""></option>
+                    {{#each ../Categories}}
+                        <option value="{{CategoryID}}">{{CategoryDescription}}</option>
+                    {{/each}}
+                </select>
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{SubCategory}}
+                {{else}}
+                <input type="text" class="form-control config-subcategory" value="{{SubCategory}}" />
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{Description}}
+                {{else}}
+                <input type="text" class="form-control config-description" value="{{Description}}" />
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{Range}}
+                {{else}}
+                <input type="text" class="form-control config-range" value="{{Range}}" />
                 {{/if}}
             </td>
             <td>
