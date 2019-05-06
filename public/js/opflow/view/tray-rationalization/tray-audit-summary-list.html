@@ -29,7 +29,7 @@
     </thead>
     <tbody>
         {{#each this}}
-    <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}" data-specialty-id="{{SpecialtyID}}">
+    <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}" data-specialty-id="{{SpecialtyID}}" data-type="{{AuditType}}">
         <td>{{AuditType}}</td>
         <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
         <td>{{ProposedTrayName}}</td>

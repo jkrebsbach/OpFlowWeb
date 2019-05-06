@@ -236,12 +236,16 @@ define(['jquery',
 
         var filterAuditSummary = function(e) {
             var trayId = $('#audit-summary-filter-tray').val();
+            var auditType = $('#audit-summary-filter-type').val();
             var specialtyId = $('#audit-summary-filter-specialty').val();
 
             $.each($('.audit-summary-row'), function(idx, row) {
                 var showRow = true;
                 var $row = $(row);
                 if (specialtyId != '' && $row.data('specialty-id') != specialtyId) {
+                    showRow = false;
+                }
+                if (auditType != '' && $row.data('type') != auditType) {
                     showRow = false;
                 }
                 if (trayId != '') {
