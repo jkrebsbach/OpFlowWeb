@@ -742,32 +742,39 @@ define(['jquery',
 
         var showSearchAuditCase = function() {
             $('#tray-audit-modal').find('.modal-title').text('Add Case for Audit');
+            $('.audit-case-search-btn').data('target', 'A');
             $('.add-selected-cases-btn').data('target', 'A');
             $('#tray-audit-modal').modal('show');
         };
 
         var showSearchCountCase = function() {
             $('#tray-audit-modal').find('.modal-title').text('Add Case for Counting');
+            $('.audit-case-search-btn').data('target', 'A');
             $('.add-selected-cases-btn').data('target', 'C');
             $('#tray-audit-modal').modal('show');
         };
 
         var searchAuditCase = function() {
+            var trayProposalId = $('.configure-tray-select').val();
+
             var surgeonUserId = $('.audit-case-surgeon').val();
             var specialtyId = $('.audit-case-specialty').val();
             var trayId = $('.audit-case-tray').val();
             var cardId = $('.audit-case-card').val();
             var beginDate = $('.audit-case-begin-date').val();
             var endDate = $('.audit-case-end-date').val();
+            var target = $(this).data('target');
             
             $('#tray-audit-search-pnl').html('Searching...');
 
-            trayRationalization.searchCases(surgeonUserId,
+            trayRationalization.searchCases(trayProposalId,
+                surgeonUserId,
                 specialtyId,
                 trayId,
                 cardId,
                 beginDate,
                 endDate,
+                target,
                 function(data) {
                     $('#tray-audit-search-pnl').html(compiledAuditCaseList(data));
                 });
