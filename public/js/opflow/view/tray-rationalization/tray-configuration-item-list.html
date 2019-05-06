@@ -77,7 +77,7 @@
                 {{#if HistoryType}}
                 {{CategoryID}}
                 {{else}}
-                <select class="form-control config-category">
+                <select class="form-control config-category initializable" data-original-value="{{TrayProposalCategoryID}}">
                     <option value=""></option>
                     {{#each ../Categories}}
                         <option value="{{CategoryID}}">{{CategoryDescription}}</option>

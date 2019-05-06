@@ -330,6 +330,11 @@ define(['jquery',
                 $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data.Audits));
                 $('#tray-configuration-list #tray-count-list').html(compiledCountList(data.Counts));
+                
+                $.each($('select.initializable'), function (index, select) {
+                    var $select = $(select);
+                    $select.val($select.data('original-value'));
+                });
 
                 if (overlapPcnt != null) {
                     $('.config-overlap-pcnt').val(overlapPcnt);
