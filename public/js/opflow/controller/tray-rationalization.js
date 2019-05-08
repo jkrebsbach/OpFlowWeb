@@ -107,6 +107,7 @@ define(['jquery',
         
         $('#tray-count-list').on('click', '#tray-count-update-btn', updateCountDetails);
         $('#tray-count-list').on('click', '#tray-count-export-btn', trayCountExport);
+        $('#tray-count-list').on('click', '.delete-audit-btn', deleteCaseAudit);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
@@ -837,9 +838,11 @@ define(['jquery',
             
             var proposedTrayId = $('.configure-tray-select').val();
             var surgeryId = $(this).data('surgery-id');
+            var target = $(this).data('target');
             
             trayRationalization.deleteCaseAudit(proposedTrayId,
                 surgeryId,
+                target,
                 function(data) {
                     refreshPage(proposedTrayId);
                 });
