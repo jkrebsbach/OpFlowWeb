@@ -12,6 +12,7 @@ define([
     'opflow/model/cards',
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
+    'text!opflow/view/analytics/instrument-usage-template.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
     $,
@@ -24,6 +25,7 @@ define([
     cards,
     countSummaryTemplate,
     trayRationalizationTemplate,
+    instrumentUsageTemplate,
     reportTemplate
 ) {
     
@@ -39,11 +41,13 @@ define([
     
     var compiledCountSummary = hbr.compile(countSummaryTemplate);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
+    var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
 
     var countSummaryChart;
     var countSummaryByCardChart;
     var trayRationalizationChart;
+    var instrumentUsageChart;
 
     var init = function() {
         var $contentAppHeading = $('#content-app-heading');
@@ -58,6 +62,7 @@ define([
             renderCountSummary(data);
             renderCountSummaryByCard(data);
             renderTrayRationalization(data);
+            renderInstrumentUsage(data);
         });
     };
 
@@ -289,6 +294,67 @@ define([
             trayRationalizationChart.data.datasets[3].data = data.TrayOpened;
 
             trayRationalizationChart.update();
+        });
+    };
+
+    var renderInstrumentUsage = function(data) {
+         var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
+        $instrumentUsage.html(compiledInstrumentUsage(data.Parameters));
+        $instrumentUsage.find('.select2').select2({ width: '400px' })
+                .on('change', renderInstrumentUsageData);
+
+            var ctx = $instrumentUsage.find('canvas')[0].getContext('2d');
+            var color = Chart.helpers.color;
+            var barChartData = {
+                    datasets: [
+                        {
+                            label: 'Avg of QtyOpen by Instrument',
+                            backgroundColor: color(window.chartColors.red).alpha(0.5).rgbString(),
+                            borderColor: window.chartColors.red,
+                            borderWidth: 1
+                        }]
+                };
+
+            instrumentUsageChart = new Chart(ctx,
+                {
+                    type: 'horizontalBar',
+                    data: barChartData,
+                    options: {
+                        // Elements options apply to all of the options unless overridden in a dataset
+                        // In this case, we are setting the border of each horizontal bar to be 2px wide
+                        elements: {
+                            rectangle: {
+                                borderWidth: 2,
+                            }
+                        },
+                        responsive: true,
+                        legend: {
+                            position: 'right',
+                        },
+                        title: {
+                            display: false
+                        }
+                    }
+                });
+        
+        renderInstrumentUsageData();
+    };
+
+    var renderInstrumentUsageData = function() {
+        var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
+        var specialtyId = $instrumentUsage.find('.rationalization-specialty').val();
+        var surgeonId = $instrumentUsage.find('.rationalization-surgeon').val();
+        var categoryId = $instrumentUsage.find('.rationalization-category').val();
+        var procedureId = $instrumentUsage.find('.rationalization-procedure').val();
+        var cpt = $instrumentUsage.find('.rationalization-cpt').val();
+        var trayId = $instrumentUsage.find('.rationalization-tray').val();
+
+        analytics.instrumentUsage(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, function(data) {
+            instrumentUsageChart.data.labels = data.Instruments;
+
+            instrumentUsageChart.data.datasets[0].data = data.QtyOpen;
+
+            instrumentUsageChart.update();
         });
     };
     

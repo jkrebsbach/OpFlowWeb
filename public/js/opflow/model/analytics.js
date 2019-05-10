@@ -59,6 +59,21 @@ define([
                 },
                 successCallback
             );
+        },
+
+        instrumentUsage: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/instrumentUsage',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CategoryID: categoryId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    Cpt: cpt
+                },
+                successCallback
+            );
         }
     };
 });
