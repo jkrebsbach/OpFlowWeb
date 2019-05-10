@@ -333,6 +333,7 @@ define(['jquery',
                 
                 var activeInstruments = _.filter(data.Instruments, instrument => instrument.HistoryType == null);
                 data.Quantity = _.sumBy(activeInstruments, 'Quantity');
+                data.SourceQty = _.sumBy(activeInstruments, 'SourceQty');
 
                 data.Categories = categories;
                 $('#proposed-tray-status').html(compiledStatusLogTemplate(data));

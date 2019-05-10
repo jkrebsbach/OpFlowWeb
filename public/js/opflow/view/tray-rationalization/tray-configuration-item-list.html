@@ -16,9 +16,9 @@
             <th>Instrument Name</th>
             <th>Source Tray</th>
             <th>Avg Qty Used</th>
-            <th>Avg Per Case</th>
             <th>Case Usage Pcnt</th>
             <th>Edited</th>
+            <th>Source Qty</th>
             <th>Quantity</th>
             <th>Reason Code</th>
             <th>Category</th>
@@ -46,9 +46,9 @@
             <td>{{InstrumentName}}</td>
             <td>{{TrayName}}</td>
             <td>{{formatNumber AvgUsed 2}}</td>
-            <td>{{formatNumber AvgPerCase 2}}</td>
             <td>{{formatNumber CaseUsagePcnt 2}}% ({{UsedCases}} / {{TrayCases}})</td>
             <td>{{formatDate UpdTimestamp 'MM/DD/YYYY HH:mm'}}</td>
+            <td>{{SourceQty}}</td>
             <td>
                 {{#if HistoryType}}
                 {{Quantity}}
@@ -80,7 +80,7 @@
                 <select class="form-control config-category initializable" data-original-value="{{TrayProposalCategoryID}}">
                     <option value=""></option>
                     {{#each ../Categories}}
-                        <option value="{{CategoryID}}">{{CategoryDescription}}</option>
+                    <option value="{{CategoryID}}">{{CategoryDescription}}</option>
                     {{/each}}
                 </select>
                 {{/if}}
@@ -124,10 +124,12 @@
     {{/each}}
     </tbody>
     <tfoot>
-    <tr>
-        <th colspan="6">TOTALS</th>
-        <th>{{Quantity}}</th>
-    </tr>
+        <tr>
+            <th colspan="6">TOTALS</th>
+            <th>{{SourceQty}}</th>
+            <th>{{Quantity}}</th>
+            <th colspan="7"></th>
+        </tr>
     </tfoot>
 </table>
 <div class="row">
