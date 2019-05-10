@@ -3,12 +3,17 @@
 </div>
 <div class="row">
     <div class="col-xs-3">Proposal:</div>
-    <div class="col-xs-6">
+    <div class="col-xs-5">
         <select class="form-control configure-tray-select">
             {{#each Proposals}}
             <option value="{{TrayProposalID}}">{{TrayName}}</option>
             {{/each}}
         </select>
+    </div>
+    <div class="col-xs-1">
+        <a href="#" id="delete-proposal-btn" class="icon" title="Delete">
+            <em class="icon-trash"></em>
+        </a>
     </div>
     <div class="col-xs-3">
         <button class="btn btn-info manage-tray-btn">Add Instruments From Existing Trays</button>

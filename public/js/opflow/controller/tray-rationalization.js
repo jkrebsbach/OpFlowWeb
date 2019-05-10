@@ -69,6 +69,7 @@ define(['jquery',
     var init = function() {
 
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
+        $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '.manage-tray-btn', manageProposals);
         $('#tray-configuration-header').on('click', '.edit-proposed-tray-btn', editTrayProposal);
         $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
@@ -218,6 +219,18 @@ define(['jquery',
         var manageProposals = function(e) {
             var proposedTrayId = $('.configure-tray-select').val();
             showConfigureModal(proposedTrayId);
+        };
+        var deleteTrayProposal = function(e) {
+            e.preventDefault();
+            var proceed = confirm('Delete this tray proposal?');
+
+            if (!proceed)
+                return;
+            
+            var trayProposalId = $('.configure-tray-select').val();
+            trayRationalization.deleteTrayProposal(trayProposalId, function(data) {
+                refreshPage(null);
+            });
         };
         var editTrayProposal = function(e) {
             $('#edit-tray-proposal-modal').modal('show');
