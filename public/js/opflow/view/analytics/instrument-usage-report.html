@@ -1,6 +1,14 @@
 {{#each this}}
 <div id="instrument-{{@index}}">
-<h3>{{TrayName}}</h3>
-<canvas width="1600" height="{{RowSize}}"></canvas>
+    <h3>{{TrayName}}</h3>
+    <canvas width="1600" height="{{RowSize}}"></canvas>
+    <div class="row">
+        <div class="col-sm-6">
+            Total Instruments: {{InstrumentCount}}
+        </div>
+        <div class="col-sm-6">
+            Total Cases: {{CaseCount}}
+        </div>
+    </div>
 </div>
 {{/each}}
