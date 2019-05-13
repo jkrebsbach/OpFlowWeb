@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col col-2 col-lg-2">
+    <div class="col col-1 col-lg-1">
         Specialty
     </div>
     <div class="col col-2 col-lg-2">
@@ -10,7 +10,7 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-2 col-lg-2">
+    <div class="col col-1 col-lg-1">
         Surgeon
     </div>
     <div class="col col-2 col-lg-2">
@@ -21,7 +21,7 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-2 col-lg-2">
+    <div class="col col-1 col-lg-1">
         Item Category
     </div>
     <div class="col col-2 col-lg-2">
@@ -32,9 +32,20 @@
             {{/each}}
         </select>
     </div>
+    <div class="col col-1 col-lg-1">
+        Tray
+    </div>
+    <div class="col col-2 col-lg-2">
+        <select class="rationalization-tray select2">
+            <option value="">All</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
 </div>
 <div class="row">
-    <div class="col col-2 col-lg-2">
+    <div class="col col-1 col-lg-2">
         Procedure
     </div>
     <div class="col col-2 col-lg-2">
@@ -45,7 +56,7 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-2 col-lg-2">
+    <div class="col col-1 col-lg-2">
         CPT
     </div>
     <div class="col col-2 col-lg-2">
@@ -55,16 +66,10 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-2 col-lg-2">
-        Tray
+    <div class="col col-3 col-lg-3">
     </div>
     <div class="col col-2 col-lg-2">
-        <select class="rationalization-tray select2">
-            <option value="">All</option>
-            {{#each Trays}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
-            {{/each}}
-        </select>
+        <button class="btn btn-success rationalization-clear">Clear Filters</button>
     </div>
 </div>
 <canvas></canvas>

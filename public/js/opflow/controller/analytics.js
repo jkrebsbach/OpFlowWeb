@@ -302,6 +302,7 @@ define([
         $instrumentUsage.html(compiledInstrumentUsage(data.Parameters));
         $instrumentUsage.find('.select2').select2({ width: '400px' })
                 .on('change', renderInstrumentUsageData);
+        $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
 
             var ctx = $instrumentUsage.find('canvas')[0].getContext('2d');
             var color = Chart.helpers.color;
@@ -336,6 +337,13 @@ define([
                         }
                     }
                 });
+        
+        renderInstrumentUsageData();
+    };
+
+    var clearInstrumentUsage = function() {
+        var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
+        $instrumentUsage.find('select').val(null).trigger('change');
         
         renderInstrumentUsageData();
     };
