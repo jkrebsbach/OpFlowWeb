@@ -527,6 +527,7 @@ define(['jquery',
         };
 
         var loadConfigurationItems = function() {
+            var trayProposalId = $('.configure-tray-select').val();
             var $header = $('#configure-tray-modal');
             
             var selectedSpecialties = $header.find('.config-specialty').val();
@@ -542,7 +543,7 @@ define(['jquery',
 
             $('#configure-tray-modal .proposal-detail').html('Loading...');
 
-            trayRationalization.trayRationalizationConfig(selectedSpecialties, selectedTrays, surgeons, selectedCards, cptCode, function(data) {
+            trayRationalization.trayRationalizationConfig(trayProposalId, selectedSpecialties, selectedTrays, surgeons, selectedCards, cptCode, function(data) {
                 $('#configure-tray-modal .proposal-detail').html(compiledManageProposalItems(data));
             });
         };

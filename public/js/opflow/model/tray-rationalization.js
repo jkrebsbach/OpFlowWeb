@@ -101,9 +101,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
-        trayRationalizationConfig: function (specialties, trays, surgeons, cards, cptCode, successCallback) {
+        trayRationalizationConfig: function (trayProposalId, specialties, trays, surgeons, cards, cptCode, successCallback) {
             opflowXhr.post(
-                '/api/trayproposal/trayRationalizationConfig',
+                '/api/trayproposal/trayRationalizationConfig?' + $.param({
+                    trayProposalId: trayProposalId
+                }),
                 {
                     Specialties: specialties,
                     Trays: trays,

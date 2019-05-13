@@ -19,7 +19,13 @@
             <td>{{formatNumber AvgUsed 2}}</td>
             <td>{{formatNumber AvgPerCase 2}}</td>
             <td>{{formatNumber CaseUsagePcnt 2}}% ({{UsedCases}} / {{TrayCases}})</td>
-            <td><input type="checkbox" class="config-item-chk"/></td>
+            <td>
+                {{#if CurrentInstrumentID}}
+                ADDED
+                {{else}}
+                <input type="checkbox" class="config-item-chk" />
+                {{/if}}
+            </td>
         </tr>
         {{/each}}
     </tbody>
