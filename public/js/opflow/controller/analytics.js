@@ -13,6 +13,7 @@ define([
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
     'text!opflow/view/analytics/instrument-usage-template.html',
+    'text!opflow/view/analytics/instrument-usage-report.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
     $,
@@ -26,6 +27,7 @@ define([
     countSummaryTemplate,
     trayRationalizationTemplate,
     instrumentUsageTemplate,
+    instrumentUsageReport,
     reportTemplate
 ) {
     
@@ -42,12 +44,12 @@ define([
     var compiledCountSummary = hbr.compile(countSummaryTemplate);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
     var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
+    var compiledInstrumentUsageReport = hbr.compile(instrumentUsageReport);
     var compiledReportTemplate = hbr.compile(reportTemplate);
 
     var countSummaryChart;
     var countSummaryByCardChart;
     var trayRationalizationChart;
-    var instrumentUsageChart;
 
     var init = function() {
         var $contentAppHeading = $('#content-app-heading');
@@ -304,39 +306,7 @@ define([
                 .on('change', renderInstrumentUsageData);
         $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
 
-            var ctx = $instrumentUsage.find('canvas')[0].getContext('2d');
-            var color = Chart.helpers.color;
-            var barChartData = {
-                    datasets: [
-                        {
-                            label: 'Avg of QtyOpen by Instrument',
-                            backgroundColor: color(window.chartColors.red).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.red,
-                            borderWidth: 1
-                        }]
-                };
-
-            instrumentUsageChart = new Chart(ctx,
-                {
-                    type: 'horizontalBar',
-                    data: barChartData,
-                    options: {
-                        // Elements options apply to all of the options unless overridden in a dataset
-                        // In this case, we are setting the border of each horizontal bar to be 2px wide
-                        elements: {
-                            rectangle: {
-                                borderWidth: 2,
-                            }
-                        },
-                        responsive: true,
-                        legend: {
-                            position: 'right',
-                        },
-                        title: {
-                            display: false
-                        }
-                    }
-                });
+            
         
         renderInstrumentUsageData();
     };
@@ -358,11 +328,76 @@ define([
         var trayId = $instrumentUsage.find('.rationalization-tray').val();
 
         analytics.instrumentUsage(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, function(data) {
-            instrumentUsageChart.data.labels = data.Instruments;
+            var $report = $('#instrument-usage-report');
+            $report.html(compiledInstrumentUsageReport(data));
 
-            instrumentUsageChart.data.datasets[0].data = data.QtyOpen;
+            var maxCount = 0;
+            $.each(data, function(idx, tray) {
+                var maxTray = _.max(tray.QtyOpen);
+                if (maxTray > maxCount)
+                    maxCount = maxTray;
+            });
 
-            instrumentUsageChart.update();
+            $.each(data, function(idx, tray) {
+                var $trayUsage = $('#instrument-' + idx);
+                var ctx = $trayUsage.find('canvas')[0].getContext('2d');
+                var color = Chart.helpers.color;
+
+                
+                
+                //instrumentUsageChart.data.datasets[0].data = tray.QtyOpen;
+                //instrumentUsageChart.data.labels = tray.Instruments;
+
+                var barChartData = {
+                    labels: tray.Instruments,
+                    datasets: [
+                        {
+                            label: 'QtyOpen',
+                            data: tray.QtyOpen,
+                            backgroundColor: color(window.chartColors.red).alpha(0.5).rgbString(),
+                            borderColor: window.chartColors.red,
+                            borderWidth: 1
+                        }]
+                };
+
+                var instrumentUsageChart = new Chart(ctx,
+                    {
+                        type: 'horizontalBar',
+                        data: barChartData,
+                        options: {
+                            // Elements options apply to all of the options unless overridden in a dataset
+                            // In this case, we are setting the border of each horizontal bar to be 2px wide
+                            elements: {
+                                rectangle: {
+                                    borderWidth: 2,
+                                }
+                            },
+                            responsive: false,
+                            legend: {
+                                position: 'right',
+                            },
+                            title: {
+                                display: false
+                            },
+                            scales: {
+                                    xAxes: [
+                                        {
+                                            ticks: {
+                                                suggestedMax: maxCount,
+                                                suggestedMin: 0
+                                            }
+                                        }]
+                                }
+                        }
+                    });
+                
+                //instrumentUsageChart.canvas.parentNode.style.height = '128px';
+                //instrumentUsageChart.canvas.parentNode.style.width = '640px';
+
+
+                //instrumentUsageChart.update();
+            });
+
         });
     };
     
