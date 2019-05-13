@@ -386,12 +386,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Assign a room setup to this surgery.
-         * @param surgeryId
-         * @param roomSetupId
-         * @param successCallback
-         */
         assignRoomSetup: function(surgeryId, roomSetupId, successCallback)
         {
             opflowXhr.post(
@@ -405,14 +399,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Add new item for use tracking to a specific surgery
-         * @param surgeryId
-         * @param itemType
-         * @param itemId
-         * @param quantity
-         * @param successCallback
-         */
         addSurgeryItem: function (surgeryId, items, successCallback)
         {
             opflowXhr.post(
@@ -427,12 +413,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Add new user to a specific surgery
-         * @param surgeryId
-         * @param userId
-         * @param successCallback
-         */
+        addProposedTray: function (surgeryId, trayProposalId, successCallback)
+        {
+            opflowXhr.post(
+                '/api/surgery/addProposedTray?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        trayProposalId: trayProposalId
+                    }),
+                {
+                },
+                successCallback
+            );
+        },
+
         addUser: function (surgeryId, userId, successCallback) {
             opflowXhr.post(
                 '/api/surgery/user?' + $.param(

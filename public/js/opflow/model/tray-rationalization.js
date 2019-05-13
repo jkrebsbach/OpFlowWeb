@@ -25,7 +25,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
-            
         },
 
         getManageProposedTray: function(trayProposalId, overlapPcnt, successCallback) {

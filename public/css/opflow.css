@@ -641,6 +641,10 @@ thead.fixedHeader th {
     background-color: #ADD8E6;
 }
 
+.nav-tabs li a.proposed-tab {
+    background-color: green;
+}
+
 .venn-data, .audit-summary-row {
     cursor: pointer;
 }
