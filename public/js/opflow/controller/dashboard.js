@@ -337,6 +337,7 @@ define([
          */
         var updateSurgeryItemUseCounts = function () {
             var updatedItemCounts = new Array();
+            var updatedProposedCounts = new Array();
             var updatedInstrumentCounts = new Array();
             var updatedAnswers = new Array();
             var surgeryCpts = new Array();
@@ -369,6 +370,8 @@ define([
 
                             if (itemType == 'tray' || itemType == 'collection')
                                 updatedInstrumentCounts.push(itemCount);
+                            if (itemType == 'proposed')
+                                updatedProposedCounts.push(itemCount);
                             else
                                 updatedItemCounts.push(itemCount);
                         });
@@ -393,7 +396,7 @@ define([
 
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedAnswers, surgeryCpts, function (data) {
+            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedAnswers, surgeryCpts, function (data) {
                 window.location.reload();
             });
         };
