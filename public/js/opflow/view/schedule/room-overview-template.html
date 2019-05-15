@@ -10,12 +10,18 @@
              {{#if AuditSurgery}}
              style="background: pink;"
              {{/if}}
+             {{#if CountSurgery}}
+             style="background: orange;"
+             {{/if}}
              >
             <div style="display: inline-block;">
                 <a style="color: #333;" href="/dashboard.html?surgeryId={{SurgeryID}}">
                     {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}<br />
                     {{#if AuditSurgery}}
                     <b>AUDIT</b>
+                    {{/if}}
+                    {{#if CountSurgery}}
+                    <b>COUNT</b>
                     {{/if}}
                     Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: <span style="font-weight: bold">{{CurrentStep}}</span>
                 </a>
