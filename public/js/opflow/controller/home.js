@@ -1,19 +1,13 @@
  /**
- * /cases.html page.
+ * /home.html page.
  */
 define(['jquery',
         'handlebars',
-        'lodash',
-        'moment',
-        'datepicker',
         'text!opflow/view/home/default-link-template.html',
         'text!opflow/view/home/vendor-link-template.html'],
     function (
         $,
         hbr,
-        lodash,
-        moment,
-        datepicker,
         defaultLinkTemplate,
         vendorLinkTemplate
         ) {
@@ -21,15 +15,7 @@ define(['jquery',
         var compiledDefault = hbr.compile(defaultLinkTemplate);
         var compiledVendor = hbr.compile(vendorLinkTemplate);
 
-        //will be used to trace the date along
-        var showDate = new Date();
-        
-        /**
-         * Initialize the page.
-         * @return void
-         */
         var init = function () {
-
             initPage();
         };
 

@@ -9,7 +9,7 @@ define(['jquery',
         'opflow/model/specialty',  
         'opflow/model/internal',
         'text!opflow/view/useradmin/app-content-header.html', 
-        'text!opflow/view/useradmin/list.html' ], 
+        'text!opflow/view/opflow-users/list.html' ], 
     function($, hbr, moment, datepicker, users, specialty, internal, template, listTemplate) {
 
     
@@ -96,6 +96,7 @@ define(['jquery',
 
             //Get list of Roles
             populateRoleDropdowns();
+            populateVendorDropdowns();
         };
 
         /**
@@ -128,8 +129,9 @@ define(['jquery',
                     var email = $editRow.find('.item-edit-email').val();
                     var cell = $editRow.find('.item-edit-cell').val();
                     var role = $editRow.find('.item-edit-role').val();
+                    var vendor = $editRow.find('.item-edit-vendor').val();
                     var specialty = $editRow.find('.item-edit-specialty').val();
-                    users.updateUser(userId, fname, lname, initials, title, email, cell, role, specialty, function (data) {
+                    internal.updateUser(userId, fname, lname, initials, title, email, cell, role, vendor, specialty, function (data) {
                         searchUsersByOption();
                     });
                 })
@@ -196,6 +198,30 @@ define(['jquery',
                     var originalValue = $(roleSelect).data('original-value');
                     if (originalValue != '') {
                         $(roleSelect).val(originalValue);
+                    }
+                });
+            });
+        };
+
+        var populateVendorDropdowns = function () {
+            internal.getVendors(function(vendors) {
+                var $vendorSelects = $('.vendor-select');
+
+                $vendorSelects.empty();
+                $vendorSelects.append($('<option value=""></option'));
+                $.each(vendors,
+                    function (i, vendor) {
+                        $vendorSelects.append($('<option>',
+                            {
+                                value: vendor.VendorID,
+                                text: vendor.VendorDescription
+                            }));
+                    });
+
+                $.each($vendorSelects, function(i, vendorSelect) {
+                    var originalValue = $(vendorSelect).data('original-value');
+                    if (originalValue != '') {
+                        $(vendorSelect).val(originalValue);
                     }
                 });
             });

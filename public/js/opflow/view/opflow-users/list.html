@@ -1,0 +1,109 @@
+<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>
+                First
+            </th>
+            <th>
+                Last
+            </th>
+            <th>
+                Title
+            </th>
+            <th>
+                Email
+            </th>
+            <th>
+                Phone
+            </th>
+            <th>
+                Role
+            </th>
+            <th>
+                Vendor
+            </th>
+            <th>
+                Specialty
+            </th>
+            <th>
+                Password
+            </th>
+        </tr>
+    </thead>
+    <tbody id="listBody">
+        <!-- Here is the layout of what the table looks like -->
+        {{#each this}}
+        <tr class="read-row" data-item-id="{{this.UserID}}">
+            <td class="col col-1 col-lg-1">
+                {{this.FirstName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.LastName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.Title}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.Email}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.CellPhone}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.RoleName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.Vendor}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.Specialty}}
+            </td>
+            <td class="col col-2 col-lg-1">
+                <button data-user-id="{{this.UserID}}" class="btn btn-warning reset-password-button" type="button">Change Password</button>
+            </td>
+            <td class="col col-1 col-lg-1">
+                <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                <a href="#" class="delete-user-button" data-user-id="{{this.UserID}}"><em class="fa fa-trash-o"></em></a>
+            </td>
+        </tr>
+        <tr class="edit-row hidden" data-item-id="{{this.UserID}}">
+            <td class="text-right">
+                <input type="text" class="form-control item-edit-fname" value="{{this.FirstName}}">
+            </td>
+            <td class="text-right">
+                <input type="text" class="form-control item-edit-lname" value="{{this.LastName}}">
+            </td>
+            <td class="text-right">
+                <input type="text" class="form-control item-edit-title" value="{{this.Title}}">
+            </td>
+            <td class="text-right">
+                <input type="text" class="form-control item-edit-email" value="{{this.Email}}">
+            </td>
+            <td class="text-right">
+                <input type="text" class="form-control item-edit-cell" value="{{this.CellPhone}}">
+            </td>
+            <td class="text-right">
+                <select class="form-control role-select item-edit-role" data-original-value="{{this.RoleID}}">
+                    <option></option>
+                </select>
+            </td>
+            <td class="text-right">
+                <select class="form-control vendor-select item-edit-vendor" data-original-value="{{this.VendorID}}">
+                    <option></option>
+                </select>
+            </td>
+            <td class="text-right">
+                <select class="form-control specialty-select item-edit-specialty" data-original-value="{{this.SpecialtyID}}">
+                    <option></option>
+                </select>
+            </td>
+            <td>******</td>
+            <td>
+                <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+            </td>
+        </tr>
+        {{/each}}
+        <!--  -->
+    </tbody>
+</table>
