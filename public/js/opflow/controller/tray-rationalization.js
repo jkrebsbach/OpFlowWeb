@@ -331,6 +331,10 @@ define(['jquery',
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data.Audits));
                 $('#tray-configuration-list #tray-count-list').html(compiledCountList(data.Counts));
                 
+                if (data.ReadOnly) {
+                    $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');
+                }
+
                 $.each($('select.initializable'), function (index, select) {
                     var $select = $(select);
                     $select.val($select.data('original-value'));

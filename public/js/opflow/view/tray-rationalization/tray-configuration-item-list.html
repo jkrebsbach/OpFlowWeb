@@ -30,7 +30,7 @@
         </tr>
     </thead>
     <tbody class="tray-configuration-instruments">
-    {{#each Instruments}}
+        {{#each Instruments}}
         <tr data-instrument-id="{{InstrumentID}}"
             {{#if HistoryType}}
             class="history-row item-history-{{HistoryType}}"
@@ -121,7 +121,7 @@
                 {{/if}}
             </td>
         </tr>
-    {{/each}}
+        {{/each}}
     </tbody>
     <tfoot>
         <tr>
@@ -132,6 +132,8 @@
         </tr>
     </tfoot>
 </table>
+{{#if ReadOnly}}
+{{else}}
 <div class="row">
     <div class="col-xs-4">
         <button class="btn btn-info save-configuration-btn">Save Tray Configuration</button>
@@ -143,3 +145,4 @@
         <button class="btn btn-info export-configuration-btn" data-type="specialist">Export Specialist CSV</button>
     </div>
 </div>
+{{/if}}

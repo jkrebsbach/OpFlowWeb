@@ -20,6 +20,10 @@ define(['jquery',
         };
 
         var initPage = function() {
+            if (OpFlow.AuthorizedUser.RoleID == null) {
+                setTimeout(initPage, 250);
+                return;
+            }
 
             // vendor has special view
             if (OpFlow.AuthorizedUser.RoleID == 10) {
