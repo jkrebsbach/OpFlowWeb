@@ -6,7 +6,12 @@
     <div class="col-xs-5">
         <select class="form-control configure-tray-select">
             {{#each Proposals}}
-            <option value="{{TrayProposalID}}">{{TrayName}}</option>
+            <option value="{{TrayProposalID}}">
+                {{TrayName}}
+                {{#if Vendor}}
+                - {{Vendor}}
+                {{/if}}
+            </option>
             {{/each}}
         </select>
     </div>
@@ -25,6 +30,6 @@
         
     </div>
     <div class="col-xs-3">
-        <button class="btn btn-info edit-proposed-tray-btn">Change Status</button>
+        <button class="btn btn-info edit-proposed-tray-btn">Edit Tray</button>
     </div>
 </div>

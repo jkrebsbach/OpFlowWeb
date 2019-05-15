@@ -204,13 +204,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateTrayProposal: function(trayProposalId, trayName, status, successCallback) {
+        updateTrayProposal: function(trayProposalId, trayName, status, vendorId, successCallback) {
             opflowXhr.put(
                 '/api/trayproposal/proposedTray?' + $.param({
                     trayProposalId: trayProposalId
                 }),
                 {
                     TrayName: trayName,
+                    VendorID: vendorId,
                     Status: status
                 },
                 successCallback
