@@ -59,8 +59,29 @@ define(['jquery','opflow/model/login'], function ($, login) {
         localStorage.current_user = null;
         localStorage.access_token = data.access_token;
 
-        // Redirect to default page
-        window.location = '/home.html';
+        $.ajax({
+            type: 'GET',
+            url: OpFlow.ApiBaseUrl + '/api/User/AuthorizedUser',
+            dataType: 'json',
+            headers: {
+                "Authorization": "Bearer " + localStorage.access_token
+            },
+            success: function(data) {
+                localStorage.current_user = JSON.stringify(data);
+                OpFlow.AuthorizedUser = data;
+
+                // Redirect to default page
+                window.location = '/home.html';
+            },
+            error: function(data) {
+                if (data.status === 401) {
+                    localStorage.access_token = null;
+                    localStorage.current_user = null;
+
+                    window.location = loginPage;
+                }
+            }
+        });
     };
 
     /**
