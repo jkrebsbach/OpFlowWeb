@@ -1,3 +1,9 @@
+{{#if ReadOnly}}
+{{else}}
+<div class="row">
+    <button class="btn btn-info add-case-btn">Add Cases for Audit</button>
+</div>
+{{/if}}
 <table class="table">
     <thead>
         <tr>
@@ -26,7 +32,7 @@
         </tr>
     </thead>
     <tbody>
-        {{#each this}}
+        {{#each Audits}}
         <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}">
             <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
             <td>{{RoomDescription}}</td>
@@ -66,5 +72,8 @@
         {{/each}}
     </tbody>
 </table>
+{{#if ReadOnly}}
+{{else}}
 <button id="tray-audit-update-btn" class="btn btn-success">Update</button>
 <button id="tray-audit-export-btn" class="btn btn-info">Export CSV</button>
+{{/if}}

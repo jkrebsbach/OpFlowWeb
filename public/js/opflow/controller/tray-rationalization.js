@@ -328,8 +328,8 @@ define(['jquery',
                 
                 $('#tray-configuration-list #items').html(compiledConfigItemList(data));
                 $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
-                $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data.Audits));
-                $('#tray-configuration-list #tray-count-list').html(compiledCountList(data.Counts));
+                $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data));
+                $('#tray-configuration-list #tray-count-list').html(compiledCountList(data));
                 
                 if (data.ReadOnly) {
                     $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');
