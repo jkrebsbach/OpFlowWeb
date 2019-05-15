@@ -43,6 +43,27 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+        
+        searchUsersByOption: function (nameSearchText, roleId, specialtyId, successCallback) {
+            opflowXhr.get(
+                '/api/internal/searchUsers',
+                {
+                    nameSearchText: nameSearchText,
+                    roleId: roleId,
+                    specialtyId: specialtyId
+                },
+                successCallback
+            );
+        },
+        
+        getRoles: function (successCallback) {
+            opflowXhr.get(
+                '/api/internal/roles',
+                {
+                },
+                successCallback
+            );
         }
     };
 });
