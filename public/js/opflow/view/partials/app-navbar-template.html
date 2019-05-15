@@ -36,8 +36,10 @@
         <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
             <li><a class="dropdown-item" href="/home.html">Home</a></li>
             <li><a class="dropdown-item" href="/cases.html">Cases</a></li>
+            {{#if IsCardUser}}
             <li><a class="dropdown-item" href="/new-surgery.html">New Surgery</a></li>
             <li><a class="dropdown-item" href="/analytics.html">Analytics</a></li>
+            {{/if}}
             {{#if IsCardUser}}
             <li><a class="dropdown-item" href="/cards.html">Card List</a></li>
             <li><a class="dropdown-item" href="/comparison.html">Card Comparison</a></li>
@@ -50,6 +52,9 @@
                     <li><a class="dropdown-item" href="/sales-tool.html">Sales Tool</a></li>
                 </ul>
             </li>
+            {{/if}}
+            {{#if IsVendorRep}}
+            <li><a class="dropdown-item" href="/tray-rationalization.html">Tray Rationalization</a></li>
             {{/if}}
             {{#if IsAdmin}}
             <li class="dropdown-submenu">
@@ -82,7 +87,7 @@
                 </ul>
             </li>
             {{/if}}
-            </ul>
+        </ul>
         </li>
     </ul>
 </div>

@@ -219,6 +219,7 @@ requirejs(['jquery',
             var isSales = (currentUser.RoleType == 'Sales' || isInternal);
             var isCardUser = // Surgeon, PA, or Admin
                 (currentUser.RoleID == 1 || currentUser.RoleID == 5 || isAdmin);
+            var isVendorRep = currentUser.RoleID == 10;
 
             // Setup navigation bar per user permissions
             var context =
@@ -229,7 +230,8 @@ requirejs(['jquery',
                 IsAdmin: isAdmin,
                 IsInternal: isInternal,
                 IsCardUser: isCardUser,
-                IsSales: isSales
+                IsSales: isSales,
+                IsVendorRep: isVendorRep
             };
 
             var compiledNavigationTemplate = hbr.compile(navigationTemplate);
