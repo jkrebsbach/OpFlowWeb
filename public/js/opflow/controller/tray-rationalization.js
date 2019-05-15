@@ -116,7 +116,8 @@ define(['jquery',
         
         $('#audit-summary').on('click', '.audit-summary-row', loadAuditSurgery);
         $('#audit-summary').on('click', '#summary-audit-export-btn', summaryAuditExport);
-        $('#tray-audit-summary-header').on('change', '.audit-summary-filter', filterAuditSummary);
+        $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
+        $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
 
         refreshPage();
     };
@@ -138,7 +139,10 @@ define(['jquery',
             $('#tray-venn-header').html(compiledVennHdr(data));
             $('#tray-audit-modal').html(compiledAuditSearch(data));
             $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
-            
+
+            $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
+            $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
+
             $('.venn-tray-1').val(tray1);
             $('.venn-tray-2').val(tray2);
 
@@ -162,7 +166,7 @@ define(['jquery',
             $('#tray-audit-modal .select2').select2({ width: '400px' });
 
             $('#tray-audit-summary-header .select2').select2({ width: '400px' })
-                .on('change', filterAuditSummary);
+                .on('change', loadAuditSummary);
             
             setupConfiguration();
             loadComparison();
@@ -248,32 +252,6 @@ define(['jquery',
         var loadAuditSurgery = function(e) {
             var surgeryId = $(this).data('surgery-id');
             window.location.href = '/dashboard.html?surgeryId=' + surgeryId;
-        };
-
-        var filterAuditSummary = function(e) {
-            var trayId = $('#audit-summary-filter-tray').val();
-            var auditType = $('#audit-summary-filter-type').val();
-            var specialtyId = $('#audit-summary-filter-specialty').val();
-
-            $.each($('.audit-summary-row'), function(idx, row) {
-                var showRow = true;
-                var $row = $(row);
-                if (specialtyId != '' && $row.data('specialty-id') != specialtyId) {
-                    showRow = false;
-                }
-                if (auditType != '' && $row.data('type') != auditType) {
-                    showRow = false;
-                }
-                if (trayId != '') {
-                    var matchingTray = $(row).find('.source-tray[data-tray-id=' + trayId + ']').length > 0;
-                    showRow = (showRow && matchingTray);
-                }
-
-                if (showRow)
-                    $row.show();
-                else
-                    $row.hide();
-            });
         };
 
         var showConfigureModal = function(proposedTrayId) {
@@ -866,7 +844,7 @@ define(['jquery',
         var trayAuditExport = function() {
             var proposedTrayId = $('.configure-tray-select').val();
 
-            trayRationalization.getTrayAuditExport(proposedTrayId, 'A', function(data) {
+            trayRationalization.getTrayAuditExport(proposedTrayId, 'A', null, null, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
                 var filename = proposedName + ' Audit Assignment.csv';
                 var contentType = 'data: application/csv';
@@ -877,7 +855,7 @@ define(['jquery',
         var trayCountExport = function() {
             var proposedTrayId = $('.configure-tray-select').val();
 
-            trayRationalization.getTrayAuditExport(proposedTrayId, 'C', function(data) {
+            trayRationalization.getTrayAuditExport(proposedTrayId, 'C', null, null, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
                 var filename = proposedName + ' Count Assignment.csv';
                 var contentType = 'data: application/csv';
@@ -886,7 +864,11 @@ define(['jquery',
         };
 
         var summaryAuditExport = function() {
-            trayRationalization.getTrayAuditExport(null, null, function(data) {
+            var auditType = $('#audit-summary-filter-type').val();
+            var startDate = $('#audit-summary-start-date').val();
+            var endDate = $('#audit-summary-end-date').val();
+
+            trayRationalization.getTrayAuditExport(null, auditType, startDate, endDate, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
                 var filename = proposedName + ' Audit Summary.csv';
                 var contentType = 'data: application/csv';
@@ -928,7 +910,13 @@ define(['jquery',
         };
 
         var loadAuditSummary = function() {
-            trayRationalization.getAuditSummary(function(data) {
+            var trayId = $('#audit-summary-filter-tray').val();
+            var auditType = $('#audit-summary-filter-type').val();
+            var specialtyId = $('#audit-summary-filter-specialty').val();
+            var startDate = $('#audit-summary-start-date').val();
+            var endDate = $('#audit-summary-end-date').val();
+
+            trayRationalization.getAuditSummary(auditType, trayId, specialtyId, startDate, endDate, function(data) {
                 $('#tray-audit-summary-list').html(compiledAuditSummaryList(data));
             });
         };

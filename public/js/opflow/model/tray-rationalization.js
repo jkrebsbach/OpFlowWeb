@@ -59,11 +59,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getTrayAuditExport: function(trayProposalId, filter, successCallback) {
+        getTrayAuditExport: function(trayProposalId, filter, startDate, endDate, successCallback) {
             opflowXhr.getFile(
                 '/api/trayproposal/trayAudit/csv?' + $.param({
                     trayProposalId: trayProposalId,
-                    filter: filter
+                    filter: filter,
+                    startDate: startDate,
+                    endDate: endDate
                 }),
                 {
                 },
@@ -276,10 +278,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getAuditSummary: function(successCallback) {
+        getAuditSummary: function(auditType, trayId, specialtyId, startDate, endDate, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/auditSummary',
                 {
+                    auditType: auditType,
+                    trayId: trayId,
+                    specialtyId: specialtyId,
+                    startDate: startDate,
+                    endDate: endDate
                 },
                 successCallback
             );
