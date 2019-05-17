@@ -528,21 +528,32 @@ define(['jquery',
         var loadConfigurationItems = function() {
             var trayProposalId = $('.configure-tray-select').val();
             var $header = $('#configure-tray-modal');
-            
+
+            var questions = new Array();
             var selectedSpecialties = $header.find('.config-specialty').val();
             var selectedTrays = $header.find('.config-tray').val();
             var surgeons = $header.find('.config-surgeon').val();
             var selectedCards = $header.find('.config-card').val();
             var cptCode = $header.find('.config-cpt').val();
+            $.each($header.find('.config-question'), function(idx, question) {
+                var $question = $(question);
+                var answer = $question.val();
+                if (answer != '') {
+                    questions.push({
+                        QuestionID: $question.data('question'),
+                        Answer: $question.val()
+                    });
+                }
+            });
 
-            if (selectedSpecialties == null && selectedTrays == null && surgeons == null && selectedCards == null && cptCode == '') {
+            if (selectedSpecialties == null && selectedTrays == null && surgeons == null && selectedCards == null && cptCode == '' && questions.length == 0) {
                 $('#configure-tray-modal .proposal-detail').html('No filter provided');
                 return;
             }
 
             $('#configure-tray-modal .proposal-detail').html('Loading...');
 
-            trayRationalization.trayRationalizationConfig(trayProposalId, selectedSpecialties, selectedTrays, surgeons, selectedCards, cptCode, function(data) {
+            trayRationalization.trayRationalizationConfig(trayProposalId, selectedSpecialties, selectedTrays, surgeons, selectedCards, cptCode, questions, function(data) {
                 $('#configure-tray-modal .proposal-detail').html(compiledManageProposalItems(data));
             });
         };
