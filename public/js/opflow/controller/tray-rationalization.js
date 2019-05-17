@@ -112,6 +112,7 @@ define(['jquery',
         $('#tray-count-list').on('click', '#tray-count-update-btn', updateCountDetails);
         $('#tray-count-list').on('click', '#tray-count-export-btn', trayCountExport);
         $('#tray-count-list').on('click', '.delete-audit-btn', deleteCaseAudit);
+        $('#tray-count-list').on('click', '.case-audited-btn', markCaseAudited);
 
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);

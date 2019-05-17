@@ -44,7 +44,7 @@
         </td>
         <td>{{SurgeonName}}</td>
         <td>
-            {{#if CountUserID}}
+            {{#if AuditUserID}}
             {{ScrubTechUser}}
             {{else}}
             <select class="form-control scrub-tech-user" data-original-value="{{ScrubTechUserID}}">
@@ -62,7 +62,7 @@
             {{#if AuditUserID}}
             {{AuditUser}}
             {{else}}
-            <button type="button" class="btn btn-success col-sm-6 case-counted-btn" data-surgery-id="{{SurgeryID}}" data-target="C">Mark Counted</button>
+            <button type="button" class="btn btn-success col-sm-6 case-audited-btn" data-surgery-id="{{SurgeryID}}" data-target="C">Mark Counted</button>
             <a class="nav-link delete-audit-btn" href="#" data-surgery-id="{{SurgeryID}}" data-target="C" style="padding-left: 10px;">
                 <em class="fa fa-trash"></em>
             </a>
