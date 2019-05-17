@@ -73,8 +73,8 @@ define(['jquery',
 
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
-        $('#tray-configuration-header').on('click', '.manage-tray-btn', manageProposals);
-        $('#tray-configuration-header').on('click', '.edit-proposed-tray-btn', editTrayProposal);
+        $('#tray-configuration-header').on('click', '#manage-tray-btn', manageProposals);
+        $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
         $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
         
         $('#tray-configuration-list').on('click', '.save-configuration-btn', saveTrayConfigurationInstruments);
@@ -333,6 +333,9 @@ define(['jquery',
                 
                 if (data.ReadOnly) {
                     $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');
+                    $('.tray-edit-btn').hide();
+                } else {
+                    $('.tray-edit-btn').show();
                 }
 
                 $.each($('select.initializable'), function (index, select) {
