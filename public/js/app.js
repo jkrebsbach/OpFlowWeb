@@ -992,6 +992,10 @@
         { RoleID: 13, RoleName: "Post-Op Nurse" }
     ];
 
+    window.SUPPORT_ROLES_NAMES = [
+        { RoleID:10, RoleName: "Vendor Rep" }
+    ];
+
 
     /**
      * Map roles to enum values
