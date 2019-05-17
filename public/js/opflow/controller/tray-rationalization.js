@@ -64,6 +64,8 @@ define(['jquery',
         var surgeons = null;
         var cards = null;
         var vendors = null;
+        var questions = null;
+        var vendor = false;
 
     /**
      * Initialize the page.
@@ -137,6 +139,8 @@ define(['jquery',
             trays = data.Trays;
             cards = data.Cards;
             vendors = data.Vendors;
+            questions = data.Questions;
+            vendor = data.Vendor;
 
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
             $('#tray-configuration-header').html(compiledConfigHdr(data));
@@ -281,7 +285,9 @@ define(['jquery',
             var context = {
                 Specialties: specialties,
                 Trays: trays,
-                Surgeons: surgeons
+                Surgeons: surgeons,
+                Questions: questions,
+                Vendor: vendor
             };
 
             $('.proposal-detail').html('');
