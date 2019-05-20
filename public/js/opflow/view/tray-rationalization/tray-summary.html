@@ -1,1 +1,18 @@
-Counts Complete: {{ProposedTray.CountsComplete}} - Scheduled Counts: {{ProposedTray.CountsScheduled}} - Audits Complete: {{ProposedTray.AuditsComplete}} - Scheduled Audits: {{ProposedTray.AuditsScheduled}}
+<table class="table">
+    <thead>
+    <tr>
+        <th>Source Tray</th>
+        <th>Counts Complete</th>
+        <th>Counts Scheduled</th>
+        <th>Audits Complete</th>
+        <th>Audits Scheduled</th>
+    </tr>
+    </thead>
+    <tbody>
+{{#each SourceTrays}}
+<tr>
+    <td>{{TrayName}}</td><td>{{CountsComplete}}</td> <td>{{CountsScheduled}}</td><td>{{AuditsComplete}}</td><td>{{AuditsScheduled}}</td>
+</tr>
+    {{/each}}
+    </tbody>
+</table>
