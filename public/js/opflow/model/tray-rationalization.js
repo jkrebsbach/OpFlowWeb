@@ -73,6 +73,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getTrayAuditInstructions: function (successCallback) {
+            opflowXhr.get(
+                '/api/document/auditProtocol',
+                {},
+                successCallback
+            );
+        },
+
         getProposedTrayDetail: function(cardId, trayId, successCallback) {
             opflowXhr.getFile(
                 '/api/trayproposal/proposedTrayDetail/csv?' + $.param({

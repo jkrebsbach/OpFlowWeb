@@ -81,6 +81,7 @@ define(['jquery',
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#manage-tray-btn', manageProposals);
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
+        $('#tray-configuration-header').on('click', '#tray-audit-process-btn', showAuditProcess);
         $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
         
         $('#tray-configuration-list').on('click', '.save-configuration-btn', saveTrayConfigurationInstruments);
@@ -251,6 +252,9 @@ define(['jquery',
             trayRationalization.deleteTrayProposal(trayProposalId, function(data) {
                 refreshPage(null);
             });
+        };
+        var showAuditProcess = function(e) {
+            $('#audit-protocol-modal').modal('show');
         };
         var editTrayProposal = function(e) {
             $('#edit-tray-proposal-modal').modal('show');
