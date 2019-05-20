@@ -58,6 +58,7 @@ define(['jquery',
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
         var compiledManageProposalItems = hbr.compile(manageProposalItems);
 
+        var proposals = null;
         var specialties = null;
         var categories = null;
         var trays = null;
@@ -73,6 +74,7 @@ define(['jquery',
      */
     var init = function() {
 
+        $('#config').on('change', '.configure-tray-filter', toggleTrayFilter);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#manage-tray-btn', manageProposals);
@@ -133,6 +135,7 @@ define(['jquery',
         var tray2 = $('.venn-tray-2').val();
 
         trayRationalization.getTrayRationalization(function(data) {
+            proposals = data.Proposals;
             specialties = data.Specialties;
             categories = data.Categories;
             surgeons = data.Surgeons;
@@ -142,8 +145,9 @@ define(['jquery',
             questions = data.Questions;
             vendor = data.Vendor;
 
+            loadConfigHeader();
+
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
-            $('#tray-configuration-header').html(compiledConfigHdr(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
             $('#tray-venn-header').html(compiledVennHdr(data));
@@ -305,6 +309,24 @@ define(['jquery',
                 .on('change', surgeonChanged);
             $proposalDetail.find('.config-card').select2({ width: '400px' })
                 .on('change', loadConfigurationItems);
+        };
+
+        var toggleTrayFilter = function() {
+            loadConfigHeader();
+            setupConfiguration();
+        };
+
+        var loadConfigHeader = function() {
+            var filter = $('.configure-tray-filter').val();
+            if (filter == '')
+                filter = null;
+            else
+                filter = parseInt(filter);
+
+            var context = {
+                Proposals: _.filter(proposals, { VendorID: filter })
+            };
+            $('#tray-configuration-header').html(compiledConfigHdr(context));
         };
 
         var setupConfiguration = function() {
