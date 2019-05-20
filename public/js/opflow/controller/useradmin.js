@@ -289,6 +289,13 @@ define(['jquery',
 
                     // refresh user table as appropriate
                     searchUsersByOption();
+                },
+                function(data) {
+                    if (data.status == 409) {
+                        alert('User already exists in OpFlow');
+                    } else {
+                        alert('An error occurred.');
+                    }
                 });
         };
 
