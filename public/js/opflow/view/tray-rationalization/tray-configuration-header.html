@@ -1,12 +1,14 @@
 <div class="row">
-    <button class="btn btn-info new-tray-btn">New Tray Proposal</button>
-</div>
-<div class="row">
     <div class="col-xs-3">Proposal:</div>
     <div class="col-xs-5">
         <select class="form-control configure-tray-select">
             {{#each Proposals}}
-            <option value="{{TrayProposalID}}">{{TrayName}}</option>
+            <option value="{{TrayProposalID}}">
+                {{TrayName}}
+                {{#if Vendor}}
+                - {{Vendor}}
+                {{/if}}
+            </option>
             {{/each}}
         </select>
     </div>
@@ -16,15 +18,8 @@
         </a>
     </div>
     <div class="col-xs-3">
-        <button class="btn btn-info manage-tray-btn">Add Instruments From Existing Trays</button>
+        <button id="manage-tray-btn" class="btn btn-info tray-edit-btn">Add Instruments From Existing Trays</button>
     </div>
 </div>
-<div class="row">
-    <div class="col-xs-3">Status:</div>
-    <div id="proposed-tray-status" class="col-xs-6">
-        
-    </div>
-    <div class="col-xs-3">
-        <button class="btn btn-info edit-proposed-tray-btn">Change Status</button>
-    </div>
+<div id="proposed-tray-summary">
 </div>

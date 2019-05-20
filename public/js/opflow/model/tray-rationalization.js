@@ -25,7 +25,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
-            
         },
 
         getManageProposedTray: function(trayProposalId, overlapPcnt, successCallback) {
@@ -60,14 +59,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getTrayAuditExport: function(trayProposalId, filter, successCallback) {
+        getTrayAuditExport: function(trayProposalId, filter, startDate, endDate, successCallback) {
             opflowXhr.getFile(
                 '/api/trayproposal/trayAudit/csv?' + $.param({
                     trayProposalId: trayProposalId,
-                    filter: filter
+                    filter: filter,
+                    startDate: startDate,
+                    endDate: endDate
                 }),
                 {
                 },
+                successCallback
+            );
+        },
+
+        getTrayAuditInstructions: function (successCallback) {
+            opflowXhr.get(
+                '/api/document/auditProtocol',
+                {},
                 successCallback
             );
         },
@@ -101,7 +110,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
-        trayRationalizationConfig: function (trayProposalId, specialties, trays, surgeons, cards, cptCode, successCallback) {
+        trayRationalizationConfig: function (trayProposalId, specialties, trays, surgeons, cards, cptCode, questions, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/trayRationalizationConfig?' + $.param({
                     trayProposalId: trayProposalId
@@ -111,7 +120,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     Trays: trays,
                     Surgeons: surgeons,
                     Cards: cards,
-                    CptCode: cptCode
+                    CptCode: cptCode,
+                    Questions: questions
                 },
                 successCallback
             );
@@ -203,13 +213,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateTrayProposal: function(trayProposalId, trayName, status, successCallback) {
+        updateTrayProposal: function(trayProposalId, trayName, status, vendorId, phaseId, successCallback) {
             opflowXhr.put(
                 '/api/trayproposal/proposedTray?' + $.param({
                     trayProposalId: trayProposalId
                 }),
                 {
                     TrayName: trayName,
+                    VendorID: vendorId,
+                    PhaseID: phaseId,
                     Status: status
                 },
                 successCallback
@@ -277,10 +289,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getAuditSummary: function(successCallback) {
+        getAuditSummary: function(auditType, trayId, specialtyId, startDate, endDate, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/auditSummary',
                 {
+                    auditType: auditType,
+                    trayId: trayId,
+                    specialtyId: specialtyId,
+                    startDate: startDate,
+                    endDate: endDate
                 },
                 successCallback
             );

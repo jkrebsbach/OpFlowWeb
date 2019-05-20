@@ -42,8 +42,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
          * @param roleId - optional - filter by user Role ID
          * @param successCallback - returns list of user filtered by any search criteria
          */
-        createUser: function (fname, lname, initials, title, email, phone, roleId, specialtyId, password, successCallback) {
-            opflowXhr.post(
+        createUser: function (fname, lname, initials, title, email, phone, roleId, specialtyId, password, successCallback, errorCallback) {
+            opflowXhr.withErrorHandler(
+                'post',
                 '/api/user',
                 {
                     RoleID: roleId,
@@ -56,7 +57,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     CellPhone: phone,
                     Password: password
                 },
-                successCallback
+                successCallback,
+                errorCallback
             );
         },
 

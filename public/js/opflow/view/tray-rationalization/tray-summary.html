@@ -1,0 +1,44 @@
+<div class="row">
+    <div class="col-xs-3">Status:</div>
+    <div class="col-xs-6">
+        {{#each StatusLog}}
+        <p>Status - {{StatusName}} by {{StatusUser}} at {{formatDate StatusDate 'MM/DD/YYYY'}}</p>
+        {{/each}}
+        <p>Current Status: {{ProposedTray.StatusName}}</p>
+    </div>
+    <div class="col-xs-3">
+        <button id="edit-proposed-tray-btn" class="btn btn-info tray-edit-btn">Edit Tray</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">Phase Status:</div>
+    <div class="col-xs-6">{{ProposedTray.TrayProposalPhase}}
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">Summary:</div>
+    <div class="col-xs-6">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Source Tray</th>
+                    <th>Counts Complete</th>
+                    <th>Counts Scheduled</th>
+                    <th>Audits Complete</th>
+                    <th>Audits Scheduled</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each SourceTrays}}
+                <tr>
+                    <td>{{TrayName}}</td>
+                    <td>{{CountsComplete}}</td>
+                    <td>{{CountsScheduled}}</td>
+                    <td>{{AuditsComplete}}</td>
+                    <td>{{AuditsScheduled}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>

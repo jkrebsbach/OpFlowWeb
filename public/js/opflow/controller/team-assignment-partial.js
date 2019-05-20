@@ -4,6 +4,7 @@
 define([
     'jquery',
     'handlebars',
+    'lodash',
     'opflow/model/surgery',
     'opflow/model/users',
     'text!opflow/view/partials/team-assignment-modal.html',
@@ -12,6 +13,7 @@ define([
     function (
         $,
         hbr,
+        lodash,
         surgery,
         users,
         teamAssignmentModalTemplate,
@@ -19,6 +21,9 @@ define([
 
         var userList = [];
     	var surgeryList = [];
+        
+        var teamAssignmentModal = hbr.compile(teamAssignmentModalTemplate);
+        var assignmentTemplate = hbr.compile(teamAssignmentUserTemplate);
 
     	/**
        * Initialize the page.
@@ -28,7 +33,6 @@ define([
 
 	        var context = {};
 
-	        var teamAssignmentModal = hbr.compile(teamAssignmentModalTemplate);
 	        $('#team-assignment-modal-container').html(teamAssignmentModal(context));
 
 
@@ -63,16 +67,16 @@ define([
 
 
         var addTeamAssignmentRow = function (user) {
-        	var assignmentTemplate = hbr.compile(teamAssignmentUserTemplate);
 
             var userStatus = surgeryList.length == 1 ? 'NewUser' : 'Batch';
             if (user != null) {
                 userStatus = 'Assigned';
             }
 
+            var roles = _.union(window.APP_ROLES_NAMES, window.SUPPORT_ROLES_NAMES);
             var context = {
-                Roles: window.APP_ROLES_NAMES,
-                Users: _.filter(userList, { 'RoleID': window.APP_ROLES_NAMES[0].RoleID }),
+                Roles: roles,
+                Users: _.filter(userList, { 'RoleID': roles[0].RoleID }),
                 User: user,
                 UserStatus: userStatus
             };

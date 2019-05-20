@@ -987,10 +987,13 @@
         { RoleID: 7, RoleName: "Front Desk" },
         { RoleID: 8, RoleName: "Scheduler" },
         { RoleID: 9, RoleName: "Administration" },
-        { RoleID: 10, RoleName: "Representative" },
         { RoleID: 11, RoleName: "Anesthesiologist" },
         { RoleID: 12, RoleName: "Pre-Op Nurse" },
         { RoleID: 13, RoleName: "Post-Op Nurse" }
+    ];
+
+    window.SUPPORT_ROLES_NAMES = [
+        { RoleID:10, RoleName: "Vendor Rep" }
     ];
 
 

@@ -89,6 +89,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
-        }
+        },
+
+        getProposedTrays: function(successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/proposedTray',
+                {
+                },
+                successCallback
+            );
+        },
     };
 });

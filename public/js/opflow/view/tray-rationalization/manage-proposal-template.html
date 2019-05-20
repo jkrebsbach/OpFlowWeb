@@ -1,47 +1,66 @@
 <div class="container">
     <div class="row">
-        <div class="col-sm-3">Specialty</div>
-        <div class="col-sm-3">
+        <div class="col-sm-2">Specialty</div>
+        <div class="col-sm-2">
             <select class="select2 config-specialty" multiple="multiple">
                 {{#each Specialties}}
                 <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
                 {{/each}}
             </select>
         </div>
-        <div class="col-sm-3">Tray</div>
-        <div class="col-sm-3">
+        <div class="col-sm-2">Tray</div>
+        <div class="col-sm-2">
             <select class="select2 config-tray" multiple="multiple">
                 {{#each Trays}}
                 <option value="{{ItemID}}">{{ItemDescription}}</option>
                 {{/each}}
             </select>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-3">Surgeon</div>
-        <div class="col-sm-3">
+        <div class="col-sm-2">Surgeon</div>
+        <div class="col-sm-2">
             <select class="select2 config-surgeon" multiple="multiple">
                 {{#each Surgeons}}
                 <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
                 {{/each}}
             </select>
         </div>
-        <div class="col-sm-3">Card</div>
-        <div class="col-sm-3">
+    </div>
+    <div class="row">
+        <div class="col-sm-2">Card</div>
+        <div class="col-sm-2">
             <select class="select2 config-card" multiple="multiple">
                 <option value="">Select surgeon</option>
             </select>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-3">CPT Code</div>
-        <div class="col-sm-3">
+        <div class="col-sm-2">CPT Code</div>
+        <div class="col-sm-2">
             <input type="text" class="config-cpt form-control" />
         </div>
-        <div class="col-sm-3"></div>
-        <div class="col-sm-3">
+        {{#if Vendor}}
+        {{else}}
+        <div class="col-sm-2"></div>
+        <div class="col-sm-2 default-filter-btn">
+            <button class="btn btn-info filter-instrument-btn">Filter</button>
+        </div>
+        {{/if}}
+    </div>
+    {{#if Vendor}}
+    <div class="row vendor-row">
+        {{#each Questions}}
+        <div class="col-sm-2">{{Question}}</div>
+        <div class="col-sm-2">
+            <select class="config-question form-control" data-question="{{QuestionID}}">
+                <option value=""></option>
+                {{#each Answers}}
+                <option>{{Answer}}</option>
+                {{/each}}
+            </select>
+        </div>
+        {{/each}}
+        <div class="col-sm-2"></div>
+        <div class="col-sm-2">
             <button class="btn btn-info filter-instrument-btn">Filter</button>
         </div>
     </div>
-
+    {{/if}}
 </div>

@@ -13,7 +13,7 @@ define(['jquery',
         'opflow/model/patient',
         'opflow/model/surgery',
         'opflow/model/specialty',
-    'text!opflow/view/cases/schedule-table-template.html',
+        'text!opflow/view/cases/schedule-table-template.html',
         'text!opflow/view/schedule/room-table-template.html',
         'text!opflow/view/cases/search-table-template.html',
         'text!opflow/view/cases/surgery-list.html'],
@@ -48,6 +48,10 @@ define(['jquery',
             var $searchTab = $('#search-tab');
             var $scheduleTab = $('#schedule-tab');
 
+            // vendor has special view
+            if (OpFlow.AuthorizedUser.RoleID == 10) {
+                $('.vendor-restricted').hide();
+            }
 
             $('.search-criteria').on('shown.bs.tab', 'a[data-toggle="tab"]', function (e) {
                 var target = $(e.target).attr("href"); // activated tab
@@ -167,6 +171,11 @@ define(['jquery',
                 //Using showDate, we check the day of the week, and populate the calendar on initilization
                 loadDates($('.search-criteria'));
                 executeScheduleSearch();
+                
+                // vendor has special view
+                if (OpFlow.AuthorizedUser.RoleID == 10) {
+                    $('.vendor-restricted').hide();
+                }
 
                 $('.datepicker').datetimepicker({
                     format: 'MM/DD/YYYY'

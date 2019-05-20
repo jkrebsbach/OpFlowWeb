@@ -33,7 +33,7 @@ requirejs.config({
         bootstrap: '../vendor/bootstrap/dist/js/bootstrap',
         slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'
     },
-    urlArgs: 'v=1.55',
+    urlArgs: 'v=1.56',
     shim: {
         bootstrap: { deps: ['jquery'] },
         venn: { deps: ['d3'] },
@@ -166,34 +166,8 @@ requirejs(['jquery',
             return;
         }
 
-        // Validate the logged in user token, or use cached version
-        if (OpFlow.AuthorizedUser == null || OpFlow.AuthorizedUser.UserID == null) {
-            $.ajax({
-                type: 'GET',
-                url: OpFlow.ApiBaseUrl + '/api/User/AuthorizedUser',
-                dataType: 'json',
-                headers: {
-                    "Authorization": "Bearer " + localStorage.access_token
-                },
-                success: function(data) {
-                    localStorage.current_user = JSON.stringify(data);
-                    OpFlow.AuthorizedUser = data;
-                    loadUser(data);
-                },
-                error: function(data) {
-                    if (data.status === 401) {
-                        localStorage.access_token = null;
-                        localStorage.current_user = null;
-
-                        window.location = loginPage;
-                    }
-                }
-            });
-        } else {
-            loadUser(OpFlow.AuthorizedUser);
-        }
-
-
+        loadUser(OpFlow.AuthorizedUser);
+    
         // Enable submenus on the global navigation menu
         $('#page-topnav').on('click', '.dropdown-menu a.dropdown-toggle', function(e) {
             if (!$(this).next().hasClass('show')) {
@@ -213,42 +187,45 @@ requirejs(['jquery',
             $(this).find('ul').removeClass('show');
         });
     };
-        var loadUser = function (currentUser) {
-            var isInternal = currentUser.RoleType == 'Internal';
-            var isAdmin = (currentUser.RoleType == 'Admin' || isInternal);
-            var isSales = (currentUser.RoleType == 'Sales' || isInternal);
-            var isCardUser = // Surgeon, PA, or Admin
-                (currentUser.RoleID == 1 || currentUser.RoleID == 5 || isAdmin);
 
-            // Setup navigation bar per user permissions
-            var context =
-            {
-                PageName: $('#page-topnav').data('page'),
-                UserName: (currentUser.Title || '') + ' ' + (currentUser.LastName || ''),
-                LocationName: currentUser.LocationName,
-                IsAdmin: isAdmin,
-                IsInternal: isInternal,
-                IsCardUser: isCardUser,
-                IsSales: isSales
-            };
+    var loadUser = function (currentUser) {
+        currentUser.IsInternal = currentUser.RoleType == 'Internal';
+        currentUser.IsAdmin = (currentUser.RoleType == 'Admin' || currentUser.IsInternal);
+        currentUser.IsSales = (currentUser.RoleType == 'Sales' || currentUser.IsInternal);
+        currentUser.IsCardUser = // Surgeon, PA, or Admin
+            (currentUser.RoleID == 1 || currentUser.RoleID == 5 || currentUser.IsAdmin);
+        currentUser.IsVendorRep = currentUser.RoleID == 10;
 
-            var compiledNavigationTemplate = hbr.compile(navigationTemplate);
-            $('#page-topnav').html(compiledNavigationTemplate(context));
-
-            // Check for element decoration indicating a restricted page
-            if (!isInternal && $('.opflow-restricted-page').length > 0) {
-                window.location = '/Home.html';
-            }
-            if (!isAdmin && $('.admin-restricted-page').length > 0) {
-                window.location = '/Home.html';
-            }
-            if (!isSales && $('.sales-restricted-page').length > 0) {
-                window.location = '/Home.html';
-            }
-            if (!isCardUser && $('.card-user-retricted-page').length > 0) {
-                window.location = '/Home.html';
-            }
+        // Setup navigation bar per user permissions
+        var context =
+        {
+            PageName: $('#page-topnav').data('page'),
+            UserName: (currentUser.Title || '') + ' ' + (currentUser.LastName || ''),
+            LocationName: currentUser.LocationName,
+            IsAdmin: currentUser.IsAdmin,
+            IsInternal: currentUser.IsInternal,
+            IsCardUser: currentUser.IsCardUser,
+            IsSales: currentUser.IsSales,
+            IsVendorRep: currentUser.IsVendorRep
         };
+
+        var compiledNavigationTemplate = hbr.compile(navigationTemplate);
+        $('#page-topnav').html(compiledNavigationTemplate(context));
+
+        // Check for element decoration indicating a restricted page
+        if (!currentUser.IsInternal && $('.opflow-restricted-page').length > 0) {
+            window.location = '/Home.html';
+        }
+        if (!currentUser.IsAdmin && $('.admin-restricted-page').length > 0) {
+            window.location = '/Home.html';
+        }
+        if (!currentUser.IsSales && $('.sales-restricted-page').length > 0) {
+            window.location = '/Home.html';
+        }
+        if (!currentUser.IsCardUser && $('.card-user-retricted-page').length > 0) {
+            window.location = '/Home.html';
+        }
+    };
 
 
     init();

@@ -86,6 +86,7 @@ define([
     var flowSteps = null;
     var trays = null;
     var collections = null;
+    var proposedTrays = null;
     var curStep = null;
     var remainingTime = 0;
 
@@ -336,6 +337,7 @@ define([
          */
         var updateSurgeryItemUseCounts = function () {
             var updatedItemCounts = new Array();
+            var updatedProposedCounts = new Array();
             var updatedInstrumentCounts = new Array();
             var updatedAnswers = new Array();
             var surgeryCpts = new Array();
@@ -368,6 +370,8 @@ define([
 
                             if (itemType == 'tray' || itemType == 'collection')
                                 updatedInstrumentCounts.push(itemCount);
+                            if (itemType == 'proposed')
+                                updatedProposedCounts.push(itemCount);
                             else
                                 updatedItemCounts.push(itemCount);
                         });
@@ -392,7 +396,7 @@ define([
 
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedAnswers, surgeryCpts, function (data) {
+            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedAnswers, surgeryCpts, function (data) {
                 window.location.reload();
             });
         };
@@ -1007,7 +1011,10 @@ define([
                 trays = trayResult;
                 item.find('collection', null, null, function (trayCollectionResult) {
                     collections = trayCollectionResult;
-                    updateNewTrayOptions();
+                    dashboard.getProposedTrays(function(proposedCallback) {
+                        proposedTrays = proposedCallback;
+                        updateNewTrayOptions();
+                    });
                 });
             });
         } else {
@@ -1018,14 +1025,14 @@ define([
     var updateNewTrayOptions = function() {
         var options;
         var category = $('select.new-tray-category').val();
-        if (category == 'tray') {
+        if (category == '') {
+            options = _.union(trays, collections);
+            options = _.sortBy(options, 'ItemDescription');
+        } else if (category == 'tray') {
             options = trays;
         } else if (category == 'collection') {
             options = collections;
-        } else {
-            options = _.union(trays, collections);
-            options = _.sortBy(options, 'ItemDescription');
-        }
+        } 
         
         var $newTraySelect = $('select.new-tray-select');
         $newTraySelect.empty();
@@ -1035,6 +1042,13 @@ define([
                 $newTraySelect.append($('<option></option>').val(traySet.ItemID)
                     .html(traySet.ItemDescription));
             });
+
+        if (category == '' || category == 'proposed') {
+            $.each(proposedTrays, function (index, traySet) {
+                $newTraySelect.append($('<option></option>').val('P:' + traySet.TrayProposalID)
+                    .html('PROPOSED - ' + traySet.TrayName));
+            });
+        }
     };
 
         var addNewItemSurgeryUse = function ($button) {
@@ -1178,22 +1192,31 @@ define([
         });
     };
 
-    var addNewTraySurgeryUse = function(button) {
+    var addNewTraySurgeryUse = function($button) {
         var itemId = $('.new-tray-select').val();
 
-        var items = [{
-            TrayID: null,
-            ItemID: itemId,
-            Quantity: null
-        }];
-
-        surgery.addSurgeryItem(surgeryId,
-            items,
-            function () {
+        if (itemId.indexOf('P:') >= 0) {
+            var trayProposalId = itemId.replace('P:', '');
+            surgery.addProposedTray(surgeryId, trayProposalId, function() {
                 $('#new-tray-modal').modal('hide');
 
                 reloadCountsModal();
             });
+        } else {
+            var items = [{
+                TrayID: null,
+                ItemID: itemId,
+                Quantity: null
+            }];
+
+            surgery.addSurgeryItem(surgeryId,
+                items,
+                function () {
+                    $('#new-tray-modal').modal('hide');
+
+                    reloadCountsModal();
+                });
+        }
     };
 
         var adjustCounts = function (countType, increment) {
@@ -1391,9 +1414,19 @@ define([
                             { ItemType: 'COLLECTION', Items: collection.CollectionItems, TrayOpened: (collection.CollectionItems.length > 0) });
                     });
 
+                    $.each(data.ProposedTrays, function (trayIndex, tray) {
+                        // create the tab
+                        $(tabElement(tray.TrayID, tray.TrayItems[0].TrayName, 'proposed-tab')).prependTo('#tray-tab-list');
+
+                        // create the tab content
+                        $(tabContent(tray.TrayID, 'tray')).prependTo('#tray-tab-content');
+
+                        setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.TrayID + '"]'),
+                            { ItemType: 'PROPOSED', Items: tray.TrayItems, TrayOpened: tray.TrayOpened });
+                    });
+
                     $.each(data.Trays, function (trayIndex, tray) {
                         // create the tab
-                        
                         $(tabElement(tray.TrayID, tray.TrayItems[0].TrayName, 'tray-tab')).prependTo('#tray-tab-list');
 
                         // create the tab content
@@ -1401,7 +1434,6 @@ define([
 
                         setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.TrayID + '"]'),
                             { ItemType: 'INSTRUMENT', Items: tray.TrayItems, TrayOpened: tray.TrayOpened });
-
                     });
 
                     $.each(data.CptCodes, function(cptIndex, cptCode) {
