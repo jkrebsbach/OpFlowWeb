@@ -10,6 +10,7 @@ define(['jquery',
         'select2',
         'opflow/model/tray-rationalization',
         'text!opflow/view/tray-rationalization/tray-status-log.html', 
+        'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',   
@@ -29,7 +30,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
-        statusLogTemplate, editModalTemplate,
+        statusLogTemplate, traySummaryTemplate, editModalTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
@@ -38,6 +39,7 @@ define(['jquery',
         manageProposalTemplate, manageProposalItems) {
 
         var compiledStatusLogTemplate = hbr.compile(statusLogTemplate);
+        var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
@@ -350,6 +352,7 @@ define(['jquery',
 
                 data.Categories = categories;
                 $('#proposed-tray-status').html(compiledStatusLogTemplate(data));
+                $('#proposed-tray-summary').html(compiledTraySummaryTemplate(data));
                 
                 $('.edit-tray-status').val(data.ProposedTray.Status);
                 $('.edit-tray-name').val(data.ProposedTray.TrayName);
