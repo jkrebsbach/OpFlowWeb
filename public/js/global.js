@@ -189,12 +189,12 @@ requirejs(['jquery',
     };
 
     var loadUser = function (currentUser) {
-        var isInternal = currentUser.RoleType == 'Internal';
-        var isAdmin = (currentUser.RoleType == 'Admin' || isInternal);
-        var isSales = (currentUser.RoleType == 'Sales' || isInternal);
-        var isCardUser = // Surgeon, PA, or Admin
-            (currentUser.RoleID == 1 || currentUser.RoleID == 5 || isAdmin);
-        var isVendorRep = currentUser.RoleID == 10;
+        currentUser.IsInternal = currentUser.RoleType == 'Internal';
+        currentUser.IsAdmin = (currentUser.RoleType == 'Admin' || currentUser.IsInternal);
+        currentUser.IsSales = (currentUser.RoleType == 'Sales' || currentUser.IsInternal);
+        currentUser.IsCardUser = // Surgeon, PA, or Admin
+            (currentUser.RoleID == 1 || currentUser.RoleID == 5 || currentUser.IsAdmin);
+        currentUser.IsVendorRep = currentUser.RoleID == 10;
 
         // Setup navigation bar per user permissions
         var context =
@@ -202,27 +202,27 @@ requirejs(['jquery',
             PageName: $('#page-topnav').data('page'),
             UserName: (currentUser.Title || '') + ' ' + (currentUser.LastName || ''),
             LocationName: currentUser.LocationName,
-            IsAdmin: isAdmin,
-            IsInternal: isInternal,
-            IsCardUser: isCardUser,
-            IsSales: isSales,
-            IsVendorRep: isVendorRep
+            IsAdmin: currentUser.IsAdmin,
+            IsInternal: currentUser.IsInternal,
+            IsCardUser: currentUser.IsCardUser,
+            IsSales: currentUser.IsSales,
+            IsVendorRep: currentUser.IsVendorRep
         };
 
         var compiledNavigationTemplate = hbr.compile(navigationTemplate);
         $('#page-topnav').html(compiledNavigationTemplate(context));
 
         // Check for element decoration indicating a restricted page
-        if (!isInternal && $('.opflow-restricted-page').length > 0) {
+        if (!currentUser.IsInternal && $('.opflow-restricted-page').length > 0) {
             window.location = '/Home.html';
         }
-        if (!isAdmin && $('.admin-restricted-page').length > 0) {
+        if (!currentUser.IsAdmin && $('.admin-restricted-page').length > 0) {
             window.location = '/Home.html';
         }
-        if (!isSales && $('.sales-restricted-page').length > 0) {
+        if (!currentUser.IsSales && $('.sales-restricted-page').length > 0) {
             window.location = '/Home.html';
         }
-        if (!isCardUser && $('.card-user-retricted-page').length > 0) {
+        if (!currentUser.IsCardUser && $('.card-user-retricted-page').length > 0) {
             window.location = '/Home.html';
         }
     };
