@@ -80,7 +80,7 @@ define(['jquery',
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#manage-tray-btn', manageProposals);
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
-        $('#tray-configuration-header').on('click', '.new-tray-btn', createProposal);
+        $('#config').on('click', '.new-tray-btn', createProposal);
         
         $('#tray-configuration-list').on('click', '.save-configuration-btn', saveTrayConfigurationInstruments);
         $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
