@@ -9,7 +9,6 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/model/tray-rationalization',
-        'text!opflow/view/tray-rationalization/tray-status-log.html', 
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
@@ -30,7 +29,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
-        statusLogTemplate, traySummaryTemplate, editModalTemplate,
+        traySummaryTemplate, editModalTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
@@ -38,7 +37,6 @@ define(['jquery',
         auditSummaryHeader, auditSummaryListTemplate,
         manageProposalTemplate, manageProposalItems) {
 
-        var compiledStatusLogTemplate = hbr.compile(statusLogTemplate);
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
@@ -66,7 +64,6 @@ define(['jquery',
         var trays = null;
         var surgeons = null;
         var cards = null;
-        var vendors = null;
         var questions = null;
         var vendor = false;
 
@@ -145,7 +142,6 @@ define(['jquery',
             surgeons = data.Surgeons;
             trays = data.Trays;
             cards = data.Cards;
-            vendors = data.Vendors;
             questions = data.Questions;
             vendor = data.Vendor;
 
@@ -265,8 +261,9 @@ define(['jquery',
             var trayName = $('.edit-tray-name').val();
             var trayStatus = $('.edit-tray-status').val();
             var vendorId = $('.edit-tray-vendor').val();
+            var phaseId = $('.edit-tray-phase').val();
 
-            trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId, function(data) {
+            trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId, phaseId, function(data) {
                 $('#edit-tray-proposal-modal').modal('hide');
                 refreshPage(trayProposalId);
             });
@@ -356,12 +353,12 @@ define(['jquery',
                 data.SourceQty = _.sumBy(activeInstruments, 'SourceQty');
 
                 data.Categories = categories;
-                $('#proposed-tray-status').html(compiledStatusLogTemplate(data));
                 $('#proposed-tray-summary').html(compiledTraySummaryTemplate(data));
                 
                 $('.edit-tray-status').val(data.ProposedTray.Status);
                 $('.edit-tray-name').val(data.ProposedTray.TrayName);
                 $('.edit-tray-vendor').val(data.ProposedTray.VendorID);
+                $('.edit-tray-phase').val(data.ProposedTray.TrayProposalPhaseID);
                 
                 $('#tray-configuration-list #items').html(compiledConfigItemList(data));
                 $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
