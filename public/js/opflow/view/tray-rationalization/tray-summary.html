@@ -3,16 +3,15 @@
     <div class="col-xs-2">
         <div style="height: 35px;">Specialty:</div>
         <div style="height: 35px;">Phase Status:</div>
-        <div style="height: 35px;">Statis:</div>
+        <div style="height: 35px;">Status:</div>
     </div>
     <div class="col-xs-3">
         <div style="height: 35px;">{{ProposedTray.Specialty}}</div>
         <div style="height: 35px;">{{ProposedTray.TrayProposalPhase}}</div>
-        <div style="">
-            {{#each StatusLog}}
-            <p>Status - {{StatusName}} by {{StatusUser}} at {{formatDate StatusDate 'MM/DD/YYYY'}}</p>
-            {{/each}}
-            <p>Current Status: {{ProposedTray.StatusName}}</p>
+        <div style="height: 35px;">{{ProposedTray.StatusName}} - 
+            <a id="tray-status-history-btn" href="#" class="icon">
+                History <em class="icon-clock"></em>
+            </a>
         </div>
     </div>
     <div class="col-xs-5">
