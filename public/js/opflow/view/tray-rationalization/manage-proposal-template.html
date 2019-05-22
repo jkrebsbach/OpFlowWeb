@@ -1,4 +1,36 @@
 <div class="container">
+    {{#if TrayProposalID}}
+    <div class="row config-edit-tray">
+        <div class="col-xs-3">
+            Tray Name
+        </div>
+        <div class="col-xs-9 edit-tray-name-pnl">
+            {{TrayName}}
+        </div>
+    </div>
+    {{else}}
+    <div class="row config-new-tray">
+        <div class="col-xs-3">
+            Tray Name
+        </div>
+        <div class="col-xs-9">
+            <input type="text" class="form-control new-tray-name" />
+        </div>
+    </div>
+    <div class="row config-new-tray">
+        <div class="col-xs-3">
+            Specialty
+        </div>
+        <div class="col-xs-9">
+            <select class="form-control new-tray-specialty">
+                <option value=""></option>
+                {{#each Specialties}}
+                <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+    {{/if}}
     <div class="row">
         <div class="col-sm-2">Specialty</div>
         <div class="col-sm-2">

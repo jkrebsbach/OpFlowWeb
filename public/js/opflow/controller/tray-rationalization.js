@@ -217,12 +217,19 @@ define(['jquery',
             }
 
             var trayName = $('.new-tray-name').val();
+            var specialtyId = $('.new-tray-specialty').val();
             var $proposalDetail = $('.proposal-header');
             var proposedTrayId = $proposalDetail.data('proposed-tray-id');
 
-            if (proposedTrayId == null && trayName == '') {
-                alert('No name for new tray');
-                return;
+            if (proposedTrayId == null) {
+                if (trayName == '') {
+                    alert('No name for new tray');
+                    return;
+                }
+                if (specialtyId == '') {
+                    alert('No specialty for new tray');
+                    return;
+                }
             }
 
             trayRationalization.addProposedTrayItems(proposedTrayId, trayName, instruments, function(proposedTrayId) {
@@ -261,9 +268,15 @@ define(['jquery',
             var trayName = $('.edit-tray-name').val();
             var trayStatus = $('.edit-tray-status').val();
             var vendorId = $('.edit-tray-vendor').val();
+            var specialtyId = $('.edit-tray-specialty').val();
             var phaseId = $('.edit-tray-phase').val();
 
-            trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId, phaseId, function(data) {
+            if (specialtyId == '') {
+                alert('Specialty is required');
+                return;
+            }
+
+            trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId, specialtyId, phaseId, function(data) {
                 $('#edit-tray-proposal-modal').modal('hide');
                 refreshPage(trayProposalId);
             });
@@ -276,21 +289,12 @@ define(['jquery',
         var showConfigureModal = function(proposedTrayId) {
             var $modal = $('#configure-tray-modal');
             $modal.modal('show');
-
-            if (proposedTrayId == null) {
-                $('.config-new-tray').show();
-                $('.config-edit-tray').hide();
-
-                $('.new-tray-name').val('');
-            } else {
-                $('.config-new-tray').hide();
-                $('.config-edit-tray').show();
-
-                var trayName = $('.configure-tray-select option:selected').text();
-                $('.edit-tray-name-pnl').text(trayName);
-            }
+            
+            var trayName = $('.configure-tray-select option:selected').text().trim();
 
             var context = {
+                TrayProposalID: proposedTrayId,
+                TrayName: trayName,
                 Specialties: specialties,
                 Trays: trays,
                 Surgeons: surgeons,
@@ -302,7 +306,7 @@ define(['jquery',
 
             var $proposalDetail = $('.proposal-header');
             $proposalDetail.html(compiledManageProposal(context));
-
+            
             $proposalDetail.data('proposed-tray-id', proposedTrayId);
             
             $proposalDetail.find('.config-specialty').select2({ width: '400px' })
@@ -358,6 +362,7 @@ define(['jquery',
                 $('.edit-tray-status').val(data.ProposedTray.Status);
                 $('.edit-tray-name').val(data.ProposedTray.TrayName);
                 $('.edit-tray-vendor').val(data.ProposedTray.VendorID);
+                $('.edit-tray-specialty').val(data.ProposedTray.SpecialtyID);
                 $('.edit-tray-phase').val(data.ProposedTray.TrayProposalPhaseID);
                 
                 $('#tray-configuration-list #items').html(compiledConfigItemList(data));
@@ -689,7 +694,7 @@ define(['jquery',
 
         var editProposedItem = function() {
             var proposedTrayId = $('.configure-tray-select').val();
-            var proposedTrayName = $('.configure-tray-select option:selected').text();
+            var proposedTrayName = $('.configure-tray-select option:selected').text().trim();
             var $modal = $('#edit-tray-instrument-modal');
             var $button = $(this);
             
