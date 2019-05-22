@@ -1,3 +1,18 @@
-{{#each StatusLog}}
-<p>Status - {{StatusName}} by {{StatusUser}} at {{formatDate StatusDate 'MM/DD/YYYY'}}</p>
-{{/each}}
+<table class="table">
+    <thead>
+    <tr>
+        <th>Status</th>
+        <th>User</th>
+        <th>Date</th>
+    </tr>
+    </thead>
+    <tbody>
+    {{#each this}}
+    <tr>
+        <td>{{StatusName}}</td>
+        <td>{{StatusUser}}</td>
+        <td>{{formatDate StatusDate 'MM/DD/YYYY'}}</td>
+    </tr>
+    {{/each}}
+    </tbody>
+</table>

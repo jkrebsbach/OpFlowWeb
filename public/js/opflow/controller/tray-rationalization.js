@@ -270,7 +270,11 @@ define(['jquery',
             
             var trayProposalId = $('.configure-tray-select').val();
             trayRationalization.getStatusLog(trayProposalId, function(data) {
-                $('#tray-history-pnl').html(compiledHistoryTemplate(data));
+                if (data.length == 0) {
+                    $('#tray-history-pnl').html('No history available');
+                } else {
+                    $('#tray-history-pnl').html(compiledHistoryTemplate(data));
+                }
             });
         };
         var editTrayProposal = function(e) {
