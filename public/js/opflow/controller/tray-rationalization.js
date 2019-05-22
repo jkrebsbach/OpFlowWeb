@@ -11,6 +11,7 @@ define(['jquery',
         'opflow/model/tray-rationalization',
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
+        'text!opflow/view/tray-rationalization/tray-history-list.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',   
         'text!opflow/view/tray-rationalization/tray-configuration-card-list.html',  
@@ -29,7 +30,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
-        traySummaryTemplate, editModalTemplate,
+        traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
@@ -39,6 +40,7 @@ define(['jquery',
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
+        var compiledHistoryTemplate = hbr.compile(trayHistoryTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
         var compiledConfigCardList = hbr.compile(configurationCardListTemplate);
@@ -265,6 +267,11 @@ define(['jquery',
             e.preventDefault();
 
             $('#tray-history-modal').modal('show');
+            
+            var trayProposalId = $('.configure-tray-select').val();
+            trayRationalization.getStatusLog(trayProposalId, function(data) {
+                $('#tray-history-pnl').html(compiledHistoryTemplate(data));
+            });
         };
         var editTrayProposal = function(e) {
             $('#edit-tray-proposal-modal').modal('show');
