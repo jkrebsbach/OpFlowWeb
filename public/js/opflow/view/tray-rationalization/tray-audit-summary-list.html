@@ -11,6 +11,12 @@
                 Proposed Tray Name
             </th>
             <th>
+                Current Status
+            </th>
+            <th>
+                Phase
+            </th>
+            <th>
                 Source Trays
             </th>
             <th>
@@ -25,24 +31,30 @@
             <th>
                 Auditor
             </th>
+            <th>
+                Audit Status
+            </th>
         </tr>
     </thead>
     <tbody>
         {{#each this}}
-    <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}" data-specialty-id="{{SpecialtyID}}" data-type="{{AuditType}}">
-        <td>{{AuditType}}</td>
-        <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
-        <td>{{ProposedTrayName}}</td>
-        <td>
-            {{#each SourceTrays}}
-            <p class="source-tray" data-tray-id="{{TrayID}}">{{TrayName}}</p>
-            {{/each}}
-        </td>
-        <td>{{SurgeonName}}</td>
-        <td>{{RoomDescription}}</td>
-        <td>{{ScrubTechUser}}</td>
-        <td>{{AuditUser}}</td>
-    </tr>
+        <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}" data-specialty-id="{{SpecialtyID}}" data-type="{{AuditType}}">
+            <td>{{AuditType}}</td>
+            <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
+            <td>{{ProposedTrayName}}</td>
+            <td>{{TrayStatus}}</td>
+            <td>{{TrayProposalPhase}}</td>
+            <td>
+                {{#each SourceTrays}}
+                <p class="source-tray" data-tray-id="{{TrayID}}">{{TrayName}}</p>
+                {{/each}}
+            </td>
+            <td>{{SurgeonName}}</td>
+            <td>{{RoomDescription}}</td>
+            <td>{{ScrubTechUser}}</td>
+            <td>{{AuditUser}}</td>
+            <td>{{ResearchStatus}}</td>
+        </tr>
         {{/each}}
     </tbody>
 </table>
