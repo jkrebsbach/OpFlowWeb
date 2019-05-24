@@ -10,7 +10,7 @@
 </div>
 <hr />
 <div>Instruments</div>
-<table>
+<table style="width: 300px;">
     <thead>
         <tr>
             <th>Instrument</th>
@@ -28,7 +28,7 @@
 </table>
 <hr />
 <div>Counts</div>
-<table>
+<table style="width: 500px;">
     <thead>
         <tr>
             <th>Surgeon</th>
@@ -40,17 +40,17 @@
     <tbody>
         {{#each Counts}}
         <tr>
-            <td>{{Surgeon}}</td>
-            <td>{{Procedure}}</td>
-            <td>{{Date}}</td>
-            <td>{{Used}}</td>
+            <td>{{SurgeonName}}</td>
+            <td>{{Procedure}} {{CptCode1}} {{CptCode2}} {{CptCode3}}</td>
+            <td>{{formatDate ScheduleTime 'M/D/YYYY'}}</td>
+            <td>{{UsedInstruments}}</td>
         </tr>
         {{/each}}
     </tbody>
 </table>
 <hr />
 <div>Audits</div>
-<table>
+<table style="width: 700px;">
     <thead>
         <tr>
             <th>Auditor</th>
@@ -63,11 +63,11 @@
     <tbody>
         {{#each Audits}}
         <tr>
-            <td>{{Auditor}}</td>
-            <td>{{Surgeon}}</td>
-            <td>{{Procedure}}</td>
-            <td>{{Date}}</td>
-            <td>{{Used}}</td>
+            <td>{{AuditUser}}</td>
+            <td>{{SurgeonName}}</td>
+            <td>{{Procedure}} {{CptCode1}} {{CptCode2}} {{CptCode3}}</td>
+            <td>{{formatDate ScheduleTime 'M/D/YYYY'}}</td>
+            <td>{{UsedInstruments}}</td>
         </tr>
         {{/each}}
     </tbody>
