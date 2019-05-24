@@ -110,9 +110,9 @@ define(['jquery',
 
         $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
         $('#counts').on('click', '.add-case-btn', showSearchCountCase);
-        $('#counts').on('click', '#summary-download-btn', downloadSummary);
-        $('#counts').on('click', '#approval-upload-btn', uploadApproval);
-        $('#counts').on('click', '#approval-download-btn', downloadApproval);
+        $('#approval').on('click', '#summary-download-btn', downloadSummary);
+        $('#approval').on('click', '#approval-upload-btn', uploadApproval);
+        $('#approval').on('click', '#approval-download-btn', downloadApproval);
 
         $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
         $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
@@ -843,9 +843,9 @@ define(['jquery',
         var downloadSummary = function() {
             var trayProposalId = $('.configure-tray-select').val();
             
-            trayRationalization.DownloadTraySummary(trayProposalId, function(data) {
+            trayRationalization.getTraySummary(trayProposalId, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
-                var filename = proposedName + ' Tray Approval.pdf';
+                var filename = proposedName + ' Tray Summary.pdf';
                 var contentType = 'data: application/pdf';
                 download(data, filename, contentType);
             });
@@ -857,7 +857,14 @@ define(['jquery',
 
         var downloadApproval = function(e) {
             e.preventDefault();
-            alert('APPROVAL DOWNLOAD');
+            var trayProposalId = $('.configure-tray-select').val();
+            
+            trayRationalization.getTrayApproval(trayProposalId, function(data) {
+                var proposedName = $('.configure-tray-select option:selected').text().trim();
+                var filename = proposedName + ' Tray Approval.pdf';
+                var contentType = 'data: application/pdf';
+                download(data, filename, contentType);
+            });
         };
 
         var searchAuditCase = function() {

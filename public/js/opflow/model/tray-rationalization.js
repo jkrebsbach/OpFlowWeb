@@ -102,6 +102,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getTraySummary: function(trayProposalId, successCallback) {
+            opflowXhr.getFile(
+                '/api/trayproposal/traySummary/' + trayProposalId,
+                {
+                },
+                successCallback
+            );
+        },
+
+        getTrayApproval: function(trayProposalId, successCallback) {
+            opflowXhr.getFile(
+                '/api/trayproposal/trayApproval/' + trayProposalId,
+                {
+                },
+                successCallback
+            );
+        },
+
         searchCases: function (trayProposalId, surgeonUserId, specialtyId, trayId, cardId, beginDate, endDate, target, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/searchCases',
