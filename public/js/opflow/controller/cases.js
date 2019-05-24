@@ -471,6 +471,7 @@ define(['jquery',
                     schedule.showPatient = (patientFilter === '' || lastName.indexOf(patientFilter) !== -1
                         || firstName.indexOf(patientFilter) !== -1) ? '' : 'display:none;';
                     schedule.showAudit = schedule.AuditSurgery ? 'background-color:pink;' : '';
+                    schedule.showCount = schedule.CountSurgery ? 'background-color:lightgreen;' : '';
                 });
 
                 var compiledHeader = hbr.compile(surgeryTemplate);

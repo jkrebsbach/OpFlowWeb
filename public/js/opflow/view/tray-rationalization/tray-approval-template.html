@@ -72,3 +72,10 @@
         {{/each}}
     </tbody>
 </table>
+<button id="summary-download-btn" class="btn btn-success">Download PDF</button>
+<button id="approval-upload-btn" class="btn btn-success">Upload Signed PDF</button>
+{{#if ReceivedPDF}}
+Approval not yet uploaded
+{{else}}
+Approval uploaded: {{ReceivedPDF}} <a href="#" id="approval-download-btn">Download Approval</a>
+{{/if}}

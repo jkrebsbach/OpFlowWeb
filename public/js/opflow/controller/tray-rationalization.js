@@ -110,6 +110,9 @@ define(['jquery',
 
         $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
         $('#counts').on('click', '.add-case-btn', showSearchCountCase);
+        $('#counts').on('click', '#summary-download-btn', downloadSummary);
+        $('#counts').on('click', '#approval-upload-btn', uploadApproval);
+        $('#counts').on('click', '#approval-download-btn', downloadApproval);
 
         $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
         $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
@@ -835,6 +838,26 @@ define(['jquery',
             $('.audit-case-search-btn').data('target', 'A');
             $('.add-selected-cases-btn').data('target', 'C');
             $('#tray-audit-modal').modal('show');
+        };
+
+        var downloadSummary = function() {
+            var trayProposalId = $('.configure-tray-select').val();
+            
+            trayRationalization.DownloadTraySummary(trayProposalId, function(data) {
+                var proposedName = $('.configure-tray-select option:selected').text().trim();
+                var filename = proposedName + ' Tray Approval.pdf';
+                var contentType = 'data: application/pdf';
+                download(data, filename, contentType);
+            });
+        };
+
+        var uploadApproval = function() {
+            alert('UPLOAD APPROVAL');
+        };
+
+        var downloadApproval = function(e) {
+            e.preventDefault();
+            alert('APPROVAL DOWNLOAD');
         };
 
         var searchAuditCase = function() {
