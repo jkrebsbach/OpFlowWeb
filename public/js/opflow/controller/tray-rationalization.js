@@ -23,6 +23,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-venn-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-count-list.html', 
+        'text!opflow/view/tray-rationalization/tray-approval-template.html', 
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
         'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
@@ -34,7 +35,7 @@ define(['jquery',
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
-        auditListTemplate, countListTemplate, auditSearchModal, auditCaseListTemplate,
+        auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate,
         manageProposalTemplate, manageProposalItems) {
 
@@ -52,6 +53,7 @@ define(['jquery',
         var compiledVennList = hbr.compile(vennListTemplate);
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledCountList = hbr.compile(countListTemplate);
+        var compiledApprovalTemplate = hbr.compile(approvalTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
@@ -386,6 +388,7 @@ define(['jquery',
                 $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data));
                 $('#tray-configuration-list #tray-count-list').html(compiledCountList(data));
+                $('#tray-configuration-list #tray-approval').html(compiledApprovalTemplate(data));
                 
                 if (data.ReadOnly) {
                     $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');

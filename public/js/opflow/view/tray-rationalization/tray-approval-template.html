@@ -1,0 +1,74 @@
+<div>
+    Tray Name: {{ProposedTray.TrayName}}
+</div>
+<hr />
+<div>
+    <div>Source Trays:</div>
+    {{#each SourceTrays}}
+    <div>{{TrayName}}</div>
+    {{/each}}
+</div>
+<hr />
+<div>Instruments</div>
+<table>
+    <thead>
+        <tr>
+            <th>Instrument</th>
+            <th>Quantity</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Instruments}}
+        <tr>
+            <td>{{InstrumentName}}</td>
+            <td>{{Quantity}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<hr />
+<div>Counts</div>
+<table>
+    <thead>
+        <tr>
+            <th>Surgeon</th>
+            <th>Procedure</th>
+            <th>Date</th>
+            <th>Used</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Counts}}
+        <tr>
+            <td>{{Surgeon}}</td>
+            <td>{{Procedure}}</td>
+            <td>{{Date}}</td>
+            <td>{{Used}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<hr />
+<div>Audits</div>
+<table>
+    <thead>
+        <tr>
+            <th>Auditor</th>
+            <th>Surgeon</th>
+            <th>Procedure</th>
+            <th>Date</th>
+            <th>Used</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Audits}}
+        <tr>
+            <td>{{Auditor}}</td>
+            <td>{{Surgeon}}</td>
+            <td>{{Procedure}}</td>
+            <td>{{Date}}</td>
+            <td>{{Used}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
