@@ -202,6 +202,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        putApproval: function (trayProposalId, filePayload, successCallback) {
+            opflowXhr.putFile(
+                '/api/trayproposal/trayApproval/' + trayProposalId,
+                filePayload,
+                successCallback
+            );
+        },
         
         updateCaseAudit: function (trayProposalId, surgeryId, scrubTechUserId, target, successCallback) {
             opflowXhr.put(

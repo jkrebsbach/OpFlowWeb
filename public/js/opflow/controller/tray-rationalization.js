@@ -135,6 +135,12 @@ define(['jquery',
         $('#audit-summary').on('click', '#summary-audit-export-btn', summaryAuditExport);
         $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
         $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
+        
+        // Event handler for File Import submit button
+        $('#file-upload-form').submit(function(e) {
+            e.preventDefault();
+            uploadApprovalExecute();
+        });
 
         refreshPage();
     };
@@ -842,8 +848,11 @@ define(['jquery',
 
         var downloadSummary = function() {
             var trayProposalId = $('.configure-tray-select').val();
+            $('#please-wait-modal').modal('show');
             
             trayRationalization.getTraySummary(trayProposalId, function(data) {
+                $('#please-wait-modal').modal('hide');
+
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
                 var filename = proposedName + ' Tray Summary.pdf';
                 var contentType = 'data: application/pdf';
@@ -852,7 +861,31 @@ define(['jquery',
         };
 
         var uploadApproval = function() {
-            alert('UPLOAD APPROVAL');
+            $('#upload-approval-modal').modal('show');
+        };
+
+        var uploadApprovalExecute = function() {
+            var fileSource = $('#import-file-source')[0];
+
+            if (fileSource.files.length == 0) {
+                alert('Please select a file to import');
+                return;
+            }
+            
+            var trayProposalId = $('.configure-tray-select').val();
+            var file = fileSource.files[0];
+
+            var formData = new FormData();
+            formData.append('filename', file, file.name);
+
+            $('#please-wait-modal').modal('show');
+
+            trayRationalization.putApproval(trayProposalId,
+                formData,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+                    refreshPage(trayProposalId);
+                });
         };
 
         var downloadApproval = function(e) {
