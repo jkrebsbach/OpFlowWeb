@@ -74,8 +74,8 @@
 </table>
 <button id="summary-download-btn" class="btn btn-success">Download PDF</button>
 <button id="approval-upload-btn" class="btn btn-success">Upload Signed PDF</button>
-{{#if ReceivedPDF}}
-Approval not yet uploaded
+{{#if ProposedTray.ApprovalUpload}}
+Approval uploaded: {{ProposedTray.ApprovalUpload}} <a href="#" id="approval-download-btn">Download Approval</a>
 {{else}}
-Approval uploaded: {{ReceivedPDF}} <a href="#" id="approval-download-btn">Download Approval</a>
+Approval not yet uploaded
 {{/if}}
