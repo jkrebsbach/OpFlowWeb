@@ -143,10 +143,11 @@ define([
         var surgeonId = $countSummary.find('.rationalization-surgeon').val();
         var roomGroupId = $countSummary.find('.rationalization-room-group').val();
         var cardId = $countSummary.find('.rationalization-card').val();
+        var order = $countSummary.find('.rationalization-order').val();
 
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
 
-        analytics.countSummary(specialtyId, surgeonId, roomGroupId, cardId, function(data) {
+        analytics.countSummary(specialtyId, surgeonId, roomGroupId, cardId, order, function(data) {
             countSummaryChart.data.labels = data.Specialties;
 
             countSummaryChart.data.datasets[0].data = data.TrayCount;
@@ -210,10 +211,11 @@ define([
         var surgeonId = $countSummary.find('.rationalization-surgeon').val();
         var roomGroupId = $countSummary.find('.rationalization-room-group').val();
         var cardId = $countSummary.find('.rationalization-card').val();
+        var order = $countSummary.find('.rationalization-order').val();
         
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
 
-        analytics.countSummaryByCard(specialtyId, surgeonId, roomGroupId, cardId, function(data) {
+        analytics.countSummaryByCard(specialtyId, surgeonId, roomGroupId, cardId, order, function(data) {
             countSummaryByCardChart.data.labels = data.Cards;
 
             countSummaryByCardChart.data.datasets[0].data = data.TrayCount;
@@ -286,8 +288,9 @@ define([
         var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
         var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
         var trayId = $trayRationalization.find('.rationalization-tray').val();
+        var order = $trayRationalization.find('.rationalization-order').val();
 
-        analytics.trayRationalization(specialtyId, surgeonId, trayId, function(data) {
+        analytics.trayRationalization(specialtyId, surgeonId, trayId, order, function(data) {
             trayRationalizationChart.data.labels = data.Trays;
 
             trayRationalizationChart.data.datasets[0].data = data.CaseCount;

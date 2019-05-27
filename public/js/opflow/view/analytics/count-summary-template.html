@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col col-3 col-lg-3">
+    <div class="col col-2 col-lg-2">
         Specialty
         <select class="rationalization-specialty select2">
             <option value="">All</option>
@@ -8,7 +8,7 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-3 col-lg-3">
+    <div class="col col-2 col-lg-2">
         Surgeon
         <select class="rationalization-surgeon select2">
             <option value="">All</option>
@@ -17,7 +17,7 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-3 col-lg-3">
+    <div class="col col-2 col-lg-2">
         Room Group
         <select class="rationalization-room-group select2">
             <option value="">All</option>
@@ -26,9 +26,16 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-3 col-lg-3">
+    <div class="col col-2 col-lg-2">
         Card
-        <select class="rationalization-card select2">
+        <select class="rationalization-card select2"></select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Order By
+        <select class="rationalization-order select2">
+            <option value="count">Tray Count High/Low</option>
+            <option value="specialty">Specialty Alpha</option>
+            <option value="card">Card Name Alpha</option>
         </select>
     </div>
 </div>

@@ -23,39 +23,42 @@ define([
             );
         },
 
-        countSummary: function(specialtyId, surgeonId, roomGroupId, cardId, successCallback) {
+        countSummary: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
             opflowXhr.get(
                 '/api/analytics/countSummary',
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     roomGroupId: roomGroupId,
-                    cardId: cardId
+                    cardId: cardId,
+                    order: order
                 },
                 successCallback
             );
         },
 
-        countSummaryByCard: function(specialtyId, surgeonId, roomGroupId, cardId, successCallback) {
+        countSummaryByCard: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
             opflowXhr.get(
                 '/api/analytics/countSummaryByCard',
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     roomGroupId: roomGroupId,
-                    cardId: cardId
+                    cardId: cardId,
+                    order: order
                 },
                 successCallback
             );
         },
 
-        trayRationalization: function(specialtyId, surgeonId, trayId, successCallback) {
+        trayRationalization: function(specialtyId, surgeonId, trayId, order, successCallback) {
             opflowXhr.get(
                 '/api/analytics/trayRationalization',
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
-                    trayId: trayId
+                    trayId: trayId,
+                    order: order
                 },
                 successCallback
             );

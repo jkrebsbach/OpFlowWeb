@@ -1,8 +1,6 @@
 <div class="row">
     <div class="col col-2 col-lg-2">
         Specialty
-    </div>
-    <div class="col col-2 col-lg-2">
         <select class="rationalization-specialty select2">
             <option value="">All</option>
             {{#each Specialties}}
@@ -12,8 +10,6 @@
     </div>
     <div class="col col-2 col-lg-2">
         Surgeon
-    </div>
-    <div class="col col-2 col-lg-2">
         <select class="rationalization-surgeon select2">
             <option value="">All</option>
             {{#each Surgeons}}
@@ -23,13 +19,21 @@
     </div>
     <div class="col col-2 col-lg-2">
         Tray
-    </div>
-    <div class="col col-2 col-lg-2">
         <select class="rationalization-tray select2">
             <option value="">All</option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Order By
+        <select class="rationalization-order select2">
+            <option value="count">Case Count</option>
+            <option value="instrument_nbr">Max # of Inst</option>
+            <option value="instrument_avg">Avg Instruments</option>
+            <option value="tray_open">Trays Opened</option>
+            <option value="tray_name">Tray Name</option>
         </select>
     </div>
 </div>
