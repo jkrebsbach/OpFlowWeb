@@ -75,7 +75,7 @@
 <button id="summary-download-btn" class="btn btn-success">Download PDF</button>
 <button id="approval-upload-btn" class="btn btn-success">Upload Signed PDF</button>
 {{#if ProposedTray.ApprovalUpload}}
-Approval uploaded: {{ProposedTray.ApprovalUpload}} <a href="#" id="approval-download-btn">Download Approval</a>
+Approval uploaded: {{formatDate ProposedTray.ApprovalUpload 'M/D/YYYY HH:mm'}} <a href="#" id="approval-download-btn">Download Approval</a>
 {{else}}
 Approval not yet uploaded
 {{/if}}

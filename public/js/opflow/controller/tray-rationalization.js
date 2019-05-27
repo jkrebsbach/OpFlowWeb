@@ -877,7 +877,8 @@ define(['jquery',
 
             var formData = new FormData();
             formData.append('filename', file, file.name);
-
+            
+            $('#upload-approval-modal').modal('hide');
             $('#please-wait-modal').modal('show');
 
             trayRationalization.putApproval(trayProposalId,
