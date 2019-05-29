@@ -36,6 +36,7 @@
     <thead>
         <tr>
             <th>Surgeon</th>
+            <th>Times</th>
             <th>Procedure</th>
             <th>Date</th>
             <th>Used</th>
@@ -45,6 +46,7 @@
         {{#each Counts}}
         <tr>
             <td>{{SurgeonName}}</td>
+            <td>{{SurgeonAuditCount}}</td>
             <td>{{Procedure}} {{CptCode1}} {{CptCode2}} {{CptCode3}}</td>
             <td>{{formatDate ScheduleTime 'M/D/YYYY'}}</td>
             <td>{{UsedInstruments}}</td>
@@ -59,9 +61,11 @@
         <tr>
             <th>Auditor</th>
             <th>Surgeon</th>
+            <th>Times</th>
             <th>Procedure</th>
             <th>Date</th>
             <th>Used</th>
+            <th>Comments</th>
         </tr>
     </thead>
     <tbody>
@@ -69,9 +73,11 @@
         <tr>
             <td>{{AuditUser}}</td>
             <td>{{SurgeonName}}</td>
+            <td>{{SurgeonAuditCount}}</td>
             <td>{{Procedure}} {{CptCode1}} {{CptCode2}} {{CptCode3}}</td>
             <td>{{formatDate ScheduleTime 'M/D/YYYY'}}</td>
             <td>{{UsedInstruments}}</td>
+            <td>{{AuditComments}}</td>
         </tr>
         {{/each}}
     </tbody>
