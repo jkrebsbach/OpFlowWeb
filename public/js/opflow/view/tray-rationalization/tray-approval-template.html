@@ -9,22 +9,24 @@
     {{/each}}
 </div>
 <hr />
-<div>Instruments</div>
+<div>Source Trays Instruments:</div>
 <table style="width: 300px;">
     <thead>
-        <tr>
-            <th>Instrument</th>
-            <th>Quantity</th>
-        </tr>
+    <tr>
+        <th>Tray</th>
+        <th>Instrument</th>
+        <th>Quantity</th>
+    </tr>
     </thead>
-    <tbody>
-        {{#each Instruments}}
+    <body>
+        {{#each SourceTrayInstruments}}
         <tr>
+            <td>{{TrayName}}</td>
             <td>{{InstrumentName}}</td>
             <td>{{Quantity}}</td>
         </tr>
         {{/each}}
-    </tbody>
+    </body>
 </table>
 <hr />
 <div>Counts</div>
@@ -68,6 +70,40 @@
             <td>{{Procedure}} {{CptCode1}} {{CptCode2}} {{CptCode3}}</td>
             <td>{{formatDate ScheduleTime 'M/D/YYYY'}}</td>
             <td>{{UsedInstruments}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<hr />
+<div>Configuration</div>
+<table style="width: 700px;">
+    <thead>
+        <tr>
+            <th>Seq&nbsp;</th>
+            <th>Instrument</th>
+            <th>Source Tray</th>
+            <th>Source Qty</th>
+            <th>Avg Qty Used</th>
+            <th>Reason Code</th>
+            <th>Proposed Qty</th>
+            <th>Comments</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Instruments}}
+        <tr>
+            <td>{{Sequence}}</td>
+            <td>{{InstrumentName}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{SourceQty}}</td>
+            <td>{{formatNumber AvgUsed 2}}</td>
+            <td>
+                {{#ifvalue Reason value='U'}} Usage {{/ifvalue}}
+                {{#ifvalue Reason value='S'}} Safety {{/ifvalue}}
+                {{#ifvalue Reason value='B'}} Buffer {{/ifvalue}}
+            </td>
+            <td>{{Quantity}}</td>
+            <td>{{Comments}}</td>
         </tr>
         {{/each}}
     </tbody>
