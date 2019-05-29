@@ -9,8 +9,8 @@
     {{/each}}
 </div>
 <hr />
-<div>Source Trays Instruments:</div>
-<table style="width: 300px;">
+<div>Source Tray Instruments:</div>
+<table style="width: 700px;">
     <thead>
     <tr>
         <th>Tray</th>
@@ -18,15 +18,17 @@
         <th>Quantity</th>
     </tr>
     </thead>
-    <body>
-        {{#each SourceTrayInstruments}}
+    <tbody>
+    {{#each SourceTrays}}
+        {{#each Instruments}}
         <tr>
             <td>{{TrayName}}</td>
             <td>{{InstrumentName}}</td>
             <td>{{Quantity}}</td>
         </tr>
         {{/each}}
-    </body>
+    {{/each}}
+    </tbody>
 </table>
 <hr />
 <div>Counts</div>
