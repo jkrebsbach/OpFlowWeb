@@ -37,14 +37,18 @@
             <td>{{TrayName}}</td>
             <td>{{formatNumber OverlapPcnt 2}} % ({{UsedInstruments}} / {{CommonInstruments}})</td>
             <td>{{TimesUsed}}</td>
-            <td><input type="checkbox" class="configuration-card-chk" /></td>
+            <td><input type="checkbox" class="configuration-card-chk"
+                       {{#if ReplaceCard}}
+                       checked="checked"
+                       {{/if}}
+                       /></td>
         </tr>
         {{/each}}
     </tbody>
 </table>
 <div class="row">
     <div class="col-xs-6">
-        <button class="btn btn-info">Save Tray to Card Assignment</button>
+        <button class="btn btn-info save-tray-card-btn">Save Tray to Card Assignment</button>
         <button class="btn btn-info export-configuration-card-btn">Export Assignments</button>
     </div>
 </div>

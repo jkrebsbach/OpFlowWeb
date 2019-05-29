@@ -89,6 +89,7 @@ define(['jquery',
         
         $('#tray-configuration-list').on('click', '.save-configuration-btn', saveTrayConfigurationInstruments);
         $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
+        $('#tray-configuration-list').on('click', '.save-tray-card-btn', saveTrayCardConfiguration);
         $('#tray-configuration-list').on('click', '.export-configuration-card-btn', exportCardConfiguration);
         $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
         $('#tray-configuration-list').on('click', '.refresh-config-btn', setupConfiguration);
@@ -509,6 +510,35 @@ define(['jquery',
                     : proposedName + ' Proposed Tray Configuration - SPECIALIST.csv');
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
+            });
+        };
+
+        var saveTrayCardConfiguration = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+            
+            if (proposedTrayId == null || proposedTrayId == '')
+                return;
+
+            var selectedTrays = new Array();
+            $.each($('.configuration-card-row'), function() {
+                var $cardRow = $(this);
+
+                var exportItem = $cardRow.find('.configuration-card-chk').is(':checked');
+                if (exportItem) {
+                    selectedTrays.push({
+                        CardID: $cardRow.data('card-id'),
+                        TrayID: $cardRow.data('tray-id')
+                    });
+                }
+            });
+
+            if (selectedTrays.length == 0) {
+                alert('No trays selected');
+                return;
+            }
+
+            trayRationalization.putCardListExport(proposedTrayId, selectedTrays, function(data) {
+                alert('Saved');
             });
         };
 

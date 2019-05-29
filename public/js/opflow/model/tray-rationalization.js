@@ -58,6 +58,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        putCardListExport: function(trayProposalId, trays, successCallback) {
+            opflowXhr.put(
+                '/api/trayproposal/cardList/' + trayProposalId,
+                {
+                    Trays: trays
+                },
+                successCallback
+            );
+        },
+
         getCardListExport: function(trayProposalId, trays, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/trayproposal/cardList/csv/' + trayProposalId,
