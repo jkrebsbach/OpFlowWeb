@@ -12,14 +12,14 @@
 <div>Source Tray Instruments:</div>
 <table style="width: 700px;">
     <thead>
-    <tr>
-        <th>Tray</th>
-        <th>Instrument</th>
-        <th>Quantity</th>
-    </tr>
+        <tr>
+            <th>Tray</th>
+            <th>Instrument</th>
+            <th>Quantity</th>
+        </tr>
     </thead>
     <tbody>
-    {{#each SourceTrays}}
+        {{#each SourceTrays}}
         {{#each Instruments}}
         <tr>
             <td>{{TrayName}}</td>
@@ -27,7 +27,7 @@
             <td>{{Quantity}}</td>
         </tr>
         {{/each}}
-    {{/each}}
+        {{/each}}
     </tbody>
 </table>
 <hr />
@@ -116,10 +116,49 @@
         {{/each}}
     </tbody>
 </table>
+<hr />
+<div>Configuration</div>
+<table style="width: 700px;">
+    <thead>
+        <tr>
+            <th>Service Line</th>
+            <th>Card</th>
+            <th>Surgeon</th>
+            <th>Tray</th>
+            <th>Replace</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Cards}}
+        <tr>
+            <td>{{SpecialtyName}}</td>
+            <td>{{CardDescription}}</td>
+            <td>{{SurgeonName}}</td>
+            <td>{{TrayName}}</td>
+            <td>
+                <input type="checkbox" readonly="readonly" disabled="disabled"
+                       {{#if ReplaceCard}}
+                       checked="checked"
+                       {{/if}} />
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<h4>Sterile Seperation Approval</h4>
 <button id="summary-download-btn" class="btn btn-success">Download PDF</button>
 <button id="approval-upload-btn" class="btn btn-success">Upload Signed PDF</button>
 {{#if ProposedTray.ApprovalUpload}}
 Approval uploaded: {{formatDate ProposedTray.ApprovalUpload 'M/D/YYYY HH:mm'}} <a href="#" id="approval-download-btn">Download Approval</a>
+{{else}}
+Approval not yet uploaded
+{{/if}}
+<hr />
+<h4>Tray Rollout Approval</h4>
+<button id="summary-download-btn" class="btn btn-success">Download PDF</button>
+<button id="approval-upload-btn" class="btn btn-success">Upload Signed PDF</button>
+{{#if ProposedTray.RolloutUpload}}
+Approval uploaded: {{formatDate ProposedTray.RolloutUpload 'M/D/YYYY HH:mm'}} <a href="#" id="approval-download-btn">Download Approval</a>
 {{else}}
 Approval not yet uploaded
 {{/if}}
