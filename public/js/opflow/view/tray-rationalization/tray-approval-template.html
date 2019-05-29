@@ -146,19 +146,19 @@
     </tbody>
 </table>
 <h4>Sterile Seperation Approval</h4>
-<button id="summary-download-btn" class="btn btn-success">Download PDF</button>
-<button id="approval-upload-btn" class="btn btn-success">Upload Signed PDF</button>
+<button class="btn btn-success summary-download-btn">Download PDF</button>
+<button class="btn btn-success approval-upload-btn" data-type="A">Upload Signed PDF</button>
 {{#if ProposedTray.ApprovalUpload}}
-Approval uploaded: {{formatDate ProposedTray.ApprovalUpload 'M/D/YYYY HH:mm'}} <a href="#" id="approval-download-btn">Download Approval</a>
+Approval uploaded: {{formatDate ProposedTray.ApprovalUpload 'M/D/YYYY HH:mm'}} <a href="#" class="approval-download-btn" data-type="A" data-file="{{ProposedTray.ApprovalFilename}}">Download Approval</a>
 {{else}}
 Approval not yet uploaded
 {{/if}}
 <hr />
 <h4>Tray Rollout Approval</h4>
-<button id="summary-download-btn" class="btn btn-success">Download PDF</button>
-<button id="approval-upload-btn" class="btn btn-success">Upload Signed PDF</button>
+<button class="btn btn-success summary-download-btn">Download PDF</button>
+<button class="btn btn-success approval-upload-btn" data-type="R">Upload Signed PDF</button>
 {{#if ProposedTray.RolloutUpload}}
-Approval uploaded: {{formatDate ProposedTray.RolloutUpload 'M/D/YYYY HH:mm'}} <a href="#" id="approval-download-btn">Download Approval</a>
+Approval uploaded: {{formatDate ProposedTray.RolloutUpload 'M/D/YYYY HH:mm'}} <a href="#" class="approval-download-btn" data-type="R" data-file="{{ProposedTray.RolloutFilename}}">Download Approval</a>
 {{else}}
 Approval not yet uploaded
 {{/if}}

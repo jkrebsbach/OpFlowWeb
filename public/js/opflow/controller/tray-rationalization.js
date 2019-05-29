@@ -111,9 +111,9 @@ define(['jquery',
 
         $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
         $('#counts').on('click', '.add-case-btn', showSearchCountCase);
-        $('#approval').on('click', '#summary-download-btn', downloadSummary);
-        $('#approval').on('click', '#approval-upload-btn', uploadApproval);
-        $('#approval').on('click', '#approval-download-btn', downloadApproval);
+        $('#approval').on('click', '.summary-download-btn', downloadSummary);
+        $('#approval').on('click', '.approval-upload-btn', uploadApproval);
+        $('#approval').on('click', '.approval-download-btn', downloadApproval);
 
         $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
         $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
@@ -140,7 +140,9 @@ define(['jquery',
         // Event handler for File Import submit button
         $('#file-upload-form').submit(function(e) {
             e.preventDefault();
-            uploadApprovalExecute();
+
+            var target = $(this).data('type');
+            uploadApprovalExecute(target);
         });
 
         refreshPage();
@@ -892,9 +894,12 @@ define(['jquery',
 
         var uploadApproval = function() {
             $('#upload-approval-modal').modal('show');
+            var type = $(this).data('type');
+
+            $('#file-upload-form').data('type', type);
         };
 
-        var uploadApprovalExecute = function() {
+        var uploadApprovalExecute = function(type) {
             var fileSource = $('#import-file-source')[0];
 
             if (fileSource.files.length == 0) {
@@ -912,9 +917,11 @@ define(['jquery',
             $('#please-wait-modal').modal('show');
 
             trayRationalization.putApproval(trayProposalId,
+                type,
                 formData,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
+                    $('#import-file-source').val('');
                     refreshPage(trayProposalId);
                 });
         };
@@ -922,11 +929,11 @@ define(['jquery',
         var downloadApproval = function(e) {
             e.preventDefault();
             var trayProposalId = $('.configure-tray-select').val();
+            var type = $(this).data('type');
+            var filename = $(this).data('file');
             
-            trayRationalization.getTrayApproval(trayProposalId, function(data) {
-                var proposedName = $('.configure-tray-select option:selected').text().trim();
-                var filename = proposedName + ' Tray Approval.pdf';
-                var contentType = 'data: application/pdf';
+            trayRationalization.getTrayApproval(trayProposalId, type, function(data) {
+                var contentType = 'data: application/octet-stream';
                 download(data, filename, contentType);
             });
         };
