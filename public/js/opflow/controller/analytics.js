@@ -329,8 +329,9 @@ define([
         var procedureId = $instrumentUsage.find('.rationalization-procedure').val();
         var cpt = $instrumentUsage.find('.rationalization-cpt').val();
         var trayId = $instrumentUsage.find('.rationalization-tray').val();
+        var order = $instrumentUsage.find('.rationalization-order').val();
 
-        analytics.instrumentUsage(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, function(data) {
+        analytics.instrumentUsage(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, function(data) {
             var $report = $('#instrument-usage-report');
             $report.html(compiledInstrumentUsageReport(data));
 
