@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col col-2 col-lg-2">
         Specialty
-        <select class="rationalization-specialty select2">
+        <select class="rationalization-specialty select2" multiple="multiple">
             <option value="">All</option>
             {{#each Specialties}}
             <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
@@ -10,7 +10,7 @@
     </div>
     <div class="col col-2 col-lg-2">
         Surgeon
-        <select class="rationalization-surgeon select2">
+        <select class="rationalization-surgeon select2" multiple="multiple">
             <option value="">All</option>
             {{#each Surgeons}}
             <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
@@ -19,7 +19,7 @@
     </div>
     <div class="col col-2 col-lg-2">
         Tray
-        <select class="rationalization-tray select2">
+        <select class="rationalization-tray select2" multiple="multiple">
             <option value="">All</option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>

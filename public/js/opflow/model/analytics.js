@@ -24,7 +24,7 @@ define([
         },
 
         countSummary: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
-            opflowXhr.get(
+            opflowXhr.post(
                 '/api/analytics/countSummary',
                 {
                     specialtyId: specialtyId,
@@ -38,7 +38,7 @@ define([
         },
 
         countSummaryByCard: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
-            opflowXhr.get(
+            opflowXhr.post(
                 '/api/analytics/countSummaryByCard',
                 {
                     specialtyId: specialtyId,
@@ -52,7 +52,7 @@ define([
         },
 
         trayRationalization: function(specialtyId, surgeonId, trayId, order, successCallback) {
-            opflowXhr.get(
+            opflowXhr.post(
                 '/api/analytics/trayRationalization',
                 {
                     specialtyId: specialtyId,

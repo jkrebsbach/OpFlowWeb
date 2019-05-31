@@ -3,7 +3,7 @@
         Specialty
     </div>
     <div class="col col-2 col-lg-2">
-        <select class="rationalization-specialty select2">
+        <select class="rationalization-specialty select2" multiple="multiple">
             <option value="">All</option>
             {{#each Specialties}}
             <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
@@ -14,7 +14,7 @@
         Surgeon
     </div>
     <div class="col col-2 col-lg-2">
-        <select class="rationalization-surgeon select2">
+        <select class="rationalization-surgeon select2" multiple="multiple">
             <option value="">All</option>
             {{#each Surgeons}}
             <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
@@ -25,7 +25,7 @@
         Item Category
     </div>
     <div class="col col-2 col-lg-2">
-        <select class="rationalization-category select2">
+        <select class="rationalization-category select2" multiple="multiple">
             <option value="">All</option>
             {{#each Categories}}
             <option value="{{CategoryID}}">{{CategoryDescription}}</option>
@@ -36,7 +36,7 @@
         Tray
     </div>
     <div class="col col-2 col-lg-2">
-        <select class="rationalization-tray select2">
+        <select class="rationalization-tray select2" multiple="multiple">
             <option value="">All</option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
@@ -49,7 +49,7 @@
         Procedure
     </div>
     <div class="col col-2 col-lg-2">
-        <select class="rationalization-procedure select2">
+        <select class="rationalization-procedure select2" multiple="multiple">
             <option value="">All</option>
             {{#each Procedures}}
             <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>

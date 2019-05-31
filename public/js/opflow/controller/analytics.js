@@ -51,6 +51,8 @@ define([
     var countSummaryByCardChart;
     var trayRationalizationChart;
 
+    var surgeons;
+
     var init = function() {
         var $contentAppHeading = $('#content-app-heading');
 
@@ -60,12 +62,39 @@ define([
     var refreshPage = function() {
         analytics.getReports(function(data) {
             $('#report-content').html(compiledReportTemplate(data));
-            
+
+            surgeons = data.Parameters.Surgeons;
+
             renderCountSummary(data);
             renderCountSummaryByCard(data);
             renderTrayRationalization(data);
             renderInstrumentUsage(data);
         });
+    };
+
+    var refreshSurgeon = function(specialtyId, $surgeonSelect) {
+        var specialty = $surgeonSelect.data('specialty-id');
+        
+        if ($(specialtyId).not(specialty).length === 0 && $(specialty).not(specialtyId).length === 0)
+            return;
+        
+        $surgeonSelect.data('specialty-id', specialtyId).html('');
+
+        $surgeonSelect.empty();
+        var data = [{ id: '', text: 'All surgeons' }];
+
+        $.each(surgeons, function(idx, surgeon) {
+            if (!specialtyId.includes(surgeon.SpecialtyID.toString())) {
+                return true;
+            }
+
+            data.push({
+                id: surgeon.SurgeonID,
+                text: surgeon.Title + ' ' + surgeon.LastName + ', ' + surgeon.FirstName
+            });
+        });
+        
+        $surgeonSelect.select2({ 'data': data });
     };
 
     var refreshCard = function(surgeonId, $cardSelect) {
@@ -145,6 +174,7 @@ define([
         var cardId = $countSummary.find('.rationalization-card').val();
         var order = $countSummary.find('.rationalization-order').val();
 
+        refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
 
         analytics.countSummary(specialtyId, surgeonId, roomGroupId, cardId, order, function(data) {
@@ -213,6 +243,7 @@ define([
         var cardId = $countSummary.find('.rationalization-card').val();
         var order = $countSummary.find('.rationalization-order').val();
         
+        refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
 
         analytics.countSummaryByCard(specialtyId, surgeonId, roomGroupId, cardId, order, function(data) {
@@ -289,6 +320,8 @@ define([
         var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
         var trayId = $trayRationalization.find('.rationalization-tray').val();
         var order = $trayRationalization.find('.rationalization-order').val();
+        
+        refreshSurgeon(specialtyId, $trayRationalization.find('.rationalization-surgeon'));
 
         analytics.trayRationalization(specialtyId, surgeonId, trayId, order, function(data) {
             trayRationalizationChart.data.labels = data.Trays;
@@ -308,8 +341,7 @@ define([
         $instrumentUsage.find('.select2').select2({ width: '400px' })
                 .on('change', renderInstrumentUsageData);
         $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
-
-            
+        
         
         renderInstrumentUsageData();
     };
@@ -330,6 +362,8 @@ define([
         var cpt = $instrumentUsage.find('.rationalization-cpt').val();
         var trayId = $instrumentUsage.find('.rationalization-tray').val();
         var order = $instrumentUsage.find('.rationalization-order').val();
+        
+        refreshSurgeon(specialtyId, $instrumentUsage.find('.rationalization-surgeon'));
 
         analytics.instrumentUsage(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, function(data) {
             var $report = $('#instrument-usage-report');
