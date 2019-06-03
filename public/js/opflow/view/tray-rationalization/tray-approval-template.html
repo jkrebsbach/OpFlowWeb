@@ -1,13 +1,15 @@
 <div>
-    Tray Name: {{ProposedTray.TrayName}}
+    Tray Name: {{ProposedTray.TrayName}} - Total Instruments: {{ProposedTray.InstrumentCount}}
 </div>
 <hr />
 <div>
     <div>Source Trays:</div>
     {{#each SourceTrays}}
-    <div>{{TrayName}}</div>
+    <div>
+        {{TrayName}} - Total Instruments: {{InstrumentCount}} Decrease: {{CountChange}} ({{formatNumber PcntChange 2}} %)
+    </div>
     {{/each}}
-</div>
+    </div>
 <hr />
 <div>Source Tray Instruments:</div>
 <table class="table">
