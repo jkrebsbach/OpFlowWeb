@@ -486,25 +486,35 @@ define([
         
         analytics.concordanceReport(specialtyId, surgeonId, procedureId, trayId, order, function(data) {
             var color = Chart.helpers.color;
-        
-            var barChartData = {
-                datasets: [
-                    {
-                        label: 'Number Used',
-                        backgroundColor: color(window.chartColors.blue).alpha(0.5).rgbString(),
-                        borderColor: window.chartColors.blue,
-                        borderWidth: 1
-                    }]
-            };
+
+            var datasets = new Array();
+            var index = 0;
+            $.each(data.Surgeons, function(index, surgeon) {
+                datasets.push({
+                    label: surgeon.SurgeonName,
+                    backgroundColor: color(random_rgba()).alpha(0.5).rgbString(),
+                    borderColor: random_rgba(),
+                    borderWidth: 1,
+                    data: surgeon.QtyOpen
+                });
+
+                index++;
+            });
+            var barChartData = { datasets: datasets };
 
             concordanceReportChart.data = barChartData;
 
             concordanceReportChart.data.labels = data.Instruments;
 
-            concordanceReportChart.data.datasets[0].data = data.InstrumentCount;
+            //concordanceReportChart.data.datasets[0].data = data.InstrumentCount;
 
             concordanceReportChart.update();
         });
+    };
+
+    var random_rgba = function() {
+        var o = Math.round, r = Math.random, s = 255;
+        return 'rgba(' + o(r() * s) + ',' + o(r() * s) + ',' + o(r() * s) + ',' + r().toFixed(1) + ')';
     };
     
     init();
