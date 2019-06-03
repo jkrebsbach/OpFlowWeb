@@ -14,6 +14,7 @@ define([
     'text!opflow/view/analytics/tray-rationalization-template.html',
     'text!opflow/view/analytics/instrument-usage-template.html',
     'text!opflow/view/analytics/instrument-usage-report.html',
+    'text!opflow/view/analytics/concordance-report-template.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
     $,
@@ -28,6 +29,7 @@ define([
     trayRationalizationTemplate,
     instrumentUsageTemplate,
     instrumentUsageReport,
+    concordanceReportTemplate,
     reportTemplate
 ) {
     
@@ -45,11 +47,13 @@ define([
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
     var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
     var compiledInstrumentUsageReport = hbr.compile(instrumentUsageReport);
+    var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
 
     var countSummaryChart;
     var countSummaryByCardChart;
     var trayRationalizationChart;
+    var concordanceReportChart;
 
     var surgeons;
 
@@ -69,6 +73,7 @@ define([
             renderCountSummaryByCard(data);
             renderTrayRationalization(data);
             renderInstrumentUsage(data);
+            renderConcordanceReport(data);
         });
     };
 
@@ -78,23 +83,21 @@ define([
         if ($(specialtyId).not(specialty).length === 0 && $(specialty).not(specialtyId).length === 0)
             return;
         
-        $surgeonSelect.data('specialty-id', specialtyId).html('');
-
+        $surgeonSelect.data('specialty-id', specialtyId);
+        
         $surgeonSelect.empty();
-        var data = [{ id: '', text: 'All surgeons' }];
-
+        
         $.each(surgeons, function(idx, surgeon) {
-            if (!specialtyId.includes(surgeon.SpecialtyID.toString())) {
+            if (specialtyId != null && !specialtyId.includes(surgeon.SpecialtyID.toString())) {
                 return true;
             }
 
-            data.push({
-                id: surgeon.SurgeonID,
-                text: surgeon.Title + ' ' + surgeon.LastName + ', ' + surgeon.FirstName
-            });
+            var surgData = new Option( surgeon.Title + ' ' + surgeon.LastName + ', ' + surgeon.FirstName, surgeon.UserID, false, false);
+            $surgeonSelect.append(surgData);
         });
         
-        $surgeonSelect.select2({ 'data': data });
+        $surgeonSelect.val('');
+        $surgeonSelect.trigger('change');
     };
 
     var refreshCard = function(surgeonId, $cardSelect) {
@@ -436,6 +439,71 @@ define([
                 //instrumentUsageChart.update();
             });
 
+        });
+    };
+
+    var renderConcordanceReport = function(data) {
+         var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
+        $concordanceReport.html(compiledConcordanceReport(data.Parameters));
+        $concordanceReport.find('.select2').select2({ width: '400px' })
+                .on('change', renderConcordanceReportData);
+
+        var ctx = $concordanceReport.find('canvas')[0].getContext('2d');
+        
+        concordanceReportChart = new Chart(ctx,
+                {
+                    type: 'bar',
+                    options: {
+                        // Elements options apply to all of the options unless overridden in a dataset
+                        // In this case, we are setting the border of each horizontal bar to be 2px wide
+                        elements: {
+                            rectangle: {
+                                borderWidth: 2,
+                            }
+                        },
+                        responsive: true,
+                        legend: {
+                            position: 'right',
+                        },
+                        title: {
+                            display: false
+                        }
+                    }
+                });
+        
+        renderConcordanceReportData();
+    };
+
+    var renderConcordanceReportData = function() {
+        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
+        var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
+        var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
+        var procedureId = $concordanceReport.find('.rationalization-procedure').val();
+        var trayId = $concordanceReport.find('.rationalization-tray').val();
+        var order = $concordanceReport.find('.rationalization-order').val();
+
+        refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
+        
+        analytics.concordanceReport(specialtyId, surgeonId, procedureId, trayId, order, function(data) {
+            var color = Chart.helpers.color;
+        
+            var barChartData = {
+                datasets: [
+                    {
+                        label: 'Number Used',
+                        backgroundColor: color(window.chartColors.blue).alpha(0.5).rgbString(),
+                        borderColor: window.chartColors.blue,
+                        borderWidth: 1
+                    }]
+            };
+
+            concordanceReportChart.data = barChartData;
+
+            concordanceReportChart.data.labels = data.Instruments;
+
+            concordanceReportChart.data.datasets[0].data = data.InstrumentCount;
+
+            concordanceReportChart.update();
         });
     };
     

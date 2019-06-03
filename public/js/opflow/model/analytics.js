@@ -78,6 +78,20 @@ define([
                 },
                 successCallback
             );
+        },
+
+        concordanceReport: function(specialtyId, surgeonId, procedureId, trayId, order, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/concordanceReport',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    Order: order
+                },
+                successCallback
+            );
         }
     };
 });
