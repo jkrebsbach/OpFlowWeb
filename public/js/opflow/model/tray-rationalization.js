@@ -132,6 +132,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+        
+        getTraySummaryAnalytics: function(trayProposalId, specialtyId, trayId, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/trayproposal/trayAnalyticSummary/' + trayProposalId,
+                {
+                    SpecialtyId: specialtyId,
+                    TrayId: trayId
+                },
+                successCallback
+            );
+        },
 
         getTrayApproval: function(trayProposalId, type, successCallback) {
             opflowXhr.getFile(

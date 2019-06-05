@@ -29,7 +29,8 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
-        'text!opflow/view/tray-rationalization/manage-proposal-items.html' ], 
+        'text!opflow/view/tray-rationalization/manage-proposal-items.html', 
+        'text!opflow/view/tray-rationalization/analytics-modal-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
         traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
@@ -37,7 +38,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate,
-        manageProposalTemplate, manageProposalItems) {
+        manageProposalTemplate, manageProposalItems, analyticsModalTemplate) {
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
@@ -61,6 +62,7 @@ define(['jquery',
 
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
         var compiledManageProposalItems = hbr.compile(manageProposalItems);
+        var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
 
         var proposals = null;
         var specialties = null;
@@ -114,6 +116,7 @@ define(['jquery',
         $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
         $('#counts').on('click', '.add-case-btn', showSearchCountCase);
         $('#approval').on('click', '.summary-download-btn', downloadSummary);
+        $('#approval').on('click', '.analytic-download-btn', showDownloadAnalytics);
         $('#approval').on('click', '.approval-upload-btn', uploadApproval);
         $('#approval').on('click', '.approval-download-btn', downloadApproval);
 
@@ -133,6 +136,7 @@ define(['jquery',
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
         $('#edit-tray-proposal-modal').on('click', '.edit-proposed-tray-btn', saveEditTrayProposal);
+        $('#analytics-modal').on('click', '.download-analytics-btn', downloadAnalytics);
         
         $('#audit-summary').on('click', '.audit-summary-row', loadAuditSurgery);
         $('#audit-summary').on('click', '#summary-audit-export-btn', summaryAuditExport);
@@ -172,6 +176,7 @@ define(['jquery',
             $('#tray-venn-header').html(compiledVennHdr(data));
             $('#tray-audit-modal').html(compiledAuditSearch(data));
             $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
+            $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px'});
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
@@ -186,7 +191,7 @@ define(['jquery',
             if (trayProposalId != null) {
                 $('.configure-tray-select').val(trayProposalId);
             }
-
+            
             $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
                 .on('change', loadComparison);
             
@@ -900,6 +905,28 @@ define(['jquery',
             $('#please-wait-modal').modal('show');
             
             trayRationalization.getTraySummary(trayProposalId, function(data) {
+                $('#please-wait-modal').modal('hide');
+
+                var proposedName = $('.configure-tray-select option:selected').text().trim();
+                var filename = proposedName + ' Tray Summary.pdf';
+                var contentType = 'data: application/pdf';
+                download(data, filename, contentType);
+            });
+        };
+
+        var showDownloadAnalytics = function() {
+            $('#analytics-modal').modal('show');
+        };
+
+        var downloadAnalytics = function() {
+            var trayProposalId = $('.configure-tray-select').val();
+            $('#analytics-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
+            var specialtyId = $('#analytic-specialty').val();
+            var trayId = $('#analytic-tray').val();
+
+            trayRationalization.getTraySummaryAnalytics(trayProposalId, specialtyId, trayId, function(data) {
                 $('#please-wait-modal').modal('hide');
 
                 var proposedName = $('.configure-tray-select option:selected').text().trim();

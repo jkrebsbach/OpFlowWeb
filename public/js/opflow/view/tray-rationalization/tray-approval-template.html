@@ -9,7 +9,7 @@
         {{TrayName}} - Total Instruments: {{InstrumentCount}} Decrease: {{CountChange}} ({{formatNumber PcntChange 2}} %)
     </div>
     {{/each}}
-    </div>
+</div>
 <hr />
 <div>Source Tray Instruments:</div>
 <table class="table">
@@ -151,6 +151,7 @@
 </table>
 <h4>Sterile Separation Approval</h4>
 <button class="btn btn-success summary-download-btn">Download PDF</button>
+<button class="btn btn-success analytic-download-btn">Download PDF with Analytics</button>
 <button class="btn btn-success approval-upload-btn" data-type="A">Upload Signed PDF</button>
 {{#if ProposedTray.ApprovalUpload}}
 Approval uploaded: {{formatDate ProposedTray.ApprovalUpload 'M/D/YYYY HH:mm'}} <a href="#" class="approval-download-btn" data-type="A" data-file="{{ProposedTray.ApprovalFilename}}">Download Approval</a>
@@ -160,6 +161,7 @@ Approval not yet uploaded
 <hr />
 <h4>Tray Rollout Approval</h4>
 <button class="btn btn-success summary-download-btn">Download PDF</button>
+<button class="btn btn-success analytic-download-btn">Download PDF with Analytics</button>
 <button class="btn btn-success approval-upload-btn" data-type="R">Upload Signed PDF</button>
 {{#if ProposedTray.RolloutUpload}}
 Approval uploaded: {{formatDate ProposedTray.RolloutUpload 'M/D/YYYY HH:mm'}} <a href="#" class="approval-download-btn" data-type="R" data-file="{{ProposedTray.RolloutFilename}}">Download Approval</a>
