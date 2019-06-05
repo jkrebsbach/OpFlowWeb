@@ -16,25 +16,43 @@
     <thead>
     <thead>
         <tr>
-            <th>Service Line
+            <th>
+                Service Line
                 <a href="#" class="sort-arrow" data-sort-by="specialty" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                <a href="#" class="sort-arrow" data-sort-by="specialty" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a></th>
-            <th>Card
+                <a href="#" class="sort-arrow" data-sort-by="specialty" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Card
                 <a href="#" class="sort-arrow" data-sort-by="card" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                <a href="#" class="sort-arrow" data-sort-by="card" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a></th>
-            <th>Surgeon
+                <a href="#" class="sort-arrow" data-sort-by="card" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Surgeon
                 <a href="#" class="sort-arrow" data-sort-by="surgeon" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                <a href="#" class="sort-arrow" data-sort-by="surgeon" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a></th>
-            <th>Tray name
+                <a href="#" class="sort-arrow" data-sort-by="surgeon" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Tray name
                 <a href="#" class="sort-arrow" data-sort-by="tray" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                <a href="#" class="sort-arrow" data-sort-by="tray" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a></th>
-            <th>% Overlap
+                <a href="#" class="sort-arrow" data-sort-by="tray" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                % Overlap
                 <a href="#" class="sort-arrow" data-sort-by="overlapPcnt" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                <a href="#" class="sort-arrow" data-sort-by="overlapPcnt" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a></th>
-            <th>Audits
+                <a href="#" class="sort-arrow" data-sort-by="overlapPcnt" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Audits
                 <a href="#" class="sort-arrow" data-sort-by="audit" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                <a href="#" class="sort-arrow" data-sort-by="audit" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a></th>
-            <th>Counts
+                <a href="#" class="sort-arrow" data-sort-by="audit" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Counts
+                <a href="#" class="sort-arrow" data-sort-by="count" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="count" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Usage
                 <a href="#" class="sort-arrow" data-sort-by="count" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
                 <a href="#" class="sort-arrow" data-sort-by="count" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
@@ -54,6 +72,7 @@
             <td>{{formatNumber OverlapPcnt 2}} % ({{UsedInstruments}} / {{CurrentTrayItems}})</td>
             <td>{{AuditsComplete}}</td>
             <td>{{TimesUsed}}</td>
+            <td>0</td>
             <td>
                 <input type="checkbox" class="configuration-card-chk"
                        {{#if ReplaceCard}}
