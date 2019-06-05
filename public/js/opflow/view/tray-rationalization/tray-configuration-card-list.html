@@ -21,6 +21,7 @@
             <th>Surgeon</th>
             <th>Tray name</th>
             <th>% Overlap</th>
+            <th>Audits</th>
             <th>Counts</th>
             <th>
                 Replace<br />
@@ -36,12 +37,14 @@
             <td>{{SurgeonName}}</td>
             <td>{{TrayName}}</td>
             <td>{{formatNumber OverlapPcnt 2}} % ({{UsedInstruments}} / {{CurrentTrayItems}})</td>
+            <td>{{AuditsComplete}}</td>
             <td>{{TimesUsed}}</td>
-            <td><input type="checkbox" class="configuration-card-chk"
+            <td>
+                <input type="checkbox" class="configuration-card-chk"
                        {{#if ReplaceCard}}
                        checked="checked"
-                       {{/if}}
-                       /></td>
+                       {{/if}} />
+            </td>
         </tr>
         {{/each}}
     </tbody>
