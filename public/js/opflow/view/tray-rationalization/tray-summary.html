@@ -4,7 +4,7 @@
         <div style="height: 35px;">Phase Status:</div>
         <div style="height: 35px;">Status:</div>
     </div>
-    <div class="col-xs-3">
+    <div class="col-xs-2">
         <div style="height: 35px;">{{ProposedTray.Specialty}}</div>
         <div style="height: 35px;">{{ProposedTray.TrayProposalPhase}}</div>
         <div style="height: 35px;">{{ProposedTray.StatusName}} - 
@@ -13,26 +13,30 @@
             </a>
         </div>
     </div>
-    <div class="col-xs-5">
+    <div class="col-xs-8">
         <table class="table">
             <thead>
-            <tr>
-                <th>Source Tray</th>
-                <th>Counts Complete</th>
-                <th>Counts Scheduled</th>
-                <th>Audits Complete</th>
-                <th>Audits Scheduled</th>
-            </tr>
+                <tr>
+                    <th>Source Tray</th>
+                    <th>Counts Complete</th>
+                    <th>Counts Scheduled</th>
+                    <th>Audits Complete</th>
+                    <th>Audits Scheduled</th>
+                    <th>Total Instruments</th>
+                    <th>Decrease</th>
+                </tr>
             </thead>
             <tbody>
             {{#each SourceTrays}}
-            <tr>
-                <td>{{TrayName}}</td>
-                <td>{{CountsComplete}}</td>
-                <td>{{CountsScheduled}}</td>
-                <td>{{AuditsComplete}}</td>
-                <td>{{AuditsScheduled}}</td>
-            </tr>
+                <tr>
+                    <td>{{TrayName}}</td>
+                    <td>{{CountsComplete}}</td>
+                    <td>{{CountsScheduled}}</td>
+                    <td>{{AuditsComplete}}</td>
+                    <td>{{AuditsScheduled}}</td>
+                    <td>{{InstrumentCount}}</td>
+                    <td>{{CountChange}} ({{formatNumber PcntChange 2}} %)</td>
+                </tr>
             {{/each}}
             </tbody>
         </table>
