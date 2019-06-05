@@ -86,6 +86,7 @@ define(['jquery',
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
         $('#tray-configuration-header').on('click', '#tray-status-history-btn', showTrayStatusHistory);
         $('#config').on('click', '.new-tray-btn', createProposal);
+        $('#cards').on('click', '.sort-arrow', sortCards);
         
         $('#tray-configuration-list').on('click', '.save-configuration-btn', saveTrayConfigurationInstruments);
         $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
@@ -96,6 +97,7 @@ define(['jquery',
         $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
         $('#tray-configuration-list').on('click', '.item-delete', deleteProposedTrayInstrument);
         $('#tray-configuration-list').on('click', '#proposal-history-switch', toggleHistoryVisibility);
+        
 
         $('#configure-tray-modal').on('click', '.filter-instrument-btn', loadConfigurationItems);
         $('#configure-tray-modal').on('click', '.add-tray-btn', addProposedTrayInstruments);
@@ -689,6 +691,21 @@ define(['jquery',
                 var filename = proposedName + ' Proposed Detail Item Assignment.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
+            });
+        };
+
+        var sortCards = function(e) {
+            e.preventDefault();
+            
+            var trayProposalId = $('.configure-tray-select').val();
+            var overlapPcnt =  $('.config-overlap-pcnt').val();
+
+            var $target = $(this);
+            cardSortField = $target.data('sort-by');
+            cardSortDir = $target.data('sort-dir');
+
+            trayRationalization.getCardOverlap(trayProposalId, overlapPcnt, cardSortField, cardSortDir, function(data) {
+                $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
             });
         };
 

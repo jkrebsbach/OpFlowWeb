@@ -58,6 +58,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getCardOverlap: function(trayProposalId, overlapPcnt, orderBy, sortBy, successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/cardOverlap/' + trayProposalId,
+                {
+                    overlapPcnt: overlapPcnt,
+                    orderBy: orderBy,
+                    sortBy: sortBy
+                },
+                successCallback
+            );
+        },
+
         putCardListExport: function(trayProposalId, trays, successCallback) {
             opflowXhr.put(
                 '/api/trayproposal/cardList/' + trayProposalId,
