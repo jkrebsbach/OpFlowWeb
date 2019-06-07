@@ -27,6 +27,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getInstruments: function (successCallback) {
+            opflowXhr.get(
+                '/api/item/instruments',
+                {
+                },
+                successCallback
+            );
+        },
+
         getTrayItems: function (trayId, successCallback) {
             opflowXhr.get(
                 '/api/item/trayItems',

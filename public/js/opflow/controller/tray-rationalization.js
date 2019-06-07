@@ -9,8 +9,10 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/model/tray-rationalization',
+        'opflow/model/item',
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
+        'text!opflow/view/tray-rationalization/tray-custom-instrument.html', 
         'text!opflow/view/tray-rationalization/tray-history-list.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',   
@@ -31,8 +33,8 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/manage-proposal-template.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-items.html', 
         'text!opflow/view/tray-rationalization/analytics-modal-template.html' ], 
-    function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, 
-        traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
+    function($, hbr, downloadjs, moment, lodash, datepicker, select2, trayRationalization, item,
+        traySummaryTemplate, editModalTemplate, customInstrumentTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, vennHeaderTemplate, vennListTemplate, 
@@ -42,6 +44,7 @@ define(['jquery',
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
+        var compiledCustomInstrumentTemplate = hbr.compile(customInstrumentTemplate);
         var compiledHistoryTemplate = hbr.compile(trayHistoryTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
@@ -85,6 +88,7 @@ define(['jquery',
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#manage-tray-btn', manageProposals);
+        $('#tray-configuration-header').on('click', '#instrument-tray-btn', customInstrument);
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
         $('#tray-configuration-header').on('click', '#tray-status-history-btn', showTrayStatusHistory);
         $('#config').on('click', '.new-tray-btn', createProposal);
@@ -100,7 +104,7 @@ define(['jquery',
         $('#tray-configuration-list').on('click', '.item-delete', deleteProposedTrayInstrument);
         $('#tray-configuration-list').on('click', '#proposal-history-switch', toggleHistoryVisibility);
         
-
+        $('#custom-instrument-modal').on('click', '.custom-instrument-btn', addCustomInstrument);
         $('#configure-tray-modal').on('click', '.filter-instrument-btn', loadConfigurationItems);
         $('#configure-tray-modal').on('click', '.add-tray-btn', addProposedTrayInstruments);
         
@@ -322,6 +326,39 @@ define(['jquery',
         var loadAuditSurgery = function(e) {
             var surgeryId = $(this).data('surgery-id');
             window.location.href = '/dashboard.html?surgeryId=' + surgeryId;
+        };
+        var customInstrument = function() {
+            $('#custom-instrument-modal').modal('show');
+            var body = $('#custom-instrument-modal .modal-body');
+            body.html('Loading...');
+
+            item.getInstruments(function(data) {
+                body.html(compiledCustomInstrumentTemplate(data));
+                body.find('.select2').select2({ width: '400px' });
+            });
+        };
+        var addCustomInstrument = function () {
+            var trayProposalId = $('.configure-tray-select').val();
+            var proposedTrayName = $('.configure-tray-select option:selected').text().trim();
+            var instrumentId = $('#custom-instrument-select').val();
+            var quantity = $('#custom-instrument-quantity').val();
+
+            if (quantity == 0) {
+                alert('Provide quantity of instruments');
+                return;
+            }
+
+            var instruments = [
+                {
+                    InstrumentID: instrumentId,
+                    Quantity: quantity
+                }
+            ];
+
+            trayRationalization.addProposedTrayItems(trayProposalId, proposedTrayName, instruments, function(proposedTrayId) {
+                $('#custom-instrument-modal').modal('hide');
+                refreshPage(proposedTrayId);
+            });
         };
 
         var showConfigureModal = function(proposedTrayId) {

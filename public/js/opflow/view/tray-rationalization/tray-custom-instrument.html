@@ -1,0 +1,22 @@
+<div class="container">
+    <div class="row">
+        <div class="col-xs-3">
+            Instrument
+        </div>
+        <div class="col-xs-9">
+            <select id="custom-instrument-select" class="select2">
+                {{#each this}}
+                <option value="{{ItemID}}">{{ItemDescription}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-3">
+            Quantity
+        </div>
+        <div class="col-xs-9">
+            <input id="custom-instrument-quantity" type="number" class="form-control" value="1" />
+        </div>
+    </div>
+</div>
