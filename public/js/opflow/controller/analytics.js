@@ -344,16 +344,14 @@ define([
         $instrumentUsage.find('.select2').select2({ width: '400px' })
                 .on('change', renderInstrumentUsageData);
         $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
-        
-        
-        renderInstrumentUsageData();
     };
 
     var clearInstrumentUsage = function() {
         var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
-        $instrumentUsage.find('select').val(null).trigger('change');
+        $instrumentUsage.find('select').val(null);
         
-        renderInstrumentUsageData();
+        var $report = $('#instrument-usage-report');
+        $report.html(compiledInstrumentUsageReport(null));
     };
 
     var renderInstrumentUsageData = function() {
@@ -368,8 +366,11 @@ define([
         var group = $instrumentUsage.find('.rationalization-group').val();
         
         refreshSurgeon(specialtyId, $instrumentUsage.find('.rationalization-surgeon'));
+        $('#please-wait-modal').modal('show');
 
         analytics.instrumentUsage(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, group, function(data) {
+            $('#please-wait-modal').modal('hide');
+
             var $report = $('#instrument-usage-report');
             $report.html(compiledInstrumentUsageReport(data));
         });
