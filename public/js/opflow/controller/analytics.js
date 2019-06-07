@@ -365,10 +365,11 @@ define([
         var cpt = $instrumentUsage.find('.rationalization-cpt').val();
         var trayId = $instrumentUsage.find('.rationalization-tray').val();
         var order = $instrumentUsage.find('.rationalization-order').val();
+        var group = $instrumentUsage.find('.rationalization-group').val();
         
         refreshSurgeon(specialtyId, $instrumentUsage.find('.rationalization-surgeon'));
 
-        analytics.instrumentUsage(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, function(data) {
+        analytics.instrumentUsage(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, group, function(data) {
             var $report = $('#instrument-usage-report');
             $report.html(compiledInstrumentUsageReport(data));
 

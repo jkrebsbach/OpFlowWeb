@@ -64,7 +64,7 @@ define([
             );
         },
 
-        instrumentUsage: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, successCallback) {
+        instrumentUsage: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/instrumentUsage',
                 {
@@ -74,7 +74,8 @@ define([
                     ProcedureID: procedureId,
                     TrayID: trayId,
                     Cpt: cpt,
-                    Order: order
+                    Order: order,
+                    Group: group
                 },
                 successCallback
             );

@@ -1,8 +1,6 @@
 <div class="row">
-    <div class="col col-1 col-lg-1">
-        Specialty
-    </div>
     <div class="col col-2 col-lg-2">
+        Specialty
         <select class="rationalization-specialty select2" multiple="multiple">
             <option value="">All</option>
             {{#each Specialties}}
@@ -10,10 +8,8 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-1 col-lg-1">
-        Surgeon
-    </div>
     <div class="col col-2 col-lg-2">
+        Surgeon
         <select class="rationalization-surgeon select2" multiple="multiple">
             <option value="">All</option>
             {{#each Surgeons}}
@@ -21,10 +17,8 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-1 col-lg-1">
-        Item Category
-    </div>
     <div class="col col-2 col-lg-2">
+        Item Category
         <select class="rationalization-category select2" multiple="multiple">
             <option value="">All</option>
             {{#each Categories}}
@@ -32,10 +26,8 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-1 col-lg-1">
-        Tray
-    </div>
     <div class="col col-2 col-lg-2">
+        Tray
         <select class="rationalization-tray select2" multiple="multiple">
             <option value="">All</option>
             {{#each Trays}}
@@ -45,10 +37,8 @@
     </div>
 </div>
 <div class="row">
-    <div class="col col-1 col-lg-2">
-        Procedure
-    </div>
     <div class="col col-2 col-lg-2">
+        Procedure
         <select class="rationalization-procedure select2" multiple="multiple">
             <option value="">All</option>
             {{#each Procedures}}
@@ -56,24 +46,29 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-1 col-lg-2">
-        CPT
-    </div>
     <div class="col col-2 col-lg-2">
+        CPT
         <select class="rationalization-cpt select2" multiple="multiple">
             {{#each CPTs}}
             <option value="{{CptCode}}">{{CptCode}}</option>
             {{/each}}
         </select>
     </div>
-    <div class="col col-1 col-lg-1">
-        Order By
-    </div>
     <div class="col col-2 col-lg-2">
+        Order By
         <select class="rationalization-order select2">
             <option value="instrument">Instrument Name</option>
             <option value="case">Case Count</option>
             <option value="qty">Qty Open</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Group By
+        <select class="rationalization-group select2">
+            <option value="t">Tray</option>
+            <option value="c">Preference Card</option>
+            <option value="c_t">Card/Tray</option>
+            <option value="t_c">Tray/Card</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">
