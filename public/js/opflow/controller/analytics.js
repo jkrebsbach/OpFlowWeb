@@ -49,10 +49,6 @@ define([
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
     var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
-
-    var countSummaryChart;
-    var countSummaryByCardChart;
-    var trayRationalizationChart;
     
     var surgeons;
 
@@ -125,47 +121,6 @@ define([
         $countSummary.html(compiledCountSummary(data.Parameters));
         $countSummary.find('.select2').select2({ width: '400px' })
                 .on('change', renderCountSummaryData);
-
-            var ctx = $countSummary.find('canvas')[0].getContext('2d');
-            var color = Chart.helpers.color;
-            var barChartData = {
-                    datasets: [
-                        {
-                            label: 'Tray Count',
-                            backgroundColor: color(window.chartColors.red).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.red,
-                            borderWidth: 1
-                        },
-                        {
-                            label: 'Card Count',
-                            backgroundColor: color(window.chartColors.blue).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.blue
-                        }]
-                };
-
-            countSummaryChart = new Chart(ctx,
-                {
-                    type: 'horizontalBar',
-                    data: barChartData,
-                    options: {
-                        // Elements options apply to all of the options unless overridden in a dataset
-                        // In this case, we are setting the border of each horizontal bar to be 2px wide
-                        elements: {
-                            rectangle: {
-                                borderWidth: 2,
-                            }
-                        },
-                        responsive: true,
-                        legend: {
-                            position: 'right',
-                        },
-                        title: {
-                            display: false
-                        }
-                    }
-                });
-        
-        renderCountSummaryData();
     };
 
     var renderCountSummaryData = function() {
@@ -178,14 +133,13 @@ define([
 
         refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
-
+        
+        $('#please-wait-modal').modal('show');
         analytics.countSummary(specialtyId, surgeonId, roomGroupId, cardId, order, function(data) {
-            countSummaryChart.data.labels = data.Specialties;
+            $('#please-wait-modal').modal('hide');
 
-            countSummaryChart.data.datasets[0].data = data.TrayCount;
-            countSummaryChart.data.datasets[1].data = data.CardCount;
-
-            countSummaryChart.update();
+            var $report = $countSummary.find('.count-summary-pnl');
+            $report.html(compiledReportOutputTemplate(data));
         });
     };
 
@@ -194,47 +148,6 @@ define([
         $countSummary.html(compiledCountSummary(data.Parameters));
         $countSummary.find('.select2').select2({ width: '400px' })
                 .on('change', renderCountSummaryByCardData);
-
-            var ctx = $countSummary.find('canvas')[0].getContext('2d');
-            var color = Chart.helpers.color;
-            var barChartData = {
-                    datasets: [
-                        {
-                            label: 'Tray Count',
-                            backgroundColor: color(window.chartColors.red).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.red,
-                            borderWidth: 1
-                        },
-                        {
-                            label: 'Card Count',
-                            backgroundColor: color(window.chartColors.blue).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.blue
-                        }]
-                };
-
-            countSummaryByCardChart = new Chart(ctx,
-                {
-                    type: 'horizontalBar',
-                    data: barChartData,
-                    options: {
-                        // Elements options apply to all of the options unless overridden in a dataset
-                        // In this case, we are setting the border of each horizontal bar to be 2px wide
-                        elements: {
-                            rectangle: {
-                                borderWidth: 2,
-                            }
-                        },
-                        responsive: true,
-                        legend: {
-                            position: 'right',
-                        },
-                        title: {
-                            display: false
-                        }
-                    }
-                });
-        
-        renderCountSummaryByCardData();
     };
 
     var renderCountSummaryByCardData = function() {
@@ -247,14 +160,13 @@ define([
         
         refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
-
+        
+        $('#please-wait-modal').modal('show');
         analytics.countSummaryByCard(specialtyId, surgeonId, roomGroupId, cardId, order, function(data) {
-            countSummaryByCardChart.data.labels = data.Cards;
+            $('#please-wait-modal').modal('hide');
 
-            countSummaryByCardChart.data.datasets[0].data = data.TrayCount;
-            countSummaryByCardChart.data.datasets[1].data = data.CardCount;
-
-            countSummaryByCardChart.update();
+            var $report = $countSummary.find('.count-summary-pnl');
+            $report.html(compiledReportOutputTemplate(data));
         });
     };
 
@@ -263,57 +175,6 @@ define([
             $trayRationalization.html(compiledTrayRationalization(data.Parameters));
             $trayRationalization.find('.select2').select2({ width: '400px' })
                 .on('change', renderTrayRationalizationData);
-
-            var ctx = $trayRationalization.find('canvas')[0].getContext('2d');
-            var color = Chart.helpers.color;
-            var barChartData = {
-                    datasets: [
-                        {
-                            label: 'Case Count',
-                            backgroundColor: color(window.chartColors.red).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.red,
-                            borderWidth: 1
-                        },
-                        {
-                            label: 'Max of Instrument Count',
-                            backgroundColor: color(window.chartColors.blue).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.blue
-                        },
-                        {
-                            label: 'Avg of Usage Quantity',
-                            backgroundColor: color(window.chartColors.green).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.green
-                        },
-                        {
-                            label: 'Tray Opened',
-                            backgroundColor: color(window.chartColors.purple).alpha(0.5).rgbString(),
-                            borderColor: window.chartColors.purple
-                        }]
-                };
-
-            trayRationalizationChart = new Chart(ctx,
-                {
-                    type: 'horizontalBar',
-                    data: barChartData,
-                    options: {
-                        // Elements options apply to all of the options unless overridden in a dataset
-                        // In this case, we are setting the border of each horizontal bar to be 2px wide
-                        elements: {
-                            rectangle: {
-                                borderWidth: 2,
-                            }
-                        },
-                        responsive: true,
-                        legend: {
-                            position: 'right',
-                        },
-                        title: {
-                            display: false
-                        }
-                    }
-                });
-        
-        renderTrayRationalizationData();
     };
 
     var renderTrayRationalizationData = function() {
@@ -325,15 +186,12 @@ define([
         
         refreshSurgeon(specialtyId, $trayRationalization.find('.rationalization-surgeon'));
 
+        $('#please-wait-modal').modal('show');
         analytics.trayRationalization(specialtyId, surgeonId, trayId, order, function(data) {
-            trayRationalizationChart.data.labels = data.Trays;
+            $('#please-wait-modal').modal('hide');
 
-            trayRationalizationChart.data.datasets[0].data = data.CaseCount;
-            trayRationalizationChart.data.datasets[1].data = data.InstrumentCount;
-            trayRationalizationChart.data.datasets[2].data = data.UsageQuantity;
-            trayRationalizationChart.data.datasets[3].data = data.TrayOpened;
-
-            trayRationalizationChart.update();
+            var $report = $('#tray-rationalization');
+            $report.html(compiledReportOutputTemplate(data));
         });
     };
 
@@ -371,7 +229,7 @@ define([
             $('#please-wait-modal').modal('hide');
 
             var $report = $('#instrument-usage-report');
-            $report.html(compiledInstrumentUsageReport(data));
+            $report.html(compiledReportOutputTemplate(data));
         });
     };
 
@@ -399,11 +257,6 @@ define([
             var $report = $('#concordance-report');
             $report.html(compiledReportOutputTemplate(data));
         });
-    };
-
-    var random_rgba = function() {
-        var o = Math.round, r = Math.random, s = 255;
-        return 'rgba(' + o(r() * s) + ',' + o(r() * s) + ',' + o(r() * s) + ',' + r().toFixed(1) + ')';
     };
     
     init();
