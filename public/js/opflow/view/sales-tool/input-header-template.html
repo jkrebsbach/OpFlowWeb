@@ -1,4 +1,4 @@
-<h3>Key Hospital Metric</h3>
+<h3>Key Hospital Metrics</h3>
 <table class="table">
     <tr>
         <td>System Name</td>
@@ -12,7 +12,7 @@
         <td>SPD Labor Rate</td>
         <td>
             $<input type="number" id="internal-rate" value="30" />
-            <input type="hidden" id="external-rate" value="50" />
+            <input type="hidden" id="spd-total" value="1000000" />
         </td>
 
     </tr>
@@ -26,19 +26,22 @@
                 {{/each}}
             </select>
         </td>
-        <td>Contract Duration</td>
-        <td><input type="number" id="duration" value="5" /></td>
+        <td>External Labor Rate</td>
+        <td>
+            $80
+            <input type="hidden" id="external-rate" value="80" />
+        </td>
     </tr>
     <tr>
         <td>Contact Name</td>
         <td><input type="text" id="hospital-sales" /></td>
-        <td>Annual Instrument Re-Purchase/Maintenance</td>
-        <td>$<input type="number" id="maintenance" value="1000000" /></td>
+        <td>Contract Duration</td>
+        <td><input type="number" id="duration" value="5" /></td>
     </tr>
     <tr>
         <td>Salesperson</td>
         <td><input type="text" id="hospital-contact" /></td>
-        <td></td>
-        <td></td>
+        <td>Annual Instrument Re-Purchase/Maintenance</td>
+        <td>$<input type="number" id="maintenance" value="1500000" /></td>
     </tr>
 </table>

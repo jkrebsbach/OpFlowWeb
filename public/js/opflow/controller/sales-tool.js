@@ -142,23 +142,30 @@ define(['jquery',
         };
 
         var projectSavings = function(index) {
+            var ratios = [.2, .3, .4];
+            var ratio = ratios[index];
+
+            var spdRatios = [.5, .75, 1.0];
+            var spdRatio = spdRatios[index];
+
             var numCases = parseInt($('#case-count').val());
             var duration = parseInt($('#duration').val());
             var maintenance = parseInt($('#maintenance').val());
             var coverage = parseFloat($('#coverage').val()) * 0.01;
 
-            var strPersonnelCost = $('#personnel-' + index).text();
-            var strInstrumentReduction = $('#instrument-' + index).text();
-            var strDisposables = $('#disposable-' + index).text();
+            var strPersonnelCost = $('#spd-total').text();
             
-            var personnelCost = parseFloat(strPersonnelCost.replace(/[^0-9 | ^.]/g, ''));
-            var instrumentReduction = parseFloat(strInstrumentReduction.replace(/[^0-9 | ^.]/g, ''));
-            var disposables = parseFloat(strDisposables.replace(/[^0-9 | ^.]/g, ''));
+            var personnelCost = parseFloat(strPersonnelCost.replace(/[^0-9 | ^.]/g, '')) * ratio * spdRatio;
+            var instrumentRepair = parseFloat(maintenance.replace(/[^0-9 | ^.]/g, '')) * 0.2;
+            var disposables = index * 15 * numCases;
 
-            var savings = numCases * instrumentReduction * coverage +
-                numCases * disposables +
-                personnelCost +
-                maintenance * 0.2 * coverage;
+            $('#personnel-' + index).text('$' + personnelCost.toLocaleString());
+            $('#instrument-' + index).text('$' + instrumentRepair.toLocaleString());
+            $('#disposable-' + index).text('$' + disposables.toLocaleString());
+
+            var savings = personnelCost +
+                instrumentRepair +
+                disposables;
 
             return savings * duration;
         };

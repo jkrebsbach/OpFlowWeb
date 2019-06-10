@@ -90,6 +90,7 @@
 
                                 <ul class="nav nav-tabs">
                                     <li class="active"><a data-toggle="tab" href="#subscription">Subscription</a></li>
+                                    <li><a data-toggle="tab" href="#value">Value Model</a></li>
                                     <li><a data-toggle="tab" href="#labor">Labor</a></li>
                                     <li><a data-toggle="tab" href="#data">Source Data</a></li>
                                 </ul>
@@ -97,123 +98,186 @@
                                 <div id="subscription" class="tab-pane active">
                                     <h3>Rationalization</h3>
                                     <table id="rationalization-table" class="table">
+                                    <thead>
+                                    <tr>
+                                        <th>Modules / Staffing Cost</th>
+                                        <th>Subscription Cost</th>
+                                        <th>Year Deployed</th>
+                                        <th>Year 1</th>
+                                        <th>Year 2</th>
+                                        <th>Year 3</th>
+                                        <th>Year 4</th>
+                                        <th>Year 5</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr class="cost-data" data-type="tray">
+                                        <td>Internal Trays</td>
+                                        <td class="cost"></td>
+                                        <td>
+                                            <select class="deploy">
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="99">N/A</option>
+                                            </select>
+                                        </td>
+                                        <td data-year="1"></td>
+                                        <td data-year="2"></td>
+                                        <td data-year="3"></td>
+                                        <td data-year="4"></td>
+                                        <td data-year="5"></td>
+                                    </tr>
+                                    <tr class="cost-data" data-type="vendor">
+                                        <td>Vendor Trays</td>
+                                        <td class="cost">N/C</td>
+                                        <td>
+                                            <select class="deploy">
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="99">N/A</option>
+                                            </select>
+                                        </td>
+                                        <td data-year="1"></td>
+                                        <td data-year="2"></td>
+                                        <td data-year="3"></td>
+                                        <td data-year="4"></td>
+                                        <td data-year="5"></td>
+                                    </tr>
+                                    <tr class="cost-data" data-type="card">
+                                        <td>Card Rationalization</td>
+                                        <td class="cost"></td>
+                                        <td>
+                                            <select class="deploy">
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="99">N/A</option>
+                                            </select>
+                                        </td>
+                                        <td data-year="1"></td>
+                                        <td data-year="2"></td>
+                                        <td data-year="3"></td>
+                                        <td data-year="4"></td>
+                                        <td data-year="5"></td>
+                                    </tr>
+                                    <tr class="cost-data" data-type="improve">
+                                        <td>Continuous Improvement / Messaging</td>
+                                        <td class="cost"></td>
+                                        <td>
+                                            <select class="deploy">
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="99">N/A</option>
+                                            </select>
+                                        </td>
+                                        <td data-year="1"></td>
+                                        <td data-year="2"></td>
+                                        <td data-year="3"></td>
+                                        <td data-year="4"></td>
+                                        <td data-year="5"></td>
+                                    </tr>
+                                    <tr class="cost-data" data-type="sustainment">
+                                        <td>Sustainment - Premium</td>
+                                        <td class="cost"></td>
+                                        <td>
+                                        <td data-year="1"></td>
+                                        <td data-year="2"></td>
+                                        <td data-year="3"></td>
+                                        <td data-year="4"></td>
+                                        <td data-year="5"></td>
+                                    </tr>
+                                    </tbody>
+                                    <tfoot>
+                                    <tr class="cost-data" data-type="subtotal">
+                                        <td>Sub Total</td>
+                                        <td class="cost"></td>
+                                        <td></td>
+                                        <td data-year="1"></td>
+                                        <td data-year="2"></td>
+                                        <td data-year="3"></td>
+                                        <td data-year="4"></td>
+                                        <td data-year="5"></td>
+                                    </tr>
+                                    <tr class="cost-data" data-type="total">
+                                        <td>Yearly Total</td>
+                                        <td id="tot-1"></td>
+                                        <td></td>
+                                        <td data-year="1"></td>
+                                        <td data-year="2"></td>
+                                        <td data-year="3"></td>
+                                        <td data-year="4"></td>
+                                        <td data-year="5"></td>
+                                    </tr>
+                                    </tfoot>
+                                </table>
+                                </div>
+                                <div id="value" class="tab-pane">
+                                    <h3>Instruments</h3>
+                                    <table class="table">
+                                        <tbody>
+                                            <tr>
+                                                <td>Years of Depreciation</td>
+                                                <td><input id="tray-depreciation" type="number" value="7"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Number of Trays</td>
+                                                <td><input id="tray-count" type="number" value="5000"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Average Num Instruments per Tray</td>
+                                                <td><input id="tray-instruments" type="number" value="100"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tray Coverage</td>
+                                                <td>15 %</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <hr />
+                                    <h3>Value</h3>
+                                    <table class="table">
                                         <thead>
-                                        <tr>
-                                            <th>Modules / Staffing Cost</th>
-                                            <th>Subscription Cost</th>
-                                            <th>Year Deployed</th>
-                                            <th>Year 1</th>
-                                            <th>Year 2</th>
-                                            <th>Year 3</th>
-                                            <th>Year 4</th>
-                                            <th>Year 5</th>
-                                        </tr>
+                                            <tr>
+                                                <th>Savings</th>
+                                                <th>Conservative</th>
+                                                <th>Moderate</th>
+                                                <th>Aggressive</th>
+                                            </tr>
                                         </thead>
                                         <tbody>
-                                        <tr class="cost-data" data-type="tray">
-                                            <td>Internal Trays</td>
-                                            <td class="cost"></td>
-                                            <td>
-                                                <select class="deploy">
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
-                                                    <option value="99">N/A</option>
-                                                </select>
-                                            </td>
-                                            <td data-year="1"></td>
-                                            <td data-year="2"></td>
-                                            <td data-year="3"></td>
-                                            <td data-year="4"></td>
-                                            <td data-year="5"></td>
-                                        </tr>
-                                        <tr class="cost-data" data-type="vendor">
-                                            <td>Vendor Trays</td>
-                                            <td class="cost">N/C</td>
-                                            <td>
-                                                <select class="deploy">
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
-                                                    <option value="99">N/A</option>
-                                                </select>
-                                            </td>
-                                            <td data-year="1"></td>
-                                            <td data-year="2"></td>
-                                            <td data-year="3"></td>
-                                            <td data-year="4"></td>
-                                            <td data-year="5"></td>
-                                        </tr>
-                                        <tr class="cost-data" data-type="card">
-                                            <td>Card Rationalization</td>
-                                            <td class="cost"></td>
-                                            <td>
-                                                <select class="deploy">
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
-                                                    <option value="99">N/A</option>
-                                                </select>
-                                            </td>
-                                            <td data-year="1"></td>
-                                            <td data-year="2"></td>
-                                            <td data-year="3"></td>
-                                            <td data-year="4"></td>
-                                            <td data-year="5"></td>
-                                        </tr>
-                                        <tr class="cost-data" data-type="improve">
-                                            <td>Continuous Improvement / Messaging</td>
-                                            <td class="cost"></td>
-                                            <td>
-                                                <select class="deploy">
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
-                                                    <option value="99">N/A</option>
-                                                </select>
-                                            </td>
-                                            <td data-year="1"></td>
-                                            <td data-year="2"></td>
-                                            <td data-year="3"></td>
-                                            <td data-year="4"></td>
-                                            <td data-year="5"></td>
-                                        </tr>
-                                        <tr class="cost-data" data-type="sustainment">
-                                            <td>Sustainment - Premium</td>
-                                            <td class="cost"></td>
-                                            <td>
-                                            <td data-year="1"></td>
-                                            <td data-year="2"></td>
-                                            <td data-year="3"></td>
-                                            <td data-year="4"></td>
-                                            <td data-year="5"></td>
-                                        </tr>
+                                            <tr>
+                                                <td>SPD personnel cost</td>
+                                                <td id="personnel-1">$100,000</td>
+                                                <td id="personnel-2">$140,000</td>
+                                                <td id="personnel-3">$180,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Instrument Repurchase/repair</td>
+                                                <td id="instrument-1">20</td>
+                                                <td id="instrument-2">25</td>
+                                                <td id="instrument-3">30</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Disposables / Card Rationalization</td>
+                                                <td id="disposable-1">$10</td>
+                                                <td id="disposable-2">$25</td>
+                                                <td id="disposable-3">$35</td>
+                                            </tr>
                                         </tbody>
-                                        <tfoot>
-                                            <tr class="cost-data" data-type="subtotal">
-                                                <td>Sub Total</td>
-                                                <td class="cost"></td>
-                                                <td></td>
-                                                <td data-year="1"></td>
-                                                <td data-year="2"></td>
-                                                <td data-year="3"></td>
-                                                <td data-year="4"></td>
-                                                <td data-year="5"></td>
-                                            </tr>
-                                            <tr class="cost-data" data-type="total">
-                                                <td>Yearly Total</td>
-                                                <td id="tot-1"></td>
-                                                <td></td>
-                                                <td data-year="1"></td>
-                                                <td data-year="2"></td>
-                                                <td data-year="3"></td>
-                                                <td data-year="4"></td>
-                                                <td data-year="5"></td>
-                                            </tr>
-                                        </tfoot>
                                     </table>
                                     <h3>Cost Benefits</h3>
                                     <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>Conservative</th>
+                                                <th>Moderate</th>
+                                                <th>Aggresive</th>
+                                            </tr>
+                                        </thead>
                                         <tbody>
                                             <tr>
                                                 <td>Projected Savings over Contract</td>
@@ -392,37 +456,6 @@
                                     </table>
                                 </div>
                                 <div id="data" class="tab-pane">
-                                        <h3>Value</h3>
-                                        <table class="table">
-                                            <thead>
-                                            <tr>
-                                                <th>Savings</th>
-                                                <th>Conservative</th>
-                                                <th>Moderate</th>
-                                                <th>Aggressive</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody>
-                                            <tr>
-                                                <td>SPD personnel cost</td>
-                                                <td id="personnel-1">$100,000</td>
-                                                <td id="personnel-2">$140,000</td>
-                                                <td id="personnel-3">$180,000</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Instrument Reduction</td>
-                                                <td id="instrument-1">20</td>
-                                                <td id="instrument-2">25</td>
-                                                <td id="instrument-3">30</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Disposables / Card Rationalization</td>
-                                                <td id="disposable-1">$10</td>
-                                                <td id="disposable-2">$25</td>
-                                                <td id="disposable-3">$35</td>
-                                            </tr>
-                                            </tbody>
-                                        </table>
                                         
                                         <h3>Subscription Model</h3>
                                         <table class="table">
