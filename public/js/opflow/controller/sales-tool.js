@@ -33,10 +33,10 @@ define(['jquery',
             $('.main-content-row').on("click", '#generate-value-btn', function(e) {
                 generateValue();
             });
-            $('.main-content-row').on("change", '#subscription-scale', function(e) {
+            $('#rationalization-table').on("change", '.deploy', function(e) {
                 generateValue();
             });
-
+            
             refreshPage();
         };
 
@@ -63,46 +63,82 @@ define(['jquery',
             improvementStaffing = $('#improve-cost-1').data('cost');
         };
 
+        var calculateScale = function() {
+            var numCases = parseInt($('#case-count').val());
+            var $subscription = null;
+
+            $.each($('.subscription'), function(idx, subscription) {
+                if ($subscription != null)
+                    return false;
+
+                var $currSub = $(subscription);
+                var maxRange = $currSub.data('max');
+                
+                if (maxRange >= numCases)
+                    $subscription = $currSub;
+            });
+
+            return $subscription;
+        };
+
         var generateMetrics = function() {
             $('.sustain').text('$' + sustainmentBase.toLocaleString());
 
-            var scale = $('#subscription-scale').val();
+            var scale = calculateScale();
 
             var internalRate = $('#internal-rate').val();
             var externalRate = $('#external-rate').val();
 
-            var trayCost = trayBase * scale;
-            var cardCost = cardBase * scale;
-            var improvementCost = improvementBase * scale;
+            var trayCost = parseInt(scale.find('[data-type="tray"]').text().replace(/,/g, ""));
+            var cardCost = parseInt(scale.find('[data-type="card"]').text().replace(/,/g, ""));
+            var improvementCost = parseInt(scale.find('[data-type="improve"]').text().replace(/,/g, ""));
 
-            $('#int-tray-cost').text('$' + trayCost.toLocaleString());
-            $('#card-rat-cost').text('$' + cardCost.toLocaleString());
-            $('#improve-cost').text('$' + improvementCost.toLocaleString());
+            var $trayData = $('.cost-data[data-type="tray"]');
+            var $vendorData = $('.cost-data[data-type="vendor"]');
+            var $cardData = $('.cost-data[data-type="card"]');
+            var $improvementData = $('.cost-data[data-type="improve"]');
+            var $subtotalData = $('.cost-data[data-type="subtotal"]');
+            var $totalData = $('.cost-data[data-type="total"]');
+
+            var trayYear = parseInt($trayData.find('.deploy').val());
+            var cardYear = parseInt($cardData.find('.deploy').val());
+            var improveYear = parseInt($improvementData.find('.deploy').val());
+
+            $trayData.find('.cost').text('$' + trayCost.toLocaleString());
+            $cardData.find('.cost').text('$' + cardCost.toLocaleString());
+            $improvementData.find('.cost').text('$' + improvementCost.toLocaleString());
 
             var subCost = trayCost + cardCost + improvementCost;
-            $('#sub-cost').text('$' + subCost.toLocaleString());
+            $subtotalData.find('.cost').text('$' + subCost.toLocaleString());
 
-            // Year 1
-            $('#int-tray-staffing').text('$' + internalTrayStaffing.toLocaleString());
-            $('#vend-tray-staffing').text('$' + vendorTrayStaffing.toLocaleString());
+            var yearTotal = 0;
+            for (var index = 1; index <= 5; index++) {
+                var subtotal = 0;
+                var yearToken = '[data-year="' + index + '"]';
 
-            var subStaffing = internalTrayStaffing + vendorTrayStaffing;
-            $('#sub-year-1').text('$' + subStaffing.toLocaleString());
+                var trayVal = index >= trayYear ? trayCost : 0;
+                var cardVal = index >= cardYear ? cardCost : 0;
+                var improveVal = index >= improveYear ? improvementCost : 0;
+                
+                trayVal = index >= (trayYear + 2) ? trayVal / 2 : trayVal;
+                cardVal = index >= (cardYear + 2) ? cardVal / 2 : cardVal;
+                improveVal = index >= (improveYear + 2) ? improveVal / 2 : improveVal;
+                
+                subtotal += trayVal;
+                subtotal += cardVal;
+                subtotal += improveVal;
+                
+                $trayData.find(yearToken).text(trayVal == 0 ? '' : '$' + trayVal.toLocaleString());
+                $cardData.find(yearToken).text(cardVal == 0 ? '' :'$' + cardVal.toLocaleString());
+                $improvementData.find(yearToken).text(improveVal == 0 ? '' :'$' + improveVal.toLocaleString());
+            
+                $('#vend-tray-staffing').text('$' + vendorTrayStaffing.toLocaleString());
 
-            var yearTotal = subCost + subStaffing;
-            $('#tot-year-1').text('$' + yearTotal.toLocaleString());
+                $subtotalData.find(yearToken).text('$' + subtotal.toLocaleString());
 
-
-            // Year 2
-            $('#card-staffing').text('$' + cardStaffing.toLocaleString());
-            $('#improve-staffing').text('$' + improvementStaffing.toLocaleString());
-
-
-            var subYear2 = cardStaffing + improvementStaffing + sustainmentBase;
-            $('#sub-year-2').text('$' + subYear2.toLocaleString());
-
-            yearTotal = subCost + (subYear2 * 0.8);
-            $('#tot-year-2').text('$' + yearTotal.toLocaleString());
+                yearTotal += subtotal;
+                $totalData.find(yearToken).text('$' + yearTotal.toLocaleString());
+            }
         };
 
         var projectSavings = function(index) {
