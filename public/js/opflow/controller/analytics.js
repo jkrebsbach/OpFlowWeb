@@ -13,7 +13,7 @@ define([
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
     'text!opflow/view/analytics/instrument-usage-template.html',
-    'text!opflow/view/analytics/instrument-usage-report.html',
+    'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/concordance-report-template.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
@@ -28,7 +28,7 @@ define([
     countSummaryTemplate,
     trayRationalizationTemplate,
     instrumentUsageTemplate,
-    instrumentUsageReport,
+    reportOutputTemplate,
     concordanceReportTemplate,
     reportTemplate
 ) {
@@ -46,15 +46,14 @@ define([
     var compiledCountSummary = hbr.compile(countSummaryTemplate);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
     var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
-    var compiledInstrumentUsageReport = hbr.compile(instrumentUsageReport);
+    var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
     var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
 
     var countSummaryChart;
     var countSummaryByCardChart;
     var trayRationalizationChart;
-    var concordanceReportChart;
-
+    
     var surgeons;
 
     var init = function() {
@@ -351,7 +350,7 @@ define([
         $instrumentUsage.find('select').val(null);
         
         var $report = $('#instrument-usage-report');
-        $report.html(compiledInstrumentUsageReport(null));
+        $report.html(compiledReportOutputTemplate(null));
     };
 
     var renderInstrumentUsageData = function() {
@@ -381,31 +380,6 @@ define([
         $concordanceReport.html(compiledConcordanceReport(data.Parameters));
         $concordanceReport.find('.select2').select2({ width: '400px' })
                 .on('change', renderConcordanceReportData);
-
-        var ctx = $concordanceReport.find('canvas')[0].getContext('2d');
-        
-        concordanceReportChart = new Chart(ctx,
-                {
-                    type: 'bar',
-                    options: {
-                        // Elements options apply to all of the options unless overridden in a dataset
-                        // In this case, we are setting the border of each horizontal bar to be 2px wide
-                        elements: {
-                            rectangle: {
-                                borderWidth: 2,
-                            }
-                        },
-                        responsive: true,
-                        legend: {
-                            position: 'right',
-                        },
-                        title: {
-                            display: false
-                        }
-                    }
-                });
-        
-        renderConcordanceReportData();
     };
 
     var renderConcordanceReportData = function() {
@@ -418,31 +392,12 @@ define([
 
         refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
         
+        $('#please-wait-modal').modal('show');
         analytics.concordanceReport(specialtyId, surgeonId, procedureId, trayId, order, function(data) {
-            var color = Chart.helpers.color;
+            $('#please-wait-modal').modal('hide');
 
-            var datasets = new Array();
-            var index = 0;
-            $.each(data.Surgeons, function(index, surgeon) {
-                datasets.push({
-                    label: surgeon.SurgeonName,
-                    backgroundColor: color(random_rgba()).alpha(0.5).rgbString(),
-                    borderColor: random_rgba(),
-                    borderWidth: 1,
-                    data: surgeon.QtyOpen
-                });
-
-                index++;
-            });
-            var barChartData = { datasets: datasets };
-
-            concordanceReportChart.data = barChartData;
-
-            concordanceReportChart.data.labels = data.Instruments;
-
-            //concordanceReportChart.data.datasets[0].data = data.InstrumentCount;
-
-            concordanceReportChart.update();
+            var $report = $('#concordance-report');
+            $report.html(compiledReportOutputTemplate(data));
         });
     };
 
