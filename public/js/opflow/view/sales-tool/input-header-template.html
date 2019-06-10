@@ -1,0 +1,44 @@
+<h3>Key Hospital Metric</h3>
+<table class="table">
+    <tr>
+        <td>System Name</td>
+        <td><input type="text" id="system-name" /></td>
+        <td># of Cases</td>
+        <td><input type="number" id="case-count" value="25000" /></td>
+    </tr>
+    <tr>
+        <td>Hospital Name</td>
+        <td><input type="text" id="hospital-name" /></td>
+        <td>SPD Labor Rate</td>
+        <td>
+            $<input type="number" id="internal-rate" value="30" />
+            <input type="hidden" id="external-rate" value="50" />
+        </td>
+
+    </tr>
+    <tr>
+        <td>City, State</td>
+        <td>
+            <input type="text" id="hospital-city" />
+            <select type="text" id="hospital-state">
+                {{#each this}}
+                <option value="{{Key}}">{{Key}}</option>
+                {{/each}}
+            </select>
+        </td>
+        <td>Contract Duration</td>
+        <td><input type="number" id="duration" value="5" /></td>
+    </tr>
+    <tr>
+        <td>Contact Name</td>
+        <td><input type="text" id="hospital-sales" /></td>
+        <td>Annual Instrument Re-Purchase/Maintenance</td>
+        <td>$<input type="number" id="maintenance" value="1000000" /></td>
+    </tr>
+    <tr>
+        <td>Salesperson</td>
+        <td><input type="text" id="hospital-contact" /></td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>

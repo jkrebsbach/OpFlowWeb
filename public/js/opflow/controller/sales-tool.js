@@ -7,10 +7,11 @@ define(['jquery',
     'lodash',
     'datepicker',
     'select2',
-    'opflow/model/bundles', 
-    'text!opflow/view/bundleadmin/app-content-header.html',
-    'text!opflow/view/bundleadmin/list.html'],
-    function ($, hbr, moment, lodash, datepicker, select2, bundle, template, listTemplate) {
+    'opflow/model/lookups', 
+    'text!opflow/view/sales-tool/input-header-template.html'],
+    function ($, hbr, moment, lodash, datepicker, select2, lookups, headerTemplate) {
+
+        var compiledHeaderTemplate = hbr.compile(headerTemplate);
 
         var trayBase = 200000;
         var cardBase = 50000;
@@ -153,6 +154,9 @@ define(['jquery',
         };
 
         var refreshPage = function() {
+            lookups.getStates(function(data) {
+                $('#input-header').html(compiledHeaderTemplate(data));
+            });
             generateValue();
         };
 

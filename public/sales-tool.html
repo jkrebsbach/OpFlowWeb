@@ -81,26 +81,7 @@
                     <div class="col col-12 col-lg-12">
                         <div class="panel panel-default">
                             <div class="panel-body">
-
-                                <h3>Key Hospital Metric</h3>
-                                <table class="table">
-                                    <tr>
-                                        <td># of Cases</td>
-                                        <td><input type="number" id="case-count" value="25000" /></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Contract Duration</td>
-                                        <td><input type="number" id="duration" value="5" /></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Annual Instrument Re-Purchase/Maintenance</td>
-                                        <td>$<input type="number" id="maintenance" value="1000000" /></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Tray Coverage</td>
-                                        <td>%<input type="number" id="coverage" value="75" /></td>
-                                    </tr>
-                                </table>
+                                <div id="input-header"></div>
                                 <div class="container">
                                     <div class="row">
                                         <button id="generate-value-btn" class="btn btn-info">Generate Value Model</button>
@@ -108,12 +89,12 @@
                                 </div>
 
                                 <ul class="nav nav-tabs">
-                                    <li class="active"><a data-toggle="tab" href="#calculation">Calculations</a></li>
+                                    <li class="active"><a data-toggle="tab" href="#subscription">Subscription</a></li>
                                     <li><a data-toggle="tab" href="#labor">Labor</a></li>
                                     <li><a data-toggle="tab" href="#data">Source Data</a></li>
                                 </ul>
                                 <div class="tab-content">
-                                <div id="calculation" class="tab-pane active">
+                                <div id="subscription" class="tab-pane active">
                                     <h3>Rationalization</h3>
                                     Scale: <select id="subscription-scale">
                                         <option value="0.7">1 (0.7)</option>
@@ -240,20 +221,6 @@
                                     </table>
                                 </div>
                                 <div id="labor" class="tab-pane">
-                                    <h3>Labor Rates</h3>
-                                    <table class="table">
-                                        <tr>
-                                            <td>Resource Allocation Schedule</td>
-                                            <td>Internal Rate</td>
-                                            <td>$<input type="number" id="internal-rate" value="30" /></td>
-                                        </tr>
-                                        <tr>
-                                            <td></td>
-                                            <td>External Rate</td>
-                                            <td>$<input type="number" id="external-rate" value="50" /></td>
-                                        </tr>
-                                    </table>
-
                                     <h3>Resource Allocation Schedule</h3>
                                     <table class="table fte-cost-table" id="internal-tray-cost-table">
                                         <thead>
