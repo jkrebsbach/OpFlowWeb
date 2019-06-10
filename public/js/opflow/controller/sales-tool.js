@@ -156,8 +156,8 @@ define(['jquery',
         var refreshPage = function() {
             lookups.getStates(function(data) {
                 $('#input-header').html(compiledHeaderTemplate(data));
+                generateValue();
             });
-            generateValue();
         };
 
         // Initialize the page.
