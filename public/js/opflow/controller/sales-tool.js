@@ -3,6 +3,7 @@
  */
 define(['jquery',
     'handlebars',
+    'downloadjs',
     'moment',
     'lodash',
     'datepicker',
@@ -10,7 +11,7 @@ define(['jquery',
     'opflow/model/lookups', 
     'opflow/model/sales', 
     'text!opflow/view/sales-tool/input-header-template.html'],
-    function ($, hbr, moment, lodash, datepicker, select2, lookups, sales, headerTemplate) {
+    function ($, hbr, downloadjs, moment, lodash, datepicker, select2, lookups, sales, headerTemplate) {
 
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
 
@@ -177,9 +178,25 @@ define(['jquery',
         };
 
         var exportPDF = function() {
-            var salesModel = {};
+            var salesModel = {
+                SystemName: $('#system-name').val(),
+                HospitalName: $('#hospital-name').val(),
+                City: $('#hospital-city').val(),
+                State: $('#hospital-state').val(),
+                ContactName: $('#hospital-contact').val(),
+                Salesperson: $('#hospital-sales').val(),
+                CaseCount: $('#case-count').val(),
+                SpdLaborRate: $('#internal-rate').val(),
+                ContractDuration: $('#duration').val(),
+                AnnualMaintenance: $('#maintenance').val(),
+                Depreciation: $('#tray-depreciation').val(),
+                TrayCount: $('#tray-count').val(),
+                InstrumentAvg: $('#tray-instruments').val()
+            };
             sales.exportPDF(salesModel, function(data) {
-                alert('here');
+                var filename = 'SalesEstimate.pdf';
+                var contentType = 'data: application/pdf';
+                download(data, filename, contentType);
             });
         };
 
