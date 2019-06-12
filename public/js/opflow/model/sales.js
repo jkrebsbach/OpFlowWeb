@@ -10,7 +10,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
     return {
 
         exportPDF: function (salesModel, successCallback) {
-            opflowXhr.put(
+            opflowXhr.putFileRequest(
                 '/api/sales/pdf',
                 salesModel,
                 successCallback
