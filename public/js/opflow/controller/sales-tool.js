@@ -202,7 +202,11 @@ define(['jquery',
                 CardYear: $('tr[data-type="card"] .deploy').val(),
                 ImproveYear: $('tr[data-type="improve"] .deploy').val()
             };
+
+            $('#please-wait-modal').modal('show');
             sales.exportPDF(salesModel, function(data) {
+                $('#please-wait-modal').modal('hide');
+
                 var filename = 'SalesEstimate.pdf';
                 var contentType = 'data: application/pdf';
                 download(data, filename, contentType);
