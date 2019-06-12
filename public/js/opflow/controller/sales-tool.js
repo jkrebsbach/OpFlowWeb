@@ -91,6 +91,7 @@ define(['jquery',
 
             var trayCost = parseInt(scale.find('[data-type="tray"]').text().replace(/,/g, ""));
             var cardCost = parseInt(scale.find('[data-type="card"]').text().replace(/,/g, ""));
+            var vendorCost = 0;
             var improvementCost = parseInt(scale.find('[data-type="improve"]').text().replace(/,/g, ""));
 
             var $trayData = $('.cost-data[data-type="tray"]');
@@ -101,37 +102,67 @@ define(['jquery',
             var $totalData = $('.cost-data[data-type="total"]');
 
             var trayYear = parseInt($trayData.find('.deploy').val());
+            var vendorYear = parseInt($vendorData.find('.deploy').val());
             var cardYear = parseInt($cardData.find('.deploy').val());
             var improveYear = parseInt($improvementData.find('.deploy').val());
 
             $trayData.find('.cost').text('$' + trayCost.toLocaleString());
+            //$vendorData.find('.cost').text('$' + vendorCost.toLocaleString());
             $cardData.find('.cost').text('$' + cardCost.toLocaleString());
             $improvementData.find('.cost').text('$' + improvementCost.toLocaleString());
 
             var subCost = trayCost + cardCost + improvementCost;
             $subtotalData.find('.cost').text('$' + subCost.toLocaleString());
 
-            var yearTotal = 0;
             for (var index = 1; index <= 5; index++) {
                 var subtotal = 0;
+                var yearTotal = 0;
                 var yearToken = '[data-year="' + index + '"]';
+                
+                if (index >= trayYear) {
+                    var trayVal = index >= (trayYear + 2) ? trayCost / 2 : trayCost;
 
-                var trayVal = index >= trayYear ? trayCost : 0;
-                var cardVal = index >= cardYear ? cardCost : 0;
-                var improveVal = index >= improveYear ? improvementCost : 0;
+                    $trayData.find(yearToken).text('$' + internalTrayStaffing.toLocaleString());
+                    
+                    yearTotal += trayVal;
+                    subtotal += internalTrayStaffing;
+                } else {
+                    $trayData.find(yearToken).text('');
+                }
+
+                if (index >= vendorYear) {
+                    var vendorVal = index >= (vendorYear + 2) ? vendorCost / 2 : vendorCost;
+
+                    $vendorData.find(yearToken).text('$' + vendorTrayStaffing.toLocaleString());
+                    
+                    yearTotal += vendorVal;
+                    subtotal += vendorTrayStaffing;
+                } else {
+                    $vendorData.find(yearToken).text('');
+                }
+
+                if (index >= cardYear) {
+                    var cardVal = index >= (cardYear + 2) ? cardCost / 2 : cardCost;
+
+                    $cardData.find(yearToken).text('$' + cardStaffing.toLocaleString());
+
+                    yearTotal += cardVal;
+                    subtotal += cardStaffing;
+                } else {
+                    $cardData.find(yearToken).text('');
+                }
+
+                if (index >= improveYear) {
+                    var improveVal = index >= (improveYear + 2) ? improvementCost / 2 : improvementCost;
+
+                    $improvementData.find(yearToken).text('$' + improveVal.toLocaleString());
+
+                    yearTotal += improveVal;
+                    subtotal += cardStaffing;
+                } else {
+                    $improvementData.find(yearToken).text('');
+                }
                 
-                trayVal = index >= (trayYear + 2) ? trayVal / 2 : trayVal;
-                cardVal = index >= (cardYear + 2) ? cardVal / 2 : cardVal;
-                improveVal = index >= (improveYear + 2) ? improveVal / 2 : improveVal;
-                
-                subtotal += trayVal;
-                subtotal += cardVal;
-                subtotal += improveVal;
-                
-                $trayData.find(yearToken).text(trayVal == 0 ? '' : '$' + trayVal.toLocaleString());
-                $cardData.find(yearToken).text(cardVal == 0 ? '' :'$' + cardVal.toLocaleString());
-                $improvementData.find(yearToken).text(improveVal == 0 ? '' :'$' + improveVal.toLocaleString());
-            
                 $('#vend-tray-staffing').text('$' + vendorTrayStaffing.toLocaleString());
 
                 $subtotalData.find(yearToken).text('$' + subtotal.toLocaleString());
@@ -143,21 +174,24 @@ define(['jquery',
 
         var projectSavings = function(index) {
             var ratios = [.2, .3, .4];
-            var ratio = ratios[index];
+            var ratio = ratios[index - 1];
 
             var spdRatios = [.5, .75, 1.0];
-            var spdRatio = spdRatios[index];
+            var spdRatio = spdRatios[index - 1];
+
+            var disposableRatios = [15, 30, 45];
+            var disposableRatio = disposableRatios[index - 1];
 
             var numCases = parseInt($('#case-count').val());
             var duration = parseInt($('#duration').val());
             var maintenance = parseInt($('#maintenance').val());
             var coverage = parseFloat($('#coverage').val()) * 0.01;
 
-            var strPersonnelCost = $('#spd-total').text();
+            var strPersonnelCost = $('#spd-total').val();
             
             var personnelCost = parseFloat(strPersonnelCost.replace(/[^0-9 | ^.]/g, '')) * ratio * spdRatio;
-            var instrumentRepair = parseFloat(maintenance.replace(/[^0-9 | ^.]/g, '')) * 0.2;
-            var disposables = index * 15 * numCases;
+            var instrumentRepair = maintenance * ratio;
+            var disposables = disposableRatio * numCases;
 
             $('#personnel-' + index).text('$' + personnelCost.toLocaleString());
             $('#instrument-' + index).text('$' + instrumentRepair.toLocaleString());
@@ -174,9 +208,9 @@ define(['jquery',
             generateLabor();
             generateMetrics();
 
-            var savings1 = projectSavings('1');
-            var savings2 = projectSavings('2');
-            var savings3 = projectSavings('3');
+            var savings1 = projectSavings(1);
+            var savings2 = projectSavings(2);
+            var savings3 = projectSavings(3);
 
             $('#savings-1').text('$' + savings1.toLocaleString());
             $('#savings-2').text('$' + savings2.toLocaleString());
