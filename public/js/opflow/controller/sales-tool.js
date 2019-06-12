@@ -8,8 +8,9 @@ define(['jquery',
     'datepicker',
     'select2',
     'opflow/model/lookups', 
+    'opflow/model/sales', 
     'text!opflow/view/sales-tool/input-header-template.html'],
-    function ($, hbr, moment, lodash, datepicker, select2, lookups, headerTemplate) {
+    function ($, hbr, moment, lodash, datepicker, select2, lookups, sales, headerTemplate) {
 
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
 
@@ -37,6 +38,9 @@ define(['jquery',
                 generateValue();
             });
             
+            $('.main-content-row').on("click", '#export-pdf-btn', function(e) {
+                exportPDF();
+            });
             refreshPage();
         };
 
@@ -170,6 +174,13 @@ define(['jquery',
                 yearTotal += subtotal;
                 $totalData.find(yearToken).text('$' + yearTotal.toLocaleString());
             }
+        };
+
+        var exportPDF = function() {
+            var salesModel = {};
+            sales.exportPDF(salesModel, function(data) {
+                alert('here');
+            });
         };
 
         var projectSavings = function(index) {
