@@ -26,6 +26,8 @@ define(['jquery',
         var cardStaffing = 0;
         var improvementStaffing = 0;
 
+        var totalCost = 0;
+
         /**
          * Initialize the page.
          * @return void
@@ -119,6 +121,7 @@ define(['jquery',
             var subCost = trayCost + cardCost + improvementCost;
             $subtotalData.find('.cost').text('$' + subCost.toLocaleString());
 
+            totalCost = 0;
             for (var index = 1; index <= 5; index++) {
                 var subtotal = 0;
                 var yearTotal = 0;
@@ -174,6 +177,8 @@ define(['jquery',
 
                 yearTotal += subtotal;
                 $totalData.find(yearToken).text('$' + yearTotal.toLocaleString());
+
+                totalCost += yearTotal;
             }
         };
 
@@ -248,9 +253,6 @@ define(['jquery',
             $('#savings-2').text('$' + savings2.toLocaleString());
             $('#savings-3').text('$' + savings3.toLocaleString());
 
-            var totalCost = _.sumBy($('.tot-year'), function(o) {
-                return parseFloat($(o).text().replace(/[^0-9 | ^.]/g, ''));
-            });
             $('.tot-cost').text('$' + totalCost.toLocaleString());
 
             $('#roi-1').text((savings1 / totalCost * 100).toLocaleString() + '%');
