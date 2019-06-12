@@ -191,7 +191,11 @@ define(['jquery',
                 AnnualMaintenance: $('#maintenance').val(),
                 Depreciation: $('#tray-depreciation').val(),
                 TrayCount: $('#tray-count').val(),
-                InstrumentAvg: $('#tray-instruments').val()
+                InstrumentAvg: $('#tray-instruments').val(),
+                TrayYear: $('tr[data-type="tray"] .deploy').val(),
+                VendorYear: $('tr[data-type="vendor"] .deploy').val(),
+                CardYear: $('tr[data-type="card"] .deploy').val(),
+                ImproveYear: $('tr[data-type="improve"] .deploy').val()
             };
             sales.exportPDF(salesModel, function(data) {
                 var filename = 'SalesEstimate.pdf';
