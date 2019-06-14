@@ -517,9 +517,10 @@ define(['jquery',
                 var reason = $row.find('.config-reason').val();
                 var comments = $row.find('.config-comments').val();
                 var categoryId = $row.find('.config-category').val();
-                var subCategory = $row.find('.config-subcategory').val();
+                var eponymId = $row.find('.config-eponym').val();
+                var typeId = $row.find('.config-type').val();
                 var description = $row.find('.config-description').val();
-                var range = $row.find('.config-range').val();
+                var size = $row.find('.config-size').val();
                 var sequence = $row.find('.config-sequence').val();
                 
                 if (_.find(instruments, {'Sequence' : sequence}) != null) {
@@ -534,9 +535,10 @@ define(['jquery',
                     Reason: reason,
                     Comments: comments,
                     CategoryID: categoryId,
-                    SubCategory: subCategory,
+                    EponymID: eponymId,
+                    TypeID: typeId,
                     Description: description,
-                    Range: range,
+                    Size: size,
                     Sequence: sequence
                 });
             });

@@ -95,7 +95,7 @@
                     {{#if HistoryType}}
                     {{Eponym}}
                     {{else}}
-                    <select class="form-control config-eponym initializable" data-original-value="{{TrayProposalEponymID}}">
+                    <select class="form-control config-eponym initializable" data-original-value="{{EponymID}}">
                         <option value=""></option>
                         {{#each ../Eponyms}}
                         <option value="{{EponymID}}">{{EponymDescription}}</option>
@@ -107,7 +107,7 @@
                     {{#if HistoryType}}
                     {{Type}}
                     {{else}}
-                    <select class="form-control config-type initializable" data-original-value="{{TrayProposalTypeID}}">
+                    <select class="form-control config-type initializable" data-original-value="{{TypeID}}">
                         <option value=""></option>
                         {{#each ../Types}}
                         <option value="{{TypeID}}">{{TypeDescription}}</option>
