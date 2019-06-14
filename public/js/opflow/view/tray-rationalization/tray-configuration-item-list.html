@@ -46,7 +46,7 @@
                 <td>
                     {{#if HistoryType}}
                     {{else}}
-                    <input type="number" value="{{Sequence}}" class="form-control config-sequence" />
+                    <input type="number" value="{{Sequence}}" class="form-control config-sequence narrow-input" />
                     {{/if}}
                 </td>
                 <td>{{InstrumentName}}</td>
@@ -59,7 +59,7 @@
                     {{#if HistoryType}}
                     {{Quantity}}
                     {{else}}
-                    <input class="form-control config-quantity" type="number" value="{{Quantity}}" />
+                    <input class="form-control config-quantity narrow-input" type="number" value="{{Quantity}}" />
                     {{/if}}
                 </td>
                 <td>
@@ -70,7 +70,7 @@
                     Usage
                     <input type="hidden" class="config-reason" value="U" />
                     {{else}}
-                    <select class="form-control config-reason">
+                    <select class="form-control narrow-select config-reason">
                         <option value=""></option>
                         <option value="U" {{#ifvalue Reason value='U'}} selected="selected" {{/ifvalue}}>Usage</option>
                         <option value="S" {{#ifvalue Reason value='S'}} selected="selected" {{/ifvalue}}>Safety</option>
@@ -83,7 +83,7 @@
                     {{#if HistoryType}}
                     {{CategoryID}}
                     {{else}}
-                    <select class="form-control config-category initializable" data-original-value="{{TrayProposalCategoryID}}">
+                    <select class="form-control narrow-select config-category initializable" data-original-value="{{TrayProposalCategoryID}}">
                         <option value=""></option>
                         {{#each ../Categories}}
                         <option value="{{CategoryID}}">{{CategoryDescription}}</option>
@@ -95,7 +95,7 @@
                     {{#if HistoryType}}
                     {{Eponym}}
                     {{else}}
-                    <select class="form-control config-eponym initializable" data-original-value="{{EponymID}}">
+                    <select class="form-control narrow-select config-eponym initializable" data-original-value="{{EponymID}}">
                         <option value=""></option>
                         {{#each ../Eponyms}}
                         <option value="{{EponymID}}">{{EponymDescription}}</option>
@@ -107,7 +107,7 @@
                     {{#if HistoryType}}
                     {{Type}}
                     {{else}}
-                    <select class="form-control config-type initializable" data-original-value="{{TypeID}}">
+                    <select class="form-control narrow-select config-type initializable" data-original-value="{{TypeID}}">
                         <option value=""></option>
                         {{#each ../Types}}
                         <option value="{{TypeID}}">{{TypeDescription}}</option>
@@ -126,7 +126,7 @@
                     {{#if HistoryType}}
                     {{Size}}
                     {{else}}
-                    <input type="text" class="form-control config-size" value="{{Size}}" />
+                    <input type="text" class="form-control config-size narrow-input" value="{{Size}}" />
                     {{/if}}
                 </td>
                 <td>

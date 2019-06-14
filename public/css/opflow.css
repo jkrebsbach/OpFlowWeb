@@ -630,7 +630,12 @@ thead.fixedHeader th {
 }
 
 .narrow-input {
+    padding: 2px;
     width: 50px;
+}
+
+.narrow-select {
+    padding: 2px;
 }
 
 .edit-item-field {
