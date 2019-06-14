@@ -27,9 +27,10 @@
                 <th>Quantity</th>
                 <th>Reason Code</th>
                 <th>Category</th>
-                <th>Sub Category</th>
+                <th>Eponym</th>
+                <th>Type</th>
                 <th>Description</th>
-                <th>Range</th>
+                <th>Size</th>
                 <th>Comments</th>
                 <th></th>
             </tr>
@@ -92,9 +93,26 @@
                 </td>
                 <td>
                     {{#if HistoryType}}
-                    {{SubCategory}}
+                    {{Eponym}}
                     {{else}}
-                    <input type="text" class="form-control config-subcategory" value="{{SubCategory}}" />
+                    <select class="form-control config-eponym initializable" data-original-value="{{TrayProposalEponymID}}">
+                        <option value=""></option>
+                        {{#each ../Eponyms}}
+                        <option value="{{EponymID}}">{{EponymDescription}}</option>
+                        {{/each}}
+                    </select>
+                    {{/if}}
+                </td>
+                <td>
+                    {{#if HistoryType}}
+                    {{Type}}
+                    {{else}}
+                    <select class="form-control config-type initializable" data-original-value="{{TrayProposalTypeID}}">
+                        <option value=""></option>
+                        {{#each ../Types}}
+                        <option value="{{TypeID}}">{{TypeDescription}}</option>
+                        {{/each}}
+                    </select>
                     {{/if}}
                 </td>
                 <td>
@@ -106,9 +124,9 @@
                 </td>
                 <td>
                     {{#if HistoryType}}
-                    {{Range}}
+                    {{Size}}
                     {{else}}
-                    <input type="text" class="form-control config-range" value="{{Range}}" />
+                    <input type="text" class="form-control config-size" value="{{Size}}" />
                     {{/if}}
                 </td>
                 <td>

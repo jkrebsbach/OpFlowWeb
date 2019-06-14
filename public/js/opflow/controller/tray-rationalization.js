@@ -70,6 +70,8 @@ define(['jquery',
         var proposals = null;
         var specialties = null;
         var categories = null;
+        var eponyms = null;
+        var types = null;
         var trays = null;
         var surgeons = null;
         var cards = null;
@@ -166,6 +168,8 @@ define(['jquery',
             proposals = data.Proposals;
             specialties = data.Specialties;
             categories = data.Categories;
+            eponyms = data.Eponyms;
+            types = data.Types;
             surgeons = data.Surgeons;
             trays = data.Trays;
             cards = data.Cards;
@@ -432,6 +436,8 @@ define(['jquery',
                 data.SourceQty = _.sumBy(activeInstruments, 'SourceQty');
 
                 data.Categories = _.filter(categories, category => category.SpecialtyID == data.ProposedTray.SpecialtyID);
+                data.Eponyms = eponyms;
+                data.Types = types;
 
                 $('#proposed-tray-summary').html(compiledTraySummaryTemplate(data));
                 
