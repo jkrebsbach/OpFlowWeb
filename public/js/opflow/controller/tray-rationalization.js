@@ -426,12 +426,13 @@ define(['jquery',
             $('#tray-configuration-list #items').text('Loading ...');
 
             trayRationalization.getManageProposedTray(proposedTrayId, overlapPcnt, function(data) {
-                
+
                 var activeInstruments = _.filter(data.Instruments, instrument => instrument.HistoryType == null);
                 data.Quantity = _.sumBy(activeInstruments, 'Quantity');
                 data.SourceQty = _.sumBy(activeInstruments, 'SourceQty');
 
-                data.Categories = categories;
+                data.Categories = _.filter(categories, category => category.SpecialtyID == data.ProposedTray.SpecialtyID);
+
                 $('#proposed-tray-summary').html(compiledTraySummaryTemplate(data));
                 
                 $('.edit-tray-status').val(data.ProposedTray.Status);
