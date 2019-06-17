@@ -52,7 +52,7 @@ define([
         },
 
         trayRationalization: function(specialtyId, surgeonId, trayId, order, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/analytics/trayRationalization',
                 {
                     specialtyId: specialtyId,
@@ -65,7 +65,7 @@ define([
         },
 
         instrumentUsage: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, group, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/analytics/instrumentUsage',
                 {
                     SpecialtyID: specialtyId,
@@ -82,8 +82,80 @@ define([
         },
 
         concordanceReport: function(specialtyId, surgeonId, procedureId, trayId, order, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/analytics/concordanceReport',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    Order: order
+                },
+                successCallback
+            );
+        },
+
+        countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/countSummary/pdf',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    roomGroupId: roomGroupId,
+                    cardId: cardId,
+                    order: order
+                },
+                successCallback
+            );
+        },
+
+        countSummaryByCardExport: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/countSummaryByCard/PDF',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    roomGroupId: roomGroupId,
+                    cardId: cardId,
+                    order: order
+                },
+                successCallback
+            );
+        },
+
+        trayRationalizationExport: function(specialtyId, surgeonId, trayId, order, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/trayRationalization/PDF',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    trayId: trayId,
+                    order: order
+                },
+                successCallback
+            );
+        },
+
+        instrumentUsageExport: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, group, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/instrumentUsage/PDF',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CategoryID: categoryId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    Cpt: cpt,
+                    Order: order,
+                    Group: group
+                },
+                successCallback
+            );
+        },
+
+        concordanceReportExport: function(specialtyId, surgeonId, procedureId, trayId, order, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/concordanceReport/PDF',
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
