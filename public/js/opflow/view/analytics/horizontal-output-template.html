@@ -1,8 +1,11 @@
 {{#if Error}}
 Provide Report Criteria
 {{else}}
+<table><tr>
 {{#each this}}
-<img src="{{DocumentBytes}}" alt="Report Output" />
-<br/>
+    <td>
+    <img src="{{DocumentBytes}}" alt="Report Output" />
+    </td>
 {{/each}}
+</tr></table>
 {{/if}}
