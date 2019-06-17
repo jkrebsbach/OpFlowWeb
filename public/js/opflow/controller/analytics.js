@@ -15,6 +15,7 @@ define([
     'text!opflow/view/analytics/tray-rationalization-template.html',
     'text!opflow/view/analytics/instrument-usage-template.html',
     'text!opflow/view/analytics/report-output-template.html',
+    'text!opflow/view/analytics/horizontal-output-template.html',
     'text!opflow/view/analytics/concordance-report-template.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
@@ -31,6 +32,7 @@ define([
     trayRationalizationTemplate,
     instrumentUsageTemplate,
     reportOutputTemplate,
+    horizontalOutputTemplate,
     concordanceReportTemplate,
     reportTemplate
 ) {
@@ -49,6 +51,7 @@ define([
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
     var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
+    var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
     var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
     
@@ -380,7 +383,7 @@ define([
                     $('#please-wait-modal').modal('hide');
 
                     var $report = $('#concordance-report');
-                    $report.html(compiledReportOutputTemplate(data));
+                    $report.html(compiledHorizontalOutputTemplate(data));
                 });
         }
     };
