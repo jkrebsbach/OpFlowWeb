@@ -78,6 +78,7 @@ define(['jquery',
         var questions = null;
         var vendor = false;
 
+        var proposedTray = null;
     /**
      * Initialize the page.
      * @return void
@@ -430,6 +431,7 @@ define(['jquery',
             $('#tray-configuration-list #items').text('Loading ...');
 
             trayRationalization.getManageProposedTray(proposedTrayId, overlapPcnt, function(data) {
+                proposedTray = data.ProposedTray;
 
                 var activeInstruments = _.filter(data.Instruments, instrument => instrument.HistoryType == null);
                 data.Quantity = _.sumBy(activeInstruments, 'Quantity');
@@ -506,6 +508,11 @@ define(['jquery',
         };
 
         var saveTrayConfigurationInstruments = function() {
+            if (proposedTray == null || proposedTray.SpecialtyID == null) {
+                alert('No specialty selected for tray.  Please assign a specialty.');
+                return;
+            }
+
             var trayProposalId = $('.configure-tray-select').val();
             var instruments = new Array();
             var proceed = true;
