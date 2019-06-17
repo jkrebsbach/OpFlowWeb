@@ -52,7 +52,7 @@ define([
         },
 
         trayRationalization: function(specialtyId, surgeonId, trayId, order, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/analytics/trayRationalization',
                 {
                     specialtyId: specialtyId,
@@ -65,7 +65,7 @@ define([
         },
 
         instrumentUsage: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, group, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/analytics/instrumentUsage',
                 {
                     SpecialtyID: specialtyId,
@@ -82,7 +82,7 @@ define([
         },
 
         concordanceReport: function(specialtyId, surgeonId, procedureId, trayId, order, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/analytics/concordanceReport',
                 {
                     SpecialtyID: specialtyId,
