@@ -875,7 +875,8 @@ define(['jquery',
             $row.after(compiledDetailAdditional({ Trays: trays }));
 
             
-            $row.parent().find('.select2').select2({ width: '400px'});
+            $row.parent().find('.select2').select2({ width: '400px'})
+                .on('change', loadDetail);;
         };
 
         var removeDetailTray = function(e) {
