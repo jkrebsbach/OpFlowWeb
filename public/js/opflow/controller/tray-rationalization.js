@@ -835,7 +835,9 @@ define(['jquery',
                 return;
             }
 
+            $('#please-wait-modal').modal('show');
             trayRationalization.trayRationalizationDetail(cardId, trayIds, function(data) {
+                $('#please-wait-modal').modal('hide');
                 $('#tray-detail-list').html(compiledDetailList(data));
             });
         };

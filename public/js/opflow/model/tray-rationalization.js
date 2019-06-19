@@ -112,12 +112,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getProposedTrayDetail: function(cardId, trayId, successCallback) {
+        getProposedTrayDetail: function(cardId, trayIds, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/trayproposal/proposedTrayDetail/csv',
                 {
-                    cardId: cardId,
-                    trayId: trayId
+                    CardID: cardId,
+                    TrayIDs: trayIds
                 },
                 successCallback
             );
