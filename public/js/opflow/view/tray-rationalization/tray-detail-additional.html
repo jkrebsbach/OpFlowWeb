@@ -1,0 +1,27 @@
+
+<div class="row">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-3">
+        <select class="detail-tray-type form-control">
+            <option value="I">Internal</option>
+            <option value="E">External</option>
+            <option value="P">Proposed</option>
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <select class="select2 detail-tray">
+            <option value="">Any</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <a class="nav-link detail-add-tray-btn" href="#" title="Add Tray">
+            <em class="fa fa-plus"></em>
+        </a>
+        <a class="nav-link detail-remove-tray-btn" href="#" title="Remove Tray">
+            <em class="fa fa-trash"></em>
+        </a>
+    </div>
+</div>
