@@ -128,7 +128,7 @@ define([
         $countSummary.find('.select2').select2({ width: '400px' })
                 .on('change', renderCountSummaryData);
         
-        $countSummary.on('click', '.export-pdf', renderCountSummaryData);
+        $countSummary.on('click', '.export-data', renderCountSummaryData);
     };
 
     var renderCountSummaryData = function() {
@@ -145,7 +145,7 @@ define([
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
         
         $('#please-wait-modal').modal('show');
-        if ($target.hasClass('export-pdf')) {
+        if ($target.hasClass('export-data')) {
             analytics.countSummaryExport(specialtyId,
                 surgeonId,
                 roomGroupId,
@@ -179,7 +179,7 @@ define([
         $countSummary.find('.select2').select2({ width: '400px' })
                 .on('change', renderCountSummaryByCardData);
         
-        $countSummary.on('click', '.export-pdf', renderCountSummaryByCardData);
+        $countSummary.on('click', '.export-data', renderCountSummaryByCardData);
     };
 
     var renderCountSummaryByCardData = function() {
@@ -196,7 +196,7 @@ define([
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
         
         $('#please-wait-modal').modal('show');
-        if ($target.hasClass('export-pdf')) {
+        if ($target.hasClass('export-data')) {
             analytics.countSummaryByCardExport(specialtyId,
                 surgeonId,
                 roomGroupId,
@@ -230,7 +230,7 @@ define([
         $trayRationalization.find('.select2').select2({ width: '400px' })
                 .on('change', renderTrayRationalizationData);
         
-        $trayRationalization.on('click', '.export-pdf', renderTrayRationalizationData);
+        $trayRationalization.on('click', '.export-data', renderTrayRationalizationData);
     };
 
     var renderTrayRationalizationData = function() {
@@ -245,10 +245,12 @@ define([
         refreshSurgeon(specialtyId, $trayRationalization.find('.rationalization-surgeon'));
 
         $('#please-wait-modal').modal('show');
-        if ($target.hasClass('export-pdf')) {
+        if ($target.hasClass('export-data')) {
+            var type = $target.data('type');
             analytics.trayRationalizationExport(specialtyId,
                 surgeonId,
                 trayId,
+                type,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -278,7 +280,7 @@ define([
                 .on('change', renderInstrumentUsageData);
         $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
 
-        $instrumentUsage.on('click', '.export-pdf', renderInstrumentUsageData);
+        $instrumentUsage.on('click', '.export-data', renderInstrumentUsageData);
     };
 
     var clearInstrumentUsage = function() {
@@ -305,13 +307,15 @@ define([
         refreshSurgeon(specialtyId, $instrumentUsage.find('.rationalization-surgeon'));
         $('#please-wait-modal').modal('show');
 
-        if ($target.hasClass('export-pdf')) {
+        if ($target.hasClass('export-data')) {
+            var type = $target.data('type');
             analytics.instrumentUsageExport(specialtyId,
                 surgeonId,
                 categoryId,
                 procedureId,
                 cpt,
                 trayId,
+                type,
                 order,
                 group,
                 function(data) {
@@ -319,6 +323,10 @@ define([
 
                     var filename = 'Instrument Usage.pdf';
                     var contentType = 'data: application/pdf';
+                    if (type == 'CSV') {
+                        filename = 'Instrument Usage.csv';
+                        contentType = 'data: application/csv';
+                    }
                     download(data, filename, contentType);
                 });
         } else {
@@ -345,7 +353,7 @@ define([
         $concordanceReport.find('.select2').select2({ width: '400px' })
                 .on('change', renderConcordanceReportData);
 
-        $concordanceReport.on('click', '.export-pdf', renderConcordanceReportData);
+        $concordanceReport.on('click', '.export-data', renderConcordanceReportData);
     };
 
     var renderConcordanceReportData = function() {
@@ -363,7 +371,7 @@ define([
         
         $('#please-wait-modal').modal('show');
 
-        if ($target.hasClass('export-pdf')) {
+        if ($target.hasClass('export-data')) {
             analytics.concordanceReportExport(specialtyId,
                 surgeonId,
                 procedureId,

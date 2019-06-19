@@ -124,9 +124,9 @@ define([
             );
         },
 
-        trayRationalizationExport: function(specialtyId, surgeonId, trayId, order, successCallback) {
+        trayRationalizationExport: function(specialtyId, surgeonId, trayId, type, order, successCallback) {
             opflowXhr.putFileRequest(
-                '/api/analytics/trayRationalization/PDF',
+                '/api/analytics/trayRationalization/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
@@ -137,9 +137,9 @@ define([
             );
         },
 
-        instrumentUsageExport: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, group, successCallback) {
+        instrumentUsageExport: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, type, order, group, successCallback) {
             opflowXhr.putFileRequest(
-                '/api/analytics/instrumentUsage/PDF',
+                '/api/analytics/instrumentUsage/' + type,
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
