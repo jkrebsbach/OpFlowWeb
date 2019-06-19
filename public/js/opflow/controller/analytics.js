@@ -102,7 +102,8 @@ define([
 
     var refreshCard = function(surgeonId, $cardSelect) {
         var surgeon = $cardSelect.data('surgeon-id');
-        if (surgeon == surgeonId)
+        
+        if ($(surgeonId).not(surgeon).length === 0 && $(surgeon).not(surgeonId).length === 0)
             return;
 
         $cardSelect.data('surgeon-id', surgeonId).html('');
@@ -354,9 +355,11 @@ define([
         var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
         var procedureId = $concordanceReport.find('.rationalization-procedure').val();
         var trayId = $concordanceReport.find('.rationalization-tray').val();
+        var cardId = $concordanceReport.find('.rationalization-card').val();
         var order = $concordanceReport.find('.rationalization-order').val();
 
         refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
+        refreshCard(surgeonId, $concordanceReport.find('.rationalization-card'));
         
         $('#please-wait-modal').modal('show');
 
@@ -365,6 +368,7 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
+                cardId,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -378,6 +382,7 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
+                cardId,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');

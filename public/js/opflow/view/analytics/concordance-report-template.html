@@ -18,15 +18,6 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
-        Procedure
-        <select class="rationalization-procedure select2" multiple="multiple">
-            <option value="">All</option>
-            {{#each Procedures}}
-            <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col col-2 col-lg-2">
         Tray
         <select class="rationalization-tray select2" multiple="multiple">
             <option value="">All</option>
@@ -42,8 +33,23 @@
             <option value="instrument_name">Instrument Name</option>
         </select>
     </div>
+</div>
+<div class="row">
     <div class="col col-2 col-lg-2">
-        <button class="btn btn-success export-pdf" >Download PDF</button>
+        Card
+        <select class="rationalization-card select2" multiple="multiple"></select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Procedure
+        <select class="rationalization-procedure select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Procedures}}
+            <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success export-pdf">Download PDF</button>
     </div>
 </div>
 <div id="concordance-report" style="overflow: auto;"></div>
