@@ -12,7 +12,7 @@
         <select class="select2 detail-card"></select>
     </div>
 </div>
-<div class="row">
+<div class="row tray-detail-row">
     <div class="col-sm-3">Tray</div>
     <div class="col-sm-3">
         <select class="detail-tray-type form-control">
@@ -23,7 +23,7 @@
     </div>
     <div class="col-sm-3">
         <select class="select2 detail-tray">
-            <option value="">Any</option>
+            <option value="">Choose</option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}

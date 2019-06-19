@@ -75,6 +75,7 @@ define(['jquery',
         var eponyms = null;
         var types = null;
         var trays = null;
+        var collections = null;
         var surgeons = null;
         var cards = null;
         var questions = null;
@@ -119,6 +120,7 @@ define(['jquery',
 
         $('#tray-detail-header').on('change', '.detail-specialty', changeDetailSpecialty);
         $('#tray-detail-header').on('change', '.detail-card', loadDetail);
+        $('#tray-detail-header').on('change', '.detail-tray-type', filterDetailTray);
         $('#tray-detail-header').on('click', '.detail-add-tray-btn', addDetailTray);
         $('#tray-detail-header').on('click', '.detail-remove-tray-btn', removeDetailTray);
         
@@ -177,6 +179,7 @@ define(['jquery',
             types = data.Types;
             surgeons = data.Surgeons;
             trays = data.Trays;
+            collections = data.Collections;
             cards = data.Cards;
             questions = data.Questions;
             vendor = data.Vendor;
@@ -746,9 +749,21 @@ define(['jquery',
 
         var exportTrayDetail = function() {
             var cardId = $('.detail-card').val();
-            var trayId = $('.detail-tray').val();
+            var trayIds = new Array();
+            $.each($('.tray-detail-row'), function(idx, row) {
+                var $row = $(row);
+                var type = $row.find('.detail-tray-type').val();
+                var trayId = $row.find('.detail-tray').val();
+                if (trayId == '')
+                    return;
+
+                trayIds.push({
+                    Type: type,
+                    ID: trayId
+                });
+            });
             
-            trayRationalization.getProposedTrayDetail(cardId, trayId, function(data) {
+            trayRationalization.getProposedTrayDetail(cardId, trayIds, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
                 var filename = proposedName + ' Proposed Detail Item Assignment.csv';
                 var contentType = 'data: application/csv';
@@ -801,27 +816,68 @@ define(['jquery',
         var loadDetail = function() {
             var specialtyId = $('.detail-specialty').val();
             var cardId = $('.detail-card').val();
-            var trayId = $('.detail-tray').val();
+            var trayIds = new Array();
+            $.each($('.tray-detail-row'), function(idx, row) {
+                var $row = $(row);
+                var type = $row.find('.detail-tray-type').val();
+                var trayId = $row.find('.detail-tray').val();
+                if (trayId == '')
+                    return;
 
-            if (cardId == '' && trayId == '') {
+                trayIds.push({
+                    Type: type,
+                    ID: trayId
+                });
+            });
+
+            if (cardId == '' && trayIds.length == 0) {
                 $('#tray-detail-list').text('Please select a card or tray for analysis');
                 return;
             }
 
-            trayRationalization.trayRationalizationDetail(cardId, trayId, function(data) {
+            trayRationalization.trayRationalizationDetail(cardId, trayIds, function(data) {
                 $('#tray-detail-list').html(compiledDetailList(data));
             });
         };
 
-        var addDetailTray = function() {
+        var filterDetailTray = function() {
             var $row = $(this).closest('div.row');
-            $row.after(compiledDetailAdditional());
+            var type = $(this).val();
+            var options;
+            if (type == 'P') {
+                options = proposals.map(function(proposal) {
+                    return { ID: proposal.TrayProposalID, Name: proposal.TrayName };
+                });
+            } else if (type == 'E') {
+                options = collections.map(function(collection) {
+                    return { ID: collection.ItemID, Name: collection.ItemDescription };
+                });
+            } else {
+                options = trays.map(function(tray) {
+                    return { ID: tray.ItemID, Name: tray.ItemDescription };
+                });
+            }
+
+            var $tray = $row.find('.detail-tray');
+            $tray.empty();
+            var option = '<option value="">Choose</option>';
+            $.each(options, function(idx, value) {
+                option += '<option value="' + value.ID + '">' + value.Name + '</option>';
+            });
+            $tray.append(option);
+        };
+
+        var addDetailTray = function(e) {
+            e.preventDefault();
+            var $row = $(this).closest('div.row');
+            $row.after(compiledDetailAdditional({ Trays: trays }));
 
             
             $row.parent().find('.select2').select2({ width: '400px'});
         };
 
-        var removeDetailTray = function() {
+        var removeDetailTray = function(e) {
+            e.preventDefault();
             var $row = $(this).closest('div.row');
             $row.remove();
         };
