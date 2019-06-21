@@ -185,7 +185,7 @@ define([
         $countSummary.find('.select2').select2({ width: '400px' })
                 .on('change', refreshCountSummaryByCardData);
         
-        $countSummary.on('click', '.export-data', renderCountSummaryByCardData);
+        $countSummary.on('click', '.run-report', renderCountSummaryByCardData);
     };
 
     var refreshCountSummaryByCardData = function() {
@@ -242,7 +242,7 @@ define([
         $trayRationalization.find('.select2').select2({ width: '400px' })
                 .on('change', refreshTrayRationalizationData);
         
-        $trayRationalization.on('click', '.export-data', renderTrayRationalizationData);
+        $trayRationalization.on('click', '.run-report', renderTrayRationalizationData);
     };
 
     var refreshTrayRationalizationData = function() {
@@ -296,7 +296,7 @@ define([
                 .on('change', refreshInstrumentUsageData);
         $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
 
-        $instrumentUsage.on('click', '.export-data', renderInstrumentUsageData);
+        $instrumentUsage.on('click', '.run-report', renderInstrumentUsageData);
     };
 
     var clearInstrumentUsage = function() {
@@ -374,7 +374,7 @@ define([
         $concordanceReport.find('.select2').select2({ width: '400px' })
                 .on('change', refreshConcordanceReportData);
 
-        $concordanceReport.on('click', '.export-data', renderConcordanceReportData);
+        $concordanceReport.on('click', '.run-report', renderConcordanceReportData);
     };
 
     var refreshConcordanceReportData = function() {
