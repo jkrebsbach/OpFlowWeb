@@ -126,14 +126,22 @@ define([
          var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary"]');
         $countSummary.html(compiledCountSummary(data.Parameters));
         $countSummary.find('.select2').select2({ width: '400px' })
-                .on('change', renderCountSummaryData);
+                .on('change', refreshCountSummaryData);
         
-        $countSummary.on('click', '.export-data', renderCountSummaryData);
+        $countSummary.on('click', '.run-report', renderCountSummaryData);
     };
 
+    var refreshCountSummaryData = function() {
+        var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary"]');
+        var specialtyId = $countSummary.find('.rationalization-specialty').val();
+        var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+    
+        refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
+        refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+    };
+    
     var renderCountSummaryData = function() {
         var $target = $(this);
-
         var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary"]');
         var specialtyId = $countSummary.find('.rationalization-specialty').val();
         var surgeonId = $countSummary.find('.rationalization-surgeon').val();
@@ -141,11 +149,21 @@ define([
         var cardId = $countSummary.find('.rationalization-card').val();
         var order = $countSummary.find('.rationalization-order').val();
 
-        refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
-        refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
-        
+        var type = $target.data('type');
         $('#please-wait-modal').modal('show');
-        if ($target.hasClass('export-data')) {
+        if (type == 'PNG') {
+            analytics.countSummary(specialtyId,
+                surgeonId,
+                roomGroupId,
+                cardId,
+                order,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $countSummary.find('.count-summary-pnl');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
             analytics.countSummaryExport(specialtyId,
                 surgeonId,
                 roomGroupId,
@@ -158,8 +176,40 @@ define([
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
                 });
-        } else {
-            analytics.countSummary(specialtyId,
+        }
+    };
+
+    var renderCountSummaryByCard = function(data) {
+         var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
+        $countSummary.html(compiledCountSummary(data.Parameters));
+        $countSummary.find('.select2').select2({ width: '400px' })
+                .on('change', refreshCountSummaryByCardData);
+        
+        $countSummary.on('click', '.export-data', renderCountSummaryByCardData);
+    };
+
+    var refreshCountSummaryByCardData = function() {
+        var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
+        var specialtyId = $countSummary.find('.rationalization-specialty').val();
+        var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+        
+        refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
+        refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+    };
+
+    var renderCountSummaryByCardData = function () {
+        var $target = $(this);
+        var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
+        var specialtyId = $countSummary.find('.rationalization-specialty').val();
+        var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+        var roomGroupId = $countSummary.find('.rationalization-room-group').val();
+        var cardId = $countSummary.find('.rationalization-card').val();
+        var order = $countSummary.find('.rationalization-order').val();
+        
+        var type = $target.data('type');
+        $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.countSummaryByCard(specialtyId,
                 surgeonId,
                 roomGroupId,
                 cardId,
@@ -170,33 +220,7 @@ define([
                     var $report = $countSummary.find('.count-summary-pnl');
                     $report.html(compiledReportOutputTemplate(data));
                 });
-        }
-    };
-
-    var renderCountSummaryByCard = function(data) {
-         var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
-        $countSummary.html(compiledCountSummary(data.Parameters));
-        $countSummary.find('.select2').select2({ width: '400px' })
-                .on('change', renderCountSummaryByCardData);
-        
-        $countSummary.on('click', '.export-data', renderCountSummaryByCardData);
-    };
-
-    var renderCountSummaryByCardData = function() {
-        var $target = $(this);
-
-        var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
-        var specialtyId = $countSummary.find('.rationalization-specialty').val();
-        var surgeonId = $countSummary.find('.rationalization-surgeon').val();
-        var roomGroupId = $countSummary.find('.rationalization-room-group').val();
-        var cardId = $countSummary.find('.rationalization-card').val();
-        var order = $countSummary.find('.rationalization-order').val();
-        
-        refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
-        refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
-        
-        $('#please-wait-modal').modal('show');
-        if ($target.hasClass('export-data')) {
+        } else {
             analytics.countSummaryByCardExport(specialtyId,
                 surgeonId,
                 roomGroupId,
@@ -209,18 +233,6 @@ define([
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
                 });
-        } else {
-            analytics.countSummaryByCard(specialtyId,
-                surgeonId,
-                roomGroupId,
-                cardId,
-                order,
-                function(data) {
-                    $('#please-wait-modal').modal('hide');
-
-                    var $report = $countSummary.find('.count-summary-pnl');
-                    $report.html(compiledReportOutputTemplate(data));
-                });
         }
     };
 
@@ -228,25 +240,40 @@ define([
          var $trayRationalization = $('#report-content').find('.embedded-report[data-report="Tray Rationalization"]');
         $trayRationalization.html(compiledTrayRationalization(data.Parameters));
         $trayRationalization.find('.select2').select2({ width: '400px' })
-                .on('change', renderTrayRationalizationData);
+                .on('change', refreshTrayRationalizationData);
         
         $trayRationalization.on('click', '.export-data', renderTrayRationalizationData);
     };
 
-    var renderTrayRationalizationData = function() {
-        var $target = $(this);
+    var refreshTrayRationalizationData = function() {
+        var $trayRationalization = $('#report-content').find('.embedded-report[data-report="Tray Rationalization"]');
+        var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
+        
+        refreshSurgeon(specialtyId, $trayRationalization.find('.rationalization-surgeon'));
+    };
 
+    var renderTrayRationalizationData = function () {
+        var $target = $(this);
         var $trayRationalization = $('#report-content').find('.embedded-report[data-report="Tray Rationalization"]');
         var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
         var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
         var trayId = $trayRationalization.find('.rationalization-tray').val();
         var order = $trayRationalization.find('.rationalization-order').val();
         
-        refreshSurgeon(specialtyId, $trayRationalization.find('.rationalization-surgeon'));
-
+        var type = $target.data('type');
         $('#please-wait-modal').modal('show');
-        if ($target.hasClass('export-data')) {
-            var type = $target.data('type');
+        if (type == 'PNG') {
+            analytics.trayRationalization(specialtyId,
+                surgeonId,
+                trayId,
+                order,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#tray-rationalization');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
             analytics.trayRationalizationExport(specialtyId,
                 surgeonId,
                 trayId,
@@ -259,17 +286,6 @@ define([
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
                 });
-        } else {
-            analytics.trayRationalization(specialtyId,
-                surgeonId,
-                trayId,
-                order,
-                function(data) {
-                    $('#please-wait-modal').modal('hide');
-
-                    var $report = $('#tray-rationalization');
-                    $report.html(compiledReportOutputTemplate(data));
-                });
         }
     };
 
@@ -277,7 +293,7 @@ define([
          var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
         $instrumentUsage.html(compiledInstrumentUsage(data.Parameters));
         $instrumentUsage.find('.select2').select2({ width: '400px' })
-                .on('change', renderInstrumentUsageData);
+                .on('change', refreshInstrumentUsageData);
         $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
 
         $instrumentUsage.on('click', '.export-data', renderInstrumentUsageData);
@@ -291,9 +307,15 @@ define([
         $report.html(compiledReportOutputTemplate(null));
     };
 
-    var renderInstrumentUsageData = function() {
-        var $target = $(this);
+    var refreshInstrumentUsageData = function() {
+        var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
+        var specialtyId = $instrumentUsage.find('.rationalization-specialty').val();
+        
+        refreshSurgeon(specialtyId, $instrumentUsage.find('.rationalization-surgeon'));
+    };
 
+    var renderInstrumentUsageData = function () {
+        var $target = $(this);
         var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
         var specialtyId = $instrumentUsage.find('.rationalization-specialty').val();
         var surgeonId = $instrumentUsage.find('.rationalization-surgeon').val();
@@ -304,11 +326,25 @@ define([
         var order = $instrumentUsage.find('.rationalization-order').val();
         var group = $instrumentUsage.find('.rationalization-group').val();
         
-        refreshSurgeon(specialtyId, $instrumentUsage.find('.rationalization-surgeon'));
+        var type = $target.data('type');
         $('#please-wait-modal').modal('show');
 
-        if ($target.hasClass('export-data')) {
-            var type = $target.data('type');
+        if (type == 'PNG') {
+            analytics.instrumentUsage(specialtyId,
+                surgeonId,
+                categoryId,
+                procedureId,
+                cpt,
+                trayId,
+                order,
+                group,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#instrument-usage-report');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
             analytics.instrumentUsageExport(specialtyId,
                 surgeonId,
                 categoryId,
@@ -329,21 +365,6 @@ define([
                     }
                     download(data, filename, contentType);
                 });
-        } else {
-            analytics.instrumentUsage(specialtyId,
-                surgeonId,
-                categoryId,
-                procedureId,
-                cpt,
-                trayId,
-                order,
-                group,
-                function(data) {
-                    $('#please-wait-modal').modal('hide');
-
-                    var $report = $('#instrument-usage-report');
-                    $report.html(compiledReportOutputTemplate(data));
-                });
         }
     };
 
@@ -351,12 +372,21 @@ define([
          var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
         $concordanceReport.html(compiledConcordanceReport(data.Parameters));
         $concordanceReport.find('.select2').select2({ width: '400px' })
-                .on('change', renderConcordanceReportData);
+                .on('change', refreshConcordanceReportData);
 
         $concordanceReport.on('click', '.export-data', renderConcordanceReportData);
     };
 
-    var renderConcordanceReportData = function() {
+    var refreshConcordanceReportData = function() {
+        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
+        var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
+        var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
+        
+        refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
+        refreshCard(surgeonId, $concordanceReport.find('.rationalization-card'));
+    };
+
+    var renderConcordanceReportData = function () {
         var $target = $(this);
         var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
         var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
@@ -365,13 +395,23 @@ define([
         var trayId = $concordanceReport.find('.rationalization-tray').val();
         var cardId = $concordanceReport.find('.rationalization-card').val();
         var order = $concordanceReport.find('.rationalization-order').val();
-
-        refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
-        refreshCard(surgeonId, $concordanceReport.find('.rationalization-card'));
         
+        var type = $target.data('type');
         $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.concordanceReport(specialtyId,
+                surgeonId,
+                procedureId,
+                trayId,
+                cardId,
+                order,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
 
-        if ($target.hasClass('export-data')) {
+                    var $report = $('#concordance-report');
+                    $report.html(compiledHorizontalOutputTemplate(data));
+                });
+        } else {
             analytics.concordanceReportExport(specialtyId,
                 surgeonId,
                 procedureId,
@@ -384,19 +424,6 @@ define([
                     var filename = 'Concordance Report.pdf';
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
-                });
-        } else {
-            analytics.concordanceReport(specialtyId,
-                surgeonId,
-                procedureId,
-                trayId,
-                cardId,
-                order,
-                function(data) {
-                    $('#please-wait-modal').modal('hide');
-
-                    var $report = $('#concordance-report');
-                    $report.html(compiledHorizontalOutputTemplate(data));
                 });
         }
     };
