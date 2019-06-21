@@ -394,6 +394,7 @@ define([
         var procedureId = $concordanceReport.find('.rationalization-procedure').val();
         var trayId = $concordanceReport.find('.rationalization-tray').val();
         var cardId = $concordanceReport.find('.rationalization-card').val();
+        var instruments = $concordanceReport.find('.rationalization-instrument').val();
         var order = $concordanceReport.find('.rationalization-order').val();
         
         var type = $target.data('type');
@@ -404,6 +405,7 @@ define([
                 procedureId,
                 trayId,
                 cardId,
+                instruments,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -417,6 +419,7 @@ define([
                 procedureId,
                 trayId,
                 cardId,
+                instruments,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');

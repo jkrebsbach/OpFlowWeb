@@ -28,7 +28,7 @@
     </div>
     <div class="col col-2 col-lg-2">
         Order By
-        <select class="rationalization-order select2">
+        <select class="rationalization-order form-control">
             <option value="instrument_avg">Avg Instruments</option>
             <option value="instrument_name">Instrument Name</option>
         </select>
@@ -46,6 +46,13 @@
             {{#each Procedures}}
             <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
             {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Instruments
+        <select class="rationalization-instrument form-control">
+            <option value="U">Used Instruments</option>
+            <option value="A">All Instruments</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">
