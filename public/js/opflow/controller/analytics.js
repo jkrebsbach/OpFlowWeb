@@ -120,6 +120,9 @@ define([
                 $cardSelect.select2({ data: options });
             });
         }
+        
+        $cardSelect.val('');
+        $cardSelect.trigger('change');
     };
 
     var renderCountSummary = function(data) {
