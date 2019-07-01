@@ -5,23 +5,30 @@
             <th>Card</th>
             <th>Tray</th>
             <th>Instrument</th>
-            <th>Qty Open</th>
-            <th>Avg Used</th>
-            <th>Proposed Qty</th>
+            <th>Qty / Avg Used</th>
             <th>Peel Pack Qty</th>
             <th>Peel Pack Status</th>
         </tr>
     </thead>
     <tbody>
     {{#each this}}
+        {{#each Details}}
         <tr>
             <td>{{SurgeonName}}</td>
             <td>{{CardName}}</td>
             <td>{{TrayName}}</td>
             <td>{{InstrumentName}}</td>
-            <td>{{QtyOpen}}</td>
-            <td>{{AvgUsed}}</td>
-            <td>{{ProposedQty}}</td>
+            <td>{{QtyOpen}} / {{AvgUsed}}</td>
+            <td>{{PeelPackQty}}</td>
+            <td>{{PeelPackStatus}}</td>
+        </tr>
+        {{/each}}
+        <tr>
+            <td>{{SurgeonName}}</td>
+            <td>{{CardName}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{InstrumentName}}</td>
+            <td><input type="number" value="{{ProposedQty}}" /></td>
             <td>{{PeelPackQty}}</td>
             <td>{{PeelPackStatus}}</td>
         </tr>
