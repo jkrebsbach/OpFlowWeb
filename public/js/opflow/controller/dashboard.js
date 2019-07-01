@@ -30,6 +30,7 @@ define([
     'opflow/model/item',
     'opflow/model/room',
     'opflow/model/surgery',
+    'opflow/model/tray-rationalization',
     'opflow/controller/communicator-partial',
     'opflow/controller/flow-partial',
     'opflow/controller/lightbox-controller',
@@ -69,6 +70,7 @@ define([
     item,
     room,
     surgery,
+    trayRationalization,
     communicatorPartial,
     flowPartial,
     lightboxPartial,
@@ -132,6 +134,9 @@ define([
                 exportItemCsv($(this));
             });
 
+            $selectCountsModal.on('click', '.save-configuration-btn', saveTrayProposal);
+            $selectCountsModal.on('click', '.export-configuration-btn', exportTrayProposal);
+            
             $selectCountsModal.on('click', '.new-tray-button', function (e) {
                 showNewItemSurgeryTrayModel($(this));
             });
@@ -223,7 +228,7 @@ define([
             $contentAppHeading.on('click', '#select-counts-modal-link', function (e) {
                 showSelectSurgeryCountsModal();
             });
-
+            
             // Event handler for Counts modal dialog button
             $contentAppHeading.on('click', '#historical-usage-modal-link', function (e) {
                 showHistoricalUsageModal();
@@ -959,6 +964,72 @@ define([
                 });
             });
         };
+
+    var saveTrayProposal = function() {
+        var $traySummary = $(this).closest('.tray-audit-summary');
+        var proposedTrayId = $traySummary.data('tray-id');
+        var specialtyId = $traySummary.data('specialty-id');
+        var $trayInstruments = $traySummary.find('.tray-configuration-instruments .instrument-row');
+        var instruments = new Array();
+        var proceed = true;
+
+        if (specialtyId == '') {
+            alert('No specialty assigned to proposed tray - Please provide specialty');
+            return;
+        }
+
+        $.each($trayInstruments, function(idx, row) {
+            var $row = $(row);
+            var instrumentId = $row.data('instrument-id');
+            var quantity = $row.find('.config-quantity').val();
+            var reason = $row.find('.config-reason').val();
+            var comments = $row.find('.config-comments').val();
+            var categoryId = $row.find('.config-category').val();
+            var eponymId = $row.find('.config-eponym').val();
+            var typeId = $row.find('.config-type').val();
+            var description = $row.find('.config-description').val();
+            var size = $row.find('.config-size').val();
+            var sequence = $row.find('.config-sequence').val();
+                
+            if (_.find(instruments, {'Sequence' : sequence}) != null) {
+                alert('Error - Sequence: ' + sequence + ' found multiple times.');
+                proceed = false;
+                return false;
+            }
+
+            instruments.push({
+                InstrumentID: instrumentId,
+                Quantity: quantity,
+                Reason: reason,
+                Comments: comments,
+                CategoryID: categoryId,
+                EponymID: eponymId,
+                TypeID: typeId,
+                Description: description,
+                Size: size,
+                Sequence: sequence
+            });
+        });
+
+        if (!proceed)
+            return;
+
+        trayRationalization.updateProposedTrayItems(proposedTrayId, instruments, function(data) {
+            alert('Saved');
+        });
+    };
+    var exportTrayProposal = function() {
+        var type = $(this).data('type');
+        var $traySummary = $(this).closest('.tray-audit-summary');
+        var proposedTrayId = $traySummary.data('tray-id');
+        var proposedName = $traySummary.data('tray-name');
+        trayRationalization.getProposedTrayExport(proposedTrayId, type, function(data) {
+            var filename = (type == 'surgical' ? proposedName + ' Proposed Tray Configuration - SURGICAL TECH.csv'
+                : proposedName + ' Proposed Tray Configuration - SPECIALIST.csv');
+            var contentType = 'data: application/csv';
+            download(data, filename, contentType);
+        });
+    };
 
         /**
          * Displays the Select Staff Change modal
