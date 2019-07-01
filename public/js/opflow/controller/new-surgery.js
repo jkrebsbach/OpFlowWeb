@@ -192,7 +192,18 @@ define(['jquery',
         }
 
         function saveSurgery(successCallback) {
-            var surgeryDate = $('#dateofsurgery').val() + ' ' + $('#surgery-hour').val() + ':' + $('#surgery-minute').val() + ':00.000Z';
+            var surgeryDate = $('#dateofsurgery').val();
+            var patientId = $('#patientID').val();
+            if (surgeryDate == '') {
+                alert('Surgery date is required');
+                return;
+            }
+            if (patientId == '') {
+                alert('Patient ID is required');
+                return;
+            }
+            
+            surgeryDate = surgeryDate + ' ' + $('#surgery-hour').val() + ':' + $('#surgery-minute').val() + ':00.000Z';
 
             surgery.newSurgery(
                 $('#caseNbr').val(),                        //caseNbr (string)
@@ -212,6 +223,9 @@ define(['jquery',
                 surgeryDate, //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
                 function (data) {       //Success callback
                     successCallback(data);
+                },
+                function(data) {
+                    alert(data); // Error callback
                 });
         }
 

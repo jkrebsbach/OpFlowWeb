@@ -196,11 +196,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Pass a list of item counts for the surgery to the success callback
-         * @param id
-         * @param successCallback
-         */
         getCardItemCounts: function (surgeryId, successCallback) {
             opflowXhr.get(
                 '/api/surgery/carditemcounts',
@@ -211,11 +206,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Pass a list of items for the card to the success callback
-         * @param id
-         * @param successCallback
-         */
         searchCases: function (surgeonUserId, roomGroupId, roomId, bundleId, procedureId, begDate, endDate, successCallback) {
             opflowXhr.get(
                 '/api/surgery/searchCases',
@@ -234,11 +224,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
 
-        /**
-         * Pass a list of items for the card to the success callback
-         * @param id
-         * @param successCallback
-         */
         roomSchedule: function (roomId, scheduleDate, successCallback) {
             opflowXhr.get(
                 '/api/surgery/searchCases',
@@ -252,11 +237,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-         /**
-         * Pass a list of items for the card to the success callback
-         * @param id
-         * @param successCallback
-         */
         getCases: function (scheduleDate, successCallback) {
             opflowXhr.get(
                 '/api/surgery/searchCases',
@@ -315,9 +295,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         newSurgery: function (caseNbr, ptAcctNbr, ptDOB, 
             ptGender, ptFirstName, ptLastName, ptMiddleInitial, ptBMI, specialtyID, surgeonUserID,
-            roomID, bundleID, cardID, lateralityID, scheduleDate, successCallback) {
+            roomID, bundleID, cardID, lateralityID, scheduleDate, successCallback, errorCallback) {
 
-            opflowXhr.post(
+            opflowXhr.withErrorHandler(
+                'post',
                 '/api/surgery',
                 {
                     CaseNbr: caseNbr,
@@ -336,7 +317,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     LateralityID: lateralityID,
                     ScheduleDate: scheduleDate
                 },
-                successCallback
+                successCallback,
+                errorCallback
             );
         },
 
