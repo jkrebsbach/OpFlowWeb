@@ -103,7 +103,8 @@ define([
      * @private
      */
     var _updateArmLegPositionImage = function (patientExtremityPositionId) {
-        $('#arm-leg-position-image').prop('src', '/img/arm_leg_positions/' + patientExtremityPositionId + '.png');
+        if (patientExtremityPositionId != null)
+            $('#arm-leg-position-image').prop('src', '/img/arm_leg_positions/' + patientExtremityPositionId + '.png');
     };
 
     /**

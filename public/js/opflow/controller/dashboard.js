@@ -17,6 +17,8 @@ define([
     'text!opflow/view/dashboard/new-search-item-template.html',
     'text!opflow/view/dashboard/new-create-item-template.html',
     'text!opflow/view/dashboard/tray-questions.html',
+    'text!opflow/view/dashboard/tray-audit-overview.html',
+    'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',   
     'opflow/controller/debrief',
     'opflow/controller/card-item-edit',
     'opflow/controller/surgery-procedure',
@@ -54,6 +56,8 @@ define([
     newSearchItemTemplate,
     newCreateItemTemplate,
     trayQuestionsTemplate,
+    trayAuditTemplate,
+    trayRationalizationTemplate,
     debriefController,
     cardItemEditController,
     surgeryProcedureController,
@@ -98,6 +102,8 @@ define([
     var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
     var compiledCardTemplate = hbr.compile(cardTemplate);
     var compiledNewItemModalTemplate = hbr.compile(newItemModalTemplate);
+    var compiledTrayAuditTemplate = hbr.compile(trayAuditTemplate);
+    var compiledTrayRationalizationTemplate = hbr.compile(trayRationalizationTemplate);
             
         /**
          * Initialize the page.
@@ -938,6 +944,15 @@ define([
             $('#select-counts-modal').modal('show');
 
             initSliders();
+            
+            surgery.getTrayAudits(surgeryId, function(data) {
+                $('#count-audit').html(compiledTrayAuditTemplate(data));
+                var $trays = $('.tray-audit-summary');
+                $.each($trays, function(idx, dom) {
+                    var tray = data[idx];
+                    $(dom).html(compiledTrayRationalizationTemplate(tray));
+                });
+            });
         };
 
         /**

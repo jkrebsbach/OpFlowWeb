@@ -1,0 +1,23 @@
+<ul class="nav nav-tabs">
+    {{#each this}}
+    {{#if @first}}
+    <li class="active"><a data-toggle="tab" href="#proposal-{{TrayProposalID}}">{{TrayName}}</a></li>
+    {{else}}
+    <li><a data-toggle="tab" href="#proposal-{{TrayProposalID}}">{{TrayName}}</a></li>
+    {{/if}}
+    {{/each}}
+
+</ul>
+
+<div class="tab-content">
+    {{#each this}}
+    <div {{#if @first}} id="proposal-{{TrayProposalID}}"
+         class="tray-audit-summary tab-pane active" 
+         {{else}}
+         class="tray-audit-summary tab-pane" 
+         {{/if}}
+    data-tray-id="{{TrayProposalID}}">
+        
+</div>
+{{/each}}
+</div>

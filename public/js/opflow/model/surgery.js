@@ -250,6 +250,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        getTrayAudits: function (surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/trayAudits',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
         /**
          * Passes a list of procedures associated to the specified surgery to the success callback.
          * @param surgeryId
