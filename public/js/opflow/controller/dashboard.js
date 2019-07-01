@@ -946,11 +946,16 @@ define([
             initSliders();
             
             surgery.getTrayAudits(surgeryId, function(data) {
-                $('#count-audit').html(compiledTrayAuditTemplate(data));
+                $('#count-audit').html(compiledTrayAuditTemplate(data.Audits));
                 var $trays = $('.tray-audit-summary');
                 $.each($trays, function(idx, dom) {
-                    var tray = data[idx];
-                    $(dom).html(compiledTrayRationalizationTemplate(tray));
+                    data.Instruments = data.Audits[idx].Instruments;
+                    $(dom).html(compiledTrayRationalizationTemplate(data));
+                });
+
+                $.each($('select.initializable'), function (index, select) {
+                    var $select = $(select);
+                    $select.val($select.data('original-value'));
                 });
             });
         };

@@ -11,7 +11,8 @@
 
 <div class="tab-content">
     {{#each this}}
-    <div {{#if @first}} id="proposal-{{TrayProposalID}}"
+    <div  id="proposal-{{TrayProposalID}}"
+         {{#if @first}}
          class="tray-audit-summary tab-pane active" 
          {{else}}
          class="tray-audit-summary tab-pane" 
