@@ -26,9 +26,6 @@
                 Scrub Tech: {{ScrubTech}}
             </div>
             <div class="col-3 col-sm-3">
-                Comments: {{Comments}}
-            </div>
-            <div class="col-3 col-sm-3">
                 Audit completed by: {{AuditUser}}
             </div>
             {{else}}
@@ -36,12 +33,9 @@
                 Scrub Tech: 
                 <select class="form-control scrub-tech-user">
                     {{#each ../ScrubTechs}}
-                    <option value="{{UserID}}">{{UserName}}</option>
+                    <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
                     {{/each}}
                 </select>
-            </div>
-            <div class="col-3 col-sm-3">
-                Comments: <textarea class="form-control audit-comments"></textarea>
             </div>
             <div class="col-3 col-sm-3">
                 <button class="audit-complete-btn btn btn-success" data-tray="{{TrayProposalID}}">Mark Audited</button>

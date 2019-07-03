@@ -748,6 +748,7 @@ define(['jquery',
         };
 
         var exportTrayDetail = function() {
+            var trayProposalId = $('.configure-tray-select').val();
             var cardId = $('.detail-card').val();
             var trayIds = new Array();
             $.each($('.tray-detail-row'), function(idx, row) {
@@ -763,7 +764,7 @@ define(['jquery',
                 });
             });
             
-            trayRationalization.getProposedTrayDetail(cardId, trayIds, function(data) {
+            trayRationalization.getProposedTrayDetail(trayProposalId, cardId, trayIds, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text();
                 var filename = proposedName + ' Proposed Detail Item Assignment.csv';
                 var contentType = 'data: application/csv';
@@ -814,7 +815,7 @@ define(['jquery',
         };
 
         var loadDetail = function() {
-            var specialtyId = $('.detail-specialty').val();
+            var proposedTrayId = $('.configure-tray-select').val();
             var cardId = $('.detail-card').val();
             var trayIds = new Array();
             $.each($('.tray-detail-row'), function(idx, row) {
@@ -836,7 +837,7 @@ define(['jquery',
             }
 
             $('#please-wait-modal').modal('show');
-            trayRationalization.trayRationalizationDetail(cardId, trayIds, function(data) {
+            trayRationalization.trayRationalizationDetail(proposedTrayId, cardId, trayIds, function(data) {
                 $('#please-wait-modal').modal('hide');
                 $('#tray-detail-list').html(compiledDetailList(data));
             });

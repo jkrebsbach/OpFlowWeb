@@ -112,10 +112,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getProposedTrayDetail: function(cardId, trayIds, successCallback) {
+        getProposedTrayDetail: function(trayProposalId, cardId, trayIds, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/trayproposal/proposedTrayDetail/csv',
                 {
+                    TrayProposalID: trayProposalId,
                     CardID: cardId,
                     TrayIDs: trayIds
                 },
@@ -199,10 +200,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
-        trayRationalizationDetail: function (cardId, trayIds, successCallback) {
+        trayRationalizationDetail: function (trayProposalId, cardId, trayIds, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/trayRationalizationDetail',
                 {
+                    TrayProposalId: trayProposalId,
                     CardID: cardId,
                     TrayIDs: trayIds
                 },
