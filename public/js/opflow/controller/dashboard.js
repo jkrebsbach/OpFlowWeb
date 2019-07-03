@@ -953,6 +953,8 @@ define([
             
             surgery.getTrayAudits(surgeryId, function(data) {
                 $('#count-audit').html(compiledTrayAuditTemplate(data));
+                $('#count-audit .select2').select2();
+
                 var $trays = $('.tray-audit-summary');
                 $.each($trays, function(idx, dom) {
                     data.Instruments = data.Audits[idx].Instruments;
