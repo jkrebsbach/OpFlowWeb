@@ -11,16 +11,39 @@
 
 <div class="tab-content">
     {{#each this}}
-    <div  id="proposal-{{TrayProposalID}}"
+    <div id="proposal-{{TrayProposalID}}"
          {{#if @first}}
-         class="tray-audit-summary tab-pane active" 
+         class="tray-audit-summary tab-pane active"
          {{else}}
-         class="tray-audit-summary tab-pane" 
+         class="tray-audit-summary tab-pane"
          {{/if}}
-          data-tray-id="{{TrayProposalID}}"
-          data-specialty-id="{{SpecialtyID}}"
+         data-tray-id="{{TrayProposalID}}"
+         data-specialty-id="{{SpecialtyID}}"
          data-tray-name="{{TrayName}}">
-        
-</div>
+        <div class="audit-overview row">
+            {{#if AuditUser}}
+            <div class="col-3 col-sm-3">
+                Scrub Tech: {{ScrubTech}}
+            </div>
+            <div class="col-3 col-sm-3">
+                Comments: {{Comments}}
+            </div>
+            <div class="col-3 col-sm-3">
+                Audit completed by: {{AuditUser}}
+            </div>
+            {{else}}
+            <div class="col-3 col-sm-3">
+                Scrub Tech: <select class="form-control scrub-tech"></select>
+            </div>
+            <div class="col-3 col-sm-3">
+                Comments: <textarea class="form-control audit-comments"></textarea>
+            </div>
+            <div class="col-3 col-sm-3">
+                <button class="audit-complete-btn btn btn-success" data-tray="{{TrayProposalID}}">Mark Audited</button>
+            </div>
+            {{/if}}
+        </div>
+        <div class="item-overview"></div>
+    </div>
 {{/each}}
 </div>

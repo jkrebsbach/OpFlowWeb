@@ -955,7 +955,7 @@ define([
                 var $trays = $('.tray-audit-summary');
                 $.each($trays, function(idx, dom) {
                     data.Instruments = data.Audits[idx].Instruments;
-                    $(dom).html(compiledTrayRationalizationTemplate(data));
+                    $(dom).find('.item-overview').html(compiledTrayRationalizationTemplate(data));
                 });
 
                 $.each($('select.initializable'), function (index, select) {
