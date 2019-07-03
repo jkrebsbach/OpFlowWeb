@@ -327,7 +327,7 @@ define([
             if (!tabOpen)
                 return;
 
-            var $activeTab = $('#select-counts-modal div.tab-pane.active');
+            var $activeTab = $('#counts-tab div.tab-pane.active');
 
             if ($activeTab.length > 0 && slidersObjects[$activeTab.attr('id')] == null) {
                 $activeTab.find('.slider').slider({});
@@ -423,7 +423,7 @@ define([
         };
 
         var calculateTotals = function () {
-            var $activeTab = $('#select-counts-modal div.tab-pane.active');
+            var $activeTab = $('#counts-tab div.tab-pane.active');
             var itemRows = $activeTab.find('tr.item-usage-count');
 
             var totalQuantity = 0;
@@ -471,7 +471,7 @@ define([
 
         var toggleSelectAll = function ($toggleSwitch) {
             var countIndex = $toggleSwitch.data('count-index');
-            var $activeTab = $('#select-counts-modal div.tab-pane.active');
+            var $activeTab = $('#counts-tab div.tab-pane.active');
 
             $activeTab.find('input[data-count-index="' + countIndex + '"]')
                 .prop('checked', toggleSwitch.is(':checked'));
@@ -1538,7 +1538,7 @@ define([
                         $('.tray-data a[href="' + activeCountTab + '"]').tab('show');
                     }
 
-                    $('#select-counts-modal').on('shown.bs.tab', function (e) {
+                    $('#counts-tab').on('shown.bs.tab', function (e) {
                         // https://github.com/seiyria/bootstrap-slider/issues/396 - seiyria ticks not rendering in modal properly
                         initSliders();
                         activeCountTab = e.target.hash;
