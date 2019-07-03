@@ -1,5 +1,5 @@
 <ul class="nav nav-tabs">
-    {{#each this}}
+    {{#each Audits}}
     {{#if @first}}
     <li class="active"><a data-toggle="tab" href="#proposal-{{TrayProposalID}}">{{TrayName}}</a></li>
     {{else}}
@@ -10,7 +10,7 @@
 </ul>
 
 <div class="tab-content">
-    {{#each this}}
+    {{#each Audits}}
     <div id="proposal-{{TrayProposalID}}"
          {{#if @first}}
          class="tray-audit-summary tab-pane active"
@@ -33,7 +33,12 @@
             </div>
             {{else}}
             <div class="col-3 col-sm-3">
-                Scrub Tech: <select class="form-control scrub-tech"></select>
+                Scrub Tech: 
+                <select class="form-control scrub-tech-user">
+                    {{#each ../ScrubTechs}}
+                    <option value="{{UserID}}">{{UserName}}</option>
+                    {{/each}}
+                </select>
             </div>
             <div class="col-3 col-sm-3">
                 Comments: <textarea class="form-control audit-comments"></textarea>

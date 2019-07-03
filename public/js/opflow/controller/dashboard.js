@@ -136,6 +136,7 @@ define([
 
             $selectCountsModal.on('click', '.save-configuration-btn', saveTrayProposal);
             $selectCountsModal.on('click', '.export-configuration-btn', exportTrayProposal);
+            $selectCountsModal.on('click', '.audit-complete-btn', completeTrayAudit);
             
             $selectCountsModal.on('click', '.new-tray-button', function (e) {
                 showNewItemSurgeryTrayModel($(this));
@@ -951,7 +952,7 @@ define([
             initSliders();
             
             surgery.getTrayAudits(surgeryId, function(data) {
-                $('#count-audit').html(compiledTrayAuditTemplate(data.Audits));
+                $('#count-audit').html(compiledTrayAuditTemplate(data));
                 var $trays = $('.tray-audit-summary');
                 $.each($trays, function(idx, dom) {
                     data.Instruments = data.Audits[idx].Instruments;
@@ -1028,6 +1029,22 @@ define([
                 : proposedName + ' Proposed Tray Configuration - SPECIALIST.csv');
             var contentType = 'data: application/csv';
             download(data, filename, contentType);
+        });
+    };
+    var completeTrayAudit = function() {
+        var $traySummary = $(this).closest('.tray-audit-summary');
+        var proposedTrayId = $traySummary.data('tray-id');
+        var scrubTechUserId = $traySummary.find('.scrub-tech-user').val();
+        
+        if (scrubTechUserId == null || scrubTechUserId == '') {
+            alert('Please select auditing scrub technician');
+            return;
+        }
+
+        trayRationalization.updateCaseAudit(proposedTrayId, surgeryId, scrubTechUserId, 'A', function(data) {
+            $traySummary.find('.scrub-tech-user').prop('disabled', 'disabled');
+            $traySummary.find('.audit-comments').prop('disabled', 'disabled');
+            $traySummary.find('.audit-complete-btn').prop('disabled', 'disabled').text('Audit Complete');
         });
     };
 
