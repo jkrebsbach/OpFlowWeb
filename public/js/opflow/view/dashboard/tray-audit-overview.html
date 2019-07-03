@@ -32,6 +32,7 @@
             <div class="col-3 col-sm-3">
                 Scrub Tech: 
                 <select class="scrub-tech-user select2">
+                    <option value="">Please choose...</option>
                     {{#each ../ScrubTechs}}
                     <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
                     {{/each}}
