@@ -168,9 +168,49 @@ define(['jquery',
         refreshPage();
     };
 
+    var captureDetail = function() {
+        var trays = new Array();
+        $.each($('.tray-detail-row'), function(idx, dom) {
+            trays.push({
+                Type: $(dom).find('.detail-tray-type').val(),
+                ItemID: $(dom).find('.detail-tray').val()
+            });
+        });
+
+        var result = {
+            SpecialtyID: $('.detail-specialty').val(),
+            CardID: $('.detail-card').val(),
+            Trays: trays
+        };
+
+        return result;
+    };
+
+        var applyDetail = function(detailData) {
+            if (detailData.SpecialtyID == null)
+                return;
+
+            $('.detail-specialty').val(detailData.SpecialtyID);
+            changeDetailSpecialty();
+            $('.detail-card').val(detailData.CardID);
+
+            var trays = $('.tray-detail-row');
+            $.each(detailData.Trays, function(idx, tray) { 
+                if (trays.length <= idx) {
+                    addDetailTray();
+                    trays = $('.tray-detail-row');
+                }
+                var $tray = $(trays[idx]);
+                $tray.find('.detail-tray-type').val(tray.Type);
+                applyTrayDetailFilter($tray);
+                $tray.find('.detail-tray').val(tray.ItemID);
+            });
+        };
+
     var refreshPage = function (trayProposalId) {
-        var tray1 = $('.venn-tray-1').val();
-        var tray2 = $('.venn-tray-2').val();
+        var vennTray1 = $('.venn-tray-1').val();
+        var vennTray2 = $('.venn-tray-2').val();
+        var detailData = captureDetail();
 
         trayRationalization.getTrayRationalization(function(data) {
             proposals = data.Proposals;
@@ -198,8 +238,10 @@ define(['jquery',
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
 
-            $('.venn-tray-1').val(tray1);
-            $('.venn-tray-2').val(tray2);
+            $('.venn-tray-1').val(vennTray1);
+            $('.venn-tray-2').val(vennTray2);
+
+            applyDetail(detailData);
 
             $('.datepicker').datetimepicker({
                 format: 'MM/DD/YYYY'
@@ -744,8 +786,6 @@ define(['jquery',
             });
 
             $cards.val(cardId);
-
-            loadDetail();
         };
 
         var updateQuantityDetail = function() {
@@ -864,7 +904,11 @@ define(['jquery',
 
         var filterDetailTray = function() {
             var $row = $(this).closest('div.row');
-            var type = $(this).val();
+            applyTrayDetailFilter($row);
+        };
+
+        var applyTrayDetailFilter = function($row) {
+            var type = $row.find('.detail-tray-type').val();
             var options;
             if (type == 'P') {
                 options = proposals.map(function(proposal) {
