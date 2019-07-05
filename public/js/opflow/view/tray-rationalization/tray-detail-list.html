@@ -11,7 +11,7 @@
         </tr>
     </thead>
     <tbody>
-    {{#each this}}
+        {{#each this}}
         {{#each Details}}
         <tr>
             <td>{{SurgeonName}}</td>
@@ -23,17 +23,18 @@
             <td>{{PeelPackStatus}}</td>
         </tr>
         {{/each}}
-        <tr>
+        <tr class="tray-detail-qty" data-instrument-id="{{InstrumentID}}">
             <td>{{SurgeonName}}</td>
             <td>{{CardName}}</td>
             <td>{{TrayName}}</td>
             <td>{{InstrumentName}}</td>
-            <td><input type="number" value="{{ProposedQty}}" /></td>
+            <td><input type="number" class="proposed-qty" value="{{ProposedQty}}" /></td>
             <td>{{PeelPackQty}}</td>
             <td>{{PeelPackStatus}}</td>
         </tr>
-    {{/each}}
+        {{/each}}
     </tbody>
 </table>
 
+<button class="btn btn-success update-detail-btn">Update Quantities</button>
 <button class="btn btn-success export-detail-btn">Export CSV</button>

@@ -125,6 +125,7 @@ define(['jquery',
         $('#tray-detail-header').on('click', '.detail-remove-tray-btn', removeDetailTray);
         
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
+        $('#tray-detail-list').on('click', '.update-detail-btn', updateQuantityDetail);
 
         $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
         $('#counts').on('click', '.add-case-btn', showSearchCountCase);
@@ -745,6 +746,24 @@ define(['jquery',
             $cards.val(cardId);
 
             loadDetail();
+        };
+
+        var updateQuantityDetail = function() {
+            var trayProposalId = $('.configure-tray-select').val();
+
+            var instruments = new Array();
+            $.each($('.tray-detail-qty'), function(idx, dom) {
+                var qty = $(dom).find('.proposed-qty').val();
+                var instrumentId = $(dom).data('instrument-id');
+                instruments.push({
+                    InstrumentID: instrumentId,
+                    Quantity: qty
+                });
+            });
+            
+            trayRationalization.updateProposedTrayQuantities(trayProposalId, instruments, function(data) {
+                refreshPage(trayProposalId);
+            });
         };
 
         var exportTrayDetail = function() {
