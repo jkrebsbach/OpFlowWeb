@@ -77,7 +77,6 @@ define(['jquery',
         var trays = null;
         var collections = null;
         var surgeons = null;
-        var cards = null;
         var questions = null;
         var vendor = false;
 
@@ -118,7 +117,6 @@ define(['jquery',
 
         $('#tray-comparison-list').on('click', '.sort-arrow', sortComparison);
 
-        $('#tray-detail-header').on('change', '.detail-specialty', changeDetailSpecialty);
         $('#tray-detail-header').on('change', '.detail-card', loadDetail);
         $('#tray-detail-header').on('change', '.detail-tray-type', filterDetailTray);
         $('#tray-detail-header').on('click', '.detail-add-tray-btn', addDetailTray);
@@ -178,8 +176,6 @@ define(['jquery',
         });
 
         var result = {
-            SpecialtyID: $('.detail-specialty').val(),
-            CardID: $('.detail-card').val(),
             Trays: trays
         };
 
@@ -187,12 +183,8 @@ define(['jquery',
     };
 
         var applyDetail = function(detailData) {
-            if (detailData.SpecialtyID == null)
+            if (detailData.Trays == null)
                 return;
-
-            $('.detail-specialty').val(detailData.SpecialtyID);
-            changeDetailSpecialty();
-            $('.detail-card').val(detailData.CardID);
 
             var trays = $('.tray-detail-row');
             $.each(detailData.Trays, function(idx, tray) { 
@@ -221,7 +213,6 @@ define(['jquery',
             surgeons = data.Surgeons;
             trays = data.Trays;
             collections = data.Collections;
-            cards = data.Cards;
             questions = data.Questions;
             vendor = data.Vendor;
 
@@ -267,7 +258,7 @@ define(['jquery',
             
             setupConfiguration();
             loadComparison();
-            changeDetailSpecialty();
+            
             loadVenn();
             loadAuditSummary();
         });
@@ -759,33 +750,6 @@ define(['jquery',
             trayRationalization.trayRationalizationConfig(trayProposalId, selectedSpecialties, selectedTrays, surgeons, selectedCards, cptCode, questions, function(data) {
                 $('#configure-tray-modal .proposal-detail').html(compiledManageProposalItems(data));
             });
-        };
-
-        var changeDetailSpecialty = function() {
-            var filterCards = cards;
-            var specialtyId = $('.detail-specialty').val();
-            var $cards = $('.detail-card');
-            var cardId = $cards.val();
-
-            if (specialtyId != '') {
-                filterCards = _.filter(cards, { SpecialtyID: parseInt(specialtyId) });
-            }
-
-            $cards.empty();
-            
-            $cards.append($('<option>', {
-                value: '',
-                text: 'Any'
-            }));
-
-            $.each(filterCards, function(idx, filterCard) {
-                $cards.append($('<option>', {
-                    value: filterCard.CardID,
-                    text: filterCard.CardDescription
-                }));
-            });
-
-            $cards.val(cardId);
         };
 
         var updateQuantityDetail = function() {
