@@ -78,8 +78,7 @@
 <body class="big-buttons">
     <div class="wrapper">
         <!-- top navbar-->
-        <header id="page-topnav" class="topnavbar-wrapper" data-page="Dashboard">
-        </header>
+        <header id="page-topnav" class="topnavbar-wrapper" data-page="Dashboard"></header>
 
 
         <!-- Main section-->
@@ -156,7 +155,7 @@
                                     </div>
                                     <div class="col col-3 col-lg-3 pull-right">
                                         <button type="button" class="btn btn-success" id="edit-card-item-modal-link">
-                                                Edit Items
+                                            Edit Items
                                         </button>
                                         <button type="button" class="btn btn-success" id="add-card-item-modal-link">
                                             Add New Item
@@ -325,16 +324,71 @@
 
                     </div>
                     <div id="count-audit" class="tab-pane">
-                        <div id="count-audit-wrapper">
-                            <div id="count-audit-content">
-                                Loading Related Proposed Trays...
-                            </div>
-                        </div>
+                        Loading Related Proposed Trays...
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- proposed tray configure modal -->
+    <div class="modal" id="configure-tray-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <div class="row">
+                            <div class="col col-10 col-lg-10 p-lg">
+                                <h5 class="modal-title">Configure Proposed Tray</h5>
+                            </div>
+                            <div class="col col-2 col-lg-2 p-lg">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="container">
+                        <div class="proposal-header"></div>
+                        <div class="proposal-detail"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- proposed tray configure modal custom item -->
+    <div class="modal" id="custom-instrument-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <div class="row">
+                            <div class="col col-10 col-lg-10 p-lg">
+                                <h5 class="modal-title">Add Instrument Without Tray Association</h5>
+                            </div>
+                            <div class="col col-2 col-lg-2 p-lg">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    Loading...
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success custom-instrument-btn">Save</button>
+                </div>
             </div>
         </div>
     </div>
@@ -365,7 +419,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    
+
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
