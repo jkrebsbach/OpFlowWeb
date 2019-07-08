@@ -685,3 +685,14 @@ thead.fixedHeader th {
         width: 1800px;
     }
 }
+
+@media (max-width: 1100px) {
+    #tray-config {
+        width: 900px;
+        overflow-x: scroll;
+    }
+
+        #tray-config #items {
+            width: 1800px;
+        }
+}
