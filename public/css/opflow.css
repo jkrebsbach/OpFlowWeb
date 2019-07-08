@@ -687,7 +687,7 @@ thead.fixedHeader th {
 
     #count-audit-wrapper {
         width: 800px;
-        overflow-x: scroll;
+        overflow-x: auto;
     }
 
     #count-audit-content {
