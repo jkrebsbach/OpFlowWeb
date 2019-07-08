@@ -674,3 +674,14 @@ thead.fixedHeader th {
 .cpt-input {
     width: 75px;
 }
+
+@media (max-width: 1250px) {
+    #tray-config {
+        width: 1100px;
+        overflow-x: scroll;
+    }
+
+    #tray-config #items {
+        width: 1800px;
+    }
+}
