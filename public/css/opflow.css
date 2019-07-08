@@ -676,7 +676,7 @@ thead.fixedHeader th {
 }
 
 @media (max-width: 1250px), (max-device-width: 1250px) {
-    .item-overview, #tray-configuration-list #items {
+    #select-counts-modal .modal-body {
         width: 1000px;
         overflow-x: auto;
     }
@@ -685,7 +685,7 @@ thead.fixedHeader th {
 }
 
 @media (max-width: 1100px), (max-device-width: 1100px) {
-    .item-overview, #tray-configuration-list #items {
+    #select-counts-modal .modal-body {
         width: 800px;
         overflow-x: auto;
     }
