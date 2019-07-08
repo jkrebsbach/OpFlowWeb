@@ -685,7 +685,7 @@ thead.fixedHeader th {
         width: 1800px;
     }
 
-    #counts-audit {
+    #count-audit {
         width: 800px;
         overflow: auto;
     }
