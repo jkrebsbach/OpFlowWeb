@@ -685,10 +685,12 @@ thead.fixedHeader th {
         width: 1800px;
     }
 
+    #count-audit {
+        overflow: auto;
+    }
+
     #count-audit-content {
         width: 800px;
-        overflow: auto;
-        background: white;
     }
 }
 
