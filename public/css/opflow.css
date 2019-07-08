@@ -676,17 +676,17 @@ thead.fixedHeader th {
 }
 
 @media (max-width: 1250px), (max-device-width: 1250px) {
-    .tray-audit-summary, #tray-configuration-list #items {
-        width: 1100px;
-        overflow-x: scroll;
+    #count-audit .tab-content, #tray-configuration-list #items {
+        width: 1000px;
+        overflow-x: auto;
     }
 
     
 }
 
 @media (max-width: 1100px), (max-device-width: 1100px) {
-    .tray-audit-summary, #tray-configuration-list #items {
-        width: 900px;
-        overflow-x: scroll;
+    #count-audit .tab-content, #tray-configuration-list #items {
+        width: 800px;
+        overflow-x: auto;
     }
 }
