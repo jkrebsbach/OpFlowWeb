@@ -676,7 +676,7 @@ thead.fixedHeader th {
 }
 
 @media (max-width: 1250px), (max-device-width: 1250px) {
-    #tray-config-content {
+    #tray-config-summary {
         width: 1100px;
         overflow-x: scroll;
     }
@@ -689,14 +689,10 @@ thead.fixedHeader th {
         width: 800px;
         overflow-x: auto;
     }
-
-    #count-audit-content {
-        width: 1800px;
-    }
 }
 
 @media (max-width: 1100px), (max-device-width: 1100px) {
-    #tray-config-content {
+    #tray-config-summary {
         width: 900px;
         overflow-x: scroll;
     }
