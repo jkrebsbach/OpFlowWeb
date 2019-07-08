@@ -685,12 +685,13 @@ thead.fixedHeader th {
         width: 1800px;
     }
 
-    #count-audit {
+    #count-audit-wrapper {
+        width: 800px;
         overflow: auto;
     }
 
     #count-audit-content {
-        width: 800px;
+        width: 1800px;
     }
 }
 
