@@ -24,6 +24,7 @@ define([
     'opflow/controller/surgery-procedure',
     'opflow/controller/surgery-surgeon',
     'opflow/controller/team-assignment-partial',
+    'opflow/controller/tray-rationalization-partial',
     'opflow/model/cards',
     'opflow/model/dashboard',
     'opflow/model/flows',
@@ -64,6 +65,7 @@ define([
     surgeryProcedureController,
     surgerySurgeonController,
     teamAssignmentController,
+    trayRationalizationPartial,
     cards,
     dashboard,
     flows,
@@ -137,6 +139,8 @@ define([
             $selectCountsModal.on('click', '.save-configuration-btn', saveTrayProposal);
             $selectCountsModal.on('click', '.export-configuration-btn', exportTrayProposal);
             $selectCountsModal.on('click', '.audit-complete-btn', completeTrayAudit);
+            $selectCountsModal.on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
+            $selectCountsModal.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
             
             $selectCountsModal.on('click', '.new-tray-button', function (e) {
                 showNewItemSurgeryTrayModel($(this));
@@ -950,21 +954,29 @@ define([
             $('#select-counts-modal').modal('show');
 
             initSliders();
-            
-            surgery.getTrayAudits(surgeryId, function(data) {
-                $('#count-audit').html(compiledTrayAuditTemplate(data));
-                $('#count-audit .select2').select2({width: '300px'});
 
-                var $trays = $('.tray-audit-summary');
-                $.each($trays, function(idx, dom) {
-                    data.Instruments = data.Audits[idx].Instruments;
-                    $(dom).find('.item-overview').html(compiledTrayRationalizationTemplate(data));
-                });
+            trayRationalization.getTrayRationalization(function(data) {
+                trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, data.Vendor);
 
-                $.each($('select.initializable'), function (index, select) {
-                    var $select = $(select);
-                    $select.val($select.data('original-value'));
-                });
+                surgery.getTrayAudits(surgeryId,
+                    function(data) {
+                        $('#count-audit').html(compiledTrayAuditTemplate(data));
+                        $('#count-audit .select2').select2({ width: '300px' });
+
+                        var $trays = $('.tray-audit-summary');
+                        $.each($trays,
+                            function(idx, dom) {
+                                data.Instruments = data.Audits[idx].Instruments;
+                                data.ProposedTray = data.Audits[idx];
+                                $(dom).find('.item-overview').html(compiledTrayRationalizationTemplate(data));
+                            });
+
+                        $.each($('select.initializable'),
+                            function(index, select) {
+                                var $select = $(select);
+                                $select.val($select.data('original-value'));
+                            });
+                    });
             });
         };
 

@@ -35,14 +35,12 @@ define([
             $('#configure-tray-modal').on('click', '.add-tray-btn', addProposedTrayInstruments);
         };
 
-        var showConfigureModal = function(proposedTrayId) {
+        var showConfigureModal = function(proposedTrayId, trayName) {
             _proposedTrayId = proposedTrayId;
 
             var $modal = $('#configure-tray-modal');
             $modal.modal('show');
             
-            var trayName = $('.configure-tray-select option:selected').text().trim();
-
             var context = {
                 TrayProposalID: _proposedTrayId,
                 TrayName: trayName,
@@ -196,11 +194,13 @@ define([
             init: init,
 
             manageProposals: function () {
-                var proposedTrayId = $('.configure-tray-select').val();
-                showConfigureModal(proposedTrayId);
+                var proposedTrayId = $(this).data('tray-id');
+                var trayName = $(this).data('name');
+                showConfigureModal(proposedTrayId, trayName);
             },
 
             customInstrument: function () {
+                var proposedTrayId = $(this).data('tray-id');
                 $('#custom-instrument-modal').modal('show');
                 var body = $('#custom-instrument-modal .modal-body');
                 body.html('Loading...');
