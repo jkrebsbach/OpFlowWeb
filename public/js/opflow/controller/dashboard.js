@@ -952,8 +952,8 @@ define([
             initSliders();
             
             surgery.getTrayAudits(surgeryId, function(data) {
-                $('#count-audit').html(compiledTrayAuditTemplate(data));
-                $('#count-audit .select2').select2({width: '300px'});
+                $('#count-audit-content').html(compiledTrayAuditTemplate(data));
+                $('#count-audit-content .select2').select2({width: '300px'});
 
                 var $trays = $('.tray-audit-summary');
                 $.each($trays, function(idx, dom) {

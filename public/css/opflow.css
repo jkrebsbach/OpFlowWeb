@@ -676,16 +676,16 @@ thead.fixedHeader th {
 }
 
 @media (max-width: 1250px), (max-device-width: 1250px) {
-    #tray-config {
+    #tray-config-content {
         width: 1100px;
         overflow-x: scroll;
     }
 
-    #tray-config #items {
+    #tray-config-content #items {
         width: 1800px;
     }
 
-    #count-audit {
+    #count-audit-content {
         width: 800px;
         overflow: auto;
         background: white;
@@ -693,12 +693,12 @@ thead.fixedHeader th {
 }
 
 @media (max-width: 1100px), (max-device-width: 1100px) {
-    #tray-config {
+    #tray-config-content {
         width: 900px;
         overflow-x: scroll;
     }
 
-        #tray-config #items {
-            width: 1800px;
-        }
+    #tray-config-content #items {
+        width: 1800px;
+    }
 }

@@ -121,17 +121,18 @@
                         </ul>
                         <div class="tab-content">
                             <div id="tray-config" class="tab-pane active">
-                                <div class="row">
-                                    <div class="col-xs-2"><button class="btn btn-info new-tray-btn">New Proposed Tray</button>
+                                <div id="tray-config-content">
+                                    <div class="row">
+                                        <div class="col-xs-2"><button class="btn btn-info new-tray-btn">New Proposed Tray</button>
+                                        </div>
+                                        <div class="col-xs-4">
+                                            <select class="form-control configure-tray-filter">
+                                                <option value="">Internal Trays</option>
+                                                <option value="1">External Trays</option>
+                                            </select>
+                                        </div>
                                     </div>
-                                    <div class="col-xs-4">
-                                        <select class="form-control configure-tray-filter">
-                                            <option value="">Internal Trays</option>
-                                            <option value="1">External Trays</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div id="tray-configuration-header"></div>
+                                    <div id="tray-configuration-header"></div>
                                     <div id="tray-configuration-list">
                                         <ul class="nav nav-tabs">
                                             <li class="active"><a data-toggle="tab" href="#items">Tray Items</a></li>
@@ -158,6 +159,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                </div>
                             </div>
                             <div id="compare" class="tab-pane">
                                 <h4>Tray Comparison for <span class="config-tray-name">NOT SELECTED</span></h4>
