@@ -688,6 +688,7 @@ thead.fixedHeader th {
     #count-audit {
         width: 800px;
         overflow: auto;
+        background: white;
     }
 }
 
