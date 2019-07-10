@@ -140,7 +140,10 @@ define([
             var data = [{ id: '', text: 'Select surgeon' }];
             $cardSelect.select2({ 'data': data });
         } else {
+            $('#please-wait-modal').modal('show');
             cards.searchUsed(surgeonId, trayId, function(data) {
+                $('#please-wait-modal').modal('hide');
+
                 var options = _.map(data, function(el) {
                     return { id: el.CardID, text: el.CardDescription + '-' + el.OwnerFullName + '(' + el.TimesUsedBig + ')' };
                 });
