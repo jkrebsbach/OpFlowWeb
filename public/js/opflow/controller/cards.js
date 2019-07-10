@@ -196,6 +196,10 @@ define([
             populateUpdateModalSpecialtiesDropdown(specialties);
         });
 
+        cards.getCategories(function(categories) {
+            populateCardCategoriesDropdown(categories);
+        });
+
         cards.getImportSurgeons(function(importSurgeons) {
             var compiledImportTemplate = hbr.compile(cardImportTemplate);
             _compiledImportSection = compiledImportTemplate({ surgeons: importSurgeons });
@@ -383,6 +387,11 @@ define([
                         alert('An invalid CPT code was entered.');
                     });
             });
+        
+        $('#card-category').select2({
+            width: '500px',
+            tags: true
+        });
     };
 
     var showAddItemModal = function(itemType) {
@@ -594,6 +603,7 @@ define([
     var initializeUpdateCardModal = function() {
 
         var $cardName = $('#card-name');
+        var $cardCategory = $('#card-category');
         var $bundle = $('#bundle');
         var $specialty = $('#specialty');
         var $surgeon = $('#surgeon');
@@ -637,6 +647,7 @@ define([
 
             var cardObject = {
                 Description: $cardName.val(),
+                CardCategory: $cardCategory.val(),
                 BundleID: $bundle.val(),
                 DefaultFlag: $default.is(':checked') ? 1 : 0,
                 OwnerUserID: $surgeon.val(),
@@ -728,6 +739,13 @@ define([
         var $specialty = $('#specialty');
         $.each(specialties, function() {
             $specialty.append('<option value="' + this.SpecialtyID + '">' + this.SpecialtyName + '</option>');
+        });
+    };
+    
+    var populateCardCategoriesDropdown = function(cardCategories) {
+        var $category = $('#card-category');
+        $.each(cardCategories, function() {
+            $category.append('<option value="' + this.CategoryID + '">' + this.CategoryName + '</option>');
         });
     };
 

@@ -156,6 +156,15 @@ define([
             );
         },
 
+        getCategories: function(successCallback) {
+            opflowXhr.get(
+                '/api/card/cardCategories',
+                {
+                },
+                successCallback
+            );
+        },
+
         /**
          * Pass a list of items for the card to the success callback
          * @param id
