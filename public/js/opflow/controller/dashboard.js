@@ -141,6 +141,7 @@ define([
             $selectCountsModal.on('click', '.audit-complete-btn', completeTrayAudit);
             $selectCountsModal.on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
             $selectCountsModal.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
+            $selectCountsModal.on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
             
             $selectCountsModal.on('click', '.new-tray-button', function (e) {
                 showNewItemSurgeryTrayModel($(this));
@@ -956,7 +957,7 @@ define([
             initSliders();
 
             trayRationalization.getTrayRationalization(function(data) {
-                trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, data.Vendor);
+                trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, data.Vendor, showSelectSurgeryCountsModal);
 
                 surgery.getTrayAudits(surgeryId,
                     function(data) {

@@ -10,7 +10,6 @@ define(['jquery',
         'select2',
         'opflow/controller/tray-rationalization-partial',
         'opflow/model/tray-rationalization',
-        'opflow/model/item',
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
         'text!opflow/view/tray-rationalization/tray-history-list.html', 
@@ -33,7 +32,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
         'text!opflow/view/tray-rationalization/analytics-modal-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        trayRationalizationPartial, trayRationalization, item,
+        trayRationalizationPartial, trayRationalization, 
         traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
@@ -102,10 +101,8 @@ define(['jquery',
         $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
         $('#tray-configuration-list').on('click', '.refresh-config-btn', setupConfiguration);
         $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
-        $('#tray-configuration-list').on('click', '.item-delete', deleteProposedTrayInstrument);
+        $('#tray-configuration-list').on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
         $('#tray-configuration-list').on('click', '#proposal-history-switch', toggleHistoryVisibility);
-        
-        $('#custom-instrument-modal').on('click', '.custom-instrument-btn', addCustomInstrument);
         
         $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
 
@@ -210,7 +207,7 @@ define(['jquery',
             questions = data.Questions;
             vendor = data.Vendor;
 
-            trayRationalizationPartial.init(specialties, trays, surgeons, questions, vendor);
+            trayRationalizationPartial.init(specialties, trays, surgeons, questions, vendor, refreshPage);
             loadConfigHeader();
 
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
@@ -313,29 +310,6 @@ define(['jquery',
             var surgeryId = $(this).data('surgery-id');
             window.location.href = '/dashboard.html?surgeryId=' + surgeryId;
         };
-        var addCustomInstrument = function () {
-            var trayProposalId = $('.configure-tray-select').val();
-            var proposedTrayName = $('.configure-tray-select option:selected').text().trim();
-            var instrumentId = $('#custom-instrument-select').val();
-            var quantity = $('#custom-instrument-quantity').val();
-
-            if (quantity == 0) {
-                alert('Provide quantity of instruments');
-                return;
-            }
-
-            var instruments = [
-                {
-                    InstrumentID: instrumentId,
-                    Quantity: quantity
-                }
-            ];
-
-            trayRationalization.addProposedTrayItems(trayProposalId, proposedTrayName, instruments, function(proposedTrayId) {
-                $('#custom-instrument-modal').modal('hide');
-                refreshPage(proposedTrayId);
-            });
-        };
 
         var toggleTrayFilter = function() {
             loadConfigHeader();
@@ -418,22 +392,6 @@ define(['jquery',
         var toggleConfigurationCard = function(e) {
             var isChecked = $(this).is(':checked');
             $('.configuration-card-chk').prop('checked', isChecked);
-        };
-
-        var deleteProposedTrayInstrument = function(e) {
-            e.preventDefault();
-
-            var trayProposalId = $('.configure-tray-select').val();
-            var instrumentId = $(this).data('instrument-id');
-            var proceed = confirm('Delete this instrument from proposed tray?');
-
-            if (!proceed) {
-                return;
-            }
-
-            trayRationalization.deleteProposedTrayItem(trayProposalId, instrumentId, function(data) {
-                refreshPage(trayProposalId);
-            });
         };
 
         var toggleHistoryVisibility = function() {

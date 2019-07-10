@@ -6,11 +6,12 @@ define([
         'handlebars',
         'moment',
         'opflow/model/tray-rationalization',
+        'opflow/model/item',
         'text!opflow/view/tray-rationalization/tray-custom-instrument.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-template.html',
         'text!opflow/view/tray-rationalization/manage-proposal-items.html'
     ],
-    function ($, hbr, moment, trayRationalization, customInstrumentTemplate, manageProposalTemplate, manageProposalItems) {
+    function ($, hbr, moment, trayRationalization, item, customInstrumentTemplate, manageProposalTemplate, manageProposalItems) {
         
         var compiledCustomInstrumentTemplate = hbr.compile(customInstrumentTemplate);
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
@@ -22,17 +23,22 @@ define([
         var _questions = null;
         var _vendor = null;
 
-        _proposedTrayId = null;
+        var _proposedTrayId = null;
+        var _refreshPage = null;
 
-        var init = function(specialties, trays, surgeons, questions, vendor) {
+        var init = function(specialties, trays, surgeons, questions, vendor, refreshPage) {
             _specialties = specialties;
             _trays = trays;
             _surgeons = surgeons;
             _questions = questions;
             _vendor = vendor;
-            
+
+            _refreshPage = refreshPage;
+
             $('#configure-tray-modal').on('click', '.filter-instrument-btn', loadConfigurationItems);
             $('#configure-tray-modal').on('click', '.add-tray-btn', addProposedTrayInstruments);
+        
+            $('#custom-instrument-modal').on('click', '.custom-instrument-btn', addCustomInstrument);
         };
 
         var showConfigureModal = function(proposedTrayId, trayName) {
@@ -171,6 +177,27 @@ define([
                 refreshPage(proposedTrayId);
             });
         };
+        var addCustomInstrument = function () {
+            var instrumentId = $('#custom-instrument-select').val();
+            var quantity = $('#custom-instrument-quantity').val();
+
+            if (quantity == 0) {
+                alert('Provide quantity of instruments');
+                return;
+            }
+
+            var instruments = [
+                {
+                    InstrumentID: instrumentId,
+                    Quantity: quantity
+                }
+            ];
+
+            trayRationalization.addProposedTrayItems(_proposedTrayId, null, instruments, function(proposedTrayId) {
+                $('#custom-instrument-modal').modal('hide');
+                refreshPage(proposedTrayId);
+            });
+        };
         var getConfigInstruments = function() {
             var instruments = new Array();
             $.each($('#configure-tray-modal .config-row'),
@@ -200,7 +227,7 @@ define([
             },
 
             customInstrument: function () {
-                var proposedTrayId = $(this).data('tray-id');
+                _proposedTrayId = $(this).data('tray-id');
                 $('#custom-instrument-modal').modal('show');
                 var body = $('#custom-instrument-modal .modal-body');
                 body.html('Loading...');
@@ -213,6 +240,22 @@ define([
             
             createProposal: function() {
                 showConfigureModal(null);
+            },
+
+            deleteProposedTrayInstrument: function(e) {
+                e.preventDefault();
+
+                var trayProposalId = $(this).data('tray-id');
+                var instrumentId = $(this).data('instrument-id');
+                var proceed = confirm('Delete this instrument from proposed tray?');
+
+                if (!proceed) {
+                    return;
+                }
+
+                trayRationalization.deleteProposedTrayItem(trayProposalId, instrumentId, function(data) {
+                    _refreshPage(trayProposalId);
+                });
             }
         };
     });
