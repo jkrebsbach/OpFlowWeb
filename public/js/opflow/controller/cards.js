@@ -698,6 +698,7 @@ define([
         {
             $('#card-name').val(loadedCard.CardDescription);
             $('#specialty').val(loadedCard.SpecialtyID);
+            $('#card-category').val(loadedCard.CardCategoryID).trigger('change');
 
             $('#card-import-procedure-selection').empty();
             addImportSource();
