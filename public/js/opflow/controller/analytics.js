@@ -125,6 +125,34 @@ define([
         $cardSelect.trigger('change');
     };
 
+    var refreshUsedCard = function(surgeonId, trayId, $cardSelect) {
+        var surgeon = $cardSelect.data('surgeon-id');
+        var tray = $cardSelect.data('tray-id');
+
+        var surgeonSame = ($(surgeonId).not(surgeon).length === 0 && $(surgeon).not(surgeonId).length === 0);
+        var traySame = ($(trayId).not(tray).length === 0 && $(tray).not(trayId).length === 0);
+        if (surgeonSame && traySame)
+            return;
+
+        $cardSelect.data('surgeon-id', surgeonId).data('tray-id', trayId).html('');
+
+        if (surgeonId == '') {
+            var data = [{ id: '', text: 'Select surgeon' }];
+            $cardSelect.select2({ 'data': data });
+        } else {
+            cards.searchUsed(surgeonId, trayId, function(data) {
+                var options = _.map(data, function(el) {
+                    return { id: el.CardID, text: el.CardDescription + '-' + el.OwnerFullName + '(' + el.TimesUsedBig + ')' };
+                });
+                options.splice(0, 0, { id: '', text: 'All cards'});
+                $cardSelect.select2({ data: options });
+            });
+        }
+        
+        $cardSelect.val('');
+        $cardSelect.trigger('change');
+    };
+
     var renderCountSummary = function(data) {
          var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary"]');
         $countSummary.html(compiledCountSummary(data.Parameters));
@@ -384,9 +412,10 @@ define([
         var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
         var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
         var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
+        var trayId = $concordanceReport.find('.rationalization-tray').val();
         
         refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
-        refreshCard(surgeonId, $concordanceReport.find('.rationalization-card'));
+        refreshUsedCard(surgeonId, trayId, $concordanceReport.find('.rationalization-card'));
     };
 
     var renderConcordanceReportData = function () {

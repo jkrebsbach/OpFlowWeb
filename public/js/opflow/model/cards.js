@@ -85,6 +85,22 @@ define([
         },
 
         /**
+         * Find a list of all used cards with the non-null parameters
+         * @param userId
+         * @param successCallback
+         */
+        searchUsed: function(userId, trayId, successCallback) {
+            opflowXhr.get(
+                '/api/card/listUsed',
+                {
+                    userId: userId,
+                    trayId: trayId
+                },
+                successCallback
+            );
+        },
+
+        /**
          * Passes the Card object having the specified id to the success callback.
          * @param id
          * @param function successCallback
