@@ -108,7 +108,7 @@ define([
 
         $cardSelect.data('surgeon-id', surgeonId).html('');
 
-        if (surgeonId == '') {
+        if (surgeonId == '' || surgeonId == null) {
             var data = [{ id: '', text: 'Select surgeon' }];
             $cardSelect.select2({ 'data': data });
         } else {
@@ -136,7 +136,7 @@ define([
 
         $cardSelect.data('surgeon-id', surgeonId).data('tray-id', trayId).html('');
 
-        if (surgeonId == '') {
+        if (surgeonId == '' || surgeonId == null) {
             var data = [{ id: '', text: 'Select surgeon' }];
             $cardSelect.select2({ 'data': data });
         } else {
