@@ -174,7 +174,7 @@ define([
 
             trayRationalization.addProposedTrayItems(proposedTrayId, trayName, instruments, function(proposedTrayId) {
                 $('#configure-tray-modal').modal('hide');
-                refreshPage(proposedTrayId);
+                _refreshPage(proposedTrayId);
             });
         };
         var addCustomInstrument = function () {
@@ -195,7 +195,7 @@ define([
 
             trayRationalization.addProposedTrayItems(_proposedTrayId, null, instruments, function(proposedTrayId) {
                 $('#custom-instrument-modal').modal('hide');
-                refreshPage(proposedTrayId);
+                _refreshPage(proposedTrayId);
             });
         };
         var getConfigInstruments = function() {

@@ -957,7 +957,7 @@ define([
             initSliders();
 
             trayRationalization.getTrayRationalization(function(data) {
-                trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, data.Vendor, showSelectSurgeryCountsModal);
+                trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, data.Vendor, refreshAuditsModal);
 
                 surgery.getTrayAudits(surgeryId,
                     function(data) {
@@ -980,6 +980,11 @@ define([
                     });
             });
         };
+
+    var refreshAuditsModal = function() {
+        $('#select-counts-modal').modal('hide');
+        showSelectSurgeryCountsModal();
+    };
 
     var saveTrayProposal = function() {
         var $traySummary = $(this).closest('.tray-audit-summary');
