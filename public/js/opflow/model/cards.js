@@ -89,10 +89,11 @@ define([
          * @param userId
          * @param successCallback
          */
-        searchUsed: function(userIds, trayIds, successCallback) {
+        searchUsed: function(userIds, trayIds, cardCategoryIds, successCallback) {
             opflowXhr.post(
                 '/api/card/listUsed',
                 {
+                    CategoryIDs: cardCategoryIds,
                     UserIDs: userIds,
                     TrayIDs: trayIds
                 },

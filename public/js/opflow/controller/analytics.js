@@ -125,23 +125,25 @@ define([
         $cardSelect.trigger('change');
     };
 
-    var refreshUsedCard = function(surgeonId, trayId, $cardSelect) {
+    var refreshUsedCard = function(surgeonId, trayId, categoryId, $cardSelect) {
         var surgeon = $cardSelect.data('surgeon-id');
         var tray = $cardSelect.data('tray-id');
+        var category = $cardSelect.data('category-id');
 
         var surgeonSame = ($(surgeonId).not(surgeon).length === 0 && $(surgeon).not(surgeonId).length === 0);
         var traySame = ($(trayId).not(tray).length === 0 && $(tray).not(trayId).length === 0);
-        if (surgeonSame && traySame)
+        var categorySame = ($(categoryId).not(category).length === 0 && $(category).not(categoryId).length === 0);
+        if (surgeonSame && traySame && categorySame)
             return;
 
-        $cardSelect.data('surgeon-id', surgeonId).data('tray-id', trayId).html('');
+        $cardSelect.data('surgeon-id', surgeonId).data('tray-id', trayId).data('category-id', categoryId).html('');
 
         if (surgeonId == '' || surgeonId == null) {
             var data = [{ id: '', text: 'Select surgeon' }];
             $cardSelect.select2({ 'data': data });
         } else {
             $('#please-wait-modal').modal('show');
-            cards.searchUsed(surgeonId, trayId, function(data) {
+            cards.searchUsed(surgeonId, trayId, categoryId, function(data) {
                 $('#please-wait-modal').modal('hide');
 
                 var options = _.map(data, function(el) {
@@ -416,9 +418,10 @@ define([
         var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
         var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
         var trayId = $concordanceReport.find('.rationalization-tray').val();
+        var categoryId = $concordanceReport.find('.rationalization-card-category').val();
         
         refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
-        refreshUsedCard(surgeonId, trayId, $concordanceReport.find('.rationalization-card'));
+        refreshUsedCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
     };
 
     var renderConcordanceReportData = function () {
