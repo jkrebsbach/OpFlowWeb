@@ -40,6 +40,9 @@ define(['jquery',
             $('#rationalization-table').on("change", '.deploy', function(e) {
                 generateValue();
             });
+            $('#tbl-labor-allocation').on("change", 'select', function(e) {
+                generateValue();
+            });
             
             $('.main-content-row').on("click", '#export-pdf-btn', function(e) {
                 exportPDF();
@@ -51,17 +54,22 @@ define(['jquery',
             var internalRate = $('#internal-rate').val();
             var externalRate = $('#external-rate').val();
 
-            $.each($('.fte-cost-table tr'), function(idx, row) {
-                var $row = $(row);
-                var internalQty = $row.find('.internal-qty').text();
-                var externalQty = $row.find('.external-qty').text();
+            $.each($('.fte-cost-table'), function(idx, tbl) {
+                var $tbl = $(tbl);
+                var $filters = $tbl.find('.labor-' + $tbl.data('type'));
 
-                var $fteCost = $row.find('.fte-cost');
-                var months = $fteCost.data('months');
+                $.each($tbl.find('tr'), function(idx, row) {
+                    var $row = $(row);
+                    var internalQty = $row.find('.internal-qty').text();
+                    var externalQty = $row.find('.external-qty').text();
 
-                var fteCost = externalQty * 160 * externalRate * months + internalQty * 160 * internalRate * months;
-                $fteCost.text('$' + fteCost.toLocaleString())
-                    .data('cost', fteCost); 
+                    var $fteCost = $row.find('.fte-cost');
+                    var months = $fteCost.data('months');
+
+                    var fteCost = externalQty * 160 * externalRate * months + internalQty * 160 * internalRate * months;
+                    $fteCost.text('$' + fteCost.toLocaleString())
+                        .data('cost', fteCost); 
+                });
             });
             
             internalTrayStaffing = $('#fte-cost-1').data('cost');
