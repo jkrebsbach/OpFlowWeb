@@ -568,7 +568,7 @@ define(['jquery',
             });
             
             trayRationalization.getProposedTrayDetail(trayProposalId, cardId, trayIds, function(data) {
-                var proposedName = $('.configure-tray-select option:selected').text();
+                var proposedName = $('.configure-tray-select option:selected').text().trim();
                 var filename = proposedName + ' Proposed Detail Item Assignment.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
