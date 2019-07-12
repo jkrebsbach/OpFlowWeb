@@ -117,14 +117,7 @@
                                     <tr class="cost-data" data-type="tray">
                                         <td>Internal Trays</td>
                                         <td class="cost"></td>
-                                        <td>
-                                            <select class="deploy">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="99">N/A</option>
-                                            </select>
-                                        </td>
+                                        <td class="deploy"></td>
                                         <td data-year="1"></td>
                                         <td data-year="2"></td>
                                         <td data-year="3"></td>
@@ -134,14 +127,7 @@
                                     <tr class="cost-data" data-type="vendor">
                                         <td>Vendor Trays</td>
                                         <td class="cost">N/C</td>
-                                        <td>
-                                            <select class="deploy">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="99">N/A</option>
-                                            </select>
-                                        </td>
+                                        <td class="deploy"></td>
                                         <td data-year="1"></td>
                                         <td data-year="2"></td>
                                         <td data-year="3"></td>
@@ -151,14 +137,7 @@
                                     <tr class="cost-data" data-type="card">
                                         <td>Card Rationalization</td>
                                         <td class="cost"></td>
-                                        <td>
-                                            <select class="deploy">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="99">N/A</option>
-                                            </select>
-                                        </td>
+                                        <td class="deploy"></td>
                                         <td data-year="1"></td>
                                         <td data-year="2"></td>
                                         <td data-year="3"></td>
@@ -168,14 +147,7 @@
                                     <tr class="cost-data" data-type="improve">
                                         <td>Continuous Improvement / Messaging</td>
                                         <td class="cost"></td>
-                                        <td>
-                                            <select class="deploy">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="99">N/A</option>
-                                            </select>
-                                        </td>
+                                        <td class="deploy"></td>
                                         <td data-year="1"></td>
                                         <td data-year="2"></td>
                                         <td data-year="3"></td>
@@ -311,114 +283,138 @@
                                 </div>
                                 <div id="labor" class="tab-pane">
                                     <h3>Resource Allocation Schedule</h3>
-                                <table id="tbl-labor-allocation" class="table">
-                                    <thead>
-                                    <tr>
-                                        <th></th>
-                                        <th>Include</th>
-                                        <th>Number of Years</th>
-                                        <th>Begin Year</th>
-                                    </tr>
-                                    </thead>
-                                    <tr class="labor-tray">
-                                        <td>Tray Counts</td>
-                                        <td>
-                                            <select class="include-option"><option value="Y">Yes</option><option value="N">No</option></select>
-                                        </td>
-                                        <td>
-                                            <select class="include-duration">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="4">4</option>
-                                                <option value="5">5</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select class="include-begin">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="4">4</option>
-                                                <option value="5">5</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                    <tr class="labor-card">
-                                        <td>Card Rationalization</td>
-                                        <td>
-                                            <select class="include-option"><option value="Y">Yes</option><option value="N">No</option></select>
-                                        </td>
-                                        <td>
-                                            <select class="include-duration">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="4">4</option>
-                                                <option value="5">5</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select class="include-begin">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="4">4</option>
-                                                <option value="5">5</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                    <tr class="labor-improvement">
-                                        <td>Continuous Improvement</td>
-                                        <td>
-                                            <select class="include-option"><option value="Y">Yes</option><option value="N">No</option></select>
-                                        </td>
-                                        <td>
-                                            <select class="include-duration">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="4">4</option>
-                                                <option value="5">5</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select class="include-begin">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="4">4</option>
-                                                <option value="5">5</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                    <tr class="labor-sustainment">
-                                        <td>Sustainment</td>
-                                        <td>
-                                            <select class="include-option"><option value="Y">Yes</option><option value="N">No</option></select>
-                                        </td>
-                                        <td>
-                                            <select class="include-duration">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="4">4</option>
-                                                <option value="5">5</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select class="include-begin">
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="4">4</option>
-                                                <option value="5">5</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                </table>
+                                    <table id="tbl-labor-allocation" class="table">
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>Include</th>
+                                                <th>Number of Years</th>
+                                                <th>Begin Year</th>
+                                            </tr>
+                                        </thead>
+                                        <tr class="labor-internal">
+                                            <td>Internal Trays</td>
+                                            <td>
+                                                <select class="include-option"><option value="Y">Yes</option><option value="N">No</option></select>
+                                            </td>
+                                            <td>
+                                                <select class="include-duration">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="include-begin">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr class="labor-vendor">
+                                            <td>Vendor Trays</td>
+                                            <td>
+                                                <select class="include-option"><option value="Y">Yes</option><option value="N">No</option></select>
+                                            </td>
+                                            <td>
+                                                <select class="include-duration">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="include-begin">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr class="labor-card">
+                                            <td>Card Rationalization</td>
+                                            <td>
+                                                <select class="include-option"><option value="Y">Yes</option><option value="N">No</option></select>
+                                            </td>
+                                            <td>
+                                                <select class="include-duration">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="include-begin">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr class="labor-improvement">
+                                            <td>Continuous Improvement</td>
+                                            <td>
+                                                <select class="include-option"><option value="Y">Yes</option><option value="N">No</option></select>
+                                            </td>
+                                            <td>
+                                                <select class="include-duration">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="include-begin">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr class="labor-sustainment">
+                                            <td>Sustainment</td>
+                                            <td>
+                                                <select class="include-option"><option value="Y">Yes</option><option value="N">No</option></select>
+                                            </td>
+                                            <td>
+                                                <select class="include-duration">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="include-begin">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    </table>
                                 <hr />
-                                <table class="table fte-cost-table" data-type="tray">
+                                <table class="table fte-cost-table" data-type="internal">
                                         <thead>
                                             <tr>
                                                 <th>Tray Counts Internal</th>
@@ -479,7 +475,7 @@
                                         </tbody>
                                     </table>
 
-                                    <table class="table fte-cost-table" data-type="tray">
+                                    <table class="table fte-cost-table" data-type="vendor">
                                         <thead>
                                             <tr>
                                                 <th>External</th>

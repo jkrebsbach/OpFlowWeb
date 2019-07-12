@@ -37,9 +37,6 @@ define(['jquery',
             $('.main-content-row').on("click", '#generate-value-btn', function(e) {
                 generateValue();
             });
-            $('#rationalization-table').on("change", '.deploy', function(e) {
-                generateValue();
-            });
             $('#tbl-labor-allocation').on("change", 'select', function(e) {
                 generateValue();
             });
@@ -129,10 +126,25 @@ define(['jquery',
             var $subtotalData = $('.cost-data[data-type="subtotal"]');
             var $totalData = $('.cost-data[data-type="total"]');
 
-            var trayYear = parseInt($trayData.find('.deploy').val());
-            var vendorYear = parseInt($vendorData.find('.deploy').val());
-            var cardYear = parseInt($cardData.find('.deploy').val());
-            var improveYear = parseInt($improvementData.find('.deploy').val());
+            var $filter = $('#tbl-labor-allocation');
+            var trayUse = $filter.find('.labor-internal').find('.include-option').val();
+            var vendorUse = $filter.find('.labor-vendor').find('.include-option').val();
+            var cardUse = $filter.find('.labor-card').find('.include-option').val();
+            var improveUse = $filter.find('.labor-improvement').find('.include-option').val();
+            
+            var trayYear = trayUse == 'N' ? 'N/A' :
+                $filter.find('.labor-internal').find('.include-begin').val();
+            var vendorYear = vendorUse == 'N' ? 'N/A' :
+                $filter.find('.labor-vendor').find('.include-begin').val();
+            var cardYear = cardUse == 'N' ? 'N/A' :
+                $filter.find('.labor-card').find('.include-begin').val();
+            var improveYear = improveUse == 'N' ? 'N/A' :
+                $filter.find('.labor-improvement').find('.include-begin').val();
+
+            $trayData.find('.deploy').text(trayYear);
+            $vendorData.find('.deploy').text(vendorYear);
+            $cardData.find('.deploy').text(cardYear);
+            $improvementData.find('.deploy').text(improveYear);
 
             $trayData.find('.cost').text('$' + trayCost.toLocaleString());
             //$vendorData.find('.cost').text('$' + vendorCost.toLocaleString());
