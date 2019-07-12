@@ -1,5 +1,13 @@
-<div>
-    Tray Name: {{ProposedTray.TrayName}} - Total Instruments: {{ProposedTray.InstrumentCount}}
+<div class="row">
+    <div class="col-xs-9">
+        Tray Name: {{ProposedTray.TrayName}} - Total Instruments: {{ProposedTray.InstrumentCount}}
+    </div>
+    <div class="col-xs-3">
+        <select class="approval-filter-select">
+            <option value="F">Show only cards with counts/audits</option>
+            <option value="A">Show all cards</option>
+        </select>
+    </div>
 </div>
 <hr />
 <div>
