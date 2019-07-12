@@ -132,6 +132,11 @@ define(['jquery',
             var cardUse = $filter.find('.labor-card').find('.include-option').val();
             var improveUse = $filter.find('.labor-improvement').find('.include-option').val();
             
+            var trayDuration = $filter.find('.labor-internal').find('.include-duration').val();
+            var vendorDuration = $filter.find('.labor-vendor').find('.include-duration').val();
+            var cardDuration = $filter.find('.labor-card').find('.include-duration').val();
+            var improveDuration = $filter.find('.labor-improvement').find('.include-duration').val();
+            
             var trayYear = trayUse == 'N' ? 'N/A' :
                 $filter.find('.labor-internal').find('.include-begin').val();
             var vendorYear = vendorUse == 'N' ? 'N/A' :
@@ -140,6 +145,11 @@ define(['jquery',
                 $filter.find('.labor-card').find('.include-begin').val();
             var improveYear = improveUse == 'N' ? 'N/A' :
                 $filter.find('.labor-improvement').find('.include-begin').val();
+            
+            var trayEnd = trayYear + trayDuration;
+            var vendorEnd = vendorYear + vendorDuration;
+            var cardEnd = cardYear + cardDuration;
+            var improveEnd = improveYear + improveDuration;
 
             $trayData.find('.deploy').text(trayYear);
             $vendorData.find('.deploy').text(vendorYear);
