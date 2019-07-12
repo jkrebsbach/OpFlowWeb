@@ -39,6 +39,7 @@
 <table class="table">
     <thead>
         <tr>
+            <th>Tray</th>
             <th>Surgeon</th>
             <th>Times</th>
             <th>Procedure</th>
@@ -47,13 +48,14 @@
         </tr>
     </thead>
     <tbody>
-        {{#each ApprovalCounts}}
+        {{#each TrayCounts}}
         <tr>
-            <td>{{SurgeonName}}</td>
-            <td>{{SurgeonAuditCount}}</td>
-            <td>{{Procedure}} {{CptCode1}} {{CptCode2}} {{CptCode3}}</td>
-            <td>{{formatDate ScheduleTime 'M/D/YYYY'}}</td>
-            <td>{{UsedInstruments}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{Surgeon}}</td>
+            <td>{{Times}}</td>
+            <td>{{Procedure}} {{CptCodes}}</td>
+            <td>{{formatDate SurgeryDate 'M/D/YYYY'}}</td>
+            <td>{{QtyUsed}}</td>
         </tr>
         {{/each}}
     </tbody>
