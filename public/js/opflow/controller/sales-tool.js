@@ -53,10 +53,15 @@ define(['jquery',
         var generateLabor = function() {
             var internalRate = $('#internal-rate').val();
             var externalRate = $('#external-rate').val();
+            var $filters = $('#tbl-labor-allocation');
 
             $.each($('.fte-cost-table'), function(idx, tbl) {
                 var $tbl = $(tbl);
-                var $filters = $tbl.find('.labor-' + $tbl.data('type'));
+                var $tblFilters = $filters.find('.labor-' + $tbl.data('type'));
+
+                var include = $tblFilters.find('.include-option').val();
+                var duration = $tblFilters.find('.include-duration').val();
+                var start = $tblFilters.find('.include-begin').val();
 
                 $.each($tbl.find('tr'), function(idx, row) {
                     var $row = $(row);
@@ -64,9 +69,17 @@ define(['jquery',
                     var externalQty = $row.find('.external-qty').text();
 
                     var $fteCost = $row.find('.fte-cost');
-                    var months = $fteCost.data('months');
+                    var months = duration * 12;
 
-                    var fteCost = externalQty * 160 * externalRate * months + internalQty * 160 * internalRate * months;
+                    $row.find('.duration').text(months);
+
+                    var fteCost = 0;
+                    if (include == 'Y') {
+                        $tbl.show();
+                        fteCost = externalQty * 160 * externalRate * months + internalQty * 160 * internalRate * months;
+                    } else {
+                        $tbl.hide();
+                    }
                     $fteCost.text('$' + fteCost.toLocaleString())
                         .data('cost', fteCost); 
                 });
