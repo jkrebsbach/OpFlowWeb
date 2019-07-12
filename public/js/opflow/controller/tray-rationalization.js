@@ -641,6 +641,9 @@ define(['jquery',
 
             $('#please-wait-modal').modal('show');
             trayRationalization.trayRationalizationDetail(proposedTrayId, cardId, trayIds, function(data) {
+                var proposedName = $('.configure-tray-select option:selected').text().trim();
+                data.ProposedTrayName = proposedName;
+
                 $('#please-wait-modal').modal('hide');
                 $('#tray-detail-list').html(compiledDetailList(data));
             });

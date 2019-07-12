@@ -2,7 +2,7 @@
     <thead>
         <tr>
             <th></th>
-            <th colspan="2">Proposed Tray</th>
+            <th colspan="2">{{ProposedTrayName}}</th>
             {{#each Trays}}
             <th colspan="2">{{this}}</th>
             {{/each}}
@@ -19,9 +19,9 @@
     </thead>
     <tbody>
         {{#each Details}}
-        <tr class="tray-detail-qty" data-instrument-id="{{InstrumentID}}">
-            <td>{{InstrumentName}}</td>
-            <td><input type="number" class="proposed-qty" value="{{ProposedQty}}" /></td>
+        <tr class="tray-detail-qty" data-instrument-id="{{Instrument.InstrumentID}}">
+            <td>{{Instrument.InstrumentName}}</td>
+            <td><input type="number" class="proposed-qty" value="{{Instrument.Quantity}}" /></td>
             <td>0</td>
             {{#each TrayInstruments}}
             <td>{{QtyOpen}}</td>
