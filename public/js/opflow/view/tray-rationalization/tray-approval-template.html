@@ -146,20 +146,24 @@
     </thead>
     <tbody>
         {{#each Cards}}
-        <tr>
-            <td>{{SpecialtyName}}</td>
-            <td>{{CardDescription}}</td>
-            <td>{{SurgeonName}}</td>
-            <td>{{TrayName}}</td>
-            <td>{{CountsComplete}}</td>
-            <td>{{AuditsComplete}}</td>
-            <td>
-                <input type="checkbox" readonly="readonly" disabled="disabled"
-                       {{#if ReplaceCard}}
-                       checked="checked"
-                       {{/if}} />
-            </td>
-        </tr>
+        {{#if UncountedCard}}
+            <tr class="uncounted-card">
+        {{else}}
+            <tr>
+        {{/if}}
+        <td>{{SpecialtyName}}</td>
+        <td>{{CardDescription}}</td>
+        <td>{{SurgeonName}}</td>
+        <td>{{TrayName}}</td>
+        <td>{{CountsComplete}}</td>
+        <td>{{AuditsComplete}}</td>
+        <td>
+            <input type="checkbox" readonly="readonly" disabled="disabled"
+                   {{#if ReplaceCard}}
+                   checked="checked"
+                   {{/if}}/>
+        </td>
+    </tr>
         {{/each}}
     </tbody>
 </table>

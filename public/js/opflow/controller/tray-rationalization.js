@@ -104,6 +104,8 @@ define(['jquery',
         $('#tray-configuration-list').on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
         $('#tray-configuration-list').on('click', '#proposal-history-switch', toggleHistoryVisibility);
         
+        $('#tray-configuration-list #tray-approval').on('change', '.approval-filter-select', toggleApprovalFilter);
+
         $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
 
         $('#tray-comparison-list').on('click', '.sort-arrow', sortComparison);
@@ -366,7 +368,9 @@ define(['jquery',
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data));
                 $('#tray-configuration-list #tray-count-list').html(compiledCountList(data));
                 $('#tray-configuration-list #tray-approval').html(compiledApprovalTemplate(data));
-                
+
+                toggleApprovalFilter();
+
                 if (data.ReadOnly) {
                     $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');
                     $('.tray-edit-btn').hide();
@@ -400,6 +404,17 @@ define(['jquery',
                 $('.history-row').show();
             } else {
                 $('.history-row').hide();
+            }
+        };
+
+        var toggleApprovalFilter = function() {
+            var toggle = $('.approval-filter-select').val();
+            var $elements = $('#tray-configuration-list #tray-approval').find('.uncounted-card');
+
+            if (toggle == 'A') {
+                $elements.show();
+            } else {
+                $elements.hide();
             }
         };
 
