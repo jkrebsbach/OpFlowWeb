@@ -97,14 +97,15 @@ define([
             );
         },
 
-        supplyWaste: function(specialtyId, surgeonId, cardId, itemId, successCallback) {
+        supplyWaste: function(specialtyId, surgeonId, cardId, itemId, groupBy, successCallback) {
             opflowXhr.post(
                 '/api/analytics/supplyWaste',
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
                     CardID: cardId,
-                    ItemID: itemId
+                    ItemID: itemId,
+                    Group: groupBy
                 },
                 successCallback
             );
@@ -184,14 +185,15 @@ define([
             );
         },
 
-        supplyWasteExport: function(specialtyId, surgeonId, cardId, itemId, type, successCallback) {
+        supplyWasteExport: function(specialtyId, surgeonId, cardId, itemId, groupBy, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/supplyWaste/' + type,
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
                     CardID: cardId,
-                    ItemID: itemID
+                    ItemID: itemId,
+                    Group: groupBy
                 },
                 successCallback
             );

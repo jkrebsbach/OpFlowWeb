@@ -498,6 +498,7 @@ define([
         var surgeonId = $supplyWaste.find('.rationalization-surgeon').val();
         var cardId = $supplyWaste.find('.rationalization-card').val();
         var itemId = $supplyWaste.find('.rationalization-item').val();
+        var groupBy = $supplyWaste.find('.rationalization-group').val();
         
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
@@ -506,6 +507,7 @@ define([
                 surgeonId,
                 cardId,
                 itemId,
+                groupBy,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -517,6 +519,7 @@ define([
                 surgeonId,
                 cardId,
                 itemId,
+                groupBy,
                 type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
