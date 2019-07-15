@@ -17,6 +17,7 @@ define([
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html',
     'text!opflow/view/analytics/concordance-report-template.html',
+    'text!opflow/view/analytics/supply-waste-template.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
     $,
@@ -34,6 +35,7 @@ define([
     reportOutputTemplate,
     horizontalOutputTemplate,
     concordanceReportTemplate,
+    supplyWasteTemplate,
     reportTemplate
 ) {
     
@@ -54,6 +56,7 @@ define([
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
     var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
+    var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
     
     var surgeons;
 
@@ -74,6 +77,7 @@ define([
             renderTrayRationalization(data);
             renderInstrumentUsage(data);
             renderConcordanceReport(data);
+            renderSupplyWaste(data);
         });
     };
 
@@ -468,7 +472,61 @@ define([
                 });
         }
     };
-    
+
+    var renderSupplyWaste = function(data) {
+        var $supplyWaste = $('#report-content').find('.embedded-report[data-report="Supply Waste Report"]');
+        $supplyWaste.html(compiledSupplyWasteTemplate(data.Parameters));
+        $supplyWaste.find('.select2').select2({ width: '400px' })
+            .on('change', refreshSupplyWasteData);
+        
+        $supplyWaste.on('click', '.run-report', renderSupplyWasteData);
+    };
+
+    var refreshSupplyWasteData = function() {
+        var $supplyWaste = $('#report-content').find('.embedded-report[data-report="Supply Waste Report"]');
+        var specialtyId = $supplyWaste.find('.rationalization-specialty').val();
+        
+        refreshSurgeon(specialtyId, $supplyWaste.find('.rationalization-surgeon'));
+    };
+
+    var renderSupplyWasteData = function() {
+        var $target = $(this);
+        var $supplyWaste = $('#report-content').find('.embedded-report[data-report="Supply Waste Report"]');
+        var specialtyId = $supplyWaste.find('.rationalization-specialty').val();
+        var surgeonId = $supplyWaste.find('.rationalization-surgeon').val();
+        var cardId = $supplyWaste.find('.rationalization-card').val();
+        var itemId = $supplyWaste.find('.rationalization-item').val();
+        
+        var type = $target.data('type');
+        $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.supplyWaste(specialtyId,
+                surgeonId,
+                cardId,
+                itemId,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#tray-rationalization');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
+            analytics.supplyWasteExport(specialtyId,
+                surgeonId,
+                cardId,
+                itemId,
+                type,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Supply Waste.pdf';
+                    var contentType = 'data: application/pdf';
+                    download(data, filename, contentType);
+                });
+        }
+
+    };
+
     init();
 
     // Public API
