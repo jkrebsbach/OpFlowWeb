@@ -96,16 +96,6 @@ define([
             );
         },
 
-        searchUsedInstruments: function(cardIds, successCallback) {
-            opflowXhr.post(
-                '/api/card/listUsedInstrument',
-                {
-                    CardIDs: cardIds,
-                },
-                successCallback
-            );
-        },
-
         /**
          * Passes the Card object having the specified id to the success callback.
          * @param id
