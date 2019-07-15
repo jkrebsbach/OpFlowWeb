@@ -19,20 +19,14 @@
     </div>
     <div class="col col-2 col-lg-2">
         Card
-        <select class="rationalization-tray select2" multiple="multiple">
-            <option value="">All</option>
-            {{#each Trays}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
-            {{/each}}
+        <select class="rationalization-card select2" multiple="multiple">
+            <option value="">Select Surgeon</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">
         Item
-        <select class="rationalization-item select2" multiple="multiple">
-            <option value="">All</option>
-            {{#each Trays}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
-            {{/each}}
+        <select class="rationalization-instrument select2" multiple="multiple">
+            <option value="">Select Card</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">

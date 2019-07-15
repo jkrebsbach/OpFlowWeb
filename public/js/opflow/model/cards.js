@@ -84,11 +84,6 @@ define([
             );
         },
 
-        /**
-         * Find a list of all used cards with the non-null parameters
-         * @param userId
-         * @param successCallback
-         */
         searchUsed: function(userIds, trayIds, cardCategoryIds, successCallback) {
             opflowXhr.post(
                 '/api/card/listUsed',
@@ -96,6 +91,16 @@ define([
                     CategoryIDs: cardCategoryIds,
                     UserIDs: userIds,
                     TrayIDs: trayIds
+                },
+                successCallback
+            );
+        },
+
+        searchUsedInstruments: function(cardIds, successCallback) {
+            opflowXhr.post(
+                '/api/card/listUsedInstrument',
+                {
+                    CardIDs: cardIds,
                 },
                 successCallback
             );
