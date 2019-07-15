@@ -540,7 +540,7 @@ define([
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var $report = $('#tray-rationalization');
+                    var $report = $('#supply-waste');
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
