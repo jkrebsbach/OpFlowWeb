@@ -25,8 +25,11 @@
     </div>
     <div class="col col-2 col-lg-2">
         Item
-        <select class="rationalization-instrument select2" multiple="multiple">
-            <option value="">Select Card</option>
+        <select class="rationalization-item select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Items}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
         </select>
     </div>
     <div class="col col-2 col-lg-2">

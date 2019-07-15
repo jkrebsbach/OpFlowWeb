@@ -162,35 +162,6 @@ define([
         $cardSelect.trigger('change');
     };
 
-    var refreshUsedInstrument = function(cardId, $instrumentSelect) {
-        var card = $instrumentSelect.data('card-id');
-
-        var cardSame = ($(cardId).not(card).length === 0 && $(card).not(cardId).length === 0);
-        if (cardSame)
-            return;
-
-        $instrumentSelect.data('card-id', cardId).html('');
-
-        if (cardId == '' || cardId == null) {
-            var data = [{ id: '', text: 'Select card' }];
-            $instrumentSelect.select2({ 'data': data });
-        } else {
-            $('#please-wait-modal').modal('show');
-            cards.searchUsedInstruments(cardId, function(data) {
-                $('#please-wait-modal').modal('hide');
-
-                var options = _.map(data, function(el) {
-                    return { id: el.ItemID, text: el.ItemDescription };
-                });
-                options.splice(0, 0, { id: '', text: 'All items'});
-                $instrumentSelect.select2({ data: options });
-            });
-        }
-        
-        $instrumentSelect.val('');
-        $instrumentSelect.trigger('change');
-    };
-
     var renderCountSummary = function(data) {
          var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary"]');
         $countSummary.html(compiledCountSummary(data.Parameters));
@@ -515,11 +486,9 @@ define([
         var $supplyWaste = $('#report-content').find('.embedded-report[data-report="Supply Waste Report"]');
         var specialtyId = $supplyWaste.find('.rationalization-specialty').val();
         var surgeonId = $supplyWaste.find('.rationalization-surgeon').val();
-        var cardId = $supplyWaste.find('.rationalization-card').val();
         
         refreshSurgeon(specialtyId, $supplyWaste.find('.rationalization-surgeon'));
         refreshUsedCard(surgeonId, null, null, $supplyWaste.find('.rationalization-card'));
-        refreshUsedInstrument(cardId, $supplyWaste.find('.rationalization-instrument'));
     };
 
     var renderSupplyWasteData = function() {
@@ -528,7 +497,7 @@ define([
         var specialtyId = $supplyWaste.find('.rationalization-specialty').val();
         var surgeonId = $supplyWaste.find('.rationalization-surgeon').val();
         var cardId = $supplyWaste.find('.rationalization-card').val();
-        var instrumentId = $supplyWaste.find('.rationalization-instrument').val();
+        var itemId = $supplyWaste.find('.rationalization-item').val();
         
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
@@ -536,7 +505,7 @@ define([
             analytics.supplyWaste(specialtyId,
                 surgeonId,
                 cardId,
-                instrumentId,
+                itemId,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -547,7 +516,7 @@ define([
             analytics.supplyWasteExport(specialtyId,
                 surgeonId,
                 cardId,
-                instrumentId,
+                itemId,
                 type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
