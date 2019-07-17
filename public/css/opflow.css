@@ -702,3 +702,7 @@ thead.fixedHeader th {
 .compare-tray {
     color: gray;
 }
+
+.highlight-tray {
+    background-color: red;
+}

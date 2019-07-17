@@ -28,10 +28,10 @@
             <td>{{Instrument.InstrumentName}}</td>
             <td class="source-tray">{{SourceInstrument.QtyOpen}}</td>
             <td class="source-tray border-right">{{formatNumber SourceInstrument.AvgUsed 2}}</td>
-            <td class="proposed-tray">{{Instrument.Quantity}}</td>
+            <td class="proposed-tray {{SourceInstrument.HighlightClass}}">{{Instrument.Quantity}}</td>
             <td class="proposed-tray border-right">0</td>
             {{#each TrayInstruments}}
-            <td class="compare-tray">{{QtyOpen}}</td>
+            <td class="compare-tray {{HighlightClass}}">{{QtyOpen}}</td>
             <td class="compare-tray border-right">{{formatNumber AvgUsed 2}}</td>
             {{/each}}
             <td><input type="number" class="proposed-qty" value="{{Instrument.Quantity}}" /></td>
