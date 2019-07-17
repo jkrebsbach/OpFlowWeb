@@ -2,36 +2,37 @@
     <thead>
         <tr>
             <th></th>
-            <th colspan="2">{{Source}}</th>
-            <th colspan="2">{{ProposedTrayName}}</th>
+            <th colspan="2" class="source-tray border-right">{{TrayName}}</th>
+            <th colspan="2" class="proposed-tray border-right">{{ProposedTrayName}}</th>
             {{#each Trays}}
-            <th colspan="2">{{this}}</th>
+            <th colspan="2" class="compare-tray border-right">{{TrayName}}</th>
             {{/each}}
+            <th></th>
         </tr>
         <tr>
             <th>Instrument</th>
-            <th>Qty</th>
-            <th>Avg Used</th>
-            <th>Qty</th>
-            <th>Avg Used</th>
+            <th class="source-tray">Qty</th>
+            <th class="source-tray border-right">Avg Used</th>
+            <th class="proposed-tray">Qty</th>
+            <th class="proposed-tray border-right">Avg Used</th>
             {{#each Trays}}
-            <th>Qty</th>
-            <th>Avg Used</th>
+            <th class="compare-tray">Qty</th>
+            <th class="compare-tray border-right">Avg Used</th>
             {{/each}}
-            <th>Edit Qty</th>
+            <th class="proposed-tray">Edit Qty</th>
         </tr>
     </thead>
     <tbody>
         {{#each Details}}
         <tr class="tray-detail-qty" data-instrument-id="{{Instrument.InstrumentID}}">
             <td>{{Instrument.InstrumentName}}</td>
-            <td>{{SourceInstrument.QtyOpen}}</td>
-            <td>{{formatNumber SourceInstrument.AvgUsed 2}}</td>
-            <td>{{Instrument.Quantity}}</td>
-            <td>0</td>
+            <td class="source-tray">{{SourceInstrument.QtyOpen}}</td>
+            <td class="source-tray border-right">{{formatNumber SourceInstrument.AvgUsed 2}}</td>
+            <td class="proposed-tray">{{Instrument.Quantity}}</td>
+            <td class="proposed-tray border-right">0</td>
             {{#each TrayInstruments}}
-            <td>{{QtyOpen}}</td>
-            <td>{{formatNumber AvgUsed 2}}</td>
+            <td class="compare-tray">{{QtyOpen}}</td>
+            <td class="compare-tray border-right">{{formatNumber AvgUsed 2}}</td>
             {{/each}}
             <td><input type="number" class="proposed-qty" value="{{Instrument.Quantity}}" /></td>
         </tr>

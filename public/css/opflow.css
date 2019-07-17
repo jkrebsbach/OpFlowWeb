@@ -690,3 +690,15 @@ thead.fixedHeader th {
         overflow-x: auto;
     }
 }
+
+.source-tray {
+    color: black;
+}
+
+.proposed-tray {
+    color: blue;
+}
+
+.compare-tray {
+    color: gray;
+}
