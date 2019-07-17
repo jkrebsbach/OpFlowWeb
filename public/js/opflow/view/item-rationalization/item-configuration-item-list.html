@@ -19,9 +19,9 @@
         <thead>
         <thead>
             <tr>
-                <th>Seq</th>
-                <th>Instrument Name</th>
-                <th>Source Tray</th>
+                <th>Item</th>
+                <th>Card</th>
+                <th>Surgeon</th>
                 <th>Avg Qty Used</th>
                 <th>Case Usage Pcnt</th>
                 <th>Edited</th>
@@ -39,114 +39,114 @@
         </thead>
         <tbody class="tray-configuration-instruments">
             {{#each this}}
-            <tr data-instrument-id="{{InstrumentID}}"
+        <tr data-instrument-id="{{InstrumentID}}"
+            {{#if HistoryType}}
+            class="history-row item-history-{{HistoryType}}"
+            {{else}}
+            class="instrument-row"
+            {{/if}}>
+            <td colspan="3">{{ItemDescription}}</td>
+            <td>{{formatNumber AvgUsed 2}}</td>
+            <td>{{formatNumber CaseUsagePcnt 2}}% ({{UsedCases}} / {{TrayCases}})</td>
+            <td>{{formatDate UpdTimestamp 'MM/DD/YYYY HH:mm'}}</td>
+            <td>{{SourceQty}}</td>
+            <td>
                 {{#if HistoryType}}
-                class="history-row item-history-{{HistoryType}}"
+                {{Quantity}}
                 {{else}}
-                class="instrument-row"
-                {{/if}}>
-                <td>
-                    {{#if HistoryType}}
-                    {{else}}
-                    <input type="number" value="{{Sequence}}" class="form-control config-sequence narrow-input" />
-                    {{/if}}
-                </td>
-                <td>{{InstrumentName}}</td>
-                <td>{{TrayName}}</td>
-                <td>{{formatNumber AvgUsed 2}}</td>
-                <td>{{formatNumber CaseUsagePcnt 2}}% ({{UsedCases}} / {{TrayCases}})</td>
-                <td>{{formatDate UpdTimestamp 'MM/DD/YYYY HH:mm'}}</td>
-                <td>{{SourceQty}}</td>
-                <td>
-                    {{#if HistoryType}}
-                    {{Quantity}}
-                    {{else}}
-                    <input class="form-control config-quantity narrow-input" type="number" value="{{Quantity}}" />
-                    {{/if}}
-                </td>
-                <td>
-                    {{#if HistoryType}}
-                    {{Reason}}
-                    {{else}}
-                    {{#if AvgUsed}}
-                    Usage
-                    <input type="hidden" class="config-reason" value="U" />
-                    {{else}}
-                    <select class="form-control narrow-select config-reason">
-                        <option value=""></option>
-                        <option value="U" {{#ifvalue Reason value='U'}} selected="selected" {{/ifvalue}}>Usage</option>
-                        <option value="S" {{#ifvalue Reason value='S'}} selected="selected" {{/ifvalue}}>Safety</option>
-                        <option value="B" {{#ifvalue Reason value='B'}} selected="selected" {{/ifvalue}}>Buffer</option>
-                    </select>
-                    {{/if}}
-                    {{/if}}
-                </td>
-                <td>
-                    {{#if HistoryType}}
-                    {{CategoryID}}
-                    {{else}}
-                    <select class="form-control narrow-select config-category initializable" data-original-value="{{TrayProposalCategoryID}}">
-                        <option value=""></option>
-                        {{#each ../Categories}}
-                        <option value="{{CategoryID}}">{{CategoryDescription}}</option>
-                        {{/each}}
-                    </select>
-                    {{/if}}
-                </td>
-                <td>
-                    {{#if HistoryType}}
-                    {{Eponym}}
-                    {{else}}
-                    <select class="form-control narrow-select config-eponym initializable" data-original-value="{{EponymID}}">
-                        <option value=""></option>
-                        {{#each ../Eponyms}}
-                        <option value="{{EponymID}}">{{EponymDescription}}</option>
-                        {{/each}}
-                    </select>
-                    {{/if}}
-                </td>
-                <td>
-                    {{#if HistoryType}}
-                    {{Type}}
-                    {{else}}
-                    <select class="form-control narrow-select config-type initializable" data-original-value="{{TypeID}}">
-                        <option value=""></option>
-                        {{#each ../Types}}
-                        <option value="{{TypeID}}">{{TypeDescription}}</option>
-                        {{/each}}
-                    </select>
-                    {{/if}}
-                </td>
-                <td>
-                    {{#if HistoryType}}
-                    {{Description}}
-                    {{else}}
-                    <input type="text" class="form-control config-description" value="{{Description}}" />
-                    {{/if}}
-                </td>
-                <td>
-                    {{#if HistoryType}}
-                    {{Size}}
-                    {{else}}
-                    <input type="text" class="form-control config-size narrow-input" value="{{Size}}" />
-                    {{/if}}
-                </td>
-                <td>
-                    {{#if HistoryType}}
-                    {{Comments}}
-                    {{else}}
-                    <textarea type="text" class="config-comments"
+                <input class="form-control config-quantity narrow-input" type="number" value="{{Quantity}}" />
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{Reason}}
+                {{else}}
+                {{#if AvgUsed}}
+                Usage
+                <input type="hidden" class="config-reason" value="U" />
+                {{else}}
+                <select class="form-control narrow-select config-reason">
+                    <option value=""></option>
+                    <option value="U" {{#ifvalue Reason value='U'}} selected="selected" {{/ifvalue}}>Usage</option>
+                    <option value="S" {{#ifvalue Reason value='S'}} selected="selected" {{/ifvalue}}>Safety</option>
+                    <option value="B" {{#ifvalue Reason value='B'}} selected="selected" {{/ifvalue}}>Buffer</option>
+                </select>
+                {{/if}}
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{CategoryID}}
+                {{else}}
+                <select class="form-control narrow-select config-category initializable" data-original-value="{{TrayProposalCategoryID}}">
+                    <option value=""></option>
+                    {{#each ../Categories}}
+                    <option value="{{CategoryID}}">{{CategoryDescription}}</option>
+                    {{/each}}
+                </select>
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{Eponym}}
+                {{else}}
+                <select class="form-control narrow-select config-eponym initializable" data-original-value="{{EponymID}}">
+                    <option value=""></option>
+                    {{#each ../Eponyms}}
+                    <option value="{{EponymID}}">{{EponymDescription}}</option>
+                    {{/each}}
+                </select>
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{Type}}
+                {{else}}
+                <select class="form-control narrow-select config-type initializable" data-original-value="{{TypeID}}">
+                    <option value=""></option>
+                    {{#each ../Types}}
+                    <option value="{{TypeID}}">{{TypeDescription}}</option>
+                    {{/each}}
+                </select>
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{Description}}
+                {{else}}
+                <input type="text" class="form-control config-description" value="{{Description}}" />
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{Size}}
+                {{else}}
+                <input type="text" class="form-control config-size narrow-input" value="{{Size}}" />
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{Comments}}
+                {{else}}
+                <textarea type="text" class="config-comments"
                               title="Describe reasons for adding or updating items and qty.  Be as descriptive as possible.  Do not enter doctor's names. For every audit and change occurs on an item occurs please list who requested the change by role (surgeon/surgical tech) and the reason for the change. After each audit end the comment with a semi colon ; so we know it is complete.">{{Comments}}</textarea>
-                    {{/if}}
-                </td>
-                <td>
-                    {{#if HistoryType}}
-                    {{else}}
-                    <a href="#" class="item-delete" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayProposalID}}"><em class="fa fa-trash"></em></a>
-                    {{/if}}
-                </td>
-            </tr>
+                {{/if}}
+            </td>
+            <td>
+                {{#if HistoryType}}
+                {{else}}
+                <a href="#" class="item-delete" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayProposalID}}"><em class="fa fa-trash"></em></a>
+                {{/if}}
+            </td>
+        </tr>
+        {{#each Cards}}
+        <tr>
+            <td></td>
+            <td>{{CardName}}</td>
+            <td>{{Surgeon}}</td>
             {{/each}}
+            {{/each}}
+        </tr>
         </tbody>
         <tfoot>
             <tr>
