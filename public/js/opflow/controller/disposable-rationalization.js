@@ -85,77 +85,8 @@ define(['jquery',
 
         $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
         
-        $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
-        $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
-        $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
-        $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
-        $('#tray-configuration-header').on('click', '#tray-status-history-btn', showTrayStatusHistory);
-        $('#cards').on('click', '.sort-arrow', sortCards);
+        $('#item-configuration-header').on('click', '#item-refresh-btn', setupConfiguration);
         
-        $('#tray-configuration-list').on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
-        $('#tray-configuration-list').on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
-        $('#tray-configuration-list').on('click', '.save-configuration-btn', saveTrayConfigurationInstruments);
-        $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
-        $('#tray-configuration-list').on('click', '.save-tray-card-btn', saveTrayCardConfiguration);
-        $('#tray-configuration-list').on('click', '.export-configuration-card-btn', exportCardConfiguration);
-        $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
-        $('#tray-configuration-list').on('click', '.refresh-config-btn', setupConfiguration);
-        $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
-        $('#tray-configuration-list').on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
-        $('#tray-configuration-list').on('click', '#proposal-history-switch', toggleHistoryVisibility);
-        
-        $('#tray-configuration-list #tray-approval').on('change', '.approval-filter-select', toggleApprovalFilter);
-
-        $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
-
-        $('#tray-comparison-list').on('click', '.sort-arrow', sortComparison);
-
-        $('#tray-detail-header').on('change', '.detail-card', loadDetail);
-        $('#tray-detail-header').on('change', '.detail-tray-type', filterDetailTray);
-        $('#tray-detail-header').on('click', '.detail-add-tray-btn', addDetailTray);
-        $('#tray-detail-header').on('click', '.detail-remove-tray-btn', removeDetailTray);
-        
-        $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
-        $('#tray-detail-list').on('click', '.update-detail-btn', updateQuantityDetail);
-
-        $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
-        $('#counts').on('click', '.add-case-btn', showSearchCountCase);
-        $('#approval').on('click', '.summary-download-btn', downloadSummary);
-        $('#approval').on('click', '.analytic-download-btn', showDownloadAnalytics);
-        $('#approval').on('click', '.approval-upload-btn', uploadApproval);
-        $('#approval').on('click', '.approval-download-btn', downloadApproval);
-
-        $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
-        $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
-        $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
-        $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
-        $('#tray-audit-list').on('click', '.delete-audit-btn', deleteCaseAudit);
-        $('#tray-audit-list').on('click', '#tray-audit-update-btn', updateAuditDetails);
-        $('#tray-audit-list').on('click', '#tray-audit-export-btn', trayAuditExport);
-        
-        $('#tray-count-list').on('click', '#tray-count-update-btn', updateCountDetails);
-        $('#tray-count-list').on('click', '#tray-count-export-btn', trayCountExport);
-        $('#tray-count-list').on('click', '.delete-audit-btn', deleteCaseAudit);
-        $('#tray-count-list').on('click', '.case-audited-btn', markCaseAudited);
-
-        $('#venn-canvas').on('click', '.venn-data', editVennData);
-        $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
-        $('#edit-tray-proposal-modal').on('click', '.edit-proposed-tray-btn', saveEditTrayProposal);
-        $('#analytics-modal').on('click', '.download-analytics-btn', downloadAnalytics);
-        
-        $('#audit-summary').on('click', '.audit-summary-row', loadAuditSurgery);
-        $('#audit-summary').on('click', '#summary-audit-export-btn', summaryAuditExport);
-        $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
-        $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
-        
-        // Event handler for File Import submit button
-        $('#file-upload-form').submit(function(e) {
-            e.preventDefault();
-
-            var target = $(this).data('type');
-            uploadApprovalExecute(target);
-        });
-
         refreshPage();
     };
 
@@ -192,7 +123,7 @@ define(['jquery',
             });
         };
 
-    var refreshPage = function (trayProposalId) {
+    var refreshPage = function () {
         var vennTray1 = $('.venn-tray-1').val();
         var vennTray2 = $('.venn-tray-2').val();
         var detailData = captureDetail();
@@ -233,10 +164,6 @@ define(['jquery',
                 format: 'MM/DD/YYYY'
             });
 
-            if (trayProposalId != null) {
-                $('.configure-tray-select').val(trayProposalId);
-            }
-            
             $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
                 .on('change', loadComparison);
             
@@ -259,61 +186,14 @@ define(['jquery',
         });
     };
 
-        var deleteTrayProposal = function(e) {
-            e.preventDefault();
-            var proceed = confirm('Delete this tray proposal?');
+        var refreshItemRationalization = function(e) {
 
-            if (!proceed)
-                return;
-            
-            var trayProposalId = $('.configure-tray-select').val();
-            trayRationalization.deleteTrayProposal(trayProposalId, function(data) {
-                refreshPage(null);
-            });
         };
+
         var showAuditProcess = function(e) {
             $('#audit-protocol-modal').modal('show');
         };
-        var showTrayStatusHistory = function(e) {
-            e.preventDefault();
-
-            $('#tray-history-modal').modal('show');
-            
-            var trayProposalId = $('.configure-tray-select').val();
-            trayRationalization.getStatusLog(trayProposalId, function(data) {
-                if (data.length == 0) {
-                    $('#tray-history-pnl').html('No history available');
-                } else {
-                    $('#tray-history-pnl').html(compiledHistoryTemplate(data));
-                }
-            });
-        };
-        var editTrayProposal = function(e) {
-            $('#edit-tray-proposal-modal').modal('show');
-        };
-        var saveEditTrayProposal = function(e) {
-            var trayProposalId = $('.configure-tray-select').val();
-            var trayName = $('.edit-tray-name').val();
-            var trayStatus = $('.edit-tray-status').val();
-            var vendorId = $('.edit-tray-vendor').val();
-            var specialtyId = $('.edit-tray-specialty').val();
-            var phaseId = $('.edit-tray-phase').val();
-
-            if (specialtyId == '') {
-                alert('Specialty is required');
-                return;
-            }
-
-            trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId, specialtyId, phaseId, function(data) {
-                $('#edit-tray-proposal-modal').modal('hide');
-                refreshPage(trayProposalId);
-            });
-        };
-        var loadAuditSurgery = function(e) {
-            var surgeryId = $(this).data('surgery-id');
-            window.location.href = '/dashboard.html?surgeryId=' + surgeryId;
-        };
-
+        
         var setupConfiguration = function() {
             var configurationTab = $('#item-configuration-list .nav-tabs li.active a').attr('href');
 
@@ -360,21 +240,7 @@ define(['jquery',
                 }
             });
         };
-
-        var toggleConfigurationCard = function(e) {
-            var isChecked = $(this).is(':checked');
-            $('.configuration-card-chk').prop('checked', isChecked);
-        };
-
-        var toggleHistoryVisibility = function() {
-            var toggle = $(this).is(':checked');
-            if (toggle) {
-                $('.history-row').show();
-            } else {
-                $('.history-row').hide();
-            }
-        };
-
+        
         var toggleApprovalFilter = function() {
             var toggle = $('.approval-filter-select').val();
             var $elements = $('#tray-configuration-list #tray-approval').find('.uncounted-card');
@@ -386,205 +252,6 @@ define(['jquery',
             }
         };
 
-        var saveTrayConfigurationInstruments = function() {
-            if (proposedTray == null || proposedTray.SpecialtyID == null) {
-                alert('No specialty selected for tray.  Please assign a specialty.');
-                return;
-            }
-
-            var trayProposalId = $('.configure-tray-select').val();
-            var instruments = new Array();
-            var proceed = true;
-
-            $.each($('.tray-configuration-instruments .instrument-row'), function(idx, row) {
-                var $row = $(row);
-                var instrumentId = $row.data('instrument-id');
-                var quantity = $row.find('.config-quantity').val();
-                var reason = $row.find('.config-reason').val();
-                var comments = $row.find('.config-comments').val();
-                var categoryId = $row.find('.config-category').val();
-                var eponymId = $row.find('.config-eponym').val();
-                var typeId = $row.find('.config-type').val();
-                var description = $row.find('.config-description').val();
-                var size = $row.find('.config-size').val();
-                var sequence = $row.find('.config-sequence').val();
-                
-                if (_.find(instruments, {'Sequence' : sequence}) != null) {
-                    alert('Error - Sequence: ' + sequence + ' found multiple times.');
-                    proceed = false;
-                    return false;
-                }
-
-                instruments.push({
-                    InstrumentID: instrumentId,
-                    Quantity: quantity,
-                    Reason: reason,
-                    Comments: comments,
-                    CategoryID: categoryId,
-                    EponymID: eponymId,
-                    TypeID: typeId,
-                    Description: description,
-                    Size: size,
-                    Sequence: sequence
-                });
-            });
-
-            if (!proceed)
-                return;
-
-            trayRationalization.updateProposedTrayItems(trayProposalId, instruments, function(data) {
-                refreshPage(trayProposalId);
-                alert('Saved');
-            });
-        };
-
-        var exportTrayConfiguration = function() {
-            var proposedTrayId = $('.configure-tray-select').val();
-            
-            if (proposedTrayId == null || proposedTrayId == '')
-                return;
-
-            var type = $(this).data('type');
-            trayRationalization.getProposedTrayExport(proposedTrayId, type, function(data) {
-                var proposedName = $('.configure-tray-select option:selected').text().trim();
-                var filename = (type == 'surgical' ? proposedName + ' Proposed Tray Configuration - SURGICAL TECH.csv'
-                    : proposedName + ' Proposed Tray Configuration - SPECIALIST.csv');
-                var contentType = 'data: application/csv';
-                download(data, filename, contentType);
-            });
-        };
-
-        var saveTrayCardConfiguration = function() {
-            var proposedTrayId = $('.configure-tray-select').val();
-            
-            if (proposedTrayId == null || proposedTrayId == '')
-                return;
-
-            var selectedTrays = new Array();
-            $.each($('.configuration-card-row'), function() {
-                var $cardRow = $(this);
-
-                var exportItem = $cardRow.find('.configuration-card-chk').is(':checked');
-                if (exportItem) {
-                    selectedTrays.push({
-                        CardID: $cardRow.data('card-id'),
-                        TrayID: $cardRow.data('tray-id')
-                    });
-                }
-            });
-
-            if (selectedTrays.length == 0) {
-                alert('No trays selected');
-                return;
-            }
-
-            trayRationalization.putCardListExport(proposedTrayId, selectedTrays, function(data) {
-                alert('Saved');
-            });
-        };
-
-        var exportCardConfiguration = function() {
-            var proposedTrayId = $('.configure-tray-select').val();
-            
-            if (proposedTrayId == null || proposedTrayId == '')
-                return;
-
-            var selectedTrays = new Array();
-            $.each($('.configuration-card-row'), function() {
-                var $cardRow = $(this);
-
-                var exportItem = $cardRow.find('.configuration-card-chk').is(':checked');
-                if (exportItem) {
-                    selectedTrays.push({
-                        CardID: $cardRow.data('card-id'),
-                        TrayID: $cardRow.data('tray-id')
-                    });
-                }
-            });
-
-            if (selectedTrays.length == 0) {
-                alert('No trays selected');
-                return;
-            }
-
-            trayRationalization.getCardListExport(proposedTrayId, selectedTrays, function(data) {
-                var proposedName = $('.configure-tray-select option:selected').text();
-                var filename = proposedName + ' Proposed Card Assignments.csv';
-                var contentType = 'data: application/csv';
-                download(data, filename, contentType);
-            });
-        };
-
-        var updateQuantityDetail = function() {
-            var trayProposalId = $('.configure-tray-select').val();
-
-            var instruments = new Array();
-            $.each($('.tray-detail-qty'), function(idx, dom) {
-                var qty = $(dom).find('.proposed-qty').val();
-                var instrumentId = $(dom).data('instrument-id');
-                instruments.push({
-                    InstrumentID: instrumentId,
-                    Quantity: qty
-                });
-            });
-            
-            trayRationalization.updateProposedTrayQuantities(trayProposalId, instruments, function(data) {
-                refreshPage(trayProposalId);
-            });
-        };
-
-        var exportTrayDetail = function() {
-            var trayProposalId = $('.configure-tray-select').val();
-            var cardId = $('.detail-card').val();
-            var trayIds = new Array();
-            $.each($('.tray-detail-row'), function(idx, row) {
-                var $row = $(row);
-                var type = $row.find('.detail-tray-type').val();
-                var trayId = $row.find('.detail-tray').val();
-                if (trayId == '')
-                    return;
-
-                trayIds.push({
-                    Type: type,
-                    ID: trayId
-                });
-            });
-            
-            trayRationalization.getProposedTrayDetail(trayProposalId, cardId, trayIds, function(data) {
-                var proposedName = $('.configure-tray-select option:selected').text().trim();
-                var filename = proposedName + ' Proposed Detail Item Assignment.csv';
-                var contentType = 'data: application/csv';
-                download(data, filename, contentType);
-            });
-        };
-
-        var sortCards = function(e) {
-            e.preventDefault();
-            
-            var trayProposalId = $('.configure-tray-select').val();
-            var overlapPcnt =  $('.config-overlap-pcnt').val();
-
-            var $target = $(this);
-            cardSortField = $target.data('sort-by');
-            cardSortDir = $target.data('sort-dir');
-
-            trayRationalization.getCardOverlap(trayProposalId, overlapPcnt, cardSortField, cardSortDir, function(data) {
-                $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
-            });
-        };
-
-        var compareSortField = null;
-        var compareSortDir = null;
-
-        var sortComparison = function(e) {
-            e.preventDefault();
-
-            var $target = $(this);
-            compareSortField = $target.data('sort-by');
-            compareSortDir = $target.data('sort-dir');
-
-            loadComparison();
-        };
 
         var loadComparison = function() {
             var trayId = $('.compare-tray').val();
@@ -630,11 +297,6 @@ define(['jquery',
                 $('#please-wait-modal').modal('hide');
                 $('#tray-detail-list').html(compiledDetailList(data));
             });
-        };
-
-        var filterDetailTray = function() {
-            var $row = $(this).closest('div.row');
-            applyTrayDetailFilter($row);
         };
 
         var applyTrayDetailFilter = function($row) {
