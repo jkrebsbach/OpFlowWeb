@@ -2,10 +2,19 @@
     <thead>
         <tr>
             <th></th>
-            <th colspan="2" class="source-tray border-right">{{TrayName}}</th>
+            <th colspan="2" class="source-tray border-right">Source</th>
+            <th colspan="2" class="proposed-tray border-right">Proposed</th>
+            {{#each Trays}}
+            <th colspan="2" class="compare-tray border-right">Comparable</th>
+            {{/each}}
+            <th class="proposed-tray">Final Proposed</th>
+        </tr>
+        <tr>
+            <th></th>
+            <th colspan="2" class="source-tray border-right">{{Source}}</th>
             <th colspan="2" class="proposed-tray border-right">{{ProposedTrayName}}</th>
             {{#each Trays}}
-            <th colspan="2" class="compare-tray border-right">{{TrayName}}</th>
+            <th colspan="2" class="compare-tray border-right">{{this}}</th>
             {{/each}}
             <th class="proposed-tray">Final Proposed</th>
         </tr>
