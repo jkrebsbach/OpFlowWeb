@@ -700,9 +700,13 @@ thead.fixedHeader th {
 }
 
 .compare-tray {
-    color: gray;
+    color: darkgray;
 }
 
-.highlight-tray {
+tr.highlight-tray {
+    background-color: lightgray;
+}
+
+td.highlight-tray {
     background-color: red;
 }

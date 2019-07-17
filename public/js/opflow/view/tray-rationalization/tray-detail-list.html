@@ -24,7 +24,7 @@
     </thead>
     <tbody>
         {{#each Details}}
-        <tr class="tray-detail-qty" data-instrument-id="{{Instrument.InstrumentID}}">
+        <tr class="tray-detail-qty {{SourceInstrument.HighlightClass}}" data-instrument-id="{{Instrument.InstrumentID}}">
             <td>{{Instrument.InstrumentName}}</td>
             <td class="source-tray">{{SourceInstrument.QtyOpen}}</td>
             <td class="source-tray border-right">{{formatNumber SourceInstrument.AvgUsed 2}}</td>
