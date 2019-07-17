@@ -370,6 +370,7 @@ define(['jquery',
                 $('#tray-configuration-list #tray-approval').html(compiledApprovalTemplate(data));
 
                 toggleApprovalFilter();
+                loadDetail();
 
                 if (data.ReadOnly) {
                     $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');
@@ -582,7 +583,7 @@ define(['jquery',
                 });
             });
             
-            trayRationalization.getProposedTrayDetail(trayProposalId, cardId, trayIds, function(data) {
+            trayRationalization.getProposedTrayDetail(trayProposalId, trayIds, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
                 var filename = proposedName + ' Proposed Detail Item Assignment.csv';
                 var contentType = 'data: application/csv';
@@ -634,7 +635,6 @@ define(['jquery',
 
         var loadDetail = function() {
             var proposedTrayId = $('.configure-tray-select').val();
-            var cardId = $('.detail-card').val();
             var trayIds = new Array();
             $.each($('.tray-detail-row'), function(idx, row) {
                 var $row = $(row);
@@ -649,13 +649,8 @@ define(['jquery',
                 });
             });
 
-            if (cardId == '' && trayIds.length == 0) {
-                $('#tray-detail-list').text('Please select a card or tray for analysis');
-                return;
-            }
-
             $('#please-wait-modal').modal('show');
-            trayRationalization.trayRationalizationDetail(proposedTrayId, cardId, trayIds, function(data) {
+            trayRationalization.trayRationalizationDetail(proposedTrayId, trayIds, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
                 data.ProposedTrayName = proposedName;
 
