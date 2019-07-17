@@ -9,12 +9,13 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/controller/tray-rationalization-partial',
+        'opflow/model/item-rationalization',
         'opflow/model/tray-rationalization',
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
         'text!opflow/view/tray-rationalization/tray-history-list.html', 
-        'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
-        'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',   
+        'text!opflow/view/item-rationalization/item-configuration-header.html', 
+        'text!opflow/view/item-rationalization/item-configuration-item-list.html',   
         'text!opflow/view/tray-rationalization/tray-configuration-card-list.html',  
         'text!opflow/view/tray-rationalization/tray-comparison-header.html', 
         'text!opflow/view/tray-rationalization/tray-comparison-list.html',  
@@ -32,7 +33,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
         'text!opflow/view/tray-rationalization/analytics-modal-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        trayRationalizationPartial, trayRationalization, 
+        trayRationalizationPartial, itemRationalization, trayRationalization, 
         traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
@@ -82,7 +83,6 @@ define(['jquery',
      */
     var init = function() {
 
-        $('#config').on('change', '.configure-tray-filter', toggleTrayFilter);
         $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
         
         $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
@@ -210,7 +210,8 @@ define(['jquery',
             vendor = data.Vendor;
 
             trayRationalizationPartial.init(specialties, trays, surgeons, questions, vendor, refreshPage);
-            loadConfigHeader();
+            
+            $('#item-configuration-header').html(compiledConfigHdr(data));
 
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
@@ -313,61 +314,32 @@ define(['jquery',
             window.location.href = '/dashboard.html?surgeryId=' + surgeryId;
         };
 
-        var toggleTrayFilter = function() {
-            loadConfigHeader();
-            setupConfiguration();
-        };
-
-        var loadConfigHeader = function() {
-            var filter = $('.configure-tray-filter').val();
-            if (filter == '')
-                filter = null;
-            else
-                filter = parseInt(filter);
-
-            var context = {
-                Proposals: _.filter(proposals, { VendorID: filter })
-            };
-            $('#tray-configuration-header').html(compiledConfigHdr(context));
-        };
-
         var setupConfiguration = function() {
-            var $proposed = $('.configure-tray-select');
-            var proposedTrayId = $proposed.val();
+            var configurationTab = $('#item-configuration-list .nav-tabs li.active a').attr('href');
 
-            if (proposedTrayId == null)
-                return;
+            $('#item-configuration-list #items').text('Loading ...');
 
-            $('.config-tray-name').text($proposed.find('option:selected').text());
-            var overlapPcnt =  $('.config-overlap-pcnt').val();
-            var configurationTab = $('#tray-configuration-list .nav-tabs li.active a').attr('href');
+            var specialtyId = $('#item-specialty-filter').val();
+            var minCost = $('#item-min-cost').val();
+            var maxCost = $('#item-max-cost').val();
 
-            $('#tray-configuration-list #items').text('Loading ...');
-
-            trayRationalization.getManageProposedTray(proposedTrayId, overlapPcnt, function(data) {
+            itemRationalization.getItems(specialtyId, minCost, maxCost, function(data) {
                 proposedTray = data.ProposedTray;
 
                 var activeInstruments = _.filter(data.Instruments, instrument => instrument.HistoryType == null);
                 data.Quantity = _.sumBy(activeInstruments, 'Quantity');
                 data.SourceQty = _.sumBy(activeInstruments, 'SourceQty');
 
-                data.Categories = _.filter(categories, category => category.SpecialtyID == data.ProposedTray.SpecialtyID);
                 data.Eponyms = eponyms;
                 data.Types = types;
 
                 $('#proposed-tray-summary').html(compiledTraySummaryTemplate(data));
                 
-                $('.edit-tray-status').val(data.ProposedTray.Status);
-                $('.edit-tray-name').val(data.ProposedTray.TrayName);
-                $('.edit-tray-vendor').val(data.ProposedTray.VendorID);
-                $('.edit-tray-specialty').val(data.ProposedTray.SpecialtyID);
-                $('.edit-tray-phase').val(data.ProposedTray.TrayProposalPhaseID);
-                
-                $('#tray-configuration-list #items').html(compiledConfigItemList(data));
-                $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
-                $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data));
-                $('#tray-configuration-list #tray-count-list').html(compiledCountList(data));
-                $('#tray-configuration-list #tray-approval').html(compiledApprovalTemplate(data));
+                $('#item-configuration-list #items').html(compiledConfigItemList(data));
+                $('#item-configuration-list #cards').html(compiledConfigCardList(data));
+                $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data));
+                $('#item-configuration-list #tray-count-list').html(compiledCountList(data));
+                $('#item-configuration-list #tray-approval').html(compiledApprovalTemplate(data));
 
                 toggleApprovalFilter();
 
@@ -383,10 +355,6 @@ define(['jquery',
                     $select.val($select.data('original-value'));
                 });
 
-                if (overlapPcnt != null) {
-                    $('.config-overlap-pcnt').val(overlapPcnt);
-                }
-                
                 if (configurationTab != null) {
                     $('#tray-configuration-list a[href="' + configurationTab + '"]').tab('show');
                 }
