@@ -14,7 +14,7 @@
         <tr>
             <th></th>
             {{#each SourceTrays}}
-            <th colspan="3" class="source-tray border-right">{{TrayName}}</th>
+            <th colspan="3" class="source-tray-summary source-tray border-right" data-tray-id="{{TrayItemID}}">{{TrayName}}</th>
             {{/each}}
             <th colspan="2" class="proposed-tray border-right">{{ProposedTray.TrayName}}</th>
             {{#each ComparableTrays}}
@@ -80,6 +80,12 @@
         </tr>
     </tfoot>
 </table>
-
-<button class="btn btn-success update-detail-btn">Update Quantities</button>
-<button class="btn btn-success export-detail-btn">Export CSV</button>
+<div class="row">
+    <button class="btn btn-success update-detail-btn">Update Quantities</button>
+    <button class="btn btn-success export-detail-btn">Export CSV</button>
+</div>
+<div class="row">
+    <button id="detail-analytics-btn" class="btn btn-success">Show Analytics</button>
+    <div id="detail-report-tray-rationalization" class="tray-detail-report"></div>
+    <div id="detail-report-tray-concordance" class="tray-detail-report"></div>
+</div>
