@@ -653,8 +653,8 @@ define(['jquery',
             trayRationalization.trayRationalizationDetail(proposedTrayId, trayIds, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
                 data.ProposedTray = {
-                    TrayName : proposedName,
-                    Quantity : 23
+                    TrayName: proposedName,
+                    Quantity: _.sumBy(data.Details, function (o) { return o.ProposedInstrument.Quantity; })
                 };
 
                 $('#please-wait-modal').modal('hide');
