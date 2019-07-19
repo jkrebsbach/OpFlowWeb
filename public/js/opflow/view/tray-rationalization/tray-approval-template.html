@@ -59,7 +59,7 @@
     </thead>
     <tbody>
         {{#each Detail.Details}}
-        <tr class="tray-detail-qty {{ProposedInstrument.HighlightClass}}" data-instrument-id="{{ProposedInstrument.InstrumentID}}">
+        <tr class="{{ProposedInstrument.HighlightClass}}" data-instrument-id="{{ProposedInstrument.InstrumentID}}">
             <td>{{ProposedInstrument.InstrumentName}}</td>
             {{#each SourceInstruments}}
             <td class="source-tray">{{SourceQty}}</td>
