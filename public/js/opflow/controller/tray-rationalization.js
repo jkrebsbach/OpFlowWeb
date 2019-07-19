@@ -81,6 +81,7 @@ define(['jquery',
         var vendor = false;
 
         var proposedTray = null;
+        var summaryData = null;
     /**
      * Initialize the page.
      * @return void
@@ -352,8 +353,9 @@ define(['jquery',
             $('#tray-configuration-list #items').text('Loading ...');
 
             trayRationalization.getManageProposedTray(proposedTrayId, overlapPcnt, function(data) {
+                summaryData = data;
                 proposedTray = data.ProposedTray;
-
+                
                 var activeInstruments = _.filter(data.Instruments, instrument => instrument.HistoryType == null);
                 data.Quantity = _.sumBy(activeInstruments, 'Quantity');
                 data.SourceQty = _.sumBy(activeInstruments, 'SourceQty');
@@ -374,7 +376,6 @@ define(['jquery',
                 $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data));
                 $('#tray-configuration-list #tray-count-list').html(compiledCountList(data));
-                $('#tray-configuration-list #tray-approval').html(compiledApprovalTemplate(data));
 
                 toggleApprovalFilter();
                 loadDetail();
@@ -707,6 +708,9 @@ define(['jquery',
 
                 $('#please-wait-modal').modal('hide');
                 $('#tray-detail-list').html(compiledDetailList(data));
+
+                summaryData.Detail = data;
+                $('#tray-configuration-list #tray-approval').html(compiledApprovalTemplate(summaryData));
             });
         };
 

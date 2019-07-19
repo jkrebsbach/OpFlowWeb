@@ -23,24 +23,79 @@
 <table class="table">
     <thead>
         <tr>
-            <th>Tray</th>
+            <th></th>
+            {{#each Detail.SourceTrays}}
+            <th colspan="3" class="source-tray border-right">Source</th>
+            {{/each}}
+            <th colspan="2" class="proposed-tray">Proposed</th>
+            {{#each Detail.ComparableTrays}}
+            <th colspan="2" class="compare-tray border-left">Comparable</th>
+            {{/each}}
+        </tr>
+        <tr>
+            <th></th>
+            {{#each Detail.SourceTrays}}
+            <th colspan="3" class="source-tray-summary source-tray border-right" data-tray-id="{{TrayItemID}}">{{TrayName}}</th>
+            {{/each}}
+            <th colspan="2" class="proposed-tray">{{Detail.ProposedTray.TrayName}}</th>
+            {{#each Detail.ComparableTrays}}
+            <th colspan="2" class="compare-tray border-left">{{TrayName}}</th>
+            {{/each}}
+        </tr>
+        <tr>
             <th>Instrument</th>
-            <th>Source Quantity</th>
-            <th>Proposed Quantity</th>
+            {{#each Detail.SourceTrays}}
+            <th class="source-tray">Qty</th>
+            <th class="source-tray">Avg Used</th>
+            <th class="source-tray border-right">Usage %</th>
+            {{/each}}
+            <th class="proposed-tray">Qty</th>
+            <th class="proposed-tray">Avg Used</th>
+            {{#each Detail.ComparableTrays}}
+            <th class="compare-tray">Qty</th>
+            <th class="compare-tray border-left">Avg Used</th>
+            {{/each}}
         </tr>
     </thead>
     <tbody>
-        {{#each SourceTrays}}
-        {{#each Instruments}}
-        <tr>
-            <td>{{TrayName}}</td>
-            <td>{{InstrumentName}}</td>
-            <td>{{Quantity}}</td>
-            <td>{{ProposedInstrumentCount}}</td>
+        {{#each Detail.Details}}
+        <tr class="tray-detail-qty {{ProposedInstrument.HighlightClass}}" data-instrument-id="{{ProposedInstrument.InstrumentID}}">
+            <td>{{ProposedInstrument.InstrumentName}}</td>
+            {{#each SourceInstruments}}
+            <td class="source-tray">{{SourceQty}}</td>
+            <td class="source-tray">{{formatNumber AvgUsed 2}}</td>
+            <td class="source-tray border-right">
+                {{#if SourceQty}}
+                {{formatNumber CaseUsagePcnt 2}}% ({{UsedCases}} / {{TrayCases}})
+                {{/if}}
+            </td>
+            {{/each}}
+            <td class="proposed-tray {{ProposedInstrument.HighlightClass}}">{{ProposedInstrument.Quantity}}</td>
+            <td class="proposed-tray">0</td>
+            {{#each TrayInstruments}}
+            <td class="compare-tray {{HighlightClass}}">{{QtyOpen}}</td>
+            <td class="compare-tray border-left">{{formatNumber AvgUsed 2}}</td>
+            {{/each}}
         </tr>
         {{/each}}
-        {{/each}}
     </tbody>
+    <tfoot>
+        <tr>
+            <td>Totals</td>
+            {{#each Detail.SourceTrays}}
+            <td class="source-tray">{{Quantity}}</td>
+            <td class="source-tray"></td>
+            <td class="source-tray border-right"></td>
+            {{/each}}
+            <td class="proposed-tray">{{Detail.ProposedTray.Quantity}} / {{Detail.ProposedTray.SourceQty}}</td>
+            <td class="proposed-tray">{{formatNumber Detail.ProposedTray.Ratio 2}}%</td>
+            {{#each Detail.ComparableTrays}}
+            <td class="compare-tray">{{Quantity}} / {{SourceQty}}</td>
+            <td class="compare-tray border-left">{{formatNumber Ratio 2}}%</td>
+            {{/each}}
+
+        </tr>
+    </tfoot>
 </table>
 <hr />
 <div>Counts</div>
