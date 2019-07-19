@@ -576,10 +576,12 @@ define(['jquery',
             var instruments = new Array();
             $.each($('.tray-detail-qty'), function(idx, dom) {
                 var qty = $(dom).find('.proposed-qty').val();
+                var notes = $(dom).find('.proposed-notes').val();
                 var instrumentId = $(dom).data('instrument-id');
                 instruments.push({
                     InstrumentID: instrumentId,
-                    Quantity: qty
+                    Quantity: qty,
+                    Notes: notes
                 });
             });
             
