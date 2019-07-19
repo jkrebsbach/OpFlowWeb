@@ -10,6 +10,7 @@ define(['jquery',
         'select2',
         'opflow/controller/tray-rationalization-partial',
         'opflow/model/tray-rationalization',
+        'opflow/model/analytics',
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
         'text!opflow/view/tray-rationalization/tray-history-list.html', 
@@ -30,16 +31,17 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
-        'text!opflow/view/tray-rationalization/analytics-modal-template.html' ], 
+        'text!opflow/view/tray-rationalization/analytics-modal-template.html',
+        'text!opflow/view/analytics/report-output-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        trayRationalizationPartial, trayRationalization, 
+        trayRationalizationPartial, trayRationalization, analytics,
         traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate,
-        analyticsModalTemplate) {
+        analyticsModalTemplate, reportOutputTemplate) {
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
@@ -63,6 +65,7 @@ define(['jquery',
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
 
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
+        var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
 
         var proposals = null;
         var specialties = null;
@@ -652,6 +655,8 @@ define(['jquery',
 
         var loadDetailReports = function() {
             $('#detail-analytics-btn').hide();
+            $('#report-accordion').show();
+
             $('.tray-detail-report').text('Loading...');
             var $trayDetail = $('#tray-detail-list');
             var proposedTrayId = $('.configure-tray-select').val();
@@ -663,15 +668,17 @@ define(['jquery',
                     trayIds.push(trayId);
             });
 
-
-            trayRationalization.trayDetailAnalytics(proposedTrayId, function(data) {
-                if (compareSortField != null) {
-                    data = _.orderBy(data, [compareSortField], [compareSortDir]);
-                }
-            
-                $('#tray-comparison-list').html(compiledCompareList(data));
+            analytics.trayRationalization(null, null, trayIds, 'count', function(data) {
+                var $report = $('#detail-report-tray-rationalization');
+                $report.html(compiledReportOutputTemplate(data));
             });
-        };
+
+            
+            analytics.concordanceReport(null, null, null, trayIds, null, 'U', 'instrument_name', function(data) {
+                var $report = $('#detail-report-tray-concordance');
+                $report.html(compiledReportOutputTemplate(data));
+            });
+    };
 
         var loadDetail = function() {
             var proposedTrayId = $('.configure-tray-select').val();

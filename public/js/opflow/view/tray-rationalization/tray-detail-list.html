@@ -84,8 +84,39 @@
     <button class="btn btn-success update-detail-btn">Update Quantities</button>
     <button class="btn btn-success export-detail-btn">Export CSV</button>
 </div>
+&nbsp;
 <div class="row">
     <button id="detail-analytics-btn" class="btn btn-success">Show Analytics</button>
-    <div id="detail-report-tray-rationalization" class="tray-detail-report"></div>
-    <div id="detail-report-tray-concordance" class="tray-detail-report"></div>
+    <div id="report-accordion" style="display: none;">
+        <div class="panel panel-default b0">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <small>
+                        <em class="fa fa-plus text-primary mr"></em>
+                    </small>
+                    <a data-toggle="collapse" data-parent="#report-accordion" href="#tray-rat-rpt">Tray Rationalization</a>
+                </h4>
+            </div>
+            <div class="panel-collapse collapse" id="tray-rat-rpt">
+                <div class="panel-body">
+                    <div id="detail-report-tray-rationalization" class="tray-detail-report"></div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default b0">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <small>
+                        <em class="fa fa-plus text-primary mr"></em>
+                    </small>
+                    <a data-toggle="collapse" data-parent="#report-accordion" href="#tray-conc-rpt">Concordance</a>
+                </h4>
+            </div>
+            <div class="panel-collapse collapse" id="tray-conc-rpt">
+                <div class="panel-body">
+                    <div id="detail-report-tray-concordance" class="tray-detail-report"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
