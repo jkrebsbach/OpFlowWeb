@@ -115,7 +115,7 @@ define(['jquery',
         $('#tray-detail-header').on('click', '.detail-add-tray-btn', addDetailTray);
         $('#tray-detail-header').on('click', '.detail-remove-tray-btn', removeDetailTray);
         
-        $('#tray-detail-list').on('change', '.proposed-qty', updateDetailSummary);
+        $('#tray-detail-list').on('input propoertychange paste', '.proposed-qty', updateDetailSummary);
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
         $('#tray-detail-list').on('click', '.update-detail-btn', updateQuantityDetail);
 
@@ -554,7 +554,9 @@ define(['jquery',
             var instruments = 0;
             $.each($('.tray-detail-qty'), function(idx, dom) {
                 var qty = $(dom).find('.proposed-qty').val();
-                instruments += parseInt(qty);
+
+                if (qty != '')
+                    instruments += parseInt(qty);
             });
             
             var $editSummary = $('#detail-edit-summary')
