@@ -66,14 +66,16 @@
             <td>Totals</td>
             {{#each SourceTrays}}
             <td class="source-tray">{{Quantity}}</td>
-            <td class="source-tray">({{Delta}})</td>
-            <td class="source-tray border-right">Source</td>
+            <td class="source-tray"></td>
+            <td class="source-tray border-right"></td>
             {{/each}}
-            <td colspan="2" class="proposed-tray border-right">{{ProposedTray.Quantity}}</td>
+            <td class="proposed-tray">{{ProposedTray.Quantity}} / {{ProposedTray.SourceQty}}</td>
+            <td class="proposed-tray border-right">{{formatNumber ProposedTray.Ratio 2}}%</td>
             {{#each ComparableTrays}}
-            <td class="compare-tray">{{Quantity}}</td>
-            <td class="compare-tray border-right">({{Delta}})</td>
+            <td class="compare-tray">{{Quantity}} / {{SourceQty}}</td>
+            <td class="compare-tray border-right">{{formatNumber Ratio 2}}%</td>
             {{/each}}
+            <td id="detail-edit-summary" class="proposed-tray border-right" data-source-qty="{{ProposedTray.SourceQty}}">{{ProposedTray.Quantity}} / {{ProposedTray.SourceQty}} {{formatNumber ProposedTray.Ratio 2}}%</td>
 
         </tr>
     </tfoot>

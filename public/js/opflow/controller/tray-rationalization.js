@@ -115,6 +115,7 @@ define(['jquery',
         $('#tray-detail-header').on('click', '.detail-add-tray-btn', addDetailTray);
         $('#tray-detail-header').on('click', '.detail-remove-tray-btn', removeDetailTray);
         
+        $('#tray-detail-list').on('change', '.proposed-qty', updateDetailSummary);
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
         $('#tray-detail-list').on('click', '.update-detail-btn', updateQuantityDetail);
 
@@ -371,6 +372,7 @@ define(['jquery',
 
                 toggleApprovalFilter();
                 loadDetail();
+                loadDetailReports();
 
                 if (data.ReadOnly) {
                     $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');
@@ -548,6 +550,19 @@ define(['jquery',
             });
         };
 
+        var updateDetailSummary = function(e) {
+            var instruments = 0;
+            $.each($('.tray-detail-qty'), function(idx, dom) {
+                var qty = $(dom).find('.proposed-qty').val();
+                instruments += parseInt(qty);
+            });
+            
+            var $editSummary = $('#detail-edit-summary')
+            var sourceQty = $editSummary.data('source-qty');
+            var ratio = instruments / sourceQty * 100;
+            $editSummary.text(instruments + '/' + sourceQty + ' ' + ratio.toFixed(2) + '%');
+        };
+
         var updateQuantityDetail = function() {
             var trayProposalId = $('.configure-tray-select').val();
 
@@ -633,6 +648,10 @@ define(['jquery',
             });
         };
 
+        var loadDetailReports = function() {
+
+        };
+
         var loadDetail = function() {
             var proposedTrayId = $('.configure-tray-select').val();
             var trayIds = new Array();
@@ -652,10 +671,7 @@ define(['jquery',
             $('#please-wait-modal').modal('show');
             trayRationalization.trayRationalizationDetail(proposedTrayId, trayIds, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
-                data.ProposedTray = {
-                    TrayName: proposedName,
-                    Quantity: _.sumBy(data.Details, function (o) { return o.ProposedInstrument.Quantity; })
-                };
+                data.ProposedTray.TrayName = proposedName;
 
                 $('#please-wait-modal').modal('hide');
                 $('#tray-detail-list').html(compiledDetailList(data));
