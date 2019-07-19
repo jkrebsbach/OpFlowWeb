@@ -32,7 +32,8 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
-        'text!opflow/view/analytics/report-output-template.html' ], 
+        'text!opflow/view/analytics/report-output-template.html',
+        'text!opflow/view/analytics/horizontal-output-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalizationPartial, trayRationalization, analytics,
         traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
@@ -41,7 +42,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate,
-        analyticsModalTemplate, reportOutputTemplate) {
+        analyticsModalTemplate, reportOutputTemplate, horizontalOutputTemplate) {
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
@@ -66,6 +67,7 @@ define(['jquery',
 
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
+        var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
 
         var proposals = null;
         var specialties = null;
@@ -676,9 +678,9 @@ define(['jquery',
             
             analytics.concordanceReport(null, null, null, trayIds, null, 'U', 'instrument_name', function(data) {
                 var $report = $('#detail-report-tray-concordance');
-                $report.html(compiledReportOutputTemplate(data));
+                $report.html(compiledHorizontalOutputTemplate(data));
             });
-    };
+        };
 
         var loadDetail = function() {
             var proposedTrayId = $('.configure-tray-select').val();
