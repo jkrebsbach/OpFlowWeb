@@ -1119,9 +1119,11 @@ define([
                 ItemType: itemType
             };
 
+            var countNeeded = (itemType == 'SUPPLY' ? true : null);
+
             item.find(itemType,
                 trayId,
-                null,
+                countNeeded,
                 function (items) {
                     items = _.sortBy(items, 'ItemDescription');
                     
