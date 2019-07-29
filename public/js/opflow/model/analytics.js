@@ -51,13 +51,14 @@ define([
             );
         },
 
-        trayRationalization: function(specialtyId, surgeonId, trayId, order, successCallback) {
+        trayRationalization: function(specialtyId, surgeonId, trayId, minSize, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayRationalization',
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
+                    minSize: minSize,
                     order: order
                 },
                 successCallback
@@ -139,13 +140,14 @@ define([
             );
         },
 
-        trayRationalizationExport: function(specialtyId, surgeonId, trayId, type, order, successCallback) {
+        trayRationalizationExport: function(specialtyId, surgeonId, trayId, minSize, type, order, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayRationalization/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
+                    minSize: minSize,
                     order: order
                 },
                 successCallback

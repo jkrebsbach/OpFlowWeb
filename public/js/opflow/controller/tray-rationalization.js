@@ -160,7 +160,7 @@ define(['jquery',
         $('#file-upload-form').submit(function(e) {
             e.preventDefault();
 
-            var target = $(this).data('type');
+            var target = $(this).data('type-id');
             uploadApprovalExecute(target);
         });
 
@@ -943,12 +943,12 @@ define(['jquery',
 
         var uploadApproval = function() {
             $('#upload-approval-modal').modal('show');
-            var type = $(this).data('type');
+            var typeId = $(this).data('type-id');
 
-            $('#file-upload-form').data('type', type);
+            $('#file-upload-form').data('type-id', typeId);
         };
 
-        var uploadApprovalExecute = function(type) {
+        var uploadApprovalExecute = function(typeId) {
             var fileSource = $('#import-file-source')[0];
 
             if (fileSource.files.length == 0) {
@@ -966,7 +966,7 @@ define(['jquery',
             $('#please-wait-modal').modal('show');
 
             trayRationalization.putApproval(trayProposalId,
-                type,
+                typeId,
                 formData,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -978,10 +978,10 @@ define(['jquery',
         var downloadApproval = function(e) {
             e.preventDefault();
             var trayProposalId = $('.configure-tray-select').val();
-            var type = $(this).data('type');
+            var typeId = $(this).data('type-id');
             var filename = $(this).data('file');
             
-            trayRationalization.getTrayApproval(trayProposalId, type, function(data) {
+            trayRationalization.getTrayApproval(trayProposalId, typeId, function(data) {
                 var contentType = 'data: application/octet-stream';
                 download(data, filename, contentType);
             });

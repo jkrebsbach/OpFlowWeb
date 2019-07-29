@@ -298,6 +298,7 @@ define([
         var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
         var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
         var trayId = $trayRationalization.find('.rationalization-tray').val();
+        var minSize = $trayRationalization.find('.rationalization-min-size').val();
         var order = $trayRationalization.find('.rationalization-order').val();
         
         var type = $target.data('type');
@@ -306,6 +307,7 @@ define([
             analytics.trayRationalization(specialtyId,
                 surgeonId,
                 trayId,
+                minSize,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -317,6 +319,7 @@ define([
             analytics.trayRationalizationExport(specialtyId,
                 surgeonId,
                 trayId,
+                minSize,
                 type,
                 order,
                 function(data) {

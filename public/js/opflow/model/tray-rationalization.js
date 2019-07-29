@@ -143,11 +143,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getTrayApproval: function(trayProposalId, type, successCallback) {
+        getTrayApproval: function(trayProposalId, typeId, successCallback) {
             opflowXhr.getFile(
                 '/api/trayproposal/trayApproval/' + trayProposalId,
                 {
-                    type: type
+                    typeId: typeId
                 },
                 successCallback
             );
@@ -236,9 +236,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        putApproval: function (trayProposalId, type, filePayload, successCallback) {
+        putApproval: function (trayProposalId, typeId, filePayload, successCallback) {
             opflowXhr.putFile(
-                '/api/trayproposal/trayApproval/' + trayProposalId + '/' + type,
+                '/api/trayproposal/trayApproval/' + trayProposalId + '/' + typeId,
                 filePayload,
                 successCallback
             );
