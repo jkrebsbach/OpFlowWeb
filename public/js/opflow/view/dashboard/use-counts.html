@@ -38,12 +38,13 @@
             <th>
                 Item Name
             </th>
-            <th>
-                Req. Count
-            </th>
             {{#ifvalue ItemType value='SUPPLY'}}
             <th>
-                Usage Type
+                Qty Open
+            </th>
+            {{else}}
+            <th>
+                Req. Count
             </th>
             {{/ifvalue}}
             <th class="item-usage">
@@ -55,6 +56,14 @@
             <th class="item-usage">
                 Total
             </th>
+            {{#ifvalue ItemType value='SUPPLY'}}
+            <th>
+                Requestor
+            </th>
+            <th>
+                Reason Description
+            </th>
+            {{/ifvalue}}
         </tr>
     </thead>
     <tbody>
@@ -69,16 +78,6 @@
             <td class="col col-1">
                 {{this.Quantity}}
             </td>
-            {{#ifvalue ../ItemType value='SUPPLY'}}
-            <td class="col col-1">
-                <select class="form-control item-usage-type">
-                    <option value="">Please select...</option>
-                    <option value="1" {{#ifvalue UsageType value=1}} selected="selected" {{/ifvalue}}>Opened by Staff</option>
-                    <option value="2" {{#ifvalue UsageType value=2}} selected="selected" {{/ifvalue}}>Requested by Surgeon</option>
-                    <option value="3" {{#ifvalue UsageType value=3}} selected="selected" {{/ifvalue}}>Opened by Surgeon</option>
-                </select>
-            </td>
-            {{/ifvalue}}
             <td class="col col-1 item-usage">
                 <input class="slider"
                        type="text" data-slider-id="usage{{this.ItemID}}" data-slider-min="0" data-slider-max="{{this.Quantity}}"
@@ -94,6 +93,31 @@
                 <input type="number" class="custom-item-added form-control" value="{{this.Added}}" />
             </td>
             <td class="col col-1 item-count-total"></td>
+            {{#ifvalue ../ItemType value='SUPPLY'}}
+            <td class="col col-1">
+                <select class="form-control item-requestor">
+                    <option value="">Please select...</option>
+                    {{#each ../Roles}}
+                    <option value="{{RoleID}}">{{RoleName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td class="col col-1">
+                <select class="form-control item-usage-type">
+                    <option value="">Please select...</option>
+                    <option value="1">Bleeding</option>
+                    <option value="2">Patient anatomy</option>
+                    <option value="3">MD preference</option>
+                    <option value="4">Opened by circulator</option>
+                    <option value="5">Requested by scrub</option>
+                    <option value="6">In error</option>
+                    <option value="7">Extra opened</option>
+                    <option value="8">Thought it was needed</option>
+                    <option value="9">No trust in preference card</option>
+                    <option value="10">Miscommunication</option>
+                </select>
+            </td>
+            {{/ifvalue}}
         </tr>
         {{/each}}
     </tbody>
@@ -104,6 +128,9 @@
             <td class="usage-count-usage">{{UsageCount}}</td>
             <td class="usage-count-added">{{AddedCount}}</td>
             <td class="usage-count-total"></td>
+            {{#ifvalue ItemType value='SUPPLY'}}
+            <td colspan="2"></td>
+            {{/ifvalue}}
         </tr>
     </tfoot>
 </table>

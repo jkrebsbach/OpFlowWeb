@@ -377,6 +377,7 @@ define([
                                 ItemID: $itemCountRow.data('item-id'),
                                 TrayID: trayId,
                                 UsageType: $itemCountRow.find('.item-usage-type').val(),
+                                Requestor: $itemCountRow.find('.item-requestor').val(),
                                 Usage: $itemCountRow.find('input.slider').val()
                             };
 
@@ -1607,6 +1608,7 @@ define([
          * Traverse tabs recursively, populate item table with data
          * */
         var setupTab = function ($currentTab, context) {
+            context.Roles = window.APP_ROLES_NAMES;
 
             context.UsageCount = 0;
             context.AddedCount = 0;
@@ -1635,9 +1637,7 @@ define([
             );
 
             $currentTab.html(itemCountsTemplate(context));
-            //if (context.HideTrayOpened) {
-                //$currentTab.find('.tray-opened-panel').hide();
-            //}
+
             if (context.TrayOpened) {
                 $currentTab.find('.tray-opened-flag').prop('checked', true);
             }
