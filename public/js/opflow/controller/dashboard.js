@@ -379,7 +379,7 @@ define([
                                 ItemID: $itemCountRow.data('item-id'),
                                 TrayID: trayId,
                                 UsageType: $itemCountRow.find('.item-usage-type').val(),
-                                Requestor: $itemCountRow.find('.item-requestor').val(),
+                                RoleID: $itemCountRow.find('.item-requestor').val(),
                                 Usage: $itemCountRow.find('input.slider').val()
                             };
 
