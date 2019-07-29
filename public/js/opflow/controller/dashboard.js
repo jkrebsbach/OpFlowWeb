@@ -359,6 +359,8 @@ define([
             var updatedAnswers = new Array();
             var surgeryCpts = new Array();
 
+            var proceed = true;
+
             $.each($('#tray-tab-content div.tab-pane'),
                 function (typeIndex, itemTypeElement) {
                     var $currentType = $(itemTypeElement);
@@ -386,6 +388,14 @@ define([
                                 itemCount.Usage = customUsage;
                             }
 
+                            if (itemType == 'SUPPLY' && itemCount.Usage > 1) {
+                                if (itemCount.Requestor == '' || itemCount.UsageType == '') {
+                                    alert('Please provide requestor & reason for used supplies');
+                                    proceed = false;
+                                    return false;
+                                }
+                            }
+
                             if (itemType == 'tray' || itemType == 'collection')
                                 updatedInstrumentCounts.push(itemCount);
                             if (itemType == 'proposed')
@@ -394,6 +404,9 @@ define([
                                 updatedItemCounts.push(itemCount);
                         });
 
+                    // check if we are safe to save
+                    if (!proceed)
+                        return false;
                     
                     $.each($currentType.find('div.tray-question'),
                         function (index, trayQuestionElement) {
@@ -407,6 +420,10 @@ define([
                             updatedAnswers.push(trayQuestion);
                         });
                 });
+
+            // check if we are safe to save
+            if (!proceed)
+                return false;
 
             surgeryCpts.push($('#cpt-code-1').val());
             surgeryCpts.push($('#cpt-code-2').val());
