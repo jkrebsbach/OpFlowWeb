@@ -98,7 +98,7 @@ define([
             );
         },
 
-        supplyWaste: function(specialtyId, surgeonId, cardId, itemId, groupBy, successCallback) {
+        supplyWaste: function(specialtyId, surgeonId, cardId, itemId, minCost, groupBy, successCallback) {
             opflowXhr.post(
                 '/api/analytics/supplyWaste',
                 {
@@ -106,6 +106,7 @@ define([
                     SurgeonID: surgeonId,
                     CardID: cardId,
                     ItemID: itemId,
+                    MinCost: minCost,
                     Group: groupBy
                 },
                 successCallback

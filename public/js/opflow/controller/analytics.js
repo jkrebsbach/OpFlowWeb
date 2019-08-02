@@ -521,6 +521,7 @@ define([
         var surgeonId = $supplyWaste.find('.rationalization-surgeon').val();
         var cardId = $supplyWaste.find('.rationalization-card').val();
         var itemId = $supplyWaste.find('.rationalization-item').val();
+        var minCost = $supplyWaste.find('.rationalization-cost').val();
         var groupBy = $supplyWaste.find('.rationalization-group').val();
         
         var type = $target.data('type');
@@ -530,6 +531,7 @@ define([
                 surgeonId,
                 cardId,
                 itemId,
+                minCost,
                 groupBy,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
