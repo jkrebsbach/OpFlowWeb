@@ -63,6 +63,8 @@ define([
     var init = function() {
         var $contentAppHeading = $('#content-app-heading');
 
+        $('#report-content').on('click', '.lnk-all-surgeons', selectSurgeons);
+
         refreshPage();
     };
 
@@ -160,6 +162,24 @@ define([
         
         $cardSelect.val('');
         $cardSelect.trigger('change');
+    };
+
+    var selectSurgeons = function(event) {
+        event.preventDefault();
+
+        var $report = $(this).closest('.embedded-report');
+        var $surgeonSelect = $report.find('.rationalization-surgeon');
+
+        var options = new Array();
+        $.each($surgeonSelect.find('option'), function(idx, option) {
+            if (option.value != '') {
+                options.push(option.value);
+            }
+        });
+        //$surgeonSelect.select2({ data: options });
+        //$surgeonSelect.val('');
+        $surgeonSelect.val(options);
+        $surgeonSelect.trigger('change');
     };
 
     var renderCountSummary = function(data) {
