@@ -522,6 +522,8 @@ define([
         var cardId = $supplyWaste.find('.rationalization-card').val();
         var itemId = $supplyWaste.find('.rationalization-item').val();
         var minCost = $supplyWaste.find('.rationalization-cost').val();
+        var minOpen = $supplyWaste.find('.rationalization-min-open').val();
+        var minHold = $supplyWaste.find('.rationalization-min-cost').val();
         var groupBy = $supplyWaste.find('.rationalization-group').val();
         
         var type = $target.data('type');
@@ -532,6 +534,8 @@ define([
                 cardId,
                 itemId,
                 minCost,
+                minOpen,
+                minHold,
                 groupBy,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -544,6 +548,9 @@ define([
                 surgeonId,
                 cardId,
                 itemId,
+                minCost,
+                minOpen,
+                minHold,
                 groupBy,
                 type,
                 function(data) {
