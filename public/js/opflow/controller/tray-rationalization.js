@@ -664,7 +664,6 @@ define(['jquery',
 
             $('.tray-detail-report').text('Loading...');
             var $trayDetail = $('#tray-detail-list');
-            var proposedTrayId = $('.configure-tray-select').val();
 
             var trayIds = new Array();
             $.each($trayDetail.find('.source-tray-summary'), function(idx, dom) {
@@ -673,7 +672,7 @@ define(['jquery',
                     trayIds.push(trayId);
             });
 
-            analytics.trayRationalization(null, null, trayIds, 'count', function(data) {
+            analytics.trayRationalization(null, null, trayIds, null, 'count', function(data) {
                 var $report = $('#detail-report-tray-rationalization');
                 $report.html(compiledReportOutputTemplate(data));
             });
