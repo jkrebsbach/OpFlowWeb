@@ -42,6 +42,9 @@
             <th>
                 Qty Open
             </th>
+            <th>
+                Opened at Setup
+            </th>
             {{else}}
             <th>
                 Req. Count
@@ -78,8 +81,20 @@
             <td class="col col-1">
                 {{this.Quantity}}
             </td>
+            {{#ifvalue ../ItemType value='SUPPLY'}}
+            <td>
+                <input class="slider qty-setup"
+                       type="text" data-slider-id="start{{this.ItemID}}" data-slider-min="0" data-slider-max="{{this.Quantity}}"
+                       data-slider-value="{{this.Usage}}"
+                       data-value="{{this.Usage}}"
+                       value="{{this.Usage}}"
+                       data-slider-ticks-snap-bounds="1"
+                       data-slider-ticks-labels="{{this.SliderLabels}}"
+                       data-slider-ticks="{{this.SliderLabels}}" />
+            </td>
+            {{/ifvalue}}
             <td class="col col-1 item-usage">
-                <input class="slider"
+                <input class="slider qty-usage"
                        type="text" data-slider-id="usage{{this.ItemID}}" data-slider-min="0" data-slider-max="{{this.Quantity}}"
                        data-slider-value="{{this.Usage}}"
                        data-value="{{this.Usage}}"
@@ -126,6 +141,9 @@
             <td>TOTALS</td>
             <td class="item-count-grand-total"></td>
             <td class="usage-count-usage">{{UsageCount}}</td>
+            {{#ifvalue ItemType value='SUPPLY'}}
+            <td class="setup-count-grand-total"></td>
+            {{/ifvalue}}
             <td class="usage-count-added">{{AddedCount}}</td>
             <td class="usage-count-total"></td>
             {{#ifvalue ItemType value='SUPPLY'}}

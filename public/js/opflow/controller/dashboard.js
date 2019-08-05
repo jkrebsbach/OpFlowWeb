@@ -348,10 +348,6 @@ define([
             }
         };
 
-        /**
-         * Assigns a item use count for this surgery.
-         * @param itemId
-         */
         var updateSurgeryItemUseCounts = function () {
             var updatedItemCounts = new Array();
             var updatedProposedCounts = new Array();
@@ -380,7 +376,8 @@ define([
                                 TrayID: trayId,
                                 UsageType: $itemCountRow.find('.item-usage-type').val(),
                                 RoleID: $itemCountRow.find('.item-requestor').val(),
-                                Usage: $itemCountRow.find('input.slider').val()
+                                Usage: $itemCountRow.find('input.qty-usage').val(),
+                                Setup: $itemCountRow.find('input.qty-setup').val()
                             };
 
                             var customUsage = $itemCountRow.find('input.custom-item-added').val();
@@ -450,6 +447,7 @@ define([
             var $activeTab = $('#counts-tab div.tab-pane.active');
             var itemRows = $activeTab.find('tr.item-usage-count');
 
+            var totalSetup = 0;
             var totalQuantity = 0;
             var usageCount = 0;
             var addedCount = 0;
@@ -457,11 +455,12 @@ define([
 
             $.each(itemRows,
                 function (index, itemRowElement) {
-                    var itemRow = $(itemRowElement);
+                    var $itemRow = $(itemRowElement);
 
-                    var itemUsage = itemRow.find('input.slider').val();
-                    var itemQuantity = itemRow.find('input.slider').data('slider-max');
-                    var itemAdded = itemRow.find('.custom-item-added').val();
+                    var itemSetup = $itemRow.find('input.qty-setup').val();
+                    var itemUsage = $itemRow.find('input.qty-usage').val();
+                    var itemQuantity = $itemRow.find('input.qty-usage').data('slider-max');
+                    var itemAdded = $itemRow.find('.custom-item-added').val();
 
                     itemUsage = parseInt(itemUsage);
                     itemQuantity = parseInt(itemQuantity);
@@ -469,14 +468,16 @@ define([
 
                     var itemTotal = itemUsage + itemAdded;
 
+                    totalSetup += itemSetup;
                     totalQuantity += itemQuantity;
                     usageCount += itemUsage;
                     addedCount += itemAdded;
                     totalCount += itemTotal;
 
-                    itemRow.find('.item-count-total').text(itemTotal == 0 ? '' : itemTotal);
+                    $itemRow.find('.item-count-total').text(itemTotal == 0 ? '' : itemTotal);
                 });
-
+            
+            $('.setup-count-grand-total').text(totalSetup);
             $('.item-count-grand-total').text(totalQuantity);
 
             $('.usage-count-usage').text(usageCount);
