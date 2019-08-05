@@ -392,7 +392,7 @@ define([
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var $report = $('#tray-rationalization');
+                    var $report = $('#tray-scope');
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
@@ -652,7 +652,7 @@ define([
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var $report = $('#supply-waste');
+                    var $report = $('#supply-cost');
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
