@@ -385,7 +385,7 @@ define([
                                 itemCount.Usage = customUsage;
                             }
 
-                            if (itemType == 'SUPPLY' && itemCount.Usage > 1) {
+                            if (itemType == 'SUPPLY') {
                                 if (itemCount.Usage < itemType.Setup) {
                                     alert('Usage must be greater than setup count');
                                     proceed = false;
@@ -393,7 +393,7 @@ define([
                                 }
                                 if (itemCount.Usage != itemType.Setup) {
                                     if (itemCount.Requestor == '' || itemCount.UsageType == '') {
-                                        alert('Please provide requestor & reason for used supplies');
+                                        alert('Please provide requestor & reason for used supplies not open at setup');
                                         proceed = false;
                                         return false;
                                     }
