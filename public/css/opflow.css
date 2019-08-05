@@ -706,6 +706,6 @@ tr.highlight-tray {
     background-color: lightgray;
 }
 
-td.highlight-tray {
+tr.highlight-tray  td {
     color: red;
 }

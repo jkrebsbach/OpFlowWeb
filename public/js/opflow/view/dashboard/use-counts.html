@@ -85,9 +85,9 @@
             <td>
                 <input class="slider qty-setup"
                        type="text" data-slider-id="start{{this.ItemID}}" data-slider-min="0" data-slider-max="{{this.Quantity}}"
-                       data-slider-value="{{this.Usage}}"
-                       data-value="{{this.Usage}}"
-                       value="{{this.Usage}}"
+                       data-slider-value="{{this.Setup}}"
+                       data-value="{{this.Setup}}"
+                       value="{{this.Setup}}"
                        data-slider-ticks-snap-bounds="1"
                        data-slider-ticks-labels="{{this.SliderLabels}}"
                        data-slider-ticks="{{this.SliderLabels}}" />
@@ -140,10 +140,10 @@
         <tr>
             <td>TOTALS</td>
             <td class="item-count-grand-total"></td>
-            <td class="usage-count-usage">{{UsageCount}}</td>
             {{#ifvalue ItemType value='SUPPLY'}}
             <td class="setup-count-grand-total"></td>
             {{/ifvalue}}
+            <td class="usage-count-usage">{{UsageCount}}</td>
             <td class="usage-count-added">{{AddedCount}}</td>
             <td class="usage-count-total"></td>
             {{#ifvalue ItemType value='SUPPLY'}}

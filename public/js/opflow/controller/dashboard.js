@@ -386,6 +386,12 @@ define([
                             }
 
                             if (itemType == 'SUPPLY' && itemCount.Usage > 1) {
+                                if (itemCount.Usage < itemType.Setup) {
+                                    alert('Usage must be greater than setup count');
+                                    proceed = false;
+                                    return false;
+                                }
+
                                 if (itemCount.Requestor == '' || itemCount.UsageType == '') {
                                     alert('Please provide requestor & reason for used supplies');
                                     proceed = false;
@@ -446,6 +452,7 @@ define([
         var calculateTotals = function () {
             var $activeTab = $('#counts-tab div.tab-pane.active');
             var itemRows = $activeTab.find('tr.item-usage-count');
+            var itemType = $activeTab.data('type');
 
             var totalSetup = 0;
             var totalQuantity = 0;
@@ -462,8 +469,9 @@ define([
                     var itemQuantity = $itemRow.find('input.qty-usage').data('slider-max');
                     var itemAdded = $itemRow.find('.custom-item-added').val();
 
-                    itemUsage = parseInt(itemUsage);
-                    itemQuantity = parseInt(itemQuantity);
+                    itemSetup = itemSetup === '' ? 0 : parseInt(itemSetup);
+                    itemUsage = itemUsage === '' ? 0 : parseInt(itemUsage);
+                    itemQuantity = itemQuantity === '' ? 0 : parseInt(itemQuantity);
                     itemAdded = itemAdded === '' ? 0 : parseInt(itemAdded);
 
                     var itemTotal = itemUsage + itemAdded;
@@ -473,6 +481,14 @@ define([
                     usageCount += itemUsage;
                     addedCount += itemAdded;
                     totalCount += itemTotal;
+
+                    if (itemType == 'SUPPLY') {
+                        if (usageCount < totalSetup) {
+                            $itemRow.addClass('highlight-tray');
+                        } else {
+                            $itemRow.removeClass('highlight-tray');
+                        }
+                    }
 
                     $itemRow.find('.item-count-total').text(itemTotal == 0 ? '' : itemTotal);
                 });
