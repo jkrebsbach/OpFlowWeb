@@ -65,6 +65,18 @@ define([
             );
         },
 
+        trayScope: function(specialtyId, surgeonId, trayId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/trayScope',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    trayId: trayId
+                },
+                successCallback
+            );
+        },
+
         instrumentUsage: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/instrumentUsage',
@@ -115,6 +127,17 @@ define([
             );
         },
 
+        supplyCost: function(specialtyId, surgeonId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/supplyCost',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                },
+                successCallback
+            );
+        },
+
         countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/countSummary/pdf',
@@ -152,6 +175,18 @@ define([
                     trayId: trayId,
                     minSize: minSize,
                     order: order
+                },
+                successCallback
+            );
+        },
+
+        trayScopeExport: function(specialtyId, surgeonId, trayId, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/trayScope/' + type,
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    trayId: trayId,
                 },
                 successCallback
             );
@@ -202,6 +237,17 @@ define([
                     MinOpen: minOpen,
                     MinHold: minHold,
                     Group: groupBy
+                },
+                successCallback
+            );
+        },
+
+        supplyCostExport: function(specialtyId, surgeonId, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/supplyCost/' + type,
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId
                 },
                 successCallback
             );

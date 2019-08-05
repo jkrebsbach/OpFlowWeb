@@ -13,6 +13,8 @@ define([
     'opflow/model/cards',
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
+    'text!opflow/view/analytics/tray-scope-template.html',
+    'text!opflow/view/analytics/supply-cost-template.html',
     'text!opflow/view/analytics/instrument-usage-template.html',
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html',
@@ -31,6 +33,8 @@ define([
     cards,
     countSummaryTemplate,
     trayRationalizationTemplate,
+    trayScopeTemplate,
+    supplyCostTemplate,
     instrumentUsageTemplate,
     reportOutputTemplate,
     horizontalOutputTemplate,
@@ -51,6 +55,8 @@ define([
     
     var compiledCountSummary = hbr.compile(countSummaryTemplate);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
+    var compiledTrayScope = hbr.compile(trayScopeTemplate);
+    var compiledSupplyCost = hbr.compile(supplyCostTemplate);
     var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
@@ -77,9 +83,11 @@ define([
             renderCountSummary(data);
             renderCountSummaryByCard(data);
             renderTrayRationalization(data);
+            renderTrayScope(data);
             renderInstrumentUsage(data);
             renderConcordanceReport(data);
             renderSupplyWaste(data);
+            renderSupplyCost(data);
         });
     };
 
@@ -352,6 +360,56 @@ define([
         }
     };
 
+    var renderTrayScope = function(data) {
+         var $trayScope = $('#report-content').find('.embedded-report[data-report="Tray Scope Report"]');
+        $trayScope.html(compiledTrayScope(data.Parameters));
+        $trayScope.find('.select2').select2({ width: '400px' })
+                .on('change', refreshTrayScopeData);
+        
+        $trayScope.on('click', '.run-report', renderTrayScopeData);
+    };
+
+    var refreshTrayScopeData = function() {
+        var $trayScope = $('#report-content').find('.embedded-report[data-report="Tray Scope Report"]');
+        var specialtyId = $trayScope.find('.rationalization-specialty').val();
+        
+        refreshSurgeon(specialtyId, $trayScope.find('.rationalization-surgeon'));
+    };
+
+    var renderTrayScopeData = function () {
+        var $target = $(this);
+        var $trayScope = $('#report-content').find('.embedded-report[data-report="Tray Scope Report"]');
+        var specialtyId = $trayScope.find('.rationalization-specialty').val();
+        var surgeonId = $trayScope.find('.rationalization-surgeon').val();
+        var trayId = $trayScope.find('.rationalization-tray').val();
+        
+        var type = $target.data('type');
+        $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.trayScope(specialtyId,
+                surgeonId,
+                trayId,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#tray-rationalization');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
+            analytics.trayScopeExport(specialtyId,
+                surgeonId,
+                trayId,
+                type,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Tray Scope.pdf';
+                    var contentType = 'data: application/pdf';
+                    download(data, filename, contentType);
+                });
+        }
+    };
+
     var renderInstrumentUsage = function(data) {
          var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
         $instrumentUsage.html(compiledInstrumentUsage(data.Parameters));
@@ -557,6 +615,54 @@ define([
                     $('#please-wait-modal').modal('hide');
 
                     var filename = 'Supply Waste.pdf';
+                    var contentType = 'data: application/pdf';
+                    download(data, filename, contentType);
+                });
+        }
+
+    };
+
+    var renderSupplyCost = function(data) {
+        var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Cost Report"]');
+        $supplyCost.html(compiledSupplyCost(data.Parameters));
+        $supplyCost.find('.select2').select2({ width: '400px' })
+            .on('change', refreshSupplyCostData);
+        
+        $supplyCost.on('click', '.run-report', renderSupplyCostData);
+    };
+
+    var refreshSupplyCostData = function() {
+        var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Cost Report"]');
+        var specialtyId = $supplyCost.find('.rationalization-specialty').val();
+        
+        refreshSurgeon(specialtyId, $supplyCost.find('.rationalization-surgeon'));
+    };
+
+    var renderSupplyCostData = function() {
+        var $target = $(this);
+        var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Cost Report"]');
+        var specialtyId = $supplyCost.find('.rationalization-specialty').val();
+        var surgeonId = $supplyCost.find('.rationalization-surgeon').val();
+        
+        var type = $target.data('type');
+        $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.supplyCost(specialtyId,
+                surgeonId,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#supply-waste');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
+            analytics.supplyCostExport(specialtyId,
+                surgeonId,
+                type,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Supply Cost.pdf';
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
                 });
