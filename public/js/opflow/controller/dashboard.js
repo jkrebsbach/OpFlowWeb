@@ -386,11 +386,6 @@ define([
                             }
 
                             if (itemType == 'SUPPLY') {
-                                if (itemCount.Usage < itemCount.Setup) {
-                                    alert('Usage must be greater than setup count');
-                                    proceed = false;
-                                    return false;
-                                }
                                 if (itemCount.Usage != itemCount.Setup) {
                                     if (itemCount.Requestor == '' || itemCount.UsageType == '') {
                                         alert('Please provide requestor & reason for used supplies not open at setup');
@@ -487,10 +482,7 @@ define([
                         $itemRow.removeClass('highlight-tray');
                         $itemRow.prop('title', '');
 
-                        if (itemUsage < itemSetup) {
-                            $itemRow.addClass('highlight-tray');
-                            $itemRow.prop('title', 'Usage must be greater than setup count');
-                        } else if (itemUsage != itemSetup) {
+                        if ((itemUsage + itemAdded) != itemSetup) {
                             var requestor = $itemRow.find('.item-requestor').val();
                             var usageType = $itemRow.find('.item-usage-type').val();
                             
@@ -500,7 +492,7 @@ define([
                                 $itemRow.addClass('highlight-tray');
                                 $itemRow.prop('title', 'Provide requestor and usage type for item');
                             }
-                        } else if (itemUsage == itemSetup) {
+                        } else {
                             $itemRow.find('select').prop('disabled', 'disabled');
                         }
                     }
