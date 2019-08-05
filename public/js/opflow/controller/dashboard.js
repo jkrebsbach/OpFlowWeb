@@ -487,17 +487,21 @@ define([
                         $itemRow.removeClass('highlight-tray');
                         $itemRow.prop('title', '');
 
-                        if (usageCount < totalSetup) {
+                        if (itemUsage < itemSetup) {
                             $itemRow.addClass('highlight-tray');
                             $itemRow.prop('title', 'Usage must be greater than setup count');
-                        } else if (usageCount != totalSetup) {
+                        } else if (itemUsage != itemSetup) {
                             var requestor = $itemRow.find('.item-requestor').val();
                             var usageType = $itemRow.find('.item-usage-type').val();
+                            
+                            $itemRow.find('select').prop('disabled', false);
 
                             if (requestor == '' || usageType == '') {
                                 $itemRow.addClass('highlight-tray');
                                 $itemRow.prop('title', 'Provide requestor and usage type for item');
                             }
+                        } else if (itemUsage == itemSetup) {
+                            $itemRow.find('select').prop('disabled', 'disabled');
                         }
                     }
 
