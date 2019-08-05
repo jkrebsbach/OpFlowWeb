@@ -391,11 +391,12 @@ define([
                                     proceed = false;
                                     return false;
                                 }
-
-                                if (itemCount.Requestor == '' || itemCount.UsageType == '') {
-                                    alert('Please provide requestor & reason for used supplies');
-                                    proceed = false;
-                                    return false;
+                                if (itemCount.Usage != itemType.Setup) {
+                                    if (itemCount.Requestor == '' || itemCount.UsageType == '') {
+                                        alert('Please provide requestor & reason for used supplies');
+                                        proceed = false;
+                                        return false;
+                                    }
                                 }
                             }
 
@@ -483,10 +484,20 @@ define([
                     totalCount += itemTotal;
 
                     if (itemType == 'SUPPLY') {
+                        $itemRow.removeClass('highlight-tray');
+                        $itemRow.prop('title', '');
+
                         if (usageCount < totalSetup) {
                             $itemRow.addClass('highlight-tray');
-                        } else {
-                            $itemRow.removeClass('highlight-tray');
+                            $itemRow.prop('title', 'Usage must be greater than setup count');
+                        } else if (usageCount != totalSetup) {
+                            var requestor = $itemRow.find('.item-requestor').val();
+                            var usageType = $itemRow.find('.item-usage-type').val();
+
+                            if (requestor == '' || usageType == '') {
+                                $itemRow.addClass('highlight-tray');
+                                $itemRow.prop('title', 'Provide requestor and usage type for item');
+                            }
                         }
                     }
 
