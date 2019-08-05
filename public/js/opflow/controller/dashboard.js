@@ -166,6 +166,10 @@ define([
             $selectCountsModal.on('input', 'input.custom-item-added', function (e) {
                 calculateTotals();
             });
+
+            $selectCountsModal.on('change', 'select', function (e) {
+                calculateTotals();
+            });
             
             $selectCountsModal.on('click', 'input.item-count-pass', function (e) {
                 calculateTotals();
