@@ -350,9 +350,12 @@ define([
             var $activeTab = getActiveTab();
 
             if ($activeTab.length > 0 && slidersObjects[$activeTab.attr('id')] == null) {
-                $activeTab.find('.slider').slider({
-                    
-                });
+                // Dynamic visibility on supply tab causing headaches
+                if ($activeTab.data('type') == 'SUPPLY')
+                    $activeTab.find('.qty-setup').slider({});
+                else
+                    $activeTab.find('.slider').slider({});
+
                 slidersObjects[$activeTab.attr('id')] = true;
             }
         };
@@ -520,6 +523,7 @@ define([
                             $itemRow.find('select').hide();
                         } else {
                             $usageSlider.show();
+                            $qtyUsage.slider({});
                         
                             if ((itemUsage + itemAdded) != itemSetup) {
                                 var requestor = $itemRow.find('.item-requestor').val();
