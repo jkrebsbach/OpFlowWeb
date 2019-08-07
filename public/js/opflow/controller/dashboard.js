@@ -351,7 +351,7 @@ define([
 
             if ($activeTab.length > 0 && slidersObjects[$activeTab.attr('id')] == null) {
                 $activeTab.find('.slider').slider({
-                    tooltip: 'always'
+                    
                 });
                 slidersObjects[$activeTab.attr('id')] = true;
             }
@@ -1682,16 +1682,18 @@ define([
             context.AddedCount = 0;
             $.each(context.Items,
                 function (index, item) {
-                    var sliderLabels = '[';
-                    var strDelim = '';
-
+                    var sliderLabels = '["Null"';
+                    var sliderTicks = '[-1';
+                    
                     for (var labelIndex = 0; labelIndex <= item.Quantity; labelIndex++) {
-                        sliderLabels += strDelim + labelIndex;
-                        strDelim = ',';
+                        sliderLabels += ',"' + labelIndex + '"';
+                        sliderTicks += ',' + labelIndex;
                     }
 
                     sliderLabels += ']';
+                    sliderTicks += ']';
 
+                    item.SliderTicks = sliderTicks;
                     item.SliderLabels = sliderLabels;
 
                     context.UsageCount += item.Usage;

@@ -88,24 +88,24 @@
             {{#ifvalue ../ItemType value='SUPPLY'}}
             <td>
                 <input class="slider qty-setup"
-                       type="text" data-slider-id="start{{this.ItemID}}" data-slider-min="0" data-slider-max="{{this.Quantity}}"
-                       data-slider-value="{{this.Setup}}"
-                       data-value="{{this.Setup}}"
-                       value="{{this.Setup}}"
+                       type="text" data-slider-id="start{{this.ItemID}}"
+                       data-slider-value="{{this.SetupEncoded}}"
+                       data-value="{{this.SetupEncoded}}"
+                       value="{{this.SetupEncoded}}"
                        data-slider-ticks-snap-bounds="1"
                        data-slider-ticks-labels="{{this.SliderLabels}}"
-                       data-slider-ticks="{{this.SliderLabels}}" />
+                       data-slider-ticks="{{this.SliderTicks}}"/>
             </td>
             {{/ifvalue}}
             <td class="col col-1 item-usage">
                 <input class="slider qty-usage"
-                       type="text" data-slider-id="usage{{this.ItemID}}" data-slider-min="0" data-slider-max="{{this.Quantity}}"
-                       data-slider-value="{{this.Usage}}"
-                       data-value="{{this.Usage}}"
-                       value="{{this.Usage}}"
+                       type="text" data-slider-id="usage{{this.ItemID}}"
+                       data-slider-value="{{this.UsageEncoded}}"
+                       data-value="{{this.UsageEncoded}}"
+                       value="{{this.UsageEncoded}}"
                        data-slider-ticks-snap-bounds="1"
                        data-slider-ticks-labels="{{this.SliderLabels}}"
-                       data-slider-ticks="{{this.SliderLabels}}" />
+                       data-slider-ticks="{{this.SliderTicks}}"/>
             </td>
             <td class="col col-1">
                 <input type="number" class="custom-item-added form-control" value="{{this.Added}}" />
