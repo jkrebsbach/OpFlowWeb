@@ -407,7 +407,7 @@ define([
                             if (itemType == 'SUPPLY') {
                                 if (itemCount.Usage != itemCount.Setup) {
                                     if (itemCount.Requestor == '' || itemCount.UsageType == '') {
-                                        alert('Please provide requestor & reason for used supplies not open at setup');
+                                        alert('Supply & usage don\'t match - Please provide requestor & reason for used supplies not open at setup');
                                         proceed = false;
                                         return false;
                                     }
@@ -489,17 +489,6 @@ define([
                     itemQuantity = itemQuantity === '' ? 0 : parseInt(itemQuantity);
                     itemAdded = itemAdded === '' ? 0 : parseInt(itemAdded);
 
-                    if (itemSetup < 0) itemSetup = 0;
-                    if (itemUsage < 0) itemUsage = 0;
-
-                    var itemTotal = itemUsage + itemAdded;
-
-                    totalSetup += itemSetup;
-                    totalQuantity += itemQuantity;
-                    usageCount += itemUsage;
-                    addedCount += itemAdded;
-                    totalCount += itemTotal;
-
                     if (itemType == 'SUPPLY') {
                         $itemRow.removeClass('highlight-tray');
                         $itemRow.prop('title', '');
@@ -518,6 +507,17 @@ define([
                             $itemRow.find('select').prop('disabled', 'disabled');
                         }
                     }
+
+                    if (itemSetup < 0) itemSetup = 0;
+                    if (itemUsage < 0) itemUsage = 0;
+
+                    var itemTotal = itemUsage + itemAdded;
+
+                    totalSetup += itemSetup;
+                    totalQuantity += itemQuantity;
+                    usageCount += itemUsage;
+                    addedCount += itemAdded;
+                    totalCount += itemTotal;
 
                     $itemRow.find('.item-count-total').text(itemTotal == 0 ? '' : itemTotal);
                 });
