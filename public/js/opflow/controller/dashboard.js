@@ -497,14 +497,14 @@ define([
                             var requestor = $itemRow.find('.item-requestor').val();
                             var usageType = $itemRow.find('.item-usage-type').val();
                             
-                            $itemRow.find('select').prop('disabled', false);
+                            $itemRow.find('select').show();
 
                             if (requestor == '' || usageType == '') {
                                 $itemRow.addClass('highlight-tray');
                                 $itemRow.prop('title', 'Provide requestor and usage type for item');
                             }
                         } else {
-                            $itemRow.find('select').prop('disabled', 'disabled');
+                            $itemRow.find('select').hide();
                         }
                     }
 
