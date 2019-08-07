@@ -404,11 +404,8 @@ define([
                                 itemCount.Usage = customUsage;
                             }
 
-                            var trimmedUsage = itemCount.Usage < 0 ? 0 : itemCount.Usage;
-                            var trimmedSetup = itemCount.Setup < 0 ? 0 :itemCount.Setup;
-
                             if (itemType == 'SUPPLY') {
-                                if (trimmedUsage != trimmedSetup) {
+                                if (itemCount.Usage != itemCount.Setup) {
                                     if (itemCount.Requestor == '' || itemCount.UsageType == '') {
                                         alert('Supply & usage don\'t match - Please provide requestor & reason for used supplies not open at setup');
                                         proceed = false;
@@ -501,10 +498,11 @@ define([
             $.each(itemRows,
                 function (index, itemRowElement) {
                     var $itemRow = $(itemRowElement);
+                    var $qtyUsage = $itemRow.find('input.qty-usage');
 
                     var itemSetup = $itemRow.find('input.qty-setup').val();
-                    var itemUsage = $itemRow.find('input.qty-usage').val();
-                    var itemQuantity = $itemRow.find('input.qty-usage').data('slider-max');
+                    var itemUsage = $qtyUsage.val();
+                    var itemQuantity = $qtyUsage.data('slider-max');
                     var itemAdded = $itemRow.find('.custom-item-added').val();
 
                     itemSetup = itemSetup === '' ? 0 : parseInt(itemSetup);
@@ -512,27 +510,36 @@ define([
                     itemQuantity = itemQuantity === '' ? 0 : parseInt(itemQuantity);
                     itemAdded = itemAdded === '' ? 0 : parseInt(itemAdded);
 
-                    if (itemSetup < 0) itemSetup = 0;
-                    if (itemUsage < 0) itemUsage = 0;
-
                     if (itemType == 'SUPPLY') {
                         $itemRow.removeClass('highlight-tray');
                         $itemRow.prop('title', '');
 
-                        if ((itemUsage + itemAdded) != itemSetup) {
-                            var requestor = $itemRow.find('.item-requestor').val();
-                            var usageType = $itemRow.find('.item-usage-type').val();
-
-                            $itemRow.find('select').show();
-
-                            if (requestor == '' || usageType == '') {
-                                $itemRow.addClass('highlight-tray');
-                                $itemRow.prop('title', 'Provide requestor and usage type for item');
-                            }
-                        } else {
+                        var $usageSlider = $qtyUsage.closest('div.usage-slider');
+                        if (itemSetup == -1) {
+                            $usageSlider.hide();
                             $itemRow.find('select').hide();
+                        } else {
+                            $usageSlider.show();
+                        
+                            if ((itemUsage + itemAdded) != itemSetup) {
+                                var requestor = $itemRow.find('.item-requestor').val();
+                                var usageType = $itemRow.find('.item-usage-type').val();
+
+                                $itemRow.find('select').show();
+
+                                if (requestor == '' || usageType == '') {
+                                    $itemRow.addClass('highlight-tray');
+                                    $itemRow.prop('title', 'Provide requestor and usage type for item');
+                                }
+                            } else {
+                                $itemRow.find('select').hide();
+                            }
+
                         }
                     }
+
+                    if (itemSetup < 0) itemSetup = 0;
+                    if (itemUsage < 0) itemUsage = 0;
 
                     var itemTotal = itemUsage + itemAdded;
 
