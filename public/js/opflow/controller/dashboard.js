@@ -350,7 +350,9 @@ define([
             var $activeTab = getActiveTab();
 
             if ($activeTab.length > 0 && slidersObjects[$activeTab.attr('id')] == null) {
-                $activeTab.find('.slider').slider({});
+                $activeTab.find('.slider').slider({
+                    tooltip: 'always'
+                });
                 slidersObjects[$activeTab.attr('id')] = true;
             }
         };
