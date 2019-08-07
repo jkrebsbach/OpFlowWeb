@@ -327,6 +327,16 @@ define([
             }
         };
 
+        var getActiveTab = function() {
+            var $activeCategory = $('#categories-tab div.category-tab.active');
+
+            if ($activeCategory.attr('id') == 'counts-tab') {
+                return $('#counts-tab div.tab-pane.active');
+            }
+
+            return $activeCategory;
+        };
+
         var tabOpen = false;
         var slidersObjects = {};
 
@@ -337,7 +347,7 @@ define([
             if (!tabOpen)
                 return;
 
-            var $activeTab = $('#counts-tab div.tab-pane.active');
+            var $activeTab = getActiveTab();
 
             if ($activeTab.length > 0 && slidersObjects[$activeTab.attr('id')] == null) {
                 $activeTab.find('.slider').slider({});
@@ -361,8 +371,11 @@ define([
 
             var proceed = true;
 
-            $.each($('#tray-tab-content div.tab-pane'),
-                function (typeIndex, itemTypeElement) {
+            var $countTabs = $('#tray-tab-content div.tab-pane');
+            $countTabs = $.merge($countTabs, $('#supplies'));
+            $countTabs = $.merge($countTabs, $('#instruments'));
+
+            $.each($countTabs, function (typeIndex, itemTypeElement) {
                     var $currentType = $(itemTypeElement);
                     var itemType = $currentType.data('type');
                     var trayId = $currentType.data('tray-id');
@@ -450,7 +463,7 @@ define([
         };
 
         var calculateTotals = function () {
-            var $activeTab = $('#counts-tab div.tab-pane.active');
+            var $activeTab = getActiveTab();
             var itemRows = $activeTab.find('tr.item-usage-count');
             var itemType = $activeTab.data('type');
 
@@ -523,7 +536,7 @@ define([
 
         var toggleSelectAll = function ($toggleSwitch) {
             var countIndex = $toggleSwitch.data('count-index');
-            var $activeTab = $('#counts-tab div.tab-pane.active');
+            var $activeTab = getActiveTab();
 
             $activeTab.find('input[data-count-index="' + countIndex + '"]')
                 .prop('checked', toggleSwitch.is(':checked'));
@@ -1571,8 +1584,8 @@ define([
                     // reset sliders
                     slidersObjects = {};
 
-                    setupTab($('#tray-tab-content #supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
-                    setupTab($('#tray-tab-content #instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
+                    setupTab($('#supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
+                    setupTab($('#instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 
                     $.each(data.Collections, function (trayIndex, collection) {
                         // create the tab
@@ -1622,6 +1635,12 @@ define([
                     else {
                         $('.tray-data a[href="' + activeCountTab + '"]').tab('show');
                     }
+
+                    $('#categories-tab-bar').on('shown.bs.tab', function (e) {
+                        // https://github.com/seiyria/bootstrap-slider/issues/396 - seiyria ticks not rendering in modal properly
+                        initSliders();
+                        activeCountTab = e.target.hash;
+                    });
 
                     $('#counts-tab').on('shown.bs.tab', function (e) {
                         // https://github.com/seiyria/bootstrap-slider/issues/396 - seiyria ticks not rendering in modal properly
