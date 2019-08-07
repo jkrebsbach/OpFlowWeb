@@ -709,3 +709,7 @@ tr.highlight-tray {
 tr.highlight-tray  td {
     color: red;
 }
+
+.thickheader th {
+    padding-bottom: 30px !important; 
+}
