@@ -1685,7 +1685,7 @@ define([
             context.AddedCount = 0;
             $.each(context.Items,
                 function (index, item) {
-                    var sliderLabels = '["Null"';
+                    var sliderLabels = '["N/A"';
                     var sliderTicks = '[-1';
                     
                     for (var labelIndex = 0; labelIndex <= item.Quantity; labelIndex++) {
