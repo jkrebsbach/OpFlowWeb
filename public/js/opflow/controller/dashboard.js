@@ -489,6 +489,9 @@ define([
                     itemQuantity = itemQuantity === '' ? 0 : parseInt(itemQuantity);
                     itemAdded = itemAdded === '' ? 0 : parseInt(itemAdded);
 
+                    if (itemSetup < 0) itemSetup = 0;
+                    if (itemUsage < 0) itemUsage = 0;
+
                     var itemTotal = itemUsage + itemAdded;
 
                     totalSetup += itemSetup;
