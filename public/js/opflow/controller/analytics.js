@@ -21,6 +21,7 @@ define([
     'text!opflow/view/analytics/concordance-report-template.html',
     'text!opflow/view/analytics/supply-waste-template.html',
     'text!opflow/view/analytics/supply-open-template.html',
+    'text!opflow/view/analytics/card-redundancy-template.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
     $,
@@ -42,6 +43,7 @@ define([
     concordanceReportTemplate,
     supplyWasteTemplate,
     supplyOpenTemplate,
+    cardRedundancyTemplate,
     reportTemplate
 ) {
     
@@ -66,6 +68,7 @@ define([
     var compiledReportTemplate = hbr.compile(reportTemplate);
     var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
     var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
+    var compiledCardRedundancyTemplate = hbr.compile(cardRedundancyTemplate);
     
     var surgeons;
 
@@ -92,6 +95,7 @@ define([
             renderSupplyOpen(data);
             renderSupplyWaste(data);
             renderSupplyCost(data);
+            renderCardRedundancy(data);
         });
     };
 
@@ -735,6 +739,54 @@ define([
                     $('#please-wait-modal').modal('hide');
 
                     var filename = 'Supply Cost.pdf';
+                    var contentType = 'data: application/pdf';
+                    download(data, filename, contentType);
+                });
+        }
+
+    };
+
+    var renderCardRedundancy = function(data) {
+        var $cardRedundancy = $('#report-content').find('.embedded-report[data-report="Card Instrument Redundancy"]');
+        $cardRedundancy.html(compiledCardRedundancyTemplate(data.Parameters));
+        $cardRedundancy.find('.select2').select2({ width: '400px' })
+            .on('change', refreshCardRedundancyData);
+        
+        $cardRedundancy.on('click', '.run-report', renderCardRedundancyData);
+    };
+
+    var refreshCardRedundancyData = function() {
+        var $cardRedundancy = $('#report-content').find('.embedded-report[data-report="Card Instrument Redundancy"]');
+        var specialtyId = $cardRedundancy.find('.rationalization-specialty').val();
+        
+        refreshSurgeon(specialtyId, $cardRedundancy.find('.rationalization-surgeon'));
+    };
+
+    var renderCardRedundancyData = function() {
+        var $target = $(this);
+        var $cardRedundancy = $('#report-content').find('.embedded-report[data-report="Card Instrument Redundancy"]');
+        var specialtyId = $cardRedundancy.find('.rationalization-specialty').val();
+        var cardId = $cardRedundancy.find('.rationalization-card').val();
+        
+        var type = $target.data('type');
+        $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.cardRedundancy(specialtyId,
+                cardId,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#card-redundancy');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
+            analytics.cardRedundancyExport(specialtyId,
+                cardId,
+                type,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Card Redundancy.pdf';
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
                 });

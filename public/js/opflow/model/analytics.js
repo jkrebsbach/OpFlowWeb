@@ -149,7 +149,18 @@ define([
                 '/api/analytics/supplyCost',
                 {
                     SpecialtyID: specialtyId,
-                    SurgeonID: surgeonId,
+                    SurgeonID: surgeonId
+                },
+                successCallback
+            );
+        },
+
+        cardRedundancy: function(specialtyId, cardId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/cardRedundancy',
+                {
+                    SpecialtyID: specialtyId,
+                    CardID: cardId
                 },
                 successCallback
             );
@@ -282,6 +293,17 @@ define([
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId
+                },
+                successCallback
+            );
+        },
+
+        cardRedundancyExport: function(specialtyId, cardId, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/cardRedundancy/' + type,
+                {
+                    SpecialtyID: specialtyId,
+                    CardID: cardId
                 },
                 successCallback
             );
