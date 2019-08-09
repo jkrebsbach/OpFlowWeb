@@ -37,7 +37,7 @@
                 <a href="#" class="sort-arrow" data-sort-by="tray" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
             <th>
-                % Overlap
+                Includes All Used Instruments
                 <a href="#" class="sort-arrow" data-sort-by="overlapPcnt" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
                 <a href="#" class="sort-arrow" data-sort-by="overlapPcnt" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
@@ -69,7 +69,13 @@
             <td>{{CardDescription}}</td>
             <td>{{SurgeonName}}</td>
             <td>{{TrayName}}</td>
-            <td>{{formatNumber OverlapPcnt 2}} % ({{UsedInstruments}} / {{CurrentTrayItems}})</td>
+            <td>
+                {{#if AllIncluded}}
+                YES
+                {{else}}
+                NO
+                {{/if}}
+            </td>
             <td>{{AuditsComplete}}</td>
             <td>{{TimesUsed}}</td>
             <td>0</td>
