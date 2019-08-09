@@ -22,6 +22,7 @@ define([
     'text!opflow/view/analytics/supply-waste-template.html',
     'text!opflow/view/analytics/supply-open-template.html',
     'text!opflow/view/analytics/card-redundancy-template.html',
+    'text!opflow/view/analytics/excess-inventory-template.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
     $,
@@ -44,6 +45,7 @@ define([
     supplyWasteTemplate,
     supplyOpenTemplate,
     cardRedundancyTemplate,
+    excessInventoryTemplate,
     reportTemplate
 ) {
     
@@ -69,6 +71,7 @@ define([
     var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
     var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
     var compiledCardRedundancyTemplate = hbr.compile(cardRedundancyTemplate);
+    var compiledExcessInventoryTemplate = hbr.compile(excessInventoryTemplate);
     
     var surgeons;
 
@@ -96,6 +99,7 @@ define([
             renderSupplyWaste(data);
             renderSupplyCost(data);
             renderCardRedundancy(data);
+            renderExcessInventory(data);
         });
     };
 
@@ -770,11 +774,13 @@ define([
         var specialtyId = $cardRedundancy.find('.rationalization-specialty').val();
         var surgeonId = $cardRedundancy.find('.rationalization-surgeon').val();
         var cardId = $cardRedundancy.find('.rationalization-card').val();
-        
+
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.cardRedundancy(specialtyId, surgeonId, cardId,
+            analytics.cardRedundancy(specialtyId,
+                surgeonId,
+                cardId,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -782,11 +788,61 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.cardRedundancyExport(specialtyId, surgeonId, cardId, type,
+            analytics.cardRedundancyExport(specialtyId,
+                surgeonId,
+                cardId,
+                type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
                     var filename = 'Card Redundancy.pdf';
+                    var contentType = 'data: application/pdf';
+                    download(data, filename, contentType);
+                });
+        }
+    };
+
+    var renderExcessInventory = function(data) {
+        var $excessInventory = $('#report-content').find('.embedded-report[data-report="Excess Inventory for Finalized Trays"]');
+        $excessInventory.html(compiledExcessInventoryTemplate(data.Parameters));
+        $excessInventory.find('.select2').select2({ width: '400px' })
+            .on('change', refreshExcessInventoryData);
+        
+        $excessInventory.on('click', '.run-report', renderExcessInventoryData);
+    };
+
+    var refreshExcessInventoryData = function() {
+        var $excessInventory = $('#report-content').find('.embedded-report[data-report="Excess Inventory for Finalized Trays"]');
+        var specialtyId = $excessInventory.find('.rationalization-specialty').val();
+        var surgeonId = $excessInventory.find('.rationalization-surgeon').val();
+        
+        refreshSurgeon(specialtyId, $excessInventory.find('.rationalization-surgeon'));
+        refreshCard(surgeonId, $excessInventory.find('.rationalization-card'));
+    };
+
+    var renderExcessInventoryData = function() {
+        var $target = $(this);
+        var $excessInventory = $('#report-content').find('.embedded-report[data-report="Excess Inventory for Finalized Trays"]');
+        var specialtyId = $excessInventory.find('.rationalization-specialty').val();
+        var surgeonId = $excessInventory.find('.rationalization-surgeon').val();
+        var cardId = $excessInventory.find('.rationalization-card').val();
+        
+        var type = $target.data('type');
+        $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.excessInventory(specialtyId, surgeonId, cardId,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#excess-inventory');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
+            analytics.excessInventoryExport(specialtyId, surgeonId, cardId, type,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Excess Inventory.pdf';
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
                 });

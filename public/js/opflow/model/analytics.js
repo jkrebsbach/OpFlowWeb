@@ -167,6 +167,18 @@ define([
             );
         },
 
+        excessInventory: function(specialtyId, surgeonId, cardId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/excessInventory',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CardID: cardId
+                },
+                successCallback
+            );
+        },
+
         countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/countSummary/pdf',
@@ -302,6 +314,18 @@ define([
         cardRedundancyExport: function(specialtyId, surgeonId, cardId, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/cardRedundancy/' + type,
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CardID: cardId
+                },
+                successCallback
+            );
+        },
+
+        excessInventoryExport: function(specialtyId, surgeonId, cardId, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/excessInventory/' + type,
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
