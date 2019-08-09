@@ -628,7 +628,7 @@ define([
 
     var renderSupplyOpen = function(data) {
         var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Supply Open vs Used"]');
-        $supplyOpen.html(compiledSupplyWasteTemplate(data.Parameters));
+        $supplyOpen.html(compiledSupplyOpenTemplate(data.Parameters));
         $supplyOpen.find('.select2').select2({ width: '400px' })
             .on('change', refreshSupplyOpenData);
         
