@@ -20,6 +20,7 @@ define([
     'text!opflow/view/analytics/horizontal-output-template.html',
     'text!opflow/view/analytics/concordance-report-template.html',
     'text!opflow/view/analytics/supply-waste-template.html',
+    'text!opflow/view/analytics/supply-open-template.html',
     'text!opflow/view/analytics/report-template.html'
 ], function(
     $,
@@ -40,6 +41,7 @@ define([
     horizontalOutputTemplate,
     concordanceReportTemplate,
     supplyWasteTemplate,
+    supplyOpenTemplate,
     reportTemplate
 ) {
     
@@ -63,6 +65,7 @@ define([
     var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
     var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
+    var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
     
     var surgeons;
 
@@ -86,6 +89,7 @@ define([
             renderTrayScope(data);
             renderInstrumentUsage(data);
             renderConcordanceReport(data);
+            renderSupplyOpen(data);
             renderSupplyWaste(data);
             renderSupplyCost(data);
         });
@@ -615,6 +619,74 @@ define([
                     $('#please-wait-modal').modal('hide');
 
                     var filename = 'Supply Waste.pdf';
+                    var contentType = 'data: application/pdf';
+                    download(data, filename, contentType);
+                });
+        }
+
+    };
+
+    var renderSupplyOpen = function(data) {
+        var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Supply Open vs Used"]');
+        $supplyOpen.html(compiledSupplyWasteTemplate(data.Parameters));
+        $supplyOpen.find('.select2').select2({ width: '400px' })
+            .on('change', refreshSupplyOpenData);
+        
+        $supplyOpen.on('click', '.run-report', renderSupplyOpenData);
+    };
+
+    var refreshSupplyOpenData = function() {
+        var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Supply Open vs Used"]');
+        var specialtyId = $supplyOpen.find('.rationalization-specialty').val();
+        var surgeonId = $supplyOpen.find('.rationalization-surgeon').val();
+        
+        refreshSurgeon(specialtyId, $supplyOpen.find('.rationalization-surgeon'));
+        refreshUsedCard(surgeonId, null, null, $supplyOpen.find('.rationalization-card'));
+    };
+
+    var renderSupplyOpenData = function() {
+        var $target = $(this);
+        var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Supply Open vs Used"]');
+        var specialtyId = $supplyOpen.find('.rationalization-specialty').val();
+        var surgeonId = $supplyOpen.find('.rationalization-surgeon').val();
+        var cardId = $supplyOpen.find('.rationalization-card').val();
+        var itemId = $supplyOpen.find('.rationalization-item').val();
+        var minCost = $supplyOpen.find('.rationalization-cost').val();
+        var minOpen = $supplyOpen.find('.rationalization-min-open').val();
+        var minHold = $supplyOpen.find('.rationalization-min-cost').val();
+        var groupBy = $supplyOpen.find('.rationalization-group').val();
+        
+        var type = $target.data('type');
+        $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.supplyOpen(specialtyId,
+                surgeonId,
+                cardId,
+                itemId,
+                minCost,
+                minOpen,
+                minHold,
+                groupBy,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#supply-open');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
+            analytics.supplyOpenExport(specialtyId,
+                surgeonId,
+                cardId,
+                itemId,
+                minCost,
+                minOpen,
+                minHold,
+                groupBy,
+                type,
+                function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Supply Open.pdf';
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
                 });
