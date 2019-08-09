@@ -1671,7 +1671,7 @@ define([
                         $('#cpt-code-' + (cptIndex + 1)).val(cptCode.CptCode);
                     });
                     
-                    $('#counts-comment').val(surgery.CountsComment);
+                    $('#count-comments').val(surgery.CountsComment);
 
                     // make appropriate tab active
                     if (activeCountTab == null)
