@@ -40,7 +40,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             SharpCount: null,
             NeedleCount: null,
             LapCount: null,
-            SpecimenCount: null
+            SpecimenCount: null,
+            CountComments: null
         };
     }
 
@@ -86,6 +87,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.NeedleCount = source.NeedleCount;
             this.LapCount = source.LapCount;
             this.SpecimenCount = source.SpecimenCount;
+            this.CountComments = source.CountComments;
         },
 
         /**
@@ -554,7 +556,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param updatedCounts
          * @param successCallback
          */
-        updateItemUsedQuantity: function (surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedAnswers, surgeryCpts, successCallback) {
+        updateItemUsedQuantity: function (surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedAnswers, surgeryCpts, countComments, successCallback) {
             opflowXhr.post(
                 '/api/surgery/updateCountsUsages?' + $.param(
                     {
@@ -565,7 +567,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     InstrumentCounts: updatedInstrumentCounts,
                     ProposedCounts: updatedProposedCounts,
                     Answers: updatedAnswers,
-                    SurgeryCpts: surgeryCpts
+                    SurgeryCpts: surgeryCpts,
+                    CountComments: countComments
                 },
                 successCallback
             );

@@ -449,10 +449,11 @@ define([
             surgeryCpts.push($('#cpt-code-1').val());
             surgeryCpts.push($('#cpt-code-2').val());
             surgeryCpts.push($('#cpt-code-3').val());
+            surgery.CountComments = $('#count-comments').val();
 
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedAnswers, surgeryCpts, function (data) {
+            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedAnswers, surgeryCpts, surgery.CountComments, function (data) {
                 window.location.reload();
             });
         };
@@ -1669,6 +1670,8 @@ define([
                     $.each(data.CptCodes, function(cptIndex, cptCode) {
                         $('#cpt-code-' + (cptIndex + 1)).val(cptCode.CptCode);
                     });
+                    
+                    $('#counts-comment').val(surgery.CountsComment);
 
                     // make appropriate tab active
                     if (activeCountTab == null)
