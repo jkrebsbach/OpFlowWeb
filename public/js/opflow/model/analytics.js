@@ -155,11 +155,12 @@ define([
             );
         },
 
-        cardRedundancy: function(specialtyId, cardId, successCallback) {
+        cardRedundancy: function(specialtyId, surgeonId, cardId, successCallback) {
             opflowXhr.post(
                 '/api/analytics/cardRedundancy',
                 {
                     SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
                     CardID: cardId
                 },
                 successCallback
@@ -298,11 +299,12 @@ define([
             );
         },
 
-        cardRedundancyExport: function(specialtyId, cardId, type, successCallback) {
+        cardRedundancyExport: function(specialtyId, surgeonId, cardId, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/cardRedundancy/' + type,
                 {
                     SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
                     CardID: cardId
                 },
                 successCallback

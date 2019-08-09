@@ -758,21 +758,23 @@ define([
     var refreshCardRedundancyData = function() {
         var $cardRedundancy = $('#report-content').find('.embedded-report[data-report="Card Instrument Redundancy"]');
         var specialtyId = $cardRedundancy.find('.rationalization-specialty').val();
+        var surgeonId = $cardRedundancy.find('.rationalization-surgeon').val();
         
         refreshSurgeon(specialtyId, $cardRedundancy.find('.rationalization-surgeon'));
+        refreshCard(surgeonId, $cardRedundancy.find('.rationalization-card'));
     };
 
     var renderCardRedundancyData = function() {
         var $target = $(this);
         var $cardRedundancy = $('#report-content').find('.embedded-report[data-report="Card Instrument Redundancy"]');
         var specialtyId = $cardRedundancy.find('.rationalization-specialty').val();
+        var surgeonId = $cardRedundancy.find('.rationalization-surgeon').val();
         var cardId = $cardRedundancy.find('.rationalization-card').val();
         
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.cardRedundancy(specialtyId,
-                cardId,
+            analytics.cardRedundancy(specialtyId, surgeonId, cardId,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -780,9 +782,7 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.cardRedundancyExport(specialtyId,
-                cardId,
-                type,
+            analytics.cardRedundancyExport(specialtyId, surgeonId, cardId, type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
