@@ -373,6 +373,7 @@ define(['jquery',
                 $('.edit-tray-phase').val(data.ProposedTray.TrayProposalPhaseID);
                 
                 $('#tray-configuration-list #items').html(compiledConfigItemList(data));
+                $('#tray-card-list').html('Click Refresh...');
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data));
                 $('#tray-configuration-list #tray-count-list').html(compiledCountList(data));
 
