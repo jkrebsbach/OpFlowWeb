@@ -114,8 +114,6 @@
                         <ul class="nav nav-tabs">
                             <li class="active"><a data-toggle="tab" href="#tray-config">Item Configuration</a></li>
                             <li><a data-toggle="tab" href="#compare">Item Comparison</a></li>
-                            <li style="display: none;"><a data-toggle="tab" href="#detail">Item Comparison - Detailed</a></li>
-                            <li style="display: none;"><a data-toggle="tab" href="#venn">Venn Diagram</a></li>
                             <li><a data-toggle="tab" href="#audit-summary">Item Summary</a></li>
                         </ul>
                         <div class="tab-content">
@@ -159,23 +157,6 @@
                                 <h4>Tray Comparison for <span class="config-tray-name">NOT SELECTED</span></h4>
                                 <div id="tray-comparison-header"></div>
                                 <div id="tray-comparison-list"></div>
-                            </div>
-                            <div id="detail" class="tab-pane">
-                                <h4>Detailed Comparison for <span class="config-tray-name">NOT SELECTED</span></h4>
-                                <div id="tray-detail-header"></div>
-                                <div id="tray-detail-list"></div>
-                            </div>
-                            <div id="venn" class="tab-pane">
-                                <h4>Overlap Analysis for <span class="config-tray-name">NOT SELECTED</span></h4>
-                                <div id="tray-venn-header"></div>
-                                <div id="venn-summary"></div>
-                                <svg id="venn-canvas" width="1800" height="2400">
-                                    <circle cx="605" cy="605" r="600" stroke="green" stroke-width="2" fill="white" style="fill-opacity: .25" />
-                                    <circle cx="1200" cy="605" r="600" stroke="purple" stroke-width="2" fill="white" style="fill-opacity: .25" />
-                                    <text x="200" y="200" font-weight="bolder">Proposed</text>
-                                    <text x="1250" y="200" font-weight="bolder">Trays</text>
-                                    <text x="800" y="200" font-weight="bolder">Shared</text>
-                                </svg>
                             </div>
                             <div id="audit-summary" class="tab-pane">
                                 <div id="tray-audit-summary-header"></div>
