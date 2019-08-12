@@ -624,8 +624,11 @@ define(['jquery',
             var $target = $(this);
             cardSortField = $target.data('sort-by');
             cardSortDir = $target.data('sort-dir');
-
+            
+            $('#please-wait-modal').modal('show');
             trayRationalization.getCardOverlap(trayProposalId, overlapPcnt, cardSortField, cardSortDir, function(data) {
+                $('#please-wait-modal').modal('hide');
+
                 $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
             });
         };
