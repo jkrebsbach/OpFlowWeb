@@ -276,11 +276,12 @@ define([
                 roomGroupId,
                 cardId,
                 order,
+                type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var filename = 'Count Summary.pdf';
-                    var contentType = 'data: application/pdf';
+                    var filename = 'Count Summary.' + type;
+                    var contentType = 'data: application/' + type;
                     download(data, filename, contentType);
                 });
         }
@@ -583,11 +584,12 @@ define([
                 cardId,
                 instruments,
                 order,
+                type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var filename = 'Concordance Report.pdf';
-                    var contentType = 'data: application/pdf';
+                    var filename = 'Concordance Report.' + type;
+                    var contentType = 'data: application/' + type;
                     download(data, filename, contentType);
                 });
         }

@@ -179,9 +179,9 @@ define([
             );
         },
 
-        countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
+        countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, order, type, successCallback) {
             opflowXhr.putFileRequest(
-                '/api/analytics/countSummary/pdf',
+                '/api/analytics/countSummary/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
@@ -250,9 +250,9 @@ define([
             );
         },
 
-        concordanceReportExport: function(specialtyId, surgeonId, procedureId, trayId, cardId, instruments, order, successCallback) {
+        concordanceReportExport: function(specialtyId, surgeonId, procedureId, trayId, cardId, instruments, order, type, successCallback) {
             opflowXhr.putFileRequest(
-                '/api/analytics/concordanceReport/PDF',
+                '/api/analytics/concordanceReport/' + type,
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
