@@ -216,9 +216,6 @@ define(['jquery',
 
                 if (data.ReadOnly) {
                     $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');
-                    $('.tray-edit-btn').hide();
-                } else {
-                    $('.tray-edit-btn').show();
                 }
 
                 $.each($('select.initializable'), function (index, select) {
