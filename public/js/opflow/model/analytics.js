@@ -167,13 +167,11 @@ define([
             );
         },
 
-        excessInventory: function(specialtyId, surgeonId, cardId, successCallback) {
+        excessInventory: function(proposedTrayId, successCallback) {
             opflowXhr.post(
                 '/api/analytics/excessInventory',
                 {
-                    SpecialtyID: specialtyId,
-                    SurgeonID: surgeonId,
-                    CardID: cardId
+                    ProposedTrayID: proposedTrayId
                 },
                 successCallback
             );
@@ -323,13 +321,11 @@ define([
             );
         },
 
-        excessInventoryExport: function(specialtyId, surgeonId, cardId, type, successCallback) {
+        excessInventoryExport: function(proposedTrayId, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/excessInventory/' + type,
                 {
-                    SpecialtyID: specialtyId,
-                    SurgeonID: surgeonId,
-                    CardID: cardId
+                    ProposedTrayID: proposedTrayId
                 },
                 successCallback
             );

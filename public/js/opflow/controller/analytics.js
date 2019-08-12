@@ -823,14 +823,12 @@ define([
     var renderExcessInventoryData = function() {
         var $target = $(this);
         var $excessInventory = $('#report-content').find('.embedded-report[data-report="Excess Inventory for Finalized Trays"]');
-        var specialtyId = $excessInventory.find('.rationalization-specialty').val();
-        var surgeonId = $excessInventory.find('.rationalization-surgeon').val();
-        var cardId = $excessInventory.find('.rationalization-card').val();
+        var proposedTrayId = $excessInventory.find('.rationalization-proposed').val();
         
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.excessInventory(specialtyId, surgeonId, cardId,
+            analytics.excessInventory(proposedTrayId,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -838,7 +836,7 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.excessInventoryExport(specialtyId, surgeonId, cardId, type,
+            analytics.excessInventoryExport(proposedTrayId, type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
