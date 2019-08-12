@@ -97,6 +97,7 @@ define(['jquery',
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
         $('#tray-configuration-header').on('click', '#tray-status-history-btn', showTrayStatusHistory);
         $('#cards').on('click', '.sort-arrow', sortCards);
+        $('#cards').on('click', '.refresh-config-btn', sortCards);
         
         $('#tray-configuration-list').on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
         $('#tray-configuration-list').on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
@@ -105,7 +106,6 @@ define(['jquery',
         $('#tray-configuration-list').on('click', '.save-tray-card-btn', saveTrayCardConfiguration);
         $('#tray-configuration-list').on('click', '.export-configuration-card-btn', exportCardConfiguration);
         $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
-        $('#tray-configuration-list').on('click', '.refresh-config-btn', setupConfiguration);
         $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
         $('#tray-configuration-list').on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
         $('#tray-configuration-list').on('click', '#proposal-history-switch', toggleHistoryVisibility);
@@ -373,7 +373,6 @@ define(['jquery',
                 $('.edit-tray-phase').val(data.ProposedTray.TrayProposalPhaseID);
                 
                 $('#tray-configuration-list #items').html(compiledConfigItemList(data));
-                $('#tray-configuration-list #cards').html(compiledConfigCardList(data));
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data));
                 $('#tray-configuration-list #tray-count-list').html(compiledCountList(data));
 
