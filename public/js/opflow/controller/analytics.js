@@ -855,7 +855,7 @@ define([
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.excessInventory(specialtyId, proposedTrayId, group,
+            analytics.excessInventory(specialtyId, proposedTrayId, groupBy,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -863,7 +863,7 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.excessInventoryExport(specialtyId, proposedTrayId, group, type,
+            analytics.excessInventoryExport(specialtyId, proposedTrayId, groupBy, type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
