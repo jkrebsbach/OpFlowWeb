@@ -803,6 +803,7 @@ define([
         var specialtyId = $cardRedundancy.find('.rationalization-specialty').val();
         var surgeonId = $cardRedundancy.find('.rationalization-surgeon').val();
         var cardId = $cardRedundancy.find('.rationalization-card').val();
+        var minQty = $cardRedundancy.find('.rationalization-minimum').val();
 
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
@@ -810,6 +811,7 @@ define([
             analytics.cardRedundancy(specialtyId,
                 surgeonId,
                 cardId,
+                minQty,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -820,6 +822,7 @@ define([
             analytics.cardRedundancyExport(specialtyId,
                 surgeonId,
                 cardId,
+                minQty,
                 type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
