@@ -74,6 +74,7 @@ define([
     var compiledExcessInventoryTemplate = hbr.compile(excessInventoryTemplate);
     
     var surgeons;
+    var proposedTrays;
 
     var init = function() {
         var $contentAppHeading = $('#content-app-heading');
@@ -88,6 +89,7 @@ define([
             $('#report-content').html(compiledReportTemplate(data));
 
             surgeons = data.Parameters.Surgeons;
+            proposedTrays = data.Parameters.ProposedTrays;
 
             renderCountSummary(data);
             renderCountSummaryByCard(data);
@@ -182,6 +184,31 @@ define([
         
         $cardSelect.val('');
         $cardSelect.trigger('change');
+    };
+
+    var refreshProposedTray = function(specialtyId, $traySelect) {
+        var specialty = $traySelect.data('specialty-id');
+        
+        var specialtySame = ($(specialtyId).not(specialty).length === 0 && $(specialty).not(specialtyId).length === 0);
+        
+        if (specialtySame)
+            return;
+        
+        $traySelect.data('specialty-id', specialtyId);
+         
+        $traySelect.empty();
+        
+        $.each(proposedTrays, function(idx, proposedTray) {
+            if (specialtyId != null && proposedTray.SpecialtyID != null && !specialtyId.includes(proposedTray.SpecialtyID.toString())) {
+                return true;
+            }
+
+            var trayData = new Option( proposedTray.TrayName, proposedTray.ProposedTrayID, false, false);
+            $traySelect.append(trayData);
+        });
+        
+        $traySelect.val('');
+        $traySelect.trigger('change');
     };
 
     var selectSurgeons = function(event) {
@@ -814,21 +841,21 @@ define([
     var refreshExcessInventoryData = function() {
         var $excessInventory = $('#report-content').find('.embedded-report[data-report="Excess Inventory for Finalized Trays"]');
         var specialtyId = $excessInventory.find('.rationalization-specialty').val();
-        var surgeonId = $excessInventory.find('.rationalization-surgeon').val();
         
-        refreshSurgeon(specialtyId, $excessInventory.find('.rationalization-surgeon'));
-        refreshCard(surgeonId, $excessInventory.find('.rationalization-card'));
+        refreshProposedTray(specialtyId, $excessInventory.find('.rationalization-proposed'));
     };
 
     var renderExcessInventoryData = function() {
         var $target = $(this);
         var $excessInventory = $('#report-content').find('.embedded-report[data-report="Excess Inventory for Finalized Trays"]');
+        var specialtyId = $excessInventory.find('.rationalization-specialty').val();
         var proposedTrayId = $excessInventory.find('.rationalization-proposed').val();
+        var groupBy = $excessInventory.find('.rationalization-group').val();
         
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.excessInventory(proposedTrayId,
+            analytics.excessInventory(specialtyId, proposedTrayId, group,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -836,7 +863,7 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.excessInventoryExport(proposedTrayId, type,
+            analytics.excessInventoryExport(specialtyId, proposedTrayId, group, type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
