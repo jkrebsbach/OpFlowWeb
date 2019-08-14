@@ -87,7 +87,6 @@ define(['jquery',
                 format: 'MM/DD/YYYY'
             });
 
-            setupConfiguration();
             loadAuditSummary();
         });
     };
