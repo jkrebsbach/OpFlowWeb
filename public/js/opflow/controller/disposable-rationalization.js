@@ -54,6 +54,7 @@ define(['jquery',
         
         $('#watch-list-modal').on('click', '#watch-clear-btn', clearWatchList);
         $('#watch-list-modal').on('click', '#watch-refresh-btn', filterWatchList);
+        $('#watch-list-modal').on('change', '.proposal-count-switch', toggleCountNeeded);
         
         refreshPage();
     };
@@ -144,7 +145,17 @@ define(['jquery',
                 $('#watch-list-pnl').html(compiledWatchList(data));
             });
         };
-        
+
+        var toggleCountNeeded = function(e) {
+            var $toggle = $(this);
+            var itemId = $toggle.data('item-id');
+            var countNeeded = $toggle.is(':checked');
+
+            itemRationalization.setCountNeeded(itemId, countNeeded, function(data) {
+               // no action needed 
+            });
+        };
+
         var loadAuditSummary = function() {
             var trayId = $('#audit-summary-filter-tray').val();
             var auditType = $('#audit-summary-filter-type').val();

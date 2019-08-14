@@ -31,6 +31,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        setCountNeeded: function (itemId, countNeeded, successCallback) {
+            opflowXhr.put(
+                '/api/itemRationalization/countNeeded?' + $.param({
+                    itemId: itemId,
+                    countNeeded: countNeeded
+                }),
+                {
+                },
+                successCallback
+            );
         }
     };
 });

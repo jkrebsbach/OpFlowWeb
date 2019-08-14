@@ -10,12 +10,12 @@
         </thead>
         <tbody class="tray-configuration-instruments">
             {{#each this}}
-            <tr data-instrument-id="{{InstrumentID}}" class="instrument-row">
+            <tr class="instrument-row">
                 <td>{{ItemDescription}}</td>
                 <td>${{formatNumber UnitCost 2}}</td>
                 <td>
                     <label class="switch switch-sm">
-                        <input class="proposal-count-switch" type="checkbox"
+                        <input class="proposal-count-switch" type="checkbox" data-item-id="{{ItemID}}"
                                {{#if CountNeeded}}
                                checked="checked"
                                {{/if}}
