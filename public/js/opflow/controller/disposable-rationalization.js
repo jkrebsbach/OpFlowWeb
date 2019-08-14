@@ -17,6 +17,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-count-list.html', 
         'text!opflow/view/tray-rationalization/tray-approval-template.html', 
+        'text!opflow/view/item-rationalization/item-audit-search-modal.html', 
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html', 
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
@@ -24,7 +25,7 @@ define(['jquery',
         editModalTemplate, editWatchListTemplate,
         configurationHeaderTemplate, configurationItemListTemplate,  
         auditListTemplate, countListTemplate, approvalTemplate,  
-        auditHeaderTemplate, auditSummaryListTemplate) {
+        auditSearchModal, auditHeaderTemplate, auditSummaryListTemplate) {
 
         var compiledModalTemplate = hbr.compile(editModalTemplate);
         var compiledWatchList = hbr.compile(editWatchListTemplate);
@@ -33,6 +34,7 @@ define(['jquery',
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledCountList = hbr.compile(countListTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
+        var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditHdr = hbr.compile(auditHeaderTemplate);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
 
@@ -57,12 +59,15 @@ define(['jquery',
         $('#watch-list-modal').on('click', '#watch-refresh-btn', filterWatchList);
         $('#watch-list-modal').on('change', '.proposal-count-switch', toggleCountNeeded);
         
+        $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
+        $('#counts').on('click', '.add-case-btn', showSearchCountCase);
+
         refreshPage();
     };
 
     var refreshPage = function () {
 
-        trayRationalization.getTrayRationalization(function(data) {
+        itemRationalization.getSummary(function(data) {
             proposals = data.Proposals;
             specialties = data.Specialties;
             types = data.Types;
@@ -73,6 +78,7 @@ define(['jquery',
             $('#tray-audit-summary-header').html(compiledAuditHdr(data));
 
             $('#watch-list-modal').html(compiledModalTemplate(data));
+            $('#item-audit-modal').html(compiledAuditSearch(data));
             
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
@@ -172,6 +178,20 @@ define(['jquery',
             itemRationalization.setCountNeeded(itemId, countNeeded, function(data) {
                // no action needed 
             });
+        };
+
+        var showSearchAuditCase = function() {
+            $('#item-audit-modal').find('.modal-title').text('Add Case for Audit');
+            $('.audit-case-search-btn').data('target', 'A');
+            $('.add-selected-cases-btn').data('target', 'A');
+            $('#item-audit-modal').modal('show');
+        };
+
+        var showSearchCountCase = function() {
+            $('#item-audit-modal').find('.modal-title').text('Add Case for Counting');
+            $('.audit-case-search-btn').data('target', 'A');
+            $('.add-selected-cases-btn').data('target', 'C');
+            $('#item-audit-modal').modal('show');
         };
 
         var loadAuditSummary = function() {

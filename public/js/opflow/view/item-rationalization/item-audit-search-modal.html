@@ -1,0 +1,110 @@
+<div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-title">
+                <div class="row">
+                    <div class="col col-10 col-lg-10 p-lg">
+                        <h5 class="modal-title">Add Case for Audit</h5>
+                    </div>
+                    <div class="col col-2 col-lg-2 p-lg">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xs-2">
+                        Specialty
+                    </div>
+                    <div class="col-xs-4">
+                        <select type="text" class="form-control audit-case-specialty select2">
+                            <option value=""></option>
+                            {{#each Specialties}}
+                            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <div class="col-xs-2">
+                        Tray
+                    </div>
+                    <div class="col-xs-4">
+                        <select type="text" class="form-control audit-case-tray select2">
+                            <option value=""></option>
+                            {{#each Trays}}
+                            <option value="{{ItemID}}">{{ItemDescription}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-2">
+                        Surgeon
+                    </div>
+                    <div class="col-xs-4">
+                        <select type="number" class="form-control audit-case-surgeon select2">
+                            <option value=""></option>
+                            {{#each Surgeons}}
+                            <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <div class="col-xs-2">
+                        Card
+                    </div>
+                    <div class="col-xs-4">
+                        <select type="number" class="form-control audit-case-card select2">
+                            <option value="">Select surgeon</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-2">
+                        Begin Date
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="input-group date datepicker">
+                            <input class="audit-case-begin-date form-control" type="text">
+                            <div class="input-group-addon" title="Calendar view">
+                                <i class="fa fa-calendar" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-2">
+                        End Date
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="input-group date datepicker">
+                            <input class="audit-case-end-date form-control" type="text">
+                            <div class="input-group-addon" title="Calendar view">
+                                <i class="fa fa-calendar" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-2">
+
+                    </div>
+                    <div class="col-xs-4">
+
+                    </div>
+                    <div class="col-xs-2">
+
+                    </div>
+                    <div class="col-xs-4">
+                        <button type="button" class="btn btn-success audit-case-search-btn">Search</button>
+                    </div>
+                </div>
+            </div>
+            <div id="tray-audit-search-pnl"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-success add-selected-cases-btn">Add Selected Cases</button>
+        </div>
+    </div>
+</div>
