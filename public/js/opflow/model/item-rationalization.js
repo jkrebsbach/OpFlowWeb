@@ -9,11 +9,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
     // Public API
     return {
         
-        getItems: function (specialtyId, minCost, maxCost, successCallback) {
+        getItems: function (specialtyId, surgeonId, minCost, maxCost, successCallback) {
             opflowXhr.get(
                 '/api/itemRationalization/item',
                 {
                     specialtyId: specialtyId,
+                    surgeonId: surgeonId,
                     minCost: minCost,
                     maxCost: maxCost
                 },

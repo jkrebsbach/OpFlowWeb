@@ -11,6 +11,17 @@
         </select>
     </div>
     <div class="col-xs-2">
+        Surgeon:
+        <select id="item-surgeon-filter" class="form-control item-filter">
+            <option value="">Select...</option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">
+                {{Title}} {{LastName}}, {{FirstName}}
+            </option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-2">
         Min Cost:
         <input type="number" id="item-min-cost" class="form-control item-filter" value="1000" />
     </div>
