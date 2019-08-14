@@ -8,32 +8,28 @@ define(['jquery',
         'lodash',
         'datepicker',
         'select2',
-        'opflow/controller/tray-rationalization-partial',
         'opflow/model/item-rationalization',
         'opflow/model/tray-rationalization',
         'text!opflow/view/item-rationalization/watch-list-modal-template.html', 
+        'text!opflow/view/item-rationalization/watch-list-modal-item-list.html', 
         'text!opflow/view/item-rationalization/item-configuration-header.html', 
         'text!opflow/view/item-rationalization/item-configuration-item-list.html',  
-        'text!opflow/view/tray-rationalization/tray-detail-list.html',
-        'text!opflow/view/tray-rationalization/tray-detail-additional.html',
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-count-list.html', 
         'text!opflow/view/tray-rationalization/tray-approval-template.html', 
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html', 
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        trayRationalizationPartial, itemRationalization, trayRationalization, 
-        editModalTemplate, 
+        itemRationalization, trayRationalization, 
+        editModalTemplate, editWatchListTemplate,
         configurationHeaderTemplate, configurationItemListTemplate,  
-        detailListTemplate, detailAdditionalTemplate,   
         auditListTemplate, countListTemplate, approvalTemplate,  
         auditHeaderTemplate, auditSummaryListTemplate) {
 
         var compiledModalTemplate = hbr.compile(editModalTemplate);
+        var compiledWatchList = hbr.compile(editWatchListTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
-        var compiledDetailList = hbr.compile(detailListTemplate);
-        var compiledDetailAdditional = hbr.compile(detailAdditionalTemplate);
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledCountList = hbr.compile(countListTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
@@ -56,44 +52,13 @@ define(['jquery',
         $('#item-configuration-header').on('click', '#filter-refresh-btn', setupConfiguration);
         $('#item-configuration-header').on('click', '#update-watch-btn', editWatchList);
         
+        $('#watch-list-modal').on('click', '#watch-clear-btn', clearWatchList);
+        $('#watch-list-modal').on('click', '#watch-refresh-btn', filterWatchList);
+        
         refreshPage();
     };
 
-    var captureDetail = function() {
-        var trays = new Array();
-        $.each($('.tray-detail-row'), function(idx, dom) {
-            trays.push({
-                Type: $(dom).find('.detail-tray-type').val(),
-                ItemID: $(dom).find('.detail-tray').val()
-            });
-        });
-
-        var result = {
-            Trays: trays
-        };
-
-        return result;
-    };
-
-        var applyDetail = function(detailData) {
-            if (detailData.Trays == null)
-                return;
-
-            var trays = $('.tray-detail-row');
-            $.each(detailData.Trays, function(idx, tray) { 
-                if (trays.length <= idx) {
-                    addDetailTray();
-                    trays = $('.tray-detail-row');
-                }
-                var $tray = $(trays[idx]);
-                $tray.find('.detail-tray-type').val(tray.Type);
-                applyTrayDetailFilter($tray);
-                $tray.find('.detail-tray').val(tray.ItemID);
-            });
-        };
-
     var refreshPage = function () {
-        var detailData = captureDetail();
 
         trayRationalization.getTrayRationalization(function(data) {
             proposals = data.Proposals;
@@ -102,8 +67,6 @@ define(['jquery',
             surgeons = data.Surgeons;
             collections = data.Collections;
             
-            trayRationalizationPartial.init(specialties, null, surgeons, null, null, refreshPage);
-            
             $('#item-configuration-header').html(compiledConfigHdr(data));
             $('#tray-audit-summary-header').html(compiledAuditHdr(data));
 
@@ -111,36 +74,15 @@ define(['jquery',
             
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
-
-            applyDetail(detailData);
-
+            
             $('.datepicker').datetimepicker({
                 format: 'MM/DD/YYYY'
             });
 
-            $('#tray-detail-header .select2').select2({ width: '400px' })
-                .on('change', loadDetail);
-            
-            $('#tray-audit-modal .select2').select2({ width: '400px' });
-
-            $('#tray-audit-summary-header .select2').select2({ width: '400px' })
-                .on('change', loadAuditSummary);
-            
             setupConfiguration();
             loadAuditSummary();
         });
     };
-
-        var editWatchList = function(e) {
-            $('#watch-list-modal').modal('show');
-        };
-
-        var clearFilter = function() {
-            $('.item-filter').val('');
-            $('#item-min-cost').val('1000');
-
-            setupConfiguration();
-        };
 
         var setupConfiguration = function() {
             var configurationTab = $('#item-configuration-list .nav-tabs li.active a').attr('href');
@@ -162,13 +104,7 @@ define(['jquery',
                 $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data));
                 $('#item-configuration-list #tray-count-list').html(compiledCountList(data));
                 $('#item-configuration-list #tray-approval').html(compiledApprovalTemplate(data));
-
-                toggleApprovalFilter();
-
-                if (data.ReadOnly) {
-                    $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');
-                }
-
+                
                 $.each($('select.initializable'), function (index, select) {
                     var $select = $(select);
                     $select.val($select.data('original-value'));
@@ -179,94 +115,36 @@ define(['jquery',
                 }
             });
         };
-        
-        var toggleApprovalFilter = function() {
-            var toggle = $('.approval-filter-select').val();
-            var $elements = $('#tray-configuration-list #tray-approval').find('.uncounted-card');
 
-            if (toggle == 'A') {
-                $elements.show();
-            } else {
-                $elements.hide();
-            }
+        var editWatchList = function(e) {
+            $('#watch-list-modal').modal('show');
         };
 
+        var clearFilter = function() {
+            $('.item-filter').val('');
+            $('#item-min-cost').val('1000');
 
-        var loadDetail = function() {
-            var proposedTrayId = $('.configure-tray-select').val();
-            var cardId = $('.detail-card').val();
-            var trayIds = new Array();
-            $.each($('.tray-detail-row'), function(idx, row) {
-                var $row = $(row);
-                var type = $row.find('.detail-tray-type').val();
-                var trayId = $row.find('.detail-tray').val();
-                if (trayId == '')
-                    return;
-
-                trayIds.push({
-                    Type: type,
-                    ID: trayId
-                });
-            });
-
-            if (cardId == '' && trayIds.length == 0) {
-                $('#tray-detail-list').text('Please select a card or tray for analysis');
-                return;
-            }
-
-            $('#please-wait-modal').modal('show');
-            trayRationalization.trayRationalizationDetail(proposedTrayId, cardId, trayIds, function(data) {
-                var proposedName = $('.configure-tray-select option:selected').text().trim();
-                data.ProposedTray = {
-                    TrayName : proposedName,
-                    Quantity : 23
-                };
-
-                $('#please-wait-modal').modal('hide');
-                $('#tray-detail-list').html(compiledDetailList(data));
-            });
+            setupConfiguration();
         };
 
-        var applyTrayDetailFilter = function($row) {
-            var type = $row.find('.detail-tray-type').val();
-            var options;
-            if (type == 'P') {
-                options = proposals.map(function(proposal) {
-                    return { ID: proposal.TrayProposalID, Name: proposal.TrayName };
-                });
-            } else if (type == 'E') {
-                options = collections.map(function(collection) {
-                    return { ID: collection.ItemID, Name: collection.ItemDescription };
-                });
-            } else {
-                options = trays.map(function(tray) {
-                    return { ID: tray.ItemID, Name: tray.ItemDescription };
-                });
-            }
-
-            var $tray = $row.find('.detail-tray');
-            $tray.empty();
-            var option = '<option value="">Choose</option>';
-            $.each(options, function(idx, value) {
-                option += '<option value="' + value.ID + '">' + value.Name + '</option>';
-            });
-            $tray.append(option);
+        var clearWatchList = function(e) {
+            $('.item-filter').val('');
+            $('#watch-min-cost').val('1000');
         };
 
-        var addDetailTray = function(e) {
-            e.preventDefault();
-            var $row = $(this).closest('div.row');
-            $row.after(compiledDetailAdditional({ Trays: trays }));
-
+        var filterWatchList = function() {
+            var itemName = $('#watch-description').val();
+            var minCost = $('#watch-min-cost').val();
+            var maxCost = $('#watch-max-cost').val();
             
-            $row.parent().find('.select2').select2({ width: '400px'})
-                .on('change', loadDetail);;
+            $('#please-wait-modal').modal('show');
+            itemRationalization.searchItems(itemName, minCost, maxCost, function(data) {
+                $('#please-wait-modal').modal('hide');
+
+                $('#watch-list-pnl').html(compiledWatchList(data));
+            });
         };
-
         
-        
-
-
         var loadAuditSummary = function() {
             var trayId = $('#audit-summary-filter-tray').val();
             var auditType = $('#audit-summary-filter-type').val();

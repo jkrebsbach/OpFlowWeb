@@ -1,0 +1,26 @@
+<div>
+    <table class="table">
+        <thead>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Cost</th>
+                <th>Count Required</th>
+            </tr>
+        </thead>
+        <tbody class="tray-configuration-instruments">
+            {{#each this}}
+            <tr data-instrument-id="{{InstrumentID}}" class="instrument-row">
+                <td>{{ItemDescription}}</td>
+                <td>${{formatNumber UnitCost 2}}</td>
+                <td>
+                    <label class="switch switch-sm">
+                        <input class="proposal-count-switch" type="checkbox">
+                        <span></span>
+                    </label>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

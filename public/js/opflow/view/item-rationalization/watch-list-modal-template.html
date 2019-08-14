@@ -18,15 +18,8 @@
             <div class="container">
                 <div class="row">
                     <div class="col-xs-2">
-                        Service Line:
-                        <select id="watch-specialty-filter" class="form-control item-filter">
-                            <option value="">Select...</option>
-                            {{#each Specialties}}
-                            <option value="{{SpecialtyID}}">
-                                {{SpecialtyName}}
-                            </option>
-                            {{/each}}
-                        </select>
+                        Item Name:
+                        <input id="watch-description" class="form-control item-filter"/>
                     </div>
                     <div class="col-xs-2">
                         Min Cost:
@@ -42,7 +35,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-cs-12">
+                    <div id="watch-list-pnl" class="col-cs-12">
                         Search Results...
                     </div>
                 </div>

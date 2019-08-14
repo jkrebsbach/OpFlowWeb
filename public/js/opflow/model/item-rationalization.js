@@ -21,9 +21,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        zzzAAA: function (successCallback) {
+        searchItems: function (itemName, minCost, maxCost, successCallback) {
             opflowXhr.get(
-                '/api/itemRationalization/item',
+                '/api/itemRationalization/search',
                 {
                 },
                 successCallback
