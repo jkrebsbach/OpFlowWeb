@@ -11,7 +11,6 @@ define(['jquery',
         'opflow/controller/tray-rationalization-partial',
         'opflow/model/item-rationalization',
         'opflow/model/tray-rationalization',
-        'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
         'text!opflow/view/item-rationalization/item-configuration-header.html', 
         'text!opflow/view/item-rationalization/item-configuration-item-list.html',  
@@ -28,7 +27,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/analytics-modal-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalizationPartial, itemRationalization, trayRationalization, 
-        traySummaryTemplate, editModalTemplate, 
+        editModalTemplate, 
         configurationHeaderTemplate, configurationItemListTemplate,  
         comparisonHeadertemplate,  
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate,   
@@ -36,7 +35,6 @@ define(['jquery',
         auditSummaryHeader, auditSummaryListTemplate,
         analyticsModalTemplate) {
 
-        var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
@@ -190,8 +188,6 @@ define(['jquery',
 
                 data.Eponyms = eponyms;
                 data.Types = types;
-
-                $('#proposed-tray-summary').html(compiledTraySummaryTemplate(data));
                 
                 $('#item-configuration-list #items').html(compiledConfigItemList(data));
                 $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data));
