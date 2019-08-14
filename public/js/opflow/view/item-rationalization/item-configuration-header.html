@@ -1,7 +1,8 @@
 <div class="row">
     <div class="col-xs-2">
         Service Line:
-        <select id="item-specialty-filter" class="form-control">
+        <select id="item-specialty-filter" class="form-control item-filter">
+            <option value="">Select...</option>
             {{#each Specialties}}
             <option value="{{SpecialtyID}}">
                 {{SpecialtyName}}
@@ -11,15 +12,18 @@
     </div>
     <div class="col-xs-2">
         Min Cost:
-        <input type="number" id="item-min-cost" class="form-control" value="1000" />
+        <input type="number" id="item-min-cost" class="form-control item-filter" value="1000" />
     </div>
     <div class="col-xs-2">
         Max Cost:
-        <input type="number" id="item-max-cost" class="form-control" />
+        <input type="number" id="item-max-cost" class="form-control item-filter" />
     </div>
-    <div class="col-xs-4">
+    <div class="col-xs-2">
         <button id="filter-clear-btn" class="btn">Clear</button>&nbsp;
-        <button id="filter-refresh-btn" class="btn btn-success">Update Watch List Items</button>
+        <button id="filter-refresh-btn" class="btn btn-success">Filter</button>
+    </div>
+    <div class="col-xs-2">
+        <button id="update-watch-btn" class="btn btn-success">Update Watch List Items</button>
     </div>
 </div>
 <br />

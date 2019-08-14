@@ -11,67 +11,50 @@ define(['jquery',
         'opflow/controller/tray-rationalization-partial',
         'opflow/model/item-rationalization',
         'opflow/model/tray-rationalization',
-        'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
+        'text!opflow/view/item-rationalization/watch-list-modal-template.html', 
         'text!opflow/view/item-rationalization/item-configuration-header.html', 
         'text!opflow/view/item-rationalization/item-configuration-item-list.html',  
-        'text!opflow/view/tray-rationalization/tray-comparison-header.html',
-        'text!opflow/view/tray-rationalization/tray-detail-header.html', 
         'text!opflow/view/tray-rationalization/tray-detail-list.html',
         'text!opflow/view/tray-rationalization/tray-detail-additional.html',
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-count-list.html', 
         'text!opflow/view/tray-rationalization/tray-approval-template.html', 
-        'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
-        'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
-        'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
-        'text!opflow/view/tray-rationalization/analytics-modal-template.html' ], 
+        'text!opflow/view/tray-rationalization/tray-audit-summary-header.html', 
+        'text!opflow/view/tray-rationalization/tray-audit-summary-list.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalizationPartial, itemRationalization, trayRationalization, 
         editModalTemplate, 
         configurationHeaderTemplate, configurationItemListTemplate,  
-        comparisonHeadertemplate,  
-        detailHeadertemplate, detailListTemplate, detailAdditionalTemplate,   
-        auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, 
-        auditSummaryHeader, auditSummaryListTemplate,
-        analyticsModalTemplate) {
+        detailListTemplate, detailAdditionalTemplate,   
+        auditListTemplate, countListTemplate, approvalTemplate,  
+        auditHeaderTemplate, auditSummaryListTemplate) {
 
         var compiledModalTemplate = hbr.compile(editModalTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
-        var compiledCompareHdr = hbr.compile(comparisonHeadertemplate);
-        var compiledDetailHdr = hbr.compile(detailHeadertemplate);
         var compiledDetailList = hbr.compile(detailListTemplate);
         var compiledDetailAdditional = hbr.compile(detailAdditionalTemplate);
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledCountList = hbr.compile(countListTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
-        var compiledAuditSearch = hbr.compile(auditSearchModal);
-        var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
+        var compiledAuditHdr = hbr.compile(auditHeaderTemplate);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
-
-        var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
 
         var proposals = null;
         var specialties = null;
-        var categories = null;
-        var eponyms = null;
         var types = null;
-        var trays = null;
         var collections = null;
         var surgeons = null;
-        var questions = null;
-        var vendor = false;
-
-        var proposedTray = null;
+        
     /**
      * Initialize the page.
      * @return void
      */
     var init = function() {
 
-        $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
-        
-        $('#item-configuration-header').on('click', '#item-refresh-btn', setupConfiguration);
+        $('#item-configuration-header').on('click', '#filter-clear-btn', clearFilter);
+        $('#item-configuration-header').on('click', '#filter-refresh-btn', setupConfiguration);
+        $('#item-configuration-header').on('click', '#update-watch-btn', editWatchList);
         
         refreshPage();
     };
@@ -110,38 +93,24 @@ define(['jquery',
         };
 
     var refreshPage = function () {
-        var vennTray1 = $('.venn-tray-1').val();
-        var vennTray2 = $('.venn-tray-2').val();
         var detailData = captureDetail();
 
         trayRationalization.getTrayRationalization(function(data) {
             proposals = data.Proposals;
             specialties = data.Specialties;
-            categories = data.Categories;
-            eponyms = data.Eponyms;
             types = data.Types;
             surgeons = data.Surgeons;
-            trays = data.Trays;
             collections = data.Collections;
-            questions = data.Questions;
-            vendor = data.Vendor;
-
-            trayRationalizationPartial.init(specialties, trays, surgeons, questions, vendor, refreshPage);
+            
+            trayRationalizationPartial.init(specialties, null, surgeons, null, null, refreshPage);
             
             $('#item-configuration-header').html(compiledConfigHdr(data));
+            $('#tray-audit-summary-header').html(compiledAuditHdr(data));
 
-            $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
-            $('#tray-comparison-header').html(compiledCompareHdr(data));
-            $('#tray-detail-header').html(compiledDetailHdr(data));
-            $('#tray-audit-modal').html(compiledAuditSearch(data));
-            $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
-            $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px'});
-
+            $('#watch-list-modal').html(compiledModalTemplate(data));
+            
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
-
-            $('.venn-tray-1').val(vennTray1);
-            $('.venn-tray-2').val(vennTray2);
 
             applyDetail(detailData);
 
@@ -162,14 +131,17 @@ define(['jquery',
         });
     };
 
-        var refreshItemRationalization = function(e) {
-
+        var editWatchList = function(e) {
+            $('#watch-list-modal').modal('show');
         };
 
-        var showAuditProcess = function(e) {
-            $('#audit-protocol-modal').modal('show');
+        var clearFilter = function() {
+            $('.item-filter').val('');
+            $('#item-min-cost').val('1000');
+
+            setupConfiguration();
         };
-        
+
         var setupConfiguration = function() {
             var configurationTab = $('#item-configuration-list .nav-tabs li.active a').attr('href');
 
@@ -180,13 +152,10 @@ define(['jquery',
             var maxCost = $('#item-max-cost').val();
 
             itemRationalization.getItems(specialtyId, minCost, maxCost, function(data) {
-                proposedTray = data.ProposedTray;
-
                 var activeInstruments = _.filter(data.Instruments, instrument => instrument.HistoryType == null);
                 data.Quantity = _.sumBy(activeInstruments, 'Quantity');
                 data.SourceQty = _.sumBy(activeInstruments, 'SourceQty');
 
-                data.Eponyms = eponyms;
                 data.Types = types;
                 
                 $('#item-configuration-list #items').html(compiledConfigItemList(data));
