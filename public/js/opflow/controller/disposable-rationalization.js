@@ -48,11 +48,12 @@ define(['jquery',
      */
     var init = function() {
 
+        $('#item-configuration-header').on('change', '#item-specialty-filter', filterSurgeons);
         $('#item-configuration-header').on('click', '#filter-clear-btn', clearFilter);
         $('#item-configuration-header').on('click', '#filter-refresh-btn', setupConfiguration);
         $('#item-configuration-header').on('click', '#update-watch-btn', editWatchList);
         
-        $('#watch-list-modal').on('click', '#watch-clear-btn', clearWatchList);
+        $('#watch-list-modal').on('click', '#watch-clear-btn', clearFilter);
         $('#watch-list-modal').on('click', '#watch-refresh-btn', filterWatchList);
         $('#watch-list-modal').on('change', '.proposal-count-switch', toggleCountNeeded);
         
@@ -91,10 +92,11 @@ define(['jquery',
             $('#item-configuration-list #items').text('Loading ...');
 
             var specialtyId = $('#item-specialty-filter').val();
+            var surgeonId = $('#item-surgeon-filter').val();
             var minCost = $('#item-min-cost').val();
             var maxCost = $('#item-max-cost').val();
 
-            itemRationalization.getItems(specialtyId, minCost, maxCost, function(data) {
+            itemRationalization.getItems(specialtyId, surgeonId, minCost, maxCost, function(data) {
                 var activeInstruments = _.filter(data.Instruments, instrument => instrument.HistoryType == null);
                 data.Quantity = _.sumBy(activeInstruments, 'Quantity');
                 data.SourceQty = _.sumBy(activeInstruments, 'SourceQty');
@@ -124,13 +126,27 @@ define(['jquery',
         var clearFilter = function() {
             $('.item-filter').val('');
             $('#item-min-cost').val('1000');
+            $('#watch-min-cost').val('1000');
 
-            setupConfiguration();
+            filterSurgeons();
         };
 
-        var clearWatchList = function(e) {
-            $('.item-filter').val('');
-            $('#watch-min-cost').val('1000');
+        var filterSurgeons = function() {
+            var $surgeonSelect = $('#item-surgeon-filter');
+            var specialtyId = $('#item-specialty-filter').val();
+            
+            $surgeonSelect.empty();
+
+            $.each(surgeons, function(idx, surgeon) {
+                if (specialtyId != '' && !specialtyId.includes(surgeon.SpecialtyID.toString())) {
+                    return true;
+                }
+
+                var surgData = new Option( surgeon.Title + ' ' + surgeon.LastName + ', ' + surgeon.FirstName, surgeon.UserID, false, false);
+                $surgeonSelect.append(surgData);
+            });
+            
+            $surgeonSelect.val('');
         };
 
         var filterWatchList = function() {
@@ -138,9 +154,11 @@ define(['jquery',
             var minCost = $('#watch-min-cost').val();
             var maxCost = $('#watch-max-cost').val();
             
+            $('#watch-list-modal').modal('hide');
             $('#please-wait-modal').modal('show');
             itemRationalization.searchItems(itemName, minCost, maxCost, function(data) {
                 $('#please-wait-modal').modal('hide');
+                $('#watch-list-modal').modal('show');
 
                 $('#watch-list-pnl').html(compiledWatchList(data));
             });
