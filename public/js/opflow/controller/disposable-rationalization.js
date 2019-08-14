@@ -13,53 +13,41 @@ define(['jquery',
         'opflow/model/tray-rationalization',
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
-        'text!opflow/view/tray-rationalization/tray-history-list.html', 
         'text!opflow/view/item-rationalization/item-configuration-header.html', 
-        'text!opflow/view/item-rationalization/item-configuration-item-list.html',   
-        'text!opflow/view/tray-rationalization/tray-configuration-card-list.html',  
-        'text!opflow/view/tray-rationalization/tray-comparison-header.html', 
-        'text!opflow/view/tray-rationalization/tray-comparison-list.html',  
+        'text!opflow/view/item-rationalization/item-configuration-item-list.html',  
+        'text!opflow/view/tray-rationalization/tray-comparison-header.html',
         'text!opflow/view/tray-rationalization/tray-detail-header.html', 
         'text!opflow/view/tray-rationalization/tray-detail-list.html',
         'text!opflow/view/tray-rationalization/tray-detail-additional.html',
-        'text!opflow/view/tray-rationalization/tray-venn-header.html',    
-        'text!opflow/view/tray-rationalization/tray-venn-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-count-list.html', 
         'text!opflow/view/tray-rationalization/tray-approval-template.html', 
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
-        'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
         'text!opflow/view/tray-rationalization/analytics-modal-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalizationPartial, itemRationalization, trayRationalization, 
-        traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
-        configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
-        comparisonHeadertemplate, comparisonListTemplate, 
-        detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
-        auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
+        traySummaryTemplate, editModalTemplate, 
+        configurationHeaderTemplate, configurationItemListTemplate,  
+        comparisonHeadertemplate,  
+        detailHeadertemplate, detailListTemplate, detailAdditionalTemplate,   
+        auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, 
         auditSummaryHeader, auditSummaryListTemplate,
         analyticsModalTemplate) {
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
-        var compiledHistoryTemplate = hbr.compile(trayHistoryTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
-        var compiledConfigCardList = hbr.compile(configurationCardListTemplate);
         var compiledCompareHdr = hbr.compile(comparisonHeadertemplate);
-        var compiledCompareList = hbr.compile(comparisonListTemplate);
         var compiledDetailHdr = hbr.compile(detailHeadertemplate);
         var compiledDetailList = hbr.compile(detailListTemplate);
         var compiledDetailAdditional = hbr.compile(detailAdditionalTemplate);
-        var compiledVennHdr = hbr.compile(vennHeaderTemplate);
-        var compiledVennList = hbr.compile(vennListTemplate);
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledCountList = hbr.compile(countListTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
-        var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
 
@@ -147,7 +135,6 @@ define(['jquery',
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
-            $('#tray-venn-header').html(compiledVennHdr(data));
             $('#tray-audit-modal').html(compiledAuditSearch(data));
             $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
             $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px'});
@@ -207,7 +194,6 @@ define(['jquery',
                 $('#proposed-tray-summary').html(compiledTraySummaryTemplate(data));
                 
                 $('#item-configuration-list #items').html(compiledConfigItemList(data));
-                $('#item-configuration-list #cards').html(compiledConfigCardList(data));
                 $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data));
                 $('#item-configuration-list #tray-count-list').html(compiledCountList(data));
                 $('#item-configuration-list #tray-approval').html(compiledApprovalTemplate(data));
