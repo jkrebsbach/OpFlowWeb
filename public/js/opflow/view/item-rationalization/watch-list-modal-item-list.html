@@ -15,7 +15,11 @@
                 <td>${{formatNumber UnitCost 2}}</td>
                 <td>
                     <label class="switch switch-sm">
-                        <input class="proposal-count-switch" type="checkbox">
+                        <input class="proposal-count-switch" type="checkbox"
+                               {{#if CountNeeded}}
+                               checked="checked"
+                               {{/if}}
+                               >
                         <span></span>
                     </label>
                 </td>

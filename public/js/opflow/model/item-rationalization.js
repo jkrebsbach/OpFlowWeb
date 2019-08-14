@@ -25,6 +25,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             opflowXhr.get(
                 '/api/itemRationalization/search',
                 {
+                    itemName: itemName,
+                    minCost: minCost,
+                    maxCost: maxCost
                 },
                 successCallback
             );
