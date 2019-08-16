@@ -82,10 +82,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         exportAudits(target, successCallback) {
-            opflowXhr.downloadFile(
+            opflowXhr.getFile(
                 '/api/itemRationalization/audits/csv',
                 {
-                    surgeries: surgeries,
                     target: target
                 },
                 successCallback
@@ -93,7 +92,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         finishAudit(surgeryId, target, successCallback) {
-            opflowXhr.post(
+            opflowXhr.put(
                 '/api/itemRationalization/auditComplete',
                 {
                     surgeryId: surgeryId,

@@ -257,7 +257,9 @@ define(['jquery',
             var target = $(this).data('target');
             
             itemRationalization.exportAudits(target, function(data) {
-                alert('Export');
+                var filename = 'DisposableExport.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
             });
         };
 
