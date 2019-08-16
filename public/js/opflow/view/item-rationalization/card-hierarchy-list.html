@@ -18,7 +18,7 @@
             <td>{{CardDescription}}</td>
             <td>{{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}</td>
             <td>
-                <select class="card-category form-control">
+                <select class="card-category form-control" data-default="{{CardCategoryID}}">
                     <option value=""></option>
                     {{#each ../Categories}}
                     <option value="{{CategoryID}}">{{CategoryName}}</option>

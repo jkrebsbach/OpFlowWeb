@@ -199,6 +199,15 @@ define(['jquery',
                     Categories: categories
                 };
                 $('#card-hierarchy-list').html(compiledCardList(context));
+
+                var $cards = $('#card-hierarchy-list').find('.card-summary-row');
+                $.each($cards.find('.card-category'), function(idx, dom) {
+                        var defaultVal = $(dom).data('default');
+                        if (defaultVal != '')
+                        {
+                            $(dom).val(defaultVal);
+                        }
+                });
             });
         };
 
@@ -217,8 +226,10 @@ define(['jquery',
                 };
                 cardList.push(card);
             });
-
+            
+            $('#please-wait-modal').modal('show');
             cards.updateCategories(cardList, function(data) {
+                $('#please-wait-modal').modal('hide');
                 alert('Saved');
             });
         };
