@@ -8,56 +8,25 @@
                 Surgeon
             </th>
             <th>
-                Scrub Tech
-            </th>
-            <th>
-                Comments
-            </th>
-            <th>
-                Auditor
+                Category
             </th>
         </tr>
     </thead>
     <tbody>
-        {{#each data}}
-        <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}">
+        {{#each Cards}}
+        <tr class="card-summary-row" data-card-id="{{CardID}}">
             <td>{{CardDescription}}</td>
-            <td>{{SurgeonName}}</td>
+            <td>{{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}</td>
             <td>
-                {{#if AuditUserID}}
-                {{ScrubTechUser}}
-                {{else}}
-                <select class="form-control scrub-tech-user" data-original-value="{{ScrubTechUserID}}">
+                <select class="card-category form-control">
                     <option value=""></option>
-                    {{#each ScrubTechs}}
-                    <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                    {{#each ../Categories}}
+                    <option value="{{CategoryID}}">{{CategoryName}}</option>
                     {{/each}}
                 </select>
-                {{/if}}
-            </td>
-            <td>
-                <textarea class="comments" type="text">{{AuditComments}}</textarea>
-            </td>
-            <td>
-                {{#if AuditUserID}}
-                {{AuditUser}}
-                {{else}}
-                <button type="button" class="btn btn-success col-sm-6 case-audited-btn" data-surgery-id="{{SurgeryID}}" data-target="{{../target}}">
-                    Mark
-                    {{#ifvalue ../target value='A'}}
-                    Audited
-                    {{else}}
-                    Counted
-                    {{/ifvalue}}
-                </button>
-                <a class="nav-link delete-audit-btn" href="#" data-surgery-id="{{SurgeryID}}" data-target="{{../target}}" style="padding-left: 10px;">
-                    <em class="fa fa-trash"></em>
-                </a>
-                {{/if}}
             </td>
         </tr>
         {{/each}}
     </tbody>
 </table>
-<button class="btn btn-success card-update-btn" data-target="{{target}}">Update</button>
-<button class="btn btn-info card-export-btn" data-target="{{target}}">Export CSV</button>
+<button class="btn btn-success card-update-btn">Update</button>

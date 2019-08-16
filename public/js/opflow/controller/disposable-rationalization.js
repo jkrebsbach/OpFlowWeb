@@ -37,6 +37,7 @@ define(['jquery',
         
         var types = null;
         var surgeons = null;
+        var categories = null;
         
     /**
      * Initialize the page.
@@ -51,6 +52,7 @@ define(['jquery',
         
         $('#card-hierarchy-header').on('change', '#card-specialty-filter', filterSurgeons);
         $('#cards').on('click', '#card-search-btn', searchCards);
+        $('#cards').on('click', '.card-update-btn', updateCards);
 
         $('#watch-list-modal').on('click', '#watch-clear-btn', clearFilter);
         $('#watch-list-modal').on('click', '#watch-refresh-btn', filterWatchList);
@@ -75,6 +77,7 @@ define(['jquery',
         itemRationalization.getSummary(function(data) {
             types = data.Types;
             surgeons = data.Surgeons;
+            categories = data.Categories;
             
             $('#item-configuration-list #tray-audit-list').html(compiledAuditList({target: 'A', data: data.Audits}));
             $('#item-configuration-list #tray-count-list').html(compiledAuditList({target: 'C', data: data.Counts}));
@@ -186,9 +189,37 @@ define(['jquery',
         var searchCards = function() {
             var specialtyId = $('#card-specialty-filter').val();
             var surgeonId = $('#card-surgeon-filter').val();
-
+            
+            $('#please-wait-modal').modal('show');
             cards.search(specialtyId, surgeonId, null, function(data) {
-                $('#card-hierarchy-list').html(compiledCardList(data));
+                $('#please-wait-modal').modal('hide');
+
+                var context = {
+                    Cards: data,
+                    Categories: categories
+                };
+                $('#card-hierarchy-list').html(compiledCardList(context));
+            });
+        };
+
+        var updateCards = function() {
+            var $cards = $('#cards').find('.card-summary-row');
+
+            var cardList = new Array();
+            $.each($cards, function(idx, dom) {
+                var $card = $(dom);
+                var cardId = $card.data('card-id');
+                var categoryId = $card.find('.card-category').val();
+
+                var card = {
+                    CardId: cardId,
+                    CardCategoryId: categoryId
+                };
+                cardList.push(card);
+            });
+
+            cards.updateCategories(cardList, function(data) {
+                alert('Saved');
             });
         };
 
