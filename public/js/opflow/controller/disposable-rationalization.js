@@ -233,7 +233,9 @@ define(['jquery',
             });
         };
 
-        var updateAudits = function() {
+        var updateAudits = function(e) {
+            e.preventDefault();
+
             var target = $(this).data('target');
 
             var audits = new Array();
@@ -253,7 +255,9 @@ define(['jquery',
             });
         };
         
-        var exportAuditsCsv = function() {
+        var exportAuditsCsv = function(e) {
+            e.preventDefault();
+
             var target = $(this).data('target');
             
             itemRationalization.exportAudits(target, function(data) {
@@ -263,7 +267,9 @@ define(['jquery',
             });
         };
 
-        var auditCase = function() {
+        var auditCase = function(e) {
+            e.preventDefault();
+
             var $targetAudit = $(this);
             var target = $targetAudit.data('target');
             var surgeryId = $targetAudit.data('surgery-id');
@@ -273,10 +279,13 @@ define(['jquery',
             });
         };
 
-        var deleteAudit = function() {
-            var $targetAudit = $(this);
-            var target = $targetAudit.data('target');
-            var surgeryId = $targetAudit.data('surgery-id');
+        var deleteAudit = function(e) {
+            e.preventDefault();
+
+            var $targetButton = $(this);
+            var $targetAudit = $targetButton.closest('.audit-summary-row');
+            var target = $targetButton.data('target');
+            var surgeryId = $targetButton.data('surgery-id');
 
             var proceed = confirm('Delete this audit?');
 

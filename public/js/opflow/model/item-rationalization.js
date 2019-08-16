@@ -93,10 +93,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         finishAudit(surgeryId, target, successCallback) {
             opflowXhr.put(
-                '/api/itemRationalization/auditComplete',
-                {
+                '/api/itemRationalization/auditComplete?' + $.param({
                     surgeryId: surgeryId,
                     target: target
+                }),
+                {
                 },
                 successCallback
             );
@@ -104,10 +105,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         deleteAudit(surgeryId, target, successCallback) {
             opflowXhr.delete(
-                '/api/itemRationalization/audits',
-                {
-                    surgeries: surgeryId,
+                '/api/itemRationalization/audits?' + $.param({
+                    surgeryId: surgeryId,
                     target: target
+                }),
+                {
                 },
                 successCallback
             );
