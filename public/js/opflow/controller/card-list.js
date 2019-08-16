@@ -85,6 +85,7 @@ define([
 
     var searchCards = function() {
         cards.search(
+            null,
             $('#card-search-user-id').val(),
             $('#card-search-bundle-id').val(),
             function(data) {

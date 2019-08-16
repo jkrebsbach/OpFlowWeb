@@ -1,0 +1,63 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Card Name
+            </th>
+            <th>
+                Surgeon
+            </th>
+            <th>
+                Scrub Tech
+            </th>
+            <th>
+                Comments
+            </th>
+            <th>
+                Auditor
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each data}}
+        <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}">
+            <td>{{CardDescription}}</td>
+            <td>{{SurgeonName}}</td>
+            <td>
+                {{#if AuditUserID}}
+                {{ScrubTechUser}}
+                {{else}}
+                <select class="form-control scrub-tech-user" data-original-value="{{ScrubTechUserID}}">
+                    <option value=""></option>
+                    {{#each ScrubTechs}}
+                    <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                    {{/each}}
+                </select>
+                {{/if}}
+            </td>
+            <td>
+                <textarea class="comments" type="text">{{AuditComments}}</textarea>
+            </td>
+            <td>
+                {{#if AuditUserID}}
+                {{AuditUser}}
+                {{else}}
+                <button type="button" class="btn btn-success col-sm-6 case-audited-btn" data-surgery-id="{{SurgeryID}}" data-target="{{../target}}">
+                    Mark
+                    {{#ifvalue ../target value='A'}}
+                    Audited
+                    {{else}}
+                    Counted
+                    {{/ifvalue}}
+                </button>
+                <a class="nav-link delete-audit-btn" href="#" data-surgery-id="{{SurgeryID}}" data-target="{{../target}}" style="padding-left: 10px;">
+                    <em class="fa fa-trash"></em>
+                </a>
+                {{/if}}
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<button class="btn btn-success card-update-btn" data-target="{{target}}">Update</button>
+<button class="btn btn-info card-export-btn" data-target="{{target}}">Export CSV</button>

@@ -1,4 +1,4 @@
-<div class="row">
+<div class="row filter-bar">
     <div class="col-xs-2">
         Service Line:
         <select id="item-specialty-filter" class="form-control item-filter">
@@ -12,7 +12,7 @@
     </div>
     <div class="col-xs-2">
         Surgeon:
-        <select id="item-surgeon-filter" class="form-control item-filter">
+        <select id="item-surgeon-filter" class="form-control item-filter surgeon-filter">
             <option value="">Select...</option>
             {{#each Surgeons}}
             <option value="{{UserID}}">

@@ -9,17 +9,21 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/model/item-rationalization',
+        'opflow/model/cards',
         'text!opflow/view/item-rationalization/watch-list-modal-template.html', 
         'text!opflow/view/item-rationalization/watch-list-modal-item-list.html',
         'text!opflow/view/item-rationalization/item-configuration-header.html',  
         'text!opflow/view/item-rationalization/item-configuration-item-list.html',  
         'text!opflow/view/item-rationalization/item-audit-list.html', 
         'text!opflow/view/item-rationalization/item-audit-search-modal.html', 
-        'text!opflow/view/item-rationalization/item-audit-case-list.html' ], 
+        'text!opflow/view/item-rationalization/item-audit-case-list.html',
+        'text!opflow/view/item-rationalization/card-hierarchy-header.html', 
+        'text!opflow/view/item-rationalization/card-hierarchy-list.html'], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        itemRationalization,  
+        itemRationalization, cards,
         editModalTemplate, editWatchListTemplate, configurationHeaderTemplate, configurationItemListTemplate,  
-        auditListTemplate, auditSearchModal, auditCaseListTemplate) {
+        auditListTemplate, auditSearchModal, auditCaseListTemplate,
+        cardHeaderTemplate, cardListTemplate) {
 
         var compiledModalTemplate = hbr.compile(editModalTemplate);
         var compiledWatchList = hbr.compile(editWatchListTemplate);
@@ -28,6 +32,8 @@ define(['jquery',
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
+        var compiledCardHdr = hbr.compile(cardHeaderTemplate);
+        var compiledCardList = hbr.compile(cardListTemplate);
         
         var types = null;
         var surgeons = null;
@@ -43,6 +49,9 @@ define(['jquery',
         $('#item-configuration-header').on('click', '#filter-refresh-btn', setupConfiguration);
         $('#item-configuration-header').on('click', '#update-watch-btn', editWatchList);
         
+        $('#card-hierarchy-header').on('change', '#card-specialty-filter', filterSurgeons);
+        $('#cards').on('click', '#card-search-btn', searchCards);
+
         $('#watch-list-modal').on('click', '#watch-clear-btn', clearFilter);
         $('#watch-list-modal').on('click', '#watch-refresh-btn', filterWatchList);
         $('#watch-list-modal').on('change', '.proposal-count-switch', toggleCountNeeded);
@@ -71,6 +80,7 @@ define(['jquery',
             $('#item-configuration-list #tray-count-list').html(compiledAuditList({target: 'C', data: data.Counts}));
 
             $('#item-configuration-header').html(compiledConfigHdr(data));
+            $('#card-hierarchy-header').html(compiledCardHdr(data));
 
             $('#watch-list-modal').html(compiledModalTemplate(data));
             $('#item-audit-modal').html(compiledAuditSearch(data));
@@ -130,8 +140,9 @@ define(['jquery',
         };
 
         var filterSurgeons = function() {
-            var $surgeonSelect = $('#item-surgeon-filter');
-            var specialtyId = $('#item-specialty-filter').val();
+            var $filterBar = $(this).closest('.filter-bar');
+            var $surgeonSelect = $filterBar.find('.surgeon-filter');
+            var specialtyId = $(this).val();
             
             $surgeonSelect.empty();
 
@@ -169,6 +180,15 @@ define(['jquery',
 
             itemRationalization.setCountNeeded(itemId, countNeeded, function(data) {
                // no action needed 
+            });
+        };
+
+        var searchCards = function() {
+            var specialtyId = $('#card-specialty-filter').val();
+            var surgeonId = $('#card-surgeon-filter').val();
+
+            cards.search(specialtyId, surgeonId, null, function(data) {
+                $('#card-hierarchy-list').html(compiledCardList(data));
             });
         };
 

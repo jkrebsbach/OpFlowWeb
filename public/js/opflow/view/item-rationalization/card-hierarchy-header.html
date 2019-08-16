@@ -1,0 +1,29 @@
+<div class="row filter-bar">
+    <div class="col-xs-2">
+        Service Line:
+        <select id="card-specialty-filter" class="form-control item-filter">
+            <option value="">Select...</option>
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">
+                {{SpecialtyName}}
+            </option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-2">
+        Surgeon:
+        <select id="card-surgeon-filter" class="form-control item-filter surgeon-filter">
+            <option value="">Select...</option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">
+                {{Title}} {{LastName}}, {{FirstName}}
+            </option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-2">
+        <button id="filter-clear-btn" class="btn">Clear</button>&nbsp;
+        <button id="card-search-btn" class="btn btn-success">Search</button>
+    </div>
+</div>
+<br />
