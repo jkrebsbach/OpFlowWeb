@@ -13,8 +13,7 @@ define(['jquery',
         'text!opflow/view/item-rationalization/watch-list-modal-item-list.html', 
         'text!opflow/view/item-rationalization/item-configuration-header.html', 
         'text!opflow/view/item-rationalization/item-configuration-item-list.html',  
-        'text!opflow/view/tray-rationalization/tray-audit-list.html', 
-        'text!opflow/view/tray-rationalization/tray-count-list.html', 
+        'text!opflow/view/item-rationalization/item-audit-list.html', 
         'text!opflow/view/tray-rationalization/tray-approval-template.html', 
         'text!opflow/view/item-rationalization/item-audit-search-modal.html', 
         'text!opflow/view/item-rationalization/item-audit-case-list.html', 
@@ -24,7 +23,7 @@ define(['jquery',
         itemRationalization,  
         editModalTemplate, editWatchListTemplate,
         configurationHeaderTemplate, configurationItemListTemplate,  
-        auditListTemplate, countListTemplate, approvalTemplate,  
+        auditListTemplate, approvalTemplate,  
         auditSearchModal, auditCaseListTemplate, auditHeaderTemplate, auditSummaryListTemplate) {
 
         var compiledModalTemplate = hbr.compile(editModalTemplate);
@@ -32,7 +31,6 @@ define(['jquery',
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
         var compiledAuditList = hbr.compile(auditListTemplate);
-        var compiledCountList = hbr.compile(countListTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
@@ -78,8 +76,8 @@ define(['jquery',
             surgeons = data.Surgeons;
             collections = data.Collections;
             
-            $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data));
-            $('#item-configuration-list #tray-count-list').html(compiledCountList(data));
+            $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data.Audits));
+            $('#item-configuration-list #tray-count-list').html(compiledAuditList(data.Counts));
             
             $('#item-configuration-header').html(compiledConfigHdr(data));
             $('#tray-audit-summary-header').html(compiledAuditHdr(data));
@@ -241,7 +239,7 @@ define(['jquery',
                 if (target == 'A')
                     $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data));
                 else
-                    $('#item-configuration-list #tray-count-list').html(compiledCountList(data));
+                    $('#item-configuration-list #tray-count-list').html(compiledAuditList(data));
             });
         };
     

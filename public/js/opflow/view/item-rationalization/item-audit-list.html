@@ -1,0 +1,71 @@
+<div class="row">
+    <button class="btn btn-info add-case-btn">Add Cases for Audit</button>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Surgery Date
+            </th>
+            <th>
+                OR
+            </th>
+            <th>
+                Status at Audit
+            </th>
+            <th>CPT Codes</th>
+            <th>
+                Surgeon
+            </th>
+            <th>
+                Scrub Tech
+            </th>
+            <th>
+                Comments
+            </th>
+            <th>
+                Auditor
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr class="audit-summary-row" data-surgery-id="{{SurgeryID}}">
+            <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
+            <td>{{RoomDescription}}</td>
+            <td>{{TrayStatus}}</td>
+            <td>
+                <input type="text" class="cpt-code-1 cpt-input" value="{{CptCode1}}" />
+                <input type="text" class="cpt-code-2 cpt-input" value="{{CptCode2}}" />
+                <input type="text" class="cpt-code-3 cpt-input" value="{{CptCode3}}" />
+            </td>
+            <td>{{SurgeonName}}</td>
+            <td>
+                {{#if AuditUserID}}
+                {{ScrubTechUser}}
+                {{else}}
+                <select class="form-control scrub-tech-user" data-original-value="{{ScrubTechUserID}}">
+                    <option value=""></option>
+                    {{#each ScrubTechs}}
+                    <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                    {{/each}}
+                </select>
+                {{/if}}
+            </td>
+            <td>
+                <textarea class="comments" type="text">{{AuditComments}}</textarea>
+            </td>
+            <td>
+                {{#if AuditUserID}}
+                {{AuditUser}}
+                {{else}}
+                <button type="button" class="btn btn-success col-sm-6 case-audited-btn" data-surgery-id="{{SurgeryID}}" data-target="A">Mark Audited</button>
+                <a class="nav-link delete-audit-btn" href="#" data-surgery-id="{{SurgeryID}}" data-target="A" style="padding-left: 10px;">
+                    <em class="fa fa-trash"></em>
+                </a>
+                {{/if}}
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
