@@ -24,7 +24,7 @@
     <tbody>
     {{#each data}}
     <tr>
-        <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
+        <td>{{formatDate ScheduleDateTime 'MM/DD/YYYY hh:mm'}}</td>
         <td>{{RoomDescription}}</td>
         <td>{{CardDescription}}</td>
         <td>{{SurgeonName}}</td>
@@ -35,18 +35,18 @@
         </td>
         <td>
             {{#ifvalue ../target value='C'}}
-                {{#if AuditID}}
-                AUDITING
-                {{else}}
-                <input type="checkbox" class="select-case-chk" data-surgery-id="{{SurgeryID}}" />
-                {{/if}}
+            {{#if DisposableCountID}}
+            AUDITING
+            {{else}}
+            <input type="checkbox" class="select-case-chk" data-surgery-id="{{SurgeryID}}" />
+            {{/if}}
             {{/ifvalue}}
             {{#ifvalue ../target value='A'}}
-                {{#if AuditID}}
-                AUDITING
-                {{else}}
-                <input type="checkbox" class="select-case-chk" data-surgery-id="{{SurgeryID}}" />
-                {{/if}}
+            {{#if DisposableAuditID}}
+            AUDITING
+            {{else}}
+            <input type="checkbox" class="select-case-chk" data-surgery-id="{{SurgeryID}}" />
+            {{/if}}
             {{/ifvalue}}
         </td>
     </tr>
