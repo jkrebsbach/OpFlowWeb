@@ -70,6 +70,50 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateAudits(audits, target, successCallback) {
+            opflowXhr.put(
+                '/api/itemRationalization/audits',
+                {
+                    audits: audits,
+                    target: target
+                },
+                successCallback
+            );
+        },
+
+        exportAudits(target, successCallback) {
+            opflowXhr.downloadFile(
+                '/api/itemRationalization/audits/csv',
+                {
+                    surgeries: surgeries,
+                    target: target
+                },
+                successCallback
+            );
+        },
+
+        finishAudit(surgeryId, target, successCallback) {
+            opflowXhr.post(
+                '/api/itemRationalization/auditComplete',
+                {
+                    surgeryId: surgeryId,
+                    target: target
+                },
+                successCallback
+            );
+        },
+
+        deleteAudit(surgeryId, target, successCallback) {
+            opflowXhr.delete(
+                '/api/itemRationalization/audits',
+                {
+                    surgeries: surgeryId,
+                    target: target
+                },
+                successCallback
+            );
+        },
+
         setCountNeeded: function (itemId, countNeeded, successCallback) {
             opflowXhr.put(
                 '/api/itemRationalization/countNeeded?' + $.param({
