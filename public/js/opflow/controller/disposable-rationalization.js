@@ -64,6 +64,7 @@ define(['jquery',
         $('#counts').on('click', '.add-case-btn', showSearchCountCase);
         
         $('#item-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
+        $('#item-audit-modal').on('click', '.add-selected-cases-btn', addAuditCase);
         
         refreshPage();
     };
@@ -193,7 +194,7 @@ define(['jquery',
 
         var showSearchCountCase = function() {
             $('#item-audit-modal').find('.modal-title').text('Add Case for Counting');
-            $('.audit-case-search-btn').data('target', 'A');
+            $('.audit-case-search-btn').data('target', 'C');
             $('.add-selected-cases-btn').data('target', 'C');
             $('#item-audit-modal').modal('show');
         };
@@ -205,9 +206,42 @@ define(['jquery',
             var cardId = $('.audit-case-card').val();
             var beginDate = $('.audit-case-begin-date').val();
             var endDate = $('.audit-case-end-date').val();
-
+            var target = $(this).data('target');
+            
             itemRationalization.searchAuditCase(specialtyId, itemName, surgeonId, cardId, beginDate, endDate, function(data) {
-                $('#tray-audit-search-pnl').html(compiledAuditCaseList(data));
+                var context = {
+                    target: target,
+                    data: data
+                };
+
+                $('#tray-audit-search-pnl').html(compiledAuditCaseList(context));
+            });
+        };
+
+        var addAuditCase = function() {
+            var surgeries = new Array();
+            var target = $(this).data('target');
+
+            var $surgeryRow = $('#item-audit-modal').find('.select-case-chk:checked');
+            $.each($surgeryRow, function(idx, dom) {
+                var $chk = $(dom);
+                surgeries.push($chk.data('surgery-id'));
+            });
+
+            if (surgeries.length == 0) {
+                alert('No surgeries selected');
+                return;
+            }
+            
+            $('#item-audit-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            itemRationalization.addAuditCase(surgeries, target, function(data) {
+                $('#please-wait-modal').modal('hide');
+                
+                if (target == 'A')
+                    $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data));
+                else
+                    $('#item-configuration-list #tray-count-list').html(compiledCountList(data));
             });
         };
     

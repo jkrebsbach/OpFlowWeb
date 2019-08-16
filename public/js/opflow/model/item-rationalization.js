@@ -59,6 +59,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             
         },
 
+        addAuditCase(surgeries, target, successCallback) {
+            opflowXhr.post(
+                '/api/itemRationalization/audits',
+                {
+                    surgeries: surgeries,
+                    target: target
+                },
+                successCallback
+            );
+        },
+
         setCountNeeded: function (itemId, countNeeded, successCallback) {
             opflowXhr.put(
                 '/api/itemRationalization/countNeeded?' + $.param({
