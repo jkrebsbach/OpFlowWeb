@@ -43,6 +43,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        searchAuditCase(specialtyId, itemName, surgeonId, cardId, beginDate, endDate, successCallback) {
+            opflowXhr.get(
+                '/api/itemRationalization/searchAudits',
+                {
+                    specialtyId: specialtyId,
+                    itemName: itemName,
+                    surgeonId: surgeonId,
+                    cardId: cardId,
+                    beginDate: beginDate,
+                    endDate: endDate
+                },
+                successCallback
+            );
+            
+        },
+
         setCountNeeded: function (itemId, countNeeded, successCallback) {
             opflowXhr.put(
                 '/api/itemRationalization/countNeeded?' + $.param({

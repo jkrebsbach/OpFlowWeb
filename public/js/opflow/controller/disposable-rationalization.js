@@ -9,7 +9,6 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/model/item-rationalization',
-        'opflow/model/tray-rationalization',
         'text!opflow/view/item-rationalization/watch-list-modal-template.html', 
         'text!opflow/view/item-rationalization/watch-list-modal-item-list.html', 
         'text!opflow/view/item-rationalization/item-configuration-header.html', 
@@ -18,14 +17,15 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-count-list.html', 
         'text!opflow/view/tray-rationalization/tray-approval-template.html', 
         'text!opflow/view/item-rationalization/item-audit-search-modal.html', 
+        'text!opflow/view/item-rationalization/item-audit-case-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html', 
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        itemRationalization, trayRationalization, 
+        itemRationalization,  
         editModalTemplate, editWatchListTemplate,
         configurationHeaderTemplate, configurationItemListTemplate,  
         auditListTemplate, countListTemplate, approvalTemplate,  
-        auditSearchModal, auditHeaderTemplate, auditSummaryListTemplate) {
+        auditSearchModal, auditCaseListTemplate, auditHeaderTemplate, auditSummaryListTemplate) {
 
         var compiledModalTemplate = hbr.compile(editModalTemplate);
         var compiledWatchList = hbr.compile(editWatchListTemplate);
@@ -35,6 +35,7 @@ define(['jquery',
         var compiledCountList = hbr.compile(countListTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
+        var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
         var compiledAuditHdr = hbr.compile(auditHeaderTemplate);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
 
@@ -61,7 +62,9 @@ define(['jquery',
         
         $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
         $('#counts').on('click', '.add-case-btn', showSearchCountCase);
-
+        
+        $('#item-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
+        
         refreshPage();
     };
 
@@ -86,11 +89,12 @@ define(['jquery',
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
             
+            var today = moment().format('M/D/YYYY');
+            $('.today-default').val(today);
+
             $('.datepicker').datetimepicker({
                 format: 'MM/DD/YYYY'
             });
-
-            loadAuditSummary();
         });
     };
 
@@ -194,15 +198,16 @@ define(['jquery',
             $('#item-audit-modal').modal('show');
         };
 
-        var loadAuditSummary = function() {
-            var trayId = $('#audit-summary-filter-tray').val();
-            var auditType = $('#audit-summary-filter-type').val();
-            var specialtyId = $('#audit-summary-filter-specialty').val();
-            var startDate = $('#audit-summary-start-date').val();
-            var endDate = $('#audit-summary-end-date').val();
+        var searchAuditCase = function() {
+            var specialtyId = $('.audit-case-specialty').val();
+            var itemName = $('.audit-case-item').val();
+            var surgeonId = $('.audit-case-surgeon').val();
+            var cardId = $('.audit-case-card').val();
+            var beginDate = $('.audit-case-begin-date').val();
+            var endDate = $('.audit-case-end-date').val();
 
-            trayRationalization.getAuditSummary(auditType, trayId, specialtyId, startDate, endDate, function(data) {
-                $('#tray-audit-summary-list').html(compiledAuditSummaryList(data));
+            itemRationalization.searchAuditCase(specialtyId, itemName, surgeonId, cardId, beginDate, endDate, function(data) {
+                $('#tray-audit-search-pnl').html(compiledAuditCaseList(data));
             });
         };
     

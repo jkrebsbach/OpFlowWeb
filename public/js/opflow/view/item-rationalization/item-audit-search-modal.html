@@ -29,15 +29,10 @@
                         </select>
                     </div>
                     <div class="col-xs-2">
-                        Tray
+                        Item Name
                     </div>
                     <div class="col-xs-4">
-                        <select type="text" class="form-control audit-case-tray select2">
-                            <option value=""></option>
-                            {{#each Trays}}
-                            <option value="{{ItemID}}">{{ItemDescription}}</option>
-                            {{/each}}
-                        </select>
+                        <input type="text" class="form-control audit-case-item" />
                     </div>
                 </div>
                 <div class="row">
@@ -67,7 +62,7 @@
                     </div>
                     <div class="col-xs-4">
                         <div class="input-group date datepicker">
-                            <input class="audit-case-begin-date form-control" type="text">
+                            <input class="audit-case-begin-date form-control today-default" type="text">
                             <div class="input-group-addon" title="Calendar view">
                                 <i class="fa fa-calendar" aria-hidden="true"></i>
                             </div>
@@ -78,7 +73,7 @@
                     </div>
                     <div class="col-xs-4">
                         <div class="input-group date datepicker">
-                            <input class="audit-case-end-date form-control" type="text">
+                            <input class="audit-case-end-date form-control today-default" type="text">
                             <div class="input-group-addon" title="Calendar view">
                                 <i class="fa fa-calendar" aria-hidden="true"></i>
                             </div>

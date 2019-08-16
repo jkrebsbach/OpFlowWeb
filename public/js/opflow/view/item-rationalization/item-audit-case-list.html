@@ -1,0 +1,46 @@
+<table class="table">
+    <thead>
+    <tr>
+        <th>
+            Surgery Date
+        </th>
+        <th>
+            OR
+        </th>
+        <th>
+            Card
+        </th>
+        <th>
+            Surgeon
+        </th>
+        <th>
+            Items
+        </th>
+        <th>
+            Select
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    {{#each this}}
+    <tr>
+        <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
+        <td>{{RoomDescription}}</td>
+        <td>{{CardDescription}}</td>
+        <td>{{SurgeonName}}</td>
+        <td>
+            {{#each Items}}
+            <p>{{ItemDescription}}</p>
+            {{/each}}
+        </td>
+        <td>
+            {{#if AuditID}}
+            AUDITING
+            {{else}}
+            <input type="checkbox" class="select-case-chk" data-surgery-id="{{SurgeryID}}"/>
+            {{/if}}
+        </td>
+    </tr>
+    {{/each}}
+    </tbody>
+</table>
