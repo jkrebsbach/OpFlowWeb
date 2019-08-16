@@ -74,6 +74,9 @@ define(['jquery',
             surgeons = data.Surgeons;
             collections = data.Collections;
             
+            $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data));
+            $('#item-configuration-list #tray-count-list').html(compiledCountList(data));
+            
             $('#item-configuration-header').html(compiledConfigHdr(data));
             $('#tray-audit-summary-header').html(compiledAuditHdr(data));
 
@@ -109,8 +112,6 @@ define(['jquery',
                 data.Types = types;
                 
                 $('#item-configuration-list #items').html(compiledConfigItemList(data));
-                $('#item-configuration-list #tray-audit-list').html(compiledAuditList(data));
-                $('#item-configuration-list #tray-count-list').html(compiledCountList(data));
                 $('#item-configuration-list #tray-approval').html(compiledApprovalTemplate(data));
                 
                 $.each($('select.initializable'), function (index, select) {
