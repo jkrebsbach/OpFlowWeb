@@ -1,32 +1,61 @@
+<p>Add Category:</p>
+<div class="row filter-bar">
+    <div class="col-xs-2">
+        Hierarchy:
+        <select id="card-hierarchy" class="form-control item-filter">
+            <option value="A">System</option>
+            <option value="H">Hospital</option>
+            <option value="S">Service Line</option>
+            <option value="U">Surgeon</option>
+        </select>
+    </div>
+    <div class="col-xs-2">
+        Category:
+        <select class="card-category form-control" data-default="{{CardCategoryID}}">
+            <option value=""></option>
+            {{#each Categories}}
+            <option value="{{CategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
 <table class="table">
     <thead>
-        <tr>
-            <th>
-                Card Name
-            </th>
-            <th>
-                Surgeon
-            </th>
-            <th>
-                Category
-            </th>
-        </tr>
+    <tr>
+        <th>
+            <input type="checkbox"/>
+        </th>
+        <th>
+            Card Name
+        </th>
+        <th>
+            Specialty
+        </th>
+        <th>
+            Surgeon
+        </th>
+        <th>
+            Categories
+        </th>
+    </tr>
     </thead>
     <tbody>
         {{#each Cards}}
-        <tr class="card-summary-row" data-card-id="{{CardID}}">
-            <td>{{CardDescription}}</td>
-            <td>{{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}</td>
-            <td>
-                <select class="card-category form-control" data-default="{{CardCategoryID}}">
-                    <option value=""></option>
-                    {{#each ../Categories}}
-                    <option value="{{CategoryID}}">{{CategoryName}}</option>
-                    {{/each}}
-                </select>
-            </td>
-        </tr>
+    <tr class="card-summary-row" data-card-id="{{CardID}}">
+        <td><input type="checkbox"/></td>
+        <td>{{CardDescription}}</td>
+        <td>{{SpecialtyDescription}}</td>
+        <td>{{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}</td>
+        <td>
+            <p>System - Amputation
+                <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
+            </p>
+            <p>Service Line - Amputation
+                <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
+            </p>
+        </td>
+    </tr>
         {{/each}}
     </tbody>
 </table>
-<button class="btn btn-success card-update-btn">Update</button>
+<button class="btn btn-success card-update-btn">Add Categories</button>
