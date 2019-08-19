@@ -18,6 +18,9 @@
             {{/each}}
         </select>
     </div>
+    <div class="col-xs-2">
+        <button class="btn btn-success card-update-btn">Add Categories</button>
+    </div>
 </div>
 <table class="table">
     <thead>
@@ -55,12 +58,17 @@
         <td>{{SpecialtyDescription}}</td>
         <td>{{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}</td>
         <td>
-            <p>System - Amputation
+            <p>
+                System - Amputation
                 <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
             </p>
-            <p>Service Line - Amputation
-                <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
+
+            {{#each CardCategories}}
+            <p>
+                {{HierarchyLevel}} - {{CardCategory}}
+                <a href="#" class="item-delete" data-id="{{CardCategoryID}}"><em class="fa fa-trash"></em></a>
             </p>
+            {{/each}}
         </td>
     </tr>
         {{/each}}

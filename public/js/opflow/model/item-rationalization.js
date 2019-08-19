@@ -18,6 +18,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getCardCategories: function (specialtyId, surgeonId, cardName, hierarchyLevel, cardCategoryId, successCallback) {
+            opflowXhr.get(
+                '/api/itemRationalization/cardCategories',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    cardName: cardName,
+                    hierarchyLevel: hierarchyLevel,
+                    cardCategoryId: cardCategoryId
+                },
+                successCallback
+            );
+        },
+
         getItems: function (specialtyId, surgeonId, minCost, maxCost, successCallback) {
             opflowXhr.get(
                 '/api/itemRationalization/item',
@@ -57,6 +71,26 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
             
+        },
+
+        updateCardCategoryXRefs: function(cardList, successCallback) {
+            opflowXhr.post(
+                '/api/itemRationalization/cardCategories',
+                {
+                    cards: cardList
+                },
+                successCallback
+            );
+        },
+
+        deleteCardCategoryXref: function(cardCategoryXRefId, successCallback) {
+            opflowXhr.delete(
+                '/api/itemRationalization/cardCategories',
+                {
+                    id: cardCategoryXRefId
+                },
+                successCallback
+            );
         },
 
         addAuditCase(surgeries, target, successCallback) {

@@ -9,7 +9,6 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/model/item-rationalization',
-        'opflow/model/cards',
         'text!opflow/view/item-rationalization/watch-list-modal-template.html', 
         'text!opflow/view/item-rationalization/watch-list-modal-item-list.html',
         'text!opflow/view/item-rationalization/item-configuration-header.html',  
@@ -20,7 +19,7 @@ define(['jquery',
         'text!opflow/view/item-rationalization/card-hierarchy-header.html', 
         'text!opflow/view/item-rationalization/card-hierarchy-list.html'], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        itemRationalization, cards,
+        itemRationalization, 
         editModalTemplate, editWatchListTemplate, configurationHeaderTemplate, configurationItemListTemplate,  
         auditListTemplate, auditSearchModal, auditCaseListTemplate,
         cardHeaderTemplate, cardListTemplate) {
@@ -54,6 +53,7 @@ define(['jquery',
         $('#cards').on('change', '#card-category-all-chk', toggleCategoryChk);
         $('#cards').on('click', '#card-search-btn', searchCards);
         $('#cards').on('click', '.card-update-btn', updateCards);
+        $('#cards').on('click', '.item-delete', deleteCategory);
 
         $('#watch-list-modal').on('click', '#watch-clear-btn', clearFilter);
         $('#watch-list-modal').on('click', '#watch-refresh-btn', filterWatchList);
@@ -198,9 +198,12 @@ define(['jquery',
         var searchCards = function() {
             var specialtyId = $('#card-specialty-filter').val();
             var surgeonId = $('#card-surgeon-filter').val();
+            var cardName = $('#card-name-filter').val();
+            var hierarchyLevel = $('#card-hierarchy-filter').val();
+            var cardCategoryId = $('#card-category-filter').val();
             
             $('#please-wait-modal').modal('show');
-            cards.search(specialtyId, surgeonId, null, function(data) {
+            itemRationalization.getCardCategories(specialtyId, surgeonId, cardName, hierarchyLevel, cardCategoryId, function(data) {
                 $('#please-wait-modal').modal('hide');
 
                 var context = {
@@ -221,25 +224,33 @@ define(['jquery',
         };
 
         var updateCards = function() {
-            var $cards = $('#cards').find('.card-summary-row');
+            var $card = $('#cards');
+            var hierarchyLevel = $card.find('.card-category').val();
+            var categoryId = $card.find('.card-category').val();
 
             var cardList = new Array();
-            $.each($cards, function(idx, dom) {
-                var $card = $(dom);
-                var cardId = $card.data('card-id');
-                var categoryId = $card.find('.card-category').val();
-
-                var card = {
-                    CardId: cardId,
-                    CardCategoryId: categoryId
-                };
-                cardList.push(card);
+            $.each($card.find('.card-category-chk'), function(idx, dom) {
+                if (dom.checked) {
+                    var cardId = $(dom).data('card-id');
+                    cardList.push(cardId);
+                }
             });
             
             $('#please-wait-modal').modal('show');
-            cards.updateCategories(cardList, function(data) {
+            itemRationalization.updateCardCategoryXRefs(hierarchyLevel, categoryId, cardList, function(data) {
                 $('#please-wait-modal').modal('hide');
                 alert('Saved');
+            });
+        };
+
+        var deleteCategory = function() {
+            var id = $(this).data('id');
+            var $row = $(this).closest('tr.card-summary-row');
+            
+            $('#please-wait-modal').modal('show');
+            itemRationalization.deleteCardCategoryXRef(id, function(data) {
+                $('#please-wait-modal').modal('hide');
+                $row.remove();
             });
         };
 

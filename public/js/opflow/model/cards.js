@@ -446,16 +446,6 @@ define([
             );
         },
 
-        updateCategories: function(cardList, successCallback) {
-            opflowXhr.post(
-                '/api/card/cardCategories',
-                {
-                    cards: cardList
-                },
-                successCallback
-            );
-        },
-
         /**
          * Adds a CPT Code to the card.
          * @param cardId

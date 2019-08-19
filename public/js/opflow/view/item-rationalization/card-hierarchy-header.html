@@ -37,8 +37,8 @@
     </div>
     <div class="col-xs-2">
         Category:
-        <select class="card-category-filter form-control item-filter" data-default="{{CardCategoryID}}">
-            <option value=""></option>
+        <select id="card-category-filter" class="form-control item-filter">
+            <option value="">Select...</option>
             {{#each Categories}}
             <option value="{{CategoryID}}">{{CategoryName}}</option>
             {{/each}}
