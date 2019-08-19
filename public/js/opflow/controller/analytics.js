@@ -422,6 +422,7 @@ define([
         var specialtyId = $trayScope.find('.rationalization-specialty').val();
         var surgeonId = $trayScope.find('.rationalization-surgeon').val();
         var trayId = $trayScope.find('.rationalization-tray').val();
+        var group = $trayScope.find('.rationalization-group').val();
         
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
@@ -429,6 +430,7 @@ define([
             analytics.trayScope(specialtyId,
                 surgeonId,
                 trayId,
+                group,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -439,6 +441,7 @@ define([
             analytics.trayScopeExport(specialtyId,
                 surgeonId,
                 trayId,
+                group,
                 type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');

@@ -65,13 +65,14 @@ define([
             );
         },
 
-        trayScope: function(specialtyId, surgeonId, trayId, successCallback) {
+        trayScope: function(specialtyId, surgeonId, trayId, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayScope',
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
-                    trayId: trayId
+                    trayId: trayId,
+                    group: group
                 },
                 successCallback
             );
@@ -222,13 +223,14 @@ define([
             );
         },
 
-        trayScopeExport: function(specialtyId, surgeonId, trayId, type, successCallback) {
+        trayScopeExport: function(specialtyId, surgeonId, trayId, group, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayScope/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
+                    group: group
                 },
                 successCallback
             );
