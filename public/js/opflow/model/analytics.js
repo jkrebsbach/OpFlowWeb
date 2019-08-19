@@ -156,14 +156,15 @@ define([
             );
         },
 
-        cardRedundancy: function(specialtyId, surgeonId, cardId, minQty, successCallback) {
+        cardRedundancy: function(specialtyId, surgeonId, cardId, minQty, redundancy, successCallback) {
             opflowXhr.post(
                 '/api/analytics/cardRedundancy',
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
                     CardID: cardId,
-                    MinQty: minQty
+                    MinQty: minQty,
+                    Redundancy: redundancy
                 },
                 successCallback
             );
@@ -314,14 +315,15 @@ define([
             );
         },
 
-        cardRedundancyExport: function(specialtyId, surgeonId, cardId, minQty, type, successCallback) {
+        cardRedundancyExport: function(specialtyId, surgeonId, cardId, minQty, redundancy, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/cardRedundancy/' + type,
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
                     CardID: cardId,
-                    MinQty: minQty
+                    MinQty: minQty,
+                    Redundancy: redundancy
                 },
                 successCallback
             );
