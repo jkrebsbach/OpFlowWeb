@@ -11,7 +11,7 @@
     </div>
     <div class="col-xs-2">
         Category:
-        <select class="card-category form-control" data-default="{{CardCategoryID}}">
+        <select id="card-category" class="form-control">
             <option value=""></option>
             {{#each Categories}}
             <option value="{{CategoryID}}">{{CategoryName}}</option>
@@ -47,10 +47,10 @@
     </thead>
     <tbody>
         {{#each Cards}}
-    <tr class="card-summary-row" data-card-id="{{CardID}}">
+    <tr class="card-summary-row">
         <td>
             <label class="switch switch-sm">
-                <input type="checkbox" class="card-category-chk">
+                <input type="checkbox" class="card-category-chk" data-card-id="{{CardID}}">
                 <span></span>
             </label>
         </td>
@@ -58,13 +58,8 @@
         <td>{{SpecialtyDescription}}</td>
         <td>{{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}</td>
         <td>
-            <p>
-                System - Amputation
-                <a href="#" class="item-delete"><em class="fa fa-trash"></em></a>
-            </p>
-
             {{#each CardCategories}}
-            <p>
+            <p class="card-category-xref">
                 {{HierarchyLevel}} - {{CardCategory}}
                 <a href="#" class="item-delete" data-id="{{CardCategoryID}}"><em class="fa fa-trash"></em></a>
             </p>

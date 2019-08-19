@@ -73,21 +73,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             
         },
 
-        updateCardCategoryXRefs: function(cardList, successCallback) {
+        updateCardCategoryXRefs: function(hierarchyLevel, cardCategoryId, cardList, successCallback) {
             opflowXhr.post(
                 '/api/itemRationalization/cardCategories',
                 {
+                    hierarchyLevel: hierarchyLevel,
+                    cardCategoryId: cardCategoryId,
                     cards: cardList
                 },
                 successCallback
             );
         },
 
-        deleteCardCategoryXref: function(cardCategoryXRefId, successCallback) {
+        deleteCardCategoryXRef: function(cardCategoryXRefId, successCallback) {
             opflowXhr.delete(
-                '/api/itemRationalization/cardCategories',
+                '/api/itemRationalization/cardCategories/' + cardCategoryXRefId,
                 {
-                    id: cardCategoryXRefId
                 },
                 successCallback
             );

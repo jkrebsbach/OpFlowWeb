@@ -211,22 +211,20 @@ define(['jquery',
                     Categories: categories
                 };
                 $('#card-hierarchy-list').html(compiledCardList(context));
-
-                var $cards = $('#card-hierarchy-list').find('.card-summary-row');
-                $.each($cards.find('.card-category'), function(idx, dom) {
-                        var defaultVal = $(dom).data('default');
-                        if (defaultVal != '')
-                        {
-                            $(dom).val(defaultVal);
-                        }
-                });
             });
         };
 
-        var updateCards = function() {
+        var updateCards = function(e) {
+            e.preventDefault();
+
             var $card = $('#cards');
-            var hierarchyLevel = $card.find('.card-category').val();
-            var categoryId = $card.find('.card-category').val();
+            var hierarchyLevel = $card.find('#card-hierarchy').val();
+            var categoryId = $card.find('#card-category').val();
+
+            if (categoryId == '') {
+                alert('No category selected');
+                return;
+            }
 
             var cardList = new Array();
             $.each($card.find('.card-category-chk'), function(idx, dom) {
@@ -236,21 +234,32 @@ define(['jquery',
                 }
             });
             
+            if (cardList.length == 0) {
+                alert('No cards selected');
+                return;
+            }
+
             $('#please-wait-modal').modal('show');
             itemRationalization.updateCardCategoryXRefs(hierarchyLevel, categoryId, cardList, function(data) {
-                $('#please-wait-modal').modal('hide');
-                alert('Saved');
+                // refresh card list
+                searchCards();
             });
         };
 
-        var deleteCategory = function() {
+        var deleteCategory = function(e) {
+            e.preventDefault();
+
             var id = $(this).data('id');
-            var $row = $(this).closest('tr.card-summary-row');
-            
+            var $xref = $(this).closest('.card-category-xref');
+
+            var proceed = confirm('Delete this category assignment?');
+            if (!proceed)
+                return;
+
             $('#please-wait-modal').modal('show');
             itemRationalization.deleteCardCategoryXRef(id, function(data) {
                 $('#please-wait-modal').modal('hide');
-                $row.remove();
+                $xref.remove();
             });
         };
 
