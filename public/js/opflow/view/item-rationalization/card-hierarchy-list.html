@@ -23,7 +23,10 @@
     <thead>
     <tr>
         <th>
-            <input type="checkbox"/>
+            <label class="switch switch-sm">
+                <input type="checkbox">
+                <span></span>
+            </label>
         </th>
         <th>
             Card Name
@@ -42,7 +45,12 @@
     <tbody>
         {{#each Cards}}
     <tr class="card-summary-row" data-card-id="{{CardID}}">
-        <td><input type="checkbox"/></td>
+        <td>
+            <label class="switch switch-sm">
+                <input type="checkbox">
+                <span></span>
+            </label>
+        </td>
         <td>{{CardDescription}}</td>
         <td>{{SpecialtyDescription}}</td>
         <td>{{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}</td>
