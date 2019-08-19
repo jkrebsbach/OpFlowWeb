@@ -26,6 +26,25 @@
         <input id="card-name-filter" class="form-control" type="text" />
     </div>
     <div class="col-xs-2">
+        Category Hierarchy:
+        <select id="card-hierarchy-filter" class="form-control item-filter">
+            <option value="">Select...</option>
+            <option value="A">System</option>
+            <option value="H">Hospital</option>
+            <option value="S">Service Line</option>
+            <option value="U">Surgeon</option>
+        </select>
+    </div>
+    <div class="col-xs-2">
+        Category:
+        <select class="card-category-filter form-control item-filter" data-default="{{CardCategoryID}}">
+            <option value=""></option>
+            {{#each Categories}}
+            <option value="{{CategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-2">
         <button id="filter-clear-btn" class="btn">Clear</button>&nbsp;
         <button id="card-search-btn" class="btn btn-success">Search</button>
     </div>
