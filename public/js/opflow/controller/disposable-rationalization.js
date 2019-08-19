@@ -51,6 +51,7 @@ define(['jquery',
         $('#item-configuration-header').on('click', '#update-watch-btn', editWatchList);
         
         $('#card-hierarchy-header').on('change', '#card-specialty-filter', filterSurgeons);
+        $('#cards').on('change', '#card-category-all-chk', toggleCategoryChk);
         $('#cards').on('click', '#card-search-btn', searchCards);
         $('#cards').on('click', '.card-update-btn', updateCards);
 
@@ -183,6 +184,14 @@ define(['jquery',
 
             itemRationalization.setCountNeeded(itemId, countNeeded, function(data) {
                // no action needed 
+            });
+        };
+
+        var toggleCategoryChk = function() {
+            var checked = this.checked;
+
+            $.each($('.card-category-chk'), function(idx, dom) {
+                dom.checked = checked;
             });
         };
 
