@@ -32,6 +32,13 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
+
+        'text!opflow/view/tray-rationalization/reduction-template.html',
+        'text!opflow/view/tray-rationalization/usage-template.html',
+        'text!opflow/view/tray-rationalization/main-consolidation-template.html',
+        'text!opflow/view/tray-rationalization/add-on-template.html',
+        'text!opflow/view/tray-rationalization/small-consolidation-template.html',
+        
         'text!opflow/view/analytics/report-output-template.html',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
@@ -41,8 +48,9 @@ define(['jquery',
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
-        auditSummaryHeader, auditSummaryListTemplate,
-        analyticsModalTemplate, reportOutputTemplate, horizontalOutputTemplate) {
+        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, 
+        reductionTemplate, usageTemplate, mainConsolidationTemplate, addOnTemplate, smallConsolidationTemplate,
+        reportOutputTemplate, horizontalOutputTemplate) {
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
@@ -64,8 +72,14 @@ define(['jquery',
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
-
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
+        
+        var compiledReduction = hbr.compile(reductionTemplate);
+        var compiledUsage = hbr.compile(usageTemplate);
+        var compiledMainConsolidation = hbr.compile(mainConsolidationTemplate);
+        var compiledAddOn = hbr.compile(addOnTemplate);
+        var compiledSmallConsolidation = hbr.compile(smallConsolidationTemplate);
+
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
         var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
 
@@ -227,6 +241,12 @@ define(['jquery',
             $('#tray-audit-modal').html(compiledAuditSearch(data));
             $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
             $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px'});
+
+            $('#reduction-pnl').html(compiledReduction(data));
+            $('#usage-pnl').html(compiledUsage(data));
+            $('#main-consolidation-pnl').html(compiledMainConsolidation(data));
+            $('#add-on-pnl').html(compiledAddOn(data));
+            $('#small-consolidation-pnl').html(compiledSmallConsolidation(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
