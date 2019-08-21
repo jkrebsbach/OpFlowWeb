@@ -113,7 +113,8 @@
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
                         <ul class="nav nav-tabs">
-                            <li class="active"><a data-toggle="tab" href="#tray-config">Tray Configuration</a></li>
+                            <li class="active"><a data-toggle="tab" href="#tray-config">Tray Rationalization</a></li>
+
                             <li><a data-toggle="tab" href="#compare">Tray Comparison</a></li>
                             <li><a data-toggle="tab" href="#detail">Tray Configuration Analysis</a></li>
                             <li><a data-toggle="tab" href="#venn">Venn Diagram</a></li>
@@ -123,7 +124,8 @@
                             <div id="tray-config" class="tab-pane active">
                                 <div id="tray-config-content">
                                     <div class="row">
-                                        <div class="col-xs-2"><button class="btn btn-info new-tray-btn">New Proposed Tray</button>
+                                        <div class="col-xs-2">
+                                            <button class="btn btn-info new-tray-btn">New Proposed Tray</button>
                                         </div>
                                         <div class="col-xs-4">
                                             <select class="form-control configure-tray-filter">
@@ -135,7 +137,14 @@
                                     <div id="tray-configuration-header"></div>
                                     <div id="tray-configuration-list">
                                         <ul class="nav nav-tabs">
-                                            <li class="active"><a data-toggle="tab" href="#items">Tray Items</a></li>
+                                            <li class="active"><a data-toggle="tab" href="#items">Tray Planning</a></li>
+                                            
+                                            <li><a data-toggle="tab" href="#reduction">Reduction Metrics</a></li>
+                                            <li><a data-toggle="tab" href="#usage">Usage</a></li>
+                                            <li><a data-toggle="tab" href="#main-consolidation">Main Tray Consolidation</a></li>
+                                            <li><a data-toggle="tab" href="#add-on">Add-On Tray Creation</a></li>
+                                            <li><a data-toggle="tab" href="#small-consolidation">Single/Small Tray Consolidation</a></li>
+
                                             <li><a data-toggle="tab" href="#cards">Card List</a></li>
                                             <li><a data-toggle="tab" href="#audits">Audits</a></li>
                                             <li><a data-toggle="tab" href="#counts">Counts</a></li>
@@ -162,6 +171,13 @@
                                                     Click Refresh...
                                                 </div>
                                             </div>
+                                            
+                                            <div id="reduction" class="tab-pane"></div>
+                                            <div id="usage" class="tab-pane"></div>
+                                            <div id="main-consolidation" class="tab-pane"></div>
+                                            <div id="add-on" class="tab-pane"></div>
+                                            <div id="small-consolidation" class="tab-pane"></div>
+
                                             <div id="audits" class="tab-pane fade in">
                                                 <div id="tray-audit-list"></div>
                                             </div>
