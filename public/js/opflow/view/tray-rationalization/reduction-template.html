@@ -9,26 +9,14 @@
     </tr>
     </thead>
     <tbody>
-        <tr>
-            <td>Tray Sternotomy A</td>
-            <td>57</td>
-            <td>57%</td>
-            <td>57%</td>
-            <td>57</td>
-        </tr>
-        <tr>
-            <td>Tray Sternotomy B</td>
-            <td>57</td>
-            <td>57%</td>
-            <td>57%</td>
-            <td>57</td>
-        </tr>
-        <tr>
-            <td>Tray Sternotomy C</td>
-            <td>57</td>
-            <td>57%</td>
-            <td>57%</td>
-            <td>57</td>
-        </tr>
+    {{#each Reduction}}
+    <tr>
+        <td>{{TrayName}}</td>
+        <td>{{TrayQuantity}}</td>
+        <td>{{AvgUtilization}} ({{AvgUsage}} / {{TrayQuantity}})</td>
+        <td>57%</td>
+        <td>57</td>
+    </tr>
+    {{/each}}
     </tbody>
 </table>
