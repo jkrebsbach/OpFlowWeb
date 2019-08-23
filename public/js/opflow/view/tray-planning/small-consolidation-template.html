@@ -5,30 +5,32 @@
             <th>Source Tray</th>
             <th>Source Qty</th>
             <th>Avg Usage</th>
-            <th>Main Proposed Qty</th>
+            <th>Proposed Qty</th>
         </tr>
     </thead>
     <tbody>
-        <tr>
-            <td>Forceps 6.5 Inch</td>
-            <td>Tray Sternotomy A</td>
-            <td>4</td>
-            <td>1.3</td>
-            <td>2</td>
-        </tr>
-        <tr>
-            <td>Clamp 6 in</td>
-            <td>Tray Sternotomy A</td>
-            <td>5</td>
-            <td>2.3</td>
-            <td>3</td>
-        </tr>
-        <tr>
-            <td>Retractor</td>
-            <td>Tray Sternotomy B</td>
-            <td>3</td>
-            <td>1.6</td>
-            <td>2</td>
-        </tr>
+    {{#each Single}}
+    <tr>
+        <td>{{InstrumentName}}</td>
+        <td>{{TrayName}}</td>
+        <td>{{SourceQty}}</td>
+        <td>{{AvgUsage}}</td>
+        <td><input type="number" class="quantity" value="{{ProposedQty}}" /></td>
+    </tr>
+    {{/each}}
+    <tr>
+        <td>Clamp 6 in</td>
+        <td>Tray Sternotomy A</td>
+        <td>5</td>
+        <td>2.3</td>
+        <td>3</td>
+    </tr>
+    <tr>
+        <td>Retractor</td>
+        <td>Tray Sternotomy B</td>
+        <td>3</td>
+        <td>1.6</td>
+        <td>2</td>
+    </tr>
     </tbody>
 </table>
