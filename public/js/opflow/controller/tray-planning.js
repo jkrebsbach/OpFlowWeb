@@ -9,6 +9,7 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/model/tray-rationalization',
+        'opflow/model/tray-planning',
         
         'text!opflow/view/tray-planning/tray-planning-template.html',
 
@@ -20,7 +21,8 @@ define(['jquery',
         'text!opflow/view/tray-planning/peel-pack-template.html',
         'text!opflow/view/tray-planning/new-plan-modal.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        trayRationalization, trayPlanningTemplate,
+        trayRationalization, trayPlanning,
+        trayPlanningTemplate,
         reductionTemplate, usageTemplate, mainConsolidationTemplate, addOnTemplate, smallConsolidationTemplate, peelPackTemplate,
         newPlanModalTemplate) {
 
