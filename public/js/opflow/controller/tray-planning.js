@@ -34,25 +34,30 @@ define(['jquery',
         var compiledNewPlanModal = hbr.compile(newPlanModalTemplate);
 
         
-    var init = function(context) {
+    var init = function() {
 
         $('#tray-planning-pnl').on('change', '#select-tray-plan', selectTrayPlan);
         $('#tray-planning-pnl').on('click', '#btn-plan-save', saveTrayPlan);
 
         $('body').append(compiledNewPlanModal({}));
+        
+        
+        $('#new-tray-plan-modal').on('click', '#new-tray-plan-btn', createTrayPlan);
 
-        refreshPage(context);
+        refreshPage();
     };
 
-    var refreshPage = function(context) {
-        $('#tray-planning-pnl').html(compiledTrayPlanning(context));
+    var refreshPage = function() {
+        trayPlanning.getTrayPlanning(function(data) {
+            $('#tray-planning-pnl').html(compiledTrayPlanning(data));
 
-        $('#reduction-pnl').html(compiledReduction(context));
-        $('#usage-pnl').html(compiledUsage(context));
-        $('#main-consolidation-pnl').html(compiledMainConsolidation(context));
-        $('#add-on-pnl').html(compiledAddOn(context));
-        $('#small-consolidation-pnl').html(compiledSmallConsolidation(context));
-        $('#peel-pack-pnl').html(compiledPeelPack(context));
+            $('#reduction-pnl').html(compiledReduction(data));
+            $('#usage-pnl').html(compiledUsage(data));
+            $('#main-consolidation-pnl').html(compiledMainConsolidation(data));
+            $('#add-on-pnl').html(compiledAddOn(data));
+            $('#small-consolidation-pnl').html(compiledSmallConsolidation(data));
+            $('#peel-pack-pnl').html(compiledPeelPack(data));
+        });
     };
 
     var selectTrayPlan = function() {
@@ -69,13 +74,19 @@ define(['jquery',
         updateTrayPlan(trayPlanId);
     };
 
+    var createTrayPlan = function(trayPlanId) {
+        $('#new-tray-plan-modal').modal('hide');
+
+        updateTrayPlan(null);
+    };
+
     var updateTrayPlan = function(trayPlanId) {
 
     };
 
+    init();
+
     // Public API
 
-    return {
-        init: init
-    };
+    return {};
 });

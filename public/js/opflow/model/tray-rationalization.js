@@ -1,7 +1,7 @@
 define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
     // Private members
-    function administration() {
+    function trayRationalization() {
         return {
         };
     }
