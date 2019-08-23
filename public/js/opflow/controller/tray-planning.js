@@ -127,7 +127,7 @@ define(['jquery',
             return;
         }
         
-        $('#new-tray-plan-modal').modal('show');
+        $('#please-wait-modal').modal('show');
         trayPlanning.updateTrayPlan(trayPlanId, planName, specialtyId, instruments, function(trayPlanId) {
             refreshPage(trayPlanId);
         });
