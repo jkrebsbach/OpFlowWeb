@@ -18,11 +18,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateTrayPlan: function (trayPlanId, planName, instruments, successCallback) {
+        updateTrayPlan: function (trayPlanId, planName, specialtyId, instruments, successCallback) {
             opflowXhr.post(
                 '/api/trayplan/trayplan/' + trayPlanId,
                 {
                     PlanName: planName,
+                    SpecialtyID: specialtyId,
                     Instruments: instruments
                 },
                 successCallback

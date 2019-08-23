@@ -60,8 +60,10 @@ define(['jquery',
             $('#please-wait-modal').modal('hide');
             $('#tray-planning-pnl').html(compiledTrayPlanning(context));
 
-            if (trayPlanId != null) {
-                $('#select-tray-plan').val(trayPlanId);
+            var trayPlan = _.find(data.TrayPlans, { TrayPlanID: trayPlanId });
+            if (trayPlan != null) {
+                $('#select-tray-plan').val(trayPlan.TrayPlanID);
+                $('#tray-plan-specialty').val(trayPlan.SpecialtyID);
             }
 
             $('#reduction-pnl').html(compiledReduction(context));
@@ -77,6 +79,8 @@ define(['jquery',
         var trayPlanId = $('#select-tray-plan').val();
         if (trayPlanId == '')
             trayPlanId = null;
+        else
+            trayPlanId = parseInt(trayPlanId);
         
         $('#please-wait-modal').modal('show');
         refreshPage(trayPlanId);
@@ -100,6 +104,7 @@ define(['jquery',
 
     var updateTrayPlan = function(trayPlanId) {
         var planName = $('#txt-new-tray-plan').val();
+        var specialtyId = $('#tray-plan-specialty').val();
         var instruments = new Array();
         $.each($('.usage-row'), function(idx, dom) {
             var $row = $(dom);
@@ -121,8 +126,9 @@ define(['jquery',
             alert('No instruments selected for tray');
             return;
         }
-
-        trayPlanning.updateTrayPlan(trayPlanId, planName, instruments, function(trayPlanId) {
+        
+        $('#new-tray-plan-modal').modal('show');
+        trayPlanning.updateTrayPlan(trayPlanId, planName, specialtyId, instruments, function(trayPlanId) {
             refreshPage(trayPlanId);
         });
     };
