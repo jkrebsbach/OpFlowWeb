@@ -1,5 +1,5 @@
 /**
- * /useradmin.html page.
+ * /tray-rationalization.html page.
  */
 define(['jquery', 
         'handlebars', 
@@ -9,6 +9,7 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/controller/tray-rationalization-partial',
+        'opflow/controller/tray-planning',
         'opflow/model/tray-rationalization',
         'opflow/model/analytics',
         'text!opflow/view/tray-rationalization/tray-summary.html', 
@@ -33,17 +34,17 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
 
-        'text!opflow/view/tray-rationalization/reduction-template.html',
-        'text!opflow/view/tray-rationalization/usage-template.html',
-        'text!opflow/view/tray-rationalization/main-consolidation-template.html',
-        'text!opflow/view/tray-rationalization/add-on-template.html',
-        'text!opflow/view/tray-rationalization/small-consolidation-template.html',
-        'text!opflow/view/tray-rationalization/peel-pack-template.html',
+        'text!opflow/view/tray-planning/reduction-template.html',
+        'text!opflow/view/tray-planning/usage-template.html',
+        'text!opflow/view/tray-planning/main-consolidation-template.html',
+        'text!opflow/view/tray-planning/add-on-template.html',
+        'text!opflow/view/tray-planning/small-consolidation-template.html',
+        'text!opflow/view/tray-planning/peel-pack-template.html',
         
         'text!opflow/view/analytics/report-output-template.html',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        trayRationalizationPartial, trayRationalization, analytics,
+        trayRationalizationPartial, trayPlanning, trayRationalization, analytics,
         traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, 
@@ -234,6 +235,7 @@ define(['jquery',
             vendor = data.Vendor;
 
             trayRationalizationPartial.init(specialties, trays, surgeons, questions, vendor, refreshPage);
+            trayPlanning.init(data);
             loadConfigHeader();
 
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
@@ -243,13 +245,6 @@ define(['jquery',
             $('#tray-audit-modal').html(compiledAuditSearch(data));
             $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
             $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px'});
-
-            $('#reduction-pnl').html(compiledReduction(data));
-            $('#usage-pnl').html(compiledUsage(data));
-            $('#main-consolidation-pnl').html(compiledMainConsolidation(data));
-            $('#add-on-pnl').html(compiledAddOn(data));
-            $('#small-consolidation-pnl').html(compiledSmallConsolidation(data));
-            $('#peel-pack-pnl').html(compiledPeelPack(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
