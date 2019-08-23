@@ -19,15 +19,35 @@
         <td colspan="3">{{AvgUsed}}</td>
     </tr>
         {{#each Details}}
-    <tr>
+    <tr class="usage-row" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayItemID}}">
         <td></td>
         <td>{{TrayName}}</td>
         <td>{{TrayQuantity}}</td>
         <td>{{AvgUsed}}</td>
-        <td>X</td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>
+            <label class="switch switch-sm">
+                <input class="main" type="checkbox">
+                <span></span>
+            </label>
+        </td>
+        <td>
+            <label class="switch switch-sm">
+                <input class="add" type="checkbox">
+                <span></span>
+            </label>
+        </td>
+        <td>
+            <label class="switch switch-sm">
+                <input class="single" type="checkbox">
+                <span></span>
+            </label>
+        </td>
+        <td>
+            <label class="switch switch-sm">
+                <input class="peel" type="checkbox">
+                <span></span>
+            </label>
+        </td>
     </tr>
         {{/each}}
     {{/each}}
