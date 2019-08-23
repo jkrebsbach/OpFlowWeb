@@ -38,6 +38,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/main-consolidation-template.html',
         'text!opflow/view/tray-rationalization/add-on-template.html',
         'text!opflow/view/tray-rationalization/small-consolidation-template.html',
+        'text!opflow/view/tray-rationalization/peel-pack-template.html',
         
         'text!opflow/view/analytics/report-output-template.html',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
@@ -49,7 +50,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, 
-        reductionTemplate, usageTemplate, mainConsolidationTemplate, addOnTemplate, smallConsolidationTemplate,
+        reductionTemplate, usageTemplate, mainConsolidationTemplate, addOnTemplate, smallConsolidationTemplate, peelPackTemplate,
         reportOutputTemplate, horizontalOutputTemplate) {
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
@@ -79,6 +80,7 @@ define(['jquery',
         var compiledMainConsolidation = hbr.compile(mainConsolidationTemplate);
         var compiledAddOn = hbr.compile(addOnTemplate);
         var compiledSmallConsolidation = hbr.compile(smallConsolidationTemplate);
+        var compiledPeelPack = hbr.compile(peelPackTemplate);
 
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
         var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
@@ -247,6 +249,7 @@ define(['jquery',
             $('#main-consolidation-pnl').html(compiledMainConsolidation(data));
             $('#add-on-pnl').html(compiledAddOn(data));
             $('#small-consolidation-pnl').html(compiledSmallConsolidation(data));
+            $('#peel-pack-pnl').html(compiledPeelPack(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
