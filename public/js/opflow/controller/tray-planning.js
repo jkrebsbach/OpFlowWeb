@@ -51,6 +51,7 @@ define(['jquery',
 
     var refreshPage = function(trayPlanId) {
         trayPlanning.getTrayPlanning(trayPlanId, function(data) {
+            $('#please-wait-modal').modal('hide');
             $('#tray-planning-pnl').html(compiledTrayPlanning(data));
 
             if (trayPlanId != null) {
@@ -67,7 +68,12 @@ define(['jquery',
     };
 
     var selectTrayPlan = function() {
-
+        var trayPlanId = $('#select-tray-plan').val();
+        if (trayPlanId == '')
+            trayPlanId = null;
+        
+        $('#please-wait-modal').modal('show');
+        refreshPage(trayPlanId);
     };
 
     var saveTrayPlan = function() {
@@ -80,7 +86,7 @@ define(['jquery',
         updateTrayPlan(trayPlanId);
     };
 
-    var createTrayPlan = function(trayPlanId) {
+    var createTrayPlan = function() {
         $('#new-tray-plan-modal').modal('hide');
 
         updateTrayPlan(null);

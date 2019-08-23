@@ -26,25 +26,25 @@
         <td>{{AvgUsed}}</td>
         <td>
             <label class="switch switch-sm">
-                <input class="main" type="checkbox">
+                <input class="main" type="checkbox" {{#if Main}}checked="checked"{{/if}}>
                 <span></span>
             </label>
         </td>
         <td>
             <label class="switch switch-sm">
-                <input class="add" type="checkbox">
+                <input class="add" type="checkbox" {{#if AddOn}}checked="checked"{{/if}}>
                 <span></span>
             </label>
         </td>
         <td>
             <label class="switch switch-sm">
-                <input class="single" type="checkbox">
+                <input class="single" type="checkbox" {{#if Single}}checked="checked"{{/if}}>
                 <span></span>
             </label>
         </td>
         <td>
             <label class="switch switch-sm">
-                <input class="peel" type="checkbox">
+                <input class="peel" type="checkbox" {{#if Peel}}checked="checked"{{/if}}>
                 <span></span>
             </label>
         </td>
