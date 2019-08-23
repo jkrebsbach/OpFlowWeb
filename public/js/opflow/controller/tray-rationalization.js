@@ -235,6 +235,7 @@ define(['jquery',
             vendor = data.Vendor;
 
             trayRationalizationPartial.init(specialties, trays, surgeons, questions, vendor, refreshPage);
+            trayPlanning.init(specialties);
             loadConfigHeader();
 
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));

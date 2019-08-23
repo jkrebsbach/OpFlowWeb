@@ -1,4 +1,4 @@
-<div class="row config-new-tray">
+<div class="row">
     <div class="col-xs-3">
         Tray Plan
     </div>
@@ -12,8 +12,57 @@
     </div>
     <div class="col-xs-3">
         <button id="btn-plan-save" class="btn btn-success">Save Plan</button>
+        {{#if TrayPlanID}}
+        <a href="#" id="tray-plan-delete" data-plan-id="{{TrayPlanID}}" title="Delete plan"><em class="fa fa-trash"></em></a>
+        {{/if}}
     </div>
 </div>
+<div class="row">
+    <div class="col-xs-3">
+        Specialty
+    </div>
+    <div class="col-xs-6">
+        <select id="select-tray-plan" class="form-control">
+            <option value=""></option>
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Avg Tray Instrument Count:
+    </div>
+    <div class="col-xs-6">
+        ZZZ
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Avg # of Trays per card:
+    </div>
+    <div class="col-xs-6">
+        ZZZ
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Avg Count of Redundant Instruments across cards by instrument:
+    </div>
+    <div class="col-xs-6">
+        ZZZ
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Total Excess for just Usage based:
+    </div>
+    <div class="col-xs-6">
+        ZZZ
+    </div>
+</div>
+
 
 <ul class="nav nav-tabs">
     <li class="active"><a data-toggle="tab" href="#reduction">Reduction Metrics</a></li>

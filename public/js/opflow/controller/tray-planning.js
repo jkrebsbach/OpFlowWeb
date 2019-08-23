@@ -35,14 +35,16 @@ define(['jquery',
         var compiledPeelPack = hbr.compile(peelPackTemplate);
         var compiledNewPlanModal = hbr.compile(newPlanModalTemplate);
 
+        var specialties;
         
-    var init = function() {
+    var init = function(specialtyParam) {
 
         $('#tray-planning-pnl').on('change', '#select-tray-plan', selectTrayPlan);
         $('#tray-planning-pnl').on('click', '#btn-plan-save', saveTrayPlan);
 
         $('body').append(compiledNewPlanModal({}));
-        
+
+        specialties = specialtyParam;
         
         $('#new-tray-plan-modal').on('click', '#new-tray-plan-btn', createTrayPlan);
 
@@ -51,19 +53,23 @@ define(['jquery',
 
     var refreshPage = function(trayPlanId) {
         trayPlanning.getTrayPlanning(trayPlanId, function(data) {
+            var context = data;
+            context.Specialties = specialties;
+            context.TrayPlanID = trayPlanId;
+
             $('#please-wait-modal').modal('hide');
-            $('#tray-planning-pnl').html(compiledTrayPlanning(data));
+            $('#tray-planning-pnl').html(compiledTrayPlanning(context));
 
             if (trayPlanId != null) {
                 $('#select-tray-plan').val(trayPlanId);
             }
 
-            $('#reduction-pnl').html(compiledReduction(data));
-            $('#usage-pnl').html(compiledUsage(data));
-            $('#main-consolidation-pnl').html(compiledMainConsolidation(data));
-            $('#add-on-pnl').html(compiledAddOn(data));
-            $('#small-consolidation-pnl').html(compiledSmallConsolidation(data));
-            $('#peel-pack-pnl').html(compiledPeelPack(data));
+            $('#reduction-pnl').html(compiledReduction(context));
+            $('#usage-pnl').html(compiledUsage(context));
+            $('#main-consolidation-pnl').html(compiledMainConsolidation(context));
+            $('#add-on-pnl').html(compiledAddOn(context));
+            $('#small-consolidation-pnl').html(compiledSmallConsolidation(context));
+            $('#peel-pack-pnl').html(compiledPeelPack(context));
         });
     };
 
@@ -121,9 +127,9 @@ define(['jquery',
         });
     };
 
-    init();
-
     // Public API
 
-    return {};
+    return {
+        init: init
+    };
 });
