@@ -18,6 +18,24 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
+        Tray Status
+        <select class="rationalization-status select2" multiple="multiple">
+            <option value="">All</option>
+            <option value="P">Proposed</option>
+            <option value="C">Configured</option>
+            <option value="D">Deployed</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Phase Status
+        <select class="rationalization-phase select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each ProposalPhases}}
+            <option value="{{TrayProposalPhaseID}}">{{TrayProposalPhaseDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
         Group By
         <select class="rationalization-group form-control">
             <option value="I" selected="selected">Instrument</option>

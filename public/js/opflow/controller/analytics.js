@@ -861,12 +861,14 @@ define([
         var $excessInventory = $('#report-content').find('.embedded-report[data-report="Excess Inventory for Finalized Trays"]');
         var specialtyId = $excessInventory.find('.rationalization-specialty').val();
         var proposedTrayId = $excessInventory.find('.rationalization-proposed').val();
+        var trayStatus = $excessInventory.find('.rationalization-status').val();
+        var trayPhaseId = $excessInventory.find('.rationalization-phase').val();
         var groupBy = $excessInventory.find('.rationalization-group').val();
         
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.excessInventory(specialtyId, proposedTrayId, groupBy,
+            analytics.excessInventory(specialtyId, proposedTrayId, trayStatus, trayPhaseId, groupBy,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -874,7 +876,7 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.excessInventoryExport(specialtyId, proposedTrayId, groupBy, type,
+            analytics.excessInventoryExport(specialtyId, proposedTrayId, trayStatus, trayPhaseId, groupBy, type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 

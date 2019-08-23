@@ -170,12 +170,14 @@ define([
             );
         },
 
-        excessInventory: function(specialtyId, proposedTrayId, group, successCallback) {
+        excessInventory: function(specialtyId, proposedTrayId, trayStatus, trayPhaseId, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/excessInventory',
                 {
                     SpecialtyID: specialtyId,
                     ProposedTrayID: proposedTrayId,
+                    TrayStatus: trayStatus,
+                    TrayPhaseID: trayPhaseId,
                     Group: group
                 },
                 successCallback
@@ -329,12 +331,14 @@ define([
             );
         },
 
-        excessInventoryExport: function(specialtyId, proposedTrayId, group, type, successCallback) {
+        excessInventoryExport: function(specialtyId, proposedTrayId, trayStatus, trayPhaseId, group, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/excessInventory/' + type,
                 {
                     SpecialtyID: specialtyId,
                     ProposedTrayID: proposedTrayId,
+                    TrayStatus: trayStatus,
+                    TrayPhaseId: trayPhaseId,
                     Group: group
                 },
                 successCallback
