@@ -22,7 +22,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             opflowXhr.post(
                 '/api/trayplan/trayplan/' + trayPlanId,
                 {
-                    PlaneName: planName,
+                    PlanName: planName,
                     Instruments: instruments
                 },
                 successCallback

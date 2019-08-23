@@ -53,6 +53,10 @@ define(['jquery',
         trayPlanning.getTrayPlanning(trayPlanId, function(data) {
             $('#tray-planning-pnl').html(compiledTrayPlanning(data));
 
+            if (trayPlanId != null) {
+                $('#select-tray-plan').val(trayPlanId);
+            }
+
             $('#reduction-pnl').html(compiledReduction(data));
             $('#usage-pnl').html(compiledUsage(data));
             $('#main-consolidation-pnl').html(compiledMainConsolidation(data));
@@ -83,7 +87,7 @@ define(['jquery',
     };
 
     var updateTrayPlan = function(trayPlanId) {
-        var planName = $('#txt-new-tray-plan');
+        var planName = $('#txt-new-tray-plan').val();
         var instruments = new Array();
         $.each($('.usage-row'), function(idx, dom) {
             var $row = $(dom);
@@ -106,7 +110,7 @@ define(['jquery',
             return;
         }
 
-        trayPlanning.updateTrayPlan(trayPlanId, planName, instruments, function(data) {
+        trayPlanning.updateTrayPlan(trayPlanId, planName, instruments, function(trayPlanId) {
             refreshPage(trayPlanId);
         });
     };
