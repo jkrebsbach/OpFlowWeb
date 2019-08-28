@@ -40,6 +40,7 @@ define(['jquery',
     var init = function(specialtyParam) {
 
         $('#tray-planning-pnl').on('change', '#select-tray-plan', selectTrayPlan);
+        $('#tray-planning-pnl').on('change', '#tray-plan-specialty', selectTrayPlan);
         $('#tray-planning-pnl').on('click', '#btn-plan-save', saveTrayPlan);
 
         $('body').append(compiledNewPlanModal({}));
@@ -52,7 +53,9 @@ define(['jquery',
     };
 
     var refreshPage = function(trayPlanId) {
-        trayPlanning.getTrayPlanning(trayPlanId, function(data) {
+        var specialtyId = $('#tray-plan-specialty').val();
+
+        trayPlanning.getTrayPlanning(trayPlanId, specialtyId, function(data) {
             $('#please-wait-modal').modal('hide');
 
             var context = data;

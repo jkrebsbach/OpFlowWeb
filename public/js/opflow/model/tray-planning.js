@@ -9,9 +9,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
     // Public API
     return {
         
-        getTrayPlanning: function (trayPlanId, successCallback) {
+        getTrayPlanning: function (trayPlanId, specialtyId, successCallback) {
             opflowXhr.get(
-                '/api/trayplan/trayplan/' + trayPlanId,
+                '/api/trayplan/trayplan/' + trayPlanId + '?' + $.param({
+                    specialtyId: specialtyId
+                }),
                 {
                 },
                 successCallback
