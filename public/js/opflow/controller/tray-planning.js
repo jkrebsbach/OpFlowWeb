@@ -53,17 +53,16 @@ define(['jquery',
 
     var refreshPage = function(trayPlanId) {
         trayPlanning.getTrayPlanning(trayPlanId, function(data) {
+            $('#please-wait-modal').modal('hide');
+
             var context = data;
             context.Specialties = specialties;
-            context.TrayPlanID = trayPlanId;
-
-            $('#please-wait-modal').modal('hide');
+            
             $('#tray-planning-pnl').html(compiledTrayPlanning(context));
 
-            var trayPlan = _.find(data.TrayPlans, { TrayPlanID: trayPlanId });
-            if (trayPlan != null) {
-                $('#select-tray-plan').val(trayPlan.TrayPlanID);
-                $('#tray-plan-specialty').val(trayPlan.SpecialtyID);
+            if (context.TrayPlan != null) {
+                $('#select-tray-plan').val(context.TrayPlan.TrayPlanID);
+                $('#tray-plan-specialty').val(context.TrayPlan.SpecialtyID);
             }
 
             $('#reduction-pnl').html(compiledReduction(context));
