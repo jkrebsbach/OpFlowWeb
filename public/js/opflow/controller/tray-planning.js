@@ -39,7 +39,10 @@ define(['jquery',
         
     var init = function(specialtyParam) {
 
-        $('#tray-planning-pnl').on('change', '#select-tray-plan', selectTrayPlan);
+        $('#tray-planning-pnl').on('change', '#select-tray-plan', function(e) {
+            $('#tray-plan-specialty').val('');
+            selectTrayPlan();
+        });
         $('#tray-planning-pnl').on('change', '#tray-plan-specialty', selectTrayPlan);
         $('#tray-planning-pnl').on('click', '#btn-plan-save', saveTrayPlan);
 
