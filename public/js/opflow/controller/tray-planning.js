@@ -66,11 +66,9 @@ define(['jquery',
             
             $('#tray-planning-pnl').html(compiledTrayPlanning(context));
 
-            if (context.TrayPlan != null) {
-                $('#select-tray-plan').val(context.TrayPlan.TrayPlanID);
-                $('#tray-plan-specialty').val(context.TrayPlan.SpecialtyID);
-            }
-
+            $('#select-tray-plan').val(trayPlanId);
+            $('#tray-plan-specialty').val(specialtyId);
+            
             $('#reduction-pnl').html(compiledReduction(context));
             $('#usage-pnl').html(compiledUsage(context));
             $('#main-consolidation-pnl').html(compiledMainConsolidation(context));
