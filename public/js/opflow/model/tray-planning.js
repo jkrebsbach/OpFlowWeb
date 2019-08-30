@@ -20,6 +20,23 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        filterTrayPlanning: function (trayPlanId, specialtyId, 
+            instrumentCategoryId, trayId, instrumentName, cardCategoryId,
+            successCallback) {
+            opflowXhr.post(
+                '/api/trayplan/filter',
+                {
+                    trayPlanId: trayPlanId,
+                    specialtyId: specialtyId,
+                    instrumentCategoryId: instrumentCategoryId,
+                    trayId: trayId,
+                    instrumentName: instrumentName,
+                    cardCategoryId
+                },
+                successCallback
+            );
+        },
+
         updateTrayPlan: function (trayPlanId, planName, specialtyId, instruments, successCallback) {
             opflowXhr.post(
                 '/api/trayplan/trayplan/' + trayPlanId,

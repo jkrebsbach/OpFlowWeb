@@ -36,7 +36,7 @@
         Instrument Category
     </div>
     <div class="col-xs-6">
-        <select id="filter-tray-plan-instrument-category" class="form-control">
+        <select id="filter-tray-plan-instrument-category" class="form-control plan-filter">
             <option value="">Select...</option>
             {{#each InstrumentCategories}}
             <option value="{{CategoryID}}">{{CategoryDescription}}</option>
@@ -44,7 +44,7 @@
         </select>
     </div>
     <div class="col-xs-3">
-        <button id="plan-filter-apply" class="btn btn-success">Apply Filter</button>
+        <button id="btn-plan-filter-apply" class="btn btn-success">Apply Filter</button>
     </div>
 </div>
 <div class="row">
@@ -52,7 +52,7 @@
         Source Tray
     </div>
     <div class="col-xs-6">
-        <select id="filter-tray-plan-tray" class="form-control">
+        <select id="filter-tray-plan-tray" class="form-control plan-filter">
             <option value="">Select...</option>
             {{#each SourceTrays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
@@ -60,7 +60,7 @@
         </select>
     </div>
     <div class="col-xs-3">
-        <button id="plan-filter-clear" class="btn btn-success">Clear Filter</button>
+        <button id="btn-plan-filter-clear" class="btn btn-success">Clear Filter</button>
     </div>
 </div>
 <div class="row">
@@ -68,7 +68,7 @@
         Instrument Name
     </div>
     <div class="col-xs-6">
-        <input id="filter-tray-plan-instrument" type="text" class="form-control"/>
+        <input id="filter-tray-plan-instrument" type="text" class="form-control plan-filter"/>
     </div>
 </div>
 <div class="row">
@@ -76,7 +76,7 @@
         Card Category
     </div>
     <div class="col-xs-6">
-        <select id="filter-tray-plan-card" class="form-control">
+        <select id="filter-tray-plan-card" class="form-control plan-filter">
             <option value="">Select...</option>
             {{#each CardCategories}}
             <option value="{{CategoryID}}">{{CategoryName}}</option>

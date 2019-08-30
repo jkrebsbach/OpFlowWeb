@@ -48,7 +48,10 @@ define(['jquery',
         });
         $('#tray-planning-pnl').on('change', '#tray-plan-specialty', selectTrayPlan);
         $('#tray-planning-pnl').on('click', '#btn-plan-save', saveTrayPlan);
-
+        
+        $('#tray-planning-pnl').on('click', '#btn-plan-filter-apply', applyPlanFilter);
+        $('#tray-planning-pnl').on('click', '#btn-plan-filter-clear', clearPlanFilter);
+        
         $('body').append(compiledNewPlanModal({}));
 
         specialties = specialtyParam;
@@ -98,6 +101,23 @@ define(['jquery',
         
         $('#please-wait-modal').modal('show');
         refreshPage(trayPlanId);
+    };
+
+    var applyPlanFilter = function() {
+        var trayPlanId = $('#select-tray-plan').val();
+        var specialtyId = $('#tray-plan-specialty').val();
+        var instrumentCategoryId = $('#filter-tray-plan-instrument-category').val();
+        var trayId = $('#filter-tray-plan-tray').val();
+        var instrumentName = $('#filter-tray-plan-instrument').val();
+        var cardCategoryId = $('#filter-tray-plan-card').val();
+
+        trayPlanning.filterTrayPlanning(trayPlanId, specialtyId, instrumentCategoryId, trayId, instrumentName, cardCategoryId, function(data) {
+            $('#usage-pnl').html(compiledUsage(data));
+        });
+    };
+
+    var clearPlanFilter = function() {
+        $('.plan-filter').val('');
     };
 
     var saveTrayPlan = function() {
