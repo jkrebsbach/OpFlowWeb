@@ -11,7 +11,7 @@
         </select>
     </div>
     <div class="col-xs-3">
-        <button id="btn-plan-save" class="btn btn-success">Save Plan</button>
+        <button class="btn btn-success btn-plan-save">Save Plan</button>
         {{#if TrayPlan}}
         <a href="#" id="tray-plan-delete" data-plan-id="{{TrayPlan.TrayPlanID}}" title="Delete plan"><em class="fa fa-trash"></em></a>
         {{/if}}
@@ -138,6 +138,7 @@
     </div>
     <div id="usage" class="tab-pane">
         <div id="usage-pnl"></div>
+        <button class="btn btn-success btn-plan-save">Save Plan</button>
     </div>
     <div id="main-consolidation" class="tab-pane">
         <div id="main-consolidation-pnl"></div>

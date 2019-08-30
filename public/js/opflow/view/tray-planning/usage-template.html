@@ -5,10 +5,34 @@
             <th>Tray</th>
             <th>Quantity</th>
             <th>Avg Usage</th>
-            <th>Main Tray</th>
-            <th>Add On</th>
-            <th>Single / Small</th>
-            <th>Peel Pack</th>
+            <th>
+                <label class="switch switch-sm">
+                    <input data-type="main" type="checkbox" class="chk-usage-all">
+                    <span></span>
+                </label><br />
+                Main Tray
+            </th>
+            <th>
+                <label class="switch switch-sm">
+                    <input data-type="add" type="checkbox" class="chk-usage-all">
+                    <span></span>
+                </label><br />
+                Add On
+            </th>
+            <th>
+                <label class="switch switch-sm">
+                    <input data-type="single" type="checkbox" class="chk-usage-all">
+                    <span></span>
+                </label><br />
+                Single / Small
+            </th>
+            <th>
+                <label class="switch switch-sm">
+                    <input data-type="peel" type="checkbox" class="chk-usage-all">
+                    <span></span>
+                </label><br />
+                Peel Pack
+            </th>
         </tr>
     </thead>
     <tbody>
@@ -26,25 +50,25 @@
         <td>{{AvgUsed}}</td>
         <td>
             <label class="switch switch-sm">
-                <input class="main" type="checkbox" {{#if Main}}checked="checked"{{/if}}>
+                <input data-type="main" type="checkbox" class="chk-usage" {{#if Main}}checked="checked"{{/if}}>
                 <span></span>
             </label>
         </td>
         <td>
             <label class="switch switch-sm">
-                <input class="add" type="checkbox" {{#if AddOn}}checked="checked"{{/if}}>
+                <input data-type="add" type="checkbox" class="chk-usage" {{#if AddOn}}checked="checked"{{/if}}>
                 <span></span>
             </label>
         </td>
         <td>
             <label class="switch switch-sm">
-                <input class="single" type="checkbox" {{#if Single}}checked="checked"{{/if}}>
+                <input data-type="single" type="checkbox" class="chk-usage" {{#if Single}}checked="checked"{{/if}}>
                 <span></span>
             </label>
         </td>
         <td>
             <label class="switch switch-sm">
-                <input class="peel" type="checkbox" {{#if Peel}}checked="checked"{{/if}}>
+                <input data-type="peel" type="checkbox" class="chk-usage" {{#if Peel}}checked="checked"{{/if}}>
                 <span></span>
             </label>
         </td>

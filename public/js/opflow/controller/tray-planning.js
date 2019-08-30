@@ -48,10 +48,13 @@ define(['jquery',
             selectTrayPlan();
         });
         $('#tray-planning-pnl').on('change', '#tray-plan-specialty', selectTrayPlan);
-        $('#tray-planning-pnl').on('click', '#btn-plan-save', saveTrayPlan);
+        $('#tray-planning-pnl').on('click', '.btn-plan-save', saveTrayPlan);
         
         $('#tray-planning-pnl').on('click', '#btn-plan-filter-apply', applyPlanFilter);
         $('#tray-planning-pnl').on('click', '#btn-plan-filter-clear', clearPlanFilter);
+        
+        $('#tray-planning-pnl').on('click', '.chk-usage-all', toggleUsageCheckAll);
+        $('#tray-planning-pnl').on('click', '.chk-usage', toggleUsageCheck);
         
         $('body').append(compiledNewPlanModal({}));
 
@@ -141,6 +144,37 @@ define(['jquery',
         updateTrayPlan(null);
     };
 
+    var toggleUsageCheckAll = function() {
+        var $src = $(this);
+        var srcChecked = $src.is(':checked');
+        var srcType = $src.data('type');
+        
+        $.each($('.usage-row'), function(idx, dom) {
+            var $row = $(dom);
+            var $checks = $row.find('.chk-usage');
+
+            if (srcChecked) {
+                $checks.prop('checked', false);
+                $checks.filter('[data-type="' + srcType + '"]').prop('checked', true);
+            } else {
+                $checks.filter('[data-type="' + srcType + '"]').prop('checked', false);
+            }
+        });
+
+    };
+
+    var toggleUsageCheck = function() {
+        var $src = $(this);
+        var srcChecked = $src.is(':checked');
+        var srcType = $src.data('type');
+        var $row = $src.closest('.usage-row');
+
+        if (srcChecked) {
+            // toggle all others in row to false
+            $row.find('.chk-usage').not('[data-type="' + srcType + '"]').prop('checked', false);
+        }
+    };
+
     var updateTrayPlan = function(trayPlanId) {
         var planName = $('#txt-new-tray-plan').val();
         var specialtyId = $('#tray-plan-specialty').val();
@@ -151,10 +185,10 @@ define(['jquery',
             var instrument = {
                 InstrumentID: $row.data('instrument-id'),
                 TrayID: $row.data('tray-id'),
-                Main: $row.find('.main').is(':checked'),
-                Add: $row.find('.add').is(':checked'),
-                Single: $row.find('.single').is(':checked'),
-                Peel: $row.find('.peel').is(':checked')
+                Main: $row.find('[data-type="main"]').is(':checked'),
+                Add: $row.find('[data-type="add"]').is(':checked'),
+                Single: $row.find('[data-type="single"]').is(':checked'),
+                Peel: $row.find('[data-type="peel"]').is(':checked')
             };
 
             if (instrument.Main || instrument.Add || instrument.Single || instrument.Peel)
