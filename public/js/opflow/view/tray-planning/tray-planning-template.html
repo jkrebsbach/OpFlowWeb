@@ -68,7 +68,12 @@
         Instrument Name
     </div>
     <div class="col-xs-6">
-        <input id="filter-tray-plan-instrument" type="text" class="form-control plan-filter"/>
+        <select id="filter-tray-plan-instrument" class="form-control plan-filter">
+            <option value="">Select...</option>
+            {{#each Instruments}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
     </div>
 </div>
 <div class="row">
