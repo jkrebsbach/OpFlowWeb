@@ -1,0 +1,33 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tray</th>
+            <th># Instruments</th>
+            <th>Avg Utilization</th>
+            <th>Avg Utilization Replacement</th>
+            <th>Total Instruments per case after consolidation</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each TargetTrays}}
+        <tr>
+            <td>{{TrayName}}</td>
+            <td colspan="3"></td>
+        </tr>
+        {{#each Types}}
+    <tr>
+        <td></td>
+        <td colspan="3">{{Type}}</td>
+    </tr>
+        {{#each Instruments}}
+        <tr>
+            <td colspan="2"></td>
+            <td>{{InstrumentName}}</td>
+            <td>{{TrayQuantity}}</td>
+            <td>{{formatNumber AvgUtilization 2}} ({{formatNumber AvgUsage 2}} / {{TrayQuantity}})</td>
+        </tr>
+        {{/each}}
+        {{/each}}
+        {{/each}}
+    </tbody>
+</table>

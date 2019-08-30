@@ -12,6 +12,7 @@ define(['jquery',
         'opflow/model/tray-planning',
         
         'text!opflow/view/tray-planning/tray-planning-template.html',
+        'text!opflow/view/tray-planning/plan-summary-template.html',
 
         'text!opflow/view/tray-planning/reduction-template.html',
         'text!opflow/view/tray-planning/usage-template.html',
@@ -19,11 +20,12 @@ define(['jquery',
         'text!opflow/view/tray-planning/new-plan-modal.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalization, trayPlanning,
-        trayPlanningTemplate,
+        trayPlanningTemplate, planSummaryTemplate,
         reductionTemplate, usageTemplate, usageDetailTemplate,
         newPlanModalTemplate) {
 
         var compiledTrayPlanning = hbr.compile(trayPlanningTemplate);
+        var compiledPlanSummary = hbr.compile(planSummaryTemplate);
         var compiledReduction = hbr.compile(reductionTemplate);
         var compiledUsage = hbr.compile(usageTemplate);
         var compiledUsageDetail = hbr.compile(usageDetailTemplate);
@@ -83,6 +85,7 @@ define(['jquery',
             if (data.SpecialtyID != null)
                 $('#tray-plan-specialty').val(data.SpecialtyID);
             
+            $('#summary-pnl').html(compiledPlanSummary(context));
             $('#reduction-pnl').html(compiledReduction(context));
             $('#usage-pnl').html(compiledUsage(context));
 
