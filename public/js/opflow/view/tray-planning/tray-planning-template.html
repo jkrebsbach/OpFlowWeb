@@ -52,7 +52,7 @@
         Source Tray
     </div>
     <div class="col-xs-6">
-        <select id="filter-tray-plan-tray" class="form-control plan-filter">
+        <select id="filter-tray-plan-tray" class="form-control plan-filter select2">
             <option value="">Select...</option>
             {{#each SourceTrays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
@@ -68,7 +68,7 @@
         Instrument Name
     </div>
     <div class="col-xs-6">
-        <select id="filter-tray-plan-instrument" class="form-control plan-filter">
+        <select id="filter-tray-plan-instrument" class="form-control plan-filter select2">
             <option value="">Select...</option>
             {{#each Instruments}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>

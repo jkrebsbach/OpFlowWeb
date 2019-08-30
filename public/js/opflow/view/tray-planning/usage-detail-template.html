@@ -5,16 +5,25 @@
             <th>Source Tray</th>
             <th>Source Qty</th>
             <th>Avg Usage</th>
-            <th>Add-On Qty</th>
+            <th>Target Tray</th>
+            <th>Proposed Qty</th>
         </tr>
     </thead>
     <tbody>
-        {{#each AddOn}}
-        <tr>
+        {{#each Instruments}}
+        <tr data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayItemID}}">
             <td>{{InstrumentName}}</td>
             <td>{{TrayName}}</td>
             <td>{{SourceQty}}</td>
             <td>{{AvgUsed}}</td>
+            <td>
+
+                <select class="plan-target-tray select2-tag">
+                    {{#each ../TargetTrays}}
+                    <option>{{this}}</option>
+                    {{/each}}
+                </select>
+            </td>
             <td><input type="number" class="quantity" value="{{ProposedQty}}" /></td>
         </tr>
         {{/each}}

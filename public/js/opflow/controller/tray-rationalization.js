@@ -34,13 +34,6 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
 
-        'text!opflow/view/tray-planning/reduction-template.html',
-        'text!opflow/view/tray-planning/usage-template.html',
-        'text!opflow/view/tray-planning/main-consolidation-template.html',
-        'text!opflow/view/tray-planning/add-on-template.html',
-        'text!opflow/view/tray-planning/small-consolidation-template.html',
-        'text!opflow/view/tray-planning/peel-pack-template.html',
-        
         'text!opflow/view/analytics/report-output-template.html',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
@@ -51,7 +44,6 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, 
-        reductionTemplate, usageTemplate, mainConsolidationTemplate, addOnTemplate, smallConsolidationTemplate, peelPackTemplate,
         reportOutputTemplate, horizontalOutputTemplate) {
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
@@ -76,13 +68,6 @@ define(['jquery',
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
         
-        var compiledReduction = hbr.compile(reductionTemplate);
-        var compiledUsage = hbr.compile(usageTemplate);
-        var compiledMainConsolidation = hbr.compile(mainConsolidationTemplate);
-        var compiledAddOn = hbr.compile(addOnTemplate);
-        var compiledSmallConsolidation = hbr.compile(smallConsolidationTemplate);
-        var compiledPeelPack = hbr.compile(peelPackTemplate);
-
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
         var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
 

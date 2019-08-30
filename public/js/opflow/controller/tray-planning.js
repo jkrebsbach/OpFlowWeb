@@ -15,24 +15,18 @@ define(['jquery',
 
         'text!opflow/view/tray-planning/reduction-template.html',
         'text!opflow/view/tray-planning/usage-template.html',
-        'text!opflow/view/tray-planning/main-consolidation-template.html',
-        'text!opflow/view/tray-planning/add-on-template.html',
-        'text!opflow/view/tray-planning/small-consolidation-template.html',
-        'text!opflow/view/tray-planning/peel-pack-template.html',
+        'text!opflow/view/tray-planning/usage-detail-template.html',
         'text!opflow/view/tray-planning/new-plan-modal.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalization, trayPlanning,
         trayPlanningTemplate,
-        reductionTemplate, usageTemplate, mainConsolidationTemplate, addOnTemplate, smallConsolidationTemplate, peelPackTemplate,
+        reductionTemplate, usageTemplate, usageDetailTemplate,
         newPlanModalTemplate) {
 
         var compiledTrayPlanning = hbr.compile(trayPlanningTemplate);
         var compiledReduction = hbr.compile(reductionTemplate);
         var compiledUsage = hbr.compile(usageTemplate);
-        var compiledMainConsolidation = hbr.compile(mainConsolidationTemplate);
-        var compiledAddOn = hbr.compile(addOnTemplate);
-        var compiledSmallConsolidation = hbr.compile(smallConsolidationTemplate);
-        var compiledPeelPack = hbr.compile(peelPackTemplate);
+        var compiledUsageDetail = hbr.compile(usageDetailTemplate);
         var compiledNewPlanModal = hbr.compile(newPlanModalTemplate);
 
         var specialties;
@@ -91,10 +85,19 @@ define(['jquery',
             
             $('#reduction-pnl').html(compiledReduction(context));
             $('#usage-pnl').html(compiledUsage(context));
-            $('#main-consolidation-pnl').html(compiledMainConsolidation(context));
-            $('#add-on-pnl').html(compiledAddOn(context));
-            $('#small-consolidation-pnl').html(compiledSmallConsolidation(context));
-            $('#peel-pack-pnl').html(compiledPeelPack(context));
+
+            $('#main-consolidation-pnl').html(compiledUsageDetail({Instruments: context.Main, TargetTrays: context.TargetTrays}));
+            $('#add-on-pnl').html(compiledUsageDetail({Instruments: context.AddOn, TargetTrays: context.TargetTrays}));
+            $('#small-consolidation-pnl').html(compiledUsageDetail({Instruments: context.Single, TargetTrays: context.TargetTrays}));
+            $('#peel-pack-pnl').html(compiledUsageDetail({Instruments: context.Peel, TargetTrays: context.TargetTrays}));
+
+            $('#tray-planning-pnl .select2').select2({
+                width: '500px'
+            });
+            $('#tray-planning-pnl .select2-tag').select2({
+                width: '250px',
+                tags: true
+            });
         });
     };
 
