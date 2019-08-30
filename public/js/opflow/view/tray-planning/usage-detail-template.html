@@ -11,7 +11,7 @@
     </thead>
     <tbody>
         {{#each Instruments}}
-        <tr data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayItemID}}">
+        <tr class="usage-detail-row" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayItemID}}">
             <td>{{InstrumentName}}</td>
             <td>{{TrayName}}</td>
             <td>{{SourceQty}}</td>
@@ -25,6 +25,9 @@
                 </select>
             </td>
             <td><input type="number" class="quantity" value="{{ProposedQty}}" /></td>
+            <td>
+                <a href="#" class="delete-instrument" title="Delete instrument"><em class="fa fa-trash"></em></a>
+            </td>
         </tr>
         {{/each}}
     </tbody>
