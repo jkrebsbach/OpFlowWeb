@@ -67,7 +67,9 @@ define(['jquery',
             $('#tray-planning-pnl').html(compiledTrayPlanning(context));
 
             $('#select-tray-plan').val(trayPlanId);
-            $('#tray-plan-specialty').val(specialtyId);
+
+            if (data.SpecialtyID != null)
+                $('#tray-plan-specialty').val(data.SpecialtyID);
             
             $('#reduction-pnl').html(compiledReduction(context));
             $('#usage-pnl').html(compiledUsage(context));
