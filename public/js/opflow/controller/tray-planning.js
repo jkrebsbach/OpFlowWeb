@@ -113,8 +113,10 @@ define(['jquery',
         var trayId = $('#filter-tray-plan-tray').val();
         var instrumentId = $('#filter-tray-plan-instrument').val();
         var cardCategoryId = $('#filter-tray-plan-card').val();
-
+        
+        $('#please-wait-modal').modal('show');
         trayPlanning.filterTrayPlanning(trayPlanId, specialtyId, instrumentCategoryId, trayId, instrumentId, cardCategoryId, function(data) {
+            $('#please-wait-modal').modal('hide');
             $('#usage-pnl').html(compiledUsage(data));
         });
     };
