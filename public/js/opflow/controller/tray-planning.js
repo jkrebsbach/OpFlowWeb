@@ -36,8 +36,11 @@ define(['jquery',
         var compiledNewPlanModal = hbr.compile(newPlanModalTemplate);
 
         var specialties;
+        var trays;
+        var instrumentCategories;
+        var cardCategories;
         
-    var init = function(specialtyParam) {
+    var init = function(specialtyParam, trayParam, instrumentCategoryParam, cardCategoryParam) {
 
         $('#tray-planning-pnl').on('change', '#select-tray-plan', function(e) {
             $('#tray-plan-specialty').val('');
@@ -49,6 +52,9 @@ define(['jquery',
         $('body').append(compiledNewPlanModal({}));
 
         specialties = specialtyParam;
+        trays = trayParam;
+        instrumentCategories = instrumentCategoryParam;
+        cardCategories = cardCategoryParam;
         
         $('#new-tray-plan-modal').on('click', '#new-tray-plan-btn', createTrayPlan);
 
@@ -63,6 +69,9 @@ define(['jquery',
 
             var context = data;
             context.Specialties = specialties;
+            context.SourceTrays = trays;
+            context.InstrumentCategories = _.filter(instrumentCategories, {SpecialtyID: data.SpecialtyID});
+            context.CardCategories = cardCategories;
             
             $('#tray-planning-pnl').html(compiledTrayPlanning(context));
 
