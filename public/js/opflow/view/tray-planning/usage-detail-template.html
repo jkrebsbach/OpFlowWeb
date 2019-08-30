@@ -17,8 +17,7 @@
             <td>{{SourceQty}}</td>
             <td>{{AvgUsed}}</td>
             <td>
-
-                <select class="plan-target-tray select2-tag">
+                <select class="plan-target-tray select2-tag initialize" data-orig-val="{{TargetTrayName}}">
                     {{#each ../TargetTrays}}
                     <option>{{this}}</option>
                     {{/each}}

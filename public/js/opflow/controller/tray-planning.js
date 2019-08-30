@@ -91,6 +91,15 @@ define(['jquery',
             $('#small-consolidation-pnl').html(compiledUsageDetail({Instruments: context.Single, TargetTrays: context.TargetTrays}));
             $('#peel-pack-pnl').html(compiledUsageDetail({Instruments: context.Peel, TargetTrays: context.TargetTrays}));
 
+            // set default original val for selects
+            $.each($('#tray-planning-pnl .initialize'), function(idx, dom) {
+                var $select = $(dom);
+                var initVal = $select.data('orig-val');
+                if (initVal != '') {
+                    $select.val(initVal.replace('  ', ' '));
+                }
+            });
+
             $('#tray-planning-pnl .select2').select2({
                 width: '500px'
             });
