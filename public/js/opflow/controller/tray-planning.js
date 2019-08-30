@@ -191,8 +191,7 @@ define(['jquery',
                 Peel: $row.find('[data-type="peel"]').is(':checked')
             };
 
-            if (instrument.Main || instrument.Add || instrument.Single || instrument.Peel)
-                instruments.push(instrument);
+            instruments.push(instrument);
         });
 
         if (instruments.length == 0) {
