@@ -223,8 +223,7 @@ define([
                 options.push(option.value);
             }
         });
-        //$surgeonSelect.select2({ data: options });
-        //$surgeonSelect.val('');
+
         $surgeonSelect.val(options);
         $surgeonSelect.trigger('change');
     };
@@ -457,7 +456,20 @@ define([
          var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
         $instrumentUsage.html(compiledInstrumentUsage(data.Parameters));
         $instrumentUsage.find('.select2').select2({ width: '400px' })
-                .on('change', refreshInstrumentUsageData);
+            .on('change', refreshInstrumentUsageData);
+
+        $instrumentUsage.find('.rationalization-instrument').select2({
+            width: '400px',
+            ajax: {
+                delay: 250,
+                url: OpFlow.ApiBaseUrl + '/api/item/instrumentsPaged',
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.access_token,
+                    'Content-Type': 'application/json'
+                }
+            }
+        }).on('change', refreshInstrumentUsageData);
+
         $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
 
         $instrumentUsage.on('click', '.run-report', renderInstrumentUsageData);
@@ -487,6 +499,7 @@ define([
         var procedureId = $instrumentUsage.find('.rationalization-procedure').val();
         var cpt = $instrumentUsage.find('.rationalization-cpt').val();
         var trayId = $instrumentUsage.find('.rationalization-tray').val();
+        var instrumentId = $instrumentUsage.find('.rationalization-instrument').val();
         var order = $instrumentUsage.find('.rationalization-order').val();
         var group = $instrumentUsage.find('.rationalization-group').val();
         
@@ -500,6 +513,7 @@ define([
                 procedureId,
                 cpt,
                 trayId,
+                instrumentId,
                 order,
                 group,
                 function(data) {
@@ -515,6 +529,7 @@ define([
                 procedureId,
                 cpt,
                 trayId,
+                instrumentId,
                 type,
                 order,
                 group,

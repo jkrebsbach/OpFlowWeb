@@ -78,7 +78,7 @@ define([
             );
         },
 
-        instrumentUsage: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, order, group, successCallback) {
+        instrumentUsage: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, instrumentId, order, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/instrumentUsage',
                 {
@@ -87,6 +87,7 @@ define([
                     CategoryID: categoryId,
                     ProcedureID: procedureId,
                     TrayID: trayId,
+                    InstrumentID: instrumentId,
                     Cpt: cpt,
                     Order: order,
                     Group: group
@@ -239,7 +240,7 @@ define([
             );
         },
 
-        instrumentUsageExport: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, type, order, group, successCallback) {
+        instrumentUsageExport: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, instrumentId, type, order, group, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/instrumentUsage/' + type,
                 {
@@ -248,6 +249,7 @@ define([
                     CategoryID: categoryId,
                     ProcedureID: procedureId,
                     TrayID: trayId,
+                    InstrumentID: instrumentId,
                     Cpt: cpt,
                     Order: order,
                     Group: group
