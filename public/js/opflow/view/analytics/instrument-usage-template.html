@@ -36,6 +36,15 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
+        Instrument
+        <select class="rationalization-instrument select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Instruments}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
         <button class="btn btn-success run-report" data-type="CSV">Download Csv</button>
         <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
     </div>
@@ -73,6 +82,7 @@
             <option value="c">Preference Card</option>
             <option value="c_t">Card/Tray</option>
             <option value="t_c">Tray/Card</option>
+            <option value="t_c">Surgeon/Card</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">
