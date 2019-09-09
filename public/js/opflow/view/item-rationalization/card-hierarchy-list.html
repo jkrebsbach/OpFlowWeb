@@ -47,7 +47,8 @@
     </thead>
     <tbody>
         {{#each Cards}}
-    <tr class="card-summary-row">
+    <tr class="card-summary-row {{#if CardCategories}} {{else}}highlight-tray{{/if}}"
+        {{#if CardCategories}} {{else}}title="No category assigned"{{/if}}>
         <td>
             <label class="switch switch-sm">
                 <input type="checkbox" class="card-category-chk" data-card-id="{{CardID}}">
