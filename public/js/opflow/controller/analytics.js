@@ -574,6 +574,7 @@ define([
         var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
         var procedureId = $concordanceReport.find('.rationalization-procedure').val();
         var trayId = $concordanceReport.find('.rationalization-tray').val();
+        var cardCategoryId = $concordanceReport.find('.rationalization-card-category').val();
         var cardId = $concordanceReport.find('.rationalization-card').val();
         var instruments = $concordanceReport.find('.rationalization-instrument').val();
         var order = $concordanceReport.find('.rationalization-order').val();
@@ -585,6 +586,7 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
+                cardCategoryId,
                 cardId,
                 instruments,
                 order,
@@ -599,6 +601,7 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
+                cardCategoryId,
                 cardId,
                 instruments,
                 order,
