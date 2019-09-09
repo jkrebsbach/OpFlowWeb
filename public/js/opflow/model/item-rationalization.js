@@ -75,12 +75,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             
         },
 
-        updateCardCategoryXRefs: function(hierarchyLevel, cardCategoryId, cardList, successCallback) {
+        updateCardCategoryXRefs: function(hierarchyLevel, cardCategory, cardList, successCallback) {
             opflowXhr.post(
                 '/api/itemRationalization/cardCategories',
                 {
                     hierarchyLevel: hierarchyLevel,
-                    cardCategoryId: cardCategoryId,
+                    cardCategory: cardCategory,
                     cards: cardList
                 },
                 successCallback

@@ -210,11 +210,11 @@ define(['jquery',
             itemRationalization.getCardCategories(specialtyId, surgeonId, cardName, hierarchyLevel, cardCategoryId, cardSortField, cardSortDir, function(data) {
                 $('#please-wait-modal').modal('hide');
 
-                var context = {
-                    Cards: data,
-                    Categories: categories
-                };
-                $('#card-hierarchy-list').html(compiledCardList(context));
+                $('#card-hierarchy-list').html(compiledCardList(data));
+
+                $('#card-category').select2({
+                    tags: true
+                });
             });
         };
 
@@ -223,9 +223,9 @@ define(['jquery',
 
             var $card = $('#cards');
             var hierarchyLevel = $card.find('#card-hierarchy').val();
-            var categoryId = $card.find('#card-category').val();
+            var cardCategory = $card.find('#card-category').val();
 
-            if (categoryId == '') {
+            if (cardCategory == '') {
                 alert('No category selected');
                 return;
             }
@@ -244,7 +244,7 @@ define(['jquery',
             }
 
             $('#please-wait-modal').modal('show');
-            itemRationalization.updateCardCategoryXRefs(hierarchyLevel, categoryId, cardList, function(data) {
+            itemRationalization.updateCardCategoryXRefs(hierarchyLevel, cardCategory, cardList, function(data) {
                 // refresh card list
                 searchCards();
             });
