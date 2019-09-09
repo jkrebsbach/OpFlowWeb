@@ -23,7 +23,7 @@ define([
             );
         },
 
-        countSummary: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
+        countSummary: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/countSummary',
                 {
@@ -31,13 +31,14 @@ define([
                     surgeonId: surgeonId,
                     roomGroupId: roomGroupId,
                     cardId: cardId,
+                    cardCategoryId: cardCategoryId,
                     order: order
                 },
                 successCallback
             );
         },
 
-        countSummaryByCard: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
+        countSummaryByCard: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/countSummaryByCard',
                 {
@@ -45,19 +46,21 @@ define([
                     surgeonId: surgeonId,
                     roomGroupId: roomGroupId,
                     cardId: cardId,
+                    cardCategoryId: cardCategoryId,
                     order: order
                 },
                 successCallback
             );
         },
 
-        trayRationalization: function(specialtyId, surgeonId, trayId, minSize, order, successCallback) {
+        trayRationalization: function (specialtyId, surgeonId, trayId, cardCategoryId, minSize, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayRationalization',
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
+                    cardCategoryId: cardCategoryId,
                     minSize: minSize,
                     order: order
                 },
@@ -186,7 +189,7 @@ define([
             );
         },
 
-        countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, order, type, successCallback) {
+        countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, order, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/countSummary/' + type,
                 {
@@ -194,13 +197,14 @@ define([
                     surgeonId: surgeonId,
                     roomGroupId: roomGroupId,
                     cardId: cardId,
+                    cardCategoryId: cardCategoryId,
                     order: order
                 },
                 successCallback
             );
         },
 
-        countSummaryByCardExport: function(specialtyId, surgeonId, roomGroupId, cardId, order, successCallback) {
+        countSummaryByCardExport: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, order, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/countSummaryByCard/PDF',
                 {
@@ -208,19 +212,21 @@ define([
                     surgeonId: surgeonId,
                     roomGroupId: roomGroupId,
                     cardId: cardId,
+                    cardCategoryId: cardCategoryId,
                     order: order
                 },
                 successCallback
             );
         },
 
-        trayRationalizationExport: function(specialtyId, surgeonId, trayId, minSize, type, order, successCallback) {
+        trayRationalizationExport: function (specialtyId, surgeonId, trayId, cardCategoryId, minSize, type, order, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayRationalization/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
+                    cardCategoryId: cardCategoryId,
                     minSize: minSize,
                     order: order
                 },

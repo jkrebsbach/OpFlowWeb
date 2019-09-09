@@ -253,6 +253,7 @@ define([
         var surgeonId = $countSummary.find('.rationalization-surgeon').val();
         var roomGroupId = $countSummary.find('.rationalization-room-group').val();
         var cardId = $countSummary.find('.rationalization-card').val();
+        var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
         var order = $countSummary.find('.rationalization-order').val();
 
         var type = $target.data('type');
@@ -262,6 +263,7 @@ define([
                 surgeonId,
                 roomGroupId,
                 cardId,
+                cardCategoryId,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -274,6 +276,7 @@ define([
                 surgeonId,
                 roomGroupId,
                 cardId,
+                cardCategoryId,
                 order,
                 type,
                 function(data) {
@@ -311,6 +314,7 @@ define([
         var surgeonId = $countSummary.find('.rationalization-surgeon').val();
         var roomGroupId = $countSummary.find('.rationalization-room-group').val();
         var cardId = $countSummary.find('.rationalization-card').val();
+        var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
         var order = $countSummary.find('.rationalization-order').val();
         
         var type = $target.data('type');
@@ -320,6 +324,7 @@ define([
                 surgeonId,
                 roomGroupId,
                 cardId,
+                cardCategoryId,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -332,6 +337,7 @@ define([
                 surgeonId,
                 roomGroupId,
                 cardId,
+                cardCategoryId,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -365,6 +371,7 @@ define([
         var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
         var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
         var trayId = $trayRationalization.find('.rationalization-tray').val();
+        var cardCategoryId = $trayRationalization.find('.rationalization-card-category').val();
         var minSize = $trayRationalization.find('.rationalization-min-size').val();
         var order = $trayRationalization.find('.rationalization-order').val();
         
@@ -374,6 +381,7 @@ define([
             analytics.trayRationalization(specialtyId,
                 surgeonId,
                 trayId,
+                cardCategoryId,
                 minSize,
                 order,
                 function(data) {
@@ -386,6 +394,7 @@ define([
             analytics.trayRationalizationExport(specialtyId,
                 surgeonId,
                 trayId,
+                cardCategoryId,
                 minSize,
                 type,
                 order,

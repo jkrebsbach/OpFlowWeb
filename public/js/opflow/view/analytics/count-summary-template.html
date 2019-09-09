@@ -26,9 +26,20 @@
             {{/each}}
         </select>
     </div>
+</div>
+<div class="row">
     <div class="col col-2 col-lg-2">
         Card
         <select class="rationalization-card select2" multiple="multiple"></select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Card Category
+        <select class="rationalization-card-category select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each CardCategories}}
+            <option value="{{CategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
     </div>
     <div class="col col-2 col-lg-2">
         Order By
