@@ -37,7 +37,10 @@ define(['jquery',
         var types = null;
         var surgeons = null;
         var categories = null;
-        
+
+        var cardSortField = null;
+        var cardSortDir = null;
+
     /**
      * Initialize the page.
      * @return void
@@ -54,6 +57,7 @@ define(['jquery',
         $('#cards').on('click', '#card-search-btn', searchCards);
         $('#cards').on('click', '.card-update-btn', updateCards);
         $('#cards').on('click', '.item-delete', deleteCategory);
+        $('#cards').on('click', '.sort-arrow', sortCards);
 
         $('#watch-list-modal').on('click', '#watch-clear-btn', clearFilter);
         $('#watch-list-modal').on('click', '#watch-refresh-btn', filterWatchList);
@@ -203,7 +207,7 @@ define(['jquery',
             var cardCategoryId = $('#card-category-filter').val();
             
             $('#please-wait-modal').modal('show');
-            itemRationalization.getCardCategories(specialtyId, surgeonId, cardName, hierarchyLevel, cardCategoryId, function(data) {
+            itemRationalization.getCardCategories(specialtyId, surgeonId, cardName, hierarchyLevel, cardCategoryId, cardSortField, cardSortDir, function(data) {
                 $('#please-wait-modal').modal('hide');
 
                 var context = {
@@ -261,6 +265,16 @@ define(['jquery',
                 $('#please-wait-modal').modal('hide');
                 $xref.remove();
             });
+        };
+
+        var sortCards = function (e) {
+            e.preventDefault();
+
+            var $target = $(this);
+            cardSortField = $target.data('sort-by');
+            cardSortDir = $target.data('sort-dir');
+
+            searchCards();
         };
 
         var showSearchAuditCase = function() {

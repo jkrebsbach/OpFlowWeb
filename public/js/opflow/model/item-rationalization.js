@@ -18,7 +18,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getCardCategories: function (specialtyId, surgeonId, cardName, hierarchyLevel, cardCategoryId, successCallback) {
+        getCardCategories: function (specialtyId, surgeonId, cardName, hierarchyLevel, cardCategoryId, cardSortField, cardSortDir, successCallback) {
             opflowXhr.get(
                 '/api/itemRationalization/cardCategories',
                 {
@@ -26,7 +26,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     surgeonId: surgeonId,
                     cardName: cardName,
                     hierarchyLevel: hierarchyLevel,
-                    cardCategoryId: cardCategoryId
+                    cardCategoryId: cardCategoryId,
+                    cardSortField: cardSortField,
+                    cardSortDir: cardSortDir
                 },
                 successCallback
             );
