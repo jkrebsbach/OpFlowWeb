@@ -118,6 +118,7 @@ define(['jquery',
 
         $('#tray-comparison-list').on('click', '.sort-arrow', sortComparison);
 
+        $('#tray-detail-header').on('change', '#detail-type-rollup', loadDetail);
         $('#tray-detail-header').on('change', '.detail-card', loadDetail);
         $('#tray-detail-header').on('change', '.detail-tray-type', filterDetailTray);
         $('#tray-detail-header').on('click', '.detail-add-tray-btn', addDetailTray);
@@ -692,6 +693,7 @@ define(['jquery',
 
         var loadDetail = function() {
             var proposedTrayId = $('.configure-tray-select').val();
+            var rollup = $('#detail-type-rollup').val();
             var trayIds = new Array();
             $.each($('.tray-detail-row'), function(idx, row) {
                 var $row = $(row);
@@ -707,7 +709,7 @@ define(['jquery',
             });
 
             $('#please-wait-modal').modal('show');
-            trayRationalization.trayRationalizationDetail(proposedTrayId, trayIds, function(data) {
+            trayRationalization.trayRationalizationDetail(proposedTrayId, rollup, trayIds, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
                 data.ProposedTray.TrayName = proposedName;
 

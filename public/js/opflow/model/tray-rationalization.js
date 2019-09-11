@@ -199,11 +199,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
-        trayRationalizationDetail: function (trayProposalId, trayIds, successCallback) {
+        trayRationalizationDetail: function (trayProposalId, rollup, trayIds, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/trayRationalizationDetail',
                 {
                     TrayProposalId: trayProposalId,
+                    Rollup: rollup,
                     TrayIDs: trayIds
                 },
                 successCallback
