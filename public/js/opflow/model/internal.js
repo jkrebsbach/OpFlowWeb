@@ -44,6 +44,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        initializeLocation: function (locationId, successCallback) {
+            opflowXhr.post(
+                '/api/internal/initializeLocation/' +locationId,
+                {
+                },
+                successCallback
+            );
+        },
         
         searchUsersByOption: function (nameSearchText, roleId, specialtyId, successCallback) {
             opflowXhr.get(

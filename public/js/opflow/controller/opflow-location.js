@@ -15,7 +15,7 @@ define([
 
     var init = function () {
 
-        $('.admin-div').on('click', '.stage-location-btn', setupLocation);
+        $('.admin-div').on('click', '.stage-location-btn', initializeLocation);
 
         // Populate the page with data
         refreshPage();
@@ -34,11 +34,14 @@ define([
         });
     };
 
-    var setupLocation = function () {
-        var providerId = $('#assign-provider').val();
-        var locationId = $('#assign-location').val();
+    var initializeLocation = function () {
+        var locationId = $(this).data('location-id');
 
-        internal.setupLocation(providerId, locationId, function (data) {
+        var proceed = confirm('This will load baseline data into this location.  Proceed?');
+        if (!proceed)
+            return;
+
+        internal.initializeLocation(locationId, function (data) {
             alert('Location staged successfully');
         });
     };
