@@ -89,10 +89,10 @@ define(['jquery',
             $('#reduction-pnl').html(compiledReduction(context));
             $('#usage-pnl').html(compiledUsage(context));
 
-            $('#main-consolidation-pnl').html(compiledUsageDetail({Instruments: context.Main, TargetTrays: context.TargetTrays}));
-            $('#add-on-pnl').html(compiledUsageDetail({Instruments: context.AddOn, TargetTrays: context.TargetTrays}));
-            $('#small-consolidation-pnl').html(compiledUsageDetail({Instruments: context.Single, TargetTrays: context.TargetTrays}));
-            $('#peel-pack-pnl').html(compiledUsageDetail({Instruments: context.Peel, TargetTrays: context.TargetTrays}));
+            $('#main-consolidation-pnl').html(compiledUsageDetail({Instruments: context.Main, TargetTrays: context.TargetTrays, TargetTrayNames: context.TargetTrayNames}));
+            $('#add-on-pnl').html(compiledUsageDetail({ Instruments: context.AddOn, TargetTrays: context.TargetTrays, TargetTrayNames: context.TargetTrayNames}));
+            $('#small-consolidation-pnl').html(compiledUsageDetail({ Instruments: context.Single, TargetTrays: context.TargetTrays, TargetTrayNames: context.TargetTrayNames}));
+            $('#peel-pack-pnl').html(compiledUsageDetail({ Instruments: context.Peel, TargetTrays: context.TargetTrays, TargetTrayNames: context.TargetTrayNames}));
 
             // set default original val for selects
             $.each($('#tray-planning-pnl .initialize'), function(idx, dom) {
