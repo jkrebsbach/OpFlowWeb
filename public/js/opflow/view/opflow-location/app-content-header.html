@@ -1,0 +1,22 @@
+<div class="container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Location</th>
+                <th>Trays</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each Locations}}
+            <tr>
+                <td>{{LocationName}}</td>
+                <td></td>
+                <td>
+                    <button class="btn btn-success stage-location-btn" data-location-id="{{LocationID}}">Update</button>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
