@@ -2,20 +2,27 @@
     <table class="table">
         <thead>
             <tr>
+                <th>Provider</th>
                 <th>Location</th>
                 <th>Trays</th>
                 <th></th>
             </tr>
         </thead>
         <tbody>
+            {{#each Providers}}
+            <tr data-provider-id="{{ProviderID}}">
+                <td colspan="3">{{ProviderName}}</td>
+            </tr>
             {{#each Locations}}
             <tr>
-                <td>{{LocationName}}</td>
                 <td></td>
+                <td>{{LocationName}}</td>
+                <td>{{TrayCount}}</td>
                 <td>
-                    <button class="btn btn-success stage-location-btn" data-location-id="{{LocationID}}">Update</button>
+                    <button class="btn btn-success stage-location-btn" data-location-id="{{LocationID}}">Initialize</button>
                 </td>
             </tr>
+            {{/each}}
             {{/each}}
         </tbody>
     </table>

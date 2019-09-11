@@ -26,12 +26,8 @@ define([
      */
     var refreshPage = function () {
         internal.getSetup(function (data) {
-            _providers = data;
-
-            var provider = _.find(data, { ProviderID: OpFlow.AuthorizedUser.ProviderID });
             var context = {
-                Providers: data,
-                Locations: provider.Locations
+                Providers: data
             };
 
             $('.admin-div').html(compiledHeaderTemplate(context));
