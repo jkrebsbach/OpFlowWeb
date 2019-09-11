@@ -4,6 +4,7 @@
             <tr>
                 <th>Provider</th>
                 <th>Location</th>
+                <th>Cards</th>
                 <th>Trays</th>
                 <th></th>
             </tr>
@@ -14,14 +15,15 @@
                 <td colspan="3">{{ProviderName}}</td>
             </tr>
             {{#each Locations}}
-            <tr>
-                <td></td>
-                <td>{{LocationName}}</td>
-                <td>{{TrayCount}}</td>
-                <td>
-                    <button class="btn btn-success stage-location-btn" data-location-id="{{LocationID}}">Initialize</button>
-                </td>
-            </tr>
+        <tr>
+            <td></td>
+            <td>{{LocationName}}</td>
+            <td>{{CardCount}}</td>
+            <td>{{TrayCount}}</td>
+            <td>
+                <button class="btn btn-success stage-location-btn" data-location-id="{{LocationID}}">Initialize</button>
+            </td>
+        </tr>
             {{/each}}
             {{/each}}
         </tbody>
