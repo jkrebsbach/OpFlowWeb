@@ -17,11 +17,12 @@ define(['jquery',
         'text!opflow/view/tray-planning/reduction-template.html',
         'text!opflow/view/tray-planning/usage-template.html',
         'text!opflow/view/tray-planning/usage-detail-template.html',
+        'text!opflow/view/tray-planning/excess-tray-template.html',
         'text!opflow/view/tray-planning/new-plan-modal.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalization, trayPlanning,
         trayPlanningTemplate, planSummaryTemplate,
-        reductionTemplate, usageTemplate, usageDetailTemplate,
+        reductionTemplate, usageTemplate, usageDetailTemplate, excessTrayTemplate,
         newPlanModalTemplate) {
 
         var compiledTrayPlanning = hbr.compile(trayPlanningTemplate);
@@ -29,6 +30,7 @@ define(['jquery',
         var compiledReduction = hbr.compile(reductionTemplate);
         var compiledUsage = hbr.compile(usageTemplate);
         var compiledUsageDetail = hbr.compile(usageDetailTemplate);
+        var compiledExcessTrayTemplate = hbr.compile(excessTrayTemplate);
         var compiledNewPlanModal = hbr.compile(newPlanModalTemplate);
 
         var specialties;
@@ -93,6 +95,8 @@ define(['jquery',
             $('#add-on-pnl').html(compiledUsageDetail({ Instruments: context.AddOn, TargetTrays: context.TargetTrays, TargetTrayNames: context.TargetTrayNames}));
             $('#small-consolidation-pnl').html(compiledUsageDetail({ Instruments: context.Single, TargetTrays: context.TargetTrays, TargetTrayNames: context.TargetTrayNames}));
             $('#peel-pack-pnl').html(compiledUsageDetail({ Instruments: context.Peel, TargetTrays: context.TargetTrays, TargetTrayNames: context.TargetTrayNames}));
+
+            $('#excess-tray-pnl').html(compiledExcessTrayTemplate(context));
 
             // set default original val for selects
             $.each($('#tray-planning-pnl .initialize'), function(idx, dom) {
