@@ -114,7 +114,19 @@ define(['jquery',
                 width: '250px',
                 tags: true
             });
+
+            if (data.ExcessTrays != null)
+                initExcessTrays(data.ExcessTrays);
         });
+    };
+
+    var initExcessTrays = function (excessTrays) {
+        var strArray = new Array();
+        $.each(excessTrays, function (idx, tray) {
+            strArray.push(tray.TrayItemID.toString());
+        });
+
+        $('#excess-tray-select').val(strArray).trigger('change');
     };
 
     var selectTrayPlan = function() {
@@ -240,8 +252,10 @@ define(['jquery',
             details.push(detailRow);
         });
 
+        var excessTrays = $('#excess-tray-select').val();
+
         $('#please-wait-modal').modal('show');
-        trayPlanning.updateTrayPlan(trayPlanId, planName, specialtyId, instruments, details, function(trayPlanId) {
+        trayPlanning.updateTrayPlan(trayPlanId, planName, specialtyId, instruments, details, excessTrays, function(trayPlanId) {
             refreshPage(trayPlanId);
         });
     };
