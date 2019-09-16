@@ -1,0 +1,12 @@
+<div class="card-category-row row">
+    <div class="col-sm-6">
+        <select class="form-control card-category initializable" data-original-value="{{CardCategory.CardCategoryID}}">
+            {{#each CardCategories}}
+            <option value="{{CategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <a class="nav-link edit-remove-category-btn" href="#" title="Remove Card Category">
+        <em class="fa fa-trash"></em>
+    </a>
+</div>

@@ -33,6 +33,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
+        'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
 
         'text!opflow/view/analytics/report-output-template.html',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
@@ -43,7 +44,7 @@ define(['jquery',
         comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
-        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, 
+        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, editModalCardCategory,
         reportOutputTemplate, horizontalOutputTemplate) {
 
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
@@ -67,6 +68,7 @@ define(['jquery',
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
+        var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
         
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
         var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
@@ -74,6 +76,7 @@ define(['jquery',
         var proposals = null;
         var specialties = null;
         var categories = null;
+        var cardCategories = null;
         var eponyms = null;
         var types = null;
         var trays = null;
@@ -152,6 +155,8 @@ define(['jquery',
         $('#venn-canvas').on('click', '.venn-data', editVennData);
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
         $('#edit-tray-proposal-modal').on('click', '.edit-proposed-tray-btn', saveEditTrayProposal);
+        $('#edit-tray-proposal-modal').on('click', '.edit-add-category-btn', addTrayProposalCategory);
+        $('#edit-tray-proposal-modal').on('click', '.edit-remove-category-btn', removeTrayProposalCategory);
         $('#analytics-modal').on('click', '.download-analytics-btn', downloadAnalytics);
         
         $('#audit-summary').on('click', '.audit-summary-row', loadAuditSurgery);
@@ -212,6 +217,7 @@ define(['jquery',
             proposals = data.Proposals;
             specialties = data.Specialties;
             categories = data.Categories;
+            cardCategories = data.CardCategories;
             eponyms = data.Eponyms;
             types = data.Types;
             surgeons = data.Surgeons;
@@ -315,10 +321,28 @@ define(['jquery',
                 return;
             }
 
-            trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId, specialtyId, phaseId, function(data) {
+            var cardCategories = new Array();
+            $.each($('#edit-tray-proposal-modal .card-category'), function (idx, dom) {
+                var $category = $(dom);
+                cardCategories.push($category.val());
+            });
+
+            trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId,
+                specialtyId, phaseId, cardCategories, function (data) {
                 $('#edit-tray-proposal-modal').modal('hide');
                 refreshPage(trayProposalId);
             });
+        };
+        var addTrayProposalCategory = function (e) {
+            e.preventDefault();
+
+            var context = { CardCategories: cardCategories };
+            $('#edit-card-category-list').append(compiledEditModalCardCategory(context));
+        };
+        var removeTrayProposalCategory = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.card-category-row').remove();
         };
         var loadAuditSurgery = function(e) {
             var surgeryId = $(this).data('surgery-id');
@@ -380,6 +404,15 @@ define(['jquery',
                 $('#tray-card-list').html('Click Refresh...');
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data));
                 $('#tray-configuration-list #tray-count-list').html(compiledCountList(data));
+
+                $('#edit-card-category-list').html('');
+                $.each(data.CardCategories, function (idx, category) {
+                    var context = {
+                        CardCategories: cardCategories,
+                        CardCategory: category
+                    };
+                    $('#edit-card-category-list').append(compiledEditModalCardCategory(context));
+                });
 
                 toggleApprovalFilter();
                 loadDetail();
