@@ -679,7 +679,9 @@ define(['jquery',
                 });
             });
 
+            $('#please-wait-modal').modal('show');
             trayRationalization.trayRationalizationCompare(comparisons, function(data) {
+                $('#please-wait-modal').modal('hide');
                 $('#tray-comparison-list').html(compiledCompareList(data));
             });
         };
