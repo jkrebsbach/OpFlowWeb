@@ -18,8 +18,6 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',   
         'text!opflow/view/tray-rationalization/tray-configuration-card-list.html',  
-        'text!opflow/view/tray-rationalization/tray-comparison-header.html', 
-        'text!opflow/view/tray-rationalization/tray-comparison-list.html',  
         'text!opflow/view/tray-rationalization/tray-detail-header.html', 
         'text!opflow/view/tray-rationalization/tray-detail-list.html',
         'text!opflow/view/tray-rationalization/tray-detail-additional.html',
@@ -41,7 +39,6 @@ define(['jquery',
         trayRationalizationPartial, trayPlanning, trayRationalization, analytics,
         traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
-        comparisonHeadertemplate, comparisonListTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, editModalCardCategory,
@@ -53,8 +50,6 @@ define(['jquery',
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
         var compiledConfigCardList = hbr.compile(configurationCardListTemplate);
-        var compiledCompareHdr = hbr.compile(comparisonHeadertemplate);
-        var compiledCompareList = hbr.compile(comparisonListTemplate);
         var compiledDetailHdr = hbr.compile(detailHeadertemplate);
         var compiledDetailList = hbr.compile(detailListTemplate);
         var compiledDetailAdditional = hbr.compile(detailAdditionalTemplate);
@@ -116,10 +111,6 @@ define(['jquery',
         $('#tray-configuration-list').on('click', '#proposal-history-switch', toggleHistoryVisibility);
         
         $('#tray-configuration-list #tray-approval').on('change', '.approval-filter-select', toggleApprovalFilter);
-
-        $('#tray-comparison-header').on('change', '.compare-select', loadComparison);
-
-        $('#tray-comparison-list').on('click', '.sort-arrow', sortComparison);
 
         $('#tray-detail-header').on('change', '#detail-type-rollup', loadDetail);
         $('#tray-detail-header').on('change', '.detail-card', loadDetail);
@@ -231,7 +222,6 @@ define(['jquery',
             loadConfigHeader();
 
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
-            $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
             $('#tray-venn-header').html(compiledVennHdr(data));
             $('#tray-audit-modal').html(compiledAuditSearch(data));
@@ -254,9 +244,6 @@ define(['jquery',
                 $('.configure-tray-select').val(trayProposalId);
             }
             
-            $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
-                .on('change', loadComparison);
-            
             $('#tray-detail-header .select2').select2({ width: '400px' })
                 .on('change', loadDetail);
             
@@ -269,7 +256,6 @@ define(['jquery',
                 .on('change', loadAuditSummary);
             
             setupConfiguration();
-            loadComparison();
             
             loadVenn();
             loadAuditSummary();
@@ -668,33 +654,6 @@ define(['jquery',
                 $('#please-wait-modal').modal('hide');
 
                 $('#tray-card-list').html(compiledConfigCardList(data));
-            });
-        };
-
-        var compareSortField = null;
-        var compareSortDir = null;
-
-        var sortComparison = function(e) {
-            e.preventDefault();
-
-            var $target = $(this);
-            compareSortField = $target.data('sort-by');
-            compareSortDir = $target.data('sort-dir');
-
-            loadComparison();
-        };
-
-        var loadComparison = function() {
-            var trayId = $('.compare-tray').val();
-            var overlap = $('.compare-overlap').val();
-            var buffer = $('.compare-buffer').val();
-
-            trayRationalization.trayRationalizationCompare(trayId, overlap, buffer, function(data) {
-                if (compareSortField != null) {
-                    data = _.orderBy(data, [compareSortField], [compareSortDir]);
-                }
-            
-                $('#tray-comparison-list').html(compiledCompareList(data));
             });
         };
 
