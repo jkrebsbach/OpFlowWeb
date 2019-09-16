@@ -187,13 +187,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
         
-        trayRationalizationCompare: function (trayId, overlap, buffer, successCallback) {
+        trayRationalizationCompare: function (comparisons, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/trayRationalizationCompare',
                 {
-                    TrayID: trayId,
-                    Overlap: overlap,
-                    Buffer: buffer
+                    Comparisons: comparisons
                 },
                 successCallback
             );

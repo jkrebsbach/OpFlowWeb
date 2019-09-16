@@ -2,7 +2,7 @@
 <p>Total Trays Selected: {{TrayCompareCount}}</p>
 <p>Total # of Instruments {{InstrumentCount}}</p>
 <p>Total # of Baseline Instruments {{BaselineCount}}</p>
-<p>Projected Reduction ${{formatNumber Reduction 2}}</p>
+<p>Projected Reduction ${{formatNumber CostReduction 2}}</p>
 
 <h3>Comparison Results</h3>
 {{#each ComparisonResults}}
@@ -27,7 +27,7 @@
         </tr>
     </thead>
     <tbody>
-        {{#each Results}}
+        {{#each Instruments}}
         <tr>
             <td>{{CustomerTrayName}}</td>
             <td>{{InstrumentCategory}}</td>

@@ -7,16 +7,15 @@
     <div class="col-sm-3"></div>
     <div class="col-sm-3">
         <select class="compare-tray form-control">
-            {{#each ProposedTrays}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{#each Proposals}}
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>
     <div class="col-sm-3">
         <select class="baseline-tray form-control">
-            <option value="">All Trays</option>
-            {{#each BaselineTrays}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{#each Proposals}}
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>
@@ -26,3 +25,5 @@
         </a>
     </div>
 </div>
+
+<button id="load-comparison-btn" type="button" class="btn btn-success">Load Comparison</button>

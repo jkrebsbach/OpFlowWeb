@@ -127,6 +127,7 @@ define(['jquery',
 
         $('#tray-comparison-header').on('click', '.detail-add-compare-btn', addComparisonLine);
         $('#tray-comparison-header').on('click', '.detail-remove-compare-btn', removeComparisonLine);
+        $('#tray-comparison-header').on('click', '#load-comparison-btn', loadComparison);
         
         $('#tray-detail-list').on('input propoertychange paste', '.proposed-qty', updateDetailSummary);
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
@@ -255,9 +256,6 @@ define(['jquery',
                 $('.configure-tray-select').val(trayProposalId);
             }
             
-            $('#tray-comparison-header .compare-tray').select2({ width: '400px' })
-                .on('change', loadComparison);
-            
             $('#tray-detail-header .select2').select2({ width: '400px' })
                 .on('change', loadDetail);
             
@@ -270,7 +268,6 @@ define(['jquery',
                 .on('change', loadAuditSummary);
             
             setupConfiguration();
-            loadComparison();
             
             loadVenn();
             loadAuditSummary();
@@ -672,29 +669,17 @@ define(['jquery',
             });
         };
 
-        var compareSortField = null;
-        var compareSortDir = null;
+        var loadComparison = function () {
+            var comparisons = new Array();
+            $.each($('.tray-compare-line'), function (idx, dom) {
+                var $compare = $(dom);
+                comparisons.push({
+                    CustomerID: $compare.find('.compare-tray').val(),
+                    BaselineID: $compare.find('.baseline-tray').val()
+                });
+            });
 
-        var sortComparison = function(e) {
-            e.preventDefault();
-
-            var $target = $(this);
-            compareSortField = $target.data('sort-by');
-            compareSortDir = $target.data('sort-dir');
-
-            loadComparison();
-        };
-
-        var loadComparison = function() {
-            var trayId = $('.compare-tray').val();
-            var overlap = $('.compare-overlap').val();
-            var buffer = $('.compare-buffer').val();
-
-            trayRationalization.trayRationalizationCompare(trayId, overlap, buffer, function(data) {
-                if (compareSortField != null) {
-                    data = _.orderBy(data, [compareSortField], [compareSortDir]);
-                }
-            
+            trayRationalization.trayRationalizationCompare(comparisons, function(data) {
                 $('#tray-comparison-list').html(compiledCompareList(data));
             });
         };
@@ -805,7 +790,7 @@ define(['jquery',
         var addComparisonLine = function (e) {
             e.preventDefault();
 
-            var context = {};
+            var context = { Proposals: proposals};
             $('#tray-comparison-header').append(compiledCompareLine(context));
         };
 
