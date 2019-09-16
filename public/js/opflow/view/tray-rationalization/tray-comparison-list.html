@@ -1,84 +1,77 @@
+<h3>Summary Metrics:</h3>
+<p>Total Trays Selected: {{TrayCompareCount}}</p>
+<p>Total # of Instruments {{InstrumentCount}}</p>
+<p>Total # of Baseline Instruments {{BaselineCount}}</p>
+<p>Projected Reduction ${{formatNumber Reduction 2}}</p>
+
+<h3>Comparison Results</h3>
+{{#each ComparisonResults}}
 <table class="table">
     <thead>
         <tr>
             <th>
-                <div class="ph">
-                    <span class="media-box-heading">Proposed Tray
-                        <a href="#" class="sort-arrow" data-sort-by="ProposedTrayName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                        <a href="#" class="sort-arrow" data-sort-by="ProposedTrayName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
-                    </span>
-                </div>
+                Customer Tray Name
             </th>
             <th>
-                <div class="ph">
-                    <span class="media-box-heading">
-                        Existing Tray
-                        <a href="#" class="sort-arrow" data-sort-by="ExistingTrayName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                        <a href="#" class="sort-arrow" data-sort-by="ExistingTrayName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
-                    </span>
-                </div>
+                Instrument Category
             </th>
             <th>
-                <div class="ph">
-                    <span class="media-box-heading">
-                        # of Common Instruments
-                        <a href="#" class="sort-arrow" data-sort-by="CommonInstruments" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                        <a href="#" class="sort-arrow" data-sort-by="CommonInstruments" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
-                    </span>
-                </div>
+                Quantity
             </th>
             <th>
-                <div class="ph">
-                    <span class="media-box-heading">
-                        Overlap Pcnt
-                        <a href="#" class="sort-arrow" data-sort-by="OverlapPcnt" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                        <a href="#" class="sort-arrow" data-sort-by="OverlapPcnt" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
-                    </span>
-                </div>
+                Baseline Tray Name
             </th>
             <th>
-                <div class="ph">
-                    <span class="media-box-heading">
-                        # of Cards Using Existing Tray
-                        <a href="#" class="sort-arrow" data-sort-by="CurrentCards" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                        <a href="#" class="sort-arrow" data-sort-by="CurrentCards" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
-                    </span>
-                </div>
-            </th>
-            <th>
-                <div class="ph">
-                    <span class="media-box-heading">
-                        # of Cards Satisfied by Proposed Unique Instruments Usage
-                        <a href="#" class="sort-arrow" data-sort-by="SatisfiedCards" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                        <a href="#" class="sort-arrow" data-sort-by="SatisfiedCards" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
-                    </span>
-                </div>
-            </th>
-            <th>
-                <div class="ph">
-                    <span class="media-box-heading">
-                        # of Cards Satisfied by buffered trays
-                        <a href="#" class="sort-arrow" data-sort-by="BufferedCards" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                        <a href="#" class="sort-arrow" data-sort-by="BufferedCards" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
-                    </span>
-                </div>
+                Quantity
             </th>
         </tr>
     </thead>
     <tbody>
-    {{#each this}}
+        {{#each Results}}
         <tr>
-            <td>{{ProposedTrayName}}</td>
-            <td>{{ExistingTrayName}}</td>
-            <td>{{CommonInstruments}}</td>
-            <td>
-                {{formatNumber OverlapPcnt 2}} %
-                ({{UsedInstruments}} / {{CommonInstruments}})
-            </td>
-            <td>{{CurrentCards}}</td>
-            <td>{{SatisfiedCards}}</td>
-            <td>{{BufferedCards}}</td>
+            <td>{{CustomerTrayName}}</td>
+            <td>{{InstrumentCategory}}</td>
+            <td>{{TrayQuantity}}</td>
+            <td>{{BaselineTrayName}}</td>
+            <td>{{BaselineQuantity}}</td>
         </tr>
-    {{/each}}
+        {{/each}}
     </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="2">Total</td>
+            <td>{{TrayQuantity}}</td>
+            <td></td>
+            <td>{{BaselineQuantity}}</td>
+        </tr>
+    </tfoot>
 </table>
+
+<p>Tray Comparison Metrics:</p>
+<div class="row">
+    <div class="col-sm-6">
+        Customer Card Categories:
+        {{#each TrayCategories}}
+        {{CardCategory}}
+        {{/each}}
+    </div>
+    <div class="col-sm-6">
+        Baseline Card Categories:
+        {{#each BaselineCategories}}
+        {{CardCategory}}
+        {{/each}}
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-6">
+    </div>
+    <div class="col-sm-6">
+        Baseline Counts by Category:
+        {{#each BaselineCategories}}
+        {{CardCategory}} - {{CategorySum}}|
+        {{/each}}
+    </div>
+</div>
+{{/each}}
+
+<button type="button" class="btn btn-success">Export to CSV</button>

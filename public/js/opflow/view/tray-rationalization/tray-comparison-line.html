@@ -1,0 +1,23 @@
+﻿<div class="row tray-compare-line">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-3">
+        <select class="compare-tray form-control">
+            {{#each ProposedTrays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <select class="baseline-tray form-control">
+            <option value="">All Trays</option>
+            {{#each BaselineTrays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <a class="nav-link detail-remove-compare-btn" href="#" title="Remove Comparison Line">
+            <em class="fa fa-trash"></em>
+        </a>
+    </div>
+</div>

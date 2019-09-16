@@ -1,25 +1,28 @@
 <div class="row">
-    <div class="col-sm-3">Tray Summary Comparison</div>
+    <div class="col-sm-3">Analysis</div>
+    <div class="col-sm-3">Customer</div>
+    <div class="col-sm-3">Comparable</div>
+</div>
+<div class="row tray-compare-line">
+    <div class="col-sm-3"></div>
     <div class="col-sm-3">
-        <select class="select2 compare-tray">
-            <option value="">All Trays</option>
-            {{#each Trays}}
+        <select class="compare-tray form-control">
+            {{#each ProposedTrays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
         </select>
     </div>
-    <div class="col-sm-3">% of Same Instruments</div>
     <div class="col-sm-3">
-        <select class="form-control compare-overlap compare-select">
-            <option value="0">Any %</option>
-            <option value="30">30%</option>
-            <option value="40">40%</option>
-            <option value="50">50%</option>
-            <option value="60">60%</option>
-            <option value="70">70%</option>
-            <option value="80">80%</option>
-            <option value="90">90%</option>
-            <option value="100">100%</option>
+        <select class="baseline-tray form-control">
+            <option value="">All Trays</option>
+            {{#each BaselineTrays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
         </select>
+    </div>
+    <div class="col-sm-3">
+        <a class="nav-link detail-add-compare-btn" href="#" title="Add Comparison Line">
+            <em class="fa fa-plus"></em>
+        </a>
     </div>
 </div>
