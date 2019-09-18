@@ -196,6 +196,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        getTrayRationalizationCompareCsv: function (comparisons, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/trayproposal/trayRationalizationCompare/csv',
+                {
+                    Comparisons: comparisons
+                },
+                successCallback
+            );
+        },
         
         trayRationalizationDetail: function (trayProposalId, rollup, trayIds, successCallback) {
             opflowXhr.post(

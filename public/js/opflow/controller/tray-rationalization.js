@@ -128,6 +128,7 @@ define(['jquery',
         $('#tray-comparison-header').on('click', '.detail-add-compare-btn', addComparisonLine);
         $('#tray-comparison-header').on('click', '.detail-remove-compare-btn', removeComparisonLine);
         $('#tray-comparison-header').on('click', '#load-comparison-btn', loadComparison);
+        $('#tray-comparison-list').on('click', '#export-comparison-csv', exportComparison);
         
         $('#tray-detail-list').on('input propoertychange paste', '.proposed-qty', updateDetailSummary);
         $('#tray-detail-list').on('click', '.export-detail-btn', exportTrayDetail);
@@ -683,6 +684,26 @@ define(['jquery',
             trayRationalization.trayRationalizationCompare(comparisons, function(data) {
                 $('#please-wait-modal').modal('hide');
                 $('#tray-comparison-list').html(compiledCompareList(data));
+            });
+        };
+
+        var exportComparison = function () {
+            var comparisons = new Array();
+            $.each($('.tray-compare-line'), function (idx, dom) {
+                var $compare = $(dom);
+                comparisons.push({
+                    CustomerID: $compare.find('.compare-tray').val(),
+                    BaselineID: $compare.find('.baseline-tray').val()
+                });
+            });
+
+            $('#please-wait-modal').modal('show');
+            trayRationalization.getTrayRationalizationCompareCsv(comparisons, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                var filename = 'Tray Comparison.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
             });
         };
 
