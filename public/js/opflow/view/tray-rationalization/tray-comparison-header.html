@@ -1,29 +1,30 @@
-<div class="row">
-    <div class="col-sm-3">Analysis</div>
-    <div class="col-sm-3">Customer</div>
-    <div class="col-sm-3">Comparable</div>
+<div id="tray-compare-pnl">
+    <div class="row">
+        <div class="col-sm-3">Analysis</div>
+        <div class="col-sm-3">Customer</div>
+        <div class="col-sm-3">Comparable</div>
+    </div>
+    <div class="row tray-compare-line">
+        <div class="col-sm-3"></div>
+        <div class="col-sm-3">
+            <select class="compare-tray form-control">
+                {{#each Proposals}}
+                <option value="{{TrayProposalID}}">{{TrayName}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <select class="baseline-tray form-control">
+                {{#each Proposals}}
+                <option value="{{TrayProposalID}}">{{TrayName}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <a class="nav-link detail-add-compare-btn" href="#" title="Add Comparison Line">
+                <em class="fa fa-plus"></em>
+            </a>
+        </div>
+    </div>
 </div>
-<div class="row tray-compare-line">
-    <div class="col-sm-3"></div>
-    <div class="col-sm-3">
-        <select class="compare-tray form-control">
-            {{#each Proposals}}
-            <option value="{{TrayProposalID}}">{{TrayName}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col-sm-3">
-        <select class="baseline-tray form-control">
-            {{#each Proposals}}
-            <option value="{{TrayProposalID}}">{{TrayName}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col-sm-3">
-        <a class="nav-link detail-add-compare-btn" href="#" title="Add Comparison Line">
-            <em class="fa fa-plus"></em>
-        </a>
-    </div>
-</div>
-
 <button id="load-comparison-btn" type="button" class="btn btn-success">Load Comparison</button>

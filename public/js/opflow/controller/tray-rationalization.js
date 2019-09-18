@@ -793,7 +793,7 @@ define(['jquery',
             e.preventDefault();
 
             var context = { Proposals: proposals};
-            $('#tray-comparison-header').append(compiledCompareLine(context));
+            $('#tray-compare-pnl').append(compiledCompareLine(context));
         };
 
         var removeComparisonLine = function (e) {

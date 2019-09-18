@@ -3,15 +3,14 @@
     <div class="col-sm-3">
         <select class="compare-tray form-control">
             {{#each Proposals}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>
     <div class="col-sm-3">
         <select class="baseline-tray form-control">
-            <option value="">All Trays</option>
             {{#each Proposals}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>
