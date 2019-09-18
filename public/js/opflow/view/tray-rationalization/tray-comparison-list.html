@@ -1,8 +1,8 @@
 <h3>Summary Metrics:</h3>
 <p>Total Trays Selected: {{Summary.TrayCompareCount}}</p>
-<p>Total # of Instruments {{Summary.InstrumentCount}}</p>
+<p>Total # of Instruments {{Summary.CustomerCount}}</p>
 <p>Total # of Baseline Instruments {{Summary.BaselineCount}}</p>
-<p>Projected Reduction ${{formatNumber Summary.CostReduction 2}}</p>
+<p>Projected Reduction {{formatNumber Summary.PercentReduction 2}}%</p>
 
 <h3>Comparison Results</h3>
 {{#each ComparisonResults}}
