@@ -1,0 +1,59 @@
+<div id="select-counts-pnl">
+    <ul id="categories-tab-bar" class="nav nav-tabs">
+        <li class="active"><a data-toggle="tab" href="#counts-tab">Tray Count</a></li>
+        <li><a data-toggle="tab" href="#count-audit">Audits</a></li>
+        <li><a data-toggle="tab" href="#supplies">Supply Count</a></li>
+        <li><a data-toggle="tab" href="#instruments">Add Instrument</a></li>
+    </ul>
+    <div id="categories-tab" class="tab-content">
+        <div id="counts-tab" class="tab-pane category-tab active">
+            <div class="row">
+                <div class="col col-2 col-lg-2">
+                    <div class="count-header clearfix">
+                        <button class="btn btn-primary new-tray-button" type="button">ADD TRAY</button>
+                    </div>
+                </div>
+                <div class="col col-2 col-lg-2">
+                    <label for="cpt-code-1">CPT Code 1:</label>
+                    <input type="text" id="cpt-code-1" class="form-control" />
+                </div>
+                <div class="col col-2 col-lg-2">
+                    <label for="cpt-code-2">CPT Code 2:</label>
+                    <input type="text" id="cpt-code-2" class="form-control" />
+                </div>
+                <div class="col col-2 col-lg-2">
+                    <label for="cpt-code-3">CPT Code 3:</label>
+                    <input type="text" id="cpt-code-3" class="form-control" />
+                </div>
+                <div class="col col-2 col-lg-2">
+                    <label for="count-comments">Count Comments:</label>
+                    <input type="text" id="count-comments" class="form-control" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col col-12 col-lg-12">
+                    <div class="count-body">
+                        <ul id="tray-tab-list" class="nav nav-tabs">
+                        </ul>
+
+                        <div id="tray-tab-content" class="tab-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col col-12 col-lg-12" id="flow-list-target"></div>
+            </div>
+
+        </div>
+        <div id="count-audit" class="tab-pane category-tab ">
+            Loading Related Proposed Trays...
+        </div>
+        <div id="supplies" class="tab-pane category-tab" data-type="SUPPLY">
+            Supplies
+        </div>
+        <div id="instruments" class="tab-pane category-tab" data-type="INSTRUMENT">
+            Instruments
+        </div>
+    </div>
+</div>

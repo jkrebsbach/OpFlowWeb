@@ -268,63 +268,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <ul id="categories-tab-bar" class="nav nav-tabs">
-                    <li class="active"><a data-toggle="tab" href="#counts-tab">Tray Count</a></li>
-                    <li><a data-toggle="tab" href="#count-audit">Audits</a></li>
-                    <li><a data-toggle="tab" href="#supplies">Supply Count</a></li>
-                    <li><a data-toggle="tab" href="#instruments">Add Instrument</a></li>
-                </ul>
-                <div id="categories-tab" class="tab-content">
-                    <div id="counts-tab" class="tab-pane category-tab active">
-                        <div class="row">
-                            <div class="col col-2 col-lg-2">
-                                <div class="count-header clearfix">
-                                    <button class="btn btn-primary new-tray-button" type="button">ADD TRAY</button>
-                                </div>
-                            </div>
-                            <div class="col col-2 col-lg-2">
-                                <label for="cpt-code-1">CPT Code 1:</label>
-                                <input type="text" id="cpt-code-1" class="form-control" />
-                            </div>
-                            <div class="col col-2 col-lg-2">
-                                <label for="cpt-code-2">CPT Code 2:</label>
-                                <input type="text" id="cpt-code-2" class="form-control" />
-                            </div>
-                            <div class="col col-2 col-lg-2">
-                                <label for="cpt-code-3">CPT Code 3:</label>
-                                <input type="text" id="cpt-code-3" class="form-control" />
-                            </div>
-                            <div class="col col-2 col-lg-2">
-                                <label for="count-comments">Count Comments:</label>
-                                <input type="text" id="count-comments" class="form-control" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col col-12 col-lg-12">
-                                <div class="count-body">
-                                    <ul id="tray-tab-list" class="nav nav-tabs">
-                                    </ul>
-
-                                    <div id="tray-tab-content" class="tab-content">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col col-12 col-lg-12" id="flow-list-target"></div>
-                        </div>
-
-                    </div>
-                    <div id="count-audit" class="tab-pane category-tab ">
-                        Loading Related Proposed Trays...
-                    </div>
-                    <div id="supplies" class="tab-pane category-tab" data-type="SUPPLY">
-                        Supplies
-                    </div>
-                    <div id="instruments" class="tab-pane category-tab" data-type="INSTRUMENT">
-                        Instruments
-                    </div>
-                </div>
+                
             </div>
             <div class="modal-footer">
                 <button class="btn btn-success update-use-count-button" type="button">UPDATE</button>
@@ -405,72 +349,6 @@
     </div>
 
     <div id="team-assignment-modal-container">
-    </div>
-
-    <!-- New Item - add to use count modal -->
-    <div class="modal" id="new-item-modal" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Add New Item</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- New Tray - add tray set to use count modal -->
-    <div class="modal" id="new-tray-modal" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Add New Tray</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="count-header">
-                        <div style="float:right">
-                            <button class="btn btn-success add-new-tray-button" type="button">ADD</button>
-                        </div>
-                    </div>
-                    <div class="container">
-                        <div class="row">
-                            <div class="col col-5 col-lg-5">Category</div>
-                            <div class="col col-5 col-lg-5">Tray</div>
-                        </div>
-                        <div class="row">
-                            <div class="col col-5 col-lg-5">
-                                <select class="form-control new-tray-category">
-                                    <option value="">All Trays</option>
-                                    <option value="tray">Internal Trays</option>
-                                    <option value="collection">External Trays</option>
-                                    <option value="proposed">Proposed Trays</option>
-                                </select>
-                            </div>
-                            <div class="col col-5 col-lg-5">
-                                <select class="form-control new-tray-select"></select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col col-12 col-lg-12"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- please wait modal -->

@@ -334,6 +334,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        toggleTrayOpen: function (surgeryId, trayId, trayOpened, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/updateTrayOpen?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        trayId: trayId,
+                        trayOpened: trayOpened
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
         getNewSurgerySetup: function(successCallback) {
             opflowXhr.get('/api/surgery/newSurgerySetup',
                 {},

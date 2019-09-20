@@ -57,27 +57,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        /**
-         * Advance to next step
-         */
-        toggleTrayOpen: function (surgeryId, trayId, trayOpened, successCallback) {
-            opflowXhr.post(
-                '/api/surgery/updateTrayOpen?' + $.param(
-                    {
-                        surgeryId: surgeryId,
-                        trayId: trayId,
-                        trayOpened: trayOpened
-                    }
-                ),
-                {
-                },
-                successCallback
-            );
-        },
-
-        /**
-         * Notify administrator help is needed
-         */
         notifyAdministrator: function (surgeryId, successCallback) {
             opflowXhr.post(
                 '/api/surgery/notifyAdministrator?' + $.param(
@@ -89,15 +68,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
-        },
-
-        getProposedTrays: function(successCallback) {
-            opflowXhr.get(
-                '/api/trayproposal/proposedTray',
-                {
-                },
-                successCallback
-            );
-        },
+        }
     };
 });
