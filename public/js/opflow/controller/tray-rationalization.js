@@ -222,7 +222,9 @@ define(['jquery',
         var vennTray2 = $('.venn-tray-2').val();
         var detailData = captureDetail();
 
-        trayRationalization.getTrayRationalization(function(data) {
+        trayRationalization.getTrayRationalization(function (data) {
+            $('#please-wait-modal').modal('hide');
+
             proposals = data.Proposals;
             specialties = data.Specialties;
             categories = data.Categories;
@@ -395,6 +397,7 @@ define(['jquery',
             var trayChanges = $editRow.find('.tray-changes-date').val();
             var comments = $editRow.find('.comments').val();
 
+            $('#please-wait-modal').modal('show');
             trayRationalization.updateProposedTrayDashboard(trayProposalId,
                 countComplete, auditComplete, trayChanges, comments, function (data) {
                 refreshPage(trayProposalId);

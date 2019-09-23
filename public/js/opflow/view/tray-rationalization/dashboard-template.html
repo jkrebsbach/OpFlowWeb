@@ -18,9 +18,9 @@
             <td>{{Counts}}</td>
             <td>{{Audits}}</td>
             <td>{{TrayProposalPhase}}</td>
-            <td>{{CountCompleteTarget}}</td>
-            <td>{{AuditCompleteTarget}}</td>
-            <td>{{TrayChangesTarget}}</td>
+            <td>{{formatDate CountCompleteTarget 'M/D/YYYY'}}</td>
+            <td>{{formatDate AuditCompleteTarget 'M/D/YYYY'}}</td>
+            <td>{{formatDate TrayChangesTarget 'M/D/YYYY'}}</td>
             <td>{{Comments}}</td>
             <td>
                 <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
@@ -33,7 +33,7 @@
             <td>{{TrayProposalPhase}}</td>
             <td>
                 <div class="input-group date datepicker">
-                    <input class="count-complete-date form-control today-default" type="text" value="{{CountCompleteTarget}}">
+                    <input class="count-complete-date form-control today-default" type="text" value="{{formatDate CountCompleteTarget 'M/D/YYYY'}}">
                     <div class="input-group-addon" title="Calendar view">
                         <i class="fa fa-calendar" aria-hidden="true"></i>
                     </div>
@@ -41,7 +41,7 @@
             </td>
             <td>
                 <div class="input-group date datepicker">
-                    <input class="audit-complete-date form-control today-default" type="text" value="{{AuditCompleteTarget}}">
+                    <input class="audit-complete-date form-control today-default" type="text" value="{{formatDate AuditCompleteTarget 'M/D/YYYY'}}">
                     <div class="input-group-addon" title="Calendar view">
                         <i class="fa fa-calendar" aria-hidden="true"></i>
                     </div>
@@ -49,7 +49,7 @@
             </td>
             <td>
                 <div class="input-group date datepicker">
-                    <input class="tray-changes-date form-control today-default" type="text" value="{{TrayChangesTarget}}">
+                    <input class="tray-changes-date form-control today-default" type="text" value="{{formatDate TrayChangesTarget 'M/D/YYYY'}}">
                     <div class="input-group-addon" title="Calendar view">
                         <i class="fa fa-calendar" aria-hidden="true"></i>
                     </div>
