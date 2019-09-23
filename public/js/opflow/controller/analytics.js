@@ -386,8 +386,8 @@ define([
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
-                        var filename = 'Tray Consolidation.pdf';
-                        var contentType = 'data: application/pdf';
+                        var filename = 'Tray Consolidation.' + type;
+                        var contentType = 'data: application/' + type;
                         download(data, filename, contentType);
                     });
             }
