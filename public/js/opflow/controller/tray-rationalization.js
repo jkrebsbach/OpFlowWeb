@@ -385,6 +385,20 @@ define(['jquery',
         };
 
         var saveEditItem = function (e) {
+            e.preventDefault();
+
+            var $editRow = $(this).closest('tr');
+            var trayProposalId = $editRow.data('proposal-id');
+
+            var countComplete = $editRow.find('.count-complete-date').val();
+            var auditComplete = $editRow.find('.audit-complete-date').val();
+            var trayChanges = $editRow.find('.tray-changes-date').val();
+            var comments = $editRow.find('.comments').val();
+
+            trayRationalization.updateProposedTrayDashboard(trayProposalId,
+                countComplete, auditComplete, trayChanges, comments, function (data) {
+                refreshPage(trayProposalId);
+            });
         };
 
         var loadConfigHeader = function() {

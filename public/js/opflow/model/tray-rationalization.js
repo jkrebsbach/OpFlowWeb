@@ -331,6 +331,23 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateProposedTrayDashboard: function (trayProposalId,
+            countCompleteDate, auditCompleteDate, trayChangesDate, comments, successCallback) {
+            opflowXhr.put(
+                '/api/trayproposal/proposedTrayDashboard?' + $.param({
+                    trayProposalId: trayProposalId
+                }),
+                {
+                    CountComplete: countCompleteDate,
+                    AuditComplete: auditCompleteDate,
+                    TrayChanges: trayChangesDate,
+                    Comments: comments
+                },
+                successCallback
+            );
+
+        },
+
         updateProposedTrayItems: function(trayProposalId, instruments, successCallback) {
             opflowXhr.put(
                 '/api/trayproposal/proposedTrayInstruments?' + $.param({
