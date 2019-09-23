@@ -12,6 +12,7 @@ define(['jquery',
         'opflow/controller/tray-planning',
         'opflow/model/tray-rationalization',
         'opflow/model/analytics',
+        'text!opflow/view/tray-rationalization/dashboard-template.html', 
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
         'text!opflow/view/tray-rationalization/tray-history-list.html', 
@@ -40,7 +41,7 @@ define(['jquery',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalizationPartial, trayPlanning, trayRationalization, analytics,
-        traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
+        dashboardTemplate, traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
@@ -48,6 +49,7 @@ define(['jquery',
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, editModalCardCategory,
         reportOutputTemplate, horizontalOutputTemplate) {
 
+        var compiledDashboardTemplate = hbr.compile(dashboardTemplate);
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
         var compiledHistoryTemplate = hbr.compile(trayHistoryTemplate);
@@ -233,6 +235,7 @@ define(['jquery',
             trayPlanning.init(specialties, trays, categories, data.CardCategories, data.Instruments);
             loadConfigHeader();
 
+            $('#dashboard').html(compiledDashboardTemplate(data));
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));

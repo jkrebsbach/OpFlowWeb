@@ -1,0 +1,63 @@
+<table class="table">
+       <thead>
+           <tr>
+               <th>Proposed Tray</th>
+               <th># Counts</th>
+               <th># Audits</th>
+               <th>Phase</th>
+               <th>Target Date for Count Complete</th>
+               <th>Target Date for Audit Complete</th>
+               <th>Target Date for Physical Tray Changes</th>
+               <th>Comments</th>
+           </tr>
+           </thead>
+    <tbody>
+        {{#each ProposedTrays}}
+        <tr>
+            <td>{{TrayName}}</td>
+            <td>{{Counts}}</td>
+            <td>{{Audits}}</td>
+            <td>{{Phase}}</td>
+            <td>{{CountComplete}}</td>
+            <td>{{AuditComplete}}</td>
+            <td>{{TrayChanges}}</td>
+            <td>{{Comments}}</td>
+            <td>Edit</td>
+        </tr>
+        <tr>
+            <td>{{TrayName}}</td>
+            <td>{{Counts}}</td>
+            <td>{{Audits}}</td>
+            <td>{{Phase}}</td>
+            <td>
+                <div class="input-group date datepicker">
+                    <input class="count-complete-date form-control today-default" type="text" value="{{CountComplete}}">
+                    <div class="input-group-addon" title="Calendar view">
+                        <i class="fa fa-calendar" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <div class="input-group date datepicker">
+                    <input class="audit-complete-date form-control today-default" type="text" value="{{AuditComplete}}">
+                    <div class="input-group-addon" title="Calendar view">
+                        <i class="fa fa-calendar" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <div class="input-group date datepicker">
+                    <input class="tray-changes-date form-control today-default" type="text" value="{{TrayChanges}}">
+                    <div class="input-group-addon" title="Calendar view">
+                        <i class="fa fa-calendar" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <textarea class="comments">{{Comments}}</textarea>
+            </td>
+            <td>Edit</td>
+        </tr>
+        {{/each}}
+    </tbody>
+    </table>
