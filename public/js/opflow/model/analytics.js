@@ -53,6 +53,18 @@ define([
             );
         },
 
+        trayConsolidation: function (specialtyId, trayId, maxSize, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/trayConsolidation',
+                {
+                    specialtyId: specialtyId,
+                    trayId: trayId,
+                    maxSize: maxSize
+                },
+                successCallback
+            );
+        },
+
         trayRationalization: function (specialtyId, surgeonId, trayId, cardCategoryId, minSize, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayRationalization',
@@ -214,6 +226,18 @@ define([
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
                     order: order
+                },
+                successCallback
+            );
+        },
+
+        trayConsolidationExport: function (specialtyId, trayId, maxSize, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/trayConsolidation/' + type,
+                {
+                    specialtyId: specialtyId,
+                    trayId: trayId,
+                    maxSize: maxSize
                 },
                 successCallback
             );
