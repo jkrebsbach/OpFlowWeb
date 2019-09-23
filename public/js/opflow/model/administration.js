@@ -42,6 +42,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getDownloadSample: function (importTypeId, successCallback) {
+            opflowXhr.getFile(
+                '/api/administration/sample?importTypeId=' + importTypeId,
+                {
+                },
+                successCallback
+            );
+        },
+
         getVendorTrayHistory: function (specialtyId, userId, cardId, 
             beginDate, endDate, itemId, questions, successCallback) {
             opflowXhr.post(

@@ -46,6 +46,8 @@ define([
             uploadFile();
         });
 
+        $('#sample-download-btn').on('click', downloadSample);
+
         // Populate the page with data
         refreshPage();
     };
@@ -65,6 +67,19 @@ define([
                 });
 
             updateImportType();
+        });
+    };
+
+    var downloadSample = function (e) {
+        e.preventDefault();
+        var $importTypeSelect = $('select.import-data-type');
+
+        administration.getDownloadSample($importTypeSelect.val(), function (data) {
+            var proposedName = $importTypeSelect.find('option:selected').text().trim();
+
+            var filename = proposedName + ' Sample.csv';
+            var contentType = 'data: application/csv';
+            download(data, filename, contentType);
         });
     };
 
