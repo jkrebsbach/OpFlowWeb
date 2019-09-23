@@ -1,16 +1,16 @@
 <table class="table">
-       <thead>
-           <tr>
-               <th>Proposed Tray</th>
-               <th># Counts</th>
-               <th># Audits</th>
-               <th>Phase</th>
-               <th>Target Date for Count Complete</th>
-               <th>Target Date for Audit Complete</th>
-               <th>Target Date for Physical Tray Changes</th>
-               <th>Comments</th>
-           </tr>
-           </thead>
+    <thead>
+        <tr>
+            <th>Proposed Tray</th>
+            <th># Counts</th>
+            <th># Audits</th>
+            <th>Phase</th>
+            <th>Target Date for Count Complete</th>
+            <th>Target Date for Audit Complete</th>
+            <th>Target Date for Physical Tray Changes</th>
+            <th>Comments</th>
+        </tr>
+    </thead>
     <tbody>
         {{#each Proposals}}
         <tr class="read-row" data-proposal-id="{{TrayProposalID}}">
@@ -65,4 +65,5 @@
         </tr>
         {{/each}}
     </tbody>
-    </table>
+</table>
+<button id="dashboard-export-btn" class="btn btn-success" data-type="PDF">Download CSV</button>

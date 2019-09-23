@@ -103,6 +103,7 @@ define(['jquery',
         $('#dashboard').on('click', '.show-edit-item', showEditItem);
         $('#dashboard').on('click', '.item-save', saveEditItem);
         $('#dashboard').on('click', '.item-cancel', discardEditItem);
+        $('#dashboard').on('click', '#dashboard-export-btn', exportDashboard);
 
         $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
@@ -384,6 +385,16 @@ define(['jquery',
 
             $editRow.hide();
             $readRow.show();
+        };
+
+        var exportDashboard = function (e) {
+            e.preventDefault();
+            
+            trayRationalization.getDashboardExport(function (data) {
+                    var filename = 'TrayRationalization.csv';
+                    var contentType = 'data: application/csv';
+                    download(data, filename, contentType);
+                });
         };
 
         var saveEditItem = function (e) {
