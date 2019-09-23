@@ -12,6 +12,7 @@ define([
     'opflow/model/analytics',
     'opflow/model/cards',
     'text!opflow/view/analytics/count-summary-template.html',
+    'text!opflow/view/analytics/tray-consolidation-template.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
     'text!opflow/view/analytics/tray-scope-template.html',
     'text!opflow/view/analytics/supply-cost-template.html',
@@ -35,6 +36,7 @@ define([
     analytics,
     cards,
     countSummaryTemplate,
+    trayConsolidationTemplate,
     trayRationalizationTemplate,
     trayScopeTemplate,
     supplyCostTemplate,
@@ -49,17 +51,8 @@ define([
     reportTemplate
 ) {
     
-    window.chartColors = {
-        red: 'rgb(255, 99, 132)',
-        orange: 'rgb(255, 159, 64)',
-        yellow: 'rgb(255, 205, 86)',
-        green: 'rgb(75, 192, 192)',
-        blue: 'rgb(54, 162, 235)',
-        purple: 'rgb(153, 102, 255)',
-        grey: 'rgb(201, 203, 207)'
-    };
-    
     var compiledCountSummary = hbr.compile(countSummaryTemplate);
+    var compiledTrayConsolidation = hbr.compile(trayConsolidationTemplate);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
     var compiledTrayScope = hbr.compile(trayScopeTemplate);
     var compiledSupplyCost = hbr.compile(supplyCostTemplate);
@@ -93,6 +86,7 @@ define([
 
             renderCountSummary(data);
             renderCountSummaryByCard(data);
+            renderTrayConsolidation(data);
             renderTrayRationalization(data);
             renderTrayScope(data);
             renderInstrumentUsage(data);
@@ -347,15 +341,65 @@ define([
                     download(data, filename, contentType);
                 });
         }
-    };
+        };
+
+        var renderTrayConsolidation = function (data) {
+            var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
+            $report.html(compiledTrayConsolidation(data.Parameters));
+            $report.find('.select2').select2({ width: '400px' })
+                .on('change', refreshTrayConsolidationData);
+
+            $report.on('click', '.run-report', renderTrayConsolidationData);
+        };
+
+        var refreshTrayConsolidationData = function () {
+            var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
+            var specialtyId = $report.find('.rationalization-specialty').val();
+
+            //refreshSurgeon(specialtyId, $report.find('.rationalization-surgeon'));
+        };
+
+        var renderTrayConsolidationData = function () {
+            var $target = $(this);
+            var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
+            var specialtyId = $report.find('.rationalization-specialty').val();
+            var trayId = $report.find('.rationalization-tray').val();
+            var maxSize = $report.find('.rationalization-max-size').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.trayConsolidation(specialtyId,
+                    trayId,
+                    maxSize,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#tray-consolidation');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.trayConsolidationExport(specialtyId,
+                    trayId,
+                    maxSize,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Tray Consolidation.pdf';
+                        var contentType = 'data: application/pdf';
+                        download(data, filename, contentType);
+                    });
+            }
+        };
 
     var renderTrayRationalization = function(data) {
-         var $trayRationalization = $('#report-content').find('.embedded-report[data-report="Tray Rationalization"]');
-        $trayRationalization.html(compiledTrayRationalization(data.Parameters));
-        $trayRationalization.find('.select2').select2({ width: '400px' })
+        var $report = $('#report-content').find('.embedded-report[data-report="Tray Rationalization"]');
+        $report.html(compiledTrayRationalization(data.Parameters));
+        $report.find('.select2').select2({ width: '400px' })
                 .on('change', refreshTrayRationalizationData);
         
-        $trayRationalization.on('click', '.run-report', renderTrayRationalizationData);
+        $report.on('click', '.run-report', renderTrayRationalizationData);
     };
 
     var refreshTrayRationalizationData = function() {
