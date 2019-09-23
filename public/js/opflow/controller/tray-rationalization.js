@@ -99,7 +99,11 @@ define(['jquery',
 
         $('#config').on('change', '.configure-tray-filter', toggleTrayFilter);
         $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
-        
+
+        $('#dashboard').on('click', '.show-edit-item', showEditItem);
+        $('#dashboard').on('click', '.item-save', saveEditItem);
+        $('#dashboard').on('click', '.item-cancel', discardEditItem);
+
         $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
@@ -354,6 +358,33 @@ define(['jquery',
         var toggleTrayFilter = function() {
             loadConfigHeader();
             setupConfiguration();
+        };
+
+        var showEditItem = function (e) {
+            e.preventDefault();
+            var $this = $(this);
+
+            var $readRow = $this.closest('tr');
+            var proposalId = $readRow.data('proposal-id');
+            var $editRow = $('#dashboard').find('.edit-row[data-proposal-id=' + proposalId + ']');
+
+            $readRow.hide();
+            $editRow.show();
+        };
+
+        var discardEditItem = function (e) {
+            e.preventDefault();
+            var $this = $(this);
+
+            var $editRow = $this.closest('tr');
+            var proposalId = $editRow.data('proposal-id');
+            var $readRow = $('#dashboard').find('.read-row[data-proposal-id=' + proposalId + ']');
+
+            $editRow.hide();
+            $readRow.show();
+        };
+
+        var saveEditItem = function (e) {
         };
 
         var loadConfigHeader = function() {

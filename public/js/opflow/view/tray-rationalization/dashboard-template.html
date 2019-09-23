@@ -12,8 +12,8 @@
            </tr>
            </thead>
     <tbody>
-        {{#each ProposedTrays}}
-        <tr>
+        {{#each Proposals}}
+        <tr class="read-row" data-proposal-id="{{TrayProposalID}}">
             <td>{{TrayName}}</td>
             <td>{{Counts}}</td>
             <td>{{Audits}}</td>
@@ -22,9 +22,11 @@
             <td>{{AuditComplete}}</td>
             <td>{{TrayChanges}}</td>
             <td>{{Comments}}</td>
-            <td>Edit</td>
+            <td>
+                <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+            </td>
         </tr>
-        <tr>
+        <tr class="edit-row" data-proposal-id="{{TrayProposalID}}" style="display:none;">
             <td>{{TrayName}}</td>
             <td>{{Counts}}</td>
             <td>{{Audits}}</td>
@@ -56,7 +58,10 @@
             <td>
                 <textarea class="comments">{{Comments}}</textarea>
             </td>
-            <td>Edit</td>
+            <td>
+                <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                <a href="#" class="btn btn-xs btn-danger item-cancel">Discard</a>
+            </td>
         </tr>
         {{/each}}
     </tbody>
