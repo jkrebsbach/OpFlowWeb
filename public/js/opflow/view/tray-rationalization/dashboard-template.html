@@ -19,9 +19,14 @@
     </thead>
     <tbody>
         {{#each Proposals}}
-        <tr class="read-row" data-proposal-id="{{TrayProposalID}}">
+        <tr class="read-row" data-proposal-id="{{TrayProposalID}}"
+            {{#ifvalue DeploymentStatus value='A'}}style="background-color:lightgreen;"{{/ifvalue}}
+            {{#ifvalue DeploymentStatus value='B'}}style="background-color:red;"{{/ifvalue}}
+            {{#ifvalue DeploymentStatus value='H'}}style="background-color:yellow;"{{/ifvalue}}
+            
+            >
             <td>{{TrayName}}</td>
-            <td>{{DeploymentStatus}}</td>
+            <td>{{DeploymentStatusName}}</td>
             <td>{{Counts}}</td>
             <td>{{CountsScheduled}}</td>
             <td>{{Audits}}</td>
@@ -41,7 +46,7 @@
         <tr class="edit-row" data-proposal-id="{{TrayProposalID}}" style="display:none;">
             <td>{{TrayName}}</td>
             <td>
-                <select class="deployment-status form-control initializable" original-value="{{DeploymentStatusID}}">
+                <select class="deployment-status form-control initializable" original-value="{{DeploymentStatus}}">
                     <option value="A">Ahead</option>
                     <option value="">On Time</option>
                     <option value="B">Behind</option>
