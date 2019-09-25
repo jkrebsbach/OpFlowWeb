@@ -2,6 +2,7 @@
     <thead>
         <tr>
             <th>Proposed Tray</th>
+            <th>Status</th>
             <th># Counts</th>
             <th># Counts Scheduled</th>
             <th># Audits</th>
@@ -20,6 +21,7 @@
         {{#each Proposals}}
         <tr class="read-row" data-proposal-id="{{TrayProposalID}}">
             <td>{{TrayName}}</td>
+            <td>{{DeploymentStatus}}</td>
             <td>{{Counts}}</td>
             <td>{{CountsScheduled}}</td>
             <td>{{Audits}}</td>
@@ -38,6 +40,14 @@
         </tr>
         <tr class="edit-row" data-proposal-id="{{TrayProposalID}}" style="display:none;">
             <td>{{TrayName}}</td>
+            <td>
+                <select class="deployment-status form-control initializable" original-value="{{DeploymentStatusID}}">
+                    <option value="A">Ahead</option>
+                    <option value="">On Time</option>
+                    <option value="B">Behind</option>
+                    <option value="H">Hold due to case velocity</option>
+                </select>
+            </td>
             <td>{{Counts}}</td>
             <td>{{CountsScheduled}}</td>
             <td>{{Audits}}</td>
