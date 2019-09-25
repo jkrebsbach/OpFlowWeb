@@ -2,9 +2,14 @@
     <thead>
         <tr>
             <th>Proposed Tray</th>
+            <th># of Instances of Each Tray</th>
             <th># Counts</th>
+            <th># Counts Scheduled</th>
             <th># Audits</th>
+            <th># Audits Scheduled</th>
             <th>Phase</th>
+            <th>Projected Reduction %</th>
+            <th>Projected Reduction # of Instruments</th>
             <th>Target Date for Count Complete</th>
             <th>Target Date for Audit Complete</th>
             <th>Target Date for Physical Tray Changes</th>
@@ -15,9 +20,14 @@
         {{#each Proposals}}
         <tr class="read-row" data-proposal-id="{{TrayProposalID}}">
             <td>{{TrayName}}</td>
+            <td>{{Instances}}</td>
             <td>{{Counts}}</td>
+            <td>{{CountsScheduled}}</td>
             <td>{{Audits}}</td>
+            <td>{{AuditsScheduled}}</td>
             <td>{{TrayProposalPhase}}</td>
+            <td>{{ReductionPcnt}}</td>
+            <td>{{ReductionCount}}</td>
             <td>{{formatDate CountCompleteTarget 'M/D/YYYY'}}</td>
             <td>{{formatDate AuditCompleteTarget 'M/D/YYYY'}}</td>
             <td>{{formatDate TrayChangesTarget 'M/D/YYYY'}}</td>
@@ -28,9 +38,14 @@
         </tr>
         <tr class="edit-row" data-proposal-id="{{TrayProposalID}}" style="display:none;">
             <td>{{TrayName}}</td>
+            <td>{{Instances}}</td>
             <td>{{Counts}}</td>
+            <td>{{CountsScheduled}}</td>
             <td>{{Audits}}</td>
+            <td>{{AuditsScheduled}}</td>
             <td>{{TrayProposalPhase}}</td>
+            <td>{{ReductionPcnt}}</td>
+            <td>{{ReductionCount}}</td>
             <td>
                 <div class="input-group date datepicker">
                     <input class="count-complete-date form-control today-default" type="text" value="{{formatDate CountCompleteTarget 'M/D/YYYY'}}">
