@@ -403,6 +403,7 @@ define(['jquery',
             var $editRow = $(this).closest('tr');
             var trayProposalId = $editRow.data('proposal-id');
 
+            var instances = $editRow.find('.tray-instances').val();
             var countComplete = $editRow.find('.count-complete-date').val();
             var auditComplete = $editRow.find('.audit-complete-date').val();
             var trayChanges = $editRow.find('.tray-changes-date').val();
@@ -410,7 +411,7 @@ define(['jquery',
 
             $('#please-wait-modal').modal('show');
             trayRationalization.updateProposedTrayDashboard(trayProposalId,
-                countComplete, auditComplete, trayChanges, comments, function (data) {
+                instances, countComplete, auditComplete, trayChanges, comments, function (data) {
                 refreshPage(trayProposalId);
             });
         };
