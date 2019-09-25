@@ -44,7 +44,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         getDownloadSample: function (importTypeId, successCallback) {
             opflowXhr.getFile(
-                '/api/administration/sample?importTypeId=' + importTypeId,
+                '/api/administration/sample/' + importTypeId,
                 {
                 },
                 successCallback

@@ -4,12 +4,13 @@
 define([
     'jquery',
     'handlebars',
+    'downloadjs',
     'lodash',
     'opflow/model/administration',
     'text!opflow/view/administration/app-content-header.html',
     'text!opflow/view/administration/import-history-template.html',
     'text!opflow/view/administration/import-message-template.html'
-], function ($, hbr, lodash, administration, headerTemplate, importHistoryTemplate, importMessageTemplate) {
+], function ($, hbr, downloadjs, lodash, administration, headerTemplate, importHistoryTemplate, importMessageTemplate) {
 
     var importTypes;
     var compiledHistoryTemplate = hbr.compile(importHistoryTemplate);
