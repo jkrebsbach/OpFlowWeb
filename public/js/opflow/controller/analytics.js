@@ -365,6 +365,7 @@ define([
             var specialtyId = $report.find('.rationalization-specialty').val();
             var trayId = $report.find('.rationalization-tray').val();
             var maxSize = $report.find('.rationalization-max-size').val();
+            var overlap = $report.find('.rationalization-overlap').val();
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
@@ -372,6 +373,7 @@ define([
                 analytics.trayConsolidation(specialtyId,
                     trayId,
                     maxSize,
+                    overlap,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -382,6 +384,7 @@ define([
                 analytics.trayConsolidationExport(specialtyId,
                     trayId,
                     maxSize,
+                    overlap,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
