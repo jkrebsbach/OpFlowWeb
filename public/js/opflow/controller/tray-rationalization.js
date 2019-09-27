@@ -12,6 +12,7 @@ define(['jquery',
         'opflow/controller/tray-planning',
         'opflow/model/tray-rationalization',
         'opflow/model/analytics',
+        'text!opflow/view/tray-rationalization/dashboard-header.html', 
         'text!opflow/view/tray-rationalization/dashboard-template.html', 
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
@@ -41,7 +42,7 @@ define(['jquery',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalizationPartial, trayPlanning, trayRationalization, analytics,
-        dashboardTemplate, traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
+        dashboardHeader, dashboardTemplate, traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
@@ -49,6 +50,7 @@ define(['jquery',
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, editModalCardCategory,
         reportOutputTemplate, horizontalOutputTemplate) {
 
+        var compiledDashboardHeader = hbr.compile(dashboardHeader);
         var compiledDashboardTemplate = hbr.compile(dashboardTemplate);
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
@@ -100,10 +102,11 @@ define(['jquery',
         $('#config').on('change', '.configure-tray-filter', toggleTrayFilter);
         $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
 
-        $('#dashboard').on('click', '.show-edit-item', showEditItem);
-        $('#dashboard').on('click', '.item-save', saveEditItem);
-        $('#dashboard').on('click', '.item-cancel', discardEditItem);
-        $('#dashboard').on('click', '#dashboard-export-btn', exportDashboard);
+        $('#dashboard-header').on('change', '#dashboard-phase', filterDashboard);
+        $('#dashboard-list').on('click', '.show-edit-item', showEditItem);
+        $('#dashboard-list').on('click', '.item-save', saveEditItem);
+        $('#dashboard-list').on('click', '.item-cancel', discardEditItem);
+        $('#dashboard-list').on('click', '#dashboard-export-btn', exportDashboard);
 
         $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
@@ -242,7 +245,8 @@ define(['jquery',
             trayPlanning.init(specialties, trays, categories, data.CardCategories, data.Instruments);
             loadConfigHeader();
 
-            $('#dashboard').html(compiledDashboardTemplate(data));
+            $('#dashboard-header').html(compiledDashboardHeader(data)).find('.select2').select2({ width: '400px' });
+            $('#dashboard-list').html(compiledDashboardTemplate(data));
             $('#edit-tray-proposal-modal').html(compiledModalTemplate(data));
             $('#tray-comparison-header').html(compiledCompareHdr(data));
             $('#tray-detail-header').html(compiledDetailHdr(data));
@@ -361,6 +365,23 @@ define(['jquery',
         var toggleTrayFilter = function() {
             loadConfigHeader();
             setupConfiguration();
+        };
+
+        var filterDashboard = function (e) {
+            var phases = $('#dashboard-phase').val();
+            var context = { Proposals: proposals };
+            if (phases != null && phases.length > 0) {
+                context.Proposals = new Array();
+
+                $.each(phases, function (idx, phase) {
+                    var phaseId = null;
+                    if (phase != '')
+                        phaseId = parseInt(phase);
+                    context.Proposals.push.apply(context.Proposals, _.filter(proposals, { TrayProposalPhaseID: phaseId }));
+                });
+            }
+            
+            $('#dashboard-list').html(compiledDashboardTemplate(context));
         };
 
         var showEditItem = function (e) {
