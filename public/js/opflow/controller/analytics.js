@@ -349,14 +349,20 @@ define([
             $report.find('.select2').select2({ width: '400px' })
                 .on('change', refreshTrayConsolidationData);
 
+            $report.on('change', '.rationalization-validation', refreshTrayConsolidationData);
+
             $report.on('click', '.run-report', renderTrayConsolidationData);
         };
 
         var refreshTrayConsolidationData = function () {
             var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
-            var specialtyId = $report.find('.rationalization-specialty').val();
-
-            //refreshSurgeon(specialtyId, $report.find('.rationalization-surgeon'));
+            
+            var showTray = $report.find('.rationalization-validation').is(':checked');
+            if (showTray) {
+                $('.realocation-tray-pnl').show();
+            } else {
+                $('.realocation-tray-pnl').hide();
+            }
         };
 
         var renderTrayConsolidationData = function () {

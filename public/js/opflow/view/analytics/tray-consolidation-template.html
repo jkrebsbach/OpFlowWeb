@@ -43,6 +43,14 @@
             <input class="rationalization-validation" type="checkbox" />
             <span></span>
         </label>
+        <div class="realocation-tray-pnl" style="display: none;">
+            <select class="rationalization-realocation-tray select2" multiple="multiple">
+                <option value="">All</option>
+                {{#each Trays}}
+                <option value="{{ItemID}}">{{ItemDescription}}</option>
+                {{/each}}
+            </select>
+        </div>
     </div>
     <div class="col col-2 col-lg-2">
         <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
