@@ -23,6 +23,7 @@
             {{#ifvalue DeploymentStatus value='A'}}style="background-color:lightgreen;"{{/ifvalue}}
             {{#ifvalue DeploymentStatus value='B'}}style="background-color:pink;"{{/ifvalue}}
             {{#ifvalue DeploymentStatus value='H'}}style="background-color:yellow;"{{/ifvalue}}
+            {{#ifvalue DeploymentStatus value='C'}}style="background-color:lightblue;"{{/ifvalue}}
             
             >
             <td>{{TrayName}}</td>
@@ -46,11 +47,12 @@
         <tr class="edit-row" data-proposal-id="{{TrayProposalID}}" style="display:none;">
             <td>{{TrayName}}</td>
             <td>
-                <select class="deployment-status form-control initializable" original-value="{{DeploymentStatus}}">
+                <select class="deployment-status form-control initializable" data-original-value="{{DeploymentStatus}}">
                     <option value="A">Ahead</option>
                     <option value="">On Time</option>
                     <option value="B">Behind</option>
                     <option value="H">Hold due to case velocity</option>
+                    <option value="C">Completed</option>
                 </select>
             </td>
             <td>{{Counts}}</td>
