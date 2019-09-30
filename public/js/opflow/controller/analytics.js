@@ -346,8 +346,7 @@ define([
         var renderTrayConsolidation = function (data) {
             var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
             $report.html(compiledTrayConsolidation(data.Parameters));
-            $report.find('.select2').select2({ width: '400px' })
-                .on('change', refreshTrayConsolidationData);
+            $report.find('.select2').select2({ width: '400px' });
 
             $report.on('change', '.rationalization-validation', refreshTrayConsolidationData);
 
@@ -359,9 +358,10 @@ define([
             
             var showTray = $report.find('.rationalization-validation').is(':checked');
             if (showTray) {
-                $('.realocation-tray-pnl').show();
+                $report.find('.realocation-tray-pnl').show();
             } else {
-                $('.realocation-tray-pnl').hide();
+                $report.find('.realocation-tray-pnl').hide();
+                $report.find('.rationalization-realocation-tray').val(null).trigger('change');
             }
         };
 
@@ -372,6 +372,7 @@ define([
             var trayId = $report.find('.rationalization-tray').val();
             var maxSize = $report.find('.rationalization-max-size').val();
             var overlap = $report.find('.rationalization-overlap').val();
+            var realocation = $report.find('.rationalization-realocation-tray').val();
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
@@ -380,6 +381,7 @@ define([
                     trayId,
                     maxSize,
                     overlap,
+                    realocation,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -391,6 +393,7 @@ define([
                     trayId,
                     maxSize,
                     overlap,
+                    realocation,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
