@@ -358,10 +358,10 @@ define([
             
             var showTray = $report.find('.rationalization-validation').is(':checked');
             if (showTray) {
-                $report.find('.realocation-tray-pnl').show();
+                $report.find('.reallocation-tray-pnl').show();
             } else {
-                $report.find('.realocation-tray-pnl').hide();
-                $report.find('.rationalization-realocation-tray').val(null).trigger('change');
+                $report.find('.reallocation-tray-pnl').hide();
+                $report.find('.rationalization-reallocation-tray').val(null).trigger('change');
             }
         };
 
@@ -372,7 +372,7 @@ define([
             var trayId = $report.find('.rationalization-tray').val();
             var maxSize = $report.find('.rationalization-max-size').val();
             var overlap = $report.find('.rationalization-overlap').val();
-            var realocation = $report.find('.rationalization-realocation-tray').val();
+            var reallocation = $report.find('.rationalization-reallocation-tray').val();
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
@@ -381,7 +381,7 @@ define([
                     trayId,
                     maxSize,
                     overlap,
-                    realocation,
+                    reallocation,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -393,7 +393,7 @@ define([
                     trayId,
                     maxSize,
                     overlap,
-                    realocation,
+                    reallocation,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');

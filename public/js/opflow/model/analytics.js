@@ -53,7 +53,7 @@ define([
             );
         },
 
-        trayConsolidation: function (specialtyId, trayId, maxSize, overlap, realocation, successCallback) {
+        trayConsolidation: function (specialtyId, trayId, maxSize, overlap, reallocation, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayConsolidation',
                 {
@@ -61,7 +61,7 @@ define([
                     trayId: trayId,
                     maxSize: maxSize,
                     overlap: overlap,
-                    realocation: realocation
+                    reallocation: reallocation
                 },
                 successCallback
             );
@@ -233,7 +233,7 @@ define([
             );
         },
 
-        trayConsolidationExport: function (specialtyId, trayId, maxSize, overlap, realocation, type, successCallback) {
+        trayConsolidationExport: function (specialtyId, trayId, maxSize, overlap, reallocation, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayConsolidation/' + type,
                 {
@@ -241,7 +241,7 @@ define([
                     trayId: trayId,
                     maxSize: maxSize,
                     overlap: overlap,
-                    realocation: realocation
+                    reallocation: reallocation
                 },
                 successCallback
             );
