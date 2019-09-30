@@ -361,7 +361,7 @@ define([
                 $report.find('.reallocation-tray-pnl').show();
             } else {
                 $report.find('.reallocation-tray-pnl').hide();
-                $report.find('.rationalization-reallocation-tray').val(null).trigger('change');
+                $report.find('.rationalization-reallocation-tray').val('').trigger('change');
             }
         };
 

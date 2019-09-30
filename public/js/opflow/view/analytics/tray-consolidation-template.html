@@ -44,7 +44,8 @@
             <span></span>
         </label>
         <div class="reallocation-tray-pnl" style="display: none;">
-            <select class="rationalization-reallocation-tray select2" multiple="multiple">
+            <select class="rationalization-reallocation-tray select2">
+                <option value=""></option>
                 {{#each Trays}}
                 <option value="{{ItemID}}">{{ItemDescription}}</option>
                 {{/each}}
