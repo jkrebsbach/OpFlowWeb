@@ -93,6 +93,10 @@ define(['jquery',
 
         var proposedTray = null;
         var summaryData = null;
+
+        var dashboardSortField = null;
+        var dashboardSortDir = null;
+
     /**
      * Initialize the page.
      * @return void
@@ -103,6 +107,7 @@ define(['jquery',
         $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
 
         $('#dashboard-header').on('change', '#dashboard-phase', filterDashboard);
+        $('#dashboard-list').on('click', '.sort-arrow', sortDashboard);
         $('#dashboard-list').on('click', '.show-edit-item', showEditItem);
         $('#dashboard-list').on('click', '.item-save', saveEditItem);
         $('#dashboard-list').on('click', '.item-cancel', discardEditItem);
@@ -380,8 +385,22 @@ define(['jquery',
                     context.Proposals.push.apply(context.Proposals, _.filter(proposals, { TrayProposalPhaseID: phaseId }));
                 });
             }
-            
+
+            if (dashboardSortField != null) {
+                context.Proposals = _.orderBy(context.Proposals, [dashboardSortField], [dashboardSortDir]);
+            }
+
             $('#dashboard-list').html(compiledDashboardTemplate(context));
+        };
+
+        var sortDashboard = function (e) {
+            e.preventDefault();
+
+            var $target = $(this);
+            dashboardSortField = $target.data('sort-by');
+            dashboardSortDir = $target.data('sort-dir');
+
+            filterDashboard();
         };
 
         var showEditItem = function (e) {
