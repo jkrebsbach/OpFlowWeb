@@ -15,10 +15,10 @@
     </thead>
     {{#each Specialties}}
     <tr>
-        <td colspan="9">Specialty: {{SpecialtyName}}</td>
+        <td colspan="12">Specialty: {{SpecialtyName}}</td>
     </tr>
-    <tr>
-        <td colspan="9">Avg Tray Count for Service Line: {{SpecialtyTrayCount}} / {{SpecialtyCardCount}}</td>
+    <tr style="border-bottom: solid 2px black;">
+        <td colspan="12">Avg Tray Count for Service Line: {{formatNumber AvgTrayCount 2}}</td>
     </tr>
         {{#each Consolidations}}
         <tr class="level-1 lightgray">
@@ -34,7 +34,7 @@
             <td>{{TrayAvgUsage}}</td>
         </tr>
             {{#each Children}}
-            <tr class="level-2">
+            <tr class="level-2 lightblue">
                 <td></td>
                 <td></td>
                 <td colspan="2">{{TrayName}}</td>
@@ -54,7 +54,7 @@
                 <td colspan="6">Categories: {{CardCategory}}</td>
             </tr>
                 {{#each Children}}
-                <tr class="level-3">
+                <tr class="level-3 lightyellow">
                     <td></td>
                     <td></td>
                     <td></td>

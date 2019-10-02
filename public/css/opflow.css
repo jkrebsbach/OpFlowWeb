@@ -706,6 +706,14 @@ tr.highlight-tray, .lightgray {
     background-color: lightgray;
 }
 
+.lightblue {
+    background-color: lightblue;
+}
+
+.lightyellow {
+    background-color: lightyellow;
+}
+
 tr.highlight-tray  td {
     color: red;
 }
