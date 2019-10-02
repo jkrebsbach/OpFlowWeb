@@ -13,6 +13,7 @@ define([
     'opflow/model/cards',
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/tray-consolidation-template.html',
+    'text!opflow/view/analytics/tray-consolidation-list.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
     'text!opflow/view/analytics/tray-scope-template.html',
     'text!opflow/view/analytics/supply-cost-template.html',
@@ -37,6 +38,7 @@ define([
     cards,
     countSummaryTemplate,
     trayConsolidationTemplate,
+    trayConsolidationList,
     trayRationalizationTemplate,
     trayScopeTemplate,
     supplyCostTemplate,
@@ -53,6 +55,7 @@ define([
     
     var compiledCountSummary = hbr.compile(countSummaryTemplate);
     var compiledTrayConsolidation = hbr.compile(trayConsolidationTemplate);
+    var compiledTrayConsolidationList = hbr.compile(trayConsolidationList);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
     var compiledTrayScope = hbr.compile(trayScopeTemplate);
     var compiledSupplyCost = hbr.compile(supplyCostTemplate);
@@ -379,7 +382,7 @@ define([
                         $('#please-wait-modal').modal('hide');
 
                         var $report = $('#tray-consolidation');
-                        $report.html(compiledReportOutputTemplate(data));
+                        $report.html(compiledTrayConsolidationList({ Specialties: data }));
                     });
             } else {
                 analytics.trayConsolidationExport(specialtyId,

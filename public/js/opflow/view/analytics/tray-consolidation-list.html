@@ -1,0 +1,82 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th></th>
+            <th colspan="3">Tray</th>
+            <th>Redundant Instruments</th>
+            <th>Cards</th>
+            <th>Shared Cards</th>
+            <th>Instrument Count</th>
+            <th>Tray Instances</th>
+            <th>Audits</th>
+            <th>Counts</th>
+            <th>Avg Usage</th>
+        </tr>
+    </thead>
+    {{#each Specialties}}
+    <tr>
+        <td colspan="9">Specialty: {{SpecialtyName}}</td>
+    </tr>
+    <tr>
+        <td colspan="9">Avg Tray Count for Service Line: {{SpecialtyTrayCount}} / {{SpecialtyCardCount}}</td>
+    </tr>
+        {{#each Consolidations}}
+        <tr class="level-1">
+            <td></td>
+            <td colspan="3">{{TrayName}}</td>
+            <td></td>
+            <td>{{CardCount}}</td>
+            <td></td>
+            <td>{{TrayInstrumentCount}}</td>
+            <td>{{TrayInstances}}</td>
+            <td>{{TrayAudits}}</td>
+            <td>{{TrayCounts}}</td>
+            <td>{{TrayAvgUsage}}</td>
+        </tr>
+            {{#each Children}}
+            <tr class="level-2">
+                <td></td>
+                <td></td>
+                <td colspan="2">{{TrayName}}</td>
+                <td>{{RedundantInstruments}}</td>
+                <td>{{CardCount}}</td>
+                <td>{{OverlapCardCount}} - {{formatNumber OverlapPcnt 2}}%</td>
+                <td>{{TrayInstrumentCount}}</td>
+                <td>{{TrayInstances}}</td>
+                <td>{{TrayAudits}}</td>
+                <td>{{TrayCounts}}</td>
+                <td>{{TrayAvgUsage}}</td>
+            </tr>   
+            <tr>
+                <td></td>
+                <td></td>
+                <td colspan="2"></td>
+                <td colspan="6">Categories: {{CardCategory}}</td>
+            </tr>
+                {{#each Children}}
+                <tr class="level-3">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>{{TrayName}}</td>
+                    <td>{{RedundantInstruments}}</td>
+                    <td>{{CardCount}}</td>
+                    <td>{{OverlapCardCount}} - {{formatNumber OverlapPcnt 2}}%</td>
+                    <td>{{TrayInstrumentCount}}</td>
+                    <td>{{TrayInstances}}</td>
+                    <td>{{TrayAudits}}</td>
+                    <td>{{TrayCounts}}</td>
+                    <td>{{TrayAvgUsage}}</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="6">Categories: {{CardCategory}}</td>
+                </tr>
+                {{/each}}
+            {{/each}}
+        {{/each}}
+    {{/each}}
+</table>
