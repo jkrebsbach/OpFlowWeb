@@ -2,6 +2,11 @@
     <thead>
         <tr>
             <th>
+                Specialty
+                <a href="#" class="sort-arrow" data-sort-by="Specialty" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Specialty" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
                 Proposed Tray
                 <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
                 <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
@@ -47,6 +52,11 @@
                 <a href="#" class="sort-arrow" data-sort-by="CountChange" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
             <th>
+                Total Project Removal Metric
+                <a href="#" class="sort-arrow" data-sort-by="ProjectRemoval" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="ProjectRemoval" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
                 # of Instances of Each Tray
                 <a href="#" class="sort-arrow" data-sort-by="Instances" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
                 <a href="#" class="sort-arrow" data-sort-by="Instances" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
@@ -76,12 +86,11 @@
     <tbody>
         {{#each Proposals}}
         <tr class="read-row" data-proposal-id="{{TrayProposalID}}"
-            {{#ifvalue DeploymentStatus value='A'}}style="background-color:lightgreen;"{{/ifvalue}}
-            {{#ifvalue DeploymentStatus value='B'}}style="background-color:pink;"{{/ifvalue}}
-            {{#ifvalue DeploymentStatus value='H'}}style="background-color:yellow;"{{/ifvalue}}
-            {{#ifvalue DeploymentStatus value='C'}}style="background-color:lightblue;"{{/ifvalue}}
-            
-            >
+            {{#ifvalue DeploymentStatus value='A'}} style="background-color:lightgreen;" {{/ifvalue}}
+            {{#ifvalue DeploymentStatus value='B'}} style="background-color:pink;" {{/ifvalue}}
+            {{#ifvalue DeploymentStatus value='H'}} style="background-color:yellow;" {{/ifvalue}}
+            {{#ifvalue DeploymentStatus value='C'}} style="background-color:lightblue;" {{/ifvalue}}>
+            <td>{{Specialty}}</td>
             <td>{{TrayName}}</td>
             <td>{{DeploymentStatusName}}</td>
             <td>{{Counts}}</td>
@@ -91,6 +100,7 @@
             <td>{{TrayProposalPhase}}</td>
             <td>{{formatNumber PcntChange 2}} %</td>
             <td>{{CountChange}}</td>
+            <td>{{ProjectRemoval}}</td>
             <td>{{Instances}}</td>
             <td>{{formatDate CountCompleteTarget 'M/D/YYYY'}}</td>
             <td>{{formatDate AuditCompleteTarget 'M/D/YYYY'}}</td>
@@ -101,6 +111,7 @@
             </td>
         </tr>
         <tr class="edit-row" data-proposal-id="{{TrayProposalID}}" style="display:none;">
+            <td>{{Specialty}}</td>
             <td>{{TrayName}}</td>
             <td>
                 <select class="deployment-status form-control initializable" data-original-value="{{DeploymentStatus}}">
@@ -118,6 +129,7 @@
             <td>{{TrayProposalPhase}}</td>
             <td>{{formatNumber PcntChange 2}} %</td>
             <td>{{CountChange}}</td>
+            <td>{{ProjectRemoval}}</td>
             <td>
                 <input class="tray-instances form-control" type="number" value="{{Instances}}">
             </td>
