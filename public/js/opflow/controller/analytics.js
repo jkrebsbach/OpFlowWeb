@@ -356,13 +356,6 @@ define([
         var refreshTrayConsolidationData = function () {
             var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
             
-            var showTray = $report.find('.rationalization-validation').is(':checked');
-            if (showTray) {
-                $report.find('.reallocation-tray-pnl').show();
-            } else {
-                $report.find('.reallocation-tray-pnl').hide();
-                $report.find('.rationalization-reallocation-tray').val('').trigger('change');
-            }
         };
 
         var renderTrayConsolidationData = function () {
