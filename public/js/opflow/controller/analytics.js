@@ -390,7 +390,7 @@ define([
                         $('#please-wait-modal').modal('hide');
 
                         var $report = $('#tray-consolidation');
-                        $report.html(compiledTrayConsolidationList({ Specialties: data }));
+                        $report.html(compiledTrayConsolidationList({ Results: data }));
                     });
             } else {
                 analytics.trayConsolidationExport(specialtyId,

@@ -15,12 +15,12 @@
             <th>Avg Usage</th>
         </tr>
     </thead>
-    {{#each Specialties}}
+    {{#each Results}}
     <tr>
-        <td colspan="12">Specialty: {{SpecialtyName}}</td>
+        <td colspan="12">{{GroupName}}</td>
     </tr>
     <tr style="border-bottom: solid 2px black;">
-        <td colspan="12">Avg Tray Count for Service Line: {{formatNumber AvgTrayCount 2}}</td>
+        <td colspan="12">Avg Tray Count: {{formatNumber AvgTrayCount 2}}</td>
     </tr>
         {{#each Consolidations}}
         <tr class="level-1 lightgray">
