@@ -54,7 +54,7 @@ define([
         },
 
         trayConsolidation: function (specialtyId, trayId, maxSize,
-            minCards, minConsolidationInstances, minTargetInstances, overlap, reallocation, successCallback) {
+            minCards, minConsolidationInstances, minTargetInstances, overlap, reallocation, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayConsolidation',
                 {
@@ -65,7 +65,8 @@ define([
                     minConsolidationInstances: minConsolidationInstances,
                     minTargetInstances: minTargetInstances,
                     overlap: overlap,
-                    reallocation: reallocation
+                    reallocation: reallocation,
+                    group: group
                 },
                 successCallback
             );
@@ -238,7 +239,7 @@ define([
         },
 
         trayConsolidationExport: function (specialtyId, trayId, maxSize,
-            minCards, minConsolidationInstances, minTargetInstances, overlap, reallocation, type, successCallback) {
+            minCards, minConsolidationInstances, minTargetInstances, overlap, reallocation, group, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayConsolidation/' + type,
                 {
@@ -249,7 +250,8 @@ define([
                     minConsolidationInstances: minConsolidationInstances,
                     minTargetInstances: minTargetInstances,
                     overlap: overlap,
-                    reallocation: reallocation
+                    reallocation: reallocation,
+                    group: group
                 },
                 successCallback
             );
