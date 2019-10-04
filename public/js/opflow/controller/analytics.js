@@ -367,6 +367,9 @@ define([
             var specialtyId = $report.find('.rationalization-specialty').val();
             var trayId = $report.find('.rationalization-tray').val();
             var maxSize = $report.find('.rationalization-max-size').val();
+            var minCards = $report.find('.rationalization-min-cards').val();
+            var minConsolidationInstances = $report.find('.rationalization-consolidation-min-instances').val();
+            var minTargetInstances = $report.find('.rationalization-target-min-instances').val();
             var overlap = $report.find('.rationalization-overlap').val();
             var reallocation = $report.find('.rationalization-reallocation-tray').val();
 
@@ -376,6 +379,9 @@ define([
                 analytics.trayConsolidation(specialtyId,
                     trayId,
                     maxSize,
+                    minCards,
+                    minConsolidationInstances,
+                    minTargetInstances,
                     overlap,
                     reallocation,
                     function (data) {
@@ -388,6 +394,9 @@ define([
                 analytics.trayConsolidationExport(specialtyId,
                     trayId,
                     maxSize,
+                    minCards,
+                    minConsolidationInstances,
+                    minTargetInstances,
                     overlap,
                     reallocation,
                     type,

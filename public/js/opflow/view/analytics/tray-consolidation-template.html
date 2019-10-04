@@ -22,6 +22,29 @@
         <input class="form-control rationalization-max-size" type="number" />
     </div>
     <div class="col col-2 col-lg-2">
+        Consolidation Tray Min Cards
+        <input class="form-control rationalization-min-cards" type="number" />
+    </div>
+    <div class="col col-2 col-lg-2">
+        Consolidation Tray Min Instances
+        <input class="form-control rationalization-consolidation-min-instances" type="number" />
+    </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Level 2 Tray
+        <select class="rationalization-reallocation-tray select2">
+            <option value=""></option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Target Tray Min Instances
+        <input class="form-control rationalization-target-min-instances" type="number" />
+    </div>
+    <div class="col col-2 col-lg-2">
         Min Shared Overlap %
         <select class="form-control rationalization-overlap" type="number">
             <option value="">Any %</option>
@@ -37,19 +60,12 @@
             <option value="100">100%</option>
         </select>
     </div>
-    <div class="col col-2 col-lg-2">
-        Level 2 Tray
-        <select class="rationalization-reallocation-tray select2">
-            <option value=""></option>
-            {{#each Trays}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
+    <div class="col col-2 col-lg-2"></div>
     <div class="col col-2 col-lg-2">
         <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
         <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
         <button class="btn btn-success run-report" data-type="CSV">Export CSV</button>
     </div>
+
 </div>
 <div id="tray-consolidation"></div>
