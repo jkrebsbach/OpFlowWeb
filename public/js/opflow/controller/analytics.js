@@ -354,6 +354,7 @@ define([
             $report.on('change', '.rationalization-validation', refreshTrayConsolidationData);
 
             $report.on('click', '.run-report', renderTrayConsolidationData);
+            $report.on('click', '.download-consolidation', downloadConsolidation);
         };
 
         var refreshTrayConsolidationData = function () {
@@ -411,6 +412,84 @@ define([
                         download(data, filename, contentType);
                     });
             }
+        };
+
+        var downloadConsolidation = function () {
+            var $target = $(this);
+            var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
+            var specialtyId = $report.find('.rationalization-specialty').val();
+            var trayId = $report.find('.rationalization-tray').val();
+            var maxSize = $report.find('.rationalization-max-size').val();
+            var minCards = $report.find('.rationalization-min-cards').val();
+            var minConsolidationInstances = $report.find('.rationalization-consolidation-min-instances').val();
+            var minTargetInstances = $report.find('.rationalization-target-min-instances').val();
+            var overlap = $report.find('.rationalization-overlap').val();
+            var reallocation = $report.find('.rationalization-reallocation-tray').val();
+            var group = $report.find('.rationalization-group').val();
+            var exports = new Array();
+
+            $.each($report.find('.level-1'), function (idx, dom) {
+                var $check = $(dom).find('.input:checked');
+                if ($check.length > 0) {
+                    var identity = $check.data('identity');
+
+                    var tray = {
+                        TrayID: $check.data('tray-id'),
+                        Children: new Array()
+                    };
+
+                    $.each($report.find('.level-2[data-parent-identity=' + identity+ ']'), function (idx2, dom2) {
+                        var $check2 = $(dom2).find('.input:checked');
+                        if ($check2.length > 0) {
+                            var identity2 = $check2.data('identity');
+
+                            var tray2 = {
+                                TrayID: $check2.data('tray-id'),
+                                Children: new Array()
+                            };
+
+                            $.each($report.find('.level-3[data-parent-identity=' + identity2 + ']'), function (idx3, dom3) {
+                                var $check3 = $(dom3).find('.input:checked');
+                                if ($check3.length > 0) {
+                                    var tray3 = {
+                                        TrayID: $check3.data('tray-id')
+                                    };
+
+                                    tray2.Children.push(tray3);
+                                }
+                            });
+
+                            tray.Children.push(tray2);
+                        }
+                    });
+
+                    exports.push(tray);
+                }
+            });
+
+            if (exports.length == 0) {
+                alert('No trays selected to export');
+                return;
+            }
+
+            $('#please-wait-modal').modal('show');
+            analytics.trayConsolidationDownload(specialtyId,
+                trayId,
+                maxSize,
+                minCards,
+                minConsolidationInstances,
+                minTargetInstances,
+                overlap,
+                reallocation,
+                group,
+                exports,
+                function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Tray Consolidation.csv';
+                    var contentType = 'data: application/csv';
+                    download(data, filename, contentType);
+                });
         };
 
     var renderTrayRationalization = function(data) {

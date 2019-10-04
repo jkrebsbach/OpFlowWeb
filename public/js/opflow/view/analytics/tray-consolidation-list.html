@@ -1,7 +1,7 @@
 <table class="table table-bordered table-fixed">
     <thead>
         <tr>
-            <th class="col-md-1"></th>
+            <th class="col-md-1">Export</th>
             <th class="col-md-1">Tray</th>
             <th class="col-md-1"></th>
             <th class="col-md-1"></th>
@@ -24,7 +24,12 @@
     </tr>
         {{#each Consolidations}}
         <tr class="level-1 lightgray">
-            <td class="col-md-1">&nbsp;</td>
+            <td class="col-md-1">
+                <label class="switch switch-sm">
+                    <input data-type="peel" type="checkbox" data-tray-id="{{TrayItemID}}" data-identity="{{Identity}}">
+                    <span></span>
+                </label>
+            </td>
             <td colspan="3" class="col-md-3">{{TrayName}}</td>
             <td class="col-md-1">&nbsp;</td>
             <td class="col-md-1">{{CardCount}}</td>
@@ -36,8 +41,13 @@
             <td class="col-md-1">{{formatNumber TrayAvgUsage 2}}</td>
         </tr>
             {{#each Children}}
-            <tr class="level-2 lightblue">
-                <td class="col-md-1">&nbsp;</td>
+            <tr class="level-2 lightblue" data-parent-identity="{{../Identity}}">
+                <td class="col-md-1">
+                    <label class="switch switch-sm">
+                        <input data-type="peel" type="checkbox" data-tray-id="{{TrayItemID}}" data-identity="{{Identity}}">
+                        <span></span>
+                    </label>
+                </td>
                 <td class="col-md-1">&nbsp;</td>
                 <td colspan="2" class="col-md-2">{{TrayName}}</td>
                 <td class="col-md-1">{{RedundantInstruments}}</td>
@@ -56,8 +66,13 @@
                 <td colspan="6" class="col-md-6">Categories: {{CardCategory}}</td>
             </tr>
                 {{#each Children}}
-                <tr class="level-3 lightyellow">
-                    <td class="col-md-1">&nbsp;</td>
+                <tr class="level-3 lightyellow" data-parent-identity="{{../Identity}}">
+                    <td class="col-md-1">
+                        <label class="switch switch-sm">
+                            <input data-type="peel" type="checkbox" data-tray-id="{{TrayItemID}}">
+                            <span></span>
+                        </label>
+                    </td>
                     <td class="col-md-1">&nbsp;</td>
                     <td class="col-md-1">&nbsp;</td>
                     <td class="col-md-1">{{TrayName}}</td>

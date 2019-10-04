@@ -257,6 +257,26 @@ define([
             );
         },
 
+        trayConsolidationDownload: function (specialtyId, trayId, maxSize,
+            minCards, minConsolidationInstances, minTargetInstances, overlap, reallocation, group, exports, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/trayConsolidationDownload',
+                {
+                    specialtyId: specialtyId,
+                    trayId: trayId,
+                    maxSize: maxSize,
+                    minCards: minCards,
+                    minConsolidationInstances: minConsolidationInstances,
+                    minTargetInstances: minTargetInstances,
+                    overlap: overlap,
+                    reallocation: reallocation,
+                    group: group,
+                    exports: exports
+                },
+                successCallback
+            );
+        },
+
         trayRationalizationExport: function (specialtyId, surgeonId, trayId, cardCategoryId, minSize, type, order, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayRationalization/' + type,
