@@ -429,7 +429,7 @@ define([
             var exports = new Array();
 
             $.each($report.find('.level-1'), function (idx, dom) {
-                var $check = $(dom).find('.input:checked');
+                var $check = $(dom).find('input:checked');
                 if ($check.length > 0) {
                     var identity = $check.data('identity');
 
@@ -439,7 +439,7 @@ define([
                     };
 
                     $.each($report.find('.level-2[data-parent-identity=' + identity+ ']'), function (idx2, dom2) {
-                        var $check2 = $(dom2).find('.input:checked');
+                        var $check2 = $(dom2).find('input:checked');
                         if ($check2.length > 0) {
                             var identity2 = $check2.data('identity');
 
@@ -449,7 +449,7 @@ define([
                             };
 
                             $.each($report.find('.level-3[data-parent-identity=' + identity2 + ']'), function (idx3, dom3) {
-                                var $check3 = $(dom3).find('.input:checked');
+                                var $check3 = $(dom3).find('input:checked');
                                 if ($check3.length > 0) {
                                     var tray3 = {
                                         TrayID: $check3.data('tray-id')
