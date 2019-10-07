@@ -12,7 +12,8 @@ define(['jquery',
         'opflow/controller/tray-planning',
         'opflow/model/tray-rationalization',
         'opflow/model/analytics',
-        'text!opflow/view/tray-rationalization/dashboard-header.html', 
+        'opflow/model/surgery',
+        'text!opflow/view/tray-rationalization/dashboard-header.html',
         'text!opflow/view/tray-rationalization/dashboard-template.html', 
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
@@ -37,19 +38,21 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
 
         'text!opflow/view/analytics/report-output-template.html',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        trayRationalizationPartial, trayPlanning, trayRationalization, analytics,
+        trayRationalizationPartial, trayPlanning, trayRationalization, analytics, surgery,
         dashboardHeader, dashboardTemplate, traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
-        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, traySchedulingModal, traySchedulingTemplate, editModalCardCategory,
+        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
+        traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate, editModalCardCategory,
         reportOutputTemplate, horizontalOutputTemplate) {
 
         var compiledDashboardHeader = hbr.compile(dashboardHeader);
@@ -77,6 +80,7 @@ define(['jquery',
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
         var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
+        var compiledTraySchedulingModalTemplate = hbr.compile(traySchedulingModalTemplate);
         var compiledTraySchedulingTemplate = hbr.compile(traySchedulingTemplate);
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
         
@@ -119,6 +123,7 @@ define(['jquery',
 
         $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
         $('#tray-config-content').on('click', '#tray-scheduling-btn', showSchedulingModal);
+        $('#tray-scheduling-modal').on('click', '#filter-schedule-btn', filterSchedulingModal);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
@@ -549,6 +554,8 @@ define(['jquery',
         };
 
         var showSchedulingModal = function (e) {
+            e.preventDefault();
+
             $('#tray-scheduling-modal').modal('show');
 
             var startDate = moment().format('M/D/YYYY');
@@ -558,6 +565,21 @@ define(['jquery',
             var $dates = $('#scheduling-modal-pnl').html(compiledTraySchedulingModal(context)).find('.datepicker');
             $dates.datetimepicker({
                 format: 'MM/DD/YYYY'
+            });
+        };
+
+        var filterSchedulingModal = function (e) {
+            e.preventDefault();
+
+            var startDate = $('#scheduling-start-date').val();
+            var endDate = $('#scheduling-end-date').val();
+
+            $('#case-schedule-pnl').html('Searching...');
+            surgery.searchCases(null, null, null, null, null, startDate, endDate, function (data) {
+                if (data.length == 0)
+                    $('#case-schedule-pnl').html('No cases found');
+                else
+                    $('#case-schedule-pnl').html(compiledTraySchedulingModalTemplate({ Cases: data }));
             });
         };
 

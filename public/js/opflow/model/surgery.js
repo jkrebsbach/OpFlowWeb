@@ -218,8 +218,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     bundleId: bundleId,
                     procedureId: procedureId,
                     begDate: begDate,
-                    endDate: endDate,
-                    successCallback: successCallback
+                    endDate: endDate
                 },
                 successCallback
             );
