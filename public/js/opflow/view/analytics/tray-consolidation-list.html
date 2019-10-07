@@ -24,7 +24,7 @@
         {{#each Consolidations}}
         <tr class="level-1 lightgray">
             <td style="width: 50px;">
-                <label class="switch switch-sm">
+                <label class="switch switch-sm" style="margin: 0px;">
                     <input data-type="peel" type="checkbox" data-tray-id="{{TrayItemID}}" data-identity="{{Identity}}">
                     <span></span>
                 </label>
@@ -43,7 +43,7 @@
             {{#each Children}}
             <tr class="level-2 lightblue" data-parent-identity="{{../Identity}}">
                 <td style="width: 50px;">
-                    <label class="switch switch-sm">
+                    <label class="switch switch-sm" style="margin: 0px;">
                         <input data-type="peel" type="checkbox" data-tray-id="{{TrayItemID}}" data-identity="{{Identity}}">
                         <span></span>
                     </label>
@@ -69,7 +69,7 @@
                 {{#each Children}}
                 <tr class="level-3 lightyellow" data-parent-identity="{{../Identity}}">
                     <td style="width: 50px;">
-                        <label class="switch switch-sm">
+                        <label class="switch switch-sm" style="margin: 0px;">
                             <input data-type="peel" type="checkbox" data-tray-id="{{TrayItemID}}">
                             <span></span>
                         </label>
