@@ -373,6 +373,7 @@ define([
             var minTargetInstances = $report.find('.rationalization-target-min-instances').val();
             var overlap = $report.find('.rationalization-overlap').val();
             var reallocation = $report.find('.rationalization-reallocation-tray').val();
+            var effect = $report.find('.rationalization-effect').val();
             var group = $report.find('.rationalization-group').val();
 
             var type = $target.data('type');
@@ -386,6 +387,7 @@ define([
                     minTargetInstances,
                     overlap,
                     reallocation,
+                    effect,
                     group,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
@@ -402,6 +404,7 @@ define([
                     minTargetInstances,
                     overlap,
                     reallocation,
+                    effect,
                     group,
                     type,
                     function (data) {
