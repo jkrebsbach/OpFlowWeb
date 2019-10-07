@@ -1,0 +1,20 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Surgery Date</th>
+            <th>Location</th>
+            <th>Surgeon</th>
+            <th>Preference Card</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Cases}}
+        <tr>
+            <th>{{SurgeryDate}}</th>
+            <th>{{RoomDescription}}</th>
+            <th>{{Surgeon}}</th>
+            <th>{{PreferenceCard}}</th>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

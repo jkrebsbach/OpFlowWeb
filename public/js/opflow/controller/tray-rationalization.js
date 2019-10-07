@@ -551,8 +551,14 @@ define(['jquery',
         var showSchedulingModal = function (e) {
             $('#tray-scheduling-modal').modal('show');
 
-            var context = {};
-            $('#scheduling-modal-pnl').html(compiledTraySchedulingModal(context));
+            var startDate = moment().format('M/D/YYYY');
+            var endDate = moment().add(3, 'M').format('M/D/YYYY');
+
+            var context = { StartDate: startDate, EndDate: endDate };
+            var $dates = $('#scheduling-modal-pnl').html(compiledTraySchedulingModal(context)).find('.datepicker');
+            $dates.datetimepicker({
+                format: 'MM/DD/YYYY'
+            });
         };
 
         var toggleConfigurationCard = function(e) {

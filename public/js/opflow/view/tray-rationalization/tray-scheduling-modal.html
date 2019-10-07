@@ -1,1 +1,23 @@
-<div>This is the scheduling modal</div>
+<div class="row">
+    <div class="col-xs-3">Surgery Date</div>
+    <div class="col-xs-3">
+        <div class="input-group date datepicker" style="width: 150px;">
+            <input id="scheduling-start-date" class="form-control" type="text" value="{{StartDate}}">
+            <span class="input-group-addon" title="Calendar view">
+                <span class="fa fa-calendar text-muted"></span>
+            </span>
+        </div>
+    </div>
+    <div class="col-xs-3">
+        <div class="input-group date datepicker" style="width: 150px;">
+            <input id="scheduling-end-date" class="form-control" type="text" value="{{EndDate}}">
+            <span class="input-group-addon" title="Calendar view">
+                <span class="fa fa-calendar text-muted"></span>
+            </span>
+        </div>
+    </div>
+    <div class="col-xs-3">
+        <button id="filter-schedule-btn" class="btn btn-success">Filter</button>
+    </div>
+</div>
+<div class="case-schedule-pnl"></div>
