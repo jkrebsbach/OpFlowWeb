@@ -34,8 +34,10 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
         'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
-        'text!opflow/view/tray-rationalization/tray-audit-summary-list.html', 
+        'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-modal.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
 
         'text!opflow/view/analytics/report-output-template.html',
@@ -47,7 +49,7 @@ define(['jquery',
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
-        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, editModalCardCategory,
+        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, traySchedulingModal, traySchedulingTemplate, editModalCardCategory,
         reportOutputTemplate, horizontalOutputTemplate) {
 
         var compiledDashboardHeader = hbr.compile(dashboardHeader);
@@ -74,6 +76,8 @@ define(['jquery',
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
+        var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
+        var compiledTraySchedulingTemplate = hbr.compile(traySchedulingTemplate);
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
         
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
@@ -114,6 +118,7 @@ define(['jquery',
         $('#dashboard-list').on('click', '#dashboard-export-btn', exportDashboard);
 
         $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
+        $('#tray-config-content').on('click', '#tray-scheduling-btn', showSchedulingModal);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
@@ -259,6 +264,7 @@ define(['jquery',
             $('#tray-audit-modal').html(compiledAuditSearch(data));
             $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
             $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px'});
+            $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
@@ -540,6 +546,13 @@ define(['jquery',
                     $('#tray-configuration-list a[href="' + configurationTab + '"]').tab('show');
                 }
             });
+        };
+
+        var showSchedulingModal = function (e) {
+            $('#tray-scheduling-modal').modal('show');
+
+            var context = {};
+            $('#scheduling-modal-pnl').html(compiledTraySchedulingModal(context));
         };
 
         var toggleConfigurationCard = function(e) {

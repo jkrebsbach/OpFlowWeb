@@ -1,0 +1,28 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Surgery Date</th>
+            <th>Location</th>
+            <th>Surgeon</th>
+            <th>Preference Card</th>
+            <th>Tray Name</th>
+            <th>Tray Group</th>
+            <th>Tray Status</th>
+            <th>Message</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Schedules}}
+        <tr>
+            <th>{{SurgeryDate}}</th>
+            <th>{{RoomDescription}}</th>
+            <th>{{Surgeon}}</th>
+            <th>{{PreferenceCard}}</th>
+            <th>{{TrayName}}</th>
+            <th>{{TrayGroup}}</th>
+            <th>{{TrayStatus}}</th>
+            <th>MSG BTN</th>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
