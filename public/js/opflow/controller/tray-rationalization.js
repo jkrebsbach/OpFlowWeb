@@ -576,7 +576,7 @@ define(['jquery',
             var endDate = $('#scheduling-end-date').val();
 
             $('#case-schedule-pnl').html('Searching...');
-            surgery.searchCases(null, null, null, null, null, startDate, endDate, function (data) {
+            trayRationalization.getCaseSchedule(proposedTray.TrayProposalID, startDate, endDate, function (data) {
                 if (data.length == 0)
                     $('#case-schedule-pnl').html('No cases found');
                 else

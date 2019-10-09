@@ -140,6 +140,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        getCaseSchedule: function (trayProposalId, startDate, endDate, successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/traySchedule/' + trayProposalId,
+                {
+                    startDate: startDate,
+                    endDate: endDate
+                },
+                successCallback
+            );
+        },
         
         getTraySummaryAnalytics: function(trayProposalId, specialtyId, trayId, successCallback) {
             opflowXhr.putFileRequest(

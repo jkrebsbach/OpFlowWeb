@@ -11,12 +11,16 @@
     <tbody>
         {{#each Cases}}
         <tr>
-            <td>{{formatDate ScheduleTime 'MM/DD/YYYY'}}</td>
+            <td>{{formatDate SurgeryDate 'MM/DD/YYYY'}}</td>
             <td>{{RoomDescription}}</td>
-            <td>{{SurgeryTeam}}</td>
+            <td>{{Surgeon}}</td>
             <td>{{CardDescription}}</td>
             <td>
+                {{#if Assigned}}
+                    ASSIGNED
+                {{else}}
                 <button data-surgery="{{SurgeryID}}" class="assign-schedule-btn btn btn-success">Assign</button>
+                {{/if}}
             </td>
         </tr>
         {{/each}}
