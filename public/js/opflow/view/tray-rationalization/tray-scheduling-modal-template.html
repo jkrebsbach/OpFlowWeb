@@ -5,15 +5,19 @@
             <th>Location</th>
             <th>Surgeon</th>
             <th>Preference Card</th>
+            <th>Assign</th>
         </tr>
     </thead>
     <tbody>
         {{#each Cases}}
         <tr>
-            <th>{{SurgeryDate}}</th>
-            <th>{{RoomDescription}}</th>
-            <th>{{Surgeon}}</th>
-            <th>{{PreferenceCard}}</th>
+            <td>{{formatDate ScheduleTime 'MM/DD/YYYY'}}</td>
+            <td>{{RoomDescription}}</td>
+            <td>{{SurgeryTeam}}</td>
+            <td>{{CardDescription}}</td>
+            <td>
+                <button data-surgery="{{SurgeryID}}" class="assign-schedule-btn btn btn-success">Assign</button>
+            </td>
         </tr>
         {{/each}}
     </tbody>
