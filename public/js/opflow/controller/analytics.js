@@ -374,6 +374,7 @@ define([
             var overlap = $report.find('.rationalization-overlap').val();
             var reallocation = $report.find('.rationalization-reallocation-tray').val();
             var effect = $report.find('.rationalization-effect').val();
+            var procedureGroup = $report.find('.rationalization-procedure-group').val();
             var group = $report.find('.rationalization-group').val();
 
             var type = $target.data('type');
@@ -388,6 +389,7 @@ define([
                     overlap,
                     reallocation,
                     effect,
+                    procedureGroup,
                     group,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
@@ -405,6 +407,7 @@ define([
                     overlap,
                     reallocation,
                     effect,
+                    procedureGroup,
                     group,
                     type,
                     function (data) {
