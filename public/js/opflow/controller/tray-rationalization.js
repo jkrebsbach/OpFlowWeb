@@ -593,6 +593,8 @@ define(['jquery',
             $('#please-wait-modal').modal('show');
             trayRationalization.updateScheduleCase(proposedTray.TrayProposalID, surgeryId, function (data) {
                 $('#please-wait-modal').modal('hide');
+
+                $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
             });
         };
 
