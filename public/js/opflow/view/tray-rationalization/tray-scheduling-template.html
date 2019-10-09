@@ -14,14 +14,14 @@
     <tbody>
         {{#each Schedules}}
         <tr>
-            <th>{{SurgeryDate}}</th>
-            <th>{{RoomDescription}}</th>
-            <th>{{Surgeon}}</th>
-            <th>{{PreferenceCard}}</th>
-            <th>{{TrayName}}</th>
-            <th>{{TrayGroup}}</th>
-            <th>{{TrayStatus}}</th>
-            <th>MSG BTN</th>
+            <td>{{formatDate SurgeryDate 'MM/DD/YYYY'}}</td>
+            <td>{{RoomDescription}}</td>
+            <td>{{Surgeon}}</td>
+            <td>{{CardDescription}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{TrayGroup}}</td>
+            <td>{{TrayStatus}}</td>
+            <td>MSG BTN</td>
         </tr>
         {{/each}}
     </tbody>
