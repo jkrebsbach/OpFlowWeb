@@ -15,12 +15,12 @@
         </tr>
     </thead>
     {{#each Results}}
-    <tr>
+    <tr class="grouping">
         <td colspan="12" class="col-md-12">
-            <a class="group-collapse">
+            <a class="group-collapse" data-type="group">
                 {{GroupName}}
                 <small>
-                    <em class="fa fa-chevron-up text-primary mr"></em>
+                    <em class="group-icon fa fa-chevron-up text-primary mr"></em>
                 </small>
             </a>
         </td>
@@ -29,18 +29,18 @@
         <td colspan="12" class="col-md-12">Avg Tray Count: {{formatNumber AvgTrayCount 2}}</td>
     </tr>
         {{#each Consolidations}}
-        <tr class="level-1 lightgray">
+        <tr class="level-1 lightgray" data-identity="{{Identity}}">
             <td style="width: 50px;">
                 <label class="switch switch-sm" style="margin: 0px;">
-                    <input data-type="peel" type="checkbox" data-tray-id="{{TrayItemID}}" data-identity="{{Identity}}">
+                    <input data-type="peel" type="checkbox" data-tray-id="{{TrayItemID}}">
                     <span></span>
                 </label>
             </td>
             <td colspan="3" style="width: 250px;">
-                <a class="tray-collapse">
+                <a class="group-collapse" data-type="tray">
                     {{TrayName}}
                     <small>
-                        <em class="fa fa-chevron-up text-primary mr"></em>
+                        <em class="group-icon fa fa-chevron-up text-primary mr"></em>
                     </small>
                 </a>
             </td>
@@ -74,7 +74,7 @@
                 <td class="col-md-1">{{formatNumber TrayAvgUsage 2}}</td>
                 <td style="width: 100px;">{{NetEffect}}</td>
             </tr>   
-            <tr>
+            <tr class="level-2" data-parent-identity="{{../Identity}}">
                 <td style="width: 50px;">&nbsp;</td>
                 <td style="width: 50px;">&nbsp;</td>
                 <td colspan="2" class="col-md-2">&nbsp;</td>
@@ -101,7 +101,7 @@
                     <td class="col-md-1">{{formatNumber TrayAvgUsage 2}}</td>
                     <td style="width: 100px;">{{NetEffect}}</td>
                 </tr>
-                <tr>
+                <tr class="level-3" data-parent-identity="{{../Identity}}">
                     <td style="width: 50px;">&nbsp;</td>
                     <td style="width: 50px;">&nbsp;</td>
                     <td class="col-md-1">&nbsp;</td>

@@ -351,15 +351,66 @@ define([
             $report.html(compiledTrayConsolidation(data.Parameters));
             $report.find('.select2').select2({ width: '400px' });
 
-            $report.on('change', '.rationalization-validation', refreshTrayConsolidationData);
-
             $report.on('click', '.run-report', renderTrayConsolidationData);
+            $report.on('click', '.group-collapse', collapseConsolidationRows);
             $report.on('click', '.download-consolidation', downloadConsolidation);
         };
 
-        var refreshTrayConsolidationData = function () {
+        var collapseConsolidationRows = function (e) {
+            e.preventDefault();
+
             var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
-            
+            var $table = $report.find('.table');
+
+            var expand = true;
+            var $target = $(this);
+            if ($target.data('expanded') == true) {
+                expand = false;
+            }
+
+            if ($target.data('type') == 'group') {
+                var $group = $target.closest('.grouping');
+
+                toggleIcon($target.find('.group-icon'), expand);
+
+
+                var $next = $group.next();
+                while ($next.length > 0 && !$next.hasClass('grouping')) {
+                    if ($next.hasClass('level-1')) {
+                        toggleTray($table, $next, expand);
+                    }
+
+                    $next = $next.next();
+                }
+
+                $target.data('expanded', expand); 
+            } else {
+                var $tray = $target.closest('.level-1');
+                toggleTray($table, $tray, expand);
+            }
+
+        };
+
+        var toggleTray = function ($table, $tray, expand) {
+            var identity = $tray.data('identity');
+            var $children = $table.find('.level-2[data-parent-identity=' + identity + ']');
+
+            toggleIcon($tray.find('.group-icon'), expand); 
+
+            if (expand)
+                $children.show();
+            else
+                $children.hide();
+
+            $tray.data('expanded', expand);
+        };
+
+        var toggleIcon = function ($icon, expand) {
+            if (expand) {
+                $icon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+            } else {
+                $icon.addClass('fa-chevron-up').removeClass('fa-chevron-down');
+            }
         };
 
         var renderTrayConsolidationData = function () {
@@ -396,6 +447,8 @@ define([
 
                         var $report = $('#tray-consolidation');
                         $report.html(compiledTrayConsolidationList({ Results: data }));
+
+                        $('.level-2, .level-3').hide();
                     });
             } else {
                 analytics.trayConsolidationExport(specialtyId,
