@@ -124,6 +124,7 @@ define(['jquery',
         $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
         $('#tray-config-content').on('click', '#tray-scheduling-btn', showSchedulingModal);
         $('#tray-scheduling-modal').on('click', '#filter-schedule-btn', filterSchedulingModal);
+        $('#tray-scheduling-modal').on('click', '.assign-schedule-btn', assignScheduleCase);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
@@ -580,6 +581,18 @@ define(['jquery',
                     $('#case-schedule-pnl').html('No cases found');
                 else
                     $('#case-schedule-pnl').html(compiledTraySchedulingModalTemplate({ Cases: data }));
+            });
+        };
+
+        var assignScheduleCase = function (e) {
+            e.preventDefault();
+
+            var surgeryId = $(this).data('surgery');
+
+            $('#tray-scheduling-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            trayRationalization.updateScheduleCase(proposedTray.TrayProposalID, surgeryId, function (data) {
+                $('#please-wait-modal').modal('hide');
             });
         };
 

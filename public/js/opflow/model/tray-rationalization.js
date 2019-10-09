@@ -340,6 +340,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateScheduleCase: function (trayProposalId, surgeryId, successCallback) {
+            opflowXhr.put(
+                '/api/trayproposal/traySchedule?' + $.param({
+                    trayProposalId: trayProposalId,
+                    surgeryId: surgeryId
+                }),
+                {                    
+                },
+                successCallback
+            );
+
+        },
+
         updateProposedTrayDashboard: function (trayProposalId, deploymentStatus,
             instances, countCompleteDate, auditCompleteDate, trayChangesDate, comments, successCallback) {
             opflowXhr.put(
