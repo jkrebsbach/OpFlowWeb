@@ -192,6 +192,8 @@ define(['jquery',
         $('#audit-summary').on('click', '#summary-audit-export-btn', summaryAuditExport);
         $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
         $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
+
+        $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', sendScheduleMessage);
         
         // Event handler for File Import submit button
         $('#file-upload-form').submit(function(e) {
@@ -596,6 +598,12 @@ define(['jquery',
 
                 $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
             });
+        };
+
+        var sendScheduleMessage = function (e) {
+            e.preventDefault();
+
+            alert('Message sent');
         };
 
         var toggleConfigurationCard = function(e) {
