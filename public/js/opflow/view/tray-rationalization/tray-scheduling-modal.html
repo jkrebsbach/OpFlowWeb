@@ -1,6 +1,14 @@
 <div class="row">
-    <div class="col-xs-3">Surgery Date</div>
+    <div class="col-xs-3">Surgeon
+        <select id="scheduling-surgeon" class="form-control">
+            <option value=""></option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
     <div class="col-xs-3">
+        Surgery Date Start
         <div class="input-group date datepicker" style="width: 150px;">
             <input id="scheduling-start-date" class="form-control" type="text" value="{{StartDate}}">
             <span class="input-group-addon" title="Calendar view">
@@ -9,6 +17,7 @@
         </div>
     </div>
     <div class="col-xs-3">
+        Surgery Date End
         <div class="input-group date datepicker" style="width: 150px;">
             <input id="scheduling-end-date" class="form-control" type="text" value="{{EndDate}}">
             <span class="input-group-addon" title="Calendar view">

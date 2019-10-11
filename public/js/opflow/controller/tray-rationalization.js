@@ -571,7 +571,7 @@ define(['jquery',
             var startDate = moment().format('M/D/YYYY');
             var endDate = moment().add(3, 'M').format('M/D/YYYY');
 
-            var context = { StartDate: startDate, EndDate: endDate };
+            var context = { StartDate: startDate, EndDate: endDate, Surgeons: surgeons };
             var $dates = $('#scheduling-modal-pnl').html(compiledTraySchedulingModal(context)).find('.datepicker');
             $dates.datetimepicker({
                 format: 'MM/DD/YYYY'
@@ -581,11 +581,12 @@ define(['jquery',
         var filterSchedulingModal = function (e) {
             e.preventDefault();
 
+            var surgeonId = $('#scheduling-surgeon').val();
             var startDate = $('#scheduling-start-date').val();
             var endDate = $('#scheduling-end-date').val();
 
             $('#case-schedule-pnl').html('Searching...');
-            trayRationalization.getCaseSchedule(proposedTray.TrayProposalID, startDate, endDate, function (data) {
+            trayRationalization.getCaseSchedule(proposedTray.TrayProposalID, surgeonId, startDate, endDate, function (data) {
                 if (data.length == 0)
                     $('#case-schedule-pnl').html('No cases found');
                 else

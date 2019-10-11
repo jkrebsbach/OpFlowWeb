@@ -141,10 +141,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getCaseSchedule: function (trayProposalId, startDate, endDate, successCallback) {
+        getCaseSchedule: function (trayProposalId, surgeonId, startDate, endDate, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/traySchedule/' + trayProposalId,
                 {
+                    surgeonId: surgeonId,
                     startDate: startDate,
                     endDate: endDate
                 },
