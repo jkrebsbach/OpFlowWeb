@@ -193,7 +193,8 @@ define(['jquery',
         $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
         $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
 
-        $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', sendScheduleMessage);
+        $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', updateCommunicationStatus);
+        $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         
         // Event handler for File Import submit button
         $('#file-upload-form').submit(function(e) {
@@ -600,10 +601,31 @@ define(['jquery',
             });
         };
 
+        var updateCommunicationStatus = function (e) {
+            e.preventDefault();
+
+            var surgeryId = $(this).data('surgery-id');
+            var trayId = $(this).data('tray-id');
+            var status = $(this).data('status');
+            $('#tray-communication-btn').data('surgery-id', surgeryId);
+            $('#tray-communication-btn').data('tray-id', trayId);
+            $('#tray-communication-select').val(status);
+
+            $('#tray-communication-modal').modal('show');
+        };
+
         var sendScheduleMessage = function (e) {
             e.preventDefault();
 
-            alert('Message sent');
+            var trayProposalId = $(this).data('tray-id');
+            var surgeryId = $(this).data('surgery-id');
+            var status = $('#tray-communication-select').val();
+            
+            trayRationalization.updateCommunicationStatus(trayProposalId, surgeryId, status, function (data) {
+                $('#tray-communication-modal').modal('hide');
+
+                $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
+            });
         };
 
         var toggleConfigurationCard = function(e) {

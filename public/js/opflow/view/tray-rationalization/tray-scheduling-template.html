@@ -20,10 +20,11 @@
             <td>{{CardDescription}}</td>
             <td>{{TrayName}}</td>
             <td>{{TrayGroup}}</td>
-            <td>{{TrayStatus}}</td>
+            <td>{{CommunicationStatus}}</td>
             <td>
-                <a href="#" class="schedule-msg-btn" title="Send Message">
-                    <span class="fa fa-comments" data-surgery-id="{{SurgeryID}}"></span>
+                <a href="#" class="schedule-msg-btn" data-status="{{CommunicationStatusID}}"
+                          data-tray-id="{{TrayProposalID}}" data-surgery-id="{{SurgeryID}}" title="Send Message">
+                    <span class="fa fa-comments"></span>
                 </a>
             </td>
         </tr>
