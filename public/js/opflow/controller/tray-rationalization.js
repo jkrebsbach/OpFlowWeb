@@ -205,6 +205,10 @@ define(['jquery',
             uploadApprovalExecute(target);
         });
 
+        var step = window.getParameterByName('step');
+        if (step == 'schedule')
+            $('a[href="#tray-scheduling"]').tab('show');
+
         refreshPage();
     };
 
