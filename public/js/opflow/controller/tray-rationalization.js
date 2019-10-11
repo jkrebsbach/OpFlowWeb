@@ -195,6 +195,7 @@ define(['jquery',
 
         $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', updateCommunicationStatus);
         $('#tray-scheduling-pnl').on('click', '#scheduling-config-btn', toggleConfigTab);
+        $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         
         // Event handler for File Import submit button
