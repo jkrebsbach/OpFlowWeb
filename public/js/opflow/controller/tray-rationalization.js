@@ -194,6 +194,7 @@ define(['jquery',
         $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
 
         $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', updateCommunicationStatus);
+        $('#tray-scheduling-pnl').on('click', '#scheduling-config-btn', toggleConfigTab);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         
         // Event handler for File Import submit button
@@ -612,6 +613,12 @@ define(['jquery',
             $('#tray-communication-select').val(status);
 
             $('#tray-communication-modal').modal('show');
+        };
+
+        var toggleConfigTab = function (e) {
+            e.preventDefault();
+
+            $('a[href="#tray-config"]').tab('show');
         };
 
         var sendScheduleMessage = function (e) {
