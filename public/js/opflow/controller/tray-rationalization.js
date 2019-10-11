@@ -571,7 +571,7 @@ define(['jquery',
             var startDate = moment().format('M/D/YYYY');
             var endDate = moment().add(3, 'M').format('M/D/YYYY');
 
-            var context = { StartDate: startDate, EndDate: endDate, Surgeons: surgeons };
+            var context = { StartDate: startDate, EndDate: endDate, Surgeons: surgeons, Proposals: proposals };
             var $dates = $('#scheduling-modal-pnl').html(compiledTraySchedulingModal(context)).find('.datepicker');
             $dates.datetimepicker({
                 format: 'MM/DD/YYYY'
