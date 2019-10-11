@@ -1,0 +1,23 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tray</th>
+            <th>Assign</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Proposals}}
+        <tr data-tray-id="{{TrayProposalID}}">
+            <td>{{TrayName}}</td>
+            <td>
+                {{#if Assigned}}
+                ASSIGNED
+                {{else}}
+                <button class="assign-schedule-btn btn btn-success">Assign</button>
+                {{/if}}
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<button id="schedule-cancel-tray-btn" class="btn btn-default">Cancel</button>

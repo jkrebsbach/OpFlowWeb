@@ -40,6 +40,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-picker.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
 
         'text!opflow/view/analytics/report-output-template.html',
@@ -52,7 +53,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
-        traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate, editModalCardCategory,
+        traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate, traySchedulingPicker, editModalCardCategory,
         reportOutputTemplate, horizontalOutputTemplate) {
 
         var compiledDashboardHeader = hbr.compile(dashboardHeader);
@@ -82,6 +83,7 @@ define(['jquery',
         var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
         var compiledTraySchedulingModalTemplate = hbr.compile(traySchedulingModalTemplate);
         var compiledTraySchedulingTemplate = hbr.compile(traySchedulingTemplate);
+        var compiledTraySchedulingPicker = hbr.compile(traySchedulingPicker);
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
         
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
@@ -124,6 +126,8 @@ define(['jquery',
         $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
         $('#tray-config-content').on('click', '#tray-scheduling-btn', showSchedulingModal);
         $('#tray-scheduling-modal').on('click', '#filter-schedule-btn', filterSchedulingModal);
+        $('#tray-scheduling-modal').on('click', '.schedule-select-tray-btn', scheduleSelectTray);
+        $('#tray-scheduling-modal').on('click', '#schedule-cancel-tray-btn', scheduleCancelSelectTray);
         $('#tray-scheduling-modal').on('click', '.assign-schedule-btn', assignScheduleCase);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
@@ -592,6 +596,23 @@ define(['jquery',
                 else
                     $('#case-schedule-pnl').html(compiledTraySchedulingModalTemplate({ Cases: data }));
             });
+        };
+
+        var scheduleSelectTray = function (e) {
+            $('#schedule-table').hide();
+            $('#schedule-trays').show();
+
+            var surgeryId = $(this).data('surgery-id');
+
+            $('#schedule-trays').html('Loading data...');
+            trayRationalization.getSurgeryTraySchedule(surgeryId, function (data) {
+                $('#schedule-trays').html(compiledTraySchedulingPicker(data));
+            });
+        };
+
+        var scheduleCancelSelectTray = function (e) {
+            $('#schedule-trays').hide();
+            $('#schedule-table').show();
         };
 
         var assignScheduleCase = function (e) {

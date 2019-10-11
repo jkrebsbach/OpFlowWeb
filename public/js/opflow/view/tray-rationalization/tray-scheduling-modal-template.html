@@ -1,28 +1,33 @@
-<table class="table">
-    <thead>
-        <tr>
-            <th>Surgery Date</th>
-            <th>Location</th>
-            <th>Surgeon</th>
-            <th>Preference Card</th>
-            <th>Assign</th>
-        </tr>
-    </thead>
-    <tbody>
-        {{#each Cases}}
-        <tr>
-            <td>{{formatDate ScheduleTime 'MM/DD/YYYY'}}</td>
-            <td>{{RoomDescription}}</td>
-            <td>{{SurgeryTeam}}</td>
-            <td>{{CardDescription}}</td>
-            <td>
-                {{#if Assigned}}
+<div id="schedule-table">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Surgery Date</th>
+                <th>Location</th>
+                <th>Surgeon</th>
+                <th>Preference Card</th>
+                <th>Assign</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each Cases}}
+            <tr>
+                <td>{{formatDate ScheduleTime 'MM/DD/YYYY'}}</td>
+                <td>{{RoomDescription}}</td>
+                <td>{{SurgeryTeam}}</td>
+                <td>{{CardDescription}}</td>
+                <td>
+                    {{#if Assigned}}
                     ASSIGNED
-                {{else}}
-                <button data-surgery="{{SurgeryID}}" class="assign-schedule-btn btn btn-success">Assign</button>
-                {{/if}}
-            </td>
-        </tr>
-        {{/each}}
-    </tbody>
-</table>
+                    {{else}}
+                    <button data-surgery-id="{{SurgeryID}}" class="schedule-select-tray-btn btn btn-success">Assign</button>
+                    {{/if}}
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+<div id="schedule-trays" style="display: none;">
+
+</div>

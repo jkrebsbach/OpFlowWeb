@@ -153,6 +153,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        getSurgeryTraySchedule: function (surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/surgeryTraySchedule',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
         
         getTraySummaryAnalytics: function(trayProposalId, specialtyId, trayId, successCallback) {
             opflowXhr.putFileRequest(
