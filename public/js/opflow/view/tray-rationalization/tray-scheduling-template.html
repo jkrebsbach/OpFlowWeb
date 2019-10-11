@@ -21,8 +21,25 @@
             <td>{{Surgeon}}</td>
             <td>{{CardDescription}}</td>
             <td>{{TrayName}}</td>
-            <td>{{TrayGroup}}</td>
-            <td>{{CommunicationStatus}}</td>
+            <td>
+                {{TrayGroup}}
+            </td>
+            <td>
+                {{CommunicationStatus}}
+                {{#ifvalue CommunicationStatusID value='P'}}
+                <button class="tray-status-btn btn btn-success" data-status="S">Submit</button>
+                {{/ifvalue}}
+                {{#ifvalue CommunicationStatusID value='S'}}
+                <button class="tray-status-btn btn btn-success" data-status="A">Accept</button>
+                {{/ifvalue}}
+                {{#ifvalue CommunicationStatusID value='A'}}
+                <button class="tray-status-btn btn btn-success" data-status="B">Built</button>
+                {{/ifvalue}}
+                {{#ifvalue CommunicationStatusID value='B'}}
+                <button class="tray-status-btn btn btn-success" data-status="T">Transport</button>
+                <button class="tray-status-btn btn btn-success" data-status="AV">Available</button>
+                {{/ifvalue}}
+            </td>
             <td>
                 <a href="#" class="schedule-msg-btn" data-status="{{CommunicationStatusID}}"
                    data-tray-id="{{TrayProposalID}}" data-surgery-id="{{SurgeryID}}" title="Send Message">

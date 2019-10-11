@@ -197,6 +197,7 @@ define(['jquery',
         $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
         $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
 
+        $('#tray-scheduling-pnl').on('click', '.tray-status-btn', updateTraySchedulingStatus);
         $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', updateCommunicationStatus);
         $('#tray-scheduling-pnl').on('click', '#scheduling-config-btn', toggleConfigTab);
         $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
@@ -629,6 +630,12 @@ define(['jquery',
 
                 $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
             });
+        };
+
+        var updateTraySchedulingStatus = function (e) {
+            e.preventDefault();
+
+            alert('Tray status button pressed');
         };
 
         var updateCommunicationStatus = function (e) {
