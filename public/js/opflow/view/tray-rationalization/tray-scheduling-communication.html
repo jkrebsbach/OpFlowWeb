@@ -1,0 +1,24 @@
+<div class="container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Team Member</th>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each Team}}
+            <tr>
+                <td>{{UserName}}</td>
+                <td>
+                    <label class="switch switch-sm" title="Send user notification" data-user-id="{{UserID}}">
+                        <input checked="checked" type="checkbox">
+                        <span></span>
+                    </label>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    <button id="tray-communication-btn" class="btn btn-success">Submit</button>
+</div>
