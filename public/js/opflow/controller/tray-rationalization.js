@@ -635,7 +635,16 @@ define(['jquery',
         var updateTraySchedulingStatus = function (e) {
             e.preventDefault();
 
-            alert('Tray status button pressed');
+            var surgeryId = $(this).closest('tr').data('surgery-id');
+            var trayProposalId = $(this).closest('tr').data('tray-id');
+            var status = $(this).data('status');
+
+            $('#please-wait-modal').modal('show');
+            trayRationalization.updateCommunicationStatus(trayProposalId, surgeryId, status, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
+            });
         };
 
         var updateCommunicationStatus = function (e) {

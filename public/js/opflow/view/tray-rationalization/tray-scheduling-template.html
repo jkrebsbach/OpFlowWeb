@@ -15,7 +15,7 @@
     </thead>
     <tbody>
         {{#each Schedules}}
-        <tr>
+        <tr data-tray-id="{{TrayProposalID}}" data-surgery-id="{{SurgeryID}}">
             <td>{{formatDate ScheduleTime 'MM/DD/YYYY'}}</td>
             <td>{{RoomDescription}}</td>
             <td>{{Surgeon}}</td>
