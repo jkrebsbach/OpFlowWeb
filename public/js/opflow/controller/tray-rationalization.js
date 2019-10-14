@@ -665,10 +665,15 @@ define(['jquery',
             $('#tray-communication-modal .modal-body').html('Loading team...');
 
             trayRationalization.getCommunicationTeam(trayProposalId, function (data) {
-                $('#tray-communication-modal .modal-body').html(compiledTraySchedulingCommunication(data));
+                var $panel = $('#tray-communication-modal .modal-body');
+                if (data.Team.length == 0) {
+                    $panel.html('No team members assigned');
+                } else {
+                    $panel.html(compiledTraySchedulingCommunication(data));
 
-                $('#tray-communication-btn').data('surgery-id', surgeryId);
-                $('#tray-communication-btn').data('tray-id', trayProposalId);
+                    $('#tray-communication-btn').data('surgery-id', surgeryId);
+                    $('#tray-communication-btn').data('tray-id', trayProposalId);
+                }
             });
         };
 
