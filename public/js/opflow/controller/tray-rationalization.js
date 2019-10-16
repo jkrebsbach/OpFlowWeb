@@ -197,6 +197,7 @@ define(['jquery',
         $('#edit-tray-proposal-modal').on('click', '.edit-add-category-btn', addTrayProposalCategory);
         $('#edit-tray-proposal-modal').on('click', '.edit-add-group-btn', addTrayGroup);
         $('#edit-tray-proposal-modal').on('click', '.edit-remove-category-btn', removeTrayProposalCategory);
+        $('#edit-tray-proposal-modal').on('click', '.edit-remove-group-btn', removeTrayProposalGroup);
         $('#analytics-modal').on('click', '.download-analytics-btn', downloadAnalytics);
         
         $('#audit-summary').on('click', '.audit-summary-row', loadAuditSurgery);
@@ -379,8 +380,14 @@ define(['jquery',
                 cardCategories.push($category.val());
             });
 
+            var trayGroups = new Array();
+            $.each($('#edit-tray-proposal-modal .tray-group'), function (idx, dom) {
+                var $trayGroup = $(dom);
+                trayGroups.push($trayGroup.val());
+            });
+
             trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId,
-                specialtyId, phaseId, cardCategories, function (data) {
+                specialtyId, phaseId, cardCategories, trayGroups, function (data) {
                 $('#edit-tray-proposal-modal').modal('hide');
                 refreshPage(trayProposalId);
             });
@@ -395,15 +402,23 @@ define(['jquery',
             e.preventDefault();
 
             var context = {
-                TrayGroupXRefs: [{}],
+                TrayGroupXrefs: [{}],
                 TrayGroups: trayGroups
             };
             $('#edit-tray-group-list').append(compiledEditModalTrayGroup(context));
+            $('#edit-tray-group-list .select2').select2({
+                    tags: true
+            });
         };
         var removeTrayProposalCategory = function (e) {
             e.preventDefault();
 
             $(this).closest('.card-category-row').remove();
+        };
+        var removeTrayProposalGroup = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.card-group-row').remove();
         };
         var loadAuditSurgery = function(e) {
             var surgeryId = $(this).data('surgery-id');
