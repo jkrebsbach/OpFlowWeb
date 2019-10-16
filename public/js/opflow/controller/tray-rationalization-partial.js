@@ -158,8 +158,8 @@ define([
 
             var trayName = $('.new-tray-name').val();
             var specialtyId = $('.new-tray-specialty').val();
-            var $proposalDetail = $('.proposal-header');
-            var proposedTrayId = $proposalDetail.data('proposed-tray-id');
+            var proposedTrayId = $('.proposal-header').data('proposed-tray-id');
+            var customized = $('#new-tray-customized').is(':checked');
 
             if (proposedTrayId == null) {
                 if (trayName == '') {
@@ -172,7 +172,7 @@ define([
                 }
             }
 
-            trayRationalization.addProposedTrayItems(proposedTrayId, trayName, instruments, function(proposedTrayId) {
+            trayRationalization.addProposedTrayItems(proposedTrayId, trayName, specialtyId, customized, instruments, function(proposedTrayId) {
                 $('#configure-tray-modal').modal('hide');
                 _refreshPage(proposedTrayId);
             });

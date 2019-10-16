@@ -368,6 +368,7 @@ define(['jquery',
             var vendorId = $('.edit-tray-vendor').val();
             var specialtyId = $('.edit-tray-specialty').val();
             var phaseId = $('.edit-tray-phase').val();
+            var customized = $('#edit-tray-customized').is(':checked');
 
             if (specialtyId == '') {
                 alert('Specialty is required');
@@ -387,7 +388,7 @@ define(['jquery',
             });
 
             trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId,
-                specialtyId, phaseId, cardCategories, trayGroups, function (data) {
+                specialtyId, phaseId, customized, cardCategories, trayGroups, function (data) {
                 $('#edit-tray-proposal-modal').modal('hide');
                 refreshPage(trayProposalId);
             });
@@ -560,7 +561,9 @@ define(['jquery',
                 $('.edit-tray-vendor').val(data.ProposedTray.VendorID);
                 $('.edit-tray-specialty').val(data.ProposedTray.SpecialtyID);
                 $('.edit-tray-phase').val(data.ProposedTray.TrayProposalPhaseID);
-                
+                $('.edit-tray-name').val(data.ProposedTray.TrayName);
+                $('#edit-tray-customized').prop('checked', data.ProposedTray.CustomizedTray);
+
                 $('#tray-configuration-list #items').html(compiledConfigItemList(data));
                 $('#tray-card-list').html('Click Refresh...');
                 $('#tray-configuration-list #tray-audit-list').html(compiledAuditList(data));
@@ -1105,10 +1108,9 @@ define(['jquery',
             e.preventDefault();
             var $row = $(this).closest('div.row');
             $row.after(compiledDetailAdditional({ Trays: trays }));
-
             
             $row.parent().find('.select2').select2({ width: '400px'})
-                .on('change', loadDetail);;
+                .on('change', loadDetail);
         };
 
         var removeDetailTray = function(e) {

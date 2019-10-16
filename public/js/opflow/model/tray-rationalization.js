@@ -322,7 +322,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateTrayProposal: function(trayProposalId, trayName, status, vendorId, specialtyId, phaseId, cardCategories, trayGroups, successCallback) {
+        updateTrayProposal: function (trayProposalId, trayName, status, vendorId, specialtyId, phaseId, customized,
+            cardCategories, trayGroups, successCallback) {
             opflowXhr.put(
                 '/api/trayproposal/proposedTray?' + $.param({
                     trayProposalId: trayProposalId
@@ -332,6 +333,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     VendorID: vendorId,
                     SpecialtyID: specialtyId,
                     PhaseID: phaseId,
+                    Customized: customized,
                     Status: status,
                     CardCategories: cardCategories,
                     TrayGroups: trayGroups
@@ -351,12 +353,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        addProposedTrayItems: function(trayProposalId, trayName, instruments, successCallback) {
+        addProposedTrayItems: function(trayProposalId, trayName, specialtyId, customized, instruments, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/proposedTray?' + $.param({
                     trayProposalId: trayProposalId
                 }),
                 {
+                    SpecialtyID: specialtyId,
+                    Customized: customized,
                     TrayName: trayName,
                     Instruments: instruments
                 },
