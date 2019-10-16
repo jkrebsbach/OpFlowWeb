@@ -1,5 +1,5 @@
 <div class="container">
-    <table class="table">
+    <table id="scheduling-communication-table" class="table">
         <thead>
             <tr>
                 <th>Team Member</th>
@@ -11,8 +11,8 @@
             <tr>
                 <td>{{Title}} {{LastName}}, {{FirstName}}</td>
                 <td>
-                    <label class="switch switch-sm" title="Send user notification" data-user-id="{{UserID}}">
-                        <input checked="checked" type="checkbox">
+                    <label class="switch switch-sm" title="Send user notification">
+                        <input class="user-notification" checked="checked" type="checkbox" data-user-id="{{UserID}}">
                         <span></span>
                     </label>
                 </td>

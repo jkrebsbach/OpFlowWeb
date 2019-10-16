@@ -398,6 +398,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        sendTrayNotification: function (trayProposalId, surgeryId, users, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/communication?' + $.param({
+                    trayProposalId: trayProposalId,
+                    surgeryId: surgeryId
+                }),
+                {
+                    users: users
+                },
+                successCallback
+            );
+        },
+
         updateProposedTrayDashboard: function (trayProposalId, deploymentStatus,
             instances, countCompleteDate, auditCompleteDate, trayChangesDate, comments, successCallback) {
             opflowXhr.put(

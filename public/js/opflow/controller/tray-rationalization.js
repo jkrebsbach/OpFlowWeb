@@ -683,11 +683,23 @@ define(['jquery',
             var trayProposalId = $(this).data('tray-id');
             var surgeryId = $(this).data('surgery-id');
             var status = $('#tray-communication-select').val();
-            
-            trayRationalization.updateCommunicationStatus(trayProposalId, surgeryId, status, function (data) {
+
+            var users = new Array();
+
+            var $table = $('#scheduling-communication-table');
+            $.each($table.find('.user-notification:checked'), function (dom, idx) {
+                users.push($(dom).data('user-id'));
+            });
+
+            if (users.length == 0) {
+                alert('No users selected for notification');
+                return;
+            }
+
+            trayRationalization.sendTrayNotification(trayProposalId, surgeryId, users, function (data) {
                 $('#tray-communication-modal').modal('hide');
 
-                $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
+                alert('Notification sent');
             });
         };
 
