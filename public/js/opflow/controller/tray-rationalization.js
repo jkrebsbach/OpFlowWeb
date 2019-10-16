@@ -579,7 +579,7 @@ define(['jquery',
                     TrayGroupXrefs: data.TrayGroups,
                     TrayGroups: trayGroups
                 };
-                $('#edit-tray-group-list').append(compiledEditModalTrayGroup(trayGroupContext));
+                $('#edit-tray-group-list').html(compiledEditModalTrayGroup(trayGroupContext));
 
                 toggleApprovalFilter();
                 loadDetail();
