@@ -8,13 +8,20 @@
     <tbody>
         {{#each Proposals}}
         <tr>
-            <td>{{TrayName}}</td>
+            <td>
+                {{#if TrayGroupID}}
+                GROUP - 
+                {{/if}}
+            {{TrayName}}
+            </td>
             <td>
                 {{#if Assigned}}
                 ASSIGNED
                 {{else}}
                 <button class="assign-schedule-btn btn btn-success"
-                        data-surgery-id="{{SurgeryID}}" data-tray-id="{{TrayProposalID}}">Assign</button>
+                        data-surgery-id="{{SurgeryID}}" data-tray-id="{{TrayProposalID}}" data-group-id="{{TrayGroupID}}">
+                    Assign
+                </button>
                 {{/if}}
             </td>
         </tr>

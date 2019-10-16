@@ -641,7 +641,7 @@ define(['jquery',
             var endDate = $('#scheduling-end-date').val();
 
             $('#case-schedule-pnl').html('Searching...');
-            trayRationalization.getCaseSchedule(trayProposalId, surgeonId, startDate, endDate, function (data) {
+            trayRationalization.getCaseSchedule(surgeonId, trayProposalId, startDate, endDate, function (data) {
                 if (data.length == 0)
                     $('#case-schedule-pnl').html('No cases found');
                 else
@@ -671,10 +671,11 @@ define(['jquery',
 
             var surgeryId = $(this).data('surgery-id');
             var trayProposalId = $(this).data('tray-id');
+            var trayGroupId = $(this).data('group-id');
 
             $('#tray-scheduling-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            trayRationalization.updateScheduleCase(trayProposalId, surgeryId, function (data) {
+            trayRationalization.updateScheduleCase(surgeryId, trayProposalId, trayGroupId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
