@@ -43,6 +43,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-communication.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-picker.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
+        'text!opflow/view/tray-rationalization/edit-modal-tray-group.html',
 
         'text!opflow/view/analytics/report-output-template.html',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
@@ -54,7 +55,8 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
-        traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate, traySchedulingCommunication, traySchedulingPicker, editModalCardCategory,
+        traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate, traySchedulingCommunication, traySchedulingPicker,
+        editModalCardCategory, editModalTrayGroup, 
         reportOutputTemplate, horizontalOutputTemplate) {
 
         var compiledDashboardHeader = hbr.compile(dashboardHeader);
@@ -87,7 +89,8 @@ define(['jquery',
         var compiledTraySchedulingCommunication = hbr.compile(traySchedulingCommunication);
         var compiledTraySchedulingPicker = hbr.compile(traySchedulingPicker);
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
-        
+        var compiledEditModalTrayGroup = hbr.compile(editModalTrayGroup);
+
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
         var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
 
@@ -95,6 +98,7 @@ define(['jquery',
         var specialties = null;
         var categories = null;
         var cardCategories = null;
+        var trayGroups = null;
         var eponyms = null;
         var types = null;
         var trays = null;
@@ -191,6 +195,7 @@ define(['jquery',
         $('#edit-tray-instrument-modal').on('click', '.edit-proposed-item-btn', editProposedItem);
         $('#edit-tray-proposal-modal').on('click', '.edit-proposed-tray-btn', saveEditTrayProposal);
         $('#edit-tray-proposal-modal').on('click', '.edit-add-category-btn', addTrayProposalCategory);
+        $('#edit-tray-proposal-modal').on('click', '.edit-add-group-btn', addTrayGroup);
         $('#edit-tray-proposal-modal').on('click', '.edit-remove-category-btn', removeTrayProposalCategory);
         $('#analytics-modal').on('click', '.download-analytics-btn', downloadAnalytics);
         
@@ -265,6 +270,7 @@ define(['jquery',
             specialties = data.Specialties;
             categories = data.Categories;
             cardCategories = data.CardCategories;
+            trayGroups = data.TrayGroups;
             eponyms = data.Eponyms;
             types = data.Types;
             surgeons = data.Surgeons;
@@ -384,6 +390,15 @@ define(['jquery',
 
             var context = { CardCategories: cardCategories };
             $('#edit-card-category-list').append(compiledEditModalCardCategory(context));
+        };
+        var addTrayGroup = function (e) {
+            e.preventDefault();
+
+            var context = {
+                TrayGroupXRefs: [{}],
+                TrayGroups: trayGroups
+            };
+            $('#edit-tray-group-list').append(compiledEditModalTrayGroup(context));
         };
         var removeTrayProposalCategory = function (e) {
             e.preventDefault();
@@ -544,6 +559,12 @@ define(['jquery',
                     };
                     $('#edit-card-category-list').append(compiledEditModalCardCategory(context));
                 });
+
+                var trayGroupContext = {
+                    TrayGroupXrefs: data.TrayGroups,
+                    TrayGroups: trayGroups
+                };
+                $('#edit-tray-group-list').append(compiledEditModalTrayGroup(trayGroupContext));
 
                 toggleApprovalFilter();
                 loadDetail();

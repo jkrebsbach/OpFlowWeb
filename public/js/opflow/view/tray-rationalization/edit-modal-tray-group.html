@@ -1,0 +1,14 @@
+{{#each TrayGroupXrefs}}
+<div class="card-category-row row">
+    <div class="col-sm-6">
+        <select class="tray-group initializable select2" data-original-value="{{TrayGroupID}}">
+            {{#each ../TrayGroups}}
+            <option value="{{TrayGroupID}}">{{TrayGroup}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <a class="nav-link edit-remove-category-btn" href="#" title="Remove Card Category">
+        <em class="fa fa-trash"></em>
+    </a>
+</div>
+{{/each}}
