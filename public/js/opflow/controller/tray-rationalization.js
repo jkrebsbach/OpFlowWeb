@@ -596,6 +596,11 @@ define(['jquery',
                     $select.val($select.data('original-value'));
                 });
 
+                $('#edit-tray-group-list .select2').select2({
+                    width: '400px',
+                    tags: true
+                });
+
                 if (overlapPcnt != null) {
                     $('.config-overlap-pcnt').val(overlapPcnt);
                 }
