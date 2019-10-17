@@ -42,6 +42,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-communication.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-picker.html',
+        'text!opflow/view/tray-rationalization/tray-communication-history.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
         'text!opflow/view/tray-rationalization/edit-modal-tray-group.html',
 
@@ -55,7 +56,8 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
-        traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate, traySchedulingCommunication, traySchedulingPicker,
+        traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
+        traySchedulingCommunication, traySchedulingPicker, trayCommunicationHistory,
         editModalCardCategory, editModalTrayGroup, 
         reportOutputTemplate, horizontalOutputTemplate) {
 
@@ -88,6 +90,7 @@ define(['jquery',
         var compiledTraySchedulingTemplate = hbr.compile(traySchedulingTemplate);
         var compiledTraySchedulingCommunication = hbr.compile(traySchedulingCommunication);
         var compiledTraySchedulingPicker = hbr.compile(traySchedulingPicker);
+        var compiledTrayCommunicationHistory = hbr.compile(trayCommunicationHistory);
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
         var compiledEditModalTrayGroup = hbr.compile(editModalTrayGroup);
 
@@ -208,6 +211,7 @@ define(['jquery',
 
         $('#tray-scheduling-pnl').on('click', '.tray-status-btn', updateTraySchedulingStatus);
         $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', updateCommunicationStatus);
+        $('#tray-scheduling-pnl').on('click', '.msg-history-btn', getCommunicationHistory);
         $('#tray-scheduling-pnl').on('click', '#scheduling-config-btn', toggleConfigTab);
         $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
@@ -689,12 +693,11 @@ define(['jquery',
         var updateTraySchedulingStatus = function (e) {
             e.preventDefault();
 
-            var surgeryId = $(this).closest('tr').data('surgery-id');
             var trayProposalId = $(this).closest('tr').data('tray-id');
             var status = $(this).data('status');
 
             $('#please-wait-modal').modal('show');
-            trayRationalization.updateCommunicationStatus(trayProposalId, surgeryId, status, function (data) {
+            trayRationalization.updateCommunicationStatus(trayProposalId, status, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
@@ -704,7 +707,6 @@ define(['jquery',
         var updateCommunicationStatus = function (e) {
             e.preventDefault();
 
-            var surgeryId = $(this).data('surgery-id');
             var trayProposalId = $(this).data('tray-id');
             
             $('#tray-communication-modal').modal('show');
@@ -717,9 +719,21 @@ define(['jquery',
                 } else {
                     $panel.html(compiledTraySchedulingCommunication(data));
 
-                    $('#tray-communication-btn').data('surgery-id', surgeryId);
-                    $('#tray-communication-btn').data('tray-id', trayProposalId);
+                    $('#tray-communication-btn').data('schedule-id', scheduleId);
                 }
+            });
+        };
+
+        var getCommunicationHistory = function (e) {
+            e.preventDefault();
+
+            var trayProposalId = $(this).data('tray-id');
+
+            $('#tray-communication-modal').modal('show');
+            $('#tray-communication-modal .modal-body').html('Loading history...');
+
+            trayRationalization.getCommunicationHistory(trayProposalId, function (data) {
+                $('#tray-communication-modal .modal-body').html(compiledTrayCommunicationHistory(data));
             });
         };
 
@@ -727,9 +741,6 @@ define(['jquery',
             e.preventDefault();
 
             var trayProposalId = $(this).data('tray-id');
-            var surgeryId = $(this).data('surgery-id');
-            var status = $('#tray-communication-select').val();
-
             var users = new Array();
 
             var $table = $('#scheduling-communication-table');
@@ -742,7 +753,7 @@ define(['jquery',
                 return;
             }
 
-            trayRationalization.sendTrayNotification(trayProposalId, surgeryId, users, function (data) {
+            trayRationalization.sendTrayNotification(trayProposalId, users, function (data) {
                 $('#tray-communication-modal').modal('hide');
 
                 alert('Notification sent');

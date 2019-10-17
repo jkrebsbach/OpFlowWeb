@@ -391,11 +391,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateCommunicationStatus: function (trayProposalId, surgeryId, status, successCallback) {
+        getCommunicationHistory: function (trayProposalId, successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/communicationHistory',
+                {
+                    trayProposalId: trayProposalId
+                },
+                successCallback
+            );
+        },
+
+        updateCommunicationStatus: function (trayProposalId, status, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/communicationStatus?' + $.param({
-                    trayProposalId: trayProposalId,
-                    surgeryId: surgeryId
+                    trayProposalId: trayProposalId
                 }),
                 {
                     status: status
@@ -404,11 +413,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        sendTrayNotification: function (trayProposalId, surgeryId, users, successCallback) {
+        sendTrayNotification: function (trayProposalId, users, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/communication?' + $.param({
-                    trayProposalId: trayProposalId,
-                    surgeryId: surgeryId
+                    trayProposalId: trayProposalId
                 }),
                 {
                     users: users
