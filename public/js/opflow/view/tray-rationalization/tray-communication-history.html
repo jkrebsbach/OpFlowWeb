@@ -1,14 +1,16 @@
-<table>
+<table class="table">
     <thead>
         <tr>
             <th>Date</th>
+            <th>Recipient</th>
             <th>Message</th>
         </tr>
     </thead>
     <tbody>
-        {{#each this}}
+        {{#each History}}
         <tr>
-            <td>{{Date}}</td>
+            <td>{{formatDate InsertTimestamp 'MM/DD/YYYY'}}</td>
+            <td>{{Title}} {{LastName}}, {{FirstName}}</td>
             <td>{{Message}}</td>
         </tr>
         {{/each}}
