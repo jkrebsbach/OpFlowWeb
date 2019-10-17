@@ -9,10 +9,10 @@ define(['jquery',
         'datepicker',
         'select2',
         'opflow/controller/tray-rationalization-partial',
+        'opflow/controller/tray-rationalization-communication',
         'opflow/controller/tray-planning',
         'opflow/model/tray-rationalization',
         'opflow/model/analytics',
-        'opflow/model/surgery',
         'text!opflow/view/tray-rationalization/dashboard-header.html',
         'text!opflow/view/tray-rationalization/dashboard-template.html', 
         'text!opflow/view/tray-rationalization/tray-summary.html', 
@@ -42,14 +42,14 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-communication.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-picker.html',
-        'text!opflow/view/tray-rationalization/tray-communication-history.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
         'text!opflow/view/tray-rationalization/edit-modal-tray-group.html',
 
         'text!opflow/view/analytics/report-output-template.html',
         'text!opflow/view/analytics/horizontal-output-template.html' ], 
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
-        trayRationalizationPartial, trayPlanning, trayRationalization, analytics, surgery,
+        trayRationalizationPartial, trayRationalizationCommunication, trayPlanning,
+        trayRationalization, analytics, 
         dashboardHeader, dashboardTemplate, traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
@@ -57,7 +57,7 @@ define(['jquery',
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
-        traySchedulingCommunication, traySchedulingPicker, trayCommunicationHistory,
+        traySchedulingCommunication, traySchedulingPicker, 
         editModalCardCategory, editModalTrayGroup, 
         reportOutputTemplate, horizontalOutputTemplate) {
 
@@ -90,7 +90,6 @@ define(['jquery',
         var compiledTraySchedulingTemplate = hbr.compile(traySchedulingTemplate);
         var compiledTraySchedulingCommunication = hbr.compile(traySchedulingCommunication);
         var compiledTraySchedulingPicker = hbr.compile(traySchedulingPicker);
-        var compiledTrayCommunicationHistory = hbr.compile(trayCommunicationHistory);
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
         var compiledEditModalTrayGroup = hbr.compile(editModalTrayGroup);
 
@@ -210,8 +209,7 @@ define(['jquery',
         $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
 
         $('#tray-scheduling-pnl').on('click', '.tray-status-btn', updateTraySchedulingStatus);
-        $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', updateCommunicationStatus);
-        $('#tray-scheduling-pnl').on('click', '.msg-history-btn', getCommunicationHistory);
+        $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', trayProposalMessaging);
         $('#tray-scheduling-pnl').on('click', '#scheduling-config-btn', toggleConfigTab);
         $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
@@ -704,7 +702,7 @@ define(['jquery',
             });
         };
 
-        var updateCommunicationStatus = function (e) {
+        var trayProposalMessaging = function (e) {
             e.preventDefault();
 
             var trayProposalId = $(this).data('tray-id');
@@ -712,6 +710,7 @@ define(['jquery',
             $('#tray-communication-modal').modal('show');
             $('#tray-communication-modal .modal-body').html('Loading team...');
 
+            
             trayRationalization.getCommunicationTeam(trayProposalId, function (data) {
                 var $panel = $('#tray-communication-modal .modal-body');
                 if (data.Team.length == 0) {
@@ -719,21 +718,8 @@ define(['jquery',
                 } else {
                     $panel.html(compiledTraySchedulingCommunication(data));
 
-                    $('#tray-communication-btn').data('schedule-id', scheduleId);
+                    trayRationalizationCommunication.init(trayProposalId);
                 }
-            });
-        };
-
-        var getCommunicationHistory = function (e) {
-            e.preventDefault();
-
-            var trayProposalId = $(this).data('tray-id');
-
-            $('#tray-communication-modal').modal('show');
-            $('#tray-communication-modal .modal-body').html('Loading history...');
-
-            trayRationalization.getCommunicationHistory(trayProposalId, function (data) {
-                $('#tray-communication-modal .modal-body').html(compiledTrayCommunicationHistory(data));
             });
         };
 

@@ -25,8 +25,7 @@
             }
             
             // Event handler for Send communication button
-            $(document).on('click',
-                '.chat-panel-send',
+            $(document).on('click', '.chat-panel-send',
                 function (e) {
                     sendCommunication($(this));
                 });

@@ -48,6 +48,17 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
             );
         },
 
+
+        findTrayProposalMessages: function (trayProposalId, successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/communicationHistory',
+                {
+                    trayProposalId: trayProposalId
+                },
+                successCallback
+            );
+        },
+
         /**
          * Returns all active communications for authenticated user
          * @param function successCallback
