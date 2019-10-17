@@ -138,6 +138,7 @@ define(['jquery',
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
+        $('#tray-configuration-header').on('click', '.export-configuration-btn', exportTrayConfiguration);
         $('#tray-configuration-header').on('click', '#tray-status-history-btn', showTrayStatusHistory);
         $('#cards').on('click', '.sort-arrow', sortCards);
         $('#cards').on('click', '.refresh-config-btn', sortCards);
@@ -834,8 +835,19 @@ define(['jquery',
             var type = $(this).data('type');
             trayRationalization.getProposedTrayExport(proposedTrayId, type, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
-                var filename = (type == 'surgical' ? proposedName + ' Proposed Tray Configuration - SURGICAL TECH.csv'
-                    : proposedName + ' Proposed Tray Configuration - SPECIALIST.csv');
+
+                switch (type) {
+                    case 'surgical':
+                        filename = proposedName + ' Proposed Tray Configuration - SURGICAL TECH.csv';
+                        break;
+                    case 'export':
+                        filename = proposedName + ' Proposed Tray Configuration.csv';
+                        break;
+                    default:
+                        filename = proposedName + ' Proposed Tray Configuration - SPECIALIST.csv';
+                        break;
+                }
+
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
             });
