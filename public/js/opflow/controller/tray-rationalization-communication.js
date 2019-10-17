@@ -27,7 +27,7 @@ define([
             communicator.findTrayProposalMessages(_trayProposalId,
                 function (data) {
                     var chatPanel = $('#tray-rationalization-communication-pnl').find('.chat-scroller');
-                    chatPanel.html(surgeryChatTemplate({ Messages: data }));
+                    chatPanel.html(surgeryChatTemplate(data));
 
                     partialScrollBottomOfChat(chatPanel);
                 });
