@@ -92,6 +92,10 @@
                 return proxies['appHub'].invoke.apply(proxies['appHub'], $.merge(["SendSurgeryMessage"], $.makeArray(arguments)));
             },
 
+            sendTrayRationalizationMessage: function (trayProposalId, message) {
+                return proxies['appHub'].invoke.apply(proxies['appHub'], $.merge(["SendTrayRationalizationMessage"], $.makeArray(arguments)));
+            },
+
             toggleSurgeryDelay: function (surgeryId, startTime, endTime, delayReasonId, customReason) {
                 return proxies['appHub'].invoke.apply(proxies['appHub'], $.merge(["ToggleSurgeryDelay"], $.makeArray(arguments)));
             }

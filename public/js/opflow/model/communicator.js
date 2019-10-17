@@ -111,12 +111,13 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
             opflowSocket.startConnection();
         },
 
-        /**
-         * Send a message to the surgery communication group.
-         * @param surgeryId
-         * @param message
-         * @param function successCallback
-         */
+        sendTrayRationalizationMessage: function (trayId, message, successCallback) {
+            var socket = opflowSocket.getSocketChannel(true);
+
+            socket.server.sendTrayRationalizationMessage(trayId, message)
+                .done(successCallback);
+        },
+
         sendSurgeryMessage: function(surgeryId, message, successCallback) {
             var socket = opflowSocket.getSocketChannel(true);
 
@@ -124,12 +125,6 @@ define(['jquery', 'opflow/model/opflowxhr', 'opflow/model/opflowsocket'], functi
                 .done(successCallback);
         },
 
-        /**
-         * Send a personal message to one individual.
-         * @param recipientId
-         * @param message
-         * @param function successCallback
-         */
         sendPrivateMessage: function (recipientId, message, successCallback) {
             var socket = opflowSocket.getSocketChannel(true);
 

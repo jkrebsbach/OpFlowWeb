@@ -14,15 +14,7 @@
         </tbody>
     </table>
 </div>
-<div class="list-group-item"
-     data-surgery-id="{{SurgeryID}}"
-     data-communication-user-id="{{CommunicationUserID}}"
-     href="" style="background-color: {{BackgroundColor}}; height: 60px">
-    <span class="pull-right icon-arrow-right"></span>
-    <div><b><i class="communication-target">{{CommunicationTargetName}}</i></b></div>
-</div>
-<div id="tray-rationalization-communication-pnl"
-     class="panelly" >
+<div id="tray-rationalization-communication-pnl" class="panelly chat-panel" data-tray-id="{{TrayProposalID}}">
 
     <div class="chat-scroller">
     </div>
@@ -30,9 +22,8 @@
     <div class="input-group communication-send-panel">
         <input class="form-control" type="text" placeholder="Send Message...">
         <span class="input-group-btn">
-            <button class="chat-panel-send btn btn-success send-message-button" type="button"
-                    data-surgery-id="{{SurgeryID}}"
-                    data-communication-user-id="{{CommunicationUserID}}">
+            <button class="chat-panel-send btn btn-success send-message-button" 
+                    data-tray-id="{{TrayProposalID}}" type="button">
                 SEND
             </button>
         </span>
