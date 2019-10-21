@@ -67,6 +67,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getSchedulingHistory: function (repId, surgeonId, trayId, categoryId, questionId, successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/trayScheduleHistory',
+                {
+                    repId: repId,
+                    surgeonId: surgeonId,
+                    trayId: trayId,
+                    categoryId: categoryId,
+                    questionId: questionId
+                },
+                successCallback
+            );
+        },
+
         getStatusLog: function(trayProposalId, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/statusLog/' + trayProposalId,

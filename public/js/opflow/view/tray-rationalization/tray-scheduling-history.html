@@ -3,8 +3,8 @@
         Rep
         <select id="history-rep" class="form-control">
             <option value=""></option>
-            {{#each Surgeons}}
-            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{#each Reps}}
+            <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
             {{/each}}
         </select>
     </div>
@@ -28,10 +28,10 @@
     </div>
     <div class="col-xs-2">
         Procedure Group
-        <select id="history-procedure" class="form-control">
+        <select id="history-category" class="form-control">
             <option value=""></option>
-            {{#each Proposals}}
-            <option value="{{TrayID}}">{{TrayName}}</option>
+            {{#each CardCategories}}
+            <option value="{{CategoryID}}">{{CategoryName}}</option>
             {{/each}}
         </select>
     </div>
@@ -39,8 +39,8 @@
         Question
         <select id="history-question" class="form-control">
             <option value=""></option>
-            {{#each Proposals}}
-            <option value="{{TrayID}}">{{TrayName}}</option>
+            {{#each Questions}}
+            <option value="{{QuestionID}}">{{Question}}</option>
             {{/each}}
         </select>
     </div>
