@@ -5,6 +5,7 @@
     <thead>
         <tr>
             <th>Surgery Date</th>
+            <th>Finalize Date</th>
             <th>Location</th>
             <th>Surgeon</th>
             <th>Preference Card</th>
@@ -17,7 +18,8 @@
     <tbody>
         {{#each Schedules}}
         <tr data-tray-id="{{TrayProposalID}}" data-surgery-id="{{SurgeryID}}">
-            <td>{{formatDate ScheduleTime 'MM/DD/YYYY'}}</td>
+            <td>{{formatDate ScheduleTime 'MM/DD/YYYY'}} {{ScheduleTimeDelta}}</td>
+            <td>{{formatDate TrayChangesTarget 'MM/DD/YYYY'}}  {{TrayChangesDelta}}</td>
             <td>{{RoomDescription}}</td>
             <td>{{Surgeon}}</td>
             <td>{{CardDescription}}</td>
