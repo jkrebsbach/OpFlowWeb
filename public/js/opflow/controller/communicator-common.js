@@ -54,8 +54,8 @@
 
             $('.chat-panel').on('keypress', 'input[type="text"]', function (e) {
                 if (e.which == 13) { // enter should submit text
-                    var sendButton = $(this).closest('.communication-send-panel').find('.send-message-button');
-                    sendCommunication(sendButton);
+                    var $sendButton = $(this).closest('.communication-send-panel').find('.send-message-button');
+                    sendCommunication($sendButton);
                     return false;
                 }
             });
@@ -115,19 +115,19 @@
                 });
         };
 
-        var sendCommunication = function (chatButton) {
-            var inputGroup = chatButton.closest('div.input-group');
-            var chatMessage = inputGroup.find('input');
+        var sendCommunication = function ($chatButton) {
+            var $inputGroup = $chatButton.closest('div.input-group');
+            var $chatMessage = $inputGroup.find('input');
 
-            var message = chatMessage.val();
+            var message = $chatMessage.val();
             if (message == '')
                 return;
 
-            var trayId = chatButton.data('tray-id');
-            var surgeryId = chatButton.data('surgery-id');
-            var communicationUserId = chatButton.data('communication-user-id');
+            var trayId = $chatButton.data('tray-id');
+            var surgeryId = $chatButton.data('surgery-id');
+            var communicationUserId = $chatButton.data('communication-user-id');
 
-            chatMessage.val('');
+            $chatMessage.val('');
             if (trayId != null) {
                 communicator.sendTrayRationalizationMessage(trayId, message, loadChatPanels);
             } else if (surgeryId != '') {
@@ -175,18 +175,18 @@
                     Message: message
                 };
 
-                var chatPanel = null;
+                var $chatPanel = null;
                 if (surgeryId != null) {
-                    chatPanel = $('.panelly[data-surgery-id="' + surgeryId + '"] .chat-scroller');
+                    $chatPanel = $('.panelly[data-surgery-id="' + surgeryId + '"] .chat-scroller');
                 } else if (communicationUserId != null) {
-                    chatPanel = $('.panelly[data-communication-user-id="' + communicationUserId + '"] .chat-scroller');
+                    $chatPanel = $('.panelly[data-communication-user-id="' + communicationUserId + '"] .chat-scroller');
                 } else if (trayProposalId != null) {
-                    chatPanel = $('.panelly[data-tray-id="' + trayProposalId + '"] .chat-scroller');
+                    $chatPanel = $('.panelly[data-tray-id="' + trayProposalId + '"] .chat-scroller');
                 } else {
                     // error condition
                     return;
                 }
-                if (chatPanel.length == 0) {
+                if ($chatPanel.length == 0) {
                     // we have a new conversation - create new group for this
                     var group = {
                         SurgeryID: surgeryId,
@@ -209,14 +209,14 @@
                     return;
                 }
 
-                chatPanel.find('div').last().fadeTo(100, 0.3, function () { $(this).fadeTo(500, 1.0); });
-                chatPanel.append(surgeryChatTemplate({ Messages: [messageObject] }))
-                    .animate({ scrollTop: chatPanel[0].scrollHeight }, 300);
+                $chatPanel.find('div').last().fadeTo(100, 0.3, function () { $(this).fadeTo(500, 1.0); });
+                $chatPanel.append(surgeryChatTemplate({ Messages: [messageObject] }))
+                    .animate({ scrollTop: $chatPanel[0].scrollHeight }, 300);
 
                 if (senderUserId != OpFlow.AuthorizedUser.UserID)
                 {
                     showNotification(message);
-                    chatPanel.css('background-color', 'red');
+                    $chatPanel.css('background-color', 'red');
                 }
             };
 
@@ -233,32 +233,32 @@
                 //Get the name of the room, don't even lookup unless it's a Surgery Conversation
                 communicator.findSurgeryMessages(communicationGroup.SurgeryID,
                     function (messages) {
-                        var chatPanel = $('.panelly[data-surgery-id="' + communicationGroup.SurgeryID + '"]');
-                        var chatScroller = chatPanel.find('.chat-scroller');
+                        var $chatPanel = $('.panelly[data-surgery-id="' + communicationGroup.SurgeryID + '"]');
+                        var chatScroller = $chatPanel.find('.chat-scroller');
 
                         chatScroller.html(chatTemplate({ Messages: messages }));
 
-                        scrollBottomOfChat(chatPanel);
+                        scrollBottomOfChat($chatPanel);
                     });
             } else {
                 communicator.findPersonalMessages(OpFlow.AuthorizedUser.UserID,
                     communicationGroup.CommunicationUserID,
                     function (messages) {
-                        var chatPanel = $('.panelly[data-communication-user-id="' + communicationGroup.CommunicationUserID + '"]');
-                        var chatScroller = chatPanel.find('.chat-scroller');
+                        var $chatPanel = $('.panelly[data-communication-user-id="' + communicationGroup.CommunicationUserID + '"]');
+                        var $chatScroller = $chatPanel.find('.chat-scroller');
 
 
-                        chatScroller.html(chatTemplate({ Messages: messages }));
+                        $chatScroller.html(chatTemplate({ Messages: messages }));
 
-                        scrollBottomOfChat(chatPanel);
+                        scrollBottomOfChat($chatPanel);
                     });
             }
         };
 
-        var scrollBottomOfChat = function (chatPanel) {
-            var scroller = chatPanel.find('.chat-scroller');
-            if (scroller.length > 0) {
-                scroller.scrollTop(scroller[0].scrollHeight);
+        var scrollBottomOfChat = function ($chatPanel) {
+            var $scroller = $chatPanel.find('.chat-scroller');
+            if ($scroller.length > 0) {
+                $scroller.scrollTop($scroller[0].scrollHeight);
             }
         };
 

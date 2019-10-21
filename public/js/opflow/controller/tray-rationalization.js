@@ -708,6 +708,7 @@ define(['jquery',
             var trayProposalId = $(this).data('tray-id');
             
             $('#tray-communication-modal').modal('show');
+            $('#tray-communication-modal .chat-scroller').html('');
             var $panel = $('#tray-communication-modal .container');
             $panel.html('Loading team...');            
             trayRationalization.getCommunicationTeam(trayProposalId, function (data) {
@@ -715,9 +716,9 @@ define(['jquery',
                     $panel.html('No team members assigned');
                 } else {
                     $panel.html(compiledTraySchedulingCommunication(data));
-
-                    trayRationalizationCommunication.init(trayProposalId);
                 }
+
+                trayRationalizationCommunication.init(trayProposalId);
             });
         };
 

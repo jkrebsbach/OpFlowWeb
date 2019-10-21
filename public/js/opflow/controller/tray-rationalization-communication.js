@@ -26,16 +26,19 @@ define([
             var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
             communicator.findTrayProposalMessages(_trayProposalId,
                 function (data) {
-                    var chatPanel = $('#tray-rationalization-communication-pnl').find('.chat-scroller');
-                    chatPanel.html(surgeryChatTemplate(data));
+                    var $chatPanel = $('#tray-rationalization-communication-pnl');
+                    $chatPanel.attr('data-tray-id', _trayProposalId);
+                    $chatPanel.find('.chat-panel-send').attr('data-tray-id', _trayProposalId);
 
-                    partialScrollBottomOfChat(chatPanel);
+                    var $chatScroller = $chatPanel.find('.chat-scroller');
+                    $chatScroller.html(surgeryChatTemplate(data));
+                    partialScrollBottomOfChat($chatScroller);
                 });
         };
 
-        function partialScrollBottomOfChat(chatPanel) {
-            if (chatPanel.length > 0)
-                chatPanel.scrollTop(chatPanel[0].scrollHeight);
+        function partialScrollBottomOfChat($chatPanel) {
+            if ($chatPanel.length > 0)
+                $chatPanel.scrollTop($chatPanel[0].scrollHeight);
         };
 
         // Public API
