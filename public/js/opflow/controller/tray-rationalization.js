@@ -216,7 +216,8 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '#scheduling-config-btn', toggleConfigTab);
         $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
-        
+        $('#tray-detail-modal').on('click', '#tray-detail-csv-btn', trayProposalDetailExport);
+
         // Event handler for File Import submit button
         $('#file-upload-form').submit(function(e) {
             e.preventDefault();
@@ -710,9 +711,24 @@ define(['jquery',
 
             var trayProposalId = $(this).data('tray-id');
 
+            $('#tray-detail-csv-btn').data('tray-id', trayProposalId);
+
+            $('#tray-detail-pnl').html('');
             $('#tray-detail-modal').modal('show');
             trayRationalization.getManageProposedTray(trayProposalId, null, function (data) {
                 $('#tray-detail-pnl').html(compiledTraySchedulingDetail(data));
+            });
+        };
+
+        var trayProposalDetailExport = function (e) {
+            e.preventDefault();
+
+            var trayProposalId = $(this).data('tray-id');
+
+            trayRationalization.getSchedulingExport(trayProposalId, function (data) {
+                var filename = 'Tray Proposal.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
             });
         };
 
