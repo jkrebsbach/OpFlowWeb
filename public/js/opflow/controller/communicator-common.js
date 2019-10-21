@@ -42,17 +42,17 @@
                 activePage = false;
             });
 
-            $('#surgery-chat-panel, #communication-group-panel').on('click', function (e) {
+            $('.chat-panel').on('click', function (e) {
                 // clear custom highlighting
                 $(this).find('.chat-scroller').css('background-color', '#FFF');
             });
 
-            $('#surgery-chat-panel, #communication-group-panel').on('focus', 'input[type="text"]', function (e) {
+            $('.chat-panel').on('focus', 'input[type="text"]', function (e) {
                 // clear custom highlighting
                 $(this).closest('.panelly').find('.chat-scroller').css('background-color', '#FFF');
             });
 
-            $('#surgery-chat-panel, #communication-group-panel').on('keypress', 'input[type="text"]', function (e) {
+            $('.chat-panel').on('keypress', 'input[type="text"]', function (e) {
                 if (e.which == 13) { // enter should submit text
                     var sendButton = $(this).closest('.communication-send-panel').find('.send-message-button');
                     sendCommunication(sendButton);

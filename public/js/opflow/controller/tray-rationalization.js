@@ -708,9 +708,9 @@ define(['jquery',
             var trayProposalId = $(this).data('tray-id');
             
             $('#tray-communication-modal').modal('show');
-            $('#tray-communication-modal .modal-body').html('Loading team...');            
+            var $panel = $('#tray-communication-modal .container');
+            $panel.html('Loading team...');            
             trayRationalization.getCommunicationTeam(trayProposalId, function (data) {
-                var $panel = $('#tray-communication-modal .modal-body');
                 if (data.Team.length == 0) {
                     $panel.html('No team members assigned');
                 } else {
