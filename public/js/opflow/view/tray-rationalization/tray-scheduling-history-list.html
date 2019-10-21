@@ -1,3 +1,18 @@
-<div>
-    THIS IS A TEST
-</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tray Group</th>
+            <th>Tray</th>
+            <th>Surgery Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Surgeries}}
+        <tr>
+            <td>{{TrayGroup}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{formatDate ScheduleTime 'MM/DD/YYYY'}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

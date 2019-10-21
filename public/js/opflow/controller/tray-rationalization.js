@@ -665,11 +665,12 @@ define(['jquery',
 
             var repId = $('#history-rep').val();
             var surgeonId = $('#history-surgeon').val();
-            var trayId = $('#history-tray').val();
+            var trayProposalId = $('#history-tray').val();
             var categoryId = $('#history-category').val();
             var questionId = $('#history-question').val();
 
-            trayRationalization.getSchedulingHistory(repId, surgeonId, trayId, categoryId, questionId, function (data) {
+            $('#history-results-pnl').html('Searching...');
+            trayRationalization.getSchedulingHistory(repId, surgeonId, trayProposalId, categoryId, questionId, function (data) {
                 $('#history-results-pnl').html(compiledTraySchedulingHistoryList(data));
             });
         };
