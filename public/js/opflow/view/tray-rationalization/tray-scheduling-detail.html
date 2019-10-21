@@ -1,0 +1,22 @@
+<div class="container">
+    <table id="scheduling-communication-table" class="table">
+        <thead>
+            <tr>
+                <th>Tray</th>
+                <th>Instrument</th>
+                <th>Sequence</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each Instruments}}
+            <tr>
+                <td>{{TrayName}}</td>
+                <td>{{InstrumentName}}</td>
+                <td>{{Sequence}}</td>
+                <td>{{Quantity}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
