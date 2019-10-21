@@ -1,0 +1,51 @@
+<div class="row">
+    <div class="col-xs-2">
+        Rep
+        <select id="history-rep" class="form-control">
+            <option value=""></option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-2">
+        Surgeon
+        <select id="history-surgeon" class="form-control">
+            <option value=""></option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-2">
+        Tray Proposal
+        <select id="history-tray" class="form-control">
+            <option value=""></option>
+            {{#each Proposals}}
+            <option value="{{TrayID}}">{{TrayName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-2">
+        Procedure Group
+        <select id="history-procedure" class="form-control">
+            <option value=""></option>
+            {{#each Proposals}}
+            <option value="{{TrayID}}">{{TrayName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-2">
+        Question
+        <select id="history-question" class="form-control">
+            <option value=""></option>
+            {{#each Proposals}}
+            <option value="{{TrayID}}">{{TrayName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-2">
+        <button id="search-history-btn" class="btn btn-info">Search</button>
+    </div>
+</div>
+<div id="history-results-pnl"></div>

@@ -370,6 +370,35 @@
         </div>
     </div>
 
+    <div class="modal" id="tray-scheduling-history-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <div class="row">
+                            <div class="col col-10 col-lg-10 p-lg">
+                                <h5 class="modal-title">Tray History</h5>
+                            </div>
+                            <div class="col col-2 col-lg-2 p-lg">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="container">
+                        <div id="scheduling-history-pnl"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal" id="tray-detail-modal" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -388,7 +417,7 @@
                     </div>
                 </div>
                 <div id="tray-detail-pnl" class="modal-body">
-                    
+
                 </div>
                 <div class="modal-footer">
                     <button id="tray-detail-csv-btn" type="button" class="btn btn-success">Export CSV</button>
