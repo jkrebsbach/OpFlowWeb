@@ -41,8 +41,8 @@
         {{/each}}
     </tbody>
 </table>
-<table style="display:none;">
-    <tr id="new-question-pnl" data-question-id="{{QuestionID}}" data-type="Q">
+<table id="question-template" style="display:none;">
+    <tr class="new-question-pnl" data-question-id="{{QuestionID}}" data-type="Q">
         <td colspan="2">
             <input type="text" class="question" />
         </td>
@@ -55,7 +55,7 @@
             </a>
         </td>
     </tr>
-    <tr id="new-answer-pnl" data-type="A">
+    <tr class="new-answer-pnl" data-type="A">
         <td></td>
         <td>
             <input type="text" class="answer" value="{{Answer}}" />

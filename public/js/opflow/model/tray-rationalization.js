@@ -78,6 +78,30 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateCaseProfile: function (caseProfileId, profileName, profileType, questions, successCallback) {
+            opflowXhr.put(
+                '/api/trayproposal/caseProfile/' + caseProfileId,
+                {
+                    profileName: profileName,
+                    profileType: profileType,
+                    questions: questions
+                },
+                successCallback
+            );
+        },
+
+        insertCaseProfile: function (profileName, profileType, questions, successCallback) {
+            opflowXhr.put(
+                '/api/trayproposal/caseProfile',
+                {
+                    profileName: profileName,
+                    profileType: profileType,
+                    questions: questions
+                },
+                successCallback
+            );
+        },
+
         getSchedulingExport: function (trayProposalId, successCallback) {
             opflowXhr.getFile(
                 '/api/trayproposal/trayScheduling/csv/' + trayProposalId,

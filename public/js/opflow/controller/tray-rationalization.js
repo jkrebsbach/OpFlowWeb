@@ -685,6 +685,53 @@ define(['jquery',
         };
         var saveCaseProfile = function (e) {
             e.preventDefault();
+
+            var caseProfileId = $('#profile-save-btn').data('profile');
+            var profileName = $('#new-profile-name').val();
+            var profileType = $('#case-profile-type').val();
+
+            if ((caseProfileId == null || caseProfileId == -1) && profileName == '') {
+                alert('Please provide name for new case profile');
+                return;
+            }
+
+            var questions = new Array();
+            var question;
+            $.each($('#profile-question-tbl tr'), function (idx, dom) {
+                var $tr = $(dom);
+                if ($tr.data('type') == 'Q') {
+                    question = {
+                        QuestionID: $tr.data('question-id'),
+                        Question: $tr.find('.question').val(),
+                        Answers: new Array()
+                    };
+
+                    questions.push(question);
+                } else {
+                    answer = {
+                        AnswerID: $tr.data('answer-id'),
+                        Answer: $tr.find('.answer').val()
+                    };
+
+                    question.Answers.push(answer);
+                }
+            });
+
+            if (caseProfileId > 0) {
+                trayRationalization.updateCaseProfile(caseProfileId, profileName, profileType, questions, function (data) {
+                    var profileId = data;
+                    $('#case-profile-select').val(profileId);
+
+                    loadCaseProfile();
+                });
+            } else {
+                trayRationalization.insertCaseProfile(profileName, profileType, questions, function (data) {
+                    var profileId = data;
+                    $('#case-profile-select').val(profileId);
+
+                    loadCaseProfile();
+                });
+            }
         };
         var loadCaseProfile = function (e) {
             e.preventDefault();
@@ -718,7 +765,7 @@ define(['jquery',
         };
         var addProfileQuestion = function (e) {
             e.preventDefault();
-            $('#new-question-pnl').clone().appendTo('#profile-question-tbl');
+            $('#question-template .new-question-pnl').clone().appendTo('#profile-question-tbl');
         };
         var removeProfileQuestion = function (e) {
             e.preventDefault();
@@ -738,7 +785,7 @@ define(['jquery',
             e.preventDefault();
 
             var $question = $(this).closest('tr');
-            $('#new-answer-pnl').clone().insertAfter($question);
+            $('#question-template .new-answer-pnl').clone().insertAfter($question);
         };
         var removeProfileAnswer = function (e) {
             e.preventDefault();
