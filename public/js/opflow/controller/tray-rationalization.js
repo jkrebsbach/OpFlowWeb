@@ -723,7 +723,16 @@ define(['jquery',
         var removeProfileQuestion = function (e) {
             e.preventDefault();
 
-            $(this).closest('tr').remove();
+            var $question = $(this).closest('tr');
+            var $next = $question.next();
+
+            while ($next.data('type') == 'A') {
+                $question.remove();
+                $question = $next;
+                $next = $next.next();
+            }
+
+            $question.remove();
         };
         var addProfileAnswer = function (e) {
             e.preventDefault();
