@@ -79,7 +79,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         updateCaseProfile: function (caseProfileId, profileName, profileType, questions, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/trayproposal/caseProfile/' + caseProfileId,
                 {
                     profileName: profileName,
@@ -91,7 +91,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         insertCaseProfile: function (profileName, profileType, questions, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/trayproposal/caseProfile',
                 {
                     profileName: profileName,

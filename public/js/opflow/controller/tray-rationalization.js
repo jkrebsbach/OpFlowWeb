@@ -719,17 +719,21 @@ define(['jquery',
 
             if (caseProfileId > 0) {
                 trayRationalization.updateCaseProfile(caseProfileId, profileName, profileType, questions, function (data) {
-                    var profileId = data;
-                    $('#case-profile-select').val(profileId);
-
-                    loadCaseProfile();
+                    loadCaseProfile(e);
                 });
             } else {
                 trayRationalization.insertCaseProfile(profileName, profileType, questions, function (data) {
                     var profileId = data;
-                    $('#case-profile-select').val(profileId);
 
-                    loadCaseProfile();
+                    $('.new-profile').hide();
+                    $('.old-profile').show();
+
+                    $('#case-profile-select').append(new Option(profileName, profileId));
+                    $('#case-profile-select').val(profileId.toString());
+
+                    $('#profile-save-btn').data('profile', profileId);
+
+                    loadCaseProfile(e);
                 });
             }
         };
@@ -739,7 +743,9 @@ define(['jquery',
             var profileId = $('#case-profile-select').val();
             
             trayRationalization.getCaseProfile(profileId, function (data) {
-                $('#case-profile-type').val(data.CaseProfileType);
+                if (data.CaseProfileType != null)
+                    $('#case-profile-type').val(data.CaseProfileType);
+
                 $('#case-profile-questions').html(compiledTraySchedulingCaseProfileQuestion(data));
 
                 $('#profile-save-btn').data('profile', profileId);
@@ -750,6 +756,8 @@ define(['jquery',
 
             var mode = $(this).data('mode');
             if (mode == 'new') {
+                $('#new-profile-name').val('');
+
                 $('.new-profile').show();
                 $('.old-profile').hide();
 
