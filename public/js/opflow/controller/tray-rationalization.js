@@ -655,6 +655,7 @@ define(['jquery',
 
             $('#tray-scheduling-history-modal').modal('show');
             var context = {
+                Vendors: vendors,
                 Surgeons: surgeons,
                 Proposals: proposals,
                 CardCategories: cardCategories,
@@ -665,14 +666,14 @@ define(['jquery',
         var searchScheduleHistory = function (e) {
             e.preventDefault();
 
-            var repId = $('#history-rep').val();
+            var vendorId = $('#history-vendor').val();
             var surgeonId = $('#history-surgeon').val();
             var trayProposalId = $('#history-tray').val();
             var categoryId = $('#history-category').val();
             var questionId = $('#history-question').val();
 
             $('#history-results-pnl').html('Searching...');
-            trayRationalization.getSchedulingHistory(repId, surgeonId, trayProposalId, categoryId, questionId, function (data) {
+            trayRationalization.getSchedulingHistory(vendorId, surgeonId, trayProposalId, categoryId, questionId, function (data) {
                 $('#history-results-pnl').html(compiledTraySchedulingHistoryList(data));
             });
         };
