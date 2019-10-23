@@ -1,1 +1,39 @@
-THIS IS A TEST
+<div class="row">
+    <div class="col-xs-2">
+        Case Profile
+    </div>
+    <div class="col-xs-4 old-profile">
+        <select id="case-profile-select" class="form-control">
+            {{#each CaseProfiles}}
+            <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-4 old-profile">
+        <button class="btn btn-info toggle-profile-btn" data-mode="new">New Case Profile</button>
+    </div>
+    <div class="col-xs-4 new-profile" style="display: none;">
+        <input id="new-profile-name" class="form-control" type="text" />
+    </div>
+    <div class="col-xs-2 new-profile" style="display: none;">
+        <button class="btn btn-info toggle-profile-btn" data-mode="old">Cancel</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-2">
+        Profile Type
+    </div>
+    <div class="col-xs-4">
+        <select id="case-profile-type" class="form-control">
+            <option value="S">Schedule</option>
+            <option value="P">Perioperative</option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-2">
+        Questions
+    </div>
+    <div id="case-profile-questions" class="col-xs-10">
+    </div>
+</div>

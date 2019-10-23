@@ -1,0 +1,43 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Question</th>
+            <th>Answer</th>
+            <th>
+                <a class="add-question-btn" title="Add New Question">
+                    <em class="fa fa-plus"></em>
+                </a>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Questions}}
+        <tr data-question-id="{{QuestionID}}" data-type="Q">
+            <td colspan="2">
+                <input type="text" class="question" value="{{Question}}" />
+            </td>
+            <td>
+                <a class="add-answer-btn" title="Add Valid Answer">
+                    <em class="fa fa-plus"></em>
+                </a>
+                <a class="remove-question-btn" title="Remove Question">
+                    <em class="fa fa-trash"></em>
+                </a>
+            </td>
+        </tr>
+        {{#each Answers}}
+        <tr data-answer-id="{{AnswerID}}" data-type="A">
+            <td></td>
+            <td>
+                <input type="text" class="answer" value="{{Answer}}" />
+            </td>
+            <td>
+                <a class="remove-answer-btn" title="Remove Answer">
+                    <em class="fa fa-trash"></em>
+                </a>
+            </td>
+        </tr>
+        {{/each}}
+        {{/each}}
+    </tbody>
+</table>

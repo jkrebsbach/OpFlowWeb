@@ -68,6 +68,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getCaseProfile: function (caseProfileId, successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/caseProfile',
+                {
+                    caseProfileId: caseProfileId
+                },
+                successCallback
+            );
+        },
+
         getSchedulingExport: function (trayProposalId, successCallback) {
             opflowXhr.getFile(
                 '/api/trayproposal/trayScheduling/csv/' + trayProposalId,

@@ -46,6 +46,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-history.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-history-list.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-case-profile.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-case-profile-question.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
         'text!opflow/view/tray-rationalization/edit-modal-tray-group.html',
 
@@ -62,7 +63,7 @@ define(['jquery',
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingDetail,
-        traySchedulingHistory, traySchedulingHistoryList, traySchedulingCaseProfile,
+        traySchedulingHistory, traySchedulingHistoryList, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion,
         editModalCardCategory, editModalTrayGroup, 
         reportOutputTemplate, horizontalOutputTemplate) {
 
@@ -99,6 +100,7 @@ define(['jquery',
         var compiledTraySchedulingHistory = hbr.compile(traySchedulingHistory);
         var compiledTraySchedulingHistoryList = hbr.compile(traySchedulingHistoryList);
         var compiledTraySchedulingCaseProfile = hbr.compile(traySchedulingCaseProfile);
+        var compiledTraySchedulingCaseProfileQuestion = hbr.compile(traySchedulingCaseProfileQuestion);
 
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
         var compiledEditModalTrayGroup = hbr.compile(editModalTrayGroup);
@@ -228,7 +230,14 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('change', '#scheduling-vendor', loadSchedulingPanel);
         $('#tray-scheduling-pnl').on('click', '.sort-arrow', sortSchedule);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
-        $('#tray-detail-modal').on('click', '#tray-detail-csv-btn', trayProposalDetailExport);
+        $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
+        $('#case-profiles-modal').on('click', '#profile-save-btn', saveCaseProfile);
+        $('#case-profiles-modal').on('click', '.toggle-profile-btn', toggleCaseProfile);
+        $('#case-profiles-modal').on('change', '#case-profile-select', loadCaseProfile);
+        $('#case-profiles-modal').on('click', '.add-question-btn', addProfileQuestion);
+        $('#case-profiles-modal').on('click', '.add-profile-btn', addProfileAnswer);
+        $('#case-profiles-modal').on('click', '.remove-question-btn', removeProfileQuestion);
+        $('#case-profiles-modal').on('click', '.remove-answer-btn', removeProfileAnswer);
 
         // Event handler for File Import submit button
         $('#file-upload-form').submit(function(e) {
@@ -313,6 +322,7 @@ define(['jquery',
             $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
             $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px'});
             $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
+            $('#case-profiles-pnl').html(compiledTraySchedulingCaseProfile(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
@@ -671,14 +681,53 @@ define(['jquery',
             e.preventDefault();
 
             $('#case-profiles-modal').modal('show');
-            var context = {
-                Vendors: vendors,
-                Surgeons: surgeons,
-                Proposals: proposals,
-                CardCategories: cardCategories,
-                Questions: questions
-            };
-            $('#case-profiles-pnl').html(compiledTraySchedulingCaseProfile(context));
+            loadCaseProfile(e);
+        };
+        var saveCaseProfile = function (e) {
+            e.preventDefault();
+        };
+        var loadCaseProfile = function (e) {
+            e.preventDefault();
+
+            var profileId = $('#case-profile-select').val();
+            
+            trayRationalization.getCaseProfile(profileId, function (data) {
+                $('#case-profile-type').val(data.CaseProfileType);
+                $('#case-profile-questions').html(compiledTraySchedulingCaseProfileQuestion(data));
+
+                $('#profile-save-btn').data('profile', profileId);
+            });
+        };
+        var toggleCaseProfile = function (e) {
+            e.preventDefault();
+
+            var mode = $(this).data('mode');
+            if (mode == 'new') {
+                $('.new-profile').show();
+                $('.old-profile').hide();
+
+                $('#case-profile-questions').html(compiledTraySchedulingCaseProfileQuestion({}));
+
+                $('#profile-save-btn').data('profile', -1);
+            } else {
+                $('.new-profile').hide();
+                $('.old-profile').show();
+
+                loadCaseProfile(e);
+            }
+        };
+        var addProfileQuestion = function (e) {
+            e.preventDefault();
+            var html = '';
+        };
+        var removeProfileQuestion = function (e) {
+            e.preventDefault();
+        };
+        var addProfileAnswer = function (e) {
+            e.preventDefault();
+        };
+        var removeProfileAnswer = function (e) {
+            e.preventDefault();
         };
         var searchScheduleHistory = function (e) {
             e.preventDefault();
