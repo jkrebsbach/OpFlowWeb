@@ -222,6 +222,7 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
         $('#tray-scheduling-pnl').on('click', '#scheduling-history-btn', showSchedulingHistoryModal);
         $('#tray-scheduling-pnl').on('change', '#scheduling-vendor', loadSchedulingPanel);
+        $('#tray-scheduling-pnl').on('click', '.sort-arrow', sortSchedule);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-detail-modal').on('click', '#tray-detail-csv-btn', trayProposalDetailExport);
 
@@ -736,6 +737,9 @@ define(['jquery',
             });
         };
 
+        var scheduleSortField = null;
+        var scheduleSortDir = null;
+
         var loadSchedulingPanel = function (e) {
             $('#please-wait-modal').modal('show');
 
@@ -748,9 +752,22 @@ define(['jquery',
                     Vendors: vendors,
                     Schedules: data
                 };
+
+                if (scheduleSortField != null) {
+                    context.Schedules = _.orderBy(context.Schedules, [scheduleSortField], [scheduleSortDir]);
+                }
+
                 $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(context));
                 $('#scheduling-vendor').val(vendorId);
             });
+        };
+
+        var sortSchedule = function (e) {
+            var $target = $(this);
+            scheduleSortField = $target.data('sort-by');
+            scheduleSortDir = $target.data('sort-dir');
+
+            loadSchedulingPanel();
         };
 
         var trayProposalDetail = function (e) {
