@@ -21,18 +21,16 @@ define([
         var _trays = null;
         var _surgeons = null;
         var _questions = null;
-        var _vendor = null;
-
+        
         var _proposedTrayId = null;
         var _refreshPage = null;
 
-        var init = function(specialties, trays, surgeons, questions, vendor, refreshPage) {
+        var init = function(specialties, trays, surgeons, questions, refreshPage) {
             _specialties = specialties;
             _trays = trays;
             _surgeons = surgeons;
             _questions = questions;
-            _vendor = vendor;
-
+            
             _refreshPage = refreshPage;
 
             $('#configure-tray-modal').on('click', '.filter-instrument-btn', loadConfigurationItems);
@@ -54,7 +52,7 @@ define([
                 Trays: _trays,
                 Surgeons: _surgeons,
                 Questions: _questions,
-                Vendor: _vendor
+                Vendor: OpFlow.AuthorizedUser.IsVendorRep
             };
 
             $('.proposal-detail').html('');

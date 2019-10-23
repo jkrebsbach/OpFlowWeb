@@ -113,7 +113,7 @@ define(['jquery',
         var collections = null;
         var surgeons = null;
         var questions = null;
-        var vendor = false;
+        var vendors = null;
 
         var proposedTray = null;
         var summaryData = null;
@@ -221,6 +221,7 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '#scheduling-config-btn', toggleConfigTab);
         $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
         $('#tray-scheduling-pnl').on('click', '#scheduling-history-btn', showSchedulingHistoryModal);
+        $('#tray-scheduling-pnl').on('change', '#scheduling-vendor', loadSchedulingPanel);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-detail-modal').on('click', '#tray-detail-csv-btn', trayProposalDetailExport);
 
@@ -291,9 +292,9 @@ define(['jquery',
             trays = data.Trays;
             collections = data.Collections;
             questions = data.Questions;
-            vendor = data.Vendor;
+            vendors = data.Vendors;
 
-            trayRationalizationPartial.init(specialties, trays, surgeons, questions, vendor, refreshPage);
+            trayRationalizationPartial.init(specialties, trays, surgeons, questions, refreshPage);
             trayPlanning.init(specialties, trays, categories, data.CardCategories, data.Instruments);
             loadConfigHeader();
 
@@ -719,9 +720,7 @@ define(['jquery',
             $('#tray-scheduling-modal').modal('hide');
             $('#please-wait-modal').modal('show');
             trayRationalization.updateScheduleCase(surgeryId, trayProposalId, trayGroupId, function (data) {
-                $('#please-wait-modal').modal('hide');
-
-                $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
+                loadSchedulingPanel();
             });
         };
 
@@ -733,9 +732,24 @@ define(['jquery',
 
             $('#please-wait-modal').modal('show');
             trayRationalization.updateCommunicationStatus(trayProposalId, status, function (data) {
+                loadSchedulingPanel();
+            });
+        };
+
+        var loadSchedulingPanel = function (e) {
+            $('#please-wait-modal').modal('show');
+
+            var vendorId = $('#scheduling-vendor').val();
+
+            trayRationalization.getScheduling(vendorId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
-                $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
+                var context = {
+                    Vendors: vendors,
+                    Schedules: data
+                };
+                $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(context));
+                $('#scheduling-vendor').val(vendorId);
             });
         };
 
