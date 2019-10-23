@@ -235,7 +235,7 @@ define(['jquery',
         $('#case-profiles-modal').on('click', '.toggle-profile-btn', toggleCaseProfile);
         $('#case-profiles-modal').on('change', '#case-profile-select', loadCaseProfile);
         $('#case-profiles-modal').on('click', '.add-question-btn', addProfileQuestion);
-        $('#case-profiles-modal').on('click', '.add-profile-btn', addProfileAnswer);
+        $('#case-profiles-modal').on('click', '.add-answer-btn', addProfileAnswer);
         $('#case-profiles-modal').on('click', '.remove-question-btn', removeProfileQuestion);
         $('#case-profiles-modal').on('click', '.remove-answer-btn', removeProfileAnswer);
 
@@ -718,16 +718,23 @@ define(['jquery',
         };
         var addProfileQuestion = function (e) {
             e.preventDefault();
-            var html = '';
+            $('#new-question-pnl').clone().appendTo('#profile-question-tbl');
         };
         var removeProfileQuestion = function (e) {
             e.preventDefault();
+
+            $(this).closest('tr').remove();
         };
         var addProfileAnswer = function (e) {
             e.preventDefault();
+
+            var $question = $(this).closest('tr');
+            $('#new-answer-pnl').clone().insertAfter($question);
         };
         var removeProfileAnswer = function (e) {
             e.preventDefault();
+
+            $(this).closest('tr').remove();
         };
         var searchScheduleHistory = function (e) {
             e.preventDefault();

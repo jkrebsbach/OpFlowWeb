@@ -10,7 +10,7 @@
             </th>
         </tr>
     </thead>
-    <tbody>
+    <tbody id="profile-question-tbl">
         {{#each Questions}}
         <tr data-question-id="{{QuestionID}}" data-type="Q">
             <td colspan="2">
@@ -40,4 +40,30 @@
         {{/each}}
         {{/each}}
     </tbody>
+</table>
+<table style="display:none;">
+    <tr id="new-question-pnl" data-question-id="{{QuestionID}}" data-type="Q">
+        <td colspan="2">
+            <input type="text" class="question" />
+        </td>
+        <td>
+            <a class="add-answer-btn" title="Add Valid Answer">
+                <em class="fa fa-plus"></em>
+            </a>
+            <a class="remove-question-btn" title="Remove Question">
+                <em class="fa fa-trash"></em>
+            </a>
+        </td>
+    </tr>
+    <tr id="new-answer-pnl" data-type="A">
+        <td></td>
+        <td>
+            <input type="text" class="answer" value="{{Answer}}" />
+        </td>
+        <td>
+            <a class="remove-answer-btn" title="Remove Answer">
+                <em class="fa fa-trash"></em>
+            </a>
+        </td>
+    </tr>
 </table>
