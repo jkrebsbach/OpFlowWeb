@@ -152,7 +152,8 @@ define(['jquery',
         $('#tray-scheduling-modal').on('click', '.schedule-select-tray-btn', scheduleSelectTray);
         $('#tray-scheduling-modal').on('click', '#schedule-cancel-tray-btn', scheduleCancelSelectTray);
         $('#tray-scheduling-modal').on('click', '.assign-schedule-btn', showCaseProfile);
-        $('#tray-scheduling-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
+        $('#tray-scheduling-modal').on('click', '#add-profile-btn', showCaseProfileDetail);
+        $('#tray-scheduling-modal').on('click', '.remove-case-profile-btn', removeCaseProfileDetail);
         $('#tray-scheduling-modal').on('click', '#assign-profile-btn', assignScheduleCase);
         $('#tray-scheduling-history-modal').on('click', '#search-history-btn', searchScheduleHistory);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
@@ -894,32 +895,54 @@ define(['jquery',
             e.preventDefault();
 
             var caseProfileId = $('#assign-profile-select').val();
-            var profile = null;
-            if (caseProfileId != '')
-                profile = _.find(caseProfiles, { CaseProfileID: parseInt(caseProfileId) });
 
-            $('#case-profile-pnl').html(compiledTraySchedulingProfileAnswers(profile));
+            var profiles = $('.case-profile-answer[data-profile="' + caseProfileId + '"]');
+            if (profiles.length > 0) {
+                alert('Profile already added');
+                return;
+            }
+
+            var profile = _.find(caseProfiles, { CaseProfileID: parseInt(caseProfileId) });
+
+            $('#case-profile-pnl').append(compiledTraySchedulingProfileAnswers(profile));
+        };
+
+        var removeCaseProfileDetail = function (e) {
+            e.preventDefault();
+
+            $(this).closest('div.case-profile-answer').remove();            
         };
 
         var assignScheduleCase = function (e) {
             e.preventDefault();
 
             var caseProfileId = $('#assign-profile-select').val();
-            var profileType = $('.case-profile-answer').data('type');
 
             var valid = true;
-            var questions = new Array();
-            $.each($('.assign-question'), function (idx, dom) {
-                var $question = $(dom);
-                var question = {
-                    QuestionID: $question.data('question'),
-                    AnswerID: $question.find('.question-answer').val()
-                };
+            var caseProfiles = new Array();
+            $.each($('.case-profile-answer'), function (idx, dom) {
+                var $profile = $(dom);
+                var profileType = $profile.data('type');
 
-                if (profileType == 'S' && question.Answer == '') {
-                    valid = false;
-                }
-                questions.push(question);
+                var questions = new Array();
+
+                $.each($profile.find('.assign-question'), function (idx2, dom2) {
+                    var $question = $(dom2);
+                    var question = {
+                        QuestionID: $question.data('question'),
+                        AnswerID: $question.find('.question-answer').val()
+                    };
+
+                    if (profileType == 'S' && question.AnswerID == '') {
+                        valid = false;
+                    }
+                    questions.push(question);
+                });
+
+                caseProfiles.push({
+                    CaseProfileID: $profile.data('profile'),
+                    Questions: questions
+                });
             });
 
             if (!valid) {
@@ -934,8 +957,7 @@ define(['jquery',
             $('#tray-scheduling-modal').modal('hide');
             $('#please-wait-modal').modal('show');
 
-            trayRationalization.updateScheduleCase(surgeryId, trayProposalId, trayGroupId,
-                caseProfileId, questions, function (data) {
+            trayRationalization.updateScheduleCase(surgeryId, trayProposalId, trayGroupId, caseProfiles, function (data) {
                 loadSchedulingPanel();
             });
         };

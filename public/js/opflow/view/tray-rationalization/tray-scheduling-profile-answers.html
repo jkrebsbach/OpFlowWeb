@@ -1,4 +1,16 @@
-<div class="case-profile-answer" data-type="{{CaseProfileType}}">
+<div class="case-profile-answer" data-profile="{{CaseProfileID}}" data-type="{{CaseProfileType}}">
+    <div class="row">
+        <div class="col-sm-4">Profile</div>
+        <div class="col-sm-4">
+            {{CaseProfileName}}
+        </div>
+        <div class="col-sm-4">
+            <a class="nav-link remove-case-profile-btn" href="#" title="Remove Case Profile">
+                <em class="fa fa-trash"></em>
+            </a>
+        </div>
+    </div>
+
     <div class="row">
         <div class="col-sm-4">Profile Type</div>
         <div class="col-sm-4">
