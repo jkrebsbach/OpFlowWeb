@@ -913,7 +913,7 @@ define(['jquery',
                 var $question = $(dom);
                 var question = {
                     QuestionID: $question.data('question'),
-                    Answer: $question.find('.question-answer').val()
+                    AnswerID: $question.find('.question-answer').val()
                 };
 
                 if (profileType == 'S' && question.Answer == '') {
