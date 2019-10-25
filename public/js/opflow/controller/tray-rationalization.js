@@ -227,7 +227,7 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
         $('#tray-scheduling-pnl').on('click', '#scheduling-history-btn', showSchedulingHistoryModal);
         $('#tray-scheduling-pnl').on('click', '#scheduling-profiles-btn', showSchedulingProfilesModal);
-        $('#tray-scheduling-pnl').on('change', '#scheduling-vendor', loadSchedulingPanel);
+        $('#tray-scheduling-pnl').on('click', '.ignore-schedule', toggleIgnoreTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.sort-arrow', sortSchedule);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
@@ -649,6 +649,17 @@ define(['jquery',
             $('a[href="#tray-config"]').tab('show');
         };
 
+        var toggleIgnoreTraySchedule = function (e) {
+            var status = $(this).is(':checked');
+            var trayProposalId = $(this).closest('tr').data('tray-id');
+
+            trayRationalization.updateTrayProposalRep(trayProposalId, status, function (data) {
+                // update all other cases for this tray to ignore
+                var $trays = $('.tray-schedule[data-tray-id="' + trayProposalId + '"] .ignore-schedule');
+                $trays.prop('checked', status);
+            });
+        };
+
         var showSchedulingModal = function (e) {
             e.preventDefault();
 
@@ -881,13 +892,10 @@ define(['jquery',
         var loadSchedulingPanel = function (e) {
             $('#please-wait-modal').modal('show');
 
-            var vendorId = $('#scheduling-vendor').val();
-
-            trayRationalization.getScheduling(vendorId, function (data) {
+            trayRationalization.getScheduling(null, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 var context = {
-                    Vendors: vendors,
                     Schedules: data
                 };
 
@@ -896,7 +904,6 @@ define(['jquery',
                 }
 
                 $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(context));
-                $('#scheduling-vendor').val(vendorId);
             });
         };
 

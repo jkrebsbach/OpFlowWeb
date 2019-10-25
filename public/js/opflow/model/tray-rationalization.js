@@ -90,6 +90,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateTrayProposalRep: function (trayProposalId, ignoreFlag, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/rep/' + trayProposalId,
+                {
+                    ignore: ignoreFlag
+                },
+                successCallback
+            );
+        },
+
         insertCaseProfile: function (profileName, profileType, questions, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/caseProfile',

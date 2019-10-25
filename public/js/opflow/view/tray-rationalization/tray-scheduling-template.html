@@ -2,19 +2,10 @@
 <button id="scheduling-setup-btn" class="btn btn-info">Schedule Tray</button>
 <button id="scheduling-history-btn" class="btn btn-info">Tray History</button>
 <button id="scheduling-profiles-btn" class="btn btn-info">Case profiles</button>
-<div class="row">
-    <div class="col-sm-3">
-        Rep: <select id="scheduling-vendor" class="form-control">
-            <option value=""></option>
-            {{#each Vendors}}
-            <option value="{{VendorID}}">{{VendorDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-</div>
 <table class="table">
     <thead>
         <tr>
+            <th>Ignore</th>
             <th>
                 Surgery Date
                 <a href="#" class="sort-arrow" data-sort-by="ScheduleTime" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
@@ -62,7 +53,13 @@
     </thead>
     <tbody>
         {{#each Schedules}}
-        <tr data-tray-id="{{TrayProposalID}}" data-surgery-id="{{SurgeryID}}">
+        <tr class="tray-schedule" data-tray-id="{{TrayProposalID}}" data-surgery-id="{{SurgeryID}}">
+            <td>
+                <label class="switch switch-sm">
+                    <input type="checkbox" class="ignore-schedule" {{#if Ignore}}checked="checked"{{/if}}>
+                    <span></span>
+                </label>
+            </td>
             <td>{{formatDate ScheduleTime 'MM/DD/YYYY'}} {{ScheduleTimeDelta}}</td>
             <td>{{formatDate TrayChangesTarget 'MM/DD/YYYY'}}  {{TrayChangesDelta}}</td>
             <td>{{RoomDescription}}</td>
