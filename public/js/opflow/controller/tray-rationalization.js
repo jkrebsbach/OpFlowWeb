@@ -42,6 +42,8 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-communication.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-picker.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-assign-profile.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-profile-answers.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-detail.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-history.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-history-list.html',
@@ -62,8 +64,8 @@ define(['jquery',
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
-        traySchedulingCommunication, traySchedulingPicker, traySchedulingDetail,
-        traySchedulingHistory, traySchedulingHistoryList, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion,
+        traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
+        traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion,
         editModalCardCategory, editModalTrayGroup, 
         reportOutputTemplate, horizontalOutputTemplate) {
 
@@ -96,6 +98,8 @@ define(['jquery',
         var compiledTraySchedulingTemplate = hbr.compile(traySchedulingTemplate);
         var compiledTraySchedulingCommunication = hbr.compile(traySchedulingCommunication);
         var compiledTraySchedulingPicker = hbr.compile(traySchedulingPicker);
+        var compiledTraySchedulingAssignProfile = hbr.compile(traySchedulingAssignProfile);
+        var compiledTraySchedulingProfileAnswers = hbr.compile(traySchedulingProfileAnswers);
         var compiledTraySchedulingDetail = hbr.compile(traySchedulingDetail);
         var compiledTraySchedulingHistory = hbr.compile(traySchedulingHistory);
         var compiledTraySchedulingHistoryList = hbr.compile(traySchedulingHistoryList);
@@ -147,7 +151,9 @@ define(['jquery',
         $('#tray-scheduling-modal').on('click', '#filter-schedule-btn', filterSchedulingModal);
         $('#tray-scheduling-modal').on('click', '.schedule-select-tray-btn', scheduleSelectTray);
         $('#tray-scheduling-modal').on('click', '#schedule-cancel-tray-btn', scheduleCancelSelectTray);
-        $('#tray-scheduling-modal').on('click', '.assign-schedule-btn', assignScheduleCase);
+        $('#tray-scheduling-modal').on('click', '.assign-schedule-btn', showCaseProfile);
+        $('#tray-scheduling-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
+        $('#tray-scheduling-modal').on('click', '#assign-profile-btn', assignScheduleCase);
         $('#tray-scheduling-history-modal').on('click', '#search-history-btn', searchScheduleHistory);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
@@ -858,6 +864,41 @@ define(['jquery',
         var scheduleCancelSelectTray = function (e) {
             $('#schedule-trays').hide();
             $('#schedule-table').show();
+        };
+
+        var showCaseProfile = function (e) {
+            e.preventDefault();
+
+            var surgeryId = $(this).data('surgery-id');
+            var trayProposalId = $(this).data('tray-id');
+            var trayGroupId = $(this).data('group-id');
+
+            $('#schedule-trays').html('Loading data...');
+            trayRationalization.getCaseProfiles(function (data) {
+                caseProfiles = data;
+
+                var context = {
+                    Schedule: {
+                        SurgeryID: surgeryId,
+                        TrayProposalID: trayProposalId,
+                        TrayGroupID: trayGroupId
+                    },
+                    CaseProfiles: data
+                };
+
+                $('#schedule-trays').html(compiledTraySchedulingAssignProfile(context));
+            });
+        };
+
+        var showCaseProfileDetail = function (e) {
+            e.preventDefault();
+
+            var caseProfileId = $('#assign-profile-select').val();
+            var profile = null;
+            if (caseProfileId != '')
+                profile = _.find(caseProfiles, { CaseProfileID: parseInt(caseProfileId) });
+
+            $('#case-profile-pnl').html(compiledTraySchedulingProfileAnswers(profile));
         };
 
         var assignScheduleCase = function (e) {

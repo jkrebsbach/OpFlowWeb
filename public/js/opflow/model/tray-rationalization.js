@@ -78,6 +78,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getCaseProfiles: function (successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/caseProfiles',
+                {
+                },
+                successCallback
+            );
+        },
+
         updateCaseProfile: function (caseProfileId, profileName, profileType, questions, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/caseProfile/' + caseProfileId,

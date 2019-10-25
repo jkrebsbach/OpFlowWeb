@@ -1,0 +1,18 @@
+<div class="row">
+    <div class="col-sm-4">
+        Case Profile:
+        <select id="assign-profile-select" class="form-control">
+            <option value=""></option>
+            {{#each CaseProfiles}}
+            <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div id="case-profile-pnl">
+    Choose Profile...
+</div>
+<button id="assign-profile-btn" class="btn btn-success"
+        data-surgery-id="{{Schedule.SurgeryID}}"
+        data-tray-id="{{Schedule.TrayProposalID}}"
+        data-group-id="{{Schedule.TrayGroupID}}">Assign</button>
