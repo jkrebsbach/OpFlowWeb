@@ -454,14 +454,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateScheduleCase: function (surgeryId, trayProposalId, trayGroupId, successCallback) {
+        updateScheduleCase: function (surgeryId, trayProposalId, trayGroupId, caseProfileId, questions, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/traySchedule?' + $.param({
                     trayProposalId: trayProposalId,
                     trayGroupId: trayGroupId,
                     surgeryId: surgeryId
                 }),
-                {                    
+                {
+                    caseProfileId: caseProfileId,
+                    questions: questions
                 },
                 successCallback
             );

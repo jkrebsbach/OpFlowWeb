@@ -904,13 +904,38 @@ define(['jquery',
         var assignScheduleCase = function (e) {
             e.preventDefault();
 
+            var caseProfileId = $('#assign-profile-select').val();
+            var profileType = $('.case-profile-answer').data('type');
+
+            var valid = true;
+            var questions = new Array();
+            $.each($('.assign-question'), function (idx, dom) {
+                var $question = $(dom);
+                var question = {
+                    QuestionID: $question.data('question'),
+                    Answer: $question.find('.question-answer').val()
+                };
+
+                if (profileType == 'S' && question.Answer == '') {
+                    valid = false;
+                }
+                questions.push(question);
+            });
+
+            if (!valid) {
+                alert('Please provide answers for all scheduling questions');
+                return false;
+            }
+
             var surgeryId = $(this).data('surgery-id');
             var trayProposalId = $(this).data('tray-id');
             var trayGroupId = $(this).data('group-id');
 
             $('#tray-scheduling-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            trayRationalization.updateScheduleCase(surgeryId, trayProposalId, trayGroupId, function (data) {
+
+            trayRationalization.updateScheduleCase(surgeryId, trayProposalId, trayGroupId,
+                caseProfileId, questions, function (data) {
                 loadSchedulingPanel();
             });
         };

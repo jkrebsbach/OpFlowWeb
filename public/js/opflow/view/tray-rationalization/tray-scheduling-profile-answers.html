@@ -1,20 +1,22 @@
-<div class="row">
-    <div class="col-sm-4">Profile Type</div>
-    <div class="col-sm-4">
-        {{CaseProfileTypeName}}
+<div class="case-profile-answer" data-type="{{CaseProfileType}}">
+    <div class="row">
+        <div class="col-sm-4">Profile Type</div>
+        <div class="col-sm-4">
+            {{CaseProfileTypeName}}
+        </div>
     </div>
-</div>
 
-{{#each Questions}}
-<div class="row" data-question="{{QuestionID}}">
-    <div class="col-sm-4">{{Question}}</div>
-    <div class="col-sm-4">
-        <select class="question-answer form-control">
-            <option value=""></option>
-            {{#each Answers}}
-            <option value="{{AnswerID}}">{{Answer}}</option>
-            {{/each}}
-        </select>
+    {{#each Questions}}
+    <div class="assign-question row" data-question="{{QuestionID}}">
+        <div class="col-sm-4">{{Question}}</div>
+        <div class="col-sm-4">
+            <select class="question-answer form-control">
+                <option value=""></option>
+                {{#each Answers}}
+                <option value="{{AnswerID}}">{{Answer}}</option>
+                {{/each}}
+            </select>
+        </div>
     </div>
+    {{/each}}
 </div>
-{{/each}}
