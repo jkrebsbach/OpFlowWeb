@@ -235,6 +235,7 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '#scheduling-history-btn', showSchedulingHistoryModal);
         $('#tray-scheduling-pnl').on('click', '#scheduling-profiles-btn', showSchedulingProfilesModal);
         $('#tray-scheduling-pnl').on('click', '.ignore-schedule', toggleIgnoreTraySchedule);
+        $('#tray-scheduling-pnl').on('click', '.show-tray-photo', showTrayPhoto);
         $('#tray-scheduling-pnl').on('click', '.show-edit-item', editTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.item-save', saveEditTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.sort-arrow', sortSchedule);
@@ -667,6 +668,9 @@ define(['jquery',
                 var $trays = $('.tray-schedule[data-tray-id="' + trayProposalId + '"] .ignore-schedule');
                 $trays.prop('checked', status);
             });
+        };
+        var showTrayPhoto = function (e) {
+            alert('ABC');
         };
         var editTraySchedule = function (e) {
             var $schedule = $(this).closest('tr');
