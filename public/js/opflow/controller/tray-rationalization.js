@@ -235,6 +235,8 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '#scheduling-history-btn', showSchedulingHistoryModal);
         $('#tray-scheduling-pnl').on('click', '#scheduling-profiles-btn', showSchedulingProfilesModal);
         $('#tray-scheduling-pnl').on('click', '.ignore-schedule', toggleIgnoreTraySchedule);
+        $('#tray-scheduling-pnl').on('click', '.show-edit-item', editTraySchedule);
+        $('#tray-scheduling-pnl').on('click', '.item-save', saveEditTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.sort-arrow', sortSchedule);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
@@ -664,6 +666,21 @@ define(['jquery',
                 // update all other cases for this tray to ignore
                 var $trays = $('.tray-schedule[data-tray-id="' + trayProposalId + '"] .ignore-schedule');
                 $trays.prop('checked', status);
+            });
+        };
+        var editTraySchedule = function (e) {
+            var $schedule = $(this).closest('tr');
+            $schedule.find('.schedule-view').hide();
+            $schedule.find('.schedule-edit').show();
+        };
+        var saveEditTraySchedule = function (e) {
+            var $schedule = $(this).closest('tr');
+
+            var scheduleId = $schedule.data('schedule-id');
+            var supplies = $schedule.find('.schedule-supplies').val();
+
+            trayRationalization.updateTraySchedule(scheduleId, supplies, function (data) {
+                loadSchedulingPanel(e);
             });
         };
 

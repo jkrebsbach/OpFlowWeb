@@ -58,7 +58,8 @@
     </thead>
     <tbody>
         {{#each Schedules}}
-        <tr class="tray-schedule" data-tray-id="{{TrayProposalID}}" data-surgery-id="{{SurgeryID}}">
+        <tr class="tray-schedule" data-schedule-id="{{ScheduleID}}"
+            data-tray-id="{{TrayProposalID}}" data-surgery-id="{{SurgeryID}}">
             <td>
                 <label class="switch switch-sm">
                     <input type="checkbox" class="ignore-schedule" {{#if Ignore}} checked="checked" {{/if}}>
@@ -80,9 +81,8 @@
                 {{TrayGroup}}
             </td>
             <td>
-                <textarea class="schedule-supplies">
-                {{Supplies}}
-                </textarea>
+                <div class="schedule-view">{{Supplies}}</div>
+                <textarea class="schedule-supplies schedule-edit" style="display:none;">{{Supplies}}</textarea>
             </td>
             <td>
                 {{CommunicationStatus}}
@@ -107,6 +107,8 @@
                 <a href="#" class="schedule-detail-btn" data-tray-id="{{TrayProposalID}}" title="Tray Details">
                     <span class="fa fa-bar-chart"></span>
                 </a>
+                <a href="#" class="show-edit-item schedule-view" title="Edit Schedule"><em class="fa fa-edit"></em></a>
+                <a href="#" class="btn btn-xs btn-success item-save schedule-edit" style="display:none;">Save</a>
             </td>
         </tr>
         {{/each}}
