@@ -47,6 +47,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-detail.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-history.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-history-list.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-photo.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-case-profile.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-case-profile-question.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
@@ -65,7 +66,8 @@ define(['jquery',
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
-        traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion,
+        traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
+        traySchedulingPhoto, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion,
         editModalCardCategory, editModalTrayGroup, 
         reportOutputTemplate, horizontalOutputTemplate) {
 
@@ -103,6 +105,7 @@ define(['jquery',
         var compiledTraySchedulingDetail = hbr.compile(traySchedulingDetail);
         var compiledTraySchedulingHistory = hbr.compile(traySchedulingHistory);
         var compiledTraySchedulingHistoryList = hbr.compile(traySchedulingHistoryList);
+        var compiledTraySchedulingPhoto = hbr.compile(traySchedulingPhoto);
         var compiledTraySchedulingCaseProfile = hbr.compile(traySchedulingCaseProfile);
         var compiledTraySchedulingCaseProfileQuestion = hbr.compile(traySchedulingCaseProfileQuestion);
 
@@ -250,7 +253,15 @@ define(['jquery',
         $('#case-profiles-modal').on('click', '.remove-answer-btn', removeProfileAnswer);
 
         // Event handler for File Import submit button
-        $('#file-upload-form').submit(function(e) {
+        $('#photo-upload-form').submit(function(e) {
+            e.preventDefault();
+
+            var trayProposalId = $('#tray-photo-upload-btn').data('tray-id');
+            uploadTrayPhoto(trayProposalId);
+        });
+
+        // Event handler for Tray photo import submit button
+        $('#file-upload-form').submit(function (e) {
             e.preventDefault();
 
             var target = $(this).data('type-id');
@@ -670,7 +681,25 @@ define(['jquery',
             });
         };
         var showTrayPhoto = function (e) {
-            alert('ABC');
+            var trayProposalId = $(this).closest('tr').data('tray-id');
+
+            $('#tray-photo-modal').modal('show');
+            trayRationalization.getTrayPhoto(trayProposalId, function (data) {
+                var context = {
+                    TrayImageID: data
+                };
+                $('#tray-photo-body').html(compiledTraySchedulingPhoto(context));
+                $('#tray-photo-upload-btn').data('tray-id', trayProposalId);
+                
+                var trayImages = $('.tray-image');
+
+                $.each(trayImages, function (index, trayImage) {
+                    var trayProposalId = $(trayImage).data('id');
+                    trayRationalization.getTrayPhotoBytes(trayProposalId, function (data) {
+                        $(trayImage).attr('src', data.DocumentBytes);
+                    });
+                });
+            });
         };
         var editTraySchedule = function (e) {
             var $schedule = $(this).closest('tr');
@@ -1698,6 +1727,29 @@ define(['jquery',
                     $('#please-wait-modal').modal('hide');
                     $('#import-file-source').val('');
                     refreshPage(trayProposalId);
+                });
+        };
+
+        var uploadTrayPhoto = function (trayProposalId) {
+            var fileSource = $('#photo-file-source')[0];
+
+            if (fileSource.files.length == 0) {
+                alert('Please select a file to import');
+                return;
+            }
+
+            var file = fileSource.files[0];
+
+            var formData = new FormData();
+            formData.append('filename', file, file.name);
+
+            $('#tray-photo-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
+            trayRationalization.putTrayPhoto(trayProposalId,
+                formData,
+                function (data) {
+                    $('#please-wait-modal').modal('hide');
                 });
         };
 
