@@ -11,12 +11,14 @@ define([
     'opflow/model/tray-rationalization',
     'text!opflow/view/dashboard/new-item-modal-template.html',
     'text!opflow/view/counts/edit-counts-modals.html',
+    'text!opflow/view/counts/tray-questions-template.html',
     'text!opflow/view/dashboard/use-counts.html',
     'text!opflow/view/dashboard/tray-audit-overview.html',
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
+    trayQuestionsTemplate,
     cardItemUseCountTemplate,
     trayAuditTemplate,
     trayRationalizationTemplate) {
@@ -31,6 +33,7 @@ define([
         var slidersObjects = {};
 
         var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+        var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
         var compiledTrayAuditTemplate = hbr.compile(trayAuditTemplate);
         var compiledTrayRationalizationTemplate = hbr.compile(trayRationalizationTemplate);
         var compiledNewItemModalTemplate = hbr.compile(newItemModalTemplate);
@@ -103,6 +106,7 @@ define([
         $selectCounts.on('click', '.save-configuration-btn', saveTrayProposal);
         $selectCounts.on('click', '.export-configuration-btn', exportTrayProposal);
         $selectCounts.on('click', '.audit-complete-btn', completeTrayAudit);
+        $selectCounts.on('click', '.question-review-btn', trayAuditQuestions);
         $selectCounts.on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
         $selectCounts.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
         $selectCounts.on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
@@ -700,7 +704,14 @@ define([
                 $traySummary.find('.audit-complete-btn').prop('disabled', 'disabled').text('Audit Complete');
             });
         };
+        var trayAuditQuestions = function (e) {
+            var trayId = $(this).data('tray');
+            $('#tray-questions-modal').modal('show');
 
+            trayRationalization.getSurgeryCaseProfiles(surgeryId, trayId, function (data) {
+                $('#tray-questions-body').html(compiledTrayQuestionsTemplate(data));
+            });
+        };
         var createNewItemSurgeryUse = function ($button) {
             var $modal = $('#new-item-modal');
             var trayId = $modal.find('.vendor-tray-name').val();
