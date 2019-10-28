@@ -1,1 +1,35 @@
-THIS IS A TEST
+{{#each CaseProfiles}}
+<div class="case-profile-answer" data-profile="{{CaseProfileID}}" data-type="{{CaseProfileType}}">
+    <div class="row">
+        <div class="col-sm-4">Profile</div>
+        <div class="col-sm-4">
+            {{CaseProfileName}}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-4">Profile Type</div>
+        <div class="col-sm-4">
+            {{CaseProfileTypeName}}
+        </div>
+    </div>
+
+    {{#each Questions}}
+    <div class="assign-question row" data-question="{{QuestionID}}">
+        <div class="col-sm-4">{{Question}}</div>
+        <div class="col-sm-4">
+            <select class="question-answer form-control initializable" data-original-value="{{AnswerID}}"
+                    {{#ifvalue ../CaseProfileType value='S'}}
+                    disabled="disabled"
+                    {{/ifvalue}}
+                    >
+                <option value=""></option>
+                {{#each Answers}}
+                <option value="{{AnswerID}}">{{Answer}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+    {{/each}}
+</div>
+{{/each}}

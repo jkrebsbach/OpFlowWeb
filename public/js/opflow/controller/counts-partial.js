@@ -709,7 +709,17 @@ define([
             $('#tray-questions-modal').modal('show');
 
             trayRationalization.getSurgeryCaseProfiles(surgeryId, trayId, function (data) {
-                $('#tray-questions-body').html(compiledTrayQuestionsTemplate(data));
+                var context = {
+                    CaseProfiles: data
+                };
+                $('#tray-questions-body').html(compiledTrayQuestionsTemplate(context));
+
+
+                $.each($('#tray-questions-body').find('select.initializable'),
+                    function (index, select) {
+                        var $select = $(select);
+                        $select.val($select.data('original-value'));
+                    });
             });
         };
         var createNewItemSurgeryUse = function ($button) {
