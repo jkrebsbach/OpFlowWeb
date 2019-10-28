@@ -93,6 +93,8 @@ define([
             updateNewTrayOptions();
         });
 
+        $('#tray-questions-modal').on('click', '#save-tray-questions-btn', saveTrayQuestions);
+
         var $selectCounts = $('#select-counts-pnl');
 
         $selectCounts.on('click', '.new-item-btn', function (e) {
@@ -713,13 +715,46 @@ define([
                     CaseProfiles: data
                 };
                 $('#tray-questions-body').html(compiledTrayQuestionsTemplate(context));
-
+                $('#save-tray-questions-btn').data('tray', trayId);
 
                 $.each($('#tray-questions-body').find('select.initializable'),
                     function (index, select) {
                         var $select = $(select);
                         $select.val($select.data('original-value'));
                     });
+            });
+        };
+        var saveTrayQuestions = function (e) {
+            var validAnswer = true;
+            var caseProfiles = new Array();
+
+            var trayProposalId = $(this).data('tray');
+
+            $.each($('.case-profile-answer'), function (idx, dom) {
+                var caseProfile = {
+                    CaseProfileID: $(dom).data('profile'),
+                    Questions: []
+                };
+
+                $.each($(dom).find('.tray-question'), function (idx2, dom2) {
+                    var $question = $(dom2);
+                    var question = {
+                        QuestionID: $question.data('question'),
+                        AnswerID: $question.find('.question-answer').val()
+                    };
+
+                    if (question.AnswerID == '') {
+                        validAnswer = false;
+                    }
+
+                    caseProfile.Questions.push(question);
+                });
+
+                caseProfiles.push(caseProfile);
+            });
+
+            trayRationalization.updateScheduleCase(surgeryId, trayProposalId, null, caseProfiles, function (data) {
+                $('#tray-questions-modal').modal('hide');
             });
         };
         var createNewItemSurgeryUse = function ($button) {
