@@ -271,8 +271,12 @@ define(['jquery',
         });
 
         var step = window.getParameterByName('step');
-        if (step == 'schedule')
-            $('a[href="#tray-scheduling"]').tab('show');
+        if (step == 'schedule') {
+            $('a[href="#root-scheduling"]').tab('show');
+        } else if (step == 'implementation') {
+            $('a[href="#root-process"]').tab('show');
+            $('a[href="#implementation-process"]').tab('show');
+        }
 
         refreshPage();
     };

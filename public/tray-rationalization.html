@@ -113,119 +113,136 @@
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
                         <ul class="nav nav-tabs">
-                            <li class="active"><a data-toggle="tab" href="#dashboard">Dashboard</a></li>
-                            <li><a data-toggle="tab" href="#tray-config">Tray Rationalization</a></li>
-                            <li><a data-toggle="tab" href="#detail">Tray Configuration Analysis</a></li>
-                            <li><a data-toggle="tab" href="#compare">Tray Audit/Baseline Comparison</a></li>
-                            <li><a data-toggle="tab" href="#venn">Venn Diagram</a></li>
-                            <li><a data-toggle="tab" href="#audit-summary">Tray Summary</a></li>
-                            <li><a data-toggle="tab" href="#tray-planning">Tray Planning</a></li>
-                            <li><a data-toggle="tab" href="#tray-scheduling">Tray Scheduling</a></li>
+                            <li class="active"><a data-toggle="tab" href="#root-rationalization">Rationalization</a></li>
+                            <li><a data-toggle="tab" href="#root-process">Process</a></li>
+                            <li><a data-toggle="tab" href="#root-scheduling">Scheduling</a></li>
                         </ul>
                         <div class="tab-content">
-                            <div id="dashboard" class="tab-pane active">
-                                <div id="dashboard-header">
-                                </div>
-                                <div id="dashboard-list">
-                                    Loading Dashboard...
-                                </div>
+                            <div id="root-rationalization" class="tab-pane active">
+                                Rationalization
                             </div>
-                            <div id="tray-config" class="tab-pane">
-                                <div id="tray-config-content">
-                                    <div class="row">
-                                        <div class="col-xs-2">
-                                            <button class="btn btn-info new-tray-btn">New Proposed Tray</button>
+                            <div id="root-process" class="tab-pane">
+                                <ul class="nav nav-tabs">
+                                    <li class="active"><a data-toggle="tab" href="#dashboard">Dashboard</a></li>
+                                    <li><a data-toggle="tab" href="#tray-config">Tray Rationalization</a></li>
+                                    <li><a data-toggle="tab" href="#detail">Tray Configuration Analysis</a></li>
+                                    <li><a data-toggle="tab" href="#compare">Tray Audit/Baseline Comparison</a></li>
+                                    <li><a data-toggle="tab" href="#venn">Venn Diagram</a></li>
+                                    <li><a data-toggle="tab" href="#audit-summary">Tray Summary</a></li>
+                                    <li><a data-toggle="tab" href="#tray-planning">Tray Planning</a></li>
+                                    <li><a data-toggle="tab" href="#implementation-process">Implementation Process</a></li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div id="dashboard" class="tab-pane active">
+                                        <div id="dashboard-header">
                                         </div>
-                                        <div class="col-xs-4">
-                                            <select class="form-control configure-tray-filter">
-                                                <option value="">Internal Trays</option>
-                                                <option value="1">External Trays</option>
-                                            </select>
+                                        <div id="dashboard-list">
+                                            Loading Dashboard...
                                         </div>
                                     </div>
-                                    <div id="tray-configuration-header"></div>
-                                    <div id="tray-configuration-list">
-                                        <ul class="nav nav-tabs">
-                                            <li class="active"><a data-toggle="tab" href="#items">Tray Items</a></li>
-
-                                            <li><a data-toggle="tab" href="#cards">Card List</a></li>
-                                            <li><a data-toggle="tab" href="#audits">Audits</a></li>
-                                            <li><a data-toggle="tab" href="#counts">Counts</a></li>
-                                            <li><a data-toggle="tab" href="#approval">Approval</a></li>
-                                        </ul>
-                                        <div class="tab-content">
-                                            <div id="items" class="tab-pane fade in active">
-                                                Loading Tray Rationalization...
-                                            </div>
-                                            <div id="cards" class="tab-pane fade in">
-                                                <div>
-                                                    Overlap Pcnt:
-                                                    <select class="config-overlap-pcnt form-control">
-                                                        <option value="0">Any %</option>
-                                                        <option value="50">50 %</option>
-                                                        <option value="60">60 %</option>
-                                                        <option value="70">70 %</option>
-                                                        <option value="80">80 %</option>
-                                                        <option value="90">90 %</option>
-                                                        <option value="100">100 %</option>
+                                    <div id="tray-config" class="tab-pane">
+                                        <div id="tray-config-content">
+                                            <div class="row">
+                                                <div class="col-xs-2">
+                                                    <button class="btn btn-info new-tray-btn">New Proposed Tray</button>
+                                                </div>
+                                                <div class="col-xs-4">
+                                                    <select class="form-control configure-tray-filter">
+                                                        <option value="">Internal Trays</option>
+                                                        <option value="1">External Trays</option>
                                                     </select>
-                                                    <button class="btn btn-info refresh-config-btn">Refresh</button>
-                                                </div>
-                                                <div id="tray-card-list">
-                                                    Click Refresh...
                                                 </div>
                                             </div>
+                                            <div id="tray-configuration-header"></div>
+                                            <div id="tray-configuration-list">
+                                                <ul class="nav nav-tabs">
+                                                    <li class="active"><a data-toggle="tab" href="#items">Tray Items</a></li>
 
-                                            <div id="audits" class="tab-pane fade in">
-                                                <div id="tray-audit-list"></div>
-                                            </div>
-                                            <div id="counts" class="tab-pane fade in">
-                                                <div id="tray-count-list"></div>
-                                            </div>
-                                            <div id="approval" class="tab-pane fade in">
-                                                <div id="tray-approval">
-                                                    Loading...
+                                                    <li><a data-toggle="tab" href="#cards">Card List</a></li>
+                                                    <li><a data-toggle="tab" href="#audits">Audits</a></li>
+                                                    <li><a data-toggle="tab" href="#counts">Counts</a></li>
+                                                    <li><a data-toggle="tab" href="#approval">Approval</a></li>
+                                                </ul>
+                                                <div class="tab-content">
+                                                    <div id="items" class="tab-pane fade in active">
+                                                        Loading Tray Rationalization...
+                                                    </div>
+                                                    <div id="cards" class="tab-pane fade in">
+                                                        <div>
+                                                            Overlap Pcnt:
+                                                            <select class="config-overlap-pcnt form-control">
+                                                                <option value="0">Any %</option>
+                                                                <option value="50">50 %</option>
+                                                                <option value="60">60 %</option>
+                                                                <option value="70">70 %</option>
+                                                                <option value="80">80 %</option>
+                                                                <option value="90">90 %</option>
+                                                                <option value="100">100 %</option>
+                                                            </select>
+                                                            <button class="btn btn-info refresh-config-btn">Refresh</button>
+                                                        </div>
+                                                        <div id="tray-card-list">
+                                                            Click Refresh...
+                                                        </div>
+                                                    </div>
+
+                                                    <div id="audits" class="tab-pane fade in">
+                                                        <div id="tray-audit-list"></div>
+                                                    </div>
+                                                    <div id="counts" class="tab-pane fade in">
+                                                        <div id="tray-count-list"></div>
+                                                    </div>
+                                                    <div id="approval" class="tab-pane fade in">
+                                                        <div id="tray-approval">
+                                                            Loading...
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                    <div id="detail" class="tab-pane">
+                                        <h4>Detailed Comparison for <span class="config-tray-name">NOT SELECTED</span></h4>
+                                        <div id="tray-detail-header"></div>
+                                        <div id="tray-detail-list"></div>
+                                    </div>
+                                    <div id="compare" class="tab-pane">
+                                        <h4>Audit/Baseline Comparison for <span class="config-tray-name">NOT SELECTED</span></h4>
+                                        <div id="tray-comparison-header"></div>
+                                        <div id="tray-comparison-list"></div>
+                                    </div>
+                                    <div id="venn" class="tab-pane">
+                                        <h4>Overlap Analysis for <span class="config-tray-name">NOT SELECTED</span></h4>
+                                        <div id="tray-venn-header"></div>
+                                        <div id="venn-summary"></div>
+                                        <svg id="venn-canvas" width="1800" height="2400">
+                                            <circle cx="605" cy="605" r="600" stroke="green" stroke-width="2" fill="white" style="fill-opacity: .25" />
+                                            <circle cx="1200" cy="605" r="600" stroke="purple" stroke-width="2" fill="white" style="fill-opacity: .25" />
+                                            <text x="200" y="200" font-weight="bolder">Proposed</text>
+                                            <text x="1250" y="200" font-weight="bolder">Trays</text>
+                                            <text x="800" y="200" font-weight="bolder">Shared</text>
+                                        </svg>
+                                    </div>
+                                    <div id="audit-summary" class="tab-pane">
+                                        <div id="tray-audit-summary-header"></div>
+                                        <div id="tray-audit-summary-list"></div>
+                                    </div>
+                                    <div id="tray-planning" class="tab-pane">
+                                        <div id="tray-planning-pnl">Please Wait - Tray Rationalization Screen Loading...</div>
+                                    </div>
+                                    <div id="implementation-process" class="tab-pane">
+                                        Implementation Process
+                                    </div>
                                 </div>
                             </div>
-                            <div id="detail" class="tab-pane">
-                                <h4>Detailed Comparison for <span class="config-tray-name">NOT SELECTED</span></h4>
-                                <div id="tray-detail-header"></div>
-                                <div id="tray-detail-list"></div>
-                            </div>
-                            <div id="compare" class="tab-pane">
-                                <h4>Audit/Baseline Comparison for <span class="config-tray-name">NOT SELECTED</span></h4>
-                                <div id="tray-comparison-header"></div>
-                                <div id="tray-comparison-list"></div>
-                            </div>
-                            <div id="venn" class="tab-pane">
-                                <h4>Overlap Analysis for <span class="config-tray-name">NOT SELECTED</span></h4>
-                                <div id="tray-venn-header"></div>
-                                <div id="venn-summary"></div>
-                                <svg id="venn-canvas" width="1800" height="2400">
-                                    <circle cx="605" cy="605" r="600" stroke="green" stroke-width="2" fill="white" style="fill-opacity: .25" />
-                                    <circle cx="1200" cy="605" r="600" stroke="purple" stroke-width="2" fill="white" style="fill-opacity: .25" />
-                                    <text x="200" y="200" font-weight="bolder">Proposed</text>
-                                    <text x="1250" y="200" font-weight="bolder">Trays</text>
-                                    <text x="800" y="200" font-weight="bolder">Shared</text>
-                                </svg>
-                            </div>
-                            <div id="audit-summary" class="tab-pane">
-                                <div id="tray-audit-summary-header"></div>
-                                <div id="tray-audit-summary-list"></div>
-                            </div>
-                            <div id="tray-planning" class="tab-pane">
-                                <div id="tray-planning-pnl">Please Wait - Tray Rationalization Screen Loading...</div>
-                            </div>
-                            <div id="tray-scheduling" class="tab-pane">
+                            <div id="root-scheduling" class="tab-pane">
                                 <div id="tray-scheduling-pnl">
                                     Please Wait - Tray Rationalization Screen Loading...
                                 </div>
                             </div>
                         </div>
+
+                        
                     </div>
                 </div>
 
