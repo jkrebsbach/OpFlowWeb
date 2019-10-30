@@ -10,22 +10,23 @@
         <tr>
             <td>
                 {{#if TrayGroupID}}
-                GROUP - 
+                GROUP -
                 {{/if}}
-            {{TrayName}}
+                {{TrayName}}
             </td>
             <td>
                 {{#if Assigned}}
                 ASSIGNED
                 {{else}}
-                <button class="assign-schedule-btn btn btn-success"
-                        data-surgery-id="{{SurgeryID}}" data-tray-id="{{TrayProposalID}}" data-group-id="{{TrayGroupID}}">
-                    Assign
-                </button>
+                <label class="switch switch-sm">
+                    <input type="checkbox" class="schedule-tray" data-tray-id="{{TrayProposalID}}" data-group-id="{{TrayGroupID}}">
+                    <span></span>
+                </label>
                 {{/if}}
             </td>
         </tr>
         {{/each}}
     </tbody>
 </table>
+<button class="assign-schedule-btn btn btn-success">Assign</button>
 <button id="schedule-cancel-tray-btn" class="btn btn-default">Cancel</button>

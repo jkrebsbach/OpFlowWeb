@@ -918,6 +918,7 @@ define(['jquery',
             $('#schedule-trays').html('Loading data...');
             trayRationalization.getSurgeryTraySchedule(surgeryId, function (data) {
                 $('#schedule-trays').html(compiledTraySchedulingPicker(data));
+                $('.assign-schedule-btn').data('surgery-id', surgeryId);
             });
         };
 
@@ -926,12 +927,23 @@ define(['jquery',
             $('#schedule-table').show();
         };
 
+        var scheduleTrays = null;
         var showCaseProfile = function (e) {
             e.preventDefault();
 
             var surgeryId = $(this).data('surgery-id');
-            var trayProposalId = $(this).data('tray-id');
-            var trayGroupId = $(this).data('group-id');
+            scheduleTrays = new Array();
+            $.each($('.schedule-tray:checked'), function (idx, dom) {
+                scheduleTrays.push({
+                    TrayProposalID: $(dom).data('tray-id'),
+                    TrayGroupID: $(dom).data('group-id')
+                });
+            });
+
+            if (scheduleTrays.length == 0) {
+                alert('No trays selected');
+                return;
+            }
 
             $('#schedule-trays').html('Loading data...');
             trayRationalization.getCaseProfiles(function (data) {
@@ -939,9 +951,7 @@ define(['jquery',
 
                 var context = {
                     Schedule: {
-                        SurgeryID: surgeryId,
-                        TrayProposalID: trayProposalId,
-                        TrayGroupID: trayGroupId
+                        SurgeryID: surgeryId
                     },
                     CaseProfiles: data
                 };
@@ -974,8 +984,6 @@ define(['jquery',
 
         var assignScheduleCase = function (e) {
             e.preventDefault();
-
-            var caseProfileId = $('#assign-profile-select').val();
 
             var valid = true;
             var caseProfiles = new Array();
@@ -1010,13 +1018,11 @@ define(['jquery',
             }
 
             var surgeryId = $(this).data('surgery-id');
-            var trayProposalId = $(this).data('tray-id');
-            var trayGroupId = $(this).data('group-id');
 
             $('#tray-scheduling-modal').modal('hide');
             $('#please-wait-modal').modal('show');
 
-            trayRationalization.updateScheduleCase(surgeryId, trayProposalId, trayGroupId, caseProfiles, function (data) {
+            trayRationalization.updateScheduleCase(surgeryId, scheduleTrays, caseProfiles, function (data) {
                 loadSchedulingPanel();
             });
         };
