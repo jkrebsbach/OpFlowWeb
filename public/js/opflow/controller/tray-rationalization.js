@@ -242,8 +242,10 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '.show-edit-item', editTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.item-save', saveEditTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.sort-arrow', sortSchedule);
+        $('#tray-scheduling-pnl').on('click', '.item-save', saveEditTraySchedule);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
-        $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
+        $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
+        $('#tray-photo-modal').on('click', '.delete-image-btn', deleteTrayPhoto);
         $('#case-profiles-modal').on('click', '#profile-save-btn', saveCaseProfile);
         $('#case-profiles-modal').on('click', '.toggle-profile-btn', toggleCaseProfile);
         $('#case-profiles-modal').on('change', '#case-profile-select', loadCaseProfile);
@@ -683,15 +685,21 @@ define(['jquery',
         var showTrayPhoto = function (e) {
             var trayProposalId = $(this).closest('tr').data('tray-id');
 
-            $('#tray-photo-modal').modal('show');
+            $('#please-wait-modal').modal('show');
+            loadTrayPhoto(trayProposalId);
+        };
+        var loadTrayPhoto = function (trayProposalId) {
             trayRationalization.getTrayPhoto(trayProposalId, function (data) {
                 var context = {
                     TrayImageID: data
                 };
                 $('#tray-photo-body').html(compiledTraySchedulingPhoto(context));
                 $('#tray-photo-upload-btn').data('tray-id', trayProposalId);
-                
+
                 var trayImages = $('.tray-image');
+
+                $('#please-wait-modal').modal('hide');
+                $('#tray-photo-modal').modal('show');
 
                 $.each(trayImages, function (index, trayImage) {
                     var trayProposalId = $(trayImage).data('id');
@@ -700,6 +708,7 @@ define(['jquery',
                     });
                 });
             });
+
         };
         var editTraySchedule = function (e) {
             var $schedule = $(this).closest('tr');
@@ -1729,6 +1738,30 @@ define(['jquery',
                     refreshPage(trayProposalId);
                 });
         };
+        var rotateTrayPhoto = function (e) {
+            var trayProposalId = $(this).data('id');
+            var direction = $(this).data('direction');
+
+            $('#tray-photo-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            trayRationalization.rotateTrayPhoto(trayProposalId,
+                direction,
+                function (data) {
+                    loadTrayPhoto(trayProposalId);
+                });
+
+        };
+        var deleteTrayPhoto = function (e) {
+            var trayProposalId = $(this).data('id');
+
+            $('#tray-photo-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            trayRationalization.deleteTrayPhoto(trayProposalId,
+                function (data) {
+                    loadTrayPhoto(trayProposalId);
+                });
+
+        };
 
         var uploadTrayPhoto = function (trayProposalId) {
             var fileSource = $('#photo-file-source')[0];
@@ -1749,7 +1782,7 @@ define(['jquery',
             trayRationalization.putTrayPhoto(trayProposalId,
                 formData,
                 function (data) {
-                    $('#please-wait-modal').modal('hide');
+                    loadTrayPhoto(trayProposalId);
                 });
         };
 

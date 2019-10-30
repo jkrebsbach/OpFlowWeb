@@ -310,6 +310,25 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        rotateTrayPhoto: function (trayProposalId, direction, successCallback) {
+            opflowXhr.put(
+                '/api/trayproposal/rotateTrayPhoto/' + trayProposalId + '?' + $.param({
+                    direction: direction
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        deleteTrayPhoto: function (trayProposalId, successCallback) {
+            opflowXhr.delete(
+                '/api/trayproposal/trayPhoto/' + trayProposalId,
+                {},
+                successCallback
+            );
+        },
+
         searchCases: function (trayProposalId, surgeonUserId, specialtyId, trayId, cardId, beginDate, endDate, target, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/searchCases',
