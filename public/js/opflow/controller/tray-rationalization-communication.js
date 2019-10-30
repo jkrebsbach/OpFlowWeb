@@ -12,6 +12,7 @@ define([
     function ($, hbr, moment, communicator, communicatorCommon, communicationChatTemplate) {
 
         var _trayProposalId = null;
+        var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
         
         var init = function (trayProposalId, successCallback) {
 
@@ -22,8 +23,15 @@ define([
             communicatorCommon.loadChatPanels = loadChatPanels;
         };
 
+        var hideUnreadMessages = function () {
+            var $chatButton = $('.schedule-msg-btn[data-tray-id=' + _trayProposalId + ']');
+            $chatButton.removeClass('unread-messages');
+            $chatButton.find('.last-message').empty('');
+        };
+
         var loadChatPanels = function () {
-            var surgeryChatTemplate = hbr.compile(communicationChatTemplate);
+            hideUnreadMessages();
+
             communicator.findTrayProposalMessages(_trayProposalId,
                 function (data) {
                     var $chatPanel = $('#tray-rationalization-communication-pnl');
