@@ -207,6 +207,8 @@
 
                     _populateGroupChatMessage(group);
                     return;
+                } else {
+                    showUnreadMessages(surgeryId, communicationUserId, trayProposalId);
                 }
 
                 $chatPanel.find('div').last().fadeTo(100, 0.3, function () { $(this).fadeTo(500, 1.0); });
@@ -252,6 +254,16 @@
 
                         scrollBottomOfChat($chatPanel);
                     });
+            }
+        };
+
+        var showUnreadMessages = function (surgeryId, communicationUserId, trayProposalId) {
+            var newMessage = moment();
+
+            if (trayProposalId != null) {
+                var $chatButton = $('.schedule-msg-btn[data-tray-id=' + trayProposalId + ']');
+                $chatButton.addClass('unread-messages');
+                $chatButton.find('.last-message').text('Last Message ' + newMessage.format('M/D h:mm'));
             }
         };
 

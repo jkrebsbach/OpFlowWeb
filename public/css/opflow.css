@@ -460,6 +460,10 @@ thead.fixedHeader th {
     overflow: auto;
 }
 
+.unread-messages, .unread-messages:hover {
+    color: red;
+}
+
 .dashboard-instructions {
     min-height: 300px;
 }
