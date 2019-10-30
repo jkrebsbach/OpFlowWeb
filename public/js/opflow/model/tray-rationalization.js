@@ -292,10 +292,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         getTrayPhotoBytes: function (trayProposalId, successCallback) {
-            opflowXhr.getFile(
-                '/api/trayproposal/trayPhotoBytes/' + trayProposalId,
+            opflowXhr.withErrorHandler(
+                'get',
+                '/api/image/trayPhoto/' + trayProposalId,
                 {
                 },
+                successCallback,
                 successCallback
             );
         },
