@@ -8,27 +8,27 @@
                 Tray
             </th>
             <th>
-                <a class="nav-link edit-add-category-btn" href="#" title="Create new tray group">
+                <a class="nav-link add-tray-group-btn" href="#" title="Create new tray group">
                     <em class="fa fa-plus"></em>
                 </a>
             </th>
         </tr>
     </thead>
-    <tbody>
+    <tbody id="schedule-group-tbl">
         {{#each TrayGroups}}
-        <tr class="tray-schedule" data-group-id="{{TrayGroupID}}">
+        <tr class="tray-schedule" data-group-id="{{TrayGroupID}}" data-type="G">
             <td>
                 <input type="text" class="form-control group-name" value="{{TrayGroupDescription}}" />
             </td>
             <td></td>
             <td>
-                <a class="nav-link edit-add-category-btn" href="#" title="Add tray to group">
+                <a class="nav-link add-group-tray-btn" href="#" title="Add tray to group">
                     <em class="fa fa-plus"></em>
                 </a>
             </td>
         </tr>
         {{#each Trays}}
-        <tr>
+        <tr data-type="T">
             <td>&nbsp;</td>
             <td>
                 <select class="form-control tray-group-tray initializable" data-original-value="{{TrayID}}">
@@ -38,7 +38,7 @@
                 </select>
             </td>
             <td>
-                <a class="nav-link edit-add-category-btn" href="#" title="Remove tray from group">
+                <a class="nav-link remove-group-tray-btn" href="#" title="Remove tray from group">
                     <em class="fa fa-trash"></em>
                 </a>
             </td>
@@ -48,3 +48,34 @@
     </tbody>
 </table>
 <button id="group-save-btn" class="btn btn-info">Save</button>
+<table id="group-template" style="display:none;">
+    <tr class="new-group-pnl" data-type="G">
+        <td>
+            <input type="text" class="form-control group-name" />
+        </td>
+        <td>&nbsp;</td>
+        <td>
+            <a class="add-group-tray-btn" title="Add tray to group">
+                <em class="fa fa-plus"></em>
+            </a>
+            <a class="remove-tray-group-btn" title="Remove Group">
+                <em class="fa fa-trash"></em>
+            </a>
+        </td>
+    </tr>
+    <tr class="new-tray-pnl" data-type="T">
+        <td></td>
+        <td>
+            <select class="form-control tray-group-tray">
+                {{#each VendorTrays}}
+                <option value="{{TrayID}}">{{TrayName}}</option>
+                {{/each}}
+            </select>
+        </td>
+        <td>
+            <a class="remove-group-tray-btn" title="Remove tray from goup">
+                <em class="fa fa-trash"></em>
+            </a>
+        </td>
+    </tr>
+</table>
