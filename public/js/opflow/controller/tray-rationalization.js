@@ -158,8 +158,7 @@ define(['jquery',
         $('#tray-scheduling-modal').on('click', '.schedule-select-tray-btn', scheduleSelectTray);
         $('#tray-scheduling-modal').on('click', '#schedule-cancel-tray-btn', scheduleCancelSelectTray);
         $('#tray-scheduling-modal').on('click', '.assign-schedule-btn', showCaseProfile);
-        $('#tray-scheduling-modal').on('click', '#add-profile-btn', showCaseProfileDetail);
-        $('#tray-scheduling-modal').on('click', '.remove-case-profile-btn', removeCaseProfileDetail);
+        $('#tray-scheduling-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
         $('#tray-scheduling-modal').on('click', '#assign-profile-btn', assignScheduleCase);
         $('#tray-scheduling-history-modal').on('click', '#search-history-btn', searchScheduleHistory);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
@@ -1052,21 +1051,9 @@ define(['jquery',
 
             var caseProfileId = $('#assign-profile-select').val();
 
-            var profiles = $('.case-profile-answer[data-profile="' + caseProfileId + '"]');
-            if (profiles.length > 0) {
-                alert('Profile already added');
-                return;
-            }
-
             var profile = _.find(caseProfiles, { CaseProfileID: parseInt(caseProfileId) });
 
-            $('#case-profile-pnl').append(compiledTraySchedulingProfileAnswers(profile));
-        };
-
-        var removeCaseProfileDetail = function (e) {
-            e.preventDefault();
-
-            $(this).closest('div.case-profile-answer').remove();            
+            $('#case-profile-pnl').html(compiledTraySchedulingProfileAnswers(profile));
         };
 
         var assignScheduleCase = function (e) {
@@ -1098,6 +1085,11 @@ define(['jquery',
                     Questions: questions
                 });
             });
+
+            if (caseProfiles.length == 0) {
+                alert('Please select case profile');
+                return false;
+            }
 
             if (!valid) {
                 alert('Please provide answers for all scheduling questions');

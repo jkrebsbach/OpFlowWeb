@@ -1,19 +1,16 @@
-<p>Select any profiles as needed...</p>
 <div class="row">
     <div class="col-sm-4">
         Case Profile:
     </div>
     <div class="col-sm-4">
         <select id="assign-profile-select" class="form-control">
+            <option value="">Please choose...</option>
             {{#each CaseProfiles}}
             <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
             {{/each}}
         </select>
     </div>
     <div class="col-sm-4">
-        <a id="add-profile-btn" class="nav-link" href="#" title="Add Case Profile">
-            <em class="fa fa-plus"></em>
-        </a>
     </div>
 </div>
 <div id="case-profile-pnl">
