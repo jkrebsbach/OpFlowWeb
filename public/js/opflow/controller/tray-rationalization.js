@@ -247,12 +247,12 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '.item-save', saveEditTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.sort-arrow', sortSchedule);
         $('#tray-scheduling-pnl').on('click', '.item-save', saveEditTraySchedule);
-
         $('#tray-group-pnl').on('click', '.add-tray-group-btn', addNewTrayGroup);
         $('#tray-group-pnl').on('click', '.add-group-tray-btn', addTrayGroupTray);
         $('#tray-group-pnl').on('click', '.remove-group-tray-btn', removeTrayGroupTray);
         $('#tray-group-pnl').on('click', '.remove-tray-group-btn', removeNewTrayGroup);
         $('#tray-group-pnl').on('click', '#group-save-btn', saveTrayGroupEdit);
+        $('#schedule-rule-pnl').on('click', '#scheduling-rules-btn', saveScheduleRuleFilters);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -397,7 +397,8 @@ define(['jquery',
             $('#schedule-rule-pnl .select2').select2({ width: '400px' });
             
             setupConfiguration();
-            
+            setupScheduleRuleFilters(data.Rules);
+
             loadVenn();
             loadAuditSummary();
         });
@@ -815,6 +816,34 @@ define(['jquery',
                 });
 
                 alert('Save complete');
+            });
+        };
+        var setupScheduleRuleFilters = function (ruleData) {
+            if (ruleData != null) {
+                var surgeonArray = [];
+                var categoryArray = [];
+
+                if (ruleData.Surgeon != null)
+                    surgeonArray = JSON.parse(surgeonRule);
+                if (ruleDate.Category != null)
+                    categoryArray = JSON.parse(categoryRule);
+
+                $('#rule-surgeon').val(surgeonArray);
+                $('#rule-procedure').val(categoryArray);
+                $('#rule-start-date').val(ruleData.StartDate);
+                $('#rule-end-date').val(ruleDate.EndDate);
+            }
+        };
+        var saveScheduleRuleFilters = function (e) {
+            e.preventDefault();
+
+            var surgeon = $('#rule-surgeon').val();
+            var category = $('#rule-procedure').val();
+            var beginDate = $('#rule-start-date').val();
+            var endDate = $('#rule-end-date').val();
+
+            trayRationalization.updateScheduleRules(surgeon, category, beginDate, endDate, function (data) {
+                alert('Rules updated');
             });
         };
         var showSchedulingModal = function (e) {

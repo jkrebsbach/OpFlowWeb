@@ -110,6 +110,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateScheduleRules: function (surgeon, category, beginDate, endDate, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/scheduleRules',
+                {
+                    surgeon: surgeon,
+                    category: category,
+                    beginDate: beginDate,
+                    endDate: endDate
+                },
+                successCallback
+            );
+
+        },
+
         updateTrayProposalRep: function (trayProposalId, ignoreFlag, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/rep/' + trayProposalId,
