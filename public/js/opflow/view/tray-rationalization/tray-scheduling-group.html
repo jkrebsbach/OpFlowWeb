@@ -1,0 +1,50 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Tray Group
+            </th>
+            <th>
+                Tray
+            </th>
+            <th>
+                <a class="nav-link edit-add-category-btn" href="#" title="Create new tray group">
+                    <em class="fa fa-plus"></em>
+                </a>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each TrayGroups}}
+        <tr class="tray-schedule" data-group-id="{{TrayGroupID}}">
+            <td>
+                <input type="text" class="form-control group-name" value="{{TrayGroupDescription}}" />
+            </td>
+            <td></td>
+            <td>
+                <a class="nav-link edit-add-category-btn" href="#" title="Add tray to group">
+                    <em class="fa fa-plus"></em>
+                </a>
+            </td>
+        </tr>
+        {{#each Trays}}
+        <tr>
+            <td>&nbsp;</td>
+            <td>
+                <select class="form-control tray-group-tray initializable" data-original-value="{{TrayID}}">
+                    {{#each ../../VendorTrays}}
+                    <option value="{{TrayID}}">{{TrayName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <a class="nav-link edit-add-category-btn" href="#" title="Remove tray from group">
+                    <em class="fa fa-trash"></em>
+                </a>
+            </td>
+        </tr>
+        {{/each}}
+        {{/each}}
+    </tbody>
+</table>
+<button id="group-save-btn" class="btn btn-info">Save</button>

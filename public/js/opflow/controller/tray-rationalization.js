@@ -50,6 +50,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-photo.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-case-profile.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-case-profile-question.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-group.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
         'text!opflow/view/tray-rationalization/edit-modal-tray-group.html',
 
@@ -67,7 +68,7 @@ define(['jquery',
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
-        traySchedulingPhoto, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion,
+        traySchedulingPhoto, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion, traySchedulingGroup,
         editModalCardCategory, editModalTrayGroup, 
         reportOutputTemplate, horizontalOutputTemplate) {
 
@@ -108,6 +109,7 @@ define(['jquery',
         var compiledTraySchedulingPhoto = hbr.compile(traySchedulingPhoto);
         var compiledTraySchedulingCaseProfile = hbr.compile(traySchedulingCaseProfile);
         var compiledTraySchedulingCaseProfileQuestion = hbr.compile(traySchedulingCaseProfileQuestion);
+        var compiledTraySchedulingGroup = hbr.compile(traySchedulingGroup);
 
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
         var compiledEditModalTrayGroup = hbr.compile(editModalTrayGroup);
@@ -122,6 +124,7 @@ define(['jquery',
         var eponyms = null;
         var types = null;
         var trays = null;
+        var vendorTrays = null;
         var collections = null;
         var surgeons = null;
         var questions = null;
@@ -282,16 +285,16 @@ define(['jquery',
     };
 
     var captureDetail = function() {
-        var trays = new Array();
+        var detailTrays = new Array();
         $.each($('.tray-detail-row'), function(idx, dom) {
-            trays.push({
+            detailTrays.push({
                 Type: $(dom).find('.detail-tray-type').val(),
                 ItemID: $(dom).find('.detail-tray').val()
             });
         });
 
         var result = {
-            Trays: trays
+            Trays: detailTrays
         };
 
         return result;
@@ -301,13 +304,13 @@ define(['jquery',
             if (detailData.Trays == null)
                 return;
 
-            var trays = $('.tray-detail-row');
+            var detailTrays = $('.tray-detail-row');
             $.each(detailData.Trays, function(idx, tray) { 
-                if (trays.length <= idx) {
+                if (detailTrays.length <= idx) {
                     addDetailTray();
-                    trays = $('.tray-detail-row');
+                    detailTrays = $('.tray-detail-row');
                 }
-                var $tray = $(trays[idx]);
+                var $tray = $(detailTrays[idx]);
                 $tray.find('.detail-tray-type').val(tray.Type);
                 applyTrayDetailFilter($tray);
                 $tray.find('.detail-tray').val(tray.ItemID);
@@ -335,6 +338,9 @@ define(['jquery',
             questions = data.Questions;
             vendors = data.Vendors;
 
+            vendorTrays = _.reject(data.Proposals, ['VendorID', null]);
+            data.VendorTrays = vendorTrays;
+
             trayRationalizationPartial.init(specialties, trays, surgeons, questions, refreshPage);
             trayPlanning.init(specialties, trays, categories, data.CardCategories, data.Instruments);
             loadConfigHeader();
@@ -350,6 +356,7 @@ define(['jquery',
             $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px'});
             $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
             $('#case-profiles-pnl').html(compiledTraySchedulingCaseProfile(data));
+            $('#tray-group-pnl').html(compiledTraySchedulingGroup(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
