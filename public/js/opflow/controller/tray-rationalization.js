@@ -824,14 +824,14 @@ define(['jquery',
                 var categoryArray = [];
 
                 if (ruleData.Surgeon != null)
-                    surgeonArray = JSON.parse(surgeonRule);
-                if (ruleDate.Category != null)
-                    categoryArray = JSON.parse(categoryRule);
+                    surgeonArray = JSON.parse(ruleData.Surgeon);
+                if (ruleData.Category != null)
+                    categoryArray = JSON.parse(ruleData.Category);
 
                 $('#rule-surgeon').val(surgeonArray);
                 $('#rule-procedure').val(categoryArray);
                 $('#rule-start-date').val(ruleData.StartDate);
-                $('#rule-end-date').val(ruleDate.EndDate);
+                $('#rule-end-date').val(ruleData.EndDate);
             }
         };
         var saveScheduleRuleFilters = function (e) {
@@ -839,10 +839,10 @@ define(['jquery',
 
             var surgeon = $('#rule-surgeon').val();
             var category = $('#rule-procedure').val();
-            var beginDate = $('#rule-start-date').val();
+            var startDate = $('#rule-start-date').val();
             var endDate = $('#rule-end-date').val();
 
-            trayRationalization.updateScheduleRules(surgeon, category, beginDate, endDate, function (data) {
+            trayRationalization.updateScheduleRules(surgeon, category, startDate, endDate, function (data) {
                 alert('Rules updated');
             });
         };
