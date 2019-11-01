@@ -729,7 +729,7 @@ define([
             var caseProfiles = new Array();
 
             var trayProposalId = $(this).data('tray');
-
+            
             $.each($('.case-profile-answer'), function (idx, dom) {
                 var caseProfile = {
                     CaseProfileID: $(dom).data('profile'),
@@ -753,7 +753,7 @@ define([
                 caseProfiles.push(caseProfile);
             });
 
-            trayRationalization.updateScheduleCase(surgeryId, trayProposalId, null, caseProfiles, function (data) {
+            trayRationalization.updateScheduleCase(surgeryId, [trayProposalId], caseProfiles, function (data) {
                 $('#tray-questions-modal').modal('hide');
             });
         };
