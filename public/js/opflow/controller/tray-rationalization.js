@@ -251,6 +251,7 @@ define(['jquery',
         $('#tray-group-pnl').on('click', '.add-group-tray-btn', addTrayGroupTray);
         $('#tray-group-pnl').on('click', '.remove-group-tray-btn', removeTrayGroupTray);
         $('#tray-group-pnl').on('click', '.remove-tray-group-btn', removeNewTrayGroup);
+        $('#tray-group-pnl').on('click', '#group-save-btn', saveTrayGroupEdit);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -768,7 +769,50 @@ define(['jquery',
             e.preventDefault();
             $(this).closest('tr').remove();
         };
+        var saveTrayGroupEdit = function (e) {
+            var trayGroups = new Array();
+            var trayGroup = null;
+            $.each($('#schedule-group-tbl tr'), function (idx, dom) {
+                var $row = $(dom);
+                if ($row.data('type') == 'G') {
+                    trayGroup = {
+                        TrayGroupID: $row.data('group-id'),
+                        GroupName: $row.find('.group-name').val(),
+                        Trays: []
+                    };
+                    trayGroups.push(trayGroup);
+                } else {
+                    var trayId = $row.find('.tray-group-tray').val();
+                    if (trayId == '')
+                        return;
 
+                    trayGroup.Trays.push({
+                        TrayProposalID: trayId
+                    });
+                }
+            });
+
+            var badGroup = _.find(trayGroups, { 'GroupName': '' });
+            if (badGroup != null) {
+                alert('Provide names for all tray groups');
+                return;
+            }
+
+            trayRationalization.updateTrayGroups(trayGroups, function (data) {
+                var context = {
+                    VendorTrays: vendorTrays,
+                    TrayGroups: data
+                };
+                $('#tray-group-pnl').html(compiledTraySchedulingGroup(context));
+
+                $.each($('#tray-group-pnl select.initializable'), function (index, select) {
+                    var $select = $(select);
+                    $select.val($select.data('original-value'));
+                });
+
+                alert('Save complete');
+            });
+        };
         var showSchedulingModal = function (e) {
             e.preventDefault();
 

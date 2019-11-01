@@ -498,6 +498,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateTrayGroups: function (trayGroups, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/trayGroups',
+                {
+                    TrayGroups: trayGroups
+                },
+                successCallback
+            );
+        },
+
         deleteTrayProposal: function(trayProposalId, successCallback) {
             opflowXhr.delete(
                 '/api/trayproposal/proposedTray?' + $.param({

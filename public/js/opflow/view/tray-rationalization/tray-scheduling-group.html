@@ -18,7 +18,7 @@
         {{#each TrayGroups}}
         <tr class="tray-schedule" data-group-id="{{TrayGroupID}}" data-type="G">
             <td>
-                <input type="text" class="form-control group-name" value="{{TrayGroupDescription}}" />
+                <input type="text" class="form-control group-name" value="{{GroupName}}" />
             </td>
             <td></td>
             <td>
@@ -31,9 +31,9 @@
         <tr data-type="T">
             <td>&nbsp;</td>
             <td>
-                <select class="form-control tray-group-tray initializable" data-original-value="{{TrayID}}">
+                <select class="form-control tray-group-tray initializable" data-original-value="{{TrayProposalID}}">
                     {{#each ../../VendorTrays}}
-                    <option value="{{TrayID}}">{{TrayName}}</option>
+                    <option value="{{TrayProposalID}}">{{TrayName}}</option>
                     {{/each}}
                 </select>
             </td>
@@ -68,7 +68,7 @@
         <td>
             <select class="form-control tray-group-tray">
                 {{#each VendorTrays}}
-                <option value="{{TrayID}}">{{TrayName}}</option>
+                <option value="{{TrayProposalID}}">{{TrayName}}</option>
                 {{/each}}
             </select>
         </td>
