@@ -1,0 +1,43 @@
+<p>Schedule Filter Rules</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-3">Surgeon</div>
+        <div class="col-sm-3">
+            <select id="rule-surgeon" class="select2" multiple="multiple">
+                {{#each Surgeons}}
+                <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-3">Procedure Group</div>
+        <div class="col-sm-3">
+            <select id="rule-procedure" class="select2" multiple="multiple">
+                {{#each ProcedureGroups}}
+                <option value="{{ProcedureGroupID}}">{{ProcedureGroup}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-3">Surgery Date</div>
+        <div class="col-sm-3">
+            <div class="input-group date datepicker" style="width: 150px;">
+                <input id="rule-start-date" class="form-control" type="text" value="{{StartDate}}">
+                <span class="input-group-addon" title="Calendar view">
+                    <span class="fa fa-calendar text-muted"></span>
+                </span>
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <div class="input-group date datepicker" style="width: 150px;">
+                <input id="rule-end-date" class="form-control" type="text" value="{{StartDate}}">
+                <span class="input-group-addon" title="Calendar view">
+                    <span class="fa fa-calendar text-muted"></span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+<button id="scheduling-rules-btn" class="btn btn-info">Update Rules</button>
