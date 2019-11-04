@@ -1158,7 +1158,7 @@ define(['jquery',
         var loadSchedulingPanel = function (e) {
             $('#please-wait-modal').modal('show');
 
-            trayRationalization.getScheduling(null, function (data) {
+            trayRationalization.getScheduling(function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 var context = {

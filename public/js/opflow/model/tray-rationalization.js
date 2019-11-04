@@ -58,11 +58,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getScheduling: function (vendorId, successCallback) {
+        getScheduling: function (successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/trayScheduling',
                 {
-                    vendorId: vendorId
                 },
                 successCallback
             );
