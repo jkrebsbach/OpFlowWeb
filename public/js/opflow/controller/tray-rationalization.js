@@ -830,6 +830,11 @@ define(['jquery',
 
                 $('#rule-surgeon').val(surgeonArray);
                 $('#rule-procedure').val(categoryArray);
+
+
+                $('#rule-surgeon').trigger('change');
+                $('#rule-procedure').trigger('change');
+
                 $('#rule-start-date').val(ruleData.StartDate);
                 $('#rule-end-date').val(ruleData.EndDate);
             }
