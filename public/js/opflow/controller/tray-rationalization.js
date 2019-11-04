@@ -848,6 +848,7 @@ define(['jquery',
             var endDate = $('#rule-end-date').val();
 
             trayRationalization.updateScheduleRules(surgeon, category, startDate, endDate, function (data) {
+                loadSchedulingPanel(e);
                 alert('Rules updated');
             });
         };
