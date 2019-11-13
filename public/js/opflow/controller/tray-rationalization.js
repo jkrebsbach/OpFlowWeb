@@ -1914,8 +1914,11 @@ define(['jquery',
                 formData,
                 function (data) {
                     $('#please-wait-modal').modal('hide');
-                    $('#import-file-source').val('');
-                    refreshPage(trayProposalId);
+
+                    var context = { Implementation: data };
+                    $('#implementation-process').html(compiledImplementationGrid(context));
+
+                    $('a[href="#imp-0"]').tab('show');
                 });
         };
         var rotateTrayPhoto = function (e) {

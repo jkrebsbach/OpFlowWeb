@@ -15,6 +15,17 @@
                 </a>
             </div>
             <input type="button" class="btn btn-info attachment-modal-btn" value="Upload Attachments" data-target="{{@index}}"/>
+            {{#each Attachments}}
+        <div>
+            {{Filename}}
+            <a class="nav-link download-implementation-file-btn" href="#" title="Download Attachment" data-file="{{AttachmentID}}">
+                <em class="fa fa-download"></em>
+            </a>
+            <a class="nav-link delete-implementation-file-btn" href="#" title="Delete Attachment" data-file="{{AttachmentID}}">
+                <em class="fa fa-trash"></em>
+            </a>
+        </div>
+            {{/each}}
             <table class="table table-striped table-bordered">
                 <thead>
                     <tr>
