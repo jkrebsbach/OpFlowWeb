@@ -37,6 +37,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
+        'text!opflow/view/tray-implementation/implementation-grid.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
@@ -66,6 +67,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
+        trayImplementationGrid,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
@@ -97,6 +99,7 @@ define(['jquery',
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
+        var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
         var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
         var compiledTraySchedulingModalTemplate = hbr.compile(traySchedulingModalTemplate);
         var compiledTraySchedulingTemplate = hbr.compile(traySchedulingTemplate);
@@ -367,6 +370,8 @@ define(['jquery',
             $('#tray-group-pnl').html(compiledTraySchedulingGroup(data));
             $('#schedule-rule-pnl').html(compiledTraySchedulingRules(data));
 
+            $('#implementation-process').html(compiledImplementationGrid(data));
+
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
 
@@ -395,7 +400,8 @@ define(['jquery',
                 .on('change', loadAuditSummary);
 
             $('#schedule-rule-pnl .select2').select2({ width: '400px' });
-            
+            $('a[href="#imp-0"]').tab('show');
+
             setupConfiguration();
             setupScheduleRuleFilters(data.Rules);
 
