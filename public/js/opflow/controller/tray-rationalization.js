@@ -258,6 +258,8 @@ define(['jquery',
         $('#schedule-rule-pnl').on('click', '#scheduling-rules-btn', saveScheduleRuleFilters);
         $('#implementation-process').on('click', '.attachment-modal-btn', showImplementationModal);
         $('#implementation-process').on('click', '.download-implementation-btn', downloadImplementationSteps);
+        $('#implementation-process').on('click', '.download-implementation-file-btn', downloadImplementationAttachment);
+        $('#implementation-process').on('click', '.delete-implementation-file-btn', deleteImplementationAttachment);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -895,6 +897,25 @@ define(['jquery',
                 var filename = 'Implementation Steps.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
+            });
+        };
+        var downloadImplementationAttachment = function (e) {
+            var attachmentId = $(this).data('file');
+
+            trayRationalization.getImplementationAttachment(attachmentId, function (data) {
+                var filename = 'Implementation Steps.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
+            });
+        };
+        var deleteImplementationAttachment = function (e) {
+            var attachmentId = $(this).data('file');
+
+            trayRationalization.deleteImplementationAttachment(attachmentId, function (data) {
+                var context = { Implementation: data };
+                $('#implementation-process').html(compiledImplementationGrid(context));
+
+                $('a[href="#imp-0"]').tab('show');
             });
         };
 

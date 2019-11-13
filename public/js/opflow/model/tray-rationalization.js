@@ -49,6 +49,28 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getImplementationAttachment: function (attachmentId, successCallback) {
+            opflowXhr.getFile(
+                '/api/trayproposal/implementationAttachment?' + $.param({
+                    attachmentId: attachmentId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        deleteImplementationAttachment: function (attachmentId, successCallback) {
+            opflowXhr.delete(
+                '/api/trayproposal/implementationAttachment?' + $.param({
+                    attachmentId: attachmentId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         getDashboardExport: function (successCallback) {
             opflowXhr.getFile(
                 '/api/trayproposal/dashboard/csv',
