@@ -382,18 +382,20 @@ define([
 
                     $next = $next.next();
                 }
-
-                $target.data('expanded', expand); 
             } else {
                 var $tray = $target.closest('.level-1');
                 toggleTray($table, $tray, expand);
             }
+
+            $target.data('expanded', expand);
 
         };
 
         var toggleTray = function ($table, $tray, expand) {
             var identity = $tray.data('identity');
             var $children = $table.find('.level-2[data-parent-identity=' + identity + ']');
+            var $grandChildren = $table.find('.level-3[data-grandparent-identity=' + identity + ']');
+            $children = $children.add($grandChildren);
 
             toggleIcon($tray.find('.group-icon'), expand); 
 
@@ -401,8 +403,6 @@ define([
                 $children.show();
             else
                 $children.hide();
-
-            $tray.data('expanded', expand);
         };
 
         var toggleIcon = function ($icon, expand) {

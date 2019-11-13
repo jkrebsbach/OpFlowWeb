@@ -81,7 +81,7 @@
                 <td colspan="6" class="col-md-6">Categories: {{CardCategory}}</td>
             </tr>
                 {{#each Children}}
-                <tr class="level-3 lightyellow" data-parent-identity="{{../Identity}}">
+                <tr class="level-3 lightyellow" data-grandparent-identity="{{../../Identity}}">
                     <td style="width: 50px;">
                         <label class="switch switch-sm" style="margin: 0px;">
                             <input data-type="peel" type="checkbox" data-tray-id="{{TrayItemID}}">
