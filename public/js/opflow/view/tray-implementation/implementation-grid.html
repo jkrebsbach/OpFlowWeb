@@ -9,6 +9,9 @@
         {{#each Implementation}}
         <div id="imp-{{@index}}" class="tab-pane">
             {{Overview}}
+            <a class="nav-link download-implementation-btn" href="#" title="Download template" data-target="{{@index}}">
+                <em class="fa fa-download"></em>
+            </a>
             <table class="table table-striped table-bordered">
                 <thead>
                     <tr>

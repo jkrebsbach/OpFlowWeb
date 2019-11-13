@@ -256,6 +256,7 @@ define(['jquery',
         $('#tray-group-pnl').on('click', '.remove-tray-group-btn', removeNewTrayGroup);
         $('#tray-group-pnl').on('click', '#group-save-btn', saveTrayGroupEdit);
         $('#schedule-rule-pnl').on('click', '#scheduling-rules-btn', saveScheduleRuleFilters);
+        $('#implementation-process').on('click', '.download-implementation-btn', downloadImplementationSteps);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -870,6 +871,15 @@ define(['jquery',
             var $dates = $('#scheduling-modal-pnl').html(compiledTraySchedulingModal(context)).find('.datepicker');
             $dates.datetimepicker({
                 format: 'MM/DD/YYYY'
+            });
+        };
+        var downloadImplementationSteps = function (e) {
+            var target = $(this).data('target');
+
+            trayRationalization.downloadImplementationSteps(target, function (data) {
+                var filename = 'Implementation Steps.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
             });
         };
 
