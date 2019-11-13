@@ -876,7 +876,7 @@ define(['jquery',
         var downloadImplementationSteps = function (e) {
             var target = $(this).data('target');
 
-            trayRationalization.downloadImplementationSteps(target, function (data) {
+            trayRationalization.getImplementationSteps(target, function (data) {
                 var filename = 'Implementation Steps.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);

@@ -38,6 +38,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getImplementationSteps: function (target, successCallback) {
+            opflowXhr.getFile(
+                '/api/trayproposal/implementation?' + $.param({
+                    target: target
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         getDashboardExport: function (successCallback) {
             opflowXhr.getFile(
                 '/api/trayproposal/dashboard/csv',
