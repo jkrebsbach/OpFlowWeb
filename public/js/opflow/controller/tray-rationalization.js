@@ -256,6 +256,7 @@ define(['jquery',
         $('#tray-group-pnl').on('click', '.remove-tray-group-btn', removeNewTrayGroup);
         $('#tray-group-pnl').on('click', '#group-save-btn', saveTrayGroupEdit);
         $('#schedule-rule-pnl').on('click', '#scheduling-rules-btn', saveScheduleRuleFilters);
+        $('#implementation-process').on('click', '.attachment-modal-btn', showImplementationModal);
         $('#implementation-process').on('click', '.download-implementation-btn', downloadImplementationSteps);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
@@ -283,6 +284,14 @@ define(['jquery',
 
             var target = $(this).data('type-id');
             uploadApprovalExecute(target);
+        });
+
+        // Event handler for Implementation attachment upload button
+        $('#implementation-upload-form').submit(function (e) {
+            e.preventDefault();
+
+            var target = $(this).data('target');
+            uploadImplementationExecute(target);
         });
 
         var step = window.getParameterByName('step');
@@ -872,6 +881,12 @@ define(['jquery',
             $dates.datetimepicker({
                 format: 'MM/DD/YYYY'
             });
+        };
+        var showImplementationModal = function (e) {
+            var target = $(this).data('target');
+            $('#implementation-upload-form').data('target', target);
+
+            $('#implementation-upload-modal').modal('show');
         };
         var downloadImplementationSteps = function (e) {
             var target = $(this).data('target');
@@ -1874,6 +1889,30 @@ define(['jquery',
                 typeId,
                 formData,
                 function(data) {
+                    $('#please-wait-modal').modal('hide');
+                    $('#import-file-source').val('');
+                    refreshPage(trayProposalId);
+                });
+        };
+        var uploadImplementationExecute = function (target) {
+            var fileSource = $('#implementation-file-source')[0];
+
+            if (fileSource.files.length == 0) {
+                alert('Please select a file to import');
+                return;
+            }
+
+            var file = fileSource.files[0];
+
+            var formData = new FormData();
+            formData.append('filename', file, file.name);
+
+            $('#implementation-upload-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
+            trayRationalization.putImplementation(target,
+                formData,
+                function (data) {
                     $('#please-wait-modal').modal('hide');
                     $('#import-file-source').val('');
                     refreshPage(trayProposalId);
