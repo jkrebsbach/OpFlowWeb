@@ -259,10 +259,15 @@ define(['jquery',
         $('#tray-group-pnl').on('click', '.remove-tray-group-btn', removeNewTrayGroup);
         $('#tray-group-pnl').on('click', '#group-save-btn', saveTrayGroupEdit);
         $('#schedule-rule-pnl').on('click', '#scheduling-rules-btn', saveScheduleRuleFilters);
+
         $('#implementation-process').on('click', '.attachment-modal-btn', showImplementationModal);
         $('#implementation-process').on('click', '.download-implementation-btn', downloadImplementationSteps);
         $('#implementation-process').on('click', '.download-implementation-file-btn', downloadImplementationAttachment);
         $('#implementation-process').on('click', '.delete-implementation-file-btn', deleteImplementationAttachment);
+        $('#communication-role').on('click', '.edit-communication-btn', editImplementationCommunication);
+        $('#communication-role').on('click', '.add-user-btn', addImplementationCommunication);
+        $('#communication-role').on('click', '.delete-user-btn', deleteImplementationCommunication);
+        $('#communication-role').on('click', '.save-communication-btn', saveImplementationCommunication);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -887,6 +892,29 @@ define(['jquery',
             $dates.datetimepicker({
                 format: 'MM/DD/YYYY'
             });
+        };
+        var addImplementationCommunication = function (e) {
+            e.preventDefault();
+
+            var $target = $(this).closest('.role-edit');
+            $('#tray-communication-select div').clone().appendTo($target);
+        };
+        var deleteImplementationCommunication = function (e) {
+            e.preventDefault();
+
+            $(this).closest('div').remove();
+        };
+        var saveImplementationCommunication = function (e) {
+            e.preventDefault();
+
+            alert('Not implemented');
+        };
+        var editImplementationCommunication = function (e) {
+            e.preventDefault();
+
+            var $tray = $(this).closest('tr');
+            $tray.find('.role-view').hide();
+            $tray.find('.role-edit').show();
         };
         var showImplementationModal = function (e) {
             var target = $(this).data('target');

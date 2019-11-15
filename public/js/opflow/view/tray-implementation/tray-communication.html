@@ -5,16 +5,102 @@
             <th>Tray Owner</th>
             <th>Tray Approver</th>
             <th>Tray User</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
         {{#each Proposals}}
         <tr>
             <td>{{TrayName}}</td>
-            <td>TRAY NAME</td>
-            <td>TRAY NAME</td>
-            <td>TRAY NAME</td>
+            <td>
+                <div class="role-view">
+                    <p>{{TrayOwner}}</p>
+                </div>
+                <div class="role-edit" style="display: none;">
+                    <select class="proposal-owner form-control">
+                        <option value="" initial-value="{{TrayOwnerID}}"></option>
+                        {{#each ../Users}}
+                        <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+            </td>
+            <td>
+                <div class="role-view">
+                    {{#each TrayApprovers}}
+                        <p>{{Title}} {{LastName}}, {{FirstName}}</p>
+                    {{/each}}
+                </div>
+                <div class="role-edit" style="display: none;">
+                    {{#each TrayApprovers}}
+                    <div>
+                        <select class="proposal-owner form-control">
+                            <option value="" initial-value="{{UserID}}"></option>
+                            {{#each ../../Users}}
+                            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+                            {{/each}}
+                        </select>
+                        <a class="nav-link delete-user-btn" href="#" title="Remove Individual">
+                            <em class="fa fa-trash"></em>
+                        </a>
+                    </div>
+                    {{/each}}
+
+                    <a class="nav-link add-user-btn" href="#" title="Add Tray Approver" data-target="{{TrayProposalID}}">
+                        <em class="fa fa-plus"></em>
+                    </a>
+                </div>
+            </td>
+            <td>
+                <div class="role-view">
+                    {{#each TrayUsers}}
+                    <p>{{Title}} {{LastName}}, {{FirstName}}</p>
+                    {{/each}}
+                </div>
+                <div class="role-edit" style="display: none;">
+                    {{#each TrayUsers}}
+                    <div>
+                        <select class="proposal-owner form-control">
+                            <option value="" initial-value="{{UserID}}"></option>
+                            {{#each ../../Users}}
+                            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+                            {{/each}}
+                        </select>
+                        <a class="nav-link delete-user-btn" href="#" title="Remove Individual">
+                            <em class="fa fa-trash"></em>
+                        </a>
+                    </div>
+                    {{/each}}
+
+                    <a class="nav-link add-user-btn" href="#" title="Add Tray User" data-target="{{TrayProposalID}}">
+                        <em class="fa fa-plus"></em>
+                    </a>
+                </div>
+            </td>
+            <td>
+                <div class="role-view">
+                    <a class="nav-link edit-communication-btn" href="#" title="Edit Tray Communication" data-target="{{TrayProposalID}}">
+                        <em class="fa fa-edit"></em>
+                    </a>
+                </div>
+                <div class="role-edit" style="display: none;">
+                    <a href="#" class="btn btn-xs btn-success save-communication-btn" style="">Save</a>
+                </div>
+            </td>
         </tr>
         {{/each}}
     </tbody>
 </table>
+<div id="tray-communication-select" style="display: none;">
+    <div>
+        <select class="form-control">
+            <option value=""></option>
+            {{#each Users}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+        <a class="nav-link delete-user-btn" href="#" title="Remove Individual">
+            <em class="fa fa-trash"></em>
+        </a>
+    </div>
+</div>
