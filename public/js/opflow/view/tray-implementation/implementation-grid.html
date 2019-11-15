@@ -18,7 +18,8 @@
             {{#each Attachments}}
         <div>
             {{Filename}}
-            <a class="nav-link download-implementation-file-btn" href="#" title="Download Attachment" data-file="{{AttachmentID}}">
+            <a class="nav-link download-implementation-file-btn" href="#" title="Download Attachment" 
+                data-filename="{{Filename}}" data-file="{{AttachmentID}}">
                 <em class="fa fa-download"></em>
             </a>
             <a class="nav-link delete-implementation-file-btn" href="#" title="Delete Attachment" data-file="{{AttachmentID}}">

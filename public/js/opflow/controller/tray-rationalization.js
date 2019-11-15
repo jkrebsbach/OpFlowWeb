@@ -901,9 +901,9 @@ define(['jquery',
         };
         var downloadImplementationAttachment = function (e) {
             var attachmentId = $(this).data('file');
+            var filename = $(this).data('filename');
 
             trayRationalization.getImplementationAttachment(attachmentId, function (data) {
-                var filename = 'Implementation Steps.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
             });
