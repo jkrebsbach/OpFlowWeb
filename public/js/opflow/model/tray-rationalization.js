@@ -635,6 +635,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateCommunicationRoles: function (trayProposalId, ownerId, approvers, users, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/communicationRoles?' + $.param({
+                    trayProposalId: trayProposalId
+                }),
+                {
+                    ownerId: ownerId,
+                    approvers: approvers,
+                    users: users
+                },
+                successCallback
+            );
+        },
+
         sendTrayNotification: function (trayProposalId, users, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/communication?' + $.param({

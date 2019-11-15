@@ -907,7 +907,29 @@ define(['jquery',
         var saveImplementationCommunication = function (e) {
             e.preventDefault();
 
-            alert('Not implemented');
+            var approvers = new Array();
+            var users = new Array();
+
+            var $tray = $(this).closest('tr');
+            var proposalId = $(this).data('tray');
+            var ownerId = $tray.find('.proposal-owner').val();
+
+            $.each($tray.find('div.approvers'), function (dom, idx) {
+                var approverId = $(dom).find('select').val();
+                if (approverId != '') {
+                    approvers.push(approverId);
+                }
+            });
+            $.each($tray.find('div.users'), function (dom, idx) {
+                var userId = $(dom).find('select').val();
+                if (userId != '') {
+                    users.push(userId);
+                }
+            });
+
+            trayRationalization.updateCommunicationRoles(proposalId, ownerId, approvers, users, function (data) {
+                alert('Success');
+            });
         };
         var editImplementationCommunication = function (e) {
             e.preventDefault();
