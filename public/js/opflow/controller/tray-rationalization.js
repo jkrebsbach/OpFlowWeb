@@ -911,6 +911,11 @@ define(['jquery',
         var deleteImplementationAttachment = function (e) {
             var attachmentId = $(this).data('file');
 
+            var proceed = confirm('Delete this attachment?');
+            if (!proceed) {
+                return;
+            }
+
             trayRationalization.deleteImplementationAttachment(attachmentId, function (data) {
                 var context = { Implementation: data };
                 $('#implementation-process').html(compiledImplementationGrid(context));
