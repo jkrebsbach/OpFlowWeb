@@ -31,7 +31,7 @@
                         <p>{{Title}} {{LastName}}, {{FirstName}}</p>
                     {{/each}}
                 </div>
-                <div class="role-edit" style="display: none;">
+                <div class="role-edit approvers" style="display: none;">
                     {{#each TrayApprovers}}
                     <div>
                         <select class="proposal-owner form-control">
@@ -57,7 +57,7 @@
                     <p>{{Title}} {{LastName}}, {{FirstName}}</p>
                     {{/each}}
                 </div>
-                <div class="role-edit" style="display: none;">
+                <div class="role-edit users" style="display: none;">
                     {{#each TrayUsers}}
                     <div>
                         <select class="proposal-owner form-control">
@@ -84,7 +84,7 @@
                     </a>
                 </div>
                 <div class="role-edit" style="display: none;">
-                    <a href="#" class="btn btn-xs btn-success save-communication-btn" data-target="{{TrayProposalID}}">Save</a>
+                    <a href="#" class="btn btn-xs btn-success save-communication-btn" data-tray="{{TrayProposalID}}">Save</a>
                 </div>
             </td>
         </tr>

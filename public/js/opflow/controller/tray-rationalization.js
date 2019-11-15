@@ -928,7 +928,7 @@ define(['jquery',
             });
 
             trayRationalization.updateCommunicationRoles(proposalId, ownerId, approvers, users, function (data) {
-                alert('Success');
+                $('#communication-role').html(compiledImplementationCommunication(data));
             });
         };
         var editImplementationCommunication = function (e) {
