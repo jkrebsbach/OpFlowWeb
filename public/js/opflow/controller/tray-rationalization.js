@@ -957,8 +957,8 @@ define(['jquery',
         };
         var showOrgChartModal = function (e) {
             var type = $(this).data('type');
-            var tray = $(this).data('tray');
-            $('#implementation-upload-form').data('target', tray);
+            var target = $(this).data('target');
+            $('#implementation-upload-form').data('target', target);
             $('#implementation-upload-form').data('type', type);
 
             $('#implementation-upload-modal').modal('show');

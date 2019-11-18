@@ -8,15 +8,25 @@
 <div class="tab-content">
     <div id="org-lead" class="tab-pane active">
         <input type="button" class="btn btn-info attachment-modal-btn" value="Upload Attachment" data-target="{{@index}}" data-type="L" />
-        {{#if OrgChart.Leadership}}
-        <img src="#" data-id="{{OrgChart.Leadership}}" class="img-thumbnail org-image lightbox-ref">
-        {{/if}}
+        {{#each OrgCharts}}
+        <div>
+            <img src="#" data-id="{{OrgChartID}}" class="img-thumbnail org-image lightbox-ref">
+            <a class="nav-link delete-org-chart-btn" href="#" title="Delete Org Chart" data-type="L" data-id="{{OrgChartID}}">
+                <em class="fa fa-trash"></em>
+            </a>
+        </div>
+        {{/each}}
     </div>
     {{#each Proposals}}
     <div id="org-{{@index}}" class="tab-pane">
         <input type="button" class="btn btn-info attachment-modal-btn" value="Upload Attachment" data-target="{{TrayProposalID}}" data-type="T" />
         {{#if OrgChart}}
-        <img src="#" data-id="{{OrgChart}}" class="img-thumbnail org-image lightbox-ref">
+        <div>
+            <img src="#" data-id="{{TrayProposalID}}" class="img-thumbnail org-image lightbox-ref">
+            <a class="nav-link delete-org-chart-btn" href="#" title="Delete Org Chart" data-type="T" data-id="{{TrayProposalID}}">
+                <em class="fa fa-trash"></em>
+            </a>
+        </div>
         {{/if}}
     </div>
     {{/each}}
