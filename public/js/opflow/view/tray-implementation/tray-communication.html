@@ -17,8 +17,8 @@
                     <p>{{TrayOwner}}</p>
                 </div>
                 <div class="role-edit" style="display: none;">
-                    <select class="proposal-owner form-control">
-                        <option value="" initial-value="{{TrayOwnerID}}"></option>
+                    <select class="proposal-owner initializable form-control" data-original-value="{{TrayOwnerUserID}}">
+                        <option value=""></option>
                         {{#each ../Users}}
                         <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
                         {{/each}}
@@ -32,10 +32,13 @@
                     {{/each}}
                 </div>
                 <div class="role-edit approvers" style="display: none;">
+                    <a class="nav-link add-user-btn" href="#" title="Add Tray Approver">
+                        <em class="fa fa-plus"></em>
+                    </a>
                     {{#each TrayApprovers}}
-                    <div>
-                        <select class="proposal-owner form-control">
-                            <option value="" initial-value="{{UserID}}"></option>
+                    <div class="form-inline">
+                        <select class="proposal-owner initializable form-control" data-original-value="{{UserID}}">
+                            <option value=""></option>
                             {{#each ../../Users}}
                             <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
                             {{/each}}
@@ -45,10 +48,6 @@
                         </a>
                     </div>
                     {{/each}}
-
-                    <a class="nav-link add-user-btn" href="#" title="Add Tray Approver">
-                        <em class="fa fa-plus"></em>
-                    </a>
                 </div>
             </td>
             <td>
@@ -58,10 +57,13 @@
                     {{/each}}
                 </div>
                 <div class="role-edit users" style="display: none;">
+                    <a class="nav-link add-user-btn" href="#" title="Add Tray User">
+                        <em class="fa fa-plus"></em>
+                    </a>
                     {{#each TrayUsers}}
-                    <div>
-                        <select class="proposal-owner form-control">
-                            <option value="" initial-value="{{UserID}}"></option>
+                    <div class="form-inline">
+                        <select class="proposal-owner initializable form-control" data-original-value="{{UserID}}">
+                            <option value=""></option>
                             {{#each ../../Users}}
                             <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
                             {{/each}}
@@ -71,10 +73,6 @@
                         </a>
                     </div>
                     {{/each}}
-
-                    <a class="nav-link add-user-btn" href="#" title="Add Tray User">
-                        <em class="fa fa-plus"></em>
-                    </a>
                 </div>
             </td>
             <td>
@@ -92,7 +90,7 @@
     </tbody>
 </table>
 <div id="tray-communication-select" style="display: none;">
-    <div>
+    <div class="form-inline">
         <select class="form-control">
             <option value=""></option>
             {{#each Users}}

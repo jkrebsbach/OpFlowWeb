@@ -914,13 +914,13 @@ define(['jquery',
             var proposalId = $(this).data('tray');
             var ownerId = $tray.find('.proposal-owner').val();
 
-            $.each($tray.find('div.approvers'), function (dom, idx) {
+            $.each($tray.find('div.approvers'), function (idx, dom) {
                 var approverId = $(dom).find('select').val();
                 if (approverId != '') {
                     approvers.push(approverId);
                 }
             });
-            $.each($tray.find('div.users'), function (dom, idx) {
+            $.each($tray.find('div.users'), function (idx, dom) {
                 var userId = $(dom).find('select').val();
                 if (userId != '') {
                     users.push(userId);
@@ -929,6 +929,11 @@ define(['jquery',
 
             trayRationalization.updateCommunicationRoles(proposalId, ownerId, approvers, users, function (data) {
                 $('#communication-role').html(compiledImplementationCommunication(data));
+
+                $.each($('#communication-role select.initializable'), function (index, select) {
+                    var $select = $(select);
+                    $select.val($select.data('original-value'));
+                });
             });
         };
         var editImplementationCommunication = function (e) {
