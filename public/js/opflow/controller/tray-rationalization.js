@@ -271,6 +271,7 @@ define(['jquery',
         $('#communication-role').on('click', '.delete-user-btn', deleteImplementationCommunication);
         $('#communication-role').on('click', '.save-communication-btn', saveImplementationCommunication);
         $('#communication-org').on('click', '.attachment-modal-btn', showOrgChartModal);
+        $('#communication-org').on('click', '.delete-org-chart-btn', deleteOrgChart);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -431,6 +432,7 @@ define(['jquery',
             setupConfiguration();
             setupScheduleRuleFilters(data.Rules);
 
+            loadOrgPhotos();
             loadVenn();
             loadAuditSummary();
         });
@@ -765,6 +767,18 @@ define(['jquery',
             });
 
         };
+        var loadOrgPhotos = function (e) {
+            var $orgImages = $('.org-image');
+
+            $.each($orgImages, function (index, orgImage) {
+                var type = $(orgImage).data('type');
+                var id = $(orgImage).data('id');
+
+                trayRationalization.getOrgChartBytes(type, id, function (data) {
+                    $(orgImage).attr('src', data.DocumentBytes);
+                });
+            });
+        };
         var editTraySchedule = function (e) {
             var $schedule = $(this).closest('tr');
             $schedule.find('.schedule-view').hide();
@@ -962,6 +976,21 @@ define(['jquery',
             $('#implementation-upload-form').data('type', type);
 
             $('#implementation-upload-modal').modal('show');
+        };
+        var deleteOrgChart = function (e) {
+            var proceed = confirm('Delete this file?');
+
+            if (!proceed)
+                return;
+
+            var type = $(this).data('type');
+            var target = $(this).data('id');
+            
+            trayRationalization.deleteOrgChart(type, target, function (data) {
+                $('#communication-org').html(compiledImplementationOrganization(data));
+
+                loadOrgPhotos();
+            });
         };
         var downloadImplementationSteps = function (e) {
             var target = $(this).data('target');
@@ -2029,6 +2058,8 @@ define(['jquery',
 
                         var context = { Proposals: data };
                         $('#implementation-org').html(compiledImplementationOrganization(context));
+
+                        loadOrgPhotos();
                     });
             }
         };

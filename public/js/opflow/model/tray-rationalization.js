@@ -348,6 +348,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getOrgChartBytes: function (type, id, successCallback) {
+            opflowXhr.withErrorHandler(
+                'get',
+                '/api/image/orgChart?' + $.param({
+                    type: type,
+                    id: id
+                }),
+                {
+                },
+                successCallback,
+                successCallback
+            );
+        },
+
         putTrayPhoto: function (trayProposalId, filePayload, successCallback) {
             opflowXhr.putFile(
                 '/api/trayproposal/trayPhoto/' + trayProposalId,
@@ -492,6 +506,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     tray: tray
                 }),
                 filePayload,
+                successCallback
+            );
+        },
+
+        deleteOrgChart: function (type, id, successCallback) {
+            opflowXhr.delete(
+                '/api/trayproposal/orgChart?' + $.param({
+                    type: type,
+                    id: id
+                }),
+                {},
                 successCallback
             );
         },
