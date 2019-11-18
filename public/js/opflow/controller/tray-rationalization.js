@@ -39,6 +39,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
         'text!opflow/view/tray-implementation/implementation-grid.html',
         'text!opflow/view/tray-implementation/tray-communication.html',
+        'text!opflow/view/tray-implementation/org-chart.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
@@ -68,7 +69,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
-        trayImplementationGrid, implementationCommunication,
+        trayImplementationGrid, implementationCommunication, implementationOrganization,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
@@ -103,6 +104,7 @@ define(['jquery',
 
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
         var compiledImplementationCommunication = hbr.compile(implementationCommunication);
+        var compiledImplementationOrganization = hbr.compile(implementationOrganization);
         var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
         var compiledTraySchedulingModalTemplate = hbr.compile(traySchedulingModalTemplate);
         var compiledTraySchedulingTemplate = hbr.compile(traySchedulingTemplate);
@@ -268,6 +270,7 @@ define(['jquery',
         $('#communication-role').on('click', '.add-user-btn', addImplementationCommunication);
         $('#communication-role').on('click', '.delete-user-btn', deleteImplementationCommunication);
         $('#communication-role').on('click', '.save-communication-btn', saveImplementationCommunication);
+        $('#communication-org').on('click', '.attachment-modal-btn', showOrgChartModal);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -300,8 +303,9 @@ define(['jquery',
         $('#implementation-upload-form').submit(function (e) {
             e.preventDefault();
 
+            var type = $(this).data('type');
             var target = $(this).data('target');
-            uploadImplementationExecute(target);
+            uploadImplementationExecute(type, target);
         });
 
         var step = window.getParameterByName('step');
@@ -392,6 +396,7 @@ define(['jquery',
 
             $('#implementation-process').html(compiledImplementationGrid(data));
             $('#communication-role').html(compiledImplementationCommunication(data));
+            $('#communication-org').html(compiledImplementationOrganization(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
@@ -946,6 +951,15 @@ define(['jquery',
         var showImplementationModal = function (e) {
             var target = $(this).data('target');
             $('#implementation-upload-form').data('target', target);
+            $('#implementation-upload-form').data('type', 'I');
+
+            $('#implementation-upload-modal').modal('show');
+        };
+        var showOrgChartModal = function (e) {
+            var type = $(this).data('type');
+            var tray = $(this).data('tray');
+            $('#implementation-upload-form').data('target', tray);
+            $('#implementation-upload-form').data('type', type);
 
             $('#implementation-upload-modal').modal('show');
         };
@@ -1979,7 +1993,7 @@ define(['jquery',
                     refreshPage(trayProposalId);
                 });
         };
-        var uploadImplementationExecute = function (target) {
+        var uploadImplementationExecute = function (type, target) {
             var fileSource = $('#implementation-file-source')[0];
 
             if (fileSource.files.length == 0) {
@@ -1995,16 +2009,28 @@ define(['jquery',
             $('#implementation-upload-modal').modal('hide');
             $('#please-wait-modal').modal('show');
 
-            trayRationalization.putImplementation(target,
-                formData,
-                function (data) {
-                    $('#please-wait-modal').modal('hide');
+            if (type == 'I') {
+                trayRationalization.putImplementation(target,
+                    formData,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
 
-                    var context = { Implementation: data };
-                    $('#implementation-process').html(compiledImplementationGrid(context));
+                        var context = { Implementation: data };
+                        $('#implementation-process').html(compiledImplementationGrid(context));
 
-                    $('a[href="#imp-0"]').tab('show');
-                });
+                        $('a[href="#imp-0"]').tab('show');
+                    });
+            } else {
+                trayRationalization.putOrgChart(type,
+                    target,
+                    formData,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var context = { Proposals: data };
+                        $('#implementation-org').html(compiledImplementationOrganization(context));
+                    });
+            }
         };
         var rotateTrayPhoto = function (e) {
             var trayProposalId = $(this).data('id');

@@ -1,0 +1,23 @@
+<ul class="nav nav-tabs">
+    <li class="active"><a data-toggle="tab" href="#org-lead">Leadership</a></li>
+    {{#each Proposals}}
+    <li><a data-toggle="tab" href="#org-{{@index}}">{{TrayName}}</a></li>
+    {{/each}}
+</ul>
+
+<div class="tab-content">
+    <div id="org-lead" class="tab-pane active">
+        <input type="button" class="btn btn-info attachment-modal-btn" value="Upload Attachment" data-target="{{@index}}" data-type="L" />
+        {{#if OrgChart.Leadership}}
+        <img src="#" data-id="{{OrgChart.Leadership}}" class="img-thumbnail org-image lightbox-ref">
+        {{/if}}
+    </div>
+    {{#each Proposals}}
+    <div id="org-{{@index}}" class="tab-pane">
+        <input type="button" class="btn btn-info attachment-modal-btn" value="Upload Attachment" data-target="{{TrayProposalID}}" data-type="T" />
+        {{#if OrgChart}}
+        <img src="#" data-id="{{OrgChart}}" class="img-thumbnail org-image lightbox-ref">
+        {{/if}}
+    </div>
+    {{/each}}
+</div>

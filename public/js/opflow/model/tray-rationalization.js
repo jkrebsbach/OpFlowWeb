@@ -484,6 +484,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        putOrgChart: function (type, tray, filePayload, successCallback) {
+            opflowXhr.putFile(
+                '/api/trayproposal/orgChart?' + $.param({
+                    type: type,
+                    tray: tray
+                }),
+                filePayload,
+                successCallback
+            );
+        },
         
         updateCaseAudit: function (trayProposalId, surgeryId, scrubTechUserId, target, successCallback) {
             opflowXhr.put(
