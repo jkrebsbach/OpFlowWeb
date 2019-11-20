@@ -12,10 +12,10 @@
         {{#each this}}
         <tr>
             <td>{{Phase}}</td>
-            <td>{{Activity}}</td>
+            <td>{{Message}}</td>
             <td>{{TrayName}}</td>
             <td>{{Sender}}</td>
-            <td>{{InsertTimestamp}}</td>
+            <td>{{formatDate InsertTimestamp 'M/D/YYYY'}}</td>
         </tr>
         {{/each}}
     </tbody>
