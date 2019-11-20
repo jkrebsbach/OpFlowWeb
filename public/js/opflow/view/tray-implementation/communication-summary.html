@@ -29,6 +29,7 @@
             <th>
                 Comments
             </th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -40,7 +41,22 @@
             <td>{{Sender}}</td>
             <td>{{formatDate InsertTimestamp 'M/D/YYYY'}}</td>
             <td>
-                <textarea />
+                <div class="role-view">
+                    {{Comments}}
+                </div>
+                <div class="role-edit" style="display: none;">
+                    <textarea class="comments">{{Comments}}</textarea>
+                </div>
+            </td>
+            <td>
+                <div class="role-view">
+                    <a class="nav-link edit-communication-btn" href="#" title="Edit Tray Communication">
+                        <em class="fa fa-edit"></em>
+                    </a>
+                </div>
+                <div class="role-edit" style="display: none;">
+                    <a href="#" class="btn btn-xs btn-success save-communication-btn" data-id="{{CommunicationID}}">Save</a>
+                </div>
             </td>
         </tr>
         {{/each}}

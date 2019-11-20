@@ -283,6 +283,8 @@ define(['jquery',
         $('#communication-org').on('click', '.delete-org-chart-btn', deleteOrgChart);
         $('#communication-history').on('click', '.sort-arrow', sortCommunicationHistory);
         $('#communication-history').on('change', 'select', loadCommunicationSummary);
+        $('#communication-history').on('click', '.edit-communication-btn', editImplementationCommunication);
+        $('#communication-history').on('click', '.save-communication-btn', saveCommunicationComments);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -1760,6 +1762,18 @@ define(['jquery',
                 }
 
                 $('#communication-history-pnl').html(compiledCommunicationSummary(data));
+            });
+        };
+
+        var saveCommunicationComments = function (e) {
+            e.preventDefault();
+
+            var $message = $(this).closest('tr');
+            var communicationId = $(this).data('id');
+            var comments = $message.find('.comments').val();
+
+            trayRationalization.updateCommunicationComments(communicationId, comments, function (data) {
+                loadCommunicationSummary();
             });
         };
 
