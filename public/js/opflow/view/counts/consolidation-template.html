@@ -1,0 +1,18 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tray</th>
+            <th>Opened</th>
+            <th>Feedback</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Trays}}
+        <tr>
+            <td>{{TrayItems.0.TrayName}}</td>
+            <td>{{TrayOpened}}</td>
+            <td>{{Feedback}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

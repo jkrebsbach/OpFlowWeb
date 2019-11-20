@@ -14,14 +14,16 @@ define([
     'text!opflow/view/counts/tray-questions-template.html',
     'text!opflow/view/dashboard/use-counts.html',
     'text!opflow/view/dashboard/tray-audit-overview.html',
-    'text!opflow/view/tray-rationalization/tray-configuration-item-list.html'
+    'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
+    'text!opflow/view/counts/consolidation-template.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
     trayQuestionsTemplate,
     cardItemUseCountTemplate,
     trayAuditTemplate,
-    trayRationalizationTemplate) {
+    trayRationalizationTemplate,
+    consolidationTemplate) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -29,7 +31,6 @@ define([
 
         var tabOpen = false;
         var activeCountTab = null;
-        var activeCategoryTab = null;
         var slidersObjects = {};
 
         var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
@@ -37,6 +38,7 @@ define([
         var compiledTrayAuditTemplate = hbr.compile(trayAuditTemplate);
         var compiledTrayRationalizationTemplate = hbr.compile(trayRationalizationTemplate);
         var compiledNewItemModalTemplate = hbr.compile(newItemModalTemplate);
+        var compiledConsolidationTemplate = hbr.compile(consolidationTemplate);
 
         var reloadCountsModal = null;
 
@@ -842,6 +844,8 @@ define([
                     // reset sliders
                     slidersObjects = {};
 
+                    $('#consolidation').html(compiledConsolidationTemplate(data));
+
                     setupTab($('#supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
                     setupTab($('#instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 
@@ -899,7 +903,6 @@ define([
                     $('#categories-tab-bar').on('shown.bs.tab', function (e) {
                         // https://github.com/seiyria/bootstrap-slider/issues/396 - seiyria ticks not rendering in modal properly
                         initSliders();
-                        activeCategoryTab = e.target.hash;
                     });
 
                     $('#counts-tab').on('shown.bs.tab', function (e) {
