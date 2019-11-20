@@ -70,7 +70,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
-        trayImplementationGrid, implementationCommunication, implementationOrganization, implementationCommunication,
+        trayImplementationGrid, implementationCommunication, implementationOrganization, implementationCommunicationSummary,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
@@ -106,7 +106,7 @@ define(['jquery',
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
         var compiledImplementationCommunication = hbr.compile(implementationCommunication);
         var compiledImplementationOrganization = hbr.compile(implementationOrganization);
-        var compiledCommunicationSummary = hbr.compile(implementationCommunication);
+        var compiledCommunicationSummary = hbr.compile(implementationCommunicationSummary);
 
         var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
         var compiledTraySchedulingModalTemplate = hbr.compile(traySchedulingModalTemplate);
