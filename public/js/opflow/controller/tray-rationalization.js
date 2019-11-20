@@ -149,6 +149,9 @@ define(['jquery',
         var dashboardSortField = null;
         var dashboardSortDir = null;
 
+        var historySortField = null;
+        var historySortDir = null;
+
     /**
      * Initialize the page.
      * @return void
@@ -275,6 +278,7 @@ define(['jquery',
         $('#communication-role').on('click', '.save-communication-btn', saveImplementationCommunication);
         $('#communication-org').on('click', '.attachment-modal-btn', showOrgChartModal);
         $('#communication-org').on('click', '.delete-org-chart-btn', deleteOrgChart);
+        $('#communication-history').on('click', '.sort-arrow', sortCommunicationHistory);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -1725,10 +1729,24 @@ define(['jquery',
             });
         };
 
+        var sortCommunicationHistory = function (e) {
+            e.preventDefault();
+            
+            var $target = $(this);
+            historySortField = $target.data('sort-by');
+            historySortDir = $target.data('sort-dir');
+
+            loadCommunicationSummary();
+        };
+
         var loadCommunicationSummary = function () {
             var $communication = $('#communication-history');
 
             trayRationalization.getCommunicationSummary(null, function (data) {
+                if (historySortField != null) {
+                    data.Communication = _.orderBy(data.Communication, [historySortField], [historySortDir]);
+                }
+
                 $communication.html(compiledCommunicationSummary(data));
             });
         };

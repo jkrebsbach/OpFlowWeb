@@ -1,15 +1,35 @@
 <table class="table">
     <thead>
         <tr>
-            <th>Phase</th>
-            <th>Activity</th>
-            <th>Tray(s)</th>
-            <th>Sender</th>
-            <th>Sent Date</th>
+            <th>
+                Phase
+                <a href="#" class="sort-arrow" data-sort-by="Phase" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Phase" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Activity
+                <a href="#" class="sort-arrow" data-sort-by="Message" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Message" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Tray(s)
+                <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Sender
+                <a href="#" class="sort-arrow" data-sort-by="Sender" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Sender" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Sent Date
+                <a href="#" class="sort-arrow" data-sort-by="InsertTimestamp" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="InsertTimestamp" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
         </tr>
     </thead>
     <tbody>
-        {{#each this}}
+        {{#each Communication}}
         <tr>
             <td>{{Phase}}</td>
             <td>{{Message}}</td>
