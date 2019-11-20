@@ -854,7 +854,7 @@ define([
             var feedback = $tray.find('.feedback').val();
 
             surgery.updateTrayFeedback(surgeryId, trayId, feedback, function (data) {
-                alert('aaa zzz');
+                $('#consolidation').html(compiledConsolidationTemplate(data));
             });
         };
 

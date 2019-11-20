@@ -632,7 +632,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
 
         updateTrayFeedback: function (surgeryId, trayId, feedback, successCallback) {
             opflowXhr.post(
-                '/api/surgery/feedback?' + $.param(
+                '/api/surgery/trayFeedback?' + $.param(
                     {
                         surgeryId: surgeryId,
                         trayId: trayId
