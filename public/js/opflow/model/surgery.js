@@ -628,9 +628,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        updateTrayFeedback: function (surgeryId, trayId, feedback, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/feedback?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        trayId: trayId
+                    }),
+                {
+                    Feedback: feedback
+                },
+                successCallback
+            );
+
         }
-
-
         
     };
 });

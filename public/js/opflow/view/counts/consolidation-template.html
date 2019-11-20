@@ -4,14 +4,32 @@
             <th>Tray</th>
             <th>Opened</th>
             <th>Feedback</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
         {{#each Trays}}
-        <tr>
+        <tr data-tray="{{TrayID}}">
             <td>{{TrayItems.0.TrayName}}</td>
             <td>{{TrayOpened}}</td>
-            <td>{{Feedback}}</td>
+            <td>
+                <div class="role-view">
+                    {{Feedback}}
+                </div>
+                <div class="role-edit" style="display: none;">
+                    <textarea class="feedback">{{Feedback}}</textarea>
+                </div>
+            </td>
+            <td>
+                <div class="role-view">
+                    <a class="nav-link edit-btn" href="#" title="Edit Tray Communication">
+                        <em class="fa fa-edit"></em>
+                    </a>
+                </div>
+                <div class="role-edit" style="display: none;">
+                    <a href="#" class="btn btn-xs btn-success save-btn" data-id="{{CommunicationID}}">Save</a>
+                </div>
+            </td>
         </tr>
         {{/each}}
     </tbody>

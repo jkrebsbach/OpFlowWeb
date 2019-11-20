@@ -95,6 +95,20 @@ define([
             updateNewTrayOptions();
         });
 
+        $('#consolidation').on('click', '.edit-btn', function (e) {
+            e.preventDefault();
+            var $tray = $(this).closest('tr');
+            $tray.find('.role-view').hide();
+            $tray.find('.role-edit').show();
+        });
+
+        $('#consolidation').on('click', '.save-btn', function (e) {
+            e.preventDefault();
+            var $tray = $(this).closest('tr');
+
+            saveTrayFeedback($tray);
+        });
+
         $('#tray-questions-modal').on('click', '#save-tray-questions-btn', saveTrayQuestions);
 
         var $selectCounts = $('#select-counts-pnl');
@@ -833,6 +847,15 @@ define([
                         reloadCounts();
                     });
             }
+        };
+
+        var saveTrayFeedback = function ($tray) {
+            var trayId = $tray.data('tray');
+            var feedback = $tray.find('.feedback').val();
+
+            surgery.updateTrayFeedback(surgeryId, trayId, feedback, function (data) {
+                alert('aaa zzz');
+            });
         };
 
         /*
