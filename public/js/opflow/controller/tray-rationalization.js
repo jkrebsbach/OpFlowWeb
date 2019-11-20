@@ -285,6 +285,7 @@ define(['jquery',
         $('#communication-history').on('change', 'select', loadCommunicationSummary);
         $('#communication-history').on('click', '.edit-communication-btn', editImplementationCommunication);
         $('#communication-history').on('click', '.save-communication-btn', saveCommunicationComments);
+        $('#communication-history').on('click', '#new-communication-btn', newCommunication);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -1775,6 +1776,12 @@ define(['jquery',
             trayRationalization.updateCommunicationComments(communicationId, comments, function (data) {
                 loadCommunicationSummary();
             });
+        };
+
+        var newCommunication = function (e) {
+            e.preventDefault();
+
+            alert('Load the new communication modal');
         };
 
         var loadDetail = function() {
