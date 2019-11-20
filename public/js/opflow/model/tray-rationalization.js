@@ -659,11 +659,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getCommunicationSummary: function (trayProposalId, successCallback) {
-            opflowXhr.get(
+        getCommunicationSummary: function (trayProposalIds, phaseId, userId, successCallback) {
+            opflowXhr.post(
                 '/api/trayproposal/communication',
                 {
-                    trayProposalId: trayProposalId
+                    trayProposalIds: trayProposalIds,
+                    phaseId: phaseId,
+                    userId: userId
                 },
                 successCallback
             );

@@ -40,6 +40,7 @@ define(['jquery',
         'text!opflow/view/tray-implementation/implementation-grid.html',
         'text!opflow/view/tray-implementation/tray-communication.html',
         'text!opflow/view/tray-implementation/org-chart.html',
+        'text!opflow/view/tray-implementation/communication-header.html',
         'text!opflow/view/tray-implementation/communication-summary.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal-template.html',
@@ -70,7 +71,8 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
-        trayImplementationGrid, implementationCommunication, implementationOrganization, implementationCommunicationSummary,
+        trayImplementationGrid, implementationCommunication, implementationOrganization,
+        implementationCommunicationHeader, implementationCommunicationSummary,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
@@ -106,6 +108,7 @@ define(['jquery',
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
         var compiledImplementationCommunication = hbr.compile(implementationCommunication);
         var compiledImplementationOrganization = hbr.compile(implementationOrganization);
+        var compiledCommunicationHeader = hbr.compile(implementationCommunicationHeader);
         var compiledCommunicationSummary = hbr.compile(implementationCommunicationSummary);
 
         var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
@@ -279,6 +282,7 @@ define(['jquery',
         $('#communication-org').on('click', '.attachment-modal-btn', showOrgChartModal);
         $('#communication-org').on('click', '.delete-org-chart-btn', deleteOrgChart);
         $('#communication-history').on('click', '.sort-arrow', sortCommunicationHistory);
+        $('#communication-history').on('change', 'select', loadCommunicationSummary);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -369,12 +373,14 @@ define(['jquery',
             $('#please-wait-modal').modal('hide');
 
             proposals = data.Proposals;
+            phases = data.Phases;
             specialties = data.Specialties;
             categories = data.Categories;
             cardCategories = data.CardCategories;
             trayGroups = data.TrayGroups;
             eponyms = data.Eponyms;
             types = data.Types;
+            users = data.Users;
             surgeons = data.Surgeons;
             trays = data.Trays;
             collections = data.Collections;
@@ -405,6 +411,7 @@ define(['jquery',
             $('#implementation-process').html(compiledImplementationGrid(data));
             $('#communication-role').html(compiledImplementationCommunication(data));
             $('#communication-org').html(compiledImplementationOrganization(data));
+            $('#communication-history').html(compiledCommunicationHeader(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
@@ -432,6 +439,8 @@ define(['jquery',
 
             $('#tray-audit-summary-header .select2').select2({ width: '400px' })
                 .on('change', loadAuditSummary);
+
+            $('#communication-history .select2').select2({ width: '400px' });
 
             $('#schedule-rule-pnl .select2').select2({ width: '400px' });
             $('a[href="#imp-0"]').tab('show');
@@ -548,12 +557,12 @@ define(['jquery',
         };
 
         var filterDashboard = function (e) {
-            var phases = $('#dashboard-phase').val();
+            var phaseFilters = $('#dashboard-phase').val();
             var context = { Proposals: proposals };
-            if (phases != null && phases.length > 0) {
+            if (phaseFilters != null && phaseFilters.length > 0) {
                 context.Proposals = new Array();
 
-                $.each(phases, function (idx, phase) {
+                $.each(phaseFilters, function (idx, phase) {
                     var phaseId = null;
                     if (phase != '')
                         phaseId = parseInt(phase);
@@ -935,7 +944,7 @@ define(['jquery',
             e.preventDefault();
 
             var approvers = new Array();
-            var users = new Array();
+            var communicationUsers = new Array();
 
             var $tray = $(this).closest('tr');
             var proposalId = $(this).data('tray');
@@ -950,11 +959,11 @@ define(['jquery',
             $.each($tray.find('div.users'), function (idx, dom) {
                 var userId = $(dom).find('select').val();
                 if (userId != '') {
-                    users.push(userId);
+                    communicationUsers.push(userId);
                 }
             });
 
-            trayRationalization.updateCommunicationRoles(proposalId, ownerId, approvers, users, function (data) {
+            trayRationalization.updateCommunicationRoles(proposalId, ownerId, approvers, communicationUsers, function (data) {
                 $('#communication-role').html(compiledImplementationCommunication(data));
 
                 $.each($('#communication-role select.initializable'), function (index, select) {
@@ -1404,19 +1413,19 @@ define(['jquery',
             e.preventDefault();
 
             var trayProposalId = $(this).data('tray-id');
-            var users = new Array();
+            var notificationUsers = new Array();
 
             var $table = $('#scheduling-communication-table');
             $.each($table.find('.user-notification:checked'), function (dom, idx) {
-                users.push($(dom).data('user-id'));
+                notificationUsers.push($(dom).data('user-id'));
             });
 
-            if (users.length == 0) {
+            if (notificationUsers.length == 0) {
                 alert('No users selected for notification');
                 return;
             }
 
-            trayRationalization.sendTrayNotification(trayProposalId, users, function (data) {
+            trayRationalization.sendTrayNotification(trayProposalId, notificationUsers, function (data) {
                 $('#tray-communication-modal').modal('hide');
 
                 alert('Notification sent');
@@ -1741,13 +1750,16 @@ define(['jquery',
 
         var loadCommunicationSummary = function () {
             var $communication = $('#communication-history');
+            var phaseId = $communication.find('.history-phase').val();
+            var trays = $communication.find('.history-tray').val();
+            var senderId = $communication.find('.history-sender').val();
 
-            trayRationalization.getCommunicationSummary(null, function (data) {
+            trayRationalization.getCommunicationSummary(trays, phaseId, senderId, function (data) {
                 if (historySortField != null) {
                     data.Communication = _.orderBy(data.Communication, [historySortField], [historySortDir]);
                 }
 
-                $communication.html(compiledCommunicationSummary(data));
+                $('#communication-history-pnl').html(compiledCommunicationSummary(data));
             });
         };
 

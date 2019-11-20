@@ -1,0 +1,32 @@
+<div class="row">
+    <div class="col-sm-4">
+        Phase
+        <select class="summary-filter form-control history-phase">
+            <option value="">All</option>
+            {{#each Phases}}
+            <option value="{{TrayProposalPhaseID}}">{{TrayProposalPhaseDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-4">
+        Tray
+        <select class="summary-filter select2 history-tray" multiple="multiple">
+            {{#each Proposals}}
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-4">
+        Sender
+        <select class="summary-filter form-control history-sender">
+            <option value="">All</option>
+            {{#each Users}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+
+<div id="communication-history-pnl">
+    Loading Communication...
+</div>
