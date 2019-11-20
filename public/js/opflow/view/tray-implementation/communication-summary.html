@@ -1,0 +1,22 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Phase</th>
+            <th>Activity</th>
+            <th>Tray(s)</th>
+            <th>Sender</th>
+            <th>Sent Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr>
+            <td>{{Phase}}</td>
+            <td>{{Activity}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{Sender}}</td>
+            <td>{{InsertTimestamp}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

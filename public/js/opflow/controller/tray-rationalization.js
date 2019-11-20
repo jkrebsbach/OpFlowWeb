@@ -40,6 +40,7 @@ define(['jquery',
         'text!opflow/view/tray-implementation/implementation-grid.html',
         'text!opflow/view/tray-implementation/tray-communication.html',
         'text!opflow/view/tray-implementation/org-chart.html',
+        'text!opflow/view/tray-implementation/communication-summary.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
@@ -69,7 +70,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
-        trayImplementationGrid, implementationCommunication, implementationOrganization,
+        trayImplementationGrid, implementationCommunication, implementationOrganization, implementationCommunication,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
@@ -105,6 +106,8 @@ define(['jquery',
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
         var compiledImplementationCommunication = hbr.compile(implementationCommunication);
         var compiledImplementationOrganization = hbr.compile(implementationOrganization);
+        var compiledCommunicationSummary = hbr.compile(implementationCommunication);
+
         var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
         var compiledTraySchedulingModalTemplate = hbr.compile(traySchedulingModalTemplate);
         var compiledTraySchedulingTemplate = hbr.compile(traySchedulingTemplate);
@@ -695,6 +698,7 @@ define(['jquery',
 
                 toggleApprovalFilter();
                 loadDetail();
+                loadCommunicationSummary();
 
                 if (data.ReadOnly) {
                     $('#tray-configuration-list').find('input, select, textarea').attr('disabled', 'disabled');
@@ -1718,6 +1722,14 @@ define(['jquery',
             analytics.concordanceReport(null, null, null, trayIds, null, 'U', 'instrument_name', function(data) {
                 var $report = $('#detail-report-tray-concordance');
                 $report.html(compiledHorizontalOutputTemplate(data));
+            });
+        };
+
+        var loadCommunicationSummary = function () {
+            var $communication = $('#communication-history');
+
+            trayRationalization.getCommunicationSummary(null, function (data) {
+                $communication.html(compiledCommunicationSummary(data));
             });
         };
 
