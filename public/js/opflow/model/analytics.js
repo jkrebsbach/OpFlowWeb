@@ -89,6 +89,21 @@ define([
             );
         },
 
+        vendorTrayRationalization: function (specialtyId, surgeonId, trayId, cardCategoryId, minSize, order, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/vendorTrayRationalization',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    trayId: trayId,
+                    cardCategoryId: cardCategoryId,
+                    minSize: minSize,
+                    order: order
+                },
+                successCallback
+            );
+        },
+
         trayScope: function(specialtyId, surgeonId, trayId, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayScope',
@@ -284,6 +299,21 @@ define([
         trayRationalizationExport: function (specialtyId, surgeonId, trayId, cardCategoryId, minSize, type, order, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayRationalization/' + type,
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    trayId: trayId,
+                    cardCategoryId: cardCategoryId,
+                    minSize: minSize,
+                    order: order
+                },
+                successCallback
+            );
+        },
+
+        vendorTrayRationalizationExport: function (specialtyId, surgeonId, trayId, cardCategoryId, minSize, type, order, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/vendorTrayRationalization/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,

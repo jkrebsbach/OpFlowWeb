@@ -15,6 +15,7 @@ define([
     'text!opflow/view/analytics/tray-consolidation-template.html',
     'text!opflow/view/analytics/tray-consolidation-list.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
+    'text!opflow/view/analytics/vendor-tray-rationalization-template.html',
     'text!opflow/view/analytics/tray-scope-template.html',
     'text!opflow/view/analytics/supply-cost-template.html',
     'text!opflow/view/analytics/instrument-usage-template.html',
@@ -40,6 +41,7 @@ define([
     trayConsolidationTemplate,
     trayConsolidationList,
     trayRationalizationTemplate,
+    vendorTrayRationalizationTemplate,
     trayScopeTemplate,
     supplyCostTemplate,
     instrumentUsageTemplate,
@@ -57,6 +59,7 @@ define([
     var compiledTrayConsolidation = hbr.compile(trayConsolidationTemplate);
     var compiledTrayConsolidationList = hbr.compile(trayConsolidationList);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
+    var compiledVendorTrayRationalization = hbr.compile(vendorTrayRationalizationTemplate);
     var compiledTrayScope = hbr.compile(trayScopeTemplate);
     var compiledSupplyCost = hbr.compile(supplyCostTemplate);
     var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
@@ -91,6 +94,7 @@ define([
             renderCountSummaryByCard(data);
             renderTrayConsolidation(data);
             renderTrayRationalization(data);
+            renderVendorTrayRationalization(data);
             renderTrayScope(data);
             renderInstrumentUsage(data);
             renderConcordanceReport(data);
@@ -608,7 +612,66 @@ define([
                     download(data, filename, contentType);
                 });
         }
-    };
+        };
+
+        var renderVendorTrayRationalization = function (data) {
+            var $report = $('#report-content').find('.embedded-report[data-report="Vendor Tray Rationalization"]');
+            $report.html(compiledVendorTrayRationalization(data.Parameters));
+            $report.find('.select2').select2({ width: '400px' })
+                .on('change', refreshVendorTrayRationalizationData);
+
+            $report.on('click', '.run-report', renderVendorTrayRationalizationData);
+        };
+
+        var refreshVendorTrayRationalizationData = function () {
+            var $vendorTrayRationalization = $('#report-content').find('.embedded-report[data-report="Vendor Tray Rationalization"]');
+            var specialtyId = $vendorTrayRationalization.find('.rationalization-specialty').val();
+
+            refreshSurgeon(specialtyId, $vendorTrayRationalization.find('.rationalization-surgeon'));
+        };
+
+        var renderVendorTrayRationalizationData = function () {
+            var $target = $(this);
+            var $trayRationalization = $('#report-content').find('.embedded-report[data-report="Vendor Tray Rationalization"]');
+            var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
+            var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
+            var trayId = $trayRationalization.find('.rationalization-tray').val();
+            var cardCategoryId = $trayRationalization.find('.rationalization-card-category').val();
+            var minSize = $trayRationalization.find('.rationalization-min-size').val();
+            var order = $trayRationalization.find('.rationalization-order').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.vendorTrayRationalization(specialtyId,
+                    surgeonId,
+                    trayId,
+                    cardCategoryId,
+                    minSize,
+                    order,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#tray-rationalization');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.vendorTrayRationalizationExport(specialtyId,
+                    surgeonId,
+                    trayId,
+                    cardCategoryId,
+                    minSize,
+                    type,
+                    order,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Tray Rationalization.pdf';
+                        var contentType = 'data: application/pdf';
+                        download(data, filename, contentType);
+                    });
+            }
+        };
 
     var renderTrayScope = function(data) {
          var $trayScope = $('#report-content').find('.embedded-report[data-report="Tray Scope Report"]');
