@@ -776,7 +776,8 @@ define([
                 caseProfiles.push(caseProfile);
             });
 
-            trayRationalization.updateScheduleCase(surgeryId, [trayProposalId], caseProfiles, function (data) {
+            var scheduleTrays = [{ TrayProposalID: trayProposalId }];
+            trayRationalization.updateScheduleCase(surgeryId, scheduleTrays, caseProfiles, function (data) {
                 alert('Saved');
             });
         };
