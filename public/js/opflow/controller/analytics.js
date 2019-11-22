@@ -716,7 +716,7 @@ define([
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
-                        var $report = $('#tray-rationalization');
+                        var $report = $('#vendor-tray-rationalization');
                         $report.html(compiledReportOutputTemplate(data));
                     });
             } else {
@@ -735,7 +735,7 @@ define([
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
-                        var filename = 'Tray Rationalization.pdf';
+                        var filename = 'Vendor Tray Rationalization.pdf';
                         var contentType = 'data: application/pdf';
                         download(data, filename, contentType);
                     });
