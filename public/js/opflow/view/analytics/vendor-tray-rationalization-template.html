@@ -61,7 +61,7 @@
     </div>
     <div class="col col-2 col-lg-2">
         Case Profile
-        <select class="rationalization-profile form-control">
+        <select class="rationalization-profile select2">
             <option value=""></option>
             {{#each CaseProfiles}}
             <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
@@ -70,13 +70,13 @@
     </div>
     <div class="col col-2 col-lg-2">
         Question
-        <select class="rationalization-question form-control">
+        <select class="rationalization-question select2">
             <option value="">Choose Case Profile</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">
         Answer
-        <select class="rationalization-tray form-control">
+        <select class="rationalization-answer select2">
             <option value="">Choose Question</option>
         </select>
     </div>

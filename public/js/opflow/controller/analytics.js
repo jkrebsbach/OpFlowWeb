@@ -76,6 +76,7 @@ define([
     
     var surgeons;
     var proposedTrays;
+    var caseProfiles;
 
     var init = function() {
         var $contentAppHeading = $('#content-app-heading');
@@ -91,6 +92,7 @@ define([
 
             surgeons = data.Parameters.Surgeons;
             proposedTrays = data.Parameters.ProposedTrays;
+            caseProfiles = data.Parameters.CaseProfiles;
 
             renderCountSummary(data);
             renderCountSummaryByCard(data);
@@ -110,6 +112,48 @@ define([
                 format: 'MM/DD/YYYY'
             });
         });
+    };
+
+    var refreshQuestions = function(caseProfileId, $questionSelect) {
+        var caseProfile = $questionSelect.data('case-profile-id');
+        
+        if (caseProfileId == caseProfile)
+            return;
+        
+        $questionSelect.data('case-profile-id', caseProfileId);
+        
+        $questionSelect.empty();
+        var questions = _.first(caseProfiles, { CaseProfileID: caseProfileId }).Questions;
+
+        $.each(questions, function(idx, question) {
+            var questionData = new Option(question.Question, question.QuestionID, false, false);
+            $questionSelect.append(questionData);
+        });
+        
+        $questionSelect.val('');
+        $questionSelect.trigger('change');
+    };
+
+    var refreshAnswers = function(caseProfileId, questionId, $answerSelect) {
+        var question = $answerSelect.data('question-id');
+        
+        if (questionId == question)
+            return;
+        
+        $answerSelect.data('question-id', questionId);
+        
+        $answerSelect.empty();
+
+        var questions = _.first(caseProfiles, { CaseProfileID: caseProfileId }).Questions;
+        var answers = _.first(questions, { QuestionID: questionId }).Answers;
+
+        $.each(answers, function(idx, answer) {
+            var answerData = new Option(answer.Answer, answer.AnswerID, false, false);
+            $answerSelect.append(answerData);
+        });
+        
+        $answerSelect.val('');
+        $answerSelect.trigger('change');
     };
 
     var refreshSurgeon = function(specialtyId, $surgeonSelect) {
@@ -632,8 +676,12 @@ define([
         var refreshVendorTrayRationalizationData = function () {
             var $vendorTrayRationalization = $('#report-content').find('.embedded-report[data-report="Vendor Tray Rationalization"]');
             var specialtyId = $vendorTrayRationalization.find('.rationalization-specialty').val();
+            var caseProfileId = $vendorTrayRationalization.find('.rationalization-profile').val();
+            var questionId = $vendorTrayRationalization.find('.rationalization-question').val();
 
             refreshSurgeon(specialtyId, $vendorTrayRationalization.find('.rationalization-surgeon'));
+            refreshQuestions(caseProfileId, $vendorTrayRationalization.find('.rationalization-question'));
+            refreshAnswers(caseProfileId, questionId, $vendorTrayRationalization.find('.rationalization-answer'));
         };
 
         var renderVendorTrayRationalizationData = function () {
@@ -644,6 +692,11 @@ define([
             var trayId = $trayRationalization.find('.rationalization-tray').val();
             var cardCategoryId = $trayRationalization.find('.rationalization-card-category').val();
             var minSize = $trayRationalization.find('.rationalization-min-size').val();
+            var startDate = $trayRationalization.find('.rationalization-start-date').val();
+            var endDate = $trayRationalization.find('.rationalization-end-date').val();
+            var caseProfileId = $trayRationalization.find('.rationalization-case-profile').val();
+            var questionId = $trayRationalization.find('.rationalization-question').val();
+            var answerId = $trayRationalization.find('.rationalization-answer').val();
             var order = $trayRationalization.find('.rationalization-order').val();
 
             var type = $target.data('type');
@@ -654,6 +707,11 @@ define([
                     trayId,
                     cardCategoryId,
                     minSize,
+                    startDate,
+                    endDate,
+                    caseProfileId,
+                    questionId,
+                    answerId,
                     order,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
@@ -667,6 +725,11 @@ define([
                     trayId,
                     cardCategoryId,
                     minSize,
+                    startDate,
+                    endDate,
+                    caseProfileId,
+                    questionId,
+                    answerId,
                     type,
                     order,
                     function (data) {
