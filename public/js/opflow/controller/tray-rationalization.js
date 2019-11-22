@@ -42,6 +42,7 @@ define(['jquery',
         'text!opflow/view/tray-implementation/org-chart.html',
         'text!opflow/view/tray-implementation/communication-header.html',
         'text!opflow/view/tray-implementation/communication-summary.html',
+        'text!opflow/view/tray-implementation/implementation-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
@@ -72,7 +73,7 @@ define(['jquery',
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
         trayImplementationGrid, implementationCommunication, implementationOrganization,
-        implementationCommunicationHeader, implementationCommunicationSummary,
+        implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
@@ -110,6 +111,7 @@ define(['jquery',
         var compiledImplementationOrganization = hbr.compile(implementationOrganization);
         var compiledCommunicationHeader = hbr.compile(implementationCommunicationHeader);
         var compiledCommunicationSummary = hbr.compile(implementationCommunicationSummary);
+        var compiledImplementationModal = hbr.compile(implementationModal);
 
         var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
         var compiledTraySchedulingModalTemplate = hbr.compile(traySchedulingModalTemplate);
@@ -415,6 +417,7 @@ define(['jquery',
             $('#communication-role').html(compiledImplementationCommunication(data));
             $('#communication-org').html(compiledImplementationOrganization(data));
             $('#communication-history').html(compiledCommunicationHeader(data));
+            $('#implementation-modal-pnl').html(compiledImplementationModal(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
@@ -1781,7 +1784,7 @@ define(['jquery',
         var newCommunication = function (e) {
             e.preventDefault();
 
-            alert('Load the new communication modal');
+            $('#communication-history-modal').modal('show');
         };
 
         var loadDetail = function() {
