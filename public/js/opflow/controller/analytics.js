@@ -119,17 +119,24 @@ define([
         
         if (caseProfileId == caseProfile)
             return;
-        
+
+        if (caseProfileId != '')
+            caseProfileId = parseInt(caseProfileId);
+
         $questionSelect.data('case-profile-id', caseProfileId);
         
         $questionSelect.empty();
-        var questions = _.first(caseProfiles, { CaseProfileID: caseProfileId }).Questions;
-
+        var questions = new Array();
+        var profile = _.find(caseProfiles, { CaseProfileID: caseProfileId });
+        if (profile != null)
+            questions = profile.Questions;
+        
+        $questionSelect.append(new Option('', '', false, false));
         $.each(questions, function(idx, question) {
             var questionData = new Option(question.Question, question.QuestionID, false, false);
             $questionSelect.append(questionData);
         });
-        
+
         $questionSelect.val('');
         $questionSelect.trigger('change');
     };
@@ -139,19 +146,33 @@ define([
         
         if (questionId == question)
             return;
+
+        if (caseProfileId != '')
+            caseProfileId = parseInt(caseProfileId);
+
+        if (questionId != '')
+            questionId = parseInt(questionId);
         
         $answerSelect.data('question-id', questionId);
         
         $answerSelect.empty();
 
-        var questions = _.first(caseProfiles, { CaseProfileID: caseProfileId }).Questions;
-        var answers = _.first(questions, { QuestionID: questionId }).Answers;
+        var questions = new Array();
+        var profile = _.find(caseProfiles, { CaseProfileID: caseProfileId });
+        if (profile != null)
+            questions = profile.Questions;
 
+        var answers = new Array();
+        var questionObj = _.find(questions, { QuestionID: questionId });
+        if (questionObj != null)
+            answers = questionObj.Answers;
+        
+        $answerSelect.append(new Option('', '', false, false));
         $.each(answers, function(idx, answer) {
             var answerData = new Option(answer.Answer, answer.AnswerID, false, false);
             $answerSelect.append(answerData);
         });
-        
+
         $answerSelect.val('');
         $answerSelect.trigger('change');
     };
@@ -694,7 +715,7 @@ define([
             var minSize = $trayRationalization.find('.rationalization-min-size').val();
             var startDate = $trayRationalization.find('.rationalization-start-date').val();
             var endDate = $trayRationalization.find('.rationalization-end-date').val();
-            var caseProfileId = $trayRationalization.find('.rationalization-case-profile').val();
+            var caseProfileId = $trayRationalization.find('.rationalization-profile').val();
             var questionId = $trayRationalization.find('.rationalization-question').val();
             var answerId = $trayRationalization.find('.rationalization-answer').val();
             var order = $trayRationalization.find('.rationalization-order').val();
