@@ -158,6 +158,23 @@ define([
             );
         },
 
+        vendorTrayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/vendorTrayConcordanceReport',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    CardCategoryID: cardCategoryId,
+                    CardID: cardId,
+                    Instruments: instruments,
+                    Order: order
+                },
+                successCallback
+            );
+        },
+
         supplyWaste: function(specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold, groupBy, successCallback) {
             opflowXhr.post(
                 '/api/analytics/supplyWaste',
@@ -372,6 +389,23 @@ define([
         concordanceReportExport: function(specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/concordanceReport/' + type,
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    CardCategoryID: cardCategoryId,
+                    CardID: cardId,
+                    Instruments: instruments,
+                    Order: order
+                },
+                successCallback
+            );
+        },
+
+        vendorTrayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/vendorTrayConcordanceReport/' + type,
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
