@@ -7,6 +7,7 @@ define([
     'downloadjs',
     'lodash',
     'moment',
+    'datepicker',
     'chartjs',
     'select2',
     'opflow/model/analytics',
@@ -33,6 +34,7 @@ define([
     downloadjs,
     lodash,
     moment,
+    datepicker,
     chartjs,
     select2,
     analytics,
@@ -103,6 +105,10 @@ define([
             renderSupplyCost(data);
             renderCardRedundancy(data);
             renderExcessInventory(data);
+
+            $('.datepicker').datetimepicker({
+                format: 'MM/DD/YYYY'
+            });
         });
     };
 

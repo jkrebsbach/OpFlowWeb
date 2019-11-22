@@ -26,8 +26,6 @@
             {{/each}}
         </select>
     </div>
-</div>
-<div class="row">
     <div class="col col-2 col-lg-2">
         Tray
         <select class="rationalization-tray select2" multiple="multiple">
@@ -41,6 +39,49 @@
         Min Tray Size
         <input class="form-control rationalization-min-size" type="number" />
     </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Date Start
+        <div class="input-group date datepicker" style="width: 150px;">
+            <input class="rationalization-start-date form-control" type="text">
+            <span class="input-group-addon" title="Calendar view">
+                <span class="fa fa-calendar text-muted"></span>
+            </span>
+        </div>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Date End
+        <div class="input-group date datepicker" style="width: 150px;">
+            <input class="rationalization-end-date form-control" type="text">
+            <span class="input-group-addon" title="Calendar view">
+                <span class="fa fa-calendar text-muted"></span>
+            </span>
+        </div>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Case Profile
+        <select class="rationalization-profile form-control">
+            <option value=""></option>
+            {{#each CaseProfiles}}
+            <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Question
+        <select class="rationalization-question form-control">
+            <option value="">Choose Case Profile</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Answer
+        <select class="rationalization-tray form-control">
+            <option value="">Choose Question</option>
+        </select>
+    </div>
+</div>
+<div class="row">
     <div class="col col-2 col-lg-2">
         Order By
         <select class="rationalization-order select2">
@@ -50,6 +91,8 @@
             <option value="tray_open">Trays Opened</option>
             <option value="tray_name">Tray Name</option>
         </select>
+    </div>
+    <div class="col col-6 col-lg-6">
     </div>
     <div class="col col-2 col-lg-2">
         <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
