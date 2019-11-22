@@ -288,6 +288,7 @@ define(['jquery',
         $('#communication-history').on('click', '.edit-communication-btn', editImplementationCommunication);
         $('#communication-history').on('click', '.save-communication-btn', saveCommunicationComments);
         $('#communication-history').on('click', '#new-communication-btn', newCommunication);
+        $('#implementation-modal-pnl').on('click', '.save-history-btn', saveCommunicationHistory);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -1773,10 +1774,10 @@ define(['jquery',
             e.preventDefault();
 
             var $message = $(this).closest('tr');
-            var communicationId = $(this).data('id');
+            var historyId = $(this).data('id');
             var comments = $message.find('.comments').val();
 
-            trayRationalization.updateCommunicationComments(communicationId, comments, function (data) {
+            trayRationalization.updateCommunicationComments(historyId, comments, function (data) {
                 loadCommunicationSummary();
             });
         };
@@ -1785,6 +1786,43 @@ define(['jquery',
             e.preventDefault();
 
             $('#communication-history-modal').modal('show');
+        };
+
+        var saveCommunicationHistory = function (e) {
+            e.preventDefault();
+
+            var $modal = $('#communication-history-modal');
+            var phase = $modal.find('.history-phase').val();
+            var activity = $modal.find('.history-activity').val();
+            var tray = $modal.find('.history-tray').val();
+            var audience = $modal.find('.history-audience').val();
+
+            if (phase == '') {
+                alert('Provide phase');
+                return;
+            }
+            if (activity == '') {
+                alert('Provide activity');
+                return;
+            }
+            if (tray == '') {
+                alert('Provide tray');
+                return;
+            }
+            if (audience == '') {
+                alert('Provide audience');
+                return;
+            }
+
+            $('#communication-history-modal').modal('hide');
+            trayRationalization.updateCommunicationHistory(phase, activity, tray, audience, function (data) {
+                $modal.find('.history-phase').val('');
+                $modal.find('.history-activity').val('');
+                $modal.find('.history-tray').val('');
+                $modal.find('.history-audience').val('');
+
+                loadCommunicationSummary();
+            });
         };
 
         var loadDetail = function() {

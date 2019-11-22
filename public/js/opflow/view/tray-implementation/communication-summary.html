@@ -17,7 +17,7 @@
                 <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
             <th>
-                Sender
+                Audience
                 <a href="#" class="sort-arrow" data-sort-by="Sender" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
                 <a href="#" class="sort-arrow" data-sort-by="Sender" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
@@ -36,9 +36,9 @@
         {{#each Communication}}
         <tr>
             <td>{{Phase}}</td>
-            <td>{{Message}}</td>
+            <td>{{Activity}}</td>
             <td>{{TrayName}}</td>
-            <td>{{Sender}}</td>
+            <td>{{Audience}}</td>
             <td>{{formatDate InsertTimestamp 'M/D/YYYY'}}</td>
             <td>
                 <div class="role-view">
@@ -55,7 +55,7 @@
                     </a>
                 </div>
                 <div class="role-edit" style="display: none;">
-                    <a href="#" class="btn btn-xs btn-success save-communication-btn" data-id="{{CommunicationID}}">Save</a>
+                    <a href="#" class="btn btn-xs btn-success save-communication-btn" data-id="{{HistoryID}}">Save</a>
                 </div>
             </td>
         </tr>

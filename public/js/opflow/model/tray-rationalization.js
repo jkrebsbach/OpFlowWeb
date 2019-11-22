@@ -671,10 +671,23 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateCommunicationComments: function (communicationId, comments, successCallback) {
+        updateCommunicationHistory: function (phase, activity, tray, audience, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/communicationHistory',
+                {
+                    phase: phase,
+                    activity: activity,
+                    tray: tray,
+                    audience: audience
+                },
+                successCallback
+            );
+        },
+
+        updateCommunicationComments: function (historyId, comments, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/communicationComments?' + $.param({
-                    communicationId: communicationId
+                    historyId: historyId
                 }),
                 {
                     comments: comments
