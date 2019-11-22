@@ -21,8 +21,7 @@
             <select class="question-answer form-control initializable" data-original-value="{{AnswerID}}"
                     {{#ifvalue ../CaseProfileType value='S'}}
                     disabled="disabled"
-                    {{/ifvalue}}
-                    >
+                    {{/ifvalue}}>
                 <option value=""></option>
                 {{#each Answers}}
                 <option value="{{AnswerID}}">{{Answer}}</option>
@@ -33,3 +32,5 @@
     {{/each}}
 </div>
 {{/each}}
+
+<button id="save-tray-questions-btn" type="button" class="btn btn-success">Save Changes</button>

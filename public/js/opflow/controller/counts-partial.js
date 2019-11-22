@@ -15,7 +15,8 @@ define([
     'text!opflow/view/dashboard/use-counts.html',
     'text!opflow/view/dashboard/tray-audit-overview.html',
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
-    'text!opflow/view/counts/consolidation-template.html'
+    'text!opflow/view/counts/consolidation-template.html',
+    'text!opflow/view/counts/case-profile-template.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
@@ -23,7 +24,8 @@ define([
     cardItemUseCountTemplate,
     trayAuditTemplate,
     trayRationalizationTemplate,
-    consolidationTemplate) {
+    consolidationTemplate,
+    caseProfileTemplate) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -39,6 +41,7 @@ define([
         var compiledTrayRationalizationTemplate = hbr.compile(trayRationalizationTemplate);
         var compiledNewItemModalTemplate = hbr.compile(newItemModalTemplate);
         var compiledConsolidationTemplate = hbr.compile(consolidationTemplate);
+        var compiledCaseProfileTemplate = hbr.compile(caseProfileTemplate);
 
         var reloadCountsModal = null;
 
@@ -109,7 +112,7 @@ define([
             saveTrayFeedback($tray);
         });
 
-        $('#tray-questions-modal').on('click', '#save-tray-questions-btn', saveTrayQuestions);
+        $('#case-profile').on('click', '#save-tray-questions-btn', saveTrayQuestions);
 
         var $selectCounts = $('#select-counts-pnl');
 
@@ -124,7 +127,7 @@ define([
         $selectCounts.on('click', '.save-configuration-btn', saveTrayProposal);
         $selectCounts.on('click', '.export-configuration-btn', exportTrayProposal);
         $selectCounts.on('click', '.audit-complete-btn', completeTrayAudit);
-        $selectCounts.on('click', '.question-review-btn', trayAuditQuestions);
+        $selectCounts.on('change', '#case-profile-tray', trayAuditQuestions);
         $selectCounts.on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
         $selectCounts.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
         $selectCounts.on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
@@ -170,6 +173,7 @@ define([
 
             surgery.getTrayAudits(surgeryId,
                 function (data) {
+                    $('#case-profile').html(compiledCaseProfileTemplate(data));
                     $('#count-audit').html(compiledTrayAuditTemplate(data));
                     $('#count-audit .select2').select2({ width: '300px' });
 
@@ -723,15 +727,18 @@ define([
             });
         };
         var trayAuditQuestions = function (e) {
-            var trayId = $(this).data('tray');
-            $('#tray-questions-modal').modal('show');
-
+            var trayId = $('#case-profile-tray').val();
+            
             trayRationalization.getSurgeryCaseProfiles(surgeryId, trayId, function (data) {
+                if (data.length == 0) {
+                    $('#tray-questions-body').html('No case profile assigned');
+                    return;
+                }
+
                 var context = {
                     CaseProfiles: data
                 };
                 $('#tray-questions-body').html(compiledTrayQuestionsTemplate(context));
-                $('#save-tray-questions-btn').data('tray', trayId);
 
                 $.each($('#tray-questions-body').find('select.initializable'),
                     function (index, select) {
@@ -744,7 +751,7 @@ define([
             var validAnswer = true;
             var caseProfiles = new Array();
 
-            var trayProposalId = $(this).data('tray');
+            var trayProposalId = $('#case-profile-tray').val();
             
             $.each($('.case-profile-answer'), function (idx, dom) {
                 var caseProfile = {
@@ -770,7 +777,7 @@ define([
             });
 
             trayRationalization.updateScheduleCase(surgeryId, [trayProposalId], caseProfiles, function (data) {
-                $('#tray-questions-modal').modal('hide');
+                alert('Saved');
             });
         };
         var createNewItemSurgeryUse = function ($button) {
