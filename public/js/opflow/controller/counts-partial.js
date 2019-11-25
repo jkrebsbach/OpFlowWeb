@@ -19,7 +19,8 @@ define([
     'text!opflow/view/counts/consolidation-template.html',
     'text!opflow/view/counts/case-profile-template.html',
     'text!opflow/view/counts/usage-slider-template.html',
-    'text!opflow/view/tray-rationalization/tray-scheduling-assign-profile.html'
+    'text!opflow/view/tray-rationalization/tray-scheduling-assign-profile.html',
+    'text!opflow/view/tray-rationalization/tray-scheduling-profile-answers.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
@@ -30,7 +31,8 @@ define([
     consolidationTemplate,
     caseProfileTemplate,
     usageSliderTemplate,
-    traySchedulingAssignProfile) {
+    traySchedulingAssignProfile,
+    traySchedulingProfileAnswers) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -49,6 +51,7 @@ define([
         var compiledCaseProfileTemplate = hbr.compile(caseProfileTemplate);
         var compiledUsageSlider = hbr.compile(usageSliderTemplate);
         var compiledTraySchedulingAssignProfile = hbr.compile(traySchedulingAssignProfile);
+        var compiledTraySchedulingProfileAnswers = hbr.compile(traySchedulingProfileAnswers);
 
         var reloadCountsModal = null;
 
@@ -104,6 +107,8 @@ define([
         $('#new-tray-modal').on('change', 'select.new-tray-category', function (e) {
             updateNewTrayOptions();
         });
+
+        $('#tray-schedule-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
 
         $('#consolidation').on('click', '.edit-btn', function (e) {
             e.preventDefault();
@@ -539,6 +544,16 @@ define([
                         .html('PROPOSED - ' + traySet.TrayName));
                 });
             }
+        };
+
+        var showCaseProfileDetail = function (e) {
+            e.preventDefault();
+
+            var caseProfileId = $('#assign-profile-select').val();
+
+            var profile = _.find(caseProfiles, { CaseProfileID: parseInt(caseProfileId) });
+
+            $('#case-profile-pnl').html(compiledTraySchedulingProfileAnswers(profile));
         };
 
         var toggleTrayOpen = function ($checkbox) {
