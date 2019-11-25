@@ -18,7 +18,8 @@ define([
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
     'text!opflow/view/counts/consolidation-template.html',
     'text!opflow/view/counts/case-profile-template.html',
-    'text!opflow/view/counts/usage-slider-template.html'
+    'text!opflow/view/counts/usage-slider-template.html',
+    'text!opflow/view/tray-rationalization/tray-scheduling-assign-profile.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
@@ -28,7 +29,8 @@ define([
     trayRationalizationTemplate,
     consolidationTemplate,
     caseProfileTemplate,
-    usageSliderTemplate) {
+    usageSliderTemplate,
+    traySchedulingAssignProfile) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -46,6 +48,7 @@ define([
         var compiledConsolidationTemplate = hbr.compile(consolidationTemplate);
         var compiledCaseProfileTemplate = hbr.compile(caseProfileTemplate);
         var compiledUsageSlider = hbr.compile(usageSliderTemplate);
+        var compiledTraySchedulingAssignProfile = hbr.compile(traySchedulingAssignProfile);
 
         var reloadCountsModal = null;
 
@@ -132,6 +135,7 @@ define([
         $selectCounts.on('click', '.export-configuration-btn', exportTrayProposal);
         $selectCounts.on('click', '.audit-complete-btn', completeTrayAudit);
         $selectCounts.on('change', '#case-profile-tray', trayAuditQuestions);
+        $selectCounts.on('click', '#assign-schedule-btn', scheduleProposedTray);
         $selectCounts.on('click', '.remove-item-btn', removeItemCountNeeded);
         $selectCounts.on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
         $selectCounts.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
@@ -796,12 +800,35 @@ define([
                 $item.remove();
             });
         };
+        var scheduleProposedTray = function (e) {
+            $('#tray-schedule-modal').modal('show');
+
+            trayRationalization.getCaseProfiles(function (data) {
+                caseProfiles = data;
+
+                var context = {
+                    Schedule: {
+                        SurgeryID: surgeryId
+                    },
+                    CaseProfiles: data
+                };
+
+                $('#case-profiles-pnl').html(compiledTraySchedulingAssignProfile(context));
+            });
+        };
         var trayAuditQuestions = function (e) {
             var trayId = $('#case-profile-tray').val();
+            $('#assign-schedule-btn').hide();
+
+            if (trayId == '') {
+                $('#tray-questions-body').html('');
+                return;
+            }
             
             trayRationalization.getSurgeryCaseProfiles(surgeryId, trayId, function (data) {
                 if (data.length == 0) {
-                    $('#tray-questions-body').html('No case profile assigned');
+                    $('#assign-schedule-btn').show();
+                    $('#tray-questions-body').html('No schedule assigned');
                     return;
                 }
 
