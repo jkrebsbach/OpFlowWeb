@@ -89,6 +89,7 @@
                        type="text" data-slider-id="start{{this.ItemID}}"
                        data-slider-value="{{this.SetupEncoded}}"
                        data-value="{{this.SetupEncoded}}"
+                       data-slider-max="{{this.Quantity}}"
                        value="{{this.SetupEncoded}}"
                        data-slider-ticks-snap-bounds="1"
                        data-slider-ticks-labels="{{this.SliderLabels}}"
@@ -120,7 +121,7 @@
             <td class="col col-1 item-count-total"></td>
             {{#ifvalue ../ItemType value='SUPPLY'}}
             <td class="col col-1">
-                <select class="form-control item-requestor">
+                <select class="form-control item-requestor initializable" data-original-value="{{RoleID}}">
                     <option value="">Please select...</option>
                     {{#each ../Roles}}
                     <option value="{{RoleID}}">{{RoleName}}</option>
@@ -128,7 +129,7 @@
                 </select>
             </td>
             <td class="col col-1">
-                <select class="form-control item-usage-type">
+                <select class="form-control item-usage-type initializable" data-original-value="{{UsageType}}">
                     <option value="">Please select...</option>
                     <option value="1">Bleeding</option>
                     <option value="2">Patient anatomy</option>

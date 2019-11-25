@@ -247,10 +247,13 @@ define([
             $.each(itemRows,
                 function (index, itemRowElement) {
                     var $itemRow = $(itemRowElement);
+                    var $setupUsage = $itemRow.find('input.qty-setup');
+                    var $setupAdded = $itemRow.find('input.qty-setup-added');
                     var $qtyUsage = $itemRow.find('input.qty-usage');
 
                     var itemSetup = $itemRow.find('input.qty-setup').val();
-                    var itemSetupAdded = $itemRow.find('input.qty-setup-added').val();
+                    var setupQuantity = $setupUsage.data('slider-max');
+                    var itemSetupAdded = $setupAdded.val();
                     var itemUsage = $qtyUsage.val();
                     var itemQuantity = $qtyUsage.data('slider-max');
                     var itemAdded = $itemRow.find('.custom-item-added').val();
@@ -265,6 +268,12 @@ define([
                     if (itemType == 'SUPPLY') {
                         $itemRow.removeClass('highlight-tray');
                         $itemRow.prop('title', '');
+
+                        if (itemSetup < setupQuantity) {
+                            $setupAdded.val('0').hide();
+                        } else {
+                            $setupAdded.show();
+                        }
 
                         var $usageSlider = $qtyUsage.closest('div.usage-slider');
                         if (setupItems == -1) {
@@ -1003,6 +1012,12 @@ define([
                         activeCountTab = e.target.hash;
                     });
 
+                    $.each($('select.initializable'),
+                        function (index, select) {
+                            var $select = $(select);
+                            $select.val($select.data('original-value'));
+                        });
+
                     initSliders();
                 });
         };
@@ -1057,10 +1072,11 @@ define([
                     item.SliderUsageLabels = sliderLabels + ']';
 
                     context.UsageCount += item.Usage;
-                    var added = item.Usage - item.Quantity;
+                    var setup = item.Quantity + item.SetupAdded;
+                    var added = item.Usage - setup;
                     if (added > 0) {
                         context.AddedCount += added;
-                        item.Usage = item.Quantity;
+                        item.Usage = setup;
                         item.Added = added;
                     }
                 }
