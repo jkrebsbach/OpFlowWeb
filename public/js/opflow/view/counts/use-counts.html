@@ -46,16 +46,19 @@
             <th>
                 Opened at Setup
             </th>
+            <th>
+                Added at Setup
+            </th>
             {{else}}
             <th>
                 Req. Count
             </th>
             {{/ifvalue}}
             <th class="item-usage">
-                Usage
+                Case Usage
             </th>
             <th class="item-usage">
-                Added
+                Added During Case
             </th>
             <th class="item-usage">
                 Total
@@ -90,6 +93,9 @@
                        data-slider-ticks-snap-bounds="1"
                        data-slider-ticks-labels="{{this.SliderLabels}}"
                        data-slider-ticks="{{this.SliderTicks}}" />
+            </td>
+            <td class="col col-1">
+                <input type="number" class="qty-setup-added form-control" value="{{this.SetupAdded}}" />
             </td>
             {{else}}
             <td class="col col-1">
@@ -148,6 +154,7 @@
             <td>TOTALS</td>
             {{#ifvalue ItemType value='SUPPLY'}}
             <td class="setup-count-grand-total"></td>
+            <td class="setup-added-grand-total"></td>
             {{else}}
             <td class="item-count-grand-total"></td>
             {{/ifvalue}}

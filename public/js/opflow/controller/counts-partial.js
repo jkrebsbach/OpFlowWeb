@@ -154,7 +154,7 @@ define([
             calculateTotals();
         });
 
-        $selectCounts.on('input', 'input.custom-item-added', function (e) {
+        $selectCounts.on('input', 'input.custom-item-added, input.qty-setup-added', function (e) {
             calculateTotals();
         });
 
@@ -235,6 +235,7 @@ define([
             var itemType = $activeTab.data('type');
 
             var totalSetup = 0;
+            var totalSetupAdded = 0;
             var totalQuantity = 0;
             var usageCount = 0;
             var addedCount = 0;
@@ -246,28 +247,31 @@ define([
                     var $qtyUsage = $itemRow.find('input.qty-usage');
 
                     var itemSetup = $itemRow.find('input.qty-setup').val();
+                    var itemSetupAdded = $itemRow.find('input.qty-setup-added').val();
                     var itemUsage = $qtyUsage.val();
                     var itemQuantity = $qtyUsage.data('slider-max');
                     var itemAdded = $itemRow.find('.custom-item-added').val();
 
                     itemSetup = itemSetup === '' ? 0 : parseInt(itemSetup);
+                    itemSetupAdded = itemSetupAdded === '' ? 0 : parseInt(itemSetupAdded);
                     itemUsage = itemUsage === '' ? 0 : parseInt(itemUsage);
                     itemQuantity = itemQuantity === '' ? 0 : parseInt(itemQuantity);
                     itemAdded = itemAdded === '' ? 0 : parseInt(itemAdded);
 
+                    var setupItems = (itemSetup + itemSetupAdded);
                     if (itemType == 'SUPPLY') {
                         $itemRow.removeClass('highlight-tray');
                         $itemRow.prop('title', '');
 
                         var $usageSlider = $qtyUsage.closest('div.usage-slider');
-                        if (itemSetup == -1) {
+                        if (setupItems == -1) {
                             $usageSlider.hide();
                             $itemRow.find('select').hide();
                         } else {
                             $usageSlider.show();
                             $qtyUsage.slider({});
 
-                            if ((itemUsage + itemAdded) != itemSetup) {
+                            if ((itemUsage + itemAdded) != setupItems) {
                                 var requestor = $itemRow.find('.item-requestor').val();
                                 var usageType = $itemRow.find('.item-usage-type').val();
 
@@ -292,6 +296,7 @@ define([
                     validateAudit($itemRow.data('item-id'), $itemRow.data('tray-id'), itemTotal);
 
                     totalSetup += itemSetup;
+                    totalSetupAdded += itemSetupAdded;
                     totalQuantity += itemQuantity;
                     usageCount += itemUsage;
                     addedCount += itemAdded;
@@ -301,6 +306,7 @@ define([
                 });
 
             $('.setup-count-grand-total').text(totalSetup);
+            $('.setup-added-grand-total').text(totalSetupAdded);
             $('.item-count-grand-total').text(totalQuantity);
 
             $('.usage-count-usage').text(usageCount);
@@ -587,8 +593,9 @@ define([
                             TrayID: trayId,
                             UsageType: $itemCountRow.find('.item-usage-type').val(),
                             RoleID: $itemCountRow.find('.item-requestor').val(),
-                            Usage: $itemCountRow.find('input.qty-usage').val(),
-                            Setup: $itemCountRow.find('input.qty-setup').val()
+                            Setup: $itemCountRow.find('input.qty-setup').val(),
+                            SetupAdded: $itemCountRow.find('input.qty-setup-added').val(),
+                            Usage: $itemCountRow.find('input.qty-usage').val()
                         };
 
                         var customUsage = $itemCountRow.find('input.custom-item-added').val();
