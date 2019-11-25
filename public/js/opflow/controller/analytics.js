@@ -928,10 +928,14 @@ define([
         var $vendorConcordanceReport = $('#report-content').find('.embedded-report[data-report="Vendor Tray Concordance Report"]');
         var specialtyId = $vendorConcordanceReport.find('.rationalization-specialty').val();
         var surgeonId = $vendorConcordanceReport.find('.rationalization-surgeon').val();
+        var caseProfileId = $vendorConcordanceReport.find('.rationalization-profile').val();
+        var questionId = $vendorConcordanceReport.find('.rationalization-question').val();
         var trayId = $vendorConcordanceReport.find('.rationalization-tray').val();
         var categoryId = $vendorConcordanceReport.find('.rationalization-card-category').val();
         
         refreshSurgeon(specialtyId, $vendorConcordanceReport.find('.rationalization-surgeon'));
+        refreshQuestions(caseProfileId, $vendorConcordanceReport.find('.rationalization-question'));
+        refreshAnswers(caseProfileId, questionId, $vendorConcordanceReport.find('.rationalization-answer'));
         refreshUsedCard(surgeonId, trayId, categoryId, $vendorConcordanceReport.find('.rationalization-card'));
     };
 
@@ -945,6 +949,9 @@ define([
         var cardCategoryId = $vendorConcordanceReport.find('.rationalization-card-category').val();
         var cardId = $vendorConcordanceReport.find('.rationalization-card').val();
         var instruments = $vendorConcordanceReport.find('.rationalization-instrument').val();
+        var caseProfileId = $vendorConcordanceReport.find('.rationalization-profile').val();
+        var questionId = $vendorConcordanceReport.find('.rationalization-question').val();
+        var answerId = $vendorConcordanceReport.find('.rationalization-answer').val();
         var order = $vendorConcordanceReport.find('.rationalization-order').val();
         
         var type = $target.data('type');
@@ -957,6 +964,9 @@ define([
                 cardCategoryId,
                 cardId,
                 instruments,
+                caseProfileId,
+                questionId,
+                answerId,
                 order,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -972,6 +982,9 @@ define([
                 cardCategoryId,
                 cardId,
                 instruments,
+                caseProfileId,
+                questionId,
+                answerId,
                 order,
                 type,
                 function(data) {

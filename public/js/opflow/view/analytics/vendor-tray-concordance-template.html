@@ -18,10 +18,10 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
-        Tray
+        Vendor Tray
         <select class="rationalization-tray select2" multiple="multiple">
             <option value="">All</option>
-            {{#each Trays}}
+            {{#each ProposedTrays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
         </select>
@@ -62,6 +62,29 @@
             {{#each Procedures}}
             <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
             {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Case Profile
+        <select class="rationalization-profile select2">
+            <option value=""></option>
+            {{#each CaseProfiles}}
+            <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Question
+        <select class="rationalization-question select2">
+            <option value="">Choose Case Profile</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Answer
+        <select class="rationalization-answer select2">
+            <option value="">Choose Question</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">

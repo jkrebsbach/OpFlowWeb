@@ -158,7 +158,8 @@ define([
             );
         },
 
-        vendorTrayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, successCallback) {
+        vendorTrayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments,
+            caseProfileId, questionId, answerId, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/vendorTrayConcordanceReport',
                 {
@@ -169,6 +170,9 @@ define([
                     CardCategoryID: cardCategoryId,
                     CardID: cardId,
                     Instruments: instruments,
+                    caseProfileId,
+                    questionId,
+                    answerId,
                     Order: order
                 },
                 successCallback
@@ -403,7 +407,8 @@ define([
             );
         },
 
-        vendorTrayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, type, successCallback) {
+        vendorTrayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments,
+            order, caseProfileId, questionId, answerId,type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/vendorTrayConcordanceReport/' + type,
                 {
@@ -414,6 +419,9 @@ define([
                     CardCategoryID: cardCategoryId,
                     CardID: cardId,
                     Instruments: instruments,
+                    CaseProfileID: caseProfileId,
+                    QuestionID: questionId,
+                    AnswerID: answerId,
                     Order: order
                 },
                 successCallback
