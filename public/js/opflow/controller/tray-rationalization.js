@@ -163,6 +163,9 @@ define(['jquery',
      */
     var init = function() {
 
+        if (OpFlow.AuthorizedUser.IsAdmin)
+            $('.adminonly').show();
+
         $('#config').on('change', '.configure-tray-filter', toggleTrayFilter);
         $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
 
