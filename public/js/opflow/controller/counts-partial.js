@@ -648,7 +648,7 @@ define([
 
                         var customUsage = $itemCountRow.find('input.custom-item-added').val();
                         if (customUsage != '') {
-                            itemCount.Usage = customUsage;
+                            itemCount.Usage = parseInt(itemCount.Usage) + parseInt(customUsage);
                         }
 
                         if (itemType == 'SUPPLY') {
