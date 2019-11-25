@@ -7,6 +7,7 @@ define([
     'slider',
     'opflow/controller/tray-rationalization-partial',
     'opflow/model/item',
+    'opflow/model/item-rationalization',
     'opflow/model/surgery',
     'opflow/model/tray-rationalization',
     'text!opflow/view/dashboard/new-item-modal-template.html',
@@ -17,7 +18,7 @@ define([
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
     'text!opflow/view/counts/consolidation-template.html',
     'text!opflow/view/counts/case-profile-template.html'
-], function ($, hbr, slider, trayRationalizationPartial, item, surgery, trayRationalization,
+], function ($, hbr, slider, trayRationalizationPartial, item, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
     trayQuestionsTemplate,
@@ -128,6 +129,7 @@ define([
         $selectCounts.on('click', '.export-configuration-btn', exportTrayProposal);
         $selectCounts.on('click', '.audit-complete-btn', completeTrayAudit);
         $selectCounts.on('change', '#case-profile-tray', trayAuditQuestions);
+        $selectCounts.on('click', '.remove-item-btn', removeItemCountNeeded);
         $selectCounts.on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
         $selectCounts.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
         $selectCounts.on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
@@ -724,6 +726,19 @@ define([
                 $traySummary.find('.scrub-tech-user').prop('disabled', 'disabled');
                 $traySummary.find('.audit-comments').prop('disabled', 'disabled');
                 $traySummary.find('.audit-complete-btn').prop('disabled', 'disabled').text('Audit Complete');
+            });
+        };
+        var removeItemCountNeeded = function (e) {
+            var proceed = confirm('Remove this item for all counts?');
+
+            if (!proceed)
+                return;
+
+            var $item = $(this).closest('tr');
+            var itemId = $item.data('item-id');
+
+            itemRationalization.setCountNeeded(itemId, false, function (data) {
+                $item.remove();
             });
         };
         var trayAuditQuestions = function (e) {
