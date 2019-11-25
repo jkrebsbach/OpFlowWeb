@@ -44,9 +44,6 @@
             </th>
             {{#ifvalue ItemType value='SUPPLY'}}
             <th>
-                Qty Open
-            </th>
-            <th>
                 Opened at Setup
             </th>
             {{else}}
@@ -83,9 +80,6 @@
                 - {{this.TrayName}}
                 {{/if}}
             </td>
-            <td class="col col-1">
-                {{this.Quantity}}
-            </td>
             {{#ifvalue ../ItemType value='SUPPLY'}}
             <td>
                 <input class="slider qty-setup"
@@ -95,19 +89,23 @@
                        value="{{this.SetupEncoded}}"
                        data-slider-ticks-snap-bounds="1"
                        data-slider-ticks-labels="{{this.SliderLabels}}"
-                       data-slider-ticks="{{this.SliderTicks}}"/>
+                       data-slider-ticks="{{this.SliderTicks}}" />
+            </td>
+            {{else}}
+            <td class="col col-1">
+                {{this.Quantity}}
             </td>
             {{/ifvalue}}
             <td class="col col-1 item-usage">
                 <div class="usage-slider">
-                <input class="slider qty-usage"
-                       type="text" data-slider-id="usage{{this.ItemID}}"
-                       data-slider-value="{{this.UsageEncoded}}"
-                       data-value="{{this.UsageEncoded}}"
-                       value="{{this.UsageEncoded}}"
-                       data-slider-ticks-snap-bounds="1"
-                       data-slider-ticks-labels="{{this.SliderLabels}}"
-                       data-slider-ticks="{{this.SliderTicks}}"/>
+                    <input class="slider qty-usage"
+                           type="text" data-slider-id="usage{{this.ItemID}}"
+                           data-slider-value="{{this.UsageEncoded}}"
+                           data-value="{{this.UsageEncoded}}"
+                           value="{{this.UsageEncoded}}"
+                           data-slider-ticks-snap-bounds="1"
+                           data-slider-ticks-labels="{{this.SliderLabels}}"
+                           data-slider-ticks="{{this.SliderTicks}}" />
                 </div>
             </td>
             <td class="col col-1">
@@ -148,9 +146,10 @@
     <tfoot>
         <tr>
             <td>TOTALS</td>
-            <td class="item-count-grand-total"></td>
             {{#ifvalue ItemType value='SUPPLY'}}
             <td class="setup-count-grand-total"></td>
+            {{else}}
+            <td class="item-count-grand-total"></td>
             {{/ifvalue}}
             <td class="usage-count-usage">{{UsageCount}}</td>
             <td class="usage-count-added">{{AddedCount}}</td>
