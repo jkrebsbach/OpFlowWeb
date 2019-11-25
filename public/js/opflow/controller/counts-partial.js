@@ -17,7 +17,8 @@ define([
     'text!opflow/view/counts/tray-audit-overview.html',
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
     'text!opflow/view/counts/consolidation-template.html',
-    'text!opflow/view/counts/case-profile-template.html'
+    'text!opflow/view/counts/case-profile-template.html',
+    'text!opflow/view/counts/usage-slider-template.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
@@ -26,7 +27,8 @@ define([
     trayAuditTemplate,
     trayRationalizationTemplate,
     consolidationTemplate,
-    caseProfileTemplate) {
+    caseProfileTemplate,
+    usageSliderTemplate) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -43,6 +45,7 @@ define([
         var compiledNewItemModalTemplate = hbr.compile(newItemModalTemplate);
         var compiledConsolidationTemplate = hbr.compile(consolidationTemplate);
         var compiledCaseProfileTemplate = hbr.compile(caseProfileTemplate);
+        var compiledUsageSlider = hbr.compile(usageSliderTemplate);
 
         var reloadCountsModal = null;
 
@@ -268,8 +271,10 @@ define([
                             $usageSlider.hide();
                             $itemRow.find('select').hide();
                         } else {
-                            $usageSlider.show();
+                            $qtyUsage = adjustQtyUsage(setupItems, $qtyUsage);
                             $qtyUsage.slider({});
+                            
+                            $usageSlider.show();
 
                             if ((itemUsage + itemAdded) != setupItems) {
                                 var requestor = $itemRow.find('.item-requestor').val();
@@ -321,6 +326,40 @@ define([
                     toggleTrayOpen($trayOpenFlag);
                 }
             }
+        };
+
+        var adjustQtyUsage = function (totalSetup, $qtyUsage){
+            var currentSliderTicks = $qtyUsage.data('slider-ticks');
+            var maxSize = currentSliderTicks[currentSliderTicks.length - 1];
+
+            if (totalSetup == maxSize)
+                return $qtyUsage;
+
+            var sliderLabels = '["N/A"';
+            var sliderTicks = '[-1';
+
+            for (var labelIndex = 0; labelIndex <= totalSetup; labelIndex++) {
+                sliderLabels += ',"' + labelIndex + '"';
+                sliderTicks += ',' + labelIndex;
+            }
+
+            sliderTicks += ']';
+            sliderLabels += ']';
+
+            var $parent = $($qtyUsage.parent());
+            $parent.children().remove();
+
+            var context = {
+                SliderID: $qtyUsage.data('slider-id'),
+                Value: $qtyUsage.data('value'),
+                SliderTicks: sliderTicks,
+                SliderLabels: sliderLabels
+            };
+
+            $parent.append(compiledUsageSlider(context));
+            $qtyUsage = $parent.find('input');
+
+            return $qtyUsage;
         };
 
         var getActiveTab = function () {
@@ -1006,11 +1045,16 @@ define([
                         sliderTicks += ',' + labelIndex;
                     }
 
-                    sliderLabels += ']';
-                    sliderTicks += ']';
+                    item.SliderTicks = sliderTicks + ']';
+                    item.SliderLabels = sliderLabels + ']';
 
-                    item.SliderTicks = sliderTicks;
-                    item.SliderLabels = sliderLabels;
+                    for (var setupIndex = item.Quantity; setupIndex <= item.Quantity + item.SetupAdded; setupIndex++) {
+                        sliderLabels += ',"' + setupIndex + '"';
+                        sliderTicks += ',' + setupIndex;
+                    }
+
+                    item.SliderUsageTicks = sliderTicks + ']';
+                    item.SliderUsageLabels = sliderLabels + ']';
 
                     context.UsageCount += item.Usage;
                     var added = item.Usage - item.Quantity;
