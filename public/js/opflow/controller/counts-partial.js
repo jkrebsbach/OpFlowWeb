@@ -663,7 +663,7 @@ define([
 
                         if (itemType == 'tray' || itemType == 'collection')
                             updatedInstrumentCounts.push(itemCount);
-                        if (itemType == 'proposed')
+                        else if (itemType == 'proposed')
                             updatedProposedCounts.push(itemCount);
                         else
                             updatedItemCounts.push(itemCount);
