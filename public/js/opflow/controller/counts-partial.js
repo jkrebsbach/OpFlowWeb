@@ -109,6 +109,7 @@ define([
         });
 
         $('#tray-schedule-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
+        $('#tray-schedule-modal').on('click', '#assign-profile-btn', assignCaseProfile);
 
         $('#consolidation').on('click', '.edit-btn', function (e) {
             e.preventDefault();
@@ -556,6 +557,63 @@ define([
             $('#case-profile-pnl').html(compiledTraySchedulingProfileAnswers(profile));
         };
 
+        var assignCaseProfile = function (e) {
+            e.preventDefault();
+
+            var caseProfileId = $('#assign-profile-select').val();
+            if (caseProfileId == '') {
+                alert('Please select profile');
+                return;
+            }
+
+            var trayProposalId = $('#case-profile-tray').val();
+
+            var valid = true;
+            var caseProfiles = new Array();
+            $.each($('.case-profile-answer'), function (idx, dom) {
+                var $profile = $(dom);
+                var profileType = $profile.data('type');
+
+                var questions = new Array();
+
+                $.each($profile.find('.assign-question'), function (idx2, dom2) {
+                    var $question = $(dom2);
+                    var question = {
+                        QuestionID: $question.data('question'),
+                        AnswerID: $question.find('.question-answer').val()
+                    };
+
+                    if (profileType == 'S' && question.AnswerID == '') {
+                        valid = false;
+                    }
+                    questions.push(question);
+                });
+
+                caseProfiles.push({
+                    CaseProfileID: $profile.data('profile'),
+                    Questions: questions
+                });
+            });
+
+            if (caseProfiles.length == 0) {
+                alert('Please select case profile');
+                return false;
+            }
+
+            if (!valid) {
+                alert('Please provide answers for all scheduling questions');
+                return false;
+            }
+
+            $('#tray-scheduling-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
+            var trays = [{ TrayProposalID: trayProposalId }];
+            trayRationalization.updateScheduleCase(surgeryId, trays, caseProfiles, function (data) {
+                window.location.reload();
+            });
+        };
+
         var toggleTrayOpen = function ($checkbox) {
             var trayStatus = $checkbox.is(':checked');
             var trayId = $checkbox.closest('.tray-data').data('tray-id');
@@ -817,7 +875,7 @@ define([
         };
         var scheduleProposedTray = function (e) {
             $('#tray-schedule-modal').modal('show');
-
+            
             trayRationalization.getCaseProfiles(function (data) {
                 caseProfiles = data;
 
@@ -843,7 +901,7 @@ define([
             trayRationalization.getSurgeryCaseProfiles(surgeryId, trayId, function (data) {
                 if (data.length == 0) {
                     $('#assign-schedule-btn').show();
-                    $('#tray-questions-body').html('No schedule assigned');
+                    $('#tray-questions-body').html('Not assigned to case schedule');
                     return;
                 }
 
