@@ -167,7 +167,6 @@ define(['jquery',
             $('.adminonly').show();
 
         $('#config').on('change', '.configure-tray-filter', toggleTrayFilter);
-        $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
 
         $('#dashboard-header').on('change', '#dashboard-phase', filterDashboard);
         $('#dashboard-list').on('click', '.sort-arrow', sortDashboard);
@@ -475,9 +474,6 @@ define(['jquery',
             trayRationalization.deleteTrayProposal(trayProposalId, function(data) {
                 refreshPage(null);
             });
-        };
-        var showAuditProcess = function(e) {
-            $('#audit-protocol-modal').modal('show');
         };
         var showTrayStatusHistory = function(e) {
             e.preventDefault();

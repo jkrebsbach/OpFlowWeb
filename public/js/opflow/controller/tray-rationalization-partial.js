@@ -37,6 +37,7 @@ define([
             $('#configure-tray-modal').on('click', '.add-tray-btn', addProposedTrayInstruments);
         
             $('#custom-instrument-modal').on('click', '.custom-instrument-btn', addCustomInstrument);
+            $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
         };
 
         var showConfigureModal = function(proposedTrayId, trayName) {
@@ -123,6 +124,9 @@ define([
             trayRationalization.trayRationalizationConfig(_proposedTrayId, selectedSpecialties, selectedTrays, surgeons, selectedCards, cptCode, questions, function(data) {
                 $('#configure-tray-modal .proposal-detail').html(compiledManageProposalItems(data));
             });
+        };
+        var showAuditProcess = function (e) {
+            $('#audit-protocol-modal').modal('show');
         };
 
         var surgeonChanged = function(e) {
