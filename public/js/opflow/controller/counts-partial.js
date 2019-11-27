@@ -17,7 +17,6 @@ define([
     'text!opflow/view/counts/tray-audit-overview.html',
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
     'text!opflow/view/counts/consolidation-template.html',
-    'text!opflow/view/counts/case-profile-template.html',
     'text!opflow/view/counts/usage-slider-template.html',
     'text!opflow/view/tray-rationalization/tray-scheduling-assign-profile.html',
     'text!opflow/view/tray-rationalization/tray-scheduling-profile-answers.html'
@@ -29,7 +28,6 @@ define([
     trayAuditTemplate,
     trayRationalizationTemplate,
     consolidationTemplate,
-    caseProfileTemplate,
     usageSliderTemplate,
     traySchedulingAssignProfile,
     traySchedulingProfileAnswers) {
@@ -48,7 +46,6 @@ define([
         var compiledTrayRationalizationTemplate = hbr.compile(trayRationalizationTemplate);
         var compiledNewItemModalTemplate = hbr.compile(newItemModalTemplate);
         var compiledConsolidationTemplate = hbr.compile(consolidationTemplate);
-        var compiledCaseProfileTemplate = hbr.compile(caseProfileTemplate);
         var compiledUsageSlider = hbr.compile(usageSliderTemplate);
         var compiledTraySchedulingAssignProfile = hbr.compile(traySchedulingAssignProfile);
         var compiledTraySchedulingProfileAnswers = hbr.compile(traySchedulingProfileAnswers);
@@ -108,8 +105,8 @@ define([
             updateNewTrayOptions();
         });
 
-        $('#tray-schedule-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
-        $('#tray-schedule-modal').on('click', '#assign-profile-btn', assignCaseProfile);
+        $('#case-profile-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
+        $('#case-profile-modal').on('click', '#assign-profile-btn', assignCaseProfile);
 
         $('#consolidation').on('click', '.edit-btn', function (e) {
             e.preventDefault();
@@ -140,8 +137,7 @@ define([
         $selectCounts.on('click', '.save-configuration-btn', saveTrayProposal);
         $selectCounts.on('click', '.export-configuration-btn', exportTrayProposal);
         $selectCounts.on('click', '.audit-complete-btn', completeTrayAudit);
-        $selectCounts.on('change', '#case-profile-tray', trayAuditQuestions);
-        $selectCounts.on('click', '#assign-schedule-btn', scheduleProposedTray);
+        $selectCounts.on('click', '#select-profile-btn', scheduleCaseProfile);
         $selectCounts.on('click', '.remove-item-btn', removeItemCountNeeded);
         $selectCounts.on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
         $selectCounts.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
@@ -188,7 +184,7 @@ define([
 
             surgery.getTrayAudits(surgeryId,
                 function (data) {
-                    $('#case-profile').html(compiledCaseProfileTemplate(data));
+                    $('#case-profile').html(compiledTrayQuestionsTemplate(data));
                     $('#count-audit').html(compiledTrayAuditTemplate(data));
                     $('#count-audit .select2').select2({ width: '300px' });
 
@@ -566,39 +562,24 @@ define([
                 return;
             }
 
-            var scheduleId = $('#case-profile-tray').val().split('|');
-
             var valid = true;
-            var caseProfiles = new Array();
-            $.each($('.case-profile-answer'), function (idx, dom) {
-                var $profile = $(dom);
-                var profileType = $profile.data('type');
+            var $profile = $('.case-profile-answer');
+            var profileType = $profile.data('type');
 
-                var questions = new Array();
+            var questions = new Array();
 
-                $.each($profile.find('.assign-question'), function (idx2, dom2) {
-                    var $question = $(dom2);
-                    var question = {
-                        QuestionID: $question.data('question'),
-                        AnswerID: $question.find('.question-answer').val()
-                    };
+            $.each($profile.find('.assign-question'), function (idx2, dom2) {
+                var $question = $(dom2);
+                var question = {
+                    QuestionID: $question.data('question'),
+                    AnswerID: $question.find('.question-answer').val()
+                };
 
-                    if (profileType == 'S' && question.AnswerID == '') {
-                        valid = false;
-                    }
-                    questions.push(question);
-                });
-
-                caseProfiles.push({
-                    CaseProfileID: $profile.data('profile'),
-                    Questions: questions
-                });
+                if (profileType == 'S' && question.AnswerID == '') {
+                    valid = false;
+                }
+                questions.push(question);
             });
-
-            if (caseProfiles.length == 0) {
-                alert('Please select case profile');
-                return false;
-            }
 
             if (!valid) {
                 alert('Please provide answers for all scheduling questions');
@@ -608,8 +589,7 @@ define([
             $('#tray-scheduling-modal').modal('hide');
             $('#please-wait-modal').modal('show');
 
-            var scheduleTrays = [{ TrayProposalID: scheduleId[0], TrayGroupID: scheduleId[1] }];
-            trayRationalization.updateScheduleCase(surgeryId, scheduleTrays, caseProfiles, function (data) {
+            trayRationalization.assignCaseProfile(surgeryId, caseProfileId, questions, function (data) {
                 window.location.reload();
             });
         };
@@ -873,8 +853,8 @@ define([
                 $item.remove();
             });
         };
-        var scheduleProposedTray = function (e) {
-            $('#tray-schedule-modal').modal('show');
+        var scheduleCaseProfile = function (e) {
+            $('#case-profile-modal').modal('show');
             
             trayRationalization.getCaseProfiles(function (data) {
                 caseProfiles = data;
@@ -889,66 +869,21 @@ define([
                 $('#case-profiles-pnl').html(compiledTraySchedulingAssignProfile(context));
             });
         };
-        var trayAuditQuestions = function (e) {
-            var trayId = $('#case-profile-tray').val();
-            $('#assign-schedule-btn').hide();
-
-            if (trayId == '') {
-                $('#tray-questions-body').html('');
-                return;
-            }
-
-            var scheduleId = trayId.split('|');
-            trayRationalization.getSurgeryCaseProfiles(surgeryId, scheduleId[0], scheduleId[1], function (data) {
-                if (data.length == 0) {
-                    $('#assign-schedule-btn').show();
-                    $('#tray-questions-body').html('Not assigned to case profile');
-                    return;
-                }
-
-                var context = {
-                    CaseProfiles: data
-                };
-                $('#tray-questions-body').html(compiledTrayQuestionsTemplate(context));
-
-                $.each($('#tray-questions-body').find('select.initializable'),
-                    function (index, select) {
-                        var $select = $(select);
-                        $select.val($select.data('original-value'));
-                    });
-            });
-        };
         var saveTrayQuestions = function (e) {
-            var validAnswer = true;
-            var caseProfiles = new Array();
+            var caseProfileId = $('.case-profile-answer').data('profile');
 
-            var trayProposalId = $('#case-profile-tray').val();
-            
-            $.each($('.case-profile-answer'), function (idx, dom) {
-                var caseProfile = {
-                    CaseProfileID: $(dom).data('profile'),
-                    Questions: []
+            var questions = new Array();
+            $.each($('.case-profile-answer').find('.tray-question'), function (idx, dom) {
+                var $question = $(dom);
+                var question = {
+                    QuestionID: $question.data('question'),
+                    AnswerID: $question.find('.question-answer').val()
                 };
 
-                $.each($(dom).find('.tray-question'), function (idx2, dom2) {
-                    var $question = $(dom2);
-                    var question = {
-                        QuestionID: $question.data('question'),
-                        AnswerID: $question.find('.question-answer').val()
-                    };
-
-                    if (question.AnswerID == '') {
-                        validAnswer = false;
-                    }
-
-                    caseProfile.Questions.push(question);
-                });
-
-                caseProfiles.push(caseProfile);
+                questions.push(question);
             });
 
-            var scheduleTrays = [{ TrayProposalID: trayProposalId }];
-            trayRationalization.updateScheduleCase(surgeryId, scheduleTrays, caseProfiles, function (data) {
+            trayRationalization.assignCaseProfile(surgeryId, caseProfileId, questions, function (data) {
                 alert('Saved');
             });
         };

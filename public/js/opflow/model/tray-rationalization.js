@@ -640,6 +640,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        assignCaseProfile: function (surgeryId, caseProfileId, questions, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/surgeryCaseProfile?' + $.param({
+                    surgeryId: surgeryId,
+                    caseProfileId: caseProfileId
+                }),
+                {
+                    Questions: questions
+                },
+                successCallback
+            );
+        },
+
         getCommunicationTeam: function (trayProposalId, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/communicationTeam',
