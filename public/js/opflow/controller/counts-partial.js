@@ -35,6 +35,7 @@ define([
         var surgeryId = window.currentSurgeryId();
 
         var trays = null;
+        var trayGroups = null;
 
         var tabOpen = false;
         var activeCountTab = null;
@@ -147,6 +148,10 @@ define([
             showNewItemSurgeryTrayModel($(this));
         });
 
+        $selectCounts.on('click', '.new-tray-group-button', function (e) {
+            showNewItemSurgeryTrayModel($(this));
+        });
+
         $selectCounts.on('click', '.select-all', function (e) {
             toggleSelectAll($(this));
         });
@@ -187,6 +192,8 @@ define([
                     $('#case-profile').html(compiledTrayQuestionsTemplate(data));
                     $('#count-audit').html(compiledTrayAuditTemplate(data));
                     $('#count-audit .select2').select2({ width: '300px' });
+
+                    trayGroups = data.TrayGroups;
 
                     var $trays = $('.tray-audit-summary');
                     $.each($trays,
@@ -539,6 +546,13 @@ define([
                 $.each(proposedTrays, function (index, traySet) {
                     $newTraySelect.append($('<option></option>').val('P:' + traySet.TrayProposalID)
                         .html('PROPOSED - ' + traySet.TrayName));
+                });
+            }
+
+            if (category == 'group') {
+                $.each(trayGroups, function (index, trayGroup) {
+                    $newTraySelect.append($('<option></option>').val('G:' + trayGroup.TrayGroupID)
+                        .html('GROUP - ' + trayGroup.GroupName));
                 });
             }
         };
@@ -942,6 +956,13 @@ define([
             if (itemId.indexOf('P:') >= 0) {
                 var trayProposalId = itemId.replace('P:', '');
                 surgery.addProposedTray(surgeryId, trayProposalId, function () {
+                    $('#new-tray-modal').modal('hide');
+
+                    reloadCounts();
+                });
+            } else if (itemId.indexOf('G:') >= 0) {
+                var trayGroupId = itemId.replace('G:', '');
+                surgery.addProposedTrayGroup(surgeryId, trayGroupId, function () {
                     $('#new-tray-modal').modal('hide');
 
                     reloadCounts();

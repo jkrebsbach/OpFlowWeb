@@ -435,6 +435,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        addProposedTrayGroup: function (surgeryId, trayGroupId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/addProposedTrayGroup?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        trayGroupId: trayGroupId
+                    }),
+                {
+                },
+                successCallback
+            );
+        },
+
         addUser: function (surgeryId, userId, successCallback) {
             opflowXhr.post(
                 '/api/surgery/user?' + $.param(
