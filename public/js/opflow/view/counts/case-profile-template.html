@@ -1,10 +1,13 @@
 <div class="row">
-    <div class="col-sm-3">Choose Tray</div>
+    <div class="col-sm-3">Choose Tray / Tray Group</div>
     <div class="col-sm-3">
         <select id="case-profile-tray" class="form-control">
             <option value="">Please choose...</option>
+            {{#each TrayGroups}}
+            <option value="|{{TrayGroupID}}">Tray Group - {{GroupName}}</option>
+            {{/each}}
             {{#each Audits}}
-            <option value="{{TrayProposalID}}">{{TrayName}}</option>
+            <option value="{{TrayProposalID}}|">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>

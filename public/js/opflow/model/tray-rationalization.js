@@ -119,12 +119,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getSurgeryCaseProfiles: function (surgeryId, trayProposalId, successCallback) {
+        getSurgeryCaseProfiles: function (surgeryId, trayProposalId, trayGroupId, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/caseProfiles',
                 {
                     surgeryId: surgeryId,
-                    trayProposalId: trayProposalId
+                    trayProposalId: trayProposalId,
+                    trayGroupId: trayGroupId
                 },
                 successCallback
             );

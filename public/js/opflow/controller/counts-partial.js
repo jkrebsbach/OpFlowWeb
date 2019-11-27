@@ -566,7 +566,7 @@ define([
                 return;
             }
 
-            var trayProposalId = $('#case-profile-tray').val();
+            var scheduleId = $('#case-profile-tray').val().split('|');
 
             var valid = true;
             var caseProfiles = new Array();
@@ -608,8 +608,8 @@ define([
             $('#tray-scheduling-modal').modal('hide');
             $('#please-wait-modal').modal('show');
 
-            var trays = [{ TrayProposalID: trayProposalId }];
-            trayRationalization.updateScheduleCase(surgeryId, trays, caseProfiles, function (data) {
+            var scheduleTrays = [{ TrayProposalID: scheduleId[0], TrayGroupID: scheduleId[1] }];
+            trayRationalization.updateScheduleCase(surgeryId, scheduleTrays, caseProfiles, function (data) {
                 window.location.reload();
             });
         };
@@ -897,11 +897,12 @@ define([
                 $('#tray-questions-body').html('');
                 return;
             }
-            
-            trayRationalization.getSurgeryCaseProfiles(surgeryId, trayId, function (data) {
+
+            var scheduleId = trayId.split('|');
+            trayRationalization.getSurgeryCaseProfiles(surgeryId, scheduleId[0], scheduleId[1], function (data) {
                 if (data.length == 0) {
                     $('#assign-schedule-btn').show();
-                    $('#tray-questions-body').html('Not assigned to case schedule');
+                    $('#tray-questions-body').html('Not assigned to case profile');
                     return;
                 }
 
