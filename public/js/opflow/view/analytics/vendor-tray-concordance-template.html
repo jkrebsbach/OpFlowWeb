@@ -22,7 +22,7 @@
         <select class="rationalization-tray select2" multiple="multiple">
             <option value="">All</option>
             {{#each ProposedTrays}}
-        <option value="{{TrayProposalID}}">{{TrayName}}</option>
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>
@@ -38,6 +38,13 @@
         <select class="rationalization-order form-control">
             <option value="instrument_avg">Avg Instruments</option>
             <option value="instrument_name">Instrument Name</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Group By
+        <select class="rationalization-group form-control">
+            <option value="I">Instruments</option>
+            <option value="T">Trays</option>
         </select>
     </div>
 </div>
@@ -77,13 +84,13 @@
     </div>
     <div class="col col-2 col-lg-2">
         Question
-        <select class="rationalization-question select2">
+        <select class="rationalization-question select2" multiple="multiple">
             <option value="">Choose Case Profile</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">
         Answer
-        <select class="rationalization-answer select2">
+        <select class="rationalization-answer select2" multiple="multiple">
             <option value="">Choose Question</option>
         </select>
     </div>

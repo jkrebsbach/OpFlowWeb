@@ -159,7 +159,7 @@ define([
         },
 
         vendorTrayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments,
-            caseProfileId, questionId, answerId, order, successCallback) {
+            caseProfileId, questionId, answerId, order, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/vendorTrayConcordanceReport',
                 {
@@ -173,7 +173,8 @@ define([
                     caseProfileId,
                     questionId,
                     answerId,
-                    Order: order
+                    order,
+                    group
                 },
                 successCallback
             );
@@ -408,7 +409,7 @@ define([
         },
 
         vendorTrayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments,
-            order, caseProfileId, questionId, answerId,type, successCallback) {
+            caseProfileId, questionId, answerId, type, order, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/vendorTrayConcordanceReport/' + type,
                 {
@@ -422,7 +423,8 @@ define([
                     CaseProfileID: caseProfileId,
                     QuestionID: questionId,
                     AnswerID: answerId,
-                    Order: order
+                    Order: order,
+                    Group: group
                 },
                 successCallback
             );

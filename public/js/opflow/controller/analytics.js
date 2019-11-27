@@ -130,12 +130,12 @@ define([
         $questionSelect.data('case-profile-id', caseProfileId);
         
         $questionSelect.empty();
+
         var questions = new Array();
         var profile = _.find(caseProfiles, { CaseProfileID: caseProfileId });
         if (profile != null)
             questions = profile.Questions;
         
-        $questionSelect.append(new Option('', '', false, false));
         $.each(questions, function(idx, question) {
             var questionData = new Option(question.Question, question.QuestionID, false, false);
             $questionSelect.append(questionData);
@@ -147,16 +147,13 @@ define([
 
     var refreshAnswers = function(caseProfileId, questionId, $answerSelect) {
         var question = $answerSelect.data('question-id');
-        
-        if (questionId == question)
+
+        if ($(questionId).not(question).length === 0 && $(question).not(questionId).length === 0)
             return;
 
         if (caseProfileId != '')
             caseProfileId = parseInt(caseProfileId);
-
-        if (questionId != '')
-            questionId = parseInt(questionId);
-        
+                
         $answerSelect.data('question-id', questionId);
         
         $answerSelect.empty();
@@ -166,15 +163,15 @@ define([
         if (profile != null)
             questions = profile.Questions;
 
-        var answers = new Array();
-        var questionObj = _.find(questions, { QuestionID: questionId });
-        if (questionObj != null)
-            answers = questionObj.Answers;
-        
-        $answerSelect.append(new Option('', '', false, false));
-        $.each(answers, function(idx, answer) {
-            var answerData = new Option(answer.Answer, answer.AnswerID, false, false);
-            $answerSelect.append(answerData);
+        $.each(questions, function (idxQ, question) {
+            if (questionId != null && !questionId.includes(question.QuestionID.toString())) {
+                return true;
+            }
+
+            $.each(question.Answers, function (idxA, answer) {
+                var answerData = new Option(question.Question + ' - ' + answer.Answer, answer.AnswerID, false, false);
+                $answerSelect.append(answerData);
+            });
         });
 
         $answerSelect.val('');
