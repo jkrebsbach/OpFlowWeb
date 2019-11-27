@@ -950,6 +950,7 @@ define([
         var questionId = $vendorConcordanceReport.find('.rationalization-question').val();
         var answerId = $vendorConcordanceReport.find('.rationalization-answer').val();
         var order = $vendorConcordanceReport.find('.rationalization-order').val();
+        var group = $vendorConcordanceReport.find('.rationalization-group').val();
         
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
@@ -965,6 +966,7 @@ define([
                 questionId,
                 answerId,
                 order,
+                group,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -983,6 +985,7 @@ define([
                 questionId,
                 answerId,
                 order,
+                group,
                 type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
