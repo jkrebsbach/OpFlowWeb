@@ -10,7 +10,7 @@
     <div class="row">
         <div class="col-sm-4">Profile Type</div>
         <div class="col-sm-4">
-            {{CaseProfile.CaseProfileTypeName}}
+            Perioperative
         </div>
     </div>
 
@@ -18,10 +18,7 @@
     <div class="tray-question row" data-question="{{QuestionID}}">
         <div class="col-sm-4">{{Question}}</div>
         <div class="col-sm-4">
-            <select class="question-answer form-control initializable" data-original-value="{{AnswerID}}"
-                    {{#ifvalue ../CaseProfileType value='S'}}
-                    disabled="disabled"
-                    {{/ifvalue}}>
+            <select class="question-answer form-control initializable" data-original-value="{{AnswerID}}" disabled="disabled">
                 <option value=""></option>
                 {{#each Answers}}
                 <option value="{{AnswerID}}">{{Answer}}</option>
