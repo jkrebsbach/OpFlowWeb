@@ -57,6 +57,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-case-profile.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-case-profile-question.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-group.html',
+        'text!opflow/view/tray-rationalization/tray-scheduling-group-detail.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-rules.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
         'text!opflow/view/tray-rationalization/edit-modal-tray-group.html',
@@ -77,7 +78,9 @@ define(['jquery',
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
-        traySchedulingPhoto, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion, traySchedulingGroup, traySchedulingRules,
+        traySchedulingPhoto, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion,
+        traySchedulingGroup, traySchedulingGroupDetail,
+        traySchedulingRules,
         editModalCardCategory, editModalTrayGroup, 
         reportOutputTemplate, horizontalOutputTemplate) {
 
@@ -127,6 +130,7 @@ define(['jquery',
         var compiledTraySchedulingCaseProfile = hbr.compile(traySchedulingCaseProfile);
         var compiledTraySchedulingCaseProfileQuestion = hbr.compile(traySchedulingCaseProfileQuestion);
         var compiledTraySchedulingGroup = hbr.compile(traySchedulingGroup);
+        var compiledTraySchedulingGroupDetail = hbr.compile(traySchedulingGroupDetail);
         var compiledTraySchedulingRules = hbr.compile(traySchedulingRules);
 
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
@@ -268,8 +272,9 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '.item-save', saveEditTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.sort-arrow', sortSchedule);
         $('#tray-scheduling-pnl').on('click', '.item-save', saveEditTraySchedule);
-        $('#tray-group-pnl').on('click', '.add-tray-group-btn', addNewTrayGroup);
-        $('#tray-group-pnl').on('click', '.add-group-tray-btn', addTrayGroupTray);
+        $('#tray-group-pnl').on('click', '.add-tray-group-btn', addNewTrayGroupTray);
+        $('#tray-group-pnl').on('click', '.toggle-tray-group-btn', toggleTrayGroup);
+        $('#tray-group-pnl').on('change', '#tray-group-edit', loadTrayGroup);
         $('#tray-group-pnl').on('click', '.remove-group-tray-btn', removeTrayGroupTray);
         $('#tray-group-pnl').on('click', '.remove-tray-group-btn', removeNewTrayGroup);
         $('#tray-group-pnl').on('click', '#group-save-btn', saveTrayGroupEdit);
@@ -457,6 +462,7 @@ define(['jquery',
             setupConfiguration();
             setupScheduleRuleFilters(data.Rules);
 
+            loadTrayGroup();
             loadOrgPhotos();
             loadVenn();
             loadAuditSummary();
@@ -512,14 +518,14 @@ define(['jquery',
                 cardCategories.push($category.val());
             });
 
-            var trayGroups = new Array();
+            var trayGroupEdits = new Array();
             $.each($('#edit-tray-proposal-modal .tray-group'), function (idx, dom) {
                 var $trayGroup = $(dom);
-                trayGroups.push($trayGroup.val());
+                trayGroupEdits.push($trayGroup.val());
             });
 
             trayRationalization.updateTrayProposal(trayProposalId, trayName, trayStatus, vendorId,
-                specialtyId, phaseId, customized, cardCategories, trayGroups, function (data) {
+                specialtyId, phaseId, customized, cardCategories, trayGroupEdits, function (data) {
                 $('#edit-tray-proposal-modal').modal('hide');
                 refreshPage(trayProposalId);
             });
@@ -817,13 +823,48 @@ define(['jquery',
                 loadSchedulingPanel(e);
             });
         };
-        var addNewTrayGroup = function (e) {
-            e.preventDefault();
-            $('#group-template .new-group-pnl').clone().appendTo('#schedule-group-tbl');
-        };
-        var addTrayGroupTray = function (e) {
+        var addNewTrayGroupTray = function (e) {
             e.preventDefault();
             $('#group-template .new-tray-pnl').clone().appendTo('#schedule-group-tbl');
+        };
+        var toggleTrayGroup = function (e) {
+            e.preventDefault();
+
+            var mode = $(this).data('mode');
+            if (mode == 'new') {
+                $('#new-group-name').val('');
+
+                $('.new-tray-group').show();
+                $('.old-tray-group').hide();
+
+                $('#schedule-group-tbl').html('');
+
+                $('#group-save-btn').data('group', -1);
+            } else {
+                $('.new-tray-group').hide();
+                $('.old-tray-group').show();
+
+                loadTrayGroup(e);
+            }
+        };
+        var loadTrayGroup = function (e) {
+            var trayGroupId = $('#tray-group-edit').val();
+            if (trayGroupId != '')
+                trayGroupId = parseInt(trayGroupId);
+
+            $('#group-save-btn').data('group', trayGroupId);
+            var trayGroup = _.find(trayGroups, { TrayGroupID: trayGroupId });
+
+            var context = {
+                GroupTrays: trayGroup.Trays,
+                Trays: trays
+            };
+            $('#schedule-group-tbl').html(compiledTraySchedulingGroupDetail(context));
+
+            $.each($('#schedule-group-tbl select.initializable'), function (idx, select) {
+                var $select = $(select);
+                $select.val($select.data('original-value'));
+            });
         };
         var removeNewTrayGroup = function (e) {
             e.preventDefault();
@@ -844,41 +885,30 @@ define(['jquery',
             $(this).closest('tr').remove();
         };
         var saveTrayGroupEdit = function (e) {
-            var trayGroups = new Array();
-            var trayGroup = null;
+            var trayGroupId = $('#group-save-btn').data('group');
+            var trayGroup = $('#new-profile-name').val();
+
+            var groupTrays = new Array();
+
             $.each($('#schedule-group-tbl tr'), function (idx, dom) {
                 var $row = $(dom);
-                if ($row.data('type') == 'G') {
-                    trayGroup = {
-                        TrayGroupID: $row.data('group-id'),
-                        GroupName: $row.find('.group-name').val(),
-                        Trays: []
-                    };
-                    trayGroups.push(trayGroup);
-                } else {
-                    var trayId = $row.find('.tray-group-tray').val();
-                    if (trayId == '')
-                        return;
+                var trayId = $row.find('.tray-group-tray').val();
+                if (trayId == '')
+                    return;
 
-                    trayGroup.Trays.push({
-                        TrayProposalID: trayId
-                    });
-                }
+                groupTrays.push({
+                    TrayItemID: trayId
+                });
             });
 
-            var badGroup = _.find(trayGroups, { 'GroupName': '' });
-            if (badGroup != null) {
-                alert('Provide names for all tray groups');
-                return;
-            }
-
-            trayRationalization.updateTrayGroups(trayGroups, function (data) {
+            trayRationalization.updateTrayGroup(trayGroupId, trayGroup, groupTrays, function (data) {
                 var context = {
-                    VendorTrays: vendorTrays,
+                    Trays: trays,
                     TrayGroups: data
                 };
                 $('#tray-group-pnl').html(compiledTraySchedulingGroup(context));
 
+                loadTrayGroup();
                 $.each($('#tray-group-pnl select.initializable'), function (index, select) {
                     var $select = $(select);
                     $select.val($select.data('original-value'));
@@ -1126,6 +1156,7 @@ define(['jquery',
             e.preventDefault();
 
             var profileId = $('#case-profile-select').val();
+            $('#profile-save-btn').data('profile', profileId);
             
             trayRationalization.getCaseProfile(profileId, function (data) {
                 if (data.CaseProfileType != null)
@@ -1757,10 +1788,10 @@ define(['jquery',
         var loadCommunicationSummary = function () {
             var $communication = $('#communication-history');
             var phaseId = $communication.find('.history-phase').val();
-            var trays = $communication.find('.history-tray').val();
+            var trayVals = $communication.find('.history-tray').val();
             var senderId = $communication.find('.history-sender').val();
 
-            trayRationalization.getCommunicationSummary(trays, phaseId, senderId, function (data) {
+            trayRationalization.getCommunicationSummary(trayVals, phaseId, senderId, function (data) {
                 if (historySortField != null) {
                     data.Communication = _.orderBy(data.Communication, [historySortField], [historySortDir]);
                 }

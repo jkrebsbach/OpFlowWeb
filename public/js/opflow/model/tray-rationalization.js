@@ -591,11 +591,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateTrayGroups: function (trayGroups, successCallback) {
+        updateTrayGroup: function (trayGroupId, trayGroup, trays, successCallback) {
             opflowXhr.post(
-                '/api/trayproposal/trayGroups',
+                '/api/trayproposal/trayGroup',
                 {
-                    TrayGroups: trayGroups
+                    TrayGroupID: trayGroupId,
+                    TrayGroup: trayGroup,
+                    Trays: trays
                 },
                 successCallback
             );

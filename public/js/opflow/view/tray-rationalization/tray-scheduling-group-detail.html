@@ -1,0 +1,16 @@
+{{#each GroupTrays}}
+<tr>
+    <td>
+        <select class="form-control tray-group-tray initializable" data-original-value="{{TrayItemID}}">
+            {{#each ../Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </td>
+    <td>
+        <a class="nav-link remove-group-tray-btn" href="#" title="Remove tray from group">
+            <em class="fa fa-trash"></em>
+        </a>
+    </td>
+</tr>
+{{/each}}
