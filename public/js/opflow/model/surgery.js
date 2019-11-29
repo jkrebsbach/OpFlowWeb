@@ -643,6 +643,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        updateCaseProfile: function (surgeryId, questions, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/perioperativeCaseProfile?' + $.param({
+                    surgeryId: surgeryId
+                }),
+                {
+                    Questions: questions
+                },
+                successCallback
+            );
+        },
+
         updateTrayFeedback: function (surgeryId, trayId, feedback, successCallback) {
             opflowXhr.post(
                 '/api/surgery/trayFeedback?' + $.param(

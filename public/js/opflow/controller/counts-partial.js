@@ -897,7 +897,7 @@ define([
                 questions.push(question);
             });
 
-            trayRationalization.assignCaseProfile(surgeryId, caseProfileId, questions, function (data) {
+            surgery.updateCaseProfile(surgeryId, questions, function (data) {
                 alert('Saved');
             });
         };
