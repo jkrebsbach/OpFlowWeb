@@ -18,11 +18,11 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
-        Vendor Tray
+        Tray
         <select class="rationalization-tray select2" multiple="multiple">
             <option value="">All</option>
-            {{#each ProposedTrays}}
-            <option value="{{TrayProposalID}}">{{TrayName}}</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
         </select>
     </div>
