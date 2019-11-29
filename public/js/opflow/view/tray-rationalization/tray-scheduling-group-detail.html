@@ -1,7 +1,7 @@
 {{#each GroupTrays}}
 <tr>
     <td>
-        <select class="form-control tray-group-tray initializable" data-original-value="{{TrayItemID}}">
+        <select class="tray-group-tray select2 initializable" data-original-value="{{TrayItemID}}">
             {{#each ../Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}

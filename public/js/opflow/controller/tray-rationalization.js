@@ -826,6 +826,8 @@ define(['jquery',
         var addNewTrayGroupTray = function (e) {
             e.preventDefault();
             $('#group-template .new-tray-pnl').clone().appendTo('#schedule-group-tbl');
+
+            $('#schedule-group-tbl select').select2({ width: '400px' });
         };
         var toggleTrayGroup = function (e) {
             e.preventDefault();
@@ -839,7 +841,7 @@ define(['jquery',
 
                 $('#schedule-group-tbl').html('');
 
-                $('#group-save-btn').data('group', -1);
+                $('#group-save-btn').data('group', '');
             } else {
                 $('.new-tray-group').hide();
                 $('.old-tray-group').show();
@@ -856,15 +858,21 @@ define(['jquery',
             var trayGroup = _.find(trayGroups, { TrayGroupID: trayGroupId });
 
             var context = {
-                GroupTrays: trayGroup.Trays,
+                GroupTrays: new Array(),
                 Trays: trays
             };
+
+            if (trayGroup != null)
+                context.GroupTrays = trayGroup.Trays;
+
             $('#schedule-group-tbl').html(compiledTraySchedulingGroupDetail(context));
 
             $.each($('#schedule-group-tbl select.initializable'), function (idx, select) {
                 var $select = $(select);
                 $select.val($select.data('original-value'));
             });
+
+            $('#schedule-group-tbl select.select2').select2({ width: '400px' });
         };
         var removeNewTrayGroup = function (e) {
             e.preventDefault();
@@ -886,7 +894,12 @@ define(['jquery',
         };
         var saveTrayGroupEdit = function (e) {
             var trayGroupId = $('#group-save-btn').data('group');
-            var trayGroup = $('#new-profile-name').val();
+            var trayGroup = $('#new-group-name').val();
+
+            if (trayGroupId == '' && trayGroup == '') {
+                alert('Provide name for new group');
+                return;
+            }
 
             var groupTrays = new Array();
 
@@ -902,11 +915,15 @@ define(['jquery',
             });
 
             trayRationalization.updateTrayGroup(trayGroupId, trayGroup, groupTrays, function (data) {
+                trayGroups = data.TrayGroups;
+
                 var context = {
                     Trays: trays,
-                    TrayGroups: data
+                    TrayGroups: trayGroups
                 };
                 $('#tray-group-pnl').html(compiledTraySchedulingGroup(context));
+                $('#tray-group-edit').val(data.TrayGroupID);
+                $('#group-save-btn').data('gorup', data.TrayGroupID);
 
                 loadTrayGroup();
                 $.each($('#tray-group-pnl select.initializable'), function (index, select) {
