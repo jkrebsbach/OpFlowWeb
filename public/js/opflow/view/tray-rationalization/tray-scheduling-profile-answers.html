@@ -17,7 +17,7 @@
 <div class="assign-question row" data-question="{{QuestionID}}">
     <div class="col-sm-4">{{Question}}</div>
     <div class="col-sm-4 answers">
-        <select class="question-answer form-control">
+        <select class="question-answer select2" multiple="multiple">
             <option value=""></option>
             {{#each Answers}}
             <option value="{{AnswerID}}">{{Answer}}</option>

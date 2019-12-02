@@ -1324,6 +1324,7 @@ define(['jquery',
             var profile = _.find(caseProfiles, { CaseProfileID: parseInt(caseProfileId) });
 
             $('#case-profile-pnl').html(compiledTraySchedulingProfileAnswers(profile));
+            $('#case-profile-pnl .select2').select2({ width: '400px' });
         };
 
         var assignScheduleCase = function (e) {
@@ -1344,9 +1345,6 @@ define(['jquery',
                         AnswerID: $question.find('.question-answer').val()
                     };
 
-                    if (profileType == 'S' && question.AnswerID == '') {
-                        valid = false;
-                    }
                     questions.push(question);
                 });
 
