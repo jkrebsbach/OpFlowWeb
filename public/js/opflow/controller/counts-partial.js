@@ -123,7 +123,8 @@ define([
             saveTrayFeedback($tray);
         });
 
-        $('#case-profile').on('click', '#save-tray-questions-btn', saveTrayQuestions);
+        $('#case-profile').on('click', '.add-answer-btn', addProfileAnswer);
+        $('#case-profile').on('click', '#save-tray-questions-btn', saveProfileQuestions);
 
         var $selectCounts = $('#select-counts-pnl');
 
@@ -883,9 +884,13 @@ define([
                 $('#case-profiles-pnl').html(compiledTraySchedulingAssignProfile(context));
             });
         };
-        var saveTrayQuestions = function (e) {
-            var caseProfileId = $('.case-profile-answer').data('profile');
+        var addProfileAnswer = function (e) {
+            var $question = $(this).closest('.tray-question');
+            var $answerTemplate = $question.find('.answer-template');
 
+            $question.find('.answers').appendTo($answerTemplate.clone());
+        };
+        var saveProfileQuestions = function (e) {
             var questions = new Array();
             $.each($('.case-profile-answer').find('.tray-question'), function (idx, dom) {
                 var $question = $(dom);

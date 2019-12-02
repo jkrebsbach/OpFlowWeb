@@ -1,33 +1,48 @@
 {{#if CaseProfile}}
-<div class="case-profile-answer" data-profile="{{CaseProfile.CaseProfileID}}" data-type="{{CaseProfile.CaseProfileType}}">
-    <div class="row">
-        <div class="col-sm-4">Profile</div>
-        <div class="col-sm-4">
-            {{CaseProfile.CaseProfileName}}
+    <div class="case-profile-answer" data-profile="{{CaseProfile.CaseProfileID}}" data-type="{{CaseProfile.CaseProfileType}}">
+        <div class="row">
+            <div class="col-sm-4">Profile</div>
+            <div class="col-sm-4">
+                {{CaseProfile.CaseProfileName}}
+            </div>
         </div>
-    </div>
 
-    <div class="row">
-        <div class="col-sm-4">Profile Type</div>
-        <div class="col-sm-4">
-            Perioperative
+        <div class="row">
+            <div class="col-sm-4">Profile Type</div>
+            <div class="col-sm-4">
+                Perioperative
+            </div>
         </div>
-    </div>
 
-    {{#each CaseProfile.Questions}}
-    <div class="tray-question row" data-question="{{QuestionID}}">
-        <div class="col-sm-4">{{Question}}</div>
-        <div class="col-sm-4">
-            <select class="question-answer form-control initializable" data-original-value="{{PerioperativeAnswerID}}">
-                <option value=""></option>
-                {{#each Answers}}
-                <option value="{{AnswerID}}">{{Answer}}</option>
+        {{#each CaseProfile.Questions}}
+        <div class="tray-question row" data-question="{{QuestionID}}">
+            <div class="col-sm-4">{{Question}}</div>
+            <div class="answers col-sm-4">
+                {{#each PerioperativeAnswers}}
+                <select class="question-answer form-control initializable" data-original-value="{{this}}">
+                    <option value=""></option>
+                    {{#each ../ValidAnswers}}
+                    <option value="{{AnswerID}}">{{Answer}}</option>
+                    {{/each}}
+                </select>
                 {{/each}}
-            </select>
+            </div>
+            <div class="col-sm-4">
+                <a class="nav-link add-answer-btn" href="#" title="Add Answer">
+                    <em class="fa fa-plus"></em>
+                </a>
+            </div>
+            <div class="answer-template" style="display:none">
+                <select class="question-answer form-control initializable" data-original-value="{{this}}">
+                    <option value=""></option>
+                    {{#each ValidAnswers}}
+                    <option value="{{AnswerID}}">{{Answer}}</option>
+                    {{/each}}
+                </select>
+            </div>
         </div>
+        {{/each}}
     </div>
-    {{/each}}
-</div>
 <button id="save-tray-questions-btn" type="button" class="btn btn-success">Save Answers</button>
 {{else}}
 <button id="select-profile-btn" class="btn btn-info">Assign Profile</button>

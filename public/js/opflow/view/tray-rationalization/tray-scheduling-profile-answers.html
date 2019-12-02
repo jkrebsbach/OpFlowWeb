@@ -14,16 +14,29 @@
     </div>
 
     {{#each Questions}}
-    <div class="assign-question row" data-question="{{QuestionID}}">
-        <div class="col-sm-4">{{Question}}</div>
-        <div class="col-sm-4">
-            <select class="question-answer form-control">
-                <option value=""></option>
-                {{#each Answers}}
-                <option value="{{AnswerID}}">{{Answer}}</option>
-                {{/each}}
-            </select>
-        </div>
+<div class="assign-question row" data-question="{{QuestionID}}">
+    <div class="col-sm-4">{{Question}}</div>
+    <div class="col-sm-4 answers">
+        <select class="question-answer form-control">
+            <option value=""></option>
+            {{#each Answers}}
+            <option value="{{AnswerID}}">{{Answer}}</option>
+            {{/each}}
+        </select>
     </div>
+    <div class="col-sm-4">
+        <a class="nav-link add-answer-btn" href="#" title="Add Answer">
+            <em class="fa fa-plus"></em>
+        </a>
+    </div>
+    <div class="answer-template" style="display:none">
+        <select class="question-answer form-control initializable" data-original-value="{{this}}">
+            <option value=""></option>
+            {{#each ValidAnswers}}
+            <option value="{{AnswerID}}">{{Answer}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
     {{/each}}
 </div>
