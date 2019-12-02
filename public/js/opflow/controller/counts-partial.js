@@ -123,7 +123,6 @@ define([
             saveTrayFeedback($tray);
         });
 
-        $('#case-profile').on('click', '.add-answer-btn', addProfileAnswer);
         $('#case-profile').on('click', '#save-tray-questions-btn', saveProfileQuestions);
 
         var $selectCounts = $('#select-counts-pnl');
@@ -191,8 +190,16 @@ define([
             surgery.getTrayAudits(surgeryId,
                 function (data) {
                     $('#case-profile').html(compiledTrayQuestionsTemplate(data));
+                    $('#case-profile .select2').select2({ width: '300px' });
                     $('#count-audit').html(compiledTrayAuditTemplate(data));
                     $('#count-audit .select2').select2({ width: '300px' });
+
+                    if (data.CaseProfile != null && data.CaseProfile.Questions != null) {
+                        $.each(data.CaseProfile.Questions, function (idx, question) {
+                            var $question = $('#case-profile').find('select[data-question="' + question.QuestionID + '"]');
+                            $question.select2('val', question.PerioperativeAnswers);
+                        });
+                    }
 
                     trayGroups = data.TrayGroups;
 
@@ -883,12 +890,6 @@ define([
 
                 $('#case-profiles-pnl').html(compiledTraySchedulingAssignProfile(context));
             });
-        };
-        var addProfileAnswer = function (e) {
-            var $question = $(this).closest('.tray-question');
-            var $answerTemplate = $question.find('.answer-template');
-
-            $question.find('.answers').appendTo($answerTemplate.clone());
         };
         var saveProfileQuestions = function (e) {
             var questions = new Array();

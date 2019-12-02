@@ -18,23 +18,7 @@
         <div class="tray-question row" data-question="{{QuestionID}}">
             <div class="col-sm-4">{{Question}}</div>
             <div class="answers col-sm-4">
-                {{#each PerioperativeAnswers}}
-                <select class="question-answer form-control initializable" data-original-value="{{this}}">
-                    <option value=""></option>
-                    {{#each ../ValidAnswers}}
-                    <option value="{{AnswerID}}">{{Answer}}</option>
-                    {{/each}}
-                </select>
-                {{/each}}
-            </div>
-            <div class="col-sm-4">
-                <a class="nav-link add-answer-btn" href="#" title="Add Answer">
-                    <em class="fa fa-plus"></em>
-                </a>
-            </div>
-            <div class="answer-template" style="display:none">
-                <select class="question-answer form-control initializable" data-original-value="{{this}}">
-                    <option value=""></option>
+                <select class="question-answer select2 initializable" data-question="{{QuestionID}}" multiple="multiple">
                     {{#each ValidAnswers}}
                     <option value="{{AnswerID}}">{{Answer}}</option>
                     {{/each}}
