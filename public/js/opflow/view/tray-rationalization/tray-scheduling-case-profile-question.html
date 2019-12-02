@@ -14,7 +14,7 @@
         {{#each Questions}}
         <tr data-question-id="{{QuestionID}}" data-type="Q">
             <td colspan="2">
-                <input type="text" class="question" value="{{Question}}" />
+                <input type="text" class="question form-control" value="{{Question}}" />
             </td>
             <td>
                 <a class="add-answer-btn" title="Add Valid Answer">
@@ -25,11 +25,11 @@
                 </a>
             </td>
         </tr>
-        {{#each Answers}}
+        {{#each ValidAnswers}}
         <tr data-answer-id="{{AnswerID}}" data-type="A">
             <td></td>
             <td>
-                <input type="text" class="answer" value="{{Answer}}" />
+                <input type="text" class="answer form-control" value="{{Answer}}" />
             </td>
             <td>
                 <a class="remove-answer-btn" title="Remove Answer">
@@ -44,7 +44,7 @@
 <table id="question-template" style="display:none;">
     <tr class="new-question-pnl" data-question-id="{{QuestionID}}" data-type="Q">
         <td colspan="2">
-            <input type="text" class="question" />
+            <input type="text" class="question form-control" />
         </td>
         <td>
             <a class="add-answer-btn" title="Add Valid Answer">
@@ -58,7 +58,7 @@
     <tr class="new-answer-pnl" data-type="A">
         <td></td>
         <td>
-            <input type="text" class="answer" value="{{Answer}}" />
+            <input type="text" class="answer form-control" value="{{Answer}}" />
         </td>
         <td>
             <a class="remove-answer-btn" title="Remove Answer">

@@ -265,7 +265,6 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '#scheduling-config-btn', toggleConfigTab);
         $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
         $('#tray-scheduling-pnl').on('click', '#scheduling-history-btn', showSchedulingHistoryModal);
-        $('#tray-scheduling-pnl').on('click', '#scheduling-profiles-btn', showSchedulingProfilesModal);
         $('#tray-scheduling-pnl').on('click', '.ignore-schedule', toggleIgnoreTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.show-tray-photo', showTrayPhoto);
         $('#tray-scheduling-pnl').on('click', '.show-edit-item', editTraySchedule);
@@ -300,13 +299,13 @@ define(['jquery',
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
         $('#tray-photo-modal').on('click', '.delete-image-btn', deleteTrayPhoto);
-        $('#case-profiles-modal').on('click', '#profile-save-btn', saveCaseProfile);
-        $('#case-profiles-modal').on('click', '.toggle-profile-btn', toggleCaseProfile);
-        $('#case-profiles-modal').on('change', '#case-profile-select', loadCaseProfile);
-        $('#case-profiles-modal').on('click', '.add-question-btn', addProfileQuestion);
-        $('#case-profiles-modal').on('click', '.add-answer-btn', addProfileAnswer);
-        $('#case-profiles-modal').on('click', '.remove-question-btn', removeProfileQuestion);
-        $('#case-profiles-modal').on('click', '.remove-answer-btn', removeProfileAnswer);
+        $('#vendor-profile').on('click', '#profile-save-btn', saveCaseProfile);
+        $('#vendor-profile').on('click', '.toggle-profile-btn', toggleCaseProfile);
+        $('#vendor-profile').on('change', '#case-profile-select', loadCaseProfile);
+        $('#vendor-profile').on('click', '.add-question-btn', addProfileQuestion);
+        $('#vendor-profile').on('click', '.add-answer-btn', addProfileAnswer);
+        $('#vendor-profile').on('click', '.remove-question-btn', removeProfileQuestion);
+        $('#vendor-profile').on('click', '.remove-answer-btn', removeProfileAnswer);
 
         // Event handler for File Import submit button
         $('#photo-upload-form').submit(function(e) {
@@ -462,6 +461,7 @@ define(['jquery',
             setupConfiguration();
             setupScheduleRuleFilters(data.Rules);
 
+            loadCaseProfile();
             loadTrayGroup();
             loadOrgPhotos();
             loadVenn();
@@ -1109,12 +1109,6 @@ define(['jquery',
             };
             $('#scheduling-history-pnl').html(compiledTraySchedulingHistory(context));
         };
-        var showSchedulingProfilesModal = function (e) {
-            e.preventDefault();
-
-            $('#case-profiles-modal').modal('show');
-            loadCaseProfile(e);
-        };
         var saveCaseProfile = function (e) {
             e.preventDefault();
 
@@ -1170,8 +1164,6 @@ define(['jquery',
             }
         };
         var loadCaseProfile = function (e) {
-            e.preventDefault();
-
             var profileId = $('#case-profile-select').val();
             $('#profile-save-btn').data('profile', profileId);
             
