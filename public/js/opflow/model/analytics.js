@@ -141,6 +141,24 @@ define([
             );
         },
 
+        disposableUsage: function (specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, instrumentId, order, group, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/disposableUsage',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CategoryID: categoryId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    InstrumentID: instrumentId,
+                    Cpt: cpt,
+                    Order: order,
+                    Group: group
+                },
+                successCallback
+            );
+        },
+
         concordanceReport: function(specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/concordanceReport',
@@ -376,6 +394,24 @@ define([
         instrumentUsageExport: function(specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, instrumentId, type, order, group, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/instrumentUsage/' + type,
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CategoryID: categoryId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    InstrumentID: instrumentId,
+                    Cpt: cpt,
+                    Order: order,
+                    Group: group
+                },
+                successCallback
+            );
+        },
+
+        disposableUsageExport: function (specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, instrumentId, type, order, group, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/disposableUsage/' + type,
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,

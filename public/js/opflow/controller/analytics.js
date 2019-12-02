@@ -20,6 +20,7 @@ define([
     'text!opflow/view/analytics/tray-scope-template.html',
     'text!opflow/view/analytics/supply-cost-template.html',
     'text!opflow/view/analytics/instrument-usage-template.html',
+    'text!opflow/view/analytics/disposable-usage-template.html',
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html',
     'text!opflow/view/analytics/concordance-report-template.html',
@@ -48,6 +49,7 @@ define([
     trayScopeTemplate,
     supplyCostTemplate,
     instrumentUsageTemplate,
+    disposableUsageTemplate,
     reportOutputTemplate,
     horizontalOutputTemplate,
     concordanceReportTemplate,
@@ -67,6 +69,7 @@ define([
     var compiledTrayScope = hbr.compile(trayScopeTemplate);
     var compiledSupplyCost = hbr.compile(supplyCostTemplate);
     var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
+    var compiledDisposableUsage = hbr.compile(disposableUsageTemplate);
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
     var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
@@ -104,6 +107,7 @@ define([
             renderVendorTrayRationalization(data);
             renderTrayScope(data);
             renderInstrumentUsage(data);
+            renderDisposableUsage(data);
             renderConcordanceReport(data);
             renderVendorConcordanceReport(data);
             renderSupplyOpen(data);
@@ -817,100 +821,196 @@ define([
         }
     };
 
-    var renderInstrumentUsage = function(data) {
-         var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
-        $instrumentUsage.html(compiledInstrumentUsage(data.Parameters));
-        $instrumentUsage.find('.select2').select2({ width: '400px' })
-            .on('change', refreshInstrumentUsageData);
+        var renderInstrumentUsage = function (data) {
+            var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
+            $instrumentUsage.html(compiledInstrumentUsage(data.Parameters));
+            $instrumentUsage.find('.select2').select2({ width: '400px' })
+                .on('change', refreshInstrumentUsageData);
 
-        $instrumentUsage.find('.rationalization-instrument').select2({
-            width: '400px',
-            ajax: {
-                delay: 250,
-                url: OpFlow.ApiBaseUrl + '/api/item/instrumentsPaged',
-                headers: {
-                    'Authorization': 'Bearer ' + localStorage.access_token,
-                    'Content-Type': 'application/json'
-                }
-            }
-        }).on('change', refreshInstrumentUsageData);
-
-        $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
-
-        $instrumentUsage.on('click', '.run-report', renderInstrumentUsageData);
-    };
-
-    var clearInstrumentUsage = function() {
-        var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
-        $instrumentUsage.find('select').val(null);
-        
-        var $report = $('#instrument-usage-report');
-        $report.html(compiledReportOutputTemplate(null));
-    };
-
-    var refreshInstrumentUsageData = function() {
-        var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
-        var specialtyId = $instrumentUsage.find('.rationalization-specialty').val();
-        
-        refreshSurgeon(specialtyId, $instrumentUsage.find('.rationalization-surgeon'));
-    };
-
-    var renderInstrumentUsageData = function () {
-        var $target = $(this);
-        var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
-        var specialtyId = $instrumentUsage.find('.rationalization-specialty').val();
-        var surgeonId = $instrumentUsage.find('.rationalization-surgeon').val();
-        var categoryId = $instrumentUsage.find('.rationalization-category').val();
-        var procedureId = $instrumentUsage.find('.rationalization-procedure').val();
-        var cpt = $instrumentUsage.find('.rationalization-cpt').val();
-        var trayId = $instrumentUsage.find('.rationalization-tray').val();
-        var instrumentId = $instrumentUsage.find('.rationalization-instrument').val();
-        var order = $instrumentUsage.find('.rationalization-order').val();
-        var group = $instrumentUsage.find('.rationalization-group').val();
-        
-        var type = $target.data('type');
-        $('#please-wait-modal').modal('show');
-
-        if (type == 'PNG') {
-            analytics.instrumentUsage(specialtyId,
-                surgeonId,
-                categoryId,
-                procedureId,
-                cpt,
-                trayId,
-                instrumentId,
-                order,
-                group,
-                function(data) {
-                    $('#please-wait-modal').modal('hide');
-
-                    var $report = $('#instrument-usage-report');
-                    $report.html(compiledReportOutputTemplate(data));
-                });
-        } else {
-            analytics.instrumentUsageExport(specialtyId,
-                surgeonId,
-                categoryId,
-                procedureId,
-                cpt,
-                trayId,
-                instrumentId,
-                type,
-                order,
-                group,
-                function(data) {
-                    $('#please-wait-modal').modal('hide');
-
-                    var filename = 'Instrument Usage.pdf';
-                    var contentType = 'data: application/pdf';
-                    if (type == 'CSV') {
-                        filename = 'Instrument Usage.csv';
-                        contentType = 'data: application/csv';
+            $instrumentUsage.find('.rationalization-instrument').select2({
+                width: '400px',
+                ajax: {
+                    delay: 250,
+                    url: OpFlow.ApiBaseUrl + '/api/item/instrumentsPaged',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.access_token,
+                        'Content-Type': 'application/json'
                     }
-                    download(data, filename, contentType);
-                });
-        }
-    };
+                }
+            }).on('change', refreshInstrumentUsageData);
+
+            $instrumentUsage.on('click', '.rationalization-clear', clearInstrumentUsage);
+
+            $instrumentUsage.on('click', '.run-report', renderInstrumentUsageData);
+        };
+
+        var clearInstrumentUsage = function () {
+            var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
+            $instrumentUsage.find('select').val(null);
+
+            var $report = $('#instrument-usage-report');
+            $report.html(compiledReportOutputTemplate(null));
+        };
+
+        var refreshInstrumentUsageData = function () {
+            var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
+            var specialtyId = $instrumentUsage.find('.rationalization-specialty').val();
+
+            refreshSurgeon(specialtyId, $instrumentUsage.find('.rationalization-surgeon'));
+        };
+
+        var renderInstrumentUsageData = function () {
+            var $target = $(this);
+            var $instrumentUsage = $('#report-content').find('.embedded-report[data-report="Instrument Usage"]');
+            var specialtyId = $instrumentUsage.find('.rationalization-specialty').val();
+            var surgeonId = $instrumentUsage.find('.rationalization-surgeon').val();
+            var categoryId = $instrumentUsage.find('.rationalization-category').val();
+            var procedureId = $instrumentUsage.find('.rationalization-procedure').val();
+            var cpt = $instrumentUsage.find('.rationalization-cpt').val();
+            var trayId = $instrumentUsage.find('.rationalization-tray').val();
+            var instrumentId = $instrumentUsage.find('.rationalization-instrument').val();
+            var order = $instrumentUsage.find('.rationalization-order').val();
+            var group = $instrumentUsage.find('.rationalization-group').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+
+            if (type == 'PNG') {
+                analytics.instrumentUsage(specialtyId,
+                    surgeonId,
+                    categoryId,
+                    procedureId,
+                    cpt,
+                    trayId,
+                    instrumentId,
+                    order,
+                    group,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#instrument-usage-report');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.instrumentUsageExport(specialtyId,
+                    surgeonId,
+                    categoryId,
+                    procedureId,
+                    cpt,
+                    trayId,
+                    instrumentId,
+                    type,
+                    order,
+                    group,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Instrument Usage.pdf';
+                        var contentType = 'data: application/pdf';
+                        if (type == 'CSV') {
+                            filename = 'Instrument Usage.csv';
+                            contentType = 'data: application/csv';
+                        }
+                        download(data, filename, contentType);
+                    });
+            }
+        };
+
+        var renderDisposableUsage = function (data) {
+            var $disposableUsage = $('#report-content').find('.embedded-report[data-report="Disposable Usage"]');
+            $disposableUsage.html(compiledDisposableUsage(data.Parameters));
+            $disposableUsage.find('.select2').select2({ width: '400px' })
+                .on('change', refreshDisposableUsageData);
+
+            $disposableUsage.find('.rationalization-instrument').select2({
+                width: '400px',
+                ajax: {
+                    delay: 250,
+                    url: OpFlow.ApiBaseUrl + '/api/item/instrumentsPaged',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.access_token,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            }).on('change', refreshDisposableUsageData);
+
+            $disposableUsage.on('click', '.rationalization-clear', clearDisposableUsage);
+
+            $disposableUsage.on('click', '.run-report', renderDisposableUsageData);
+        };
+
+        var clearDisposableUsage = function () {
+            var $disposableUsage = $('#report-content').find('.embedded-report[data-report="Disposable Usage"]');
+            $disposableUsage.find('select').val(null);
+
+            var $report = $('#disposable-usage-report');
+            $report.html(compiledReportOutputTemplate(null));
+        };
+
+        var refreshDisposableUsageData = function () {
+            var $disposableUsage = $('#report-content').find('.embedded-report[data-report="Disposable Usage"]');
+            var specialtyId = $disposableUsage.find('.rationalization-specialty').val();
+
+            refreshSurgeon(specialtyId, $disposableUsage.find('.rationalization-surgeon'));
+        };
+
+        var renderDisposableUsageData = function () {
+            var $target = $(this);
+            var $disposableUsage = $('#report-content').find('.embedded-report[data-report="Disposable Usage"]');
+            var specialtyId = $disposableUsage.find('.rationalization-specialty').val();
+            var surgeonId = $disposableUsage.find('.rationalization-surgeon').val();
+            var categoryId = $disposableUsage.find('.rationalization-category').val();
+            var procedureId = $disposableUsage.find('.rationalization-procedure').val();
+            var cpt = $disposableUsage.find('.rationalization-cpt').val();
+            var trayId = $disposableUsage.find('.rationalization-tray').val();
+            var instrumentId = $disposableUsage.find('.rationalization-instrument').val();
+            var order = $disposableUsage.find('.rationalization-order').val();
+            var group = $disposableUsage.find('.rationalization-group').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+
+            if (type == 'PNG') {
+                analytics.disposableUsage(specialtyId,
+                    surgeonId,
+                    categoryId,
+                    procedureId,
+                    cpt,
+                    trayId,
+                    instrumentId,
+                    order,
+                    group,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#disposable-usage-report');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.disposableUsageExport(specialtyId,
+                    surgeonId,
+                    categoryId,
+                    procedureId,
+                    cpt,
+                    trayId,
+                    instrumentId,
+                    type,
+                    order,
+                    group,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Disposable Usage.pdf';
+                        var contentType = 'data: application/pdf';
+                        if (type == 'CSV') {
+                            filename = 'Disposable Usage.csv';
+                            contentType = 'data: application/csv';
+                        }
+                        download(data, filename, contentType);
+                    });
+            }
+        };
+
 
     var renderVendorConcordanceReport = function(data) {
         var $vendorConcordanceReport = $('#report-content').find('.embedded-report[data-report="Vendor Tray Concordance Report"]');

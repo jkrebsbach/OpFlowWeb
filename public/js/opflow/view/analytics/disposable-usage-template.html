@@ -1,0 +1,93 @@
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Specialty
+        <select class="rationalization-specialty select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Surgeon - <a href="#" class="lnk-all-surgeons">Select All</a>
+        <select class="rationalization-surgeon select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Item Category
+        <select class="rationalization-category select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Categories}}
+            <option value="{{CategoryID}}">{{CategoryDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Tray
+        <select class="rationalization-tray select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Instrument
+        <select class="rationalization-instrument select2-paginated" multiple="multiple">
+            <option value="">All</option>
+            {{#each Instruments}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success run-report" data-type="CSV">Download Csv</button>
+        <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Procedure
+        <select class="rationalization-procedure select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Procedures}}
+            <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        CPT
+        <select class="rationalization-cpt select2" multiple="multiple">
+            {{#each CPTs}}
+            <option value="{{CptCode}}">{{CptCode}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Order By
+        <select class="rationalization-order select2">
+            <option value="instrument">Instrument Name</option>
+            <option value="case">Case Count</option>
+            <option value="qty">Qty Open</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Group By
+        <select class="rationalization-group form-control">
+            <option value="t">Tray</option>
+            <option value="c">Preference Card</option>
+            <option value="c_t">Card/Tray</option>
+            <option value="t_c">Tray/Card</option>
+            <option value="s_c">Surgeon/Card</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success rationalization-clear">Clear Filters</button>
+        <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
+    </div>
+</div>
+<div id="disposable-usage-report"></div>
