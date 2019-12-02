@@ -950,8 +950,10 @@ define([
         var refreshDisposableUsageData = function () {
             var $disposableUsage = $('#report-content').find('.embedded-report[data-report="Disposable Usage"]');
             var specialtyId = $disposableUsage.find('.rationalization-specialty').val();
+            var surgeonId = $disposableUsage.find('.rationalization-surgeon').val();
 
             refreshSurgeon(specialtyId, $disposableUsage.find('.rationalization-surgeon'));
+            refreshCard(surgeonId, $disposableUsage.find('.rationalization-card'));
         };
 
         var renderDisposableUsageData = function () {
@@ -959,11 +961,7 @@ define([
             var $disposableUsage = $('#report-content').find('.embedded-report[data-report="Disposable Usage"]');
             var specialtyId = $disposableUsage.find('.rationalization-specialty').val();
             var surgeonId = $disposableUsage.find('.rationalization-surgeon').val();
-            var categoryId = $disposableUsage.find('.rationalization-category').val();
-            var procedureId = $disposableUsage.find('.rationalization-procedure').val();
-            var cpt = $disposableUsage.find('.rationalization-cpt').val();
-            var trayId = $disposableUsage.find('.rationalization-tray').val();
-            var instrumentId = $disposableUsage.find('.rationalization-instrument').val();
+            var cardId = $disposableUsage.find('.rationalization-card').val();
             var cardCategoryId = $disposableUsage.find('.rationalization-card-category').val();
             var order = $disposableUsage.find('.rationalization-order').val();
             
@@ -973,11 +971,7 @@ define([
             if (type == 'PNG') {
                 analytics.disposableUsage(specialtyId,
                     surgeonId,
-                    categoryId,
-                    procedureId,
-                    cpt,
-                    trayId,
-                    instrumentId,
+                    cardId,
                     cardCategoryId,
                     order,
                     function (data) {
@@ -989,11 +983,7 @@ define([
             } else {
                 analytics.disposableUsageExport(specialtyId,
                     surgeonId,
-                    categoryId,
-                    procedureId,
-                    cpt,
-                    trayId,
-                    instrumentId,
+                    cardId,
                     cardCategoryId,
                     type,
                     order,

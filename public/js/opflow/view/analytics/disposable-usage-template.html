@@ -18,54 +18,8 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
-        Item Category
-        <select class="rationalization-category select2" multiple="multiple">
-            <option value="">All</option>
-            {{#each Categories}}
-            <option value="{{CategoryID}}">{{CategoryDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col col-2 col-lg-2">
-        Tray
-        <select class="rationalization-tray select2" multiple="multiple">
-            <option value="">All</option>
-            {{#each Trays}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col col-2 col-lg-2">
-        Instrument
-        <select class="rationalization-instrument select2-paginated" multiple="multiple">
-            <option value="">All</option>
-            {{#each Instruments}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col col-2 col-lg-2">
-        <button class="btn btn-success run-report" data-type="CSV">Download Csv</button>
-        <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
-    </div>
-</div>
-<div class="row">
-    <div class="col col-2 col-lg-2">
-        Procedure
-        <select class="rationalization-procedure select2" multiple="multiple">
-            <option value="">All</option>
-            {{#each Procedures}}
-            <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col col-2 col-lg-2">
-        CPT
-        <select class="rationalization-cpt select2" multiple="multiple">
-            {{#each CPTs}}
-            <option value="{{CptCode}}">{{CptCode}}</option>
-            {{/each}}
-        </select>
+        Card
+        <select class="rationalization-card select2" multiple="multiple"></select>
     </div>
     <div class="col col-2 col-sm-2">
         Procedure Group
@@ -83,9 +37,18 @@
             <option value="qty">Qty Open</option>
         </select>
     </div>
+</div>
+<div class="row">
+    <div class="col col-6 col-lg-6">
+        &nbsp;
+    </div>
     <div class="col col-2 col-lg-2">
         <button class="btn btn-success rationalization-clear">Clear Filters</button>
         <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
+    </div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success run-report" data-type="CSV">Download Csv</button>
+        <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
     </div>
 </div>
 <div id="disposable-usage-report"></div>
