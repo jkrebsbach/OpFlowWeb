@@ -67,22 +67,20 @@
             {{/each}}
         </select>
     </div>
+    <div class="col col-2 col-sm-2">
+        Procedure Group
+        <select id="rule-procedure" class="select2" multiple="multiple">
+            {{#each CardCategories}}
+            <option value="{{CategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
     <div class="col col-2 col-lg-2">
         Order By
         <select class="rationalization-order select2">
             <option value="instrument">Instrument Name</option>
             <option value="case">Case Count</option>
             <option value="qty">Qty Open</option>
-        </select>
-    </div>
-    <div class="col col-2 col-lg-2">
-        Group By
-        <select class="rationalization-group form-control">
-            <option value="t">Tray</option>
-            <option value="c">Preference Card</option>
-            <option value="c_t">Card/Tray</option>
-            <option value="t_c">Tray/Card</option>
-            <option value="s_c">Surgeon/Card</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">
