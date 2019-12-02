@@ -964,9 +964,9 @@ define([
             var cpt = $disposableUsage.find('.rationalization-cpt').val();
             var trayId = $disposableUsage.find('.rationalization-tray').val();
             var instrumentId = $disposableUsage.find('.rationalization-instrument').val();
+            var cardCategoryId = $disposableUsage.find('.rationalization-card-category').val();
             var order = $disposableUsage.find('.rationalization-order').val();
-            var group = $disposableUsage.find('.rationalization-group').val();
-
+            
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
 
@@ -978,8 +978,8 @@ define([
                     cpt,
                     trayId,
                     instrumentId,
+                    cardCategoryId,
                     order,
-                    group,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -994,9 +994,9 @@ define([
                     cpt,
                     trayId,
                     instrumentId,
+                    cardCategoryId,
                     type,
                     order,
-                    group,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 

@@ -141,7 +141,7 @@ define([
             );
         },
 
-        disposableUsage: function (specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, instrumentId, order, group, successCallback) {
+        disposableUsage: function (specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, instrumentId, cardCategoryId, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/disposableUsage',
                 {
@@ -151,9 +151,9 @@ define([
                     ProcedureID: procedureId,
                     TrayID: trayId,
                     InstrumentID: instrumentId,
+                    CardCategoryID: cardCategoryId,
                     Cpt: cpt,
-                    Order: order,
-                    Group: group
+                    Order: order
                 },
                 successCallback
             );
@@ -409,7 +409,7 @@ define([
             );
         },
 
-        disposableUsageExport: function (specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, instrumentId, type, order, group, successCallback) {
+        disposableUsageExport: function (specialtyId, surgeonId, categoryId, procedureId, cpt, trayId, instrumentId, cardCategoryId, type, order, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/disposableUsage/' + type,
                 {
@@ -420,6 +420,7 @@ define([
                     TrayID: trayId,
                     InstrumentID: instrumentId,
                     Cpt: cpt,
+                    CardCategoryID: cardCategoryId,
                     Order: order,
                     Group: group
                 },
