@@ -43,7 +43,7 @@
                 </select>
             </td>
             <td>
-                <select class="preference-group form-control">
+                <select class="preference-group select2" multiple="multiple">
                     <option value=""></option>
                     {{#each TrayGroups}}
                     <option value="{{TrayGroupID}}">{{GroupName}}</option>
@@ -75,7 +75,7 @@
                 <input type="text" class="preference-name form-control" value="{{PreferenceName}}" />
             </td>
             <td>
-                <select class="preference-surgeon form-control" initial-value="{{SurgeonID}}">
+                <select class="preference-surgeon form-control initializable" original-value="{{SurgeonID}}">
                     <option value=""></option>
                     {{#each ../Surgeons}}
                     <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
@@ -83,7 +83,7 @@
                 </select>
             </td>
             <td>
-                <select class="preference-profile form-control" initial-value="{{CaseProfileID}}">
+                <select class="preference-profile form-control initializable" original-value="{{CaseProfileID}}">
                     <option value=""></option>
                     {{#each ../CaseProfiles}}
                     <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
@@ -91,8 +91,7 @@
                 </select>
             </td>
             <td>
-                <select class="preference-group form-control" initial-value="{{TrayGroupID}}">
-                    <option value=""></option>
+                <select class="preference-group select2" multiple="multiple" original-value="{{TrayGroupID}}">
                     {{#each ../TrayGroups}}
                     <option value="{{TrayGroupID}}">{{GroupName}}</option>
                     {{/each}}

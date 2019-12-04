@@ -427,7 +427,7 @@ define(['jquery',
             $('#case-profiles-pnl').html(compiledTraySchedulingCaseProfile(data));
             $('#tray-group-pnl').html(compiledTraySchedulingGroup(data));
             $('#schedule-rule-pnl').html(compiledTraySchedulingRules(data));
-            $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(data));
+            $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(data)).find('.select2').select2({ width: '400px' });
 
             $('#implementation-process').html(compiledImplementationGrid(data));
             $('#communication-role').html(compiledImplementationCommunication(data));
@@ -1023,7 +1023,12 @@ define(['jquery',
                         TrayGroups: trayGroups
                     };
 
-                    $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(context));
+                    $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(context)).find('.select2').select2({ width: '400px' });
+                    
+                    $.each($('#surgeon-preference-pnl select.initializable'), function (index, select) {
+                        var $select = $(select);
+                        $select.val($select.data('original-value'));
+                    });
             });
         };
         var showSchedulingModal = function (e) {
