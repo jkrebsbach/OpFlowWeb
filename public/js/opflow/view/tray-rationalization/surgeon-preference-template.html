@@ -1,1 +1,113 @@
-This is the surgeon preference tab
+<button id="new-preference-btn" class="btn btn-info">New Surgeon Preference</button>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Preference Name
+            </th>
+            <th>
+                Surgeon
+            </th>
+            <th>
+                Case Profile
+            </th>
+            <th>
+                Tray Group
+            </th>
+            <th>
+                Comments
+            </th>
+            <th>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="new-surgeon-preference" style="display:none;">
+            <td>
+                <input class="preference-name form-control" type="text" />
+            </td>
+            <td>
+                <select class="preference-surgeon form-control">
+                    <option value=""></option>
+                    {{#each Surgeons}}
+                    <option value="{{SurgeonID}}">{{SurgeonName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <select class="preference-profile form-control">
+                    <option value=""></option>
+                    {{#each ../CaseProfiles}}
+                    <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <select class="preference-group form-control">
+                    <option value=""></option>
+                    {{#each TrayGroups}}
+                    <option value="{{TrayGroupID}}">{{TrayGroupName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <textarea class="preference-comments form-control"></textarea>
+            </td>
+            <td>
+                <a href="#" class="btn btn-xs btn-success item-save schedule-edit">Save</a>
+                <a href="#" class="btn btn-xs btn-success item-save schedule-cancel">Cancel</a>
+            </td>
+        </tr>
+        {{#each SurgeonPreferences}}
+        <tr class="surgeon-preference" data-preference-id="{{SurgeonPreferenceID}}">
+            <td>{{PreferenceName}}</td>
+            <td>{{Surgeon}}</td>
+            <td>{{CaseProfile}}</td>
+            <td>{{TrayGroup}}</td>
+            <td>{{Comments}}</td>
+            <td>
+                <a href="#" class="show-edit-item schedule-view" title="Edit Schedule"><em class="fa fa-edit"></em></a>
+                <a href="#" class="btn btn-xs btn-success item-save schedule-edit" style="display:none;">Save</a>
+            </td>
+        </tr>
+        <tr class="surgeon-preference-edit" data-preference-id="{{SurgeonPreferenceID}}" style="display:none;">
+            <td>
+                <input type="text" class="preference-name form-control" value="{{PreferenceName}}" />
+            </td>
+            <td>
+                <select class="preference-surgeon" initial-value="{{SurgeonID}}">
+                    <option value=""></option>
+                    {{#each ../Surgeons}}
+                    <option value="{{SurgeonID}}">{{SurgeonName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <select class="preference-profile" initial-value="{{CaseProfileID}}">
+                    <option value=""></option>
+                    {{#each ../CaseProfiles}}
+                    <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <select class="preference-group" initial-value="{{TrayGroupID}}">
+                    <option value=""></option>
+                    {{#each ../TrayGroups}}
+                    <option value="{{TrayGroupID}}">{{TrayGroupName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <textarea class="preference-comments">
+                    {{Comments}}
+                </textarea>
+            </td>
+            <td>
+                <a href="#" class="show-edit-item schedule-view" title="Edit Schedule"><em class="fa fa-edit"></em></a>
+                <a href="#" class="btn btn-xs btn-success item-save schedule-edit" style="display:none;">Save</a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
