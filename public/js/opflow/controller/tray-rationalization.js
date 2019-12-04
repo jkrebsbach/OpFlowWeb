@@ -450,7 +450,14 @@ define(['jquery',
             if (trayProposalId != null) {
                 $('.configure-tray-select').val(trayProposalId);
             }
-            
+
+            $.each(data.SurgeonPreferences, function (idx, preference) {
+                var $trayGroup = $('select.preference-group[data-preference-id="' + preference.SurgeonPreferenceID + '"]');
+                $trayGroup.select2({width: '400px'});
+                $trayGroup.val(preference.TrayGroupID);
+                $trayGroup.trigger('change');
+            });
+
             $('#tray-detail-header .select2').select2({ width: '400px' })
                 .on('change', loadDetail);
             
@@ -1028,6 +1035,13 @@ define(['jquery',
                     $.each($('#surgeon-preference-pnl select.initializable'), function (index, select) {
                         var $select = $(select);
                         $select.val($select.data('original-value'));
+                    });
+                    
+                    $.each(data.SurgeonPreferences, function (idx, preference) {
+                        var $trayGroup = $('select.preference-group[data-preference-id="' + preference.SurgeonPreferenceID + '"]');
+                        $trayGroup.select2({ width: '400px' });
+                        $trayGroup.val(preference.TrayGroupID);
+                        $trayGroup.trigger('change'); 
                     });
             });
         };

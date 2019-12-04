@@ -75,7 +75,7 @@
                 <input type="text" class="preference-name form-control" value="{{PreferenceName}}" />
             </td>
             <td>
-                <select class="preference-surgeon form-control initializable" original-value="{{SurgeonID}}">
+                <select class="preference-surgeon form-control initializable" data-original-value="{{SurgeonID}}">
                     <option value=""></option>
                     {{#each ../Surgeons}}
                     <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
@@ -83,7 +83,7 @@
                 </select>
             </td>
             <td>
-                <select class="preference-profile form-control initializable" original-value="{{CaseProfileID}}">
+                <select class="preference-profile form-control initializable" data-original-value="{{CaseProfileID}}">
                     <option value=""></option>
                     {{#each ../CaseProfiles}}
                     <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
@@ -91,7 +91,8 @@
                 </select>
             </td>
             <td>
-                <select class="preference-group select2" multiple="multiple" original-value="{{TrayGroupID}}">
+                <select class="preference-group select2" multiple="multiple" 
+                        data-preference-id="{{SurgeonPreferenceID}}">
                     {{#each ../TrayGroups}}
                     <option value="{{TrayGroupID}}">{{GroupName}}</option>
                     {{/each}}
