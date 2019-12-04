@@ -208,9 +208,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        getSurgeonProfiles: function (surgeryId, successCallback) {
+        getSurgeonPreferences: function (surgeryId, successCallback) {
             opflowXhr.get(
-                '/api/surgery/surgeonProfiles',
+                '/api/surgery/surgeonPreferences',
                 {
                     surgeryId: surgeryId
                 },
