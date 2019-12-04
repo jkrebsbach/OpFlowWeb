@@ -188,10 +188,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getSchedulingHistory: function (vendorId, surgeonId, trayProposalId, categoryId, questionId, successCallback) {
+        getSchedulingHistory: function (caseProfileId, vendorId, surgeonId, trayProposalId, categoryId, questionId, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/trayScheduleHistory',
                 {
+                    caseProfileId: caseProfileId,
                     vendorId: vendorId,
                     surgeonId: surgeonId,
                     trayProposalId: trayProposalId,

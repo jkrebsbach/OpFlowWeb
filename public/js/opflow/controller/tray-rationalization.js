@@ -300,6 +300,7 @@ define(['jquery',
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
         $('#tray-photo-modal').on('click', '.delete-image-btn', deleteTrayPhoto);
         $('#vendor-profile').on('click', '#profile-save-btn', saveCaseProfile);
+        $('#vendor-profile').on('click', '#profile-history-btn', showProfileHistory);
         $('#vendor-profile').on('click', '.toggle-profile-btn', toggleCaseProfile);
         $('#vendor-profile').on('change', '#case-profile-select', loadCaseProfile);
         $('#vendor-profile').on('click', '.add-question-btn', addProfileQuestion);
@@ -1105,7 +1106,8 @@ define(['jquery',
                 Surgeons: surgeons,
                 Proposals: proposals,
                 CardCategories: cardCategories,
-                Questions: questions
+                Questions: questions,
+                CaseProfileID: ''
             };
             $('#scheduling-history-pnl').html(compiledTraySchedulingHistory(context));
         };
@@ -1162,6 +1164,21 @@ define(['jquery',
                     loadCaseProfile(e);
                 });
             }
+        };
+        var showProfileHistory = function (e) {
+            e.preventDefault();
+
+            var caseProfileId = $('#case-profile-select').val();
+            $('#tray-scheduling-history-modal').modal('show');
+            var context = {
+                Vendors: vendors,
+                Surgeons: surgeons,
+                Proposals: proposals,
+                CardCategories: cardCategories,
+                Questions: questions,
+                CaseProfileID: caseProfileId
+            };
+            $('#scheduling-history-pnl').html(compiledTraySchedulingHistory(context));
         };
         var loadCaseProfile = function (e) {
             var profileId = $('#case-profile-select').val();
@@ -1233,9 +1250,10 @@ define(['jquery',
             var trayProposalId = $('#history-tray').val();
             var categoryId = $('#history-category').val();
             var questionId = $('#history-question').val();
+            var caseProfileId = $('#search-history-btn').data('case-profile');
 
             $('#history-results-pnl').html('Searching...');
-            trayRationalization.getSchedulingHistory(vendorId, surgeonId, trayProposalId, categoryId, questionId, function (data) {
+            trayRationalization.getSchedulingHistory(caseProfileId, vendorId, surgeonId, trayProposalId, categoryId, questionId, function (data) {
                 $('#history-results-pnl').html(compiledTraySchedulingHistoryList(data));
             });
         };
