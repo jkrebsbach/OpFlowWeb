@@ -912,7 +912,7 @@ define([
             e.preventDefault();
 
             var preferenceId = $('#surgeon-preference').val();
-            if (preferenceId == '') {
+            if (preferenceId == null || preferenceId == '') {
                 alert('Select surgeon preference');
                 return;
             }
