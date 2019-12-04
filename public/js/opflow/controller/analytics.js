@@ -26,6 +26,7 @@ define([
     'text!opflow/view/analytics/concordance-report-template.html',
     'text!opflow/view/analytics/supply-waste-template.html',
     'text!opflow/view/analytics/supply-open-template.html',
+    'text!opflow/view/analytics/supply-usage-variance.html',
     'text!opflow/view/analytics/card-redundancy-template.html',
     'text!opflow/view/analytics/excess-inventory-template.html',
     'text!opflow/view/analytics/report-template.html',
@@ -55,6 +56,7 @@ define([
     concordanceReportTemplate,
     supplyWasteTemplate,
     supplyOpenTemplate,
+    supplyUsageVarianceTemplate,
     cardRedundancyTemplate,
     excessInventoryTemplate,
     reportTemplate,
@@ -76,6 +78,7 @@ define([
     var compiledReportTemplate = hbr.compile(reportTemplate);
     var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
     var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
+    var compiledSupplyUsageVarianceTemplate = hbr.compile(supplyUsageVarianceTemplate);
     var compiledCardRedundancyTemplate = hbr.compile(cardRedundancyTemplate);
     var compiledExcessInventoryTemplate = hbr.compile(excessInventoryTemplate);
     var compiledVendorTrayConcordanceTemplate = hbr.compile(vendorTrayConcordanceTemplate);
@@ -113,6 +116,7 @@ define([
             renderSupplyOpen(data);
             renderSupplyWaste(data);
             renderSupplyCost(data);
+            renderSupplyUsageVariance(data);
             renderCardRedundancy(data);
             renderExcessInventory(data);
 
@@ -1087,92 +1091,83 @@ define([
         }
     };
 
-    var renderSupplyWaste = function(data) {
+    var renderConcordanceReport = function (data) {
+        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
+        $concordanceReport.html(compiledConcordanceReport(data.Parameters));
+        $concordanceReport.find('.select2').select2({ width: '400px' })
+            .on('change', refreshConcordanceReportData);
+
+        $concordanceReport.on('click', '.run-report', renderConcordanceReportData);
+    };
+
+    var refreshConcordanceReportData = function () {
+        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
+        var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
+        var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
+        var trayId = $concordanceReport.find('.rationalization-tray').val();
+        var categoryId = $concordanceReport.find('.rationalization-card-category').val();
+
+        refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
+        refreshUsedCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
+    };
+
+    var renderConcordanceReportData = function () {
+        var $target = $(this);
+        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
+        var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
+        var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
+        var procedureId = $concordanceReport.find('.rationalization-procedure').val();
+        var trayId = $concordanceReport.find('.rationalization-tray').val();
+        var cardCategoryId = $concordanceReport.find('.rationalization-card-category').val();
+        var cardId = $concordanceReport.find('.rationalization-card').val();
+        var instruments = $concordanceReport.find('.rationalization-instrument').val();
+        var order = $concordanceReport.find('.rationalization-order').val();
+
+        var type = $target.data('type');
+        $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.concordanceReport(specialtyId,
+                surgeonId,
+                procedureId,
+                trayId,
+                cardCategoryId,
+                cardId,
+                instruments,
+                order,
+                function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#concordance-report');
+                    $report.html(compiledHorizontalOutputTemplate(data));
+                });
+        } else {
+            analytics.concordanceReportExport(specialtyId,
+                surgeonId,
+                procedureId,
+                trayId,
+                cardCategoryId,
+                cardId,
+                instruments,
+                order,
+                type,
+                function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Concordance Report.' + type;
+                    var contentType = 'data: application/' + type;
+                    download(data, filename, contentType);
+                });
+        }
+    };
+
+    var renderSupplyWaste = function (data) {
         var $supplyWaste = $('#report-content').find('.embedded-report[data-report="Supply Waste Report"]');
         $supplyWaste.html(compiledSupplyWasteTemplate(data.Parameters));
         $supplyWaste.find('.select2').select2({ width: '400px' })
             .on('change', refreshSupplyWasteData);
-        
+
         $supplyWaste.on('click', '.run-report', renderSupplyWasteData);
-        };
-
-        var renderConcordanceReport = function (data) {
-            var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
-            $concordanceReport.html(compiledConcordanceReport(data.Parameters));
-            $concordanceReport.find('.select2').select2({ width: '400px' })
-                .on('change', refreshConcordanceReportData);
-
-            $concordanceReport.on('click', '.run-report', renderConcordanceReportData);
-        };
-
-        var refreshConcordanceReportData = function () {
-            var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
-            var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
-            var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
-            var trayId = $concordanceReport.find('.rationalization-tray').val();
-            var categoryId = $concordanceReport.find('.rationalization-card-category').val();
-
-            refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
-            refreshUsedCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
-        };
-
-        var renderConcordanceReportData = function () {
-            var $target = $(this);
-            var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
-            var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
-            var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
-            var procedureId = $concordanceReport.find('.rationalization-procedure').val();
-            var trayId = $concordanceReport.find('.rationalization-tray').val();
-            var cardCategoryId = $concordanceReport.find('.rationalization-card-category').val();
-            var cardId = $concordanceReport.find('.rationalization-card').val();
-            var instruments = $concordanceReport.find('.rationalization-instrument').val();
-            var order = $concordanceReport.find('.rationalization-order').val();
-
-            var type = $target.data('type');
-            $('#please-wait-modal').modal('show');
-            if (type == 'PNG') {
-                analytics.concordanceReport(specialtyId,
-                    surgeonId,
-                    procedureId,
-                    trayId,
-                    cardCategoryId,
-                    cardId,
-                    instruments,
-                    order,
-                    function (data) {
-                        $('#please-wait-modal').modal('hide');
-
-                        var $report = $('#concordance-report');
-                        $report.html(compiledHorizontalOutputTemplate(data));
-                    });
-            } else {
-                analytics.concordanceReportExport(specialtyId,
-                    surgeonId,
-                    procedureId,
-                    trayId,
-                    cardCategoryId,
-                    cardId,
-                    instruments,
-                    order,
-                    type,
-                    function (data) {
-                        $('#please-wait-modal').modal('hide');
-
-                        var filename = 'Concordance Report.' + type;
-                        var contentType = 'data: application/' + type;
-                        download(data, filename, contentType);
-                    });
-            }
-        };
-
-        var renderSupplyWaste = function (data) {
-            var $supplyWaste = $('#report-content').find('.embedded-report[data-report="Supply Waste Report"]');
-            $supplyWaste.html(compiledSupplyWasteTemplate(data.Parameters));
-            $supplyWaste.find('.select2').select2({ width: '400px' })
-                .on('change', refreshSupplyWasteData);
-
-            $supplyWaste.on('click', '.run-report', renderSupplyWasteData);
-        };
+    };
 
     var refreshSupplyWasteData = function() {
         var $supplyWaste = $('#report-content').find('.embedded-report[data-report="Supply Waste Report"]');
@@ -1291,6 +1286,74 @@ define([
                 groupBy,
                 type,
                 function(data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Supply Open.pdf';
+                    var contentType = 'data: application/pdf';
+                    download(data, filename, contentType);
+                });
+        }
+
+        };
+
+    var renderSupplyUsageVariance = function (data) {
+        var $supplyUsage = $('#report-content').find('.embedded-report[data-report="Supply Usage Variance"]');
+        $supplyUsage.html(compiledSupplyUsageVarianceTemplate(data.Parameters));
+        $supplyUsage.find('.select2').select2({ width: '400px' })
+            .on('change', refreshSupplyUsageVarianceData);
+
+        $supplyUsage.on('click', '.run-report', renderSupplyUsageVarianceData);
+    };
+
+    var refreshSupplyUsageVarianceData = function () {
+        var $supplyUsage = $('#report-content').find('.embedded-report[data-report="Supply Usage Variance"]');
+        var specialtyId = $supplyUsage.find('.rationalization-specialty').val();
+        var surgeonId = $supplyUsage.find('.rationalization-surgeon').val();
+
+        refreshSurgeon(specialtyId, $supplyUsage.find('.rationalization-surgeon'));
+        refreshUsedCard(surgeonId, null, null, $supplyUsage.find('.rationalization-card'));
+    };
+
+    var renderSupplyUsageVarianceData = function () {
+        var $target = $(this);
+        var $supplyUsage = $('#report-content').find('.embedded-report[data-report="Supply Usage Variance"]');
+        var specialtyId = $supplyUsage.find('.rationalization-specialty').val();
+        var surgeonId = $supplyUsage.find('.rationalization-surgeon').val();
+        var cardId = $supplyUsage.find('.rationalization-card').val();
+        var itemId = $supplyUsage.find('.rationalization-item').val();
+        var minCost = $supplyUsage.find('.rationalization-cost').val();
+        var minOpen = $supplyUsage.find('.rationalization-min-open').val();
+        var minHold = $supplyUsage.find('.rationalization-min-cost').val();
+        var groupBy = $supplyUsage.find('.rationalization-group').val();
+
+        var type = $target.data('type');
+        $('#please-wait-modal').modal('show');
+        if (type == 'PNG') {
+            analytics.supplyUsageVariance(specialtyId,
+                surgeonId,
+                cardId,
+                itemId,
+                minCost,
+                minOpen,
+                minHold,
+                groupBy,
+                function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var $report = $('#supply-usage');
+                    $report.html(compiledReportOutputTemplate(data));
+                });
+        } else {
+            analytics.supplyUsageVarianceExport(specialtyId,
+                surgeonId,
+                cardId,
+                itemId,
+                minCost,
+                minOpen,
+                minHold,
+                groupBy,
+                type,
+                function (data) {
                     $('#please-wait-modal').modal('hide');
 
                     var filename = 'Supply Open.pdf';
