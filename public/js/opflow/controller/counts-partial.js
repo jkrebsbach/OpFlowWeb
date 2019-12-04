@@ -109,6 +109,8 @@ define([
         $('#case-profile-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
         $('#case-profile-modal').on('click', '#assign-profile-btn', assignCaseProfile);
 
+        $('#surgeon-preference-modal').on('click', '#save-preference-btn', saveSurgeonPreference);
+
         $('#consolidation').on('click', '.edit-btn', function (e) {
             e.preventDefault();
             var $tray = $(this).closest('tr');
@@ -904,6 +906,19 @@ define([
                     $preference.append($('<option></option>').val(surgeonPreference.SurgeonPreferenceID)
                         .html(surgeonPreference.PreferenceName));
                     });
+            });
+        };
+        var saveSurgeonPreference = function (e) {
+            e.preventDefault();
+
+            var preferenceId = $('#surgeon-preference').val();
+            if (preferenceId == '') {
+                alert('Select surgeon preference');
+                return;
+            }
+
+            surgery.saveSurgeonPreference(surgeryId, preferenceId, function (data) {
+                window.location.reload();
             });
         };
         var saveProfileQuestions = function (e) {

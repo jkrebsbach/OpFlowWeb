@@ -218,6 +218,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        saveSurgeonPreference: function (surgeryId, surgeonPreferenceId, successCallback) {
+            opflowXhr.put(
+                '/api/surgery/surgeonPreference?' + $.param({
+                    surgeryId: surgeryId,
+                    surgeonPreferenceId: surgeonPreferenceId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         searchCases: function (surgeonUserId, roomGroupId, roomId, bundleId, procedureId, begDate, endDate, successCallback) {
             opflowXhr.get(
                 '/api/surgery/searchCases',
