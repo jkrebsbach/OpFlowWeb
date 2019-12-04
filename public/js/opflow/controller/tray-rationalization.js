@@ -59,6 +59,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-scheduling-group.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-group-detail.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-rules.html',
+        'text!opflow/view/tray-rationalization/surgeon-preference-template.html',
         'text!opflow/view/tray-rationalization/edit-modal-card-category.html',
         'text!opflow/view/tray-rationalization/edit-modal-tray-group.html',
 
@@ -80,7 +81,7 @@ define(['jquery',
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
         traySchedulingPhoto, traySchedulingCaseProfile, traySchedulingCaseProfileQuestion,
         traySchedulingGroup, traySchedulingGroupDetail,
-        traySchedulingRules,
+        traySchedulingRules, surgeonPreferenceTemplate,
         editModalCardCategory, editModalTrayGroup, 
         reportOutputTemplate, horizontalOutputTemplate) {
 
@@ -132,6 +133,7 @@ define(['jquery',
         var compiledTraySchedulingGroup = hbr.compile(traySchedulingGroup);
         var compiledTraySchedulingGroupDetail = hbr.compile(traySchedulingGroupDetail);
         var compiledTraySchedulingRules = hbr.compile(traySchedulingRules);
+        var compiledSurgeonPreferenceTemplate = hbr.compile(surgeonPreferenceTemplate);
 
         var compiledEditModalCardCategory = hbr.compile(editModalCardCategory);
         var compiledEditModalTrayGroup = hbr.compile(editModalTrayGroup);
@@ -420,6 +422,7 @@ define(['jquery',
             $('#case-profiles-pnl').html(compiledTraySchedulingCaseProfile(data));
             $('#tray-group-pnl').html(compiledTraySchedulingGroup(data));
             $('#schedule-rule-pnl').html(compiledTraySchedulingRules(data));
+            $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(data));
 
             $('#implementation-process').html(compiledImplementationGrid(data));
             $('#communication-role').html(compiledImplementationCommunication(data));
