@@ -280,6 +280,9 @@ define(['jquery',
         $('#tray-group-pnl').on('click', '.remove-tray-group-btn', removeNewTrayGroup);
         $('#tray-group-pnl').on('click', '#group-save-btn', saveTrayGroupEdit);
         $('#schedule-rule-pnl').on('click', '#scheduling-rules-btn', saveScheduleRuleFilters);
+        $('#surgeon-preference-pnl').on('click', '#new-preference-btn', newSurgeonPreference);
+        $('#surgeon-preference-pnl').on('click', '.toggle-preference-pnl', toggleEditSurgeonPreference);
+        $('#surgeon-preference-pnl').on('click', '.save-preference-edit', saveEditSurgeonPreference);
 
         $('#implementation-process').on('click', '.attachment-modal-btn', showImplementationModal);
         $('#implementation-process').on('click', '.download-implementation-btn', downloadImplementationSteps);
@@ -970,6 +973,49 @@ define(['jquery',
             trayRationalization.updateScheduleRules(surgeon, category, startDate, endDate, function (data) {
                 loadSchedulingPanel(e);
                 alert('Rules updated');
+            });
+        };
+        var newSurgeonPreference = function (e) {
+            e.preventDefault();
+
+            $('#new-surgeon-preference').show();
+        };
+        var toggleEditSurgeonPreference = function (e) {
+            e.preventDefault();
+
+            var $pnl = $('#surgeon-preference-pnl');
+            var preferenceId = $(this).data('preference-id');
+            var mode = $(this).data('mode');
+
+            $(this).closest('tr').hide();
+
+            if (preferenceId != null) {
+                var $show = $pnl.find('.surgeon-preference[data-preference-id="' +
+                    preferenceId + ' "][data-mode="' + mode + '"]');
+                $show.show();
+            }
+
+        };
+        var saveEditSurgeonPreference = function (e) {
+            e.preventDefault();
+
+            var $edit = $(this).closest('tr');
+            var preferenceId = $edit.data('preference-id');
+            var preferenceName = $edit.find('.preference-name').val();
+            var surgeonId = $edit.find('.preference-surgeon').val();
+            var caseProfileId = $edit.find('.preference-profile').val();
+            var trayGroupId = $edit.find('.preference-group').val();
+            var comments = $edit.find('.preference-comments').val();
+
+            if (preferenceName == '') {
+                alert('Please provide surgeon preference name');
+                return;
+            }
+
+            trayRationalization.updateSurgeonPreference(preferenceId,
+                preferenceName, surgeonId, caseProfileId, trayGroupId, comments, function (data) {
+
+                    $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(data));
             });
         };
         var showSchedulingModal = function (e) {

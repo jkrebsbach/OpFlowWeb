@@ -203,6 +203,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateSurgeonPreference: function (preferenceId, preferenceName, surgeonId, caseProfileId, trayGroupId, comments, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/surgeonPreference?' + $.param({
+                    preferenceId: preferenceId
+                }),
+                {
+                    preferenceName: preferenceName,
+                    surgeonId: surgeonId,
+                    caseProfileId: caseProfileId,
+                    trayGroupId: trayGroupId,
+                    comments: comments
+                },
+                successCallback
+            );
+        },
+
         getStatusLog: function(trayProposalId, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/statusLog/' + trayProposalId,

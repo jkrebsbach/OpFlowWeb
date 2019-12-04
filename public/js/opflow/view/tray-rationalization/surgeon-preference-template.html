@@ -22,7 +22,7 @@
         </tr>
     </thead>
     <tbody>
-        <tr class="new-surgeon-preference" style="display:none;">
+        <tr id="new-surgeon-preference" style="display:none;">
             <td>
                 <input class="preference-name form-control" type="text" />
             </td>
@@ -54,23 +54,23 @@
                 <textarea class="preference-comments form-control"></textarea>
             </td>
             <td>
-                <a href="#" class="btn btn-xs btn-success item-save schedule-edit">Save</a>
-                <a href="#" class="btn btn-xs btn-success item-save schedule-cancel">Cancel</a>
+                <a href="#" class="toggle-preference-pnl" data-mode="view" title="Cancel New Schedule"><em class="fa fa-close"></em></a>
+                <a href="#" class="btn btn-xs btn-success save-preference-edit">Save</a>
             </td>
         </tr>
         {{#each SurgeonPreferences}}
-        <tr class="surgeon-preference" data-preference-id="{{SurgeonPreferenceID}}">
+        <tr class="surgeon-preference" data-preference-id="{{SurgeonPreferenceID}}" data-mode="view">
             <td>{{PreferenceName}}</td>
             <td>{{Surgeon}}</td>
             <td>{{CaseProfile}}</td>
             <td>{{TrayGroup}}</td>
             <td>{{Comments}}</td>
             <td>
-                <a href="#" class="show-edit-item schedule-view" title="Edit Schedule"><em class="fa fa-edit"></em></a>
-                <a href="#" class="btn btn-xs btn-success item-save schedule-edit" style="display:none;">Save</a>
+                <a href="#" class="toggle-preference-pnl" data-mode="edit" title="Edit Preference"><em class="fa fa-edit"></em></a>
+                <a href="#" class="toggle-preference-pnl" data-mode="edit" title="Delete Preference"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
-        <tr class="surgeon-preference-edit" data-preference-id="{{SurgeonPreferenceID}}" style="display:none;">
+        <tr class="surgeon-preference" data-preference-id="{{SurgeonPreferenceID}}" data-mode="edit" style="display:none;">
             <td>
                 <input type="text" class="preference-name form-control" value="{{PreferenceName}}" />
             </td>
@@ -104,8 +104,8 @@
                 </textarea>
             </td>
             <td>
-                <a href="#" class="show-edit-item schedule-view" title="Edit Schedule"><em class="fa fa-edit"></em></a>
-                <a href="#" class="btn btn-xs btn-success item-save schedule-edit" style="display:none;">Save</a>
+                <a href="#" class="toggle-preference-pnl" data-mode="view" title="Cancel Edit Preference"><em class="fa fa-close"></em></a>
+                <a href="#" class="btn btn-xs btn-success save-preference-edit" data-mode="edit" style="display:none;">Save</a>
             </td>
         </tr>
         {{/each}}
