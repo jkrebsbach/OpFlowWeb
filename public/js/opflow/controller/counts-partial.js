@@ -139,6 +139,7 @@ define([
         $selectCounts.on('click', '.export-configuration-btn', exportTrayProposal);
         $selectCounts.on('click', '.audit-complete-btn', completeTrayAudit);
         $selectCounts.on('click', '#select-profile-btn', scheduleCaseProfile);
+        $selectCounts.on('click', '#apply-profile-btn', selectSurgeonProfile);
         $selectCounts.on('click', '.remove-item-btn', removeItemCountNeeded);
         $selectCounts.on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
         $selectCounts.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
@@ -889,6 +890,20 @@ define([
                 };
 
                 $('#case-profiles-pnl').html(compiledTraySchedulingAssignProfile(context));
+            });
+        };
+        var selectSurgeonProfile = function (e) {
+            e.preventDefault();
+
+            $('#surgeon-profile-modal').modal('show');
+            surgery.getSurgeonProfiles(surgeryId, function (data) {
+                var $profile = $('#surgeon-profile');
+
+                $profile.empty();
+                $.each(data.SurgeonProfiles, function (index, surgeonProfile) {
+                    $profile.append($('<option></option>').val(surgeonProfile.SurgeonProfileID)
+                        .html(surgeonProfile.ProfileName));
+                    });
             });
         };
         var saveProfileQuestions = function (e) {

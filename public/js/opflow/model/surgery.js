@@ -208,6 +208,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        getSurgeonProfiles: function (surgeryId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/surgeonProfiles',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
         searchCases: function (surgeonUserId, roomGroupId, roomId, bundleId, procedureId, begDate, endDate, successCallback) {
             opflowXhr.get(
                 '/api/surgery/searchCases',

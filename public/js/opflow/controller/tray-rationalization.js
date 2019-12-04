@@ -1020,6 +1020,10 @@ define(['jquery',
                 alert('Please provide surgeon preference name');
                 return;
             }
+            if (surgeonId == '') {
+                alert('Please provide surgeon name');
+                return;
+            }
 
             trayRationalization.updateSurgeonPreference(preferenceId,
                 preferenceName, surgeonId, caseProfileId, trayGroupId, comments, function (data) {
