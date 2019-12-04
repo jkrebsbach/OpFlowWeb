@@ -30,14 +30,14 @@
                 <select class="preference-surgeon form-control">
                     <option value=""></option>
                     {{#each Surgeons}}
-                    <option value="{{SurgeonID}}">{{SurgeonName}}</option>
+                    <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
                     {{/each}}
                 </select>
             </td>
             <td>
                 <select class="preference-profile form-control">
                     <option value=""></option>
-                    {{#each ../CaseProfiles}}
+                    {{#each CaseProfiles}}
                     <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
                     {{/each}}
                 </select>
@@ -46,7 +46,7 @@
                 <select class="preference-group form-control">
                     <option value=""></option>
                     {{#each TrayGroups}}
-                    <option value="{{TrayGroupID}}">{{TrayGroupName}}</option>
+                    <option value="{{TrayGroupID}}">{{GroupName}}</option>
                     {{/each}}
                 </select>
             </td>
@@ -75,15 +75,15 @@
                 <input type="text" class="preference-name form-control" value="{{PreferenceName}}" />
             </td>
             <td>
-                <select class="preference-surgeon" initial-value="{{SurgeonID}}">
+                <select class="preference-surgeon form-control" initial-value="{{SurgeonID}}">
                     <option value=""></option>
                     {{#each ../Surgeons}}
-                    <option value="{{SurgeonID}}">{{SurgeonName}}</option>
+                    <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
                     {{/each}}
                 </select>
             </td>
             <td>
-                <select class="preference-profile" initial-value="{{CaseProfileID}}">
+                <select class="preference-profile form-control" initial-value="{{CaseProfileID}}">
                     <option value=""></option>
                     {{#each ../CaseProfiles}}
                     <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
@@ -91,21 +91,19 @@
                 </select>
             </td>
             <td>
-                <select class="preference-group" initial-value="{{TrayGroupID}}">
+                <select class="preference-group form-control" initial-value="{{TrayGroupID}}">
                     <option value=""></option>
                     {{#each ../TrayGroups}}
-                    <option value="{{TrayGroupID}}">{{TrayGroupName}}</option>
+                    <option value="{{TrayGroupID}}">{{GroupName}}</option>
                     {{/each}}
                 </select>
             </td>
             <td>
-                <textarea class="preference-comments">
-                    {{Comments}}
-                </textarea>
+                <textarea class="preference-comments form-control">{{Comments}}</textarea>
             </td>
             <td>
                 <a href="#" class="toggle-preference-pnl" data-mode="view" title="Cancel Edit Preference"><em class="fa fa-close"></em></a>
-                <a href="#" class="btn btn-xs btn-success save-preference-edit" data-mode="edit" style="display:none;">Save</a>
+                <a href="#" class="btn btn-xs btn-success save-preference-edit" data-mode="edit">Save</a>
             </td>
         </tr>
         {{/each}}

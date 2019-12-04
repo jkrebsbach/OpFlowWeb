@@ -153,6 +153,7 @@ define(['jquery',
         var surgeons = null;
         var questions = null;
         var vendors = null;
+        var caseProfiles = null;
 
         var proposedTray = null;
         var summaryData = null;
@@ -404,6 +405,7 @@ define(['jquery',
             collections = data.Collections;
             questions = data.Questions;
             vendors = data.Vendors;
+            caseProfiles = data.CaseProfiles;
 
             vendorTrays = _.reject(data.Proposals, ['VendorID', null]);
             data.VendorTrays = vendorTrays;
@@ -984,14 +986,14 @@ define(['jquery',
             e.preventDefault();
 
             var $pnl = $('#surgeon-preference-pnl');
-            var preferenceId = $(this).data('preference-id');
+            var preferenceId = $(this).closest('tr').data('preference-id');
             var mode = $(this).data('mode');
 
             $(this).closest('tr').hide();
 
             if (preferenceId != null) {
                 var $show = $pnl.find('.surgeon-preference[data-preference-id="' +
-                    preferenceId + ' "][data-mode="' + mode + '"]');
+                    preferenceId + '"][data-mode="' + mode + '"]');
                 $show.show();
             }
 
@@ -1014,8 +1016,14 @@ define(['jquery',
 
             trayRationalization.updateSurgeonPreference(preferenceId,
                 preferenceName, surgeonId, caseProfileId, trayGroupId, comments, function (data) {
+                    context = {
+                        SurgeonPreferences: data.SurgeonPreferences,
+                        Surgeons: surgeons,
+                        CaseProfiles: caseProfiles,
+                        TrayGroups: trayGroups
+                    };
 
-                    $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(data));
+                    $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(context));
             });
         };
         var showSchedulingModal = function (e) {
