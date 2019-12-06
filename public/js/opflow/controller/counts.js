@@ -32,10 +32,6 @@ define([
             var context = {};
             $('#counts-pnl').html(compiledCountsTemplate(context));
 
-            $('#update-use-count-btn').on('click', function (e) {
-                countsPartial.updateSurgeryItemUseCounts();
-            });
-
             countsPartial.init();
 
             // Populate the page with data

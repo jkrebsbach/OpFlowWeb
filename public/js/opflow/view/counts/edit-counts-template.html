@@ -1,11 +1,11 @@
 <div id="select-counts-pnl">
     <ul id="categories-tab-bar" class="nav nav-tabs">
         <li class="active"><a data-toggle="tab" href="#counts-tab">Tray Count</a></li>
-        <li><a data-toggle="tab" href="#count-audit">Audits</a></li>
-        <li><a data-toggle="tab" href="#supplies">Supply Count</a></li>
-        <li><a data-toggle="tab" href="#instruments">Add Instrument</a></li>
-        <li><a data-toggle="tab" href="#consolidation">Consolidation</a></li>
-        <li><a data-toggle="tab" href="#case-profile">Case Profile</a></li>
+        <li><a data-toggle="tab" href="#count-audit-tab">Audits</a></li>
+        <li><a data-toggle="tab" href="#supplies-tab">Supply Count</a></li>
+        <li><a data-toggle="tab" href="#instruments-tab">Add Instrument</a></li>
+        <li><a data-toggle="tab" href="#consolidation-tab">Consolidation</a></li>
+        <li><a data-toggle="tab" href="#case-profile-tab">Case Profile</a></li>
     </ul>
     <div id="categories-tab" class="tab-content">
         <div id="counts-tab" class="tab-pane category-tab active">
@@ -46,22 +46,31 @@
             <div class="row">
                 <div class="col col-12 col-lg-12" id="flow-list-target"></div>
             </div>
-
+            <button class="update-use-count-btn btn btn-success" type="button">UPDATE</button>
         </div>
-        <div id="count-audit" class="tab-pane category-tab">
-            Loading Related Proposed Trays...
+        <div id="count-audit-tab" class="tab-pane category-tab">
+            <div id="count-audit">
+                Loading Related Proposed Trays...
+            </div>
+            <button class="update-use-count-btn btn btn-success" type="button">UPDATE</button>
         </div>
-        <div id="supplies" class="tab-pane category-tab" data-type="SUPPLY">
-            Supplies
+        <div id="supplies-tab" class="tab-pane category-tab" data-type="SUPPLY">
+            <div id="supplies">
+                Supplies
+            </div>
+            <button class="update-use-count-btn btn btn-success" type="button">UPDATE</button>
         </div>
-        <div id="instruments" class="tab-pane category-tab" data-type="INSTRUMENT">
-            Instruments
+        <div id="instruments-tab" class="tab-pane category-tab" data-type="INSTRUMENT">
+            <div id="instruments">
+                Instruments
+            </div>
+            <button class="update-use-count-btn btn btn-success" type="button">UPDATE</button>
         </div>
-        <div id="consolidation" class="tab-pane">
-            Loading...
+        <div id="consolidation-tab" class="tab-pane">
+            <div id="consolidation">Loading...</div>
         </div>
-        <div id="case-profile" class="tab-pane">
-            Loading...
+        <div id="case-profile-tab" class="tab-pane">
+            <div id="case-profile">Loading...</div>
         </div>
     </div>
 </div>

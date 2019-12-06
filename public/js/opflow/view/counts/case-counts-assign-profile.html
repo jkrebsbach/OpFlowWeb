@@ -1,0 +1,17 @@
+<div class="row">
+    <div class="col-sm-4">
+        Case Profile:
+    </div>
+    <div class="col-sm-4">
+        <select id="assign-profile-select" class="form-control">
+            <option value="">Please choose...</option>
+            {{#each CaseProfiles}}
+            <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-4">
+    </div>
+</div>
+<div id="case-profile-pnl">
+</div>

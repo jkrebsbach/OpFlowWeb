@@ -18,8 +18,7 @@ define([
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
     'text!opflow/view/counts/consolidation-template.html',
     'text!opflow/view/counts/usage-slider-template.html',
-    'text!opflow/view/tray-rationalization/tray-scheduling-assign-profile.html',
-    'text!opflow/view/tray-rationalization/tray-scheduling-profile-answers.html'
+    'text!opflow/view/counts/case-counts-assign-profile.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
@@ -29,8 +28,7 @@ define([
     trayRationalizationTemplate,
     consolidationTemplate,
     usageSliderTemplate,
-    traySchedulingAssignProfile,
-    traySchedulingProfileAnswers) {
+    traySchedulingAssignProfile) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -49,7 +47,6 @@ define([
         var compiledConsolidationTemplate = hbr.compile(consolidationTemplate);
         var compiledUsageSlider = hbr.compile(usageSliderTemplate);
         var compiledTraySchedulingAssignProfile = hbr.compile(traySchedulingAssignProfile);
-        var compiledTraySchedulingProfileAnswers = hbr.compile(traySchedulingProfileAnswers);
 
         var reloadCountsModal = null;
 
@@ -59,7 +56,10 @@ define([
         reloadCountsModal = _reloadCountsModal;
 
         $('body').append(countsModals);
-
+        
+        $('#counts-pnl').on('click', '#update-use-count-btn', function (e) {
+            updateSurgeryItemUseCounts();
+        });
 
         $('#new-item-modal').on('click', '.add-new-item-btn', function (e) {
             addNewItemSurgeryUse($(this));
@@ -107,7 +107,7 @@ define([
         });
 
         $('#case-profile-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
-        $('#case-profile-modal').on('click', '#assign-profile-btn', assignCaseProfile);
+        $('#case-profile-modal').on('click', '#save-schedule-btn', assignCaseProfile);
 
         $('#surgeon-preference-modal').on('click', '#save-preference-btn', saveSurgeonPreference);
 
@@ -574,8 +574,6 @@ define([
             var caseProfileId = $('#assign-profile-select').val();
 
             var profile = _.find(caseProfiles, { CaseProfileID: parseInt(caseProfileId) });
-
-            $('#case-profile-pnl').html(compiledTraySchedulingProfileAnswers(profile));
         };
 
         var assignCaseProfile = function (e) {
