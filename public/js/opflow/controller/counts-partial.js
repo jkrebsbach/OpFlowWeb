@@ -896,7 +896,7 @@ define([
             e.preventDefault();
 
             $('#surgeon-preference-modal').modal('show');
-            surgery.getSurgeonPreferences(surgeryId, function (data) {
+            surgery.getSurgeryPreferences(surgeryId, function (data) {
                 var $preference = $('#surgeon-preference');
 
                 $preference.empty();

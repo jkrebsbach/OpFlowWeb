@@ -208,11 +208,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        getSurgeonPreferences: function (surgeryId, successCallback) {
+        getSurgeryPreferences: function (surgeryId, successCallback) {
             opflowXhr.get(
                 '/api/surgery/surgeonPreferences',
                 {
                     surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
+        getSurgeonPreferences: function (userId, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/surgeonPreferences',
+                {
+                    userId: userId
                 },
                 successCallback
             );
@@ -326,14 +336,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param cardId
          * @param successCallback
          */
-        newSurgery: function (caseNbr, ptAcctNbr, ptDOB, 
+        newSurgery: function (vendorlocationId, caseNbr, ptAcctNbr, ptDOB, 
             ptGender, ptFirstName, ptLastName, ptMiddleInitial, ptBMI, specialtyID, surgeonUserID,
-            roomID, bundleID, cardID, lateralityID, scheduleDate, successCallback, errorCallback) {
+            roomID, bundleID, cardID, lateralityID, caseProfileId, surgeonPreferenceId, trayGroupId, scheduleDate, successCallback, errorCallback) {
 
             opflowXhr.withErrorHandler(
                 'post',
                 '/api/surgery',
                 {
+                    VendorLocationID: vendorlocationId,
                     CaseNbr: caseNbr,
                     PtAcctNbr: ptAcctNbr,
                     PtDOB: ptDOB,
@@ -348,6 +359,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     BundleID: bundleID,
                     CardID: cardID,
                     LateralityID: lateralityID,
+                    CaseProfileID: caseProfileId,
+                    SurgeonPreferenceID: surgeonPreferenceId,
+                    TrayGroupID: trayGroupId,
                     ScheduleDate: scheduleDate
                 },
                 successCallback,
@@ -372,6 +386,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
 
         getNewSurgerySetup: function(successCallback) {
             opflowXhr.get('/api/surgery/newSurgerySetup',
+                {},
+                successCallback
+            );
+        },
+
+        getVendorSetup: function (successCallback) {
+            opflowXhr.get('/api/surgery/newSurgeryVendor',
                 {},
                 successCallback
             );

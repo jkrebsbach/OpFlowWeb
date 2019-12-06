@@ -31,6 +31,9 @@
     <!-- =============== PAGE VENDOR STYLES ===============-->
     <!-- WEATHER ICONS-->
     <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- SELECT2-->
+    <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
+    <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
     <!-- =============== BOOTSTRAP STYLES ===============-->
     <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
     <!-- =============== APP STYLES ===============-->
@@ -52,7 +55,7 @@
     <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
     <!-- SLIMSCROLL-->
     <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
-    
+
     <!-- Require.js -->
     <script src="js/require.js"></script>
     <script>
@@ -132,6 +135,12 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                     <div class="panel panel-default">
                         <div class="panel-body">
                             <form role="form">
+                                <div class="form-group vendor-control" style="display: none;">
+                                        <label>Hospital</label>
+                                        <select class="form-control" id="Hospital">
+                                            <option value="" selected>Select Hospital</option>
+                                        </select>
+                                </div>
                                 <div class="form-row">
                                     <div class="col has-feedback">
                                         <label>Patient ID</label>
@@ -274,7 +283,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                     </select>
                                 </div>
 
-                                <div class="form-row">
+                                <div class="form-group">
                                     <div class="col">
                                         <label>Default Card</label>
                                         <select class="form-control" id="Card">
@@ -289,6 +298,24 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
                                         <label>Default Room</label>
                                         <input class="form-control" id="defaultRoom" type="text" placeholder="Default Room" autocomplete="off">
                                     </div>
+                                </div>
+
+                                <div class="form-group vendor-control" style="display: none;">
+                                    <label>Case Profile</label>
+                                    <select class="form-control" id="case-profile">
+                                        <option value="" selected>Select Case Profile</option>
+                                    </select>
+                                </div>
+                                <div class="form-group vendor-control" style="display: none;">
+                                    <label>Surgeon Preference</label>
+                                    <select class="form-control" id="surgeon-preference">
+                                        <option value="" selected>Select Surgeon</option>
+                                    </select>
+                                </div>
+                                <div class="form-group vendor-control" style="display: none;">
+                                    <label>Tray Group</label>
+                                    <select class="select2" id="tray-group" multiple="multiple">
+                                    </select>
                                 </div>
                             </form>
                         </div>

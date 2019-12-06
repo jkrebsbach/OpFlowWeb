@@ -8,9 +8,14 @@ define(['jquery',
     'opflow/model/specialty',
     'moment',
     'datepicker',
+    'select2',
     'handlebars',
+    'lodash',
     'text!opflow/view/new-surgery/app-content-header.html'],
-    function ($, surgery, room, card, specialty, moment, datepicker, hbr, template) {
+    function ($, surgery, room, card, specialty, moment, datepicker, select2, hbr, lodash, template) {
+
+        var surgeonPreferences = null;
+        var trayGroups = null;
 
         /**
          * Initialize the page.
@@ -27,9 +32,15 @@ define(['jquery',
             $('#defaultFlow').attr('disabled', 'disabled');
             $('#defaultRoom').attr('disabled', 'disabled');
 
+            var today = moment();
+
             $('.datepicker').datetimepicker({
                 format: 'MM/DD/YYYY'
             });
+
+            $('.select2').select2({ width: '100%' });
+
+            $('#dateofsurgery').val(today.format('MM/DD/YYYY'));
 
             // Load list of specialties on initialization
             initAPIcall();
@@ -45,10 +56,15 @@ define(['jquery',
                 specialtyChanged();
             });
 
+            $('#case-profile').change(function () {
+                PopulateSurgeonPreferenceDropdown();
+            });
+
             $('#surgeonName').change(function () {
                 var bundleId = $('#Bundle').val();
                 var userId = $('#surgeonName').val();
                 CardFlowRoomAPIcall(bundleId, userId);
+                SurgeonPreferencesAPIcall(userId);
             });
 
             //Enable surgeonName once Speciality has loaded and call the API
@@ -58,6 +74,10 @@ define(['jquery',
                 var userId = $('#surgeonName').val();
                 CardFlowRoomAPIcall(bundleId, userId);
 
+            });
+
+            $('#surgeon-preference').change(function () {
+                PopulateTrayGroupsDropdown();
             });
 
             // Three Buttons on the bottom of the New Surgery Page
@@ -78,6 +98,9 @@ define(['jquery',
                 window.history.back();
             });
 
+            if (OpFlow.AuthorizedUser.IsVendorRep) {
+                initVendor();
+            }
         };
 
         function initAPIcall() {
@@ -85,6 +108,17 @@ define(['jquery',
                 PopulateSpecialtyDropDown(data.Specialties);
                 PopulateLateralityDropDown(data.Lateralities);
                 PopulateRoomDropDown(data.Rooms);
+            });
+        }
+
+        function initVendor() {
+            $('.vendor-control').show();
+
+            surgery.getVendorSetup(function (data) {
+                PopulateHospitalDropdown(data.Providers);
+                PopulateCaseProfileDropdown(data.CaseProfiles);
+
+                trayGroups = data.TrayGroups;
             });
         }
 
@@ -133,6 +167,64 @@ define(['jquery',
                 });
         }
 
+        function SurgeonPreferencesAPIcall(userId) {
+            surgery.getSurgeonPreferences(userId, function (data) {
+                surgeonPreferences = data.SurgeonPreferences;
+                PopulateSurgeonPreferenceDropdown();
+            });
+        }
+
+        function PopulateTrayGroupsDropdown() {
+            var surgeonPreferenceId = $('#surgeon-preference').val();
+
+            $('#tray-group').empty();
+            if (surgeonPreferenceId == '' || trayGroups == null)
+                return;
+
+            surgeonPreferenceId = parseInt(surgeonPreferenceId);
+            var surgeonPreference = _.find(surgeonPreferences, { SurgeonPreferenceID: surgeonPreferenceId });
+
+            if (surgeonPreference == null)
+                return;
+
+            $.each(surgeonPreference.TrayGroupID, function (idx, trayGroupId) {
+                var trayGroup = _.find(trayGroups, { TrayGroupID: trayGroupId });
+                if (trayGroup != null) {
+                    $('#tray-group').append($('<option>', {
+                        value: trayGroup.TrayGroupID,
+                        text: trayGroup.GroupName
+                    }));
+                }
+            });
+        }
+
+        function PopulateSurgeonPreferenceDropdown() {
+            $('#surgeon-preference').empty();
+            
+            if (surgeonPreferences == null)
+                return;
+
+            var caseProfileId = $('#case-profile').val();
+            if (caseProfileId == '')
+                caseProfileId = null;
+            else
+                caseProfileId = parseInt(caseProfileId);
+
+            $('#surgeon-preference').append($('<option>', {
+                value: '',
+                text: 'Select surgeon preference'
+            }));
+
+            $.each(surgeonPreferences, function (i, preference) {
+                if (caseProfileId == null || preference.CaseProfileID == caseProfileId) {
+                    $('#surgeon-preference').append($('<option>', {
+                        value: preference.SurgeonPreferenceID,
+                        text: preference.PreferenceName
+                    }));
+                }
+            });
+        }
+
         function PopulateSpecialtyDropDown(data) {
             $.each(data, function (i, item) {
                 $('#Specialty').append($('<option>', {
@@ -154,8 +246,12 @@ define(['jquery',
                     text: item.LastName + ', ' + item.FirstName
                 }));
             });
-            if (OpFlow.AuthorizedUser.RoleID == 1)
+            if (OpFlow.AuthorizedUser.RoleID == 1) {
                 $('#surgeonName').val(OpFlow.AuthorizedUser.UserID);
+            }
+
+            var userId = $('#surgeonName').val();
+            SurgeonPreferencesAPIcall(userId);
         }
 
         function PopulateBundleDropDown(data) {
@@ -191,9 +287,34 @@ define(['jquery',
             });
         }
 
+        function PopulateHospitalDropdown(providers) {
+            $.each(providers, function (i, provider) {
+                $.each(provider.Locations, function (i, location) {
+                    $('#Hospital').append($('<option>', {
+                        value: location.LocationID,
+                        text: provider.ProviderName + ' - ' + location.LocationName
+                    }));
+                });
+            });
+        }
+
+        function PopulateCaseProfileDropdown(caseProfiles) {
+            $.each(caseProfiles, function (i, caseProfile) {
+                $('#case-profile').append($('<option>', {
+                    value: caseProfile.CaseProfileID,
+                    text: caseProfile.CaseProfileName
+                }));
+            });
+        }
+
         function saveSurgery(successCallback) {
             var surgeryDate = $('#dateofsurgery').val();
+            var locationId = $('#Hospital').val();
             var patientId = $('#patientID').val();
+            if (OpFlow.AuthorizedUser.IsVendorRep && locationId == '') {
+                alert('Hospital is required');
+                return;
+            }
             if (surgeryDate == '') {
                 alert('Surgery date is required');
                 return;
@@ -206,20 +327,24 @@ define(['jquery',
             surgeryDate = surgeryDate + ' ' + $('#surgery-hour').val() + ':' + $('#surgery-minute').val() + ':00.000Z';
 
             surgery.newSurgery(
-                $('#caseNbr').val(),                        //caseNbr (string)
-                $('#patientID').val(),                      //ptAcctNbr (string)
-                $('#dateOfBirth').val() + ' 00:00:00.000Z', //ptDOB (dateTime) "03/12/2018 22:14:34.303Z"
-                $('#gender').val(),                         //ptGender (string)
-                $('#fname').val(),                          //ptFirstName (string)
-                $('#lname').val(),                          //ptLastName (string)
-                $('#minit').val(),                          //PtMiddleInitial (string)
-                $('#bmi').val(),                            //PtBMI (int)
-                $('#Specialty').val(),                      //specialtyID (int)
-                $('#surgeonName').val(),                    //surgeonUserID (string)
-                $('#roomList').val(),                       //roomID (int)
-                $('#Bundle').val(),                         //BundleID (int)
-                $('#Card').val(),                         //BundleID (int)
-                $('#Laterality').val(),                         //BundleID (int)
+                $('#Hospital').val(),
+                $('#caseNbr').val(),      
+                $('#patientID').val(),             
+                $('#dateOfBirth').val() + ' 00:00:00.000Z', 
+                $('#gender').val(),                 
+                $('#fname').val(),              
+                $('#lname').val(),               
+                $('#minit').val(),                   
+                $('#bmi').val(),                       
+                $('#Specialty').val(),                   
+                $('#surgeonName').val(),                   
+                $('#roomList').val(),                     
+                $('#Bundle').val(),                        
+                $('#Card').val(),           
+                $('#Laterality').val(),
+                $('#case-profile').val(),
+                $('#surgeon-preference').val(),
+                $('#tray-group').val(),
                 surgeryDate, //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
                 function (data) {       //Success callback
                     successCallback(data);
