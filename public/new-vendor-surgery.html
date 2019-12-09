@@ -251,7 +251,7 @@
                                             <div class="form-group">
                                                 <label>Specialty</label>
                                                 <select class="form-control" id="Specialty" placeholder="Choose Specialty">
-                                                    <option value="" selected>Select Specialty</option>
+                                                    <option value="-1" selected>Select Specialty</option>
                                                 </select>
                                             </div>
                                             <div class="form-group">
@@ -277,6 +277,11 @@
                                                 <select class="form-control" id="Card">
                                                     <option value="" disabled selected>Select Specialty Above</option>
                                                 </select>
+                                                Show all cards
+                                                <label class="switch switch-sm">
+                                                    <input id="card-filter-chk" type="checkbox">
+                                                    <span></span>
+                                                </label>
                                             </div>
 
                                             <div class="form-group">
@@ -327,6 +332,29 @@
         <footer>
             <span>&copy; 2018 Operative Flow Technologies</span>
         </footer>
+    </div>
+
+    <!-- please wait modal -->
+    <div class="modal" id="please-wait-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Please Wait...</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="count-header">
+                        Talking with database...
+                    </div>
+                    <div class="container">
+                        <div class="row">
+                            Please wait.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- =============== APP SCRIPTS ===============-->

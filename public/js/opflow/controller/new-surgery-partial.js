@@ -56,10 +56,12 @@ define(['jquery',
             });
 
             $('#surgeonName').change(function () {
-                var specialtyId = $('#Specialty').val();
-                var userId = $('#surgeonName').val();
-                CardFlowRoomAPIcall(specialtyId, userId);
-                SurgeonPreferencesAPIcall(userId);
+                CardFlowRoomAPIcall();
+                SurgeonPreferencesAPIcall();
+            });
+
+            $('#card-filter-chk').click(function () {
+                CardFlowRoomAPIcall();
             });
 
             $('#surgeon-preference').change(function () {
@@ -106,7 +108,6 @@ define(['jquery',
         function specialtyChanged() {
             //Enable DropDowns
             $('#surgeonName').removeAttr('disabled');
-            $('#Card').removeAttr('disabled');
 
             var specialtyId = $('#Specialty').val();
 
@@ -116,9 +117,20 @@ define(['jquery',
             });
         }
 
-        function CardFlowRoomAPIcall(specialtyId, userId) {
+        function CardFlowRoomAPIcall() {
+            var specialtyId = $('#Specialty').val();
+            var userId = $('#surgeonName').val();
+            if ($('#card-filter-chk').is(':checked')) {
+                specialtyId = null;
+                userId = null;
+            }
+
+            $('#Card').removeAttr('disabled');
+            $('#please-wait-modal').modal('show');
             card.search(specialtyId, userId, null,
                 function (cards) {
+                    $('#please-wait-modal').modal('hide');
+
                     $('#Card').empty();
                     $.each(cards, function (i, item) {
                         $('#Card').append($('<option>', {
@@ -129,7 +141,9 @@ define(['jquery',
                 });
         }
 
-        function SurgeonPreferencesAPIcall(userId) {
+        function SurgeonPreferencesAPIcall() {
+            var userId = $('#surgeonName').val();
+
             surgery.getSurgeonPreferences(userId, function (data) {
                 surgeonPreferences = data.SurgeonPreferences;
                 PopulateSurgeonPreferenceDropdown();
@@ -212,10 +226,8 @@ define(['jquery',
                 $('#surgeonName').val(OpFlow.AuthorizedUser.UserID);
             }
 
-            var specialtyId = $('#Specialty').val();
-            var userId = $('#surgeonName').val();
-            CardFlowRoomAPIcall(specialtyId, userId);
-            SurgeonPreferencesAPIcall(userId);
+            CardFlowRoomAPIcall();
+            SurgeonPreferencesAPIcall();
         }
 
         function PopulateRoomDropDown(data) {
