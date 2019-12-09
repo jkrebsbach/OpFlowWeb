@@ -194,7 +194,7 @@ requirejs(['jquery',
         currentUser.IsSales = (currentUser.RoleType == 'Sales' || currentUser.IsInternal);
         currentUser.IsCardUser = // Surgeon, PA, or Admin
             (currentUser.RoleID == 1 || currentUser.RoleID == 5 || currentUser.IsAdmin);
-        currentUser.IsVendorRep = currentUser.RoleID == 10;
+        currentUser.IsVendorRep = (currentUser.RoleID == 10 || currentUser.IsInternal);
 
         // Setup navigation bar per user permissions
         var context =
@@ -217,6 +217,9 @@ requirejs(['jquery',
             window.location = '/Home.html';
         }
         if (!currentUser.IsAdmin && $('.admin-restricted-page').length > 0) {
+            window.location = '/Home.html';
+        }
+        if (!currentUser.IsVendorRep && $('.vendor-restricted-page').length > 0) {
             window.location = '/Home.html';
         }
         if (!currentUser.IsSales && $('.sales-restricted-page').length > 0) {

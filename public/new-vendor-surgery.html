@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+<!--  START                                                                                                          -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Bootstrap Admin App + jQuery">
+    <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
+    <title>Operative Flow Technologies</title>
+
+    <!-- =============== VENDOR STYLES ===============-->
+    <!-- FONT AWESOME-->
+    <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
+    <!-- SIMPLE LINE ICONS-->
+    <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
+    <!-- WHIRL (spinners)-->
+    <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
+    <!-- DATEPICKER -->
+    <link rel="stylesheet" href="vendor/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css">
+    <!-- =============== PAGE VENDOR STYLES ===============-->
+    <!-- WEATHER ICONS-->
+    <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- SELECT2-->
+    <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
+    <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
+    <!-- =============== BOOTSTRAP STYLES ===============-->
+    <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
+    <!-- =============== APP STYLES ===============-->
+    <link rel="stylesheet" href="css/app.css" id="maincss">
+
+    <!-- =============== OPFLOW STYLES ===============-->
+    <link rel="stylesheet" href="css/opflow.css">
+
+
+    <!-- =============== VENDOR SCRIPTS ===============-->
+    <!-- JQUERY-->
+    <script src="../vendor/jquery/dist/jquery.js"></script>
+    <!-- JQUERY UI-->
+    <script src="vendor/jquery-ui/jquery-ui.js"></script>
+
+    <!-- MODERNIZR-->
+    <script src="../vendor/modernizr/modernizr.custom.js"></script>
+    <!-- STORAGE API-->
+    <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
+    <!-- SLIMSCROLL-->
+    <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+
+    <!-- Require.js -->
+    <script src="js/require.js"></script>
+    <script>
+        var OpFlow = OpFlow || {};
+        // Load global modules -- do not edit this line
+        // Functionality that is common to all pages in the app is managed from the global.js module.
+        require(['js/global.js'], function () {
+
+
+            // Load page-specific modules -- change this line to require the specific controller for this page.
+            // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
+            // Functionality specific to this page is handled in this module.
+            require(['opflow/controller/new-vendor-surgery']);
+        });
+    </script>
+
+</head>
+
+<body class="vendor-restricted-page">
+    <div class="wrapper">
+        <!-- top navbar-->
+        <header id="page-topnav" class="topnavbar-wrapper" data-page="New Vendor Surgery">
+        </header>
+
+
+        <!-- Main section-->
+        <section>
+            <!-- Page content-->
+            <div class="content-wrapper">
+                <!-- <div class="content-app-heading" id="content-app-heading">
+
+                 <!--  -----------------------------------------------------------------------------------------------------------    -->
+                <!--  -----------------------------------------------------------------------------------------------------------    -->
+                <!--  OPFLOW                                -->
+                <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
+                <!--
+                This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+                /public/js/opflow/controller/cards.js
+                /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                                            appropriate directory in /public/js/opflow/views following
+                                                                            the example for the header for the cards page.
+
+                -->
+                <!--  -----------------------------------------------------------------------------------------------------------    -->
+                <!--  -----------------------------------------------------------------------------------------------------------    -->
+                <!-- </div>   -->
+            </div>
+
+
+
+            <div class="row" style="background: linear-gradient(30deg, #63b9cc, #015071);">
+                <div class="col col-12 col-lg-12">
+                    <!-- Main content here -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  OPFLOW                                 -->
+                    <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
+                    <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
+                     <!-- (as we do for example on the card.html page) is  -->
+                    <!--  at your discretion.  -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+                    <div class="content-wrapper">
+                        <!-- START panel-->
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <!-- START panel-->
+                                <div class="panel panel-default">
+                                    <div class="panel-body">
+                                        <form role="form">
+                                            <div class="form-group vendor-control" style="display: none;">
+                                                <label>Hospital</label>
+                                                <select class="form-control" id="Hospital">
+                                                    <option value="" selected>Select Hospital</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col has-feedback">
+                                                    <label>Patient ID</label>
+                                                    <input class="form-control" id="patientID" type="text" placeholder="Patient ID">
+                                                    <span class="fa fa-id-card form-control-feedback text-muted"></span>
+                                                </div>
+                                                <div class="col">
+                                                    <label>First Name</label>
+                                                    <input class="form-control" id="fname" type="text">
+                                                </div>
+                                                <div class="col">
+                                                    <label>Middle Initial</label>
+                                                    <input class="form-control" id="minit" type="text">
+                                                </div>
+                                                <div class="col">
+                                                    <label>Last Name</label>
+                                                    <input class="form-control" id="lname" type="text">
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col has-feedback">
+                                                    <label>DOB</label>
+                                                    <div class="input-group date datepicker">
+                                                        <input class="form-control " id="dateOfBirth" type="text">
+                                                        <span class="input-group-addon" title="Calendar view">
+                                                            <span class="fa fa-calendar text-muted"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="col">
+                                                    <label>Gender</label>
+                                                    <select class="form-control" style="min-width: 85px" id="gender" type="text">
+                                                        <option value="M">M</option>
+                                                        <option value="F">F</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col">
+                                                    <label>BMI</label>
+                                                    <input class="form-control" style="max-width: 130px" id="bmi" type="text">
+                                                </div>
+                                                <div class="col">
+                                                    <label>Room</label>
+                                                    <select class="form-control" id="roomList">
+                                                        <option value="" disabled selected>Select Room</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col col-3 col-lg-3">
+                                                    <label>Case #</label>
+                                                    <input class="form-control" id="caseNbr" type="text">
+                                                </div>
+                                                <div class="col col-3 col-lg-3">
+                                                    <label>Date</label>
+                                                    <div class="input-group date datepicker">
+                                                        <input class="form-control" id="dateofsurgery" type="text" autocomplete="off">
+                                                        <span class="input-group-addon" title="Calendar view">
+                                                            <span class="fa fa-calendar text-muted"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="col col-3 col-lg-3">
+                                                    <label>Time</label>
+                                                    <div>
+                                                        <select class="form-control" id="surgery-hour" style="width: 75px; display: inline-block;">
+                                                            <option>00</option>
+                                                            <option>01</option>
+                                                            <option>02</option>
+                                                            <option>03</option>
+                                                            <option>04</option>
+                                                            <option>05</option>
+                                                            <option>06</option>
+                                                            <option selected="selected">07</option>
+                                                            <option>08</option>
+                                                            <option>09</option>
+                                                            <option>10</option>
+                                                            <option>11</option>
+                                                            <option>12</option>
+                                                            <option>13</option>
+                                                            <option>14</option>
+                                                            <option>15</option>
+                                                            <option>16</option>
+                                                            <option>17</option>
+                                                            <option>18</option>
+                                                            <option>19</option>
+                                                            <option>20</option>
+                                                            <option>21</option>
+                                                            <option>22</option>
+                                                            <option>23</option>
+                                                        </select>
+                                                        <select class="form-control" id="surgery-minute" style="width: 75px; display: inline-block;">
+                                                            <option selected="selected">00</option>
+                                                            <option>05</option>
+                                                            <option>10</option>
+                                                            <option>15</option>
+                                                            <option>20</option>
+                                                            <option>25</option>
+                                                            <option>30</option>
+                                                            <option>35</option>
+                                                            <option>40</option>
+                                                            <option>45</option>
+                                                            <option>50</option>
+                                                            <option>55</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- END panel-->
+                            </div>
+                            <div class="col-sm-6">
+                                <!-- START panel-->
+                                <div class="panel panel-default">
+                                    <div class="panel-body">
+                                        <form role="form">
+                                            <div class="form-group">
+                                                <label>Specialty</label>
+                                                <select class="form-control" id="Specialty" placeholder="Choose Specialty">
+                                                    <option value="" selected>Select Specialty</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Surgeon</label>
+                                                <select class="form-control" id="surgeonName">
+                                                    <option value="" disabled selected>Select Specialty Above</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Bundle</label>
+                                                <select class="form-control" id="Bundle">
+                                                    <option value="" disabled selected>Select Specialty Above</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Laterality</label>
+                                                <select class="form-control" id="Laterality">
+                                                    <option value="" disabled selected>Select Laterality</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <div class="col">
+                                                    <label>Default Card</label>
+                                                    <select class="form-control" id="Card">
+                                                        <option value="" disabled selected>Select Specialty Above</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col">
+                                                    <label>Default Flow</label>
+                                                    <input class="form-control" id="defaultFlow" type="text" placeholder="Default Flow" autocomplete="off">
+                                                </div>
+                                                <div class="col">
+                                                    <label>Default Room</label>
+                                                    <input class="form-control" id="defaultRoom" type="text" placeholder="Default Room" autocomplete="off">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group vendor-control" style="display: none;">
+                                                <label>Case Profile</label>
+                                                <select class="form-control" id="case-profile">
+                                                    <option value="" selected>Select Case Profile</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group vendor-control" style="display: none;">
+                                                <label>Surgeon Preference</label>
+                                                <select class="form-control" id="surgeon-preference">
+                                                    <option value="" selected>Select Surgeon</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group vendor-control" style="display: none;">
+                                                <label>Tray Group</label>
+                                                <select class="select2" id="tray-group" multiple="multiple">
+                                                </select>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- END panel-->
+                            </div>
+                        </div>
+                        <hr style="height:1px;border:none;color:#000000;background-color:#000000;" />
+
+                        <table class="action-buttons-table" style="width:100%">
+                            <tr>
+                                <td>
+                                    <button class="btn btn-success" id="savedone-button" title="Save and continue to edit surgery">Save/Done</button>
+                                </td>
+                                <td>
+                                    <button class="btn btn-info" id="savenew-button" title="Save and create another surgery">Save/New</button>
+                                </td>
+                                <td>
+                                    <button class="btn btn-danger" id="discard-button" title="Delete current new surgery information">Discard</button>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+                </div>
+                <!-- END panel-->
+            </div>
+        </section>
+        <!-- Page footer-->
+        <footer>
+            <span>&copy; 2018 Operative Flow Technologies</span>
+        </footer>
+    </div>
+
+    <!-- =============== APP SCRIPTS ===============-->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
