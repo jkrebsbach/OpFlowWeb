@@ -211,10 +211,12 @@ define([
             );
         },
 
-        supplyOpen: function(specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold, groupBy, successCallback) {
+        supplyOpen: function(startDate, endDate, specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold, groupBy, successCallback) {
             opflowXhr.post(
                 '/api/analytics/supplyOpen',
                 {
+                    StartDate: startDate,
+                    EndDate: endDate,
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
                     CardID: cardId,
@@ -245,10 +247,12 @@ define([
             );
         },
 
-        supplyCost: function(specialtyId, surgeonId, successCallback) {
+        supplyCost: function(startDate, endDate, specialtyId, surgeonId, successCallback) {
             opflowXhr.post(
                 '/api/analytics/supplyCost',
                 {
+                    StartDate: startDate,
+                    EndDate: endDate,
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId
                 },
@@ -492,10 +496,12 @@ define([
             );
         },
 
-        supplyOpenExport: function(specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold, groupBy, type, successCallback) {
+        supplyOpenExport: function(startDate, endDate, specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold, groupBy, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/supplyOpen/' + type,
                 {
+                    StartDate: startDate,
+                    EndDate: endDate,
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
                     CardID: cardId,
@@ -526,10 +532,12 @@ define([
             );
         },
 
-        supplyCostExport: function(specialtyId, surgeonId, type, successCallback) {
+        supplyCostExport: function(startDate, endDate, specialtyId, surgeonId, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/supplyCost/' + type,
                 {
+                    StartDate: startDate,
+                    EndDate: endDate,
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId
                 },

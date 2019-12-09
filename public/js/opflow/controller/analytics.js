@@ -1249,6 +1249,8 @@ define([
     var renderSupplyOpenData = function() {
         var $target = $(this);
         var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Supply Open vs Used"]');
+        var startDate = $supplyOpen.find('.rationalization-start-date').val();
+        var endDate = $supplyOpen.find('.rationalization-end-date').val();
         var specialtyId = $supplyOpen.find('.rationalization-specialty').val();
         var surgeonId = $supplyOpen.find('.rationalization-surgeon').val();
         var cardId = $supplyOpen.find('.rationalization-card').val();
@@ -1261,7 +1263,9 @@ define([
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.supplyOpen(specialtyId,
+            analytics.supplyOpen(startDate,
+                endDate,
+                specialtyId,
                 surgeonId,
                 cardId,
                 itemId,
@@ -1276,7 +1280,9 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.supplyOpenExport(specialtyId,
+            analytics.supplyOpenExport(startDate,
+                endDate,
+                specialtyId,
                 surgeonId,
                 cardId,
                 itemId,
@@ -1383,13 +1389,17 @@ define([
     var renderSupplyCostData = function() {
         var $target = $(this);
         var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Cost Report"]');
+        var startDate = $supplyCost.find('.rationalization-start-date').val();
+        var endDate = $supplyCost.find('.rationalization-end-date').val();
         var specialtyId = $supplyCost.find('.rationalization-specialty').val();
         var surgeonId = $supplyCost.find('.rationalization-surgeon').val();
         
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.supplyCost(specialtyId,
+            analytics.supplyCost(startDate,
+                endDate,
+                specialtyId,
                 surgeonId,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -1398,7 +1408,9 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.supplyCostExport(specialtyId,
+            analytics.supplyCostExport(startDate,
+                endDate,
+                specialtyId,
                 surgeonId,
                 type,
                 function(data) {
