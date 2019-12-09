@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col-xs-2">
         <div class="tray-opened-panel">
-            {{#ifvalue ItemType value='SUPPLY'}}
+            {{#if HideTrayOpened}}
             Surgery Supplies
             {{else}}
             Tray Opened
@@ -9,7 +9,7 @@
                 <input type="checkbox" class="tray-opened-flag" />
                 <span></span>
             </label>
-            {{/ifvalue}}
+            {{/if}}
         </div>
     </div>
     <div class="col-xs-2">
