@@ -1164,7 +1164,7 @@ define([
                     item.SliderTicks = sliderTicks + ']';
                     item.SliderLabels = sliderLabels + ']';
 
-                    for (var setupIndex = item.Quantity; setupIndex <= item.Quantity + item.SetupAdded; setupIndex++) {
+                    for (var setupIndex = item.Quantity + 1; setupIndex <= item.Quantity + item.SetupAdded; setupIndex++) {
                         sliderLabels += ',"' + setupIndex + '"';
                         sliderTicks += ',' + setupIndex;
                     }
