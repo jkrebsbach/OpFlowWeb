@@ -349,6 +349,7 @@ define(['jquery',
                 $('#case-profile').val(),
                 $('#surgeon-preference').val(),
                 $('#tray-group').val(),
+                $('#secondarySurgeon').val(),
                 surgeryDate, //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
                 function (data) {       //Success callback
                     successCallback(data);
