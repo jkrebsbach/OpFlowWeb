@@ -57,7 +57,7 @@ define([
 
         $('body').append(countsModals);
         
-        $('#counts-pnl').on('click', '#update-use-count-btn', function (e) {
+        $('#counts-pnl').on('click', '.update-use-count-btn', function (e) {
             updateSurgeryItemUseCounts();
         });
 

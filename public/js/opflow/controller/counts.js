@@ -20,14 +20,8 @@ define([
         countsPartial,
         editCountsTemplate
     ) {
-        var surgeryId = window.currentSurgeryId();
-
         var compiledCountsTemplate = hbr.compile(editCountsTemplate);
         
-        /**
-             * Initialize the page.
-             * @return void
-             */
         var init = function () {
             var context = {};
             $('#counts-pnl').html(compiledCountsTemplate(context));
