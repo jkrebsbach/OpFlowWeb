@@ -108,8 +108,6 @@ define(['jquery',
         }
 
         function initVendor() {
-            $('.vendor-control').show();
-
             surgery.getVendorSetup(function (data) {
                 PopulateHospitalDropdown(data.Providers);
                 PopulateCaseProfileDropdown(data.CaseProfiles);
@@ -307,7 +305,7 @@ define(['jquery',
             var surgeryDate = $('#dateofsurgery').val();
             var locationId = $('#Hospital').val();
             var patientId = $('#patientID').val();
-            if (OpFlow.AuthorizedUser.IsVendorRep && locationId == '') {
+            if (locationId != null && locationId == '') {
                 alert('Hospital is required');
                 return;
             }
