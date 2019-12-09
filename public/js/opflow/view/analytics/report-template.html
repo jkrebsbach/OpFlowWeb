@@ -1,9 +1,11 @@
-<div class="panel-group" id="accordion">
-    {{#each this.Reports}}
+{{#each this.ReportCategories}}
+    <h3>{{Category}} Reports</h3>
+    <div class="panel-group" id="accordion-{{Category}}">
+    {{#each Reports}}
     <div class="panel panel-default b0">
         <div class="panel-heading">
             <h4 class="panel-title">
-                <a data-toggle="collapse" data-parent="#accordion" href="#{{TableID}}">
+                <a data-toggle="collapse" data-parent="#accordion-{{Category}}" href="#{{TableID}}">
                     <small>
                         <em class="fa fa-chevron-up text-primary mr"></em>
                     </small>
@@ -24,4 +26,5 @@
         </div>
     </div>
     {{/each}}
-</div>
+    </div>
+{{/each}}
