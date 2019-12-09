@@ -104,6 +104,7 @@ define(['jquery',
                 PopulateSpecialtyDropDown(data.Specialties);
                 PopulateLateralityDropDown(data.Lateralities);
                 PopulateRoomDropDown(data.Rooms);
+                PopulateSecondarySurgeonDropDown(data.Surgeons);
             });
         }
 
@@ -268,6 +269,15 @@ define(['jquery',
                 $('#roomList').append($('<option>', {
                     value: item.RoomID,
                     text: item.RoomDescription
+                }));
+            });
+        }
+
+        function PopulateSecondarySurgeonDropDown(data) {
+            $.each(data, function (i, item) {
+                $('#secondarySurgeon').append($('<option>', {
+                    value: item.UserID,
+                    text: item.Title + ' ' + item.LastName + ', ' + item.FirstName
                 }));
             });
         }
