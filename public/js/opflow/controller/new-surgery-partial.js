@@ -23,15 +23,10 @@ define(['jquery',
          */
         var init = function () {
 
-            // Disable surgeonName until Speciality has been chosen
+            // Disable surgeonName/Card until Speciality has been chosen
             $('#surgeonName').attr('disabled', 'disabled');
-            $('#Bundle').attr('disabled', 'disabled');
-
-            // Disable Default Card/Flow/Room until bundle is called
             $('#Card').attr('disabled', 'disabled');
-            $('#defaultFlow').attr('disabled', 'disabled');
-            $('#defaultRoom').attr('disabled', 'disabled');
-
+            
             var today = moment();
 
             $('.datepicker').datetimepicker({
@@ -61,19 +56,10 @@ define(['jquery',
             });
 
             $('#surgeonName').change(function () {
-                var bundleId = $('#Bundle').val();
+                var specialtyId = $('#Specialty').val();
                 var userId = $('#surgeonName').val();
-                CardFlowRoomAPIcall(bundleId, userId);
+                CardFlowRoomAPIcall(specialtyId, userId);
                 SurgeonPreferencesAPIcall(userId);
-            });
-
-            //Enable surgeonName once Speciality has loaded and call the API
-            $('#Bundle').change(function () {
-
-                var bundleId = $('#Bundle').val();
-                var userId = $('#surgeonName').val();
-                CardFlowRoomAPIcall(bundleId, userId);
-
             });
 
             $('#surgeon-preference').change(function () {
@@ -120,7 +106,6 @@ define(['jquery',
         function specialtyChanged() {
             //Enable DropDowns
             $('#surgeonName').removeAttr('disabled');
-            $('#Bundle').removeAttr('disabled');
             $('#Card').removeAttr('disabled');
 
             var specialtyId = $('#Specialty').val();
@@ -128,37 +113,19 @@ define(['jquery',
 
             specialty.getSurgeonBySpecialty(specialtyId, function (surgeons) {
                 PopulateSurgeonDropDown(surgeons);
-
-                specialty.loadBundle(specialtyId, function (bundles) {
-                    PopulateBundleDropDown(bundles);
-                }
-                );
             });
         }
 
-        function CardFlowRoomAPIcall(bundleId, userId) {
-            if (bundleId == null) {
-                $('#Card').val('');
-                $('#defaultFlow').val('');
-                $('#defaultRoom').val('');
-
-                return;
-            }
-
-            card.getBundleDefault(bundleId, userId,
-                function (data) {
-                    $('#defaultFlow').val(data.FlowDescription);
-                    $('#defaultRoom').val(data.RoomDescription);
-
+        function CardFlowRoomAPIcall(specialtyId, userId) {
+            card.search(specialtyId, userId, null,
+                function (cards) {
                     $('#Card').empty();
-                    $.each(data.Cards, function (i, item) {
+                    $.each(cards, function (i, item) {
                         $('#Card').append($('<option>', {
                             value: item.CardID,
-                            text: item.CardDescription
+                            text: item.OwnerLastName + ' - ' + item.CardDescription
                         }));
                     });
-
-                    $('#Card').val(data.CardID);
                 });
         }
 
@@ -245,23 +212,10 @@ define(['jquery',
                 $('#surgeonName').val(OpFlow.AuthorizedUser.UserID);
             }
 
+            var specialtyId = $('#Specialty').val();
             var userId = $('#surgeonName').val();
+            CardFlowRoomAPIcall(specialtyId, userId);
             SurgeonPreferencesAPIcall(userId);
-        }
-
-        function PopulateBundleDropDown(data) {
-            $('#Bundle').empty();
-            $('#Bundle').append($('<option value="-1">System Cards</option>'));
-            $.each(data, function (i, item) {
-                $('#Bundle').append($('<option>', {
-                    value: item.BundleID,
-                    text: item.BundleDescription
-                }));
-            });
-            //Grab the bundle value, and call DefaultCardFlowRoom
-            var bundleId = $('#Bundle').val();
-            var userId = $('#surgeonName').val();
-            CardFlowRoomAPIcall(bundleId, userId);
         }
 
         function PopulateRoomDropDown(data) {
@@ -343,7 +297,7 @@ define(['jquery',
                 $('#Specialty').val(),
                 $('#surgeonName').val(),
                 $('#roomList').val(),
-                $('#Bundle').val(),
+                null, // BundleID
                 $('#Card').val(),
                 $('#Laterality').val(),
                 $('#case-profile').val(),
