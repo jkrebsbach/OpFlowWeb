@@ -1039,6 +1039,7 @@ define([
                     $('#consolidation').html(compiledConsolidationTemplate(data));
 
                     setupTab($('#supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
+                    setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
                     setupTab($('#instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 
                     $.each(data.Collections, function (trayIndex, collection) {
