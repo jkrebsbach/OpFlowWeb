@@ -401,6 +401,9 @@ define([
             if ($activeCategory.attr('id') == 'counts-tab') {
                 return $('#counts-tab div.tab-pane.active');
             }
+            if ($activeCategory.attr('id') == 'supplies-tab') {
+                return $('#supplies-tab div.tab-pane.active');
+            }
 
             return $activeCategory;
         };
@@ -1099,6 +1102,12 @@ define([
                     });
 
                     $('#counts-tab').on('shown.bs.tab', function (e) {
+                        // https://github.com/seiyria/bootstrap-slider/issues/396 - seiyria ticks not rendering in modal properly
+                        initSliders();
+                        activeCountTab = e.target.hash;
+                    });
+
+                    $('#supplies-tab').on('shown.bs.tab', function (e) {
                         // https://github.com/seiyria/bootstrap-slider/issues/396 - seiyria ticks not rendering in modal properly
                         initSliders();
                         activeCountTab = e.target.hash;
