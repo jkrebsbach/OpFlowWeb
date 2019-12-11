@@ -43,6 +43,7 @@ define(['jquery',
         'text!opflow/view/tray-implementation/communication-header.html',
         'text!opflow/view/tray-implementation/communication-summary.html',
         'text!opflow/view/tray-implementation/implementation-modal-template.html',
+        'text!opflow/view/tray-rationalization/tray-change-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-scheduling-template.html',
@@ -76,6 +77,7 @@ define(['jquery',
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
         trayImplementationGrid, implementationCommunication, implementationOrganization,
         implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
+        trayChangeTemplate,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
         traySchedulingCommunication, traySchedulingPicker, traySchedulingAssignProfile, traySchedulingProfileAnswers,
         traySchedulingDetail, traySchedulingHistory, traySchedulingHistoryList,
@@ -116,6 +118,8 @@ define(['jquery',
         var compiledCommunicationHeader = hbr.compile(implementationCommunicationHeader);
         var compiledCommunicationSummary = hbr.compile(implementationCommunicationSummary);
         var compiledImplementationModal = hbr.compile(implementationModal);
+
+        var compiledTrayChangeTemplate = hbr.compile(trayChangeTemplate);
 
         var compiledTraySchedulingModal = hbr.compile(traySchedulingModal);
         var compiledTraySchedulingModalTemplate = hbr.compile(traySchedulingModalTemplate);

@@ -739,9 +739,11 @@ define([
                             itemCount.Setup = '-1';
                             itemCount.SetupAdded = null;
                         }
-                        if (itemType == 'SUPPLY') {
-                            if (itemCount.Usage != itemCount.Setup) {
-                                if (itemCount.Requestor == '' || itemCount.UsageType == '') {
+                        if (itemType == 'SUPPLY' && itemCount.Setup != '-1') {
+                            var setupItems = parseInt(itemCount.Setup) + parseInt(itemCount.SetupAdded);
+
+                            if (itemCount.Usage != setupItems) {
+                                if (itemCount.RoleID == '' || itemCount.UsageType == '') {
                                     alert('Supply & usage don\'t match - Please provide requestor & reason for used supplies not open at setup');
                                     proceed = false;
                                     return false;
