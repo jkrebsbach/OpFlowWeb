@@ -712,6 +712,8 @@ define(['jquery',
                 data.Types = types;
 
                 $('#proposed-tray-summary').html(compiledTraySummaryTemplate(data));
+
+                $('#tray-change-pnl').html(compiledTrayChangeTemplate(data.History));
                 
                 $('.edit-tray-status').val(data.ProposedTray.Status);
                 $('.edit-tray-name').val(data.ProposedTray.TrayName);

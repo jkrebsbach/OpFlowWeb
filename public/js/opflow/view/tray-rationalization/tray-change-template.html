@@ -1,18 +1,24 @@
 <table class="table">
     <thead>
         <tr>
-            <th>Status</th>
-            <th>Phase</th>
-            <th>User</th>
-            <th>Date</th>
+            <th>Current Items</th>
+            <th>User Requesting Change</th>
+            <th>Audience</th>
+            <th>Change Type</th>
+            <th>Requested Change</th>
+            <th>Affected Items</th>
+            <th>Change Date</th>
         </tr>
     </thead>
     <tbody>
         {{#each this}}
         <tr>
-            <td>{{StatusName}}</td>
-            <td>{{Phase}}</td>
-            <td>{{StatusUser}}</td>
+            <td>{{CurrentItems}}</td>
+            <td>{{Requestor}}</td>
+            <td>{{Audience}}</td>
+            <td>{{ChangeType}}</td>
+            <td>{{ChangeDescription}}</td>
+            <td>{{AffectedItems}}</td>
             <td>{{formatDate StatusDate 'MM/DD/YYYY'}}</td>
         </tr>
         {{/each}}
