@@ -1180,7 +1180,7 @@ define([
                     item.SliderUsageLabels = sliderLabels + ']';
 
                     context.UsageCount += item.Usage;
-                    var setup = item.Quantity + item.SetupAdded;
+                    var setup = item.Setup + item.SetupAdded;
                     var added = item.Usage - setup;
                     if (added > 0) {
                         context.AddedCount += added;
