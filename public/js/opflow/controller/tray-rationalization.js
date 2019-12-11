@@ -762,6 +762,10 @@ define(['jquery',
                     width: '400px',
                     tags: true
                 });
+                
+                $('.datepicker').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
 
                 if (overlapPcnt != null) {
                     $('.config-overlap-pcnt').val(overlapPcnt);
@@ -1182,20 +1186,6 @@ define(['jquery',
             });
         };
 
-        var showSchedulingHistoryModal = function (e) {
-            e.preventDefault();
-
-            $('#tray-scheduling-history-modal').modal('show');
-            var context = {
-                Vendors: vendors,
-                Surgeons: surgeons,
-                Proposals: proposals,
-                CardCategories: cardCategories,
-                Questions: questions,
-                CaseProfileID: ''
-            };
-            $('#scheduling-history-pnl').html(compiledTraySchedulingHistory(context));
-        };
         var saveCaseProfile = function (e) {
             e.preventDefault();
 
@@ -2542,7 +2532,11 @@ define(['jquery',
             trayRationalization.updateTrayProposalLog(trayProposalLogId,
                 requestor, audience, changeType, changeDescription, affectedItems, changeDate, function (data) {
 
-                $('#tray-change-pnl').html(compiledTrayChangeTemplate(data));
+                    $('#tray-change-pnl').html(compiledTrayChangeTemplate(data));
+
+                    $('.datepicker').datetimepicker({
+                        format: 'MM/DD/YYYY'
+                    });
             });
         };
 

@@ -49,8 +49,13 @@
                 <input type="text" class="form-control affected-items" value="{{AffectedItems}}" />
             </td>
             <td>
-                <input type="text" class="form-control change-date" 
+                <div class="input-group date datepicker" style="width: 150px;">
+                    <input class="change-date form-control" type="text"
                        value="{{#if ChangeDate}}{{formatDate ChangeDate 'MM/DD/YYYY'}}{{else}}{{formatDate InsertTimestamp 'MM/DD/YYYY'}}{{/if}}" />
+                    <span class="input-group-addon" title="Calendar view">
+                        <span class="fa fa-calendar text-muted"></span>
+                    </span>
+                </div>
             </td>
             <td>
                 <a href="#" class="btn btn-xs btn-success save-edit-item">Save</a>
