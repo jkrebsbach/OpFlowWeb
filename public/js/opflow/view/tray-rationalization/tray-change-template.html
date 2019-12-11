@@ -14,10 +14,14 @@
     <tbody>
         {{#each this}}
         <tr data-log-id="{{TrayProposalLogID}}">
-            <td>{{CurrentItems}}</td>
+            <td>
+                {{#each Instruments}}
+                {{InstrumentName}} - {{Quantity}}<br />
+                {{/each}}
+            </td>
             <td>{{Requestor}}</td>
             <td>{{Audience}}</td>
-            <td>{{ChangeType}}</td>
+            <td>{{ChangeTypeDesc}}</td>
             <td>{{ChangeDescription}}</td>
             <td>{{AffectedItems}}</td>
             <td>
@@ -32,7 +36,11 @@
             </td>
         </tr>
         <tr class="history-edit" style="display:none;" data-log-id="{{TrayProposalLogID}}">
-            <td>{{CurrentItems}}</td>
+            <td>
+                {{#each Instruments}}
+                {{InstrumentName}} - {{Quantity}}<br />
+                {{/each}}
+            </td>
             <td>
                 <input type="text" class="form-control requestor" value="{{Requestor}}" />
             </td>
@@ -40,7 +48,12 @@
                 <input type="text" class="form-control audience" value="{{Audience}}" />
             </td>
             <td>
-                <input type="text" class="form-control change-type" value="{{ChangeType}}" />
+                <select class="form-control change-type" data-original-value="{{ChangeType}}">
+                    <option value=""></option>
+                    <option value="A" {{#ifvalue ChangeType value="A"}}selected="selected"{{/ifvalue}}>Addition</option>
+                    <option value="D" {{#ifvalue ChangeType value="D"}}selected="selected"{{/ifvalue}}>Deletion</option>
+                    <option value="Q" {{#ifvalue ChangeType value="Q"}}selected="selected"{{/ifvalue}}>Qty Chg</option>
+                </select>
             </td>
             <td>
                 <input type="text" class="form-control change-description" value="{{ChangeDescription}}" />
