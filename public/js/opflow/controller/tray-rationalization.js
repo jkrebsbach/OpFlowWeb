@@ -263,6 +263,9 @@ define(['jquery',
         $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
         $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
 
+        $('#tray-change-pnl').on('click', '.show-edit-item', showHistoryEdit);
+        $('#tray-change-pnl').on('click', '.save-edit-item', saveHistoryEdit);
+
         $('#tray-scheduling-pnl').on('click', '.tray-status-btn', updateTraySchedulingStatus);
         $('#tray-scheduling-pnl').on('click', '.schedule-msg-btn', trayProposalMessaging);
         $('#tray-scheduling-pnl').on('click', '.schedule-detail-btn', trayProposalDetail);
@@ -2508,6 +2511,38 @@ define(['jquery',
 
             trayRationalization.updateTrayAuditDetails(proposedTrayId, audits, target, function(data) {
                 refreshPage(proposedTrayId);
+            });
+        };
+
+        var showHistoryEdit = function (e) {
+            e.preventDefault();
+
+            var $row = $(this).closest('tr');
+            var logId = $row.data('log-id');
+
+            var $edit = $('.history-edit[data-log-id="' + logId + '"]').closest('tr');
+
+            $row.hide();
+            $edit.show();
+        };
+
+        var saveHistoryEdit = function (e) {
+            e.preventDefault();
+
+            var $row = $(this).closest('tr');
+            var trayProposalLogId = $row.data('log-id');
+            
+            var requestor = $row.find('.requestor').val();
+            var audience = $row.find('.audience').val();
+            var changeType = $row.find('.change-type').val();
+            var changeDescription = $row.find('.change-description').val();
+            var affectedItems = $row.find('.affected-items').val();
+            var changeDate = $row.find('.change-date').val();
+            
+            trayRationalization.updateTrayProposalLog(trayProposalLogId,
+                requestor, audience, changeType, changeDescription, affectedItems, changeDate, function (data) {
+
+                $('#tray-change-pnl').html(compiledTrayChangeTemplate(data));
             });
         };
 

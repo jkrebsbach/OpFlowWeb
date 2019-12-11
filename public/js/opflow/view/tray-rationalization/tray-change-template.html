@@ -13,17 +13,47 @@
     </thead>
     <tbody>
         {{#each this}}
-        <tr>
+        <tr data-log-id="{{TrayProposalLogID}}">
             <td>{{CurrentItems}}</td>
             <td>{{Requestor}}</td>
             <td>{{Audience}}</td>
             <td>{{ChangeType}}</td>
             <td>{{ChangeDescription}}</td>
             <td>{{AffectedItems}}</td>
-            <td>{{formatDate StatusDate 'MM/DD/YYYY'}}</td>
             <td>
-                <a href="#" class="show-edit-item schedule-view" title="Edit Schedule"><em class="fa fa-edit"></em></a>
-                <a href="#" class="btn btn-xs btn-success item-save schedule-edit" style="display:none;">Save</a>
+                {{#if ChangeDate}}
+                {{formatDate ChangeDate 'MM/DD/YYYY'}}
+                {{else}}
+                {{formatDate InsertTimestamp 'MM/DD/YYYY'}}
+                {{/if}}
+            </td>
+            <td>
+                <a href="#" class="show-edit-item" title="Edit History"><em class="fa fa-edit"></em></a>
+            </td>
+        </tr>
+        <tr class="history-edit" style="display:none;" data-log-id="{{TrayProposalLogID}}">
+            <td>{{CurrentItems}}</td>
+            <td>
+                <input type="text" class="form-control requestor" value="{{Requestor}}" />
+            </td>
+            <td>
+                <input type="text" class="form-control audience" value="{{Audience}}" />
+            </td>
+            <td>
+                <input type="text" class="form-control change-type" value="{{ChangeType}}" />
+            </td>
+            <td>
+                <input type="text" class="form-control change-description" value="{{ChangeDescription}}" />
+            </td>
+            <td>
+                <input type="text" class="form-control affected-items" value="{{AffectedItems}}" />
+            </td>
+            <td>
+                <input type="text" class="form-control change-date" 
+                       value="{{#if ChangeDate}}{{formatDate ChangeDate 'MM/DD/YYYY'}}{{else}}{{formatDate InsertTimestamp 'MM/DD/YYYY'}}{{/if}}" />
+            </td>
+            <td>
+                <a href="#" class="btn btn-xs btn-success save-edit-item">Save</a>
             </td>
         </tr>
         {{/each}}

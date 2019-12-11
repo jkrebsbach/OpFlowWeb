@@ -167,6 +167,22 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        updateTrayProposalLog: function (trayProposalLogId,
+            requestor, audience, changeType, changeDescription, affectedItems, changeDate, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/log/' + trayProposalLogId,
+                {
+                    Requestor: requestor,
+                    Audience: audience,
+                    ChangeType: changeType,
+                    ChangeDescription: changeDescription,
+                    AffectedItems: affectedItems,
+                    ChangeDate: changeDate
+                },
+                successCallback
+            );
+        },
+
         insertCaseProfile: function (profileName, profileType, questions, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/caseProfile',
