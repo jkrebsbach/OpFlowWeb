@@ -8,6 +8,7 @@
             <th>Requested Change</th>
             <th>Affected Items</th>
             <th>Change Date</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -20,6 +21,10 @@
             <td>{{ChangeDescription}}</td>
             <td>{{AffectedItems}}</td>
             <td>{{formatDate StatusDate 'MM/DD/YYYY'}}</td>
+            <td>
+                <a href="#" class="show-edit-item schedule-view" title="Edit Schedule"><em class="fa fa-edit"></em></a>
+                <a href="#" class="btn btn-xs btn-success item-save schedule-edit" style="display:none;">Save</a>
+            </td>
         </tr>
         {{/each}}
     </tbody>

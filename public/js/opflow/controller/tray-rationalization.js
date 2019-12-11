@@ -17,7 +17,6 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/dashboard-template.html', 
         'text!opflow/view/tray-rationalization/tray-summary.html', 
         'text!opflow/view/tray-rationalization/tray-edit-modal-template.html', 
-        'text!opflow/view/tray-rationalization/tray-history-list.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-header.html', 
         'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',   
         'text!opflow/view/tray-rationalization/tray-configuration-card-list.html',  
@@ -69,7 +68,7 @@ define(['jquery',
     function($, hbr, downloadjs, moment, lodash, datepicker, select2,
         trayRationalizationPartial, trayRationalizationCommunication, trayPlanning,
         trayRationalization, analytics, 
-        dashboardHeader, dashboardTemplate, traySummaryTemplate, editModalTemplate, trayHistoryTemplate,
+        dashboardHeader, dashboardTemplate, traySummaryTemplate, editModalTemplate,
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
@@ -91,7 +90,6 @@ define(['jquery',
         var compiledDashboardTemplate = hbr.compile(dashboardTemplate);
         var compiledTraySummaryTemplate = hbr.compile(traySummaryTemplate);
         var compiledModalTemplate = hbr.compile(editModalTemplate);
-        var compiledHistoryTemplate = hbr.compile(trayHistoryTemplate);
         var compiledConfigHdr = hbr.compile(configurationHeaderTemplate);
         var compiledConfigItemList = hbr.compile(configurationItemListTemplate);
         var compiledConfigCardList = hbr.compile(configurationCardListTemplate);
@@ -212,7 +210,6 @@ define(['jquery',
         $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
         $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
         $('#tray-configuration-list').on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
-        $('#tray-configuration-list').on('click', '#proposal-history-switch', toggleHistoryVisibility);
         
         $('#tray-configuration-list #tray-approval').on('change', '.approval-filter-select', toggleApprovalFilter);
 
@@ -271,7 +268,6 @@ define(['jquery',
         $('#tray-scheduling-pnl').on('click', '.schedule-detail-btn', trayProposalDetail);
         $('#tray-scheduling-pnl').on('click', '#scheduling-config-btn', toggleConfigTab);
         $('#tray-scheduling-pnl').on('click', '#scheduling-setup-btn', showSchedulingModal);
-        $('#tray-scheduling-pnl').on('click', '#scheduling-history-btn', showSchedulingHistoryModal);
         $('#tray-scheduling-pnl').on('click', '.ignore-schedule', toggleIgnoreTraySchedule);
         $('#tray-scheduling-pnl').on('click', '.show-tray-photo', showTrayPhoto);
         $('#tray-scheduling-pnl').on('click', '.show-edit-item', editTraySchedule);
@@ -1583,15 +1579,6 @@ define(['jquery',
         var toggleConfigurationCard = function(e) {
             var isChecked = $(this).is(':checked');
             $('.configuration-card-chk').prop('checked', isChecked);
-        };
-
-        var toggleHistoryVisibility = function() {
-            var toggle = $(this).is(':checked');
-            if (toggle) {
-                $('.history-row').show();
-            } else {
-                $('.history-row').hide();
-            }
         };
 
         var toggleApprovalFilter = function() {
