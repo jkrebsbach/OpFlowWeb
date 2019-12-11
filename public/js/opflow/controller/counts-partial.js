@@ -703,7 +703,8 @@ define([
             var proceed = true;
 
             var $countTabs = $('#tray-tab-content div.tab-pane');
-            $countTabs = $.merge($countTabs, $('#supplies'));
+            $countTabs = $.merge($countTabs, $('#supply-count-tab'));
+            $countTabs = $.merge($countTabs, $('#room-count-tab'));
             $countTabs = $.merge($countTabs, $('#instruments'));
 
             $.each($countTabs, function (typeIndex, itemTypeElement) {
@@ -734,6 +735,10 @@ define([
                             itemCount.Usage = parseInt(itemCount.Usage) + parseInt(customUsage);
                         }
 
+                        if (itemType == 'ROOM') {
+                            itemCount.Setup = '-1';
+                            itemCount.SetupAdded = null;
+                        }
                         if (itemType == 'SUPPLY') {
                             if (itemCount.Usage != itemCount.Setup) {
                                 if (itemCount.Requestor == '' || itemCount.UsageType == '') {
