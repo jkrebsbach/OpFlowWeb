@@ -183,6 +183,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getTrayProposalLog: function (trayProposalId, successCallback) {
+            opflowXhr.getFile(
+                '/api/trayproposal/log/csv/' + trayProposalId,
+                {
+                },
+                successCallback
+            );
+        },
+
         insertCaseProfile: function (profileName, profileType, questions, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/caseProfile',

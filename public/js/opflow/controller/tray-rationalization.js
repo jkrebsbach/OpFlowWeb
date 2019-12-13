@@ -263,6 +263,7 @@ define(['jquery',
         $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
         $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
 
+        $('#tray-change-pnl').on('click', '.tray-log-btn', downloadTrayProposalLog);
         $('#tray-change-pnl').on('click', '.show-edit-item', showHistoryEdit);
         $('#tray-change-pnl').on('click', '.save-edit-item', saveHistoryEdit);
 
@@ -2501,6 +2502,17 @@ define(['jquery',
 
             trayRationalization.updateTrayAuditDetails(proposedTrayId, audits, target, function(data) {
                 refreshPage(proposedTrayId);
+            });
+        };
+
+        var downloadTrayProposalLog = function (e) {
+            var proposedTrayId = $('.configure-tray-select').val();
+
+
+            trayRationalization.getTrayProposalLog(proposedTrayId, function (data) {
+                var filename = 'TrayRationalization.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
             });
         };
 
