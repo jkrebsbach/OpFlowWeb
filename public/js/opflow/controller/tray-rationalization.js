@@ -2542,9 +2542,11 @@ define(['jquery',
             var changeDescription = $row.find('.change-description').val();
             var affectedItems = $row.find('.affected-items').val();
             var changeDate = $row.find('.change-date').val();
-            
+            var comments = $row.find('.comments').val();
+
             trayRationalization.updateTrayProposalLog(trayProposalLogId,
-                requestor, audience, changeType, changeDescription, affectedItems, changeDate, function (data) {
+                requestor, audience, changeType, changeDescription, affectedItems, changeDate,
+                comments, function (data) {
 
                     $('#tray-change-pnl').html(compiledTrayChangeTemplate(data));
 

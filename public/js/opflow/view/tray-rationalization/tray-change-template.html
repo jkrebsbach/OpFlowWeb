@@ -8,6 +8,7 @@
             <th>Requested Change</th>
             <th>Affected Items</th>
             <th>Change Date</th>
+            <th>Comments</th>
             <th></th>
         </tr>
     </thead>
@@ -31,6 +32,7 @@
                 {{formatDate InsertTimestamp 'MM/DD/YYYY'}}
                 {{/if}}
             </td>
+            <td>{{Comments}}</td>
             <td>
                 <a href="#" class="tray-log-btn" title="Download History"><em class="fa fa-download"></em></a>
                 <a href="#" class="show-edit-item" title="Edit History"><em class="fa fa-edit"></em></a>
@@ -51,9 +53,9 @@
             <td>
                 <select class="form-control change-type" data-original-value="{{ChangeType}}">
                     <option value=""></option>
-                    <option value="A" {{#ifvalue ChangeType value="A"}}selected="selected"{{/ifvalue}}>Addition</option>
-                    <option value="D" {{#ifvalue ChangeType value="D"}}selected="selected"{{/ifvalue}}>Deletion</option>
-                    <option value="Q" {{#ifvalue ChangeType value="Q"}}selected="selected"{{/ifvalue}}>Qty Chg</option>
+                    <option value="A" {{#ifvalue ChangeType value="A"}} selected="selected" {{/ifvalue}}>Addition</option>
+                    <option value="D" {{#ifvalue ChangeType value="D"}} selected="selected" {{/ifvalue}}>Deletion</option>
+                    <option value="Q" {{#ifvalue ChangeType value="Q"}} selected="selected" {{/ifvalue}}>Qty Chg</option>
                 </select>
             </td>
             <td>
@@ -65,11 +67,14 @@
             <td>
                 <div class="input-group date datepicker" style="width: 150px;">
                     <input class="change-date form-control" type="text"
-                       value="{{#if ChangeDate}}{{formatDate ChangeDate 'MM/DD/YYYY'}}{{else}}{{formatDate InsertTimestamp 'MM/DD/YYYY'}}{{/if}}" />
+                           value="{{#if ChangeDate}}{{formatDate ChangeDate 'MM/DD/YYYY'}}{{else}}{{formatDate InsertTimestamp 'MM/DD/YYYY'}}{{/if}}" />
                     <span class="input-group-addon" title="Calendar view">
                         <span class="fa fa-calendar text-muted"></span>
                     </span>
                 </div>
+            </td>
+            <td>
+                <textarea type="text" class="form-control comments">{{Comments}}</textarea>
             </td>
             <td>
                 <a href="#" class="btn btn-xs btn-success save-edit-item">Save</a>

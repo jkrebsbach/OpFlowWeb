@@ -168,7 +168,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         updateTrayProposalLog: function (trayProposalLogId,
-            requestor, audience, changeType, changeDescription, affectedItems, changeDate, successCallback) {
+            requestor, audience, changeType, changeDescription, affectedItems, changeDate,
+            comments, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/log/' + trayProposalLogId,
                 {
@@ -177,7 +178,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     ChangeType: changeType,
                     ChangeDescription: changeDescription,
                     AffectedItems: affectedItems,
-                    ChangeDate: changeDate
+                    ChangeDate: changeDate,
+                    Comments: comments
                 },
                 successCallback
             );
