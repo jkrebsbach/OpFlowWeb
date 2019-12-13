@@ -2506,10 +2506,12 @@ define(['jquery',
         };
 
         var downloadTrayProposalLog = function (e) {
+            e.preventDefault();
+
             var proposedTrayId = $('.configure-tray-select').val();
+            var logId = $(this).closest('tr').data('log-id');
 
-
-            trayRationalization.getTrayProposalLog(proposedTrayId, function (data) {
+            trayRationalization.getTrayProposalLog(proposedTrayId, logId, function (data) {
                 var filename = 'TrayRationalization.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
