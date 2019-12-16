@@ -26,8 +26,6 @@
             {{/each}}
         </select>
     </div>
-</div>
-<div class="row">
     <div class="col col-2 col-lg-2">
         Tray
         <select class="rationalization-tray select2" multiple="multiple">
@@ -39,7 +37,29 @@
     </div>
     <div class="col col-2 col-lg-2">
         Min Tray Size
-        <input class="form-control rationalization-min-size" type="number"/>
+        <input class="form-control rationalization-min-size" type="number" />
+    </div>
+</div>
+<div class="row">
+    <div class="col col-6 col-lg-6">
+        Show Fields: <br />
+
+        Case Count: <label class="switch switch-sm">
+            <input class="field-case" type="checkbox" checked="checked">
+            <span></span>
+        </label>
+        Instrument Count: <label class="switch switch-sm">
+            <input class="field-instrument" type="checkbox" checked="checked">
+            <span></span>
+        </label>
+        Usage Qty: <label class="switch switch-sm">
+            <input class="field-usage" type="checkbox" checked="checked">
+            <span></span>
+        </label>
+        Tray Opens: <label class="switch switch-sm">
+            <input class="field-tray" type="checkbox" checked="checked">
+            <span></span>
+        </label>
     </div>
     <div class="col col-2 col-lg-2">
         Order By

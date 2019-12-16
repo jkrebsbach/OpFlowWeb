@@ -663,7 +663,12 @@ define([
         var cardCategoryId = $trayRationalization.find('.rationalization-card-category').val();
         var minSize = $trayRationalization.find('.rationalization-min-size').val();
         var order = $trayRationalization.find('.rationalization-order').val();
-        
+
+        var fieldCase = $trayRationalization.find('.field-case').val();
+        var fieldInstrument = $trayRationalization.find('.field-instrument').val();
+        var fieldUsage = $trayRationalization.find('.field-usage').val();
+        var fieldTray = $trayRationalization.find('.field-tray').val();
+
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
@@ -673,6 +678,10 @@ define([
                 cardCategoryId,
                 minSize,
                 order,
+                fieldCase,
+                fieldInstrument,
+                fieldUsage,
+                fieldTray,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -687,6 +696,10 @@ define([
                 minSize,
                 type,
                 order,
+                fieldCase,
+                fieldInstrument,
+                fieldUsage,
+                fieldTray,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
