@@ -95,7 +95,8 @@ define([
         },
 
         vendorTrayRationalization: function (specialtyId, surgeonId, trayId, cardCategoryId, minSize,
-            startDate, endDate, caseProfileId, questionId, answerId, order, successCallback) {
+            startDate, endDate, caseProfileId, questionId, answerId, order,
+            fieldCase, fieldInstrument, fieldUsage, fieldTray, successCallback) {
             opflowXhr.post(
                 '/api/analytics/vendorTrayRationalization',
                 {
@@ -109,7 +110,11 @@ define([
                     caseProfileId,
                     questionId,
                     answerId,
-                    order: order
+                    order: order,
+                    fieldCase: fieldCase,
+                    fieldInstrument: fieldInstrument,
+                    fieldUsage: fieldUsage,
+                    fieldTray: fieldTray
                 },
                 successCallback
             );
@@ -385,7 +390,8 @@ define([
         },
 
         vendorTrayRationalizationExport: function (specialtyId, surgeonId, trayId, cardCategoryId, minSize,
-            startDate,            endDate,            caseProfileId,            questionId,            answerId,type, order, successCallback) {
+            startDate, endDate, caseProfileId, questionId, answerId, type, order,
+            fieldCase, fieldInstrument, fieldUsage, fieldTray, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/vendorTrayRationalization/' + type,
                 {
@@ -399,7 +405,11 @@ define([
                     caseProfileId,
                     questionId,
                     answerId,
-                    order: order
+                    order: order,
+                    fieldCase: fieldCase,
+                    fieldInstrument: fieldInstrument,
+                    fieldUsage: fieldUsage,
+                    fieldTray: fieldTray
                 },
                 successCallback
             );

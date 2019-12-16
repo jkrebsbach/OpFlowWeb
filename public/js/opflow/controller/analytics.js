@@ -664,10 +664,10 @@ define([
         var minSize = $trayRationalization.find('.rationalization-min-size').val();
         var order = $trayRationalization.find('.rationalization-order').val();
 
-        var fieldCase = $trayRationalization.find('.field-case').val();
-        var fieldInstrument = $trayRationalization.find('.field-instrument').val();
-        var fieldUsage = $trayRationalization.find('.field-usage').val();
-        var fieldTray = $trayRationalization.find('.field-tray').val();
+        var fieldCase = $trayRationalization.find('.field-case').is(':checked');
+        var fieldInstrument = $trayRationalization.find('.field-instrument').is(':checked');
+        var fieldUsage = $trayRationalization.find('.field-usage').is(':checked');
+        var fieldTray = $trayRationalization.find('.field-tray').is(':checked');
 
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
@@ -745,6 +745,11 @@ define([
             var answerId = $trayRationalization.find('.rationalization-answer').val();
             var order = $trayRationalization.find('.rationalization-order').val();
 
+            var fieldCase = $trayRationalization.find('.field-case').is(':checked');
+            var fieldInstrument = $trayRationalization.find('.field-instrument').is(':checked');
+            var fieldUsage = $trayRationalization.find('.field-usage').is(':checked');
+            var fieldTray = $trayRationalization.find('.field-tray').is(':checked');
+
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
             if (type == 'PNG') {
@@ -759,6 +764,10 @@ define([
                     questionId,
                     answerId,
                     order,
+                    fieldCase,
+                    fieldInstrument,
+                    fieldUsage,
+                    fieldTray,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -778,6 +787,10 @@ define([
                     answerId,
                     type,
                     order,
+                    fieldCase,
+                    fieldInstrument,
+                    fieldUsage,
+                    fieldTray,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
