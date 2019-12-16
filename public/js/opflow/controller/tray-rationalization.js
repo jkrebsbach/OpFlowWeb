@@ -2129,20 +2129,28 @@ define(['jquery',
 
         var loadVenn = function() {
             var proposedTrayId = $('.configure-tray-select').val();
-            var tray1 = $('.venn-tray-1').val();
-            var tray2 = $('.venn-tray-2').val();
-            var standardizedTrayID = $('.venn-tray-standard').val();
+            var vennTrays = new Array();
 
-            $('#venn-canvas').find('.venn-data,.venn-header').remove();
+            $.each($('.venn-tray'), function (idx, dom) {
+                var $row = $(dom);
+                var trayId = $row.find('.venn-tray-choice').val();
+
+                if (trayId != '') {
+                    vennTrays.push({
+                        TrayType: $row.find('.venn-tray-type').val(),
+                        TrayID: trayId
+                    });
+                }
+            });
             
-            if (tray1 == '' && tray2 == '' && standardizedTrayID == '') {
+            $('#venn-canvas').find('.venn-data,.venn-header').remove();
+
+            if (vennTrays.length == 0) {
                 $('#venn-summary').html('Please select a card or tray for analysis');
                 return;
             }
 
-            var vennTrays = [tray1, tray2];
-
-            trayRationalization.trayRationalizationOverlap(proposedTrayId, vennTrays, standardizedTrayID, function(data) {
+            trayRationalization.trayRationalizationOverlap(proposedTrayId, vennTrays, function(data) {
                 $('#venn-summary').html(compiledVennList(data));
             
                 vennProposedString(200, data.Proposed, 'venn-data venn-proposed');
