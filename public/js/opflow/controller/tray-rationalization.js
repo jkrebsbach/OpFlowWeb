@@ -219,6 +219,10 @@ define(['jquery',
         $('#tray-detail-header').on('click', '.detail-add-tray-btn', addDetailTray);
         $('#tray-detail-header').on('click', '.detail-remove-tray-btn', removeDetailTray);
 
+        $('#venn').on('change', '.venn-tray-type', loadVennTrays);
+        $('#venn').on('click', '.add-venn-tray-btn', addVennTray);
+        $('#venn').on('click', '.remove-venn-tray-btn', removeVennTray);
+
         $('#tray-comparison-header').on('click', '.detail-add-compare-btn', addComparisonLine);
         $('#tray-comparison-header').on('click', '.detail-remove-compare-btn', removeComparisonLine);
         $('#tray-comparison-header').on('click', '#load-comparison-btn', loadComparison);
@@ -2082,6 +2086,47 @@ define(['jquery',
             });
         };
 
+        var addVennTray = function (e) {
+            e.preventDefault();
+
+            var context = {
+                Trays: trays
+            };
+            $('#tray-venn-header').append(compiledVennHdr(context));
+            $('#tray-venn-header .select2').select2({ width: '400px' })
+                .on('change', loadVenn);
+        };
+
+        var removeVennTray = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.venn-tray').remove();
+        };
+
+        var loadVennTrays = function (e) {
+            var trayType = $(this).val();
+            var $tray = $(this).closest('.venn-tray').find('.venn-tray-choice');
+
+            var options = new Array();
+            switch (trayType) {
+                case "tray":
+                    options = $.map(trays, function (tray) {
+                        return { id: tray.ItemID, text: tray.ItemDescription };
+                    });
+                    break;
+                case "proposed":
+                    options = $.map(proposals, function (proposal) {
+                        return { id: proposal.TrayProposalID, text: proposal.TrayName };
+                    });
+                    break;
+            }
+
+            $tray.empty().select2({
+                width: '400px',
+                data: options
+            }).trigger('change');
+        };
+
         var loadVenn = function() {
             var proposedTrayId = $('.configure-tray-select').val();
             var tray1 = $('.venn-tray-1').val();
@@ -2095,9 +2140,9 @@ define(['jquery',
                 return;
             }
 
-            trays = [tray1, tray2];
+            var vennTrays = [tray1, tray2];
 
-            trayRationalization.trayRationalizationOverlap(proposedTrayId, trays, standardizedTrayID, function(data) {
+            trayRationalization.trayRationalizationOverlap(proposedTrayId, vennTrays, standardizedTrayID, function(data) {
                 $('#venn-summary').html(compiledVennList(data));
             
                 vennProposedString(200, data.Proposed, 'venn-data venn-proposed');

@@ -1,33 +1,21 @@
-<div class="row">
-    <div class="col-sm-3">Tray 1</div>
+<div class="row venn-tray">
     <div class="col-sm-3">
-        <select class="venn-tray-1 select2">
+        <select class="venn-tray-type form-control">
+            <option value="tray" selected="selected">Internal Trays</option>
+            <option value="proposed">Proposed Trays</option>
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <select class="venn-tray-choice select2">
             <option value=""></option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
         </select>
     </div>
-</div>
-<div class="row">
-    <div class="col-sm-3">Tray 2</div>
     <div class="col-sm-3">
-        <select class="venn-tray-2 select2">
-            <option value=""></option>
-            {{#each Trays}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-</div>
-<div class="row">
-    <div class="col-sm-3">Baseline Tray</div>
-    <div class="col-sm-3">
-        <select class="venn-tray-standard select2">
-            <option value=""></option>
-            {{#each BaselineTrays}}
-            <option value="{{TrayProposalID}}">{{TrayName}}</option>
-            {{/each}}
-        </select>
+        <a href="#" class="remove-venn-tray-btn" title="Remove Tray">
+            <em class="fa fa-minus"></em>
+        </a>
     </div>
 </div>
