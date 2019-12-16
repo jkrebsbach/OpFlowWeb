@@ -470,7 +470,7 @@ define(['jquery',
                 .on('change', loadDetail);
             
             $('#tray-venn-header .select2').select2({ width: '400px' })
-                .on('change', loadVenn);
+                .on('change', loadVennDetail);
 
             $('#tray-audit-modal .select2').select2({ width: '400px' });
 
@@ -2105,26 +2105,53 @@ define(['jquery',
 
         var loadVennTrays = function (e) {
             var trayType = $(this).val();
-            var $tray = $(this).closest('.venn-tray').find('.venn-tray-choice');
+            var $tray = $(this).closest('.venn-tray');
+            var $trayChoice = $tray.find('.venn-tray-choice');
 
             var options = new Array();
             switch (trayType) {
                 case "tray":
+                    $tray.find('.venn-tray-log').hide();
                     options = $.map(trays, function (tray) {
                         return { id: tray.ItemID, text: tray.ItemDescription };
                     });
                     break;
                 case "proposed":
+                    $tray.find('.venn-tray-log').show();
                     options = $.map(proposals, function (proposal) {
                         return { id: proposal.TrayProposalID, text: proposal.TrayName };
                     });
                     break;
             }
 
-            $tray.empty().select2({
+            $trayChoice.empty().select2({
                 width: '400px',
                 data: options
             }).trigger('change');
+        };
+
+        var loadVennDetail = function (e) {
+            var $tray = $(this).closest('.venn-tray');
+            var trayType = $tray.find('.venn-tray-type').val();
+            var trayProposalId = $tray.find('.venn-tray-choice').val();
+            var $trayLog = $tray.find('.venn-tray-log');
+
+            if (trayType == 'tray') {
+                loadVenn();
+                return;
+            }
+
+            // load tray history
+            trayRationalization.getTrayProposalLog(trayProposalId, function (data) {
+                options = $.map(data, function (logEntry) {
+                    return { id: logEntry.TrayProposalLogID, text: logEntry.TrayName };
+                });
+
+                $trayLog.empty().select2({
+                    width: '400px',
+                    data: options
+                }).trigger('change');
+            });
         };
 
         var loadVenn = function() {
@@ -2564,7 +2591,7 @@ define(['jquery',
             var proposedTrayId = $('.configure-tray-select').val();
             var logId = $(this).closest('tr').data('log-id');
 
-            trayRationalization.getTrayProposalLog(proposedTrayId, logId, function (data) {
+            trayRationalization.getTrayProposalLogExport(proposedTrayId, logId, function (data) {
                 var filename = 'TrayRationalization.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);

@@ -7,10 +7,15 @@
     </div>
     <div class="col-sm-3">
         <select class="venn-tray-choice select2">
-            <option value=""></option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <select class="venn-tray-log form-control" style="display: none;">
+            <option value="">Not implemented...</option>
+            <option value="">Dynamically load history here...</option>
         </select>
     </div>
     <div class="col-sm-3">
