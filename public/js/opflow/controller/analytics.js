@@ -24,6 +24,7 @@ define([
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html',
     'text!opflow/view/analytics/concordance-report-template.html',
+    'text!opflow/view/analytics/concordance-report-summary.html',
     'text!opflow/view/analytics/supply-waste-template.html',
     'text!opflow/view/analytics/supply-open-template.html',
     'text!opflow/view/analytics/supply-usage-variance.html',
@@ -54,6 +55,7 @@ define([
     reportOutputTemplate,
     horizontalOutputTemplate,
     concordanceReportTemplate,
+    concordanceReportSummary,
     supplyWasteTemplate,
     supplyOpenTemplate,
     supplyUsageVarianceTemplate,
@@ -75,6 +77,7 @@ define([
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
     var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
+    var compiledConcordanceReportSummary = hbr.compile(concordanceReportSummary);
     var compiledReportTemplate = hbr.compile(reportTemplate);
     var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
     var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
@@ -1065,7 +1068,9 @@ define([
                     $('#please-wait-modal').modal('hide');
 
                     var $report = $('#vendor-tray-concordance-report');
-                    $report.html(compiledHorizontalOutputTemplate(data));
+                    var $summary = $('#vendor-concordance-report-summary');
+                    $report.html(compiledHorizontalOutputTemplate(data.Images));
+                    $summary.html(compiledConcordanceReportSummary(data.Summary));
                 });
         } else {
             analytics.vendorTrayConcordanceReportExport(specialtyId,
@@ -1138,7 +1143,9 @@ define([
                     $('#please-wait-modal').modal('hide');
 
                     var $report = $('#concordance-report');
-                    $report.html(compiledHorizontalOutputTemplate(data));
+                    var $summary = $('#concordance-report-summary');
+                    $report.html(compiledHorizontalOutputTemplate(data.Images));
+                    $summary.html(compiledConcordanceReportSummary(data.Summary));
                 });
         } else {
             analytics.concordanceReportExport(specialtyId,

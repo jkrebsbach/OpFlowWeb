@@ -2547,7 +2547,6 @@ define(['jquery',
             trayRationalization.updateTrayProposalLog(trayProposalLogId,
                 requestor, audience, changeType, changeDescription, affectedItems, changeDate,
                 comments, function (data) {
-
                     $('#tray-change-pnl').html(compiledTrayChangeTemplate(data));
 
                     $('.datepicker').datetimepicker({
