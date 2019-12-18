@@ -1327,8 +1327,8 @@ define([
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var filename = 'Supply Open.pdf';
-                    var contentType = 'data: application/pdf';
+                    var filename = 'Supply Open.' + type;
+                    var contentType = 'data: application/' + type;
                     download(data, filename, contentType);
                 });
         }
