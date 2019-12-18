@@ -451,9 +451,7 @@ define(['jquery',
 
             applyDetail(detailData);
 
-            $('.datepicker').datetimepicker({
-                format: 'MM/DD/YYYY'
-            });
+            $('.datepicker').datetimepicker();
 
             if (trayProposalId != null) {
                 $('.configure-tray-select').val(trayProposalId);
@@ -768,9 +766,7 @@ define(['jquery',
                     tags: true
                 });
                 
-                $('.datepicker').datetimepicker({
-                    format: 'MM/DD/YYYY'
-                });
+                $('.datepicker').datetimepicker();
 
                 if (overlapPcnt != null) {
                     $('.config-overlap-pcnt').val(overlapPcnt);
@@ -2629,9 +2625,7 @@ define(['jquery',
                 comments, function (data) {
                     $('#tray-change-pnl').html(compiledTrayChangeTemplate(data));
 
-                    $('.datepicker').datetimepicker({
-                        format: 'MM/DD/YYYY'
-                    });
+                    $('.datepicker').datetimepicker();
             });
         };
 
