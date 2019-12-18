@@ -186,7 +186,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         getTrayProposalLog: function (trayProposalId, successCallback) {
-            opflowXhr.getFile(
+            opflowXhr.get(
                 '/api/trayproposal/log/' + trayProposalId,
                 {
                 },

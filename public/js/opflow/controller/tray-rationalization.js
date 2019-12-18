@@ -220,6 +220,7 @@ define(['jquery',
         $('#tray-detail-header').on('click', '.detail-remove-tray-btn', removeDetailTray);
 
         $('#venn').on('change', '.venn-tray-type', loadVennTrays);
+        $('#venn').on('change', '.venn-tray-log', loadVenn);
         $('#venn').on('click', '.add-venn-tray-btn', addVennTray);
         $('#venn').on('click', '.remove-venn-tray-btn', removeVennTray);
 
@@ -2139,24 +2140,31 @@ define(['jquery',
             var trayProposalId = $tray.find('.venn-tray-choice').val();
             var $trayLog = $tray.find('.venn-tray-log');
 
-            loadVenn();
+            if (trayType == 'tray') {
+                loadVenn();
+                return;
+            }
 
-            //if (trayType == 'tray') {
-            //    loadVenn();
-            //    return;
-            //}
+            // load tray history
+            trayRationalization.getTrayProposalLog(trayProposalId, function (data) {
+                if (data.length > 0) {
+                    data.pop();
+                }
+                data.push({ TrayProposalLogID: ' ', TrayName: 'Current Version'});
 
-            //// load tray history
-            //trayRationalization.getTrayProposalLog(trayProposalId, function (data) {
-            //    options = $.map(data, function (logEntry) {
-            //        return { id: logEntry.TrayProposalLogID, text: logEntry.TrayName };
-            //    });
+                options = $.map(data, function (logEntry) {
+                    if (logEntry.LogEffective == null)
+                        return { id: logEntry.TrayProposalLogID, text: logEntry.TrayName };
+                    else
+                        return { id: logEntry.TrayProposalLogID, text: moment(logEntry.LogEffective).format('MM/DD/YYYY HH:mm') };
+                });
 
-            //    $trayLog.empty().select2({
-            //        width: '400px',
-            //        data: options
-            //    }).trigger('change');
-            //});
+                $trayLog.empty().select2({
+                    width: '400px',
+                    data: options
+                }).val(' ').trigger('change');
+                loadVenn();
+            });
         };
 
         var loadVenn = function() {
@@ -2166,10 +2174,12 @@ define(['jquery',
             $.each($('.venn-tray-row'), function (idx, dom) {
                 var $row = $(dom);
                 var trayId = $row.find('.venn-tray-choice').val();
+                var trayLogId = $row.find('.venn-tray-log').val();
 
                 if (trayId != '') {
                     vennTrays.push({
                         TrayType: $row.find('.venn-tray-type').val(),
+                        TrayLogID: trayLogId,
                         TrayID: trayId
                     });
                 }
