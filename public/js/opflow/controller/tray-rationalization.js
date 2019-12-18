@@ -771,6 +771,9 @@ define(['jquery',
                 $('.datepicker').datetimepicker({
                     format: 'MM/DD/YYYY'
                 });
+                $('.timepicker').datetimepicker({
+                    format: 'HH:mm'
+                });
 
                 if (overlapPcnt != null) {
                     $('.config-overlap-pcnt').val(overlapPcnt);
@@ -2624,15 +2627,21 @@ define(['jquery',
             var changeDescription = $row.find('.change-description').val();
             var affectedItems = $row.find('.affected-items').val();
             var changeDate = $row.find('.change-date').val();
+            var changeTime = $row.find('.change-time').val();
             var comments = $row.find('.comments').val();
 
+            var changeDateTime = moment(changeDate + ' ' + changeTime);            
+
             trayRationalization.updateTrayProposalLog(trayProposalLogId,
-                requestor, audience, changeType, changeDescription, affectedItems, changeDate,
+                requestor, audience, changeType, changeDescription, affectedItems, changeDateTime,
                 comments, function (data) {
                     $('#tray-change-pnl').html(compiledTrayChangeTemplate(data));
 
                     $('.datepicker').datetimepicker({
                         format: 'MM/DD/YYYY'
+                    });
+                    $('.timepicker').datetimepicker({
+                        format: 'HH:mm'
                     });
             });
         };
