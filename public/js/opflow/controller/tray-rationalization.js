@@ -180,6 +180,7 @@ define(['jquery',
         $('#dashboard-header').on('change', '#dashboard-phase', filterDashboard);
         $('#dashboard-list').on('click', '.sort-arrow', sortDashboard);
         $('#dashboard-list').on('click', '.show-edit-item', showEditItem);
+        $('#dashboard-list').on('click', '.delete-tray-proposal', deleteTrayProposalDashboard);
         $('#dashboard-list').on('click', '.item-save', saveEditItem);
         $('#dashboard-list').on('click', '.item-cancel', discardEditItem);
         $('#dashboard-list').on('click', '#dashboard-export-btn', exportDashboard);
@@ -503,6 +504,18 @@ define(['jquery',
             
             var trayProposalId = $('.configure-tray-select').val();
             trayRationalization.deleteTrayProposal(trayProposalId, function(data) {
+                refreshPage(null);
+            });
+        };
+        var deleteTrayProposalDashboard = function (e) {
+            e.preventDefault();
+            var proceed = confirm('Delete this tray proposal?');
+
+            if (!proceed)
+                return;
+
+            var trayProposalId = $(this).closest('tr').data('proposal-id');
+            trayRationalization.deleteTrayProposal(trayProposalId, function (data) {
                 refreshPage(null);
             });
         };
