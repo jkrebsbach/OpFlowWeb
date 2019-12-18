@@ -451,7 +451,9 @@ define(['jquery',
 
             applyDetail(detailData);
 
-            $('.datepicker').datetimepicker();
+            $('.datepicker').datetimepicker({
+                format: 'MM/DD/YYYY'
+            });
 
             if (trayProposalId != null) {
                 $('.configure-tray-select').val(trayProposalId);
@@ -765,8 +767,10 @@ define(['jquery',
                     width: '400px',
                     tags: true
                 });
-                
-                $('.datepicker').datetimepicker();
+
+                $('.datepicker').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
 
                 if (overlapPcnt != null) {
                     $('.config-overlap-pcnt').val(overlapPcnt);
@@ -2132,22 +2136,24 @@ define(['jquery',
             var trayProposalId = $tray.find('.venn-tray-choice').val();
             var $trayLog = $tray.find('.venn-tray-log');
 
-            if (trayType == 'tray') {
-                loadVenn();
-                return;
-            }
+            loadVenn();
 
-            // load tray history
-            trayRationalization.getTrayProposalLog(trayProposalId, function (data) {
-                options = $.map(data, function (logEntry) {
-                    return { id: logEntry.TrayProposalLogID, text: logEntry.TrayName };
-                });
+            //if (trayType == 'tray') {
+            //    loadVenn();
+            //    return;
+            //}
 
-                $trayLog.empty().select2({
-                    width: '400px',
-                    data: options
-                }).trigger('change');
-            });
+            //// load tray history
+            //trayRationalization.getTrayProposalLog(trayProposalId, function (data) {
+            //    options = $.map(data, function (logEntry) {
+            //        return { id: logEntry.TrayProposalLogID, text: logEntry.TrayName };
+            //    });
+
+            //    $trayLog.empty().select2({
+            //        width: '400px',
+            //        data: options
+            //    }).trigger('change');
+            //});
         };
 
         var loadVenn = function() {
@@ -2625,7 +2631,9 @@ define(['jquery',
                 comments, function (data) {
                     $('#tray-change-pnl').html(compiledTrayChangeTemplate(data));
 
-                    $('.datepicker').datetimepicker();
+                    $('.datepicker').datetimepicker({
+                        format: 'MM/DD/YYYY'
+                    });
             });
         };
 
