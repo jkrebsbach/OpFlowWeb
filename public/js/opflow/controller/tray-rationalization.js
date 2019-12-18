@@ -2100,12 +2100,12 @@ define(['jquery',
         var removeVennTray = function (e) {
             e.preventDefault();
 
-            $(this).closest('.venn-tray').remove();
+            $(this).closest('.venn-tray-row').remove();
         };
 
         var loadVennTrays = function (e) {
             var trayType = $(this).val();
-            var $tray = $(this).closest('.venn-tray');
+            var $tray = $(this).closest('.venn-tray-row');
             var $trayChoice = $tray.find('.venn-tray-choice');
 
             var options = new Array();
@@ -2131,7 +2131,7 @@ define(['jquery',
         };
 
         var loadVennDetail = function (e) {
-            var $tray = $(this).closest('.venn-tray');
+            var $tray = $(this).closest('.venn-tray-row');
             var trayType = $tray.find('.venn-tray-type').val();
             var trayProposalId = $tray.find('.venn-tray-choice').val();
             var $trayLog = $tray.find('.venn-tray-log');
@@ -2160,7 +2160,7 @@ define(['jquery',
             var proposedTrayId = $('.configure-tray-select').val();
             var vennTrays = new Array();
 
-            $.each($('.venn-tray'), function (idx, dom) {
+            $.each($('.venn-tray-row'), function (idx, dom) {
                 var $row = $(dom);
                 var trayId = $row.find('.venn-tray-choice').val();
 
