@@ -222,7 +222,7 @@ define([
         },
 
         supplyOpen: function (startDate, endDate, specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold,
-            fieldWaste, fieldOver, fieldUnder, groupBy, successCallback) {
+            fieldAll, fieldWaste, fieldOver, fieldUnder, groupBy, successCallback) {
             opflowXhr.post(
                 '/api/analytics/supplyOpen',
                 {
@@ -235,6 +235,7 @@ define([
                     MinCost: minCost,
                     MinOpen: minOpen,
                     MinHold: minHold,
+                    FieldAll: fieldAll,
                     FieldWaste: fieldWaste,
                     FieldOver: fieldOver,
                     FieldUnder: fieldUnder,
@@ -521,7 +522,7 @@ define([
         },
 
         supplyOpenExport: function (startDate, endDate, specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold,
-            fieldWaste, fieldOver, fieldUnder, groupBy, type, successCallback) {
+            fieldAll, fieldWaste, fieldOver, fieldUnder, groupBy, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/supplyOpen/' + type,
                 {
@@ -534,6 +535,7 @@ define([
                     MinCost: minCost,
                     MinOpen: minOpen,
                     MinHold: minHold,
+                    FieldAll: fieldAll,
                     FieldWaste: fieldWaste,
                     FieldOver: fieldOver,
                     FieldUnder: fieldUnder,

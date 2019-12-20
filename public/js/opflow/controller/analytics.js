@@ -1323,7 +1323,7 @@ define([
                 minCost,
                 minOpen,
                 minHold,
-                fieldWaste, fieldOver, fieldUnder,
+                fieldAll, fieldWaste, fieldOver, fieldUnder,
                 groupBy,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
@@ -1341,7 +1341,7 @@ define([
                 minCost,
                 minOpen,
                 minHold,
-                fieldWaste, fieldOver, fieldUnder,
+                fieldAll, fieldWaste, fieldOver, fieldUnder,
                 groupBy,
                 type,
                 function(data) {
