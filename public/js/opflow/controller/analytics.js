@@ -1264,10 +1264,25 @@ define([
     var renderSupplyOpen = function(data) {
         var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Supply Open vs Used"]');
         $supplyOpen.html(compiledSupplyOpenTemplate(data.Parameters));
-        $supplyOpen.find('.select2').select2({ width: '400px' })
-            .on('change', refreshSupplyOpenData);
+        $supplyOpen.find('.select2').select2({ width: '400px' }).on('change', refreshSupplyOpenData);
+        $supplyOpen.find('.result-toggle').on('click', updateSupplyOpenToggles);
         
         $supplyOpen.on('click', '.run-report', renderSupplyOpenData);
+    };
+
+    var updateSupplyOpenToggles = function (e) {
+        var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Supply Open vs Used"]');
+        var $target = $(this);
+
+        if ($target.hasClass('field-all')) {
+            if ($target.is(':checked')) {
+                $supplyOpen.find('.result-toggle').prop('checked', true);
+            }
+        }else {
+            if (!$target.is(':checked')) {
+                $supplyOpen.find('.field-all').prop('checked', false);
+            }
+        }
     };
 
     var refreshSupplyOpenData = function() {
