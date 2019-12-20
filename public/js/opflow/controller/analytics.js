@@ -1306,9 +1306,10 @@ define([
         var minCost = $supplyOpen.find('.rationalization-cost').val();
         var minOpen = $supplyOpen.find('.rationalization-min-open').val();
         var minHold = $supplyOpen.find('.rationalization-min-cost').val();
-        var fieldWaste = $supplyOpen.find('.field-waste').val();
-        var fieldOver = $supplyOpen.find('.field-over').val();
-        var fieldUnder = $supplyOpen.find('.field-under').val();
+        var fieldAll = $supplyOpen.find('.field-all').is(':checked');
+        var fieldWaste = $supplyOpen.find('.field-waste').is(':checked');
+        var fieldOver = $supplyOpen.find('.field-over').is(':checked');
+        var fieldUnder = $supplyOpen.find('.field-under').is(':checked');
         var groupBy = $supplyOpen.find('.rationalization-group').val();
         
         var type = $target.data('type');
