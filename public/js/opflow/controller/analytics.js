@@ -26,6 +26,7 @@ define([
     'text!opflow/view/analytics/concordance-report-template.html',
     'text!opflow/view/analytics/concordance-report-summary.html',
     'text!opflow/view/analytics/service-line-review.html',
+    'text!opflow/view/analytics/service-line-review-summary.html',
     'text!opflow/view/analytics/supply-waste-template.html',
     'text!opflow/view/analytics/supply-open-template.html',
     'text!opflow/view/analytics/supply-usage-variance.html',
@@ -58,6 +59,7 @@ define([
     concordanceReportTemplate,
     concordanceReportSummary,
     serviceLineReview,
+    serviceLineReviewSummary,
     supplyWasteTemplate,
     supplyOpenTemplate,
     supplyUsageVarianceTemplate,
@@ -82,6 +84,7 @@ define([
     var compiledConcordanceReportSummary = hbr.compile(concordanceReportSummary);
     var compiledReportTemplate = hbr.compile(reportTemplate);
     var compiledServiceLineReview = hbr.compile(serviceLineReview);
+    var compiledServiceLineReviewSummary = hbr.compile(serviceLineReviewSummary);
     var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
     var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
     var compiledSupplyUsageVarianceTemplate = hbr.compile(supplyUsageVarianceTemplate);
@@ -1313,7 +1316,9 @@ define([
                         $('#please-wait-modal').modal('hide');
 
                         var $report = $('#service-line-review');
-                        $report.html(compiledReportOutputTemplate(data));
+                        var $summary = $('#service-line-review-summary');
+                        $report.html(compiledReportOutputTemplate(data.Images));
+                        $summary.html(compiledServiceLineReviewSummary(data.Summary));
                     });
             } else {
                 analytics.serviceLineReviewExport(startDate,

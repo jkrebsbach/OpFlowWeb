@@ -1,0 +1,32 @@
+<table>
+    <thead>
+        <tr>
+            <th>Specialty</th>
+            <th>Procedure</th>
+            <th>Surgeon</th>
+            <th>Card</th>
+            <th>Waste</th>
+            <th>Allocation</th>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Cost</th>
+            <th>Case Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr>
+            <th>{{Specialty}}</th>
+            <th>{{ProcedureName}}</th>
+            <th>{{Surgeon}}</th>
+            <th>{{CardName}}</th>
+            <th>{{Waste}}</th>
+            <th>{{Allocation}}</th>
+            <th>{{ItemName}}</th>
+            <th>{{CardQuantity}}</th>
+            <th>{{ItemCost}}</th>
+            <th>{{CaseCount}}</th>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
