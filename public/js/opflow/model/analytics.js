@@ -221,6 +221,26 @@ define([
             );
         },
 
+        serviceLineReview: function (startDate, endDate, specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold,
+            groupBy, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/serviceLineReview',
+                {
+                    StartDate: startDate,
+                    EndDate: endDate,
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CardID: cardId,
+                    ItemID: itemId,
+                    MinCost: minCost,
+                    MinOpen: minOpen,
+                    MinHold: minHold,
+                    Group: groupBy
+                },
+                successCallback
+            );
+        },
+
         supplyOpen: function (startDate, endDate, specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold,
             fieldAll, fieldWaste, fieldOver, fieldUnder, groupBy, successCallback) {
             opflowXhr.post(
@@ -508,6 +528,26 @@ define([
             opflowXhr.putFileRequest(
                 '/api/analytics/supplyWaste/' + type,
                 {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CardID: cardId,
+                    ItemID: itemId,
+                    MinCost: minCost,
+                    MinOpen: minOpen,
+                    MinHold: minHold,
+                    Group: groupBy
+                },
+                successCallback
+            );
+        },
+
+        serviceLineReviewExport: function (startDate, endDate, specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold,
+            groupBy, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/serviceLineReview/' + type,
+                {
+                    StartDate: startDate,
+                    EndDate: endDate,
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
                     CardID: cardId,

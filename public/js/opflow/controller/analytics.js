@@ -25,6 +25,7 @@ define([
     'text!opflow/view/analytics/horizontal-output-template.html',
     'text!opflow/view/analytics/concordance-report-template.html',
     'text!opflow/view/analytics/concordance-report-summary.html',
+    'text!opflow/view/analytics/service-line-review.html',
     'text!opflow/view/analytics/supply-waste-template.html',
     'text!opflow/view/analytics/supply-open-template.html',
     'text!opflow/view/analytics/supply-usage-variance.html',
@@ -56,6 +57,7 @@ define([
     horizontalOutputTemplate,
     concordanceReportTemplate,
     concordanceReportSummary,
+    serviceLineReview,
     supplyWasteTemplate,
     supplyOpenTemplate,
     supplyUsageVarianceTemplate,
@@ -79,6 +81,7 @@ define([
     var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
     var compiledConcordanceReportSummary = hbr.compile(concordanceReportSummary);
     var compiledReportTemplate = hbr.compile(reportTemplate);
+    var compiledServiceLineReview = hbr.compile(serviceLineReview);
     var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
     var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
     var compiledSupplyUsageVarianceTemplate = hbr.compile(supplyUsageVarianceTemplate);
@@ -116,6 +119,7 @@ define([
             renderDisposableUsage(data);
             renderConcordanceReport(data);
             renderVendorConcordanceReport(data);
+            renderServiceLineReview(data);
             renderSupplyOpen(data);
             renderSupplyWaste(data);
             renderSupplyCost(data);
@@ -1259,7 +1263,80 @@ define([
                 });
         }
 
-    };
+        };
+
+        var renderServiceLineReview = function (data) {
+            var $serviceLine = $('#report-content').find('.embedded-report[data-report="Service Line Review"]');
+            $serviceLine.html(compiledServiceLineReview(data.Parameters));
+            $serviceLine.find('.select2').select2({ width: '400px' }).on('change', refreshServiceLineReviewData);
+            
+            $serviceLine.on('click', '.run-report', renderServiceLineReviewData);
+        };
+
+        var refreshServiceLineReviewData = function () {
+            var $serviceLine = $('#report-content').find('.embedded-report[data-report="Service Line Review"]');
+            var specialtyId = $serviceLine.find('.rationalization-specialty').val();
+            var surgeonId = $serviceLine.find('.rationalization-surgeon').val();
+
+            refreshSurgeon(specialtyId, $serviceLine.find('.rationalization-surgeon'));
+            refreshUsedCard(surgeonId, null, null, $serviceLine.find('.rationalization-card'));
+        };
+
+        var renderServiceLineReviewData = function () {
+            var $target = $(this);
+            var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Service Line Review"]');
+            var startDate = $supplyOpen.find('.rationalization-start-date').val();
+            var endDate = $supplyOpen.find('.rationalization-end-date').val();
+            var specialtyId = $supplyOpen.find('.rationalization-specialty').val();
+            var surgeonId = $supplyOpen.find('.rationalization-surgeon').val();
+            var cardId = $supplyOpen.find('.rationalization-card').val();
+            var itemId = $supplyOpen.find('.rationalization-item').val();
+            var minCost = $supplyOpen.find('.rationalization-cost').val();
+            var minOpen = $supplyOpen.find('.rationalization-min-open').val();
+            var minHold = $supplyOpen.find('.rationalization-min-cost').val();
+            var groupBy = $supplyOpen.find('.rationalization-group').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.serviceLineReview(startDate,
+                    endDate,
+                    specialtyId,
+                    surgeonId,
+                    cardId,
+                    itemId,
+                    minCost,
+                    minOpen,
+                    minHold,
+                    groupBy,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#service-line-review');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.serviceLineReviewExport(startDate,
+                    endDate,
+                    specialtyId,
+                    surgeonId,
+                    cardId,
+                    itemId,
+                    minCost,
+                    minOpen,
+                    minHold,
+                    groupBy,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Service Line Review.' + type;
+                        var contentType = 'data: application/' + type;
+                        download(data, filename, contentType);
+                    });
+            }
+
+        };
 
     var renderSupplyOpen = function(data) {
         var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Supply Open vs Used"]');
@@ -1354,7 +1431,7 @@ define([
                 });
         }
 
-        };
+    };
 
     var renderSupplyUsageVariance = function (data) {
         var $supplyUsage = $('#report-content').find('.embedded-report[data-report="Supply Usage Variance"]');
