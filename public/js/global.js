@@ -126,7 +126,7 @@ requirejs(['jquery',
                     return '';
 
                 var decimal = new Number(number);
-                return decimal.toFixed(decimals);
+                return decimal.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
             });
 
         hbr.registerHelper('formatDate',
