@@ -1272,6 +1272,7 @@ define([
             var $serviceLine = $('#report-content').find('.embedded-report[data-report="Service Line Review"]');
             $serviceLine.html(compiledServiceLineReview(data.Parameters));
             $serviceLine.find('.select2').select2({ width: '400px' }).on('change', refreshServiceLineReviewData);
+            $serviceLine.find('.result-toggle').on('click', updateServiceLineReviewToggles);
             
             $serviceLine.on('click', '.run-report', renderServiceLineReviewData);
         };
@@ -1285,19 +1286,38 @@ define([
             refreshUsedCard(surgeonId, null, null, $serviceLine.find('.rationalization-card'));
         };
 
+        var updateServiceLineReviewToggles = function (e) {
+            var $serviceLine = $('#report-content').find('.embedded-report[data-report="Service Line Review"]');
+            var $target = $(this);
+
+            if ($target.hasClass('field-all')) {
+                if ($target.is(':checked')) {
+                    $serviceLine.find('.result-toggle').prop('checked', true);
+                }
+            } else {
+                if (!$target.is(':checked')) {
+                    $serviceLine.find('.field-all').prop('checked', false);
+                }
+            }
+        };
+
         var renderServiceLineReviewData = function () {
             var $target = $(this);
-            var $supplyOpen = $('#report-content').find('.embedded-report[data-report="Service Line Review"]');
-            var startDate = $supplyOpen.find('.rationalization-start-date').val();
-            var endDate = $supplyOpen.find('.rationalization-end-date').val();
-            var specialtyId = $supplyOpen.find('.rationalization-specialty').val();
-            var surgeonId = $supplyOpen.find('.rationalization-surgeon').val();
-            var cardId = $supplyOpen.find('.rationalization-card').val();
-            var itemId = $supplyOpen.find('.rationalization-item').val();
-            var minCost = $supplyOpen.find('.rationalization-cost').val();
-            var minOpen = $supplyOpen.find('.rationalization-min-open').val();
-            var minHold = $supplyOpen.find('.rationalization-min-cost').val();
-            var groupBy = $supplyOpen.find('.rationalization-group').val();
+            var $serviceLine = $('#report-content').find('.embedded-report[data-report="Service Line Review"]');
+            var startDate = $serviceLine.find('.rationalization-start-date').val();
+            var endDate = $serviceLine.find('.rationalization-end-date').val();
+            var specialtyId = $serviceLine.find('.rationalization-specialty').val();
+            var surgeonId = $serviceLine.find('.rationalization-surgeon').val();
+            var cardId = $serviceLine.find('.rationalization-card').val();
+            var itemId = $serviceLine.find('.rationalization-item').val();
+            var minCost = $serviceLine.find('.rationalization-cost').val();
+            var minOpen = $serviceLine.find('.rationalization-min-open').val();
+            var minHold = $serviceLine.find('.rationalization-min-cost').val();
+            var fieldAll = $serviceLine.find('.field-all').is(':checked');
+            var fieldWaste = $serviceLine.find('.field-waste').is(':checked');
+            var fieldOver = $serviceLine.find('.field-over').is(':checked');
+            var fieldUnder = $serviceLine.find('.field-under').is(':checked');
+            var groupBy = $serviceLine.find('.rationalization-group').val();
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
@@ -1311,6 +1331,7 @@ define([
                     minCost,
                     minOpen,
                     minHold,
+                    fieldAll, fieldWaste, fieldOver, fieldUnder,
                     groupBy,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
@@ -1330,6 +1351,7 @@ define([
                     minCost,
                     minOpen,
                     minHold,
+                    fieldAll, fieldWaste, fieldOver, fieldUnder,
                     groupBy,
                     type,
                     function (data) {

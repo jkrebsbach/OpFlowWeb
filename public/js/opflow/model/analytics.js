@@ -222,6 +222,7 @@ define([
         },
 
         serviceLineReview: function (startDate, endDate, specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold,
+            fieldAll, fieldWaste, fieldOver, fieldUnder,
             groupBy, successCallback) {
             opflowXhr.post(
                 '/api/analytics/serviceLineReview',
@@ -235,6 +236,10 @@ define([
                     MinCost: minCost,
                     MinOpen: minOpen,
                     MinHold: minHold,
+                    FieldAll: fieldAll,
+                    FieldWaste: fieldWaste,
+                    FieldOver: fieldOver,
+                    FieldUnder: fieldUnder,
                     Group: groupBy
                 },
                 successCallback
@@ -542,6 +547,7 @@ define([
         },
 
         serviceLineReviewExport: function (startDate, endDate, specialtyId, surgeonId, cardId, itemId, minCost, minOpen, minHold,
+            fieldAll, fieldWaste, fieldOver, fieldUnder,
             groupBy, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/serviceLineReview/' + type,
@@ -555,6 +561,10 @@ define([
                     MinCost: minCost,
                     MinOpen: minOpen,
                     MinHold: minHold,
+                    FieldAll: fieldAll,
+                    FieldWaste: fieldWaste,
+                    FieldOver: fieldOver,
+                    FieldUnder: fieldUnder,
                     Group: groupBy
                 },
                 successCallback
