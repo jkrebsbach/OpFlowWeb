@@ -705,6 +705,7 @@ define([
             var $countTabs = $('#tray-tab-content div.tab-pane');
             $countTabs = $.merge($countTabs, $('#supply-count-tab'));
             $countTabs = $.merge($countTabs, $('#room-count-tab'));
+            $countTabs = $.merge($countTabs, $('#suture-count-tab'));
             $countTabs = $.merge($countTabs, $('#instruments'));
 
             $.each($countTabs, function (typeIndex, itemTypeElement) {
@@ -1050,6 +1051,7 @@ define([
 
                     setupTab($('#supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
                     setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
+                    setupTab($('#sutures'), { ItemType: 'SUTURE', Items: data.Sutures, HideTrayOpened: true });
                     setupTab($('#instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 
                     $.each(data.Collections, function (trayIndex, collection) {
