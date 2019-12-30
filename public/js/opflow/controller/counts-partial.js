@@ -40,6 +40,7 @@ define([
         var tabOpen = false;
         var activeCountTab = null;
         var slidersObjects = {};
+        var deletedSutures = [];
 
         var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
         var compiledSutureCountsTemplate = hbr.compile(sutureUseCountTemplate);
@@ -175,7 +176,7 @@ define([
             calculateTotals();
         });
 
-        $selectCounts.on('input', 'input.custom-item-added, input.qty-setup-added', function (e) {
+        $selectCounts.on('input', 'input.custom-item-added, input.qty-setup-added, input.qty-usage', function (e) {
             calculateTotals();
         });
 
@@ -789,7 +790,8 @@ define([
 
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, updatedAnswers, surgeryCpts, surgery.CountComments, function (data) {
+            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, deletedSutures,
+                updatedAnswers, surgeryCpts, surgery.CountComments, function (data) {
                 window.location.reload();
             });
         };
@@ -807,7 +809,7 @@ define([
                     Manufacturer: $itemCountRow.find('.manufacturer').val(),
                     Size: $itemCountRow.find('.size').val(),
                     PackSize: $itemCountRow.find('.pack-size').val(),
-                    Quantity: $itemCountRow.find('.quantity').val()
+                    Quantity: $itemCountRow.find('.qty-usage').val()
                 };
 
                 if (suture.ItemID == '' && (suture.Manufacturer == '' ||
@@ -836,7 +838,15 @@ define([
 
         var deleteSurgerySuture = function (e) {
             e.preventDefault();
-            $(this).closest('tr').remove();
+
+            var $row = $(this).closest('tr');
+            var sutureId = $row.data('id');
+            if (sutureId != '') {
+                deletedSutures.push(sutureId);
+            }
+
+            $row.remove();
+            calculateTotals();
         };
 
         var saveTrayProposal = function () {

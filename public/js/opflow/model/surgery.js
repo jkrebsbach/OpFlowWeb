@@ -616,7 +616,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        updateItemUsedQuantity: function (surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, updatedAnswers, surgeryCpts, countComments, successCallback) {
+        updateItemUsedQuantity: function (surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, deletedSutures,
+            updatedAnswers, surgeryCpts, countComments, successCallback) {
             opflowXhr.post(
                 '/api/surgery/updateCountsUsages?' + $.param(
                     {
@@ -627,6 +628,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     InstrumentCounts: updatedInstrumentCounts,
                     ProposedCounts: updatedProposedCounts,
                     SutureCounts: updatedSutures,
+                    DeletedSutures: deletedSutures,
                     Answers: updatedAnswers,
                     SurgeryCpts: surgeryCpts,
                     CountComments: countComments
