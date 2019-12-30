@@ -182,6 +182,23 @@ define([
             );
         },
 
+        supplyConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/supplyConcordanceReport',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    CardCategoryID: cardCategoryId,
+                    CardID: cardId,
+                    Instruments: instruments,
+                    Order: order
+                },
+                successCallback
+            );
+        },
+
         vendorTrayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments,
             caseProfileId, questionId, answerId, order, group, successCallback) {
             opflowXhr.post(
@@ -493,6 +510,23 @@ define([
         trayConcordanceReportExport: function(specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayConcordanceReport/' + type,
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    ProcedureID: procedureId,
+                    TrayID: trayId,
+                    CardCategoryID: cardCategoryId,
+                    CardID: cardId,
+                    Instruments: instruments,
+                    Order: order
+                },
+                successCallback
+            );
+        },
+
+        supplyConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/supplyConcordanceReport/' + type,
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,

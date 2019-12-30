@@ -23,8 +23,9 @@ define([
     'text!opflow/view/analytics/disposable-usage-template.html',
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html',
-    'text!opflow/view/analytics/concordance-report-template.html',
-    'text!opflow/view/analytics/concordance-report-summary.html',
+    'text!opflow/view/analytics/tray-concordance-report-template.html',
+    'text!opflow/view/analytics/tray-concordance-report-summary.html',
+    'text!opflow/view/analytics/supply-concordance-report-template.html',
     'text!opflow/view/analytics/service-line-review.html',
     'text!opflow/view/analytics/service-line-review-summary.html',
     'text!opflow/view/analytics/supply-waste-template.html',
@@ -56,8 +57,9 @@ define([
     disposableUsageTemplate,
     reportOutputTemplate,
     horizontalOutputTemplate,
-    concordanceReportTemplate,
-    concordanceReportSummary,
+    trayConcordanceReportTemplate,
+    trayConcordanceReportSummary,
+    supplyConcordanceReportTemplate,
     serviceLineReview,
     serviceLineReviewSummary,
     supplyWasteTemplate,
@@ -80,8 +82,9 @@ define([
     var compiledDisposableUsage = hbr.compile(disposableUsageTemplate);
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
-    var compiledConcordanceReport = hbr.compile(concordanceReportTemplate);
-    var compiledConcordanceReportSummary = hbr.compile(concordanceReportSummary);
+    var compiledTrayConcordanceReport = hbr.compile(trayConcordanceReportTemplate);
+    var compiledTrayConcordanceReportSummary = hbr.compile(trayConcordanceReportSummary);
+    var compiledSupplyConcordanceReport = hbr.compile(supplyConcordanceReportTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
     var compiledServiceLineReview = hbr.compile(serviceLineReview);
     var compiledServiceLineReviewSummary = hbr.compile(serviceLineReviewSummary);
@@ -120,7 +123,8 @@ define([
             renderTrayScope(data);
             renderInstrumentUsage(data);
             renderDisposableUsage(data);
-            renderConcordanceReport(data);
+            renderTrayConcordanceReport(data);
+            renderSupplyConcordanceReport(data);
             renderVendorConcordanceReport(data);
             renderServiceLineReview(data);
             renderSupplyOpen(data);
@@ -1103,7 +1107,7 @@ define([
                     var $report = $('#vendor-tray-concordance-report');
                     var $summary = $('#vendor-concordance-report-summary');
                     $report.html(compiledHorizontalOutputTemplate(data.Images));
-                    $summary.html(compiledConcordanceReportSummary(data.Summary));
+                    $summary.html(compiledTrayConcordanceReportSummary(data.Summary));
                 });
         } else {
             analytics.vendorTrayConcordanceReportExport(specialtyId,
@@ -1129,16 +1133,16 @@ define([
         }
     };
 
-    var renderConcordanceReport = function (data) {
+    var renderTrayConcordanceReport = function (data) {
         var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance Report"]');
-        $concordanceReport.html(compiledConcordanceReport(data.Parameters));
+        $concordanceReport.html(compiledTrayConcordanceReport(data.Parameters));
         $concordanceReport.find('.select2').select2({ width: '400px' })
-            .on('change', refreshConcordanceReportData);
+            .on('change', refreshTrayConcordanceReportData);
 
-        $concordanceReport.on('click', '.run-report', renderConcordanceReportData);
+        $concordanceReport.on('click', '.run-report', renderTrayConcordanceReportData);
     };
 
-    var refreshConcordanceReportData = function () {
+    var refreshTrayConcordanceReportData = function () {
         var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance Report"]');
         var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
         var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
@@ -1149,7 +1153,7 @@ define([
         refreshUsedCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
     };
 
-    var renderConcordanceReportData = function () {
+    var renderTrayConcordanceReportData = function () {
         var $target = $(this);
         var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance Report"]');
         var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
@@ -1178,7 +1182,7 @@ define([
                     var $report = $('#tray-concordance-report');
                     var $summary = $('#tray-concordance-report-summary');
                     $report.html(compiledHorizontalOutputTemplate(data.Images));
-                    $summary.html(compiledConcordanceReportSummary(data.Summary));
+                    $summary.html(compiledTrayConcordanceReportSummary(data.Summary));
                 });
         } else {
             analytics.trayConcordanceReportExport(specialtyId,
@@ -1193,12 +1197,83 @@ define([
                 function (data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var filename = 'Concordance Report.' + type;
+                    var filename = 'Tray Concordance Report.' + type;
                     var contentType = 'data: application/' + type;
                     download(data, filename, contentType);
                 });
         }
-    };
+        };
+
+    var renderSupplyConcordanceReport = function (data) {
+            var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Supply Concordance Report"]');
+            $concordanceReport.html(compiledSupplyConcordanceReport(data.Parameters));
+            $concordanceReport.find('.select2').select2({ width: '400px' })
+                .on('change', refreshSupplyConcordanceReportData);
+
+            $concordanceReport.on('click', '.run-report', renderSupplyConcordanceReportData);
+        };
+
+        var refreshSupplyConcordanceReportData = function () {
+            var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Supply Concordance Report"]');
+            var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
+            var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
+            var trayId = $concordanceReport.find('.rationalization-tray').val();
+            var categoryId = $concordanceReport.find('.rationalization-card-category').val();
+
+            refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
+            refreshUsedCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
+        };
+
+        var renderSupplyConcordanceReportData = function () {
+            var $target = $(this);
+            var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Supply Concordance Report"]');
+            var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
+            var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
+            var procedureId = $concordanceReport.find('.rationalization-procedure').val();
+            var trayId = $concordanceReport.find('.rationalization-tray').val();
+            var cardCategoryId = $concordanceReport.find('.rationalization-card-category').val();
+            var cardId = $concordanceReport.find('.rationalization-card').val();
+            var instruments = $concordanceReport.find('.rationalization-instrument').val();
+            var order = $concordanceReport.find('.rationalization-order').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.supplyConcordanceReport(specialtyId,
+                    surgeonId,
+                    procedureId,
+                    trayId,
+                    cardCategoryId,
+                    cardId,
+                    instruments,
+                    order,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#supply-concordance-report');
+                        var $summary = $('#supply-concordance-report-summary');
+                        $report.html(compiledHorizontalOutputTemplate(data.Images));
+                        $summary.html(compiledTrayConcordanceReportSummary(data.Summary));
+                    });
+            } else {
+                analytics.supplyConcordanceReportExport(specialtyId,
+                    surgeonId,
+                    procedureId,
+                    trayId,
+                    cardCategoryId,
+                    cardId,
+                    instruments,
+                    order,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Supply Concordance Report.' + type;
+                        var contentType = 'data: application/' + type;
+                        download(data, filename, contentType);
+                    });
+            }
+        };
 
     var renderSupplyWaste = function (data) {
         var $supplyWaste = $('#report-content').find('.embedded-report[data-report="Supply Waste Report"]');
