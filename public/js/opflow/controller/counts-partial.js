@@ -14,6 +14,7 @@ define([
     'text!opflow/view/counts/edit-counts-modals.html',
     'text!opflow/view/counts/tray-questions-template.html',
     'text!opflow/view/counts/use-counts.html',
+    'text!opflow/view/counts/suture-counts.html',
     'text!opflow/view/counts/tray-audit-overview.html',
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
     'text!opflow/view/counts/consolidation-template.html',
@@ -24,6 +25,7 @@ define([
     countsModals,
     trayQuestionsTemplate,
     cardItemUseCountTemplate,
+    sutureUseCountTemplate,
     trayAuditTemplate,
     trayRationalizationTemplate,
     consolidationTemplate,
@@ -40,6 +42,7 @@ define([
         var slidersObjects = {};
 
         var itemCountsTemplate = hbr.compile(cardItemUseCountTemplate);
+        var compiledSutureCountsTemplate = hbr.compile(sutureUseCountTemplate);
         var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
         var compiledTrayAuditTemplate = hbr.compile(trayAuditTemplate);
         var compiledTrayRationalizationTemplate = hbr.compile(trayRationalizationTemplate);
@@ -137,6 +140,8 @@ define([
             exportItemCsv($(this));
         });
 
+        $selectCounts.on('click', '.add-suture-btn', addSurgerySuture);
+        $selectCounts.on('click', '.delete-suture-btn', deleteSurgerySuture);
         $selectCounts.on('click', '.save-configuration-btn', saveTrayProposal);
         $selectCounts.on('click', '.export-configuration-btn', exportTrayProposal);
         $selectCounts.on('click', '.audit-complete-btn', completeTrayAudit);
@@ -793,6 +798,14 @@ define([
             });
         };
 
+        var addSurgerySuture = function () {
+            $('#suture-usage-template tr').clone().appendTo('#suture-body');
+        };
+
+        var deleteSurgerySuture = function () {
+            $(this).closest('tr').remove();
+        };
+
         var saveTrayProposal = function () {
             var $traySummary = $(this).closest('.tray-audit-summary');
             var proposedTrayId = $traySummary.data('tray-id');
@@ -1051,7 +1064,9 @@ define([
 
                     setupTab($('#supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
                     setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
-                    setupTab($('#sutures'), { ItemType: 'SUTURE', Items: data.Sutures, HideTrayOpened: true });
+                    
+                    $('#sutures').html(compiledSutureCountsTemplate(data.Sutures));
+
                     setupTab($('#instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 
                     $.each(data.Collections, function (trayIndex, collection) {
