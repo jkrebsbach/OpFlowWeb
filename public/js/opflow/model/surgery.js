@@ -602,12 +602,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Remove procedure flag from a specific surgery
-         * @param surgeryId
-         * @param cptCode
-         * @param successCallback
-         */
         deleteSurgeryProcedure: function (surgeryId, cptCode, successCallback) {
             opflowXhr.delete(
                 '/api/surgery/surgeryProcedure?' + $.param(
@@ -622,13 +616,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Update item usage counts for this surgery.
-         * @param surgeryId
-         * @param updatedCounts
-         * @param successCallback
-         */
-        updateItemUsedQuantity: function (surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedAnswers, surgeryCpts, countComments, successCallback) {
+        updateItemUsedQuantity: function (surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, updatedAnswers, surgeryCpts, countComments, successCallback) {
             opflowXhr.post(
                 '/api/surgery/updateCountsUsages?' + $.param(
                     {
@@ -638,6 +626,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     ItemCounts: updatedItemCounts,
                     InstrumentCounts: updatedInstrumentCounts,
                     ProposedCounts: updatedProposedCounts,
+                    Sutures: updatedSutures,
                     Answers: updatedAnswers,
                     SurgeryCpts: surgeryCpts,
                     CountComments: countComments
@@ -646,12 +635,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Update staff change for this surgery.
-         * @param surgeryId
-         * @param staffChange
-         * @param successCallback
-         */
         updateStaffChange: function (surgeryId, staffChange, successCallback) {
             opflowXhr.post(
                 '/api/surgery/updateStaffChange?' + $.param(
@@ -665,14 +648,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Update various properties for a surgery.
-         * @param surgeryId
-         * @param roomId - room surgery is location within
-         * @param surgeryDateTime - date / time for surgery start
-         * @param notificationUser - optional - this user will be notified via text message
-         * @param successCallback
-         */
         updateSurgeryProperties: function (surgeryId, roomId, surgeryDateTime, notificationUser, successCallback) {
             opflowXhr.post(
                 '/api/surgery/editProperties?' + $.param(

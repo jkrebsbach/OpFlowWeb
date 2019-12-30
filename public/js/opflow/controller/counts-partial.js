@@ -777,6 +777,11 @@ define([
             if (!proceed)
                 return false;
 
+            var updatedSutures = parseSutureCounts();
+
+            if (updatedSutures == null)
+                return false;
+
             surgeryCpts.push($('#cpt-code-1').val());
             surgeryCpts.push($('#cpt-code-2').val());
             surgeryCpts.push($('#cpt-code-3').val());
@@ -784,9 +789,38 @@ define([
 
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedAnswers, surgeryCpts, surgery.CountComments, function (data) {
+            surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, updatedAnswers, surgeryCpts, surgery.CountComments, function (data) {
                 window.location.reload();
             });
+        };
+
+        var parseSutureCounts = function () {
+            var result = new Array();
+            var proceed = true;
+
+            $.each($('#suture-body tr.item-usage-count'), function (index, itemCountRowElement) {
+                var $itemCountRow = $(itemCountRowElement);
+
+                var suture = {
+                    ItemID: $itemCountRow.find('.description').val(),
+                    Manufacturer: $itemCountRow.find('.manufacturer').val(),
+                    Size: $itemCountRow.find('.size').val(),
+                    PackSize: $itemCountRow.find('.pack-size').val(),
+                    Quantity: $itemCountRow.find('.quantity').val()
+                };
+
+                if (suture.ItemID == '' && (suture.Manufacturer == '' ||
+                        suture.Size == '' ||
+                        suture.PackSize == '')) {
+                    alert('Provide item name or relevant data for all sutures');
+                    proceed = false;
+                    return false;
+                }
+                result.push(suture);
+            });
+
+            if (!proceed) return null;
+            return result;
         };
 
         var addSurgerySuture = function (e) {
