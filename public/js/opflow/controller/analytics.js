@@ -1130,7 +1130,7 @@ define([
     };
 
     var renderConcordanceReport = function (data) {
-        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
+        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance Report"]');
         $concordanceReport.html(compiledConcordanceReport(data.Parameters));
         $concordanceReport.find('.select2').select2({ width: '400px' })
             .on('change', refreshConcordanceReportData);
@@ -1139,7 +1139,7 @@ define([
     };
 
     var refreshConcordanceReportData = function () {
-        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
+        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance Report"]');
         var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
         var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
         var trayId = $concordanceReport.find('.rationalization-tray').val();
@@ -1151,7 +1151,7 @@ define([
 
     var renderConcordanceReportData = function () {
         var $target = $(this);
-        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Concordance Report"]');
+        var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance Report"]');
         var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
         var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
         var procedureId = $concordanceReport.find('.rationalization-procedure').val();
@@ -1164,7 +1164,7 @@ define([
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.concordanceReport(specialtyId,
+            analytics.trayConcordanceReport(specialtyId,
                 surgeonId,
                 procedureId,
                 trayId,
@@ -1175,13 +1175,13 @@ define([
                 function (data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var $report = $('#concordance-report');
-                    var $summary = $('#concordance-report-summary');
+                    var $report = $('#tray-concordance-report');
+                    var $summary = $('#tray-concordance-report-summary');
                     $report.html(compiledHorizontalOutputTemplate(data.Images));
                     $summary.html(compiledConcordanceReportSummary(data.Summary));
                 });
         } else {
-            analytics.concordanceReportExport(specialtyId,
+            analytics.trayConcordanceReportExport(specialtyId,
                 surgeonId,
                 procedureId,
                 trayId,

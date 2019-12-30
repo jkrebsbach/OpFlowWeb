@@ -165,9 +165,9 @@ define([
             );
         },
 
-        concordanceReport: function(specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, successCallback) {
+        trayConcordanceReport: function(specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, successCallback) {
             opflowXhr.post(
-                '/api/analytics/concordanceReport',
+                '/api/analytics/trayConcordanceReport',
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
@@ -490,9 +490,9 @@ define([
             );
         },
 
-        concordanceReportExport: function(specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, type, successCallback) {
+        trayConcordanceReportExport: function(specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, order, type, successCallback) {
             opflowXhr.putFileRequest(
-                '/api/analytics/concordanceReport/' + type,
+                '/api/analytics/trayConcordanceReport/' + type,
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
