@@ -212,9 +212,8 @@ body { padding-top: 50px; }
     background-color: #eeeeee;
 }
 
+/* style this in relation to a parent element... */
 .cpt-code { width: 20%; }
-.description { width: 30%; }
-.quantity { width: 20%; }
 .hold { width: 10%; }
 .cost { width: 10%; }
 .average-used { width: 10%; }

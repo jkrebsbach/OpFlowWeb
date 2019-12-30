@@ -109,7 +109,6 @@ define([
             updateNewTrayOptions();
         });
 
-        $('#case-profile-modal').on('change', '#assign-profile-select', showCaseProfileDetail);
         $('#case-profile-modal').on('click', '#save-schedule-btn', assignCaseProfile);
 
         $('#surgeon-preference-modal').on('click', '#save-preference-btn', saveSurgeonPreference);
@@ -576,14 +575,6 @@ define([
             }
         };
 
-        var showCaseProfileDetail = function (e) {
-            e.preventDefault();
-
-            var caseProfileId = $('#assign-profile-select').val();
-
-            var profile = _.find(caseProfiles, { CaseProfileID: parseInt(caseProfileId) });
-        };
-
         var assignCaseProfile = function (e) {
             e.preventDefault();
 
@@ -798,11 +789,13 @@ define([
             });
         };
 
-        var addSurgerySuture = function () {
+        var addSurgerySuture = function (e) {
+            e.preventDefault();
             $('#suture-usage-template tr').clone().appendTo('#suture-body');
         };
 
-        var deleteSurgerySuture = function () {
+        var deleteSurgerySuture = function (e) {
+            e.preventDefault();
             $(this).closest('tr').remove();
         };
 
@@ -1065,7 +1058,7 @@ define([
                     setupTab($('#supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
                     setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
                     
-                    $('#sutures').html(compiledSutureCountsTemplate(data.Sutures));
+                    $('#sutures').html(compiledSutureCountsTemplate(data));
 
                     setupTab($('#instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 

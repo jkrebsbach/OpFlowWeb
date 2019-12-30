@@ -36,25 +36,50 @@
         </tr>
     </thead>
     <tbody id="suture-body">
-        {{#each this.Items}}
-        <tr data-item-id="{{this.ItemID}}" class="item-usage-count">
+        {{#each this.SutureCounts}}
+        <tr data-id="{{this.SutureID}}" class="item-usage-count">
             <td class="col col-3 col-lg-3 item-description">
-                <input type="text" class="form-control" value="{{this.ItemDescription}}" />
+                <select class="form-control description" data-default-value="{{this.ItemDescription}}">
+                    <option value=""></option>
+                    {{#each ../Sutures}}
+                    <option value="{{ItemID}}">{{ItemDescription}}</option>
+                    {{/each}}
+                </select>
             </td>
             <td class="col col-1">
-                <input type="text" class="form-control" value="{{this.Manufacturer}}" />
+                <select class="form-control manufacturer">
+                    <option value=""></option>
+                    <option value="C" {{#ifvalue Manufacturer Value='C'}}selected="selected"{{/ifvalue}}>Covidien</option>
+                    <option value="T" {{#ifvalue Manufacturer Value='T'}}selected="selected"{{/ifvalue}}>Teleflex</option>
+                    <option value="P" {{#ifvalue Manufacturer Value='P'}}selected="selected"{{/ifvalue}}>Prolene - Ethicon</option>
+                    <option value="M" {{#ifvalue Manufacturer Value='M'}}selected="selected"{{/ifvalue}}>Medtronic</option>
+                    <option value="S" {{#ifvalue Manufacturer Value='S'}}selected="selected"{{/ifvalue}}>Smith</option>
+                    <option value="N" {{#ifvalue Manufacturer Value='N'}}selected="selected"{{/ifvalue}}>Nephew</option>
+                </select>
             </td>
             <td class="col col-1">
-                <input type="text" class="form-control" value="{{this.Size}}" />
+                <select type="text" class="form-control size">
+                    <option value=""></option>
+                    <option value="3" {{#ifvalue Size Value='3'}} selected="selected" {{/ifvalue}}>3-0</option>
+                    <option value="4" {{#ifvalue Size Value='4'}} selected="selected" {{/ifvalue}}>4-0</option>
+                    <option value="5" {{#ifvalue Size Value='5'}} selected="selected" {{/ifvalue}}>5-0</option>
+                    <option value="6" {{#ifvalue Size Value='6'}} selected="selected" {{/ifvalue}}>6-0</option>
+                </select>
             </td>
             <td class="col col-1 item-usage">
-                <input type="text" class="form-control" value="{{this.PackSize}}" />
-
+                <select type="text" class="form-control pack-size">
+                    <option value=""></option>
+                    <option value="1" {{#ifvalue Size PackSize='1'}} selected="selected" {{/ifvalue}}>1</option>
+                    <option value="2" {{#ifvalue Size PackSize='2'}} selected="selected" {{/ifvalue}}>2</option>
+                    <option value="8" {{#ifvalue Size PackSize='8'}} selected="selected" {{/ifvalue}}>8</option>
+                    <option value="10" {{#ifvalue Size PackSize='10'}} selected="selected" {{/ifvalue}}>10</option>
+                    <option value="12" {{#ifvalue Size PackSize='12'}} selected="selected" {{/ifvalue}}>12</option>
+                </select>
             </td>
             <td class="col col-1">
-                <input type="number" class="form-control" value="{{this.Quantity}}" />
+                <input type="number" class="form-control quantity" value="{{this.Quantity}}" />
             </td>
-            <td>
+            <td class="col col-1">
                 <a href="#" class="delete-suture-btn" title="Remove Suture"><em class="fa fa-trash-o"></em></a>
             </td>
         </tr>
@@ -64,6 +89,7 @@
         <tr>
             <td colspan="4">TOTALS</td>
             <td class="usage-count-usage">{{UsageCount}}</td>
+            <td></td>
         </tr>
     </tfoot>
 </table>
@@ -71,20 +97,45 @@
     <table>
         <tr class="item-usage-count">
             <td class="col col-3 col-lg-3 item-description">
-                <input type="text" class="form-control" />
+                <select class="form-control description">
+                    <option value=""></option>
+                    {{#each Sutures}}
+                    <option value="{{ItemID}}">{{ItemDescription}}</option>
+                    {{/each}}
+                </select>
             </td>
             <td class="col col-1">
-                <input type="text" class="form-control" />
+                <select class="form-control manufacturer">
+                    <option value=""></option>
+                    <option value="C">Covidien</option>
+                    <option value="T">Teleflex</option>
+                    <option value="P">Prolene - Ethicon</option>
+                    <option value="M">Medtronic</option>
+                    <option value="S">Smith</option>
+                    <option value="N">Nephew</option>
+                </select>
             </td>
             <td class="col col-1">
-                <input type="text" class="form-control" />
+                <select class="form-control size">
+                    <option value=""></option>
+                    <option value="3">3-0</option>
+                    <option value="4">4-0</option>
+                    <option value="5">5-0</option>
+                    <option value="6">6-0</option>
+                </select>
             </td>
             <td class="col col-1 item-usage">
-                <input type="text" class="form-control" />
-
+                <select class="form-control pack-size">
+                    <option value=""></option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="8">8</option>
+                    <option value="10">10</option>
+                    <option value="12">12</option>
+                </select>
             </td>
             <td class="col col-1">
-                <input type="number" class="form-control" />
+                <input type="number" class="form-control quantity" />
             </td>
             <td>
                 <a href="#" class="delete-suture-btn" title="Remove Suture"><em class="fa fa-trash-o"></em></a>
