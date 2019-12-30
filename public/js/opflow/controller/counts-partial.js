@@ -802,6 +802,7 @@ define([
                 var $itemCountRow = $(itemCountRowElement);
 
                 var suture = {
+                    SutureID: $itemCountRow.data('id'),
                     ItemID: $itemCountRow.find('.description').val(),
                     Manufacturer: $itemCountRow.find('.manufacturer').val(),
                     Size: $itemCountRow.find('.size').val(),
@@ -813,6 +814,11 @@ define([
                         suture.Size == '' ||
                         suture.PackSize == '')) {
                     alert('Provide item name or relevant data for all sutures');
+                    proceed = false;
+                    return false;
+                }
+                if (suture.Quantity == '') {
+                    alert('Provide quantity used for all sutures');
                     proceed = false;
                     return false;
                 }

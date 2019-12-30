@@ -626,7 +626,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     ItemCounts: updatedItemCounts,
                     InstrumentCounts: updatedInstrumentCounts,
                     ProposedCounts: updatedProposedCounts,
-                    Sutures: updatedSutures,
+                    SutureCounts: updatedSutures,
                     Answers: updatedAnswers,
                     SurgeryCpts: surgeryCpts,
                     CountComments: countComments
