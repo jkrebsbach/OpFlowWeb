@@ -833,7 +833,10 @@ define([
 
         var addSurgerySuture = function (e) {
             e.preventDefault();
-            $('#suture-usage-template tr').clone().appendTo('#suture-body');
+            var $newSuture = $('#suture-usage-template tr').clone();
+            $newSuture.find('.description').addClass('select2').select2({ width: '100%' }).on('select2:select', sutureChanged);
+
+            $newSuture.appendTo('#suture-body');
         };
 
         var deleteSurgerySuture = function (e) {
@@ -847,6 +850,17 @@ define([
 
             $row.remove();
             calculateTotals();
+        };
+
+        var sutureChanged = function (e) {
+            var $select = $(this);
+            var $customItems = $select.closest('tr').find('.custom-item');
+
+            if ($select.val() == '') {
+                $customItems.prop('disabled', false);
+            } else {
+                $customItems.prop('disabled', true);
+            }
         };
 
         var saveTrayProposal = function () {
@@ -1109,6 +1123,7 @@ define([
                     setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
                     
                     $('#sutures').html(compiledSutureCountsTemplate(data));
+                    $('#sutures .select2').select2({ width: '100%' }).on('select2:select', sutureChanged);
 
                     setupTab($('#instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 

@@ -8,10 +8,6 @@
         <button class="btn btn-success add-suture-btn" type="button">ADD SUTURE</button>
     </div>
     <div class="col-xs-6">
-        Filter:
-        <input type="text" class=" filter-text form-control" style="display: inline; width: 200px;" />
-        <button class="btn btn-success apply-filter-btn" type="button">FILTER</button>
-        <button class="btn btn-success clear-filter-btn" type="button">CLEAR</button>
     </div>
 </div>
 <table class="table table-hover">
@@ -42,7 +38,7 @@
         {{#each this.SutureCounts}}
         <tr data-id="{{this.SutureID}}" class="item-usage-count">
             <td class="col col-3 col-lg-3 item-description">
-                <select class="form-control description initializable" data-original-value="{{this.ItemID}}">
+                <select class="select2 description initializable" data-original-value="{{this.ItemID}}">
                     <option value=""></option>
                     {{#each ../Sutures}}
                     <option value="{{ItemID}}">{{ItemDescription}}</option>
@@ -53,7 +49,7 @@
                 &nbsp;
             </td>
             <td class="col col-1">
-                <select class="form-control manufacturer">
+                <select class="form-control manufacturer custom-item" {{#if this.ItemID}}disabled="disabled"{{/if}}>
                     <option value=""></option>
                     <option value="C" {{#ifvalue Manufacturer value='C'}} selected="selected" {{/ifvalue}}>Covidien</option>
                     <option value="T" {{#ifvalue Manufacturer value='T'}} selected="selected" {{/ifvalue}}>Teleflex</option>
@@ -65,7 +61,7 @@
                 </select>
             </td>
             <td class="col col-1">
-                <select type="text" class="form-control size">
+                <select type="text" class="form-control size custom-item" {{#if this.ItemID}}disabled="disabled"{{/if}}>
                     <option value=""></option>
                     <option value="3" {{#ifvalue Size value='3'}} selected="selected" {{/ifvalue}}>3-0</option>
                     <option value="4" {{#ifvalue Size value='4'}} selected="selected" {{/ifvalue}}>4-0</option>
@@ -74,7 +70,7 @@
                 </select>
             </td>
             <td class="col col-1 item-usage">
-                <select type="text" class="form-control pack-size">
+                <select type="text" class="form-control pack-size custom-item" {{#if this.ItemID}}disabled="disabled"{{/if}}>
                     <option value=""></option>
                     <option value="1" {{#ifvalue PackSize value='1'}} selected="selected" {{/ifvalue}}>1</option>
                     <option value="2" {{#ifvalue PackSize value='2'}} selected="selected" {{/ifvalue}}>2</option>
@@ -104,7 +100,7 @@
     <table>
         <tr class="item-usage-count">
             <td class="col col-3 col-lg-3 item-description">
-                <select class="form-control description">
+                <select class="description">
                     <option value=""></option>
                     {{#each Sutures}}
                     <option value="{{ItemID}}">{{ItemDescription}}</option>
@@ -115,7 +111,7 @@
                 &nbsp;
             </td>
             <td class="col col-1">
-                <select class="form-control manufacturer">
+                <select class="form-control manufacturer custom-item">
                     <option value=""></option>
                     <option value="C">Covidien</option>
                     <option value="T">Teleflex</option>
@@ -127,7 +123,7 @@
                 </select>
             </td>
             <td class="col col-1">
-                <select class="form-control size">
+                <select class="form-control size custom-item">
                     <option value=""></option>
                     <option value="3">3-0</option>
                     <option value="4">4-0</option>
@@ -136,7 +132,7 @@
                 </select>
             </td>
             <td class="col col-1 item-usage">
-                <select class="form-control pack-size">
+                <select class="form-control pack-size custom-item">
                     <option value=""></option>
                     <option value="1">1</option>
                     <option value="2">2</option>
