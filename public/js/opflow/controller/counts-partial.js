@@ -1123,7 +1123,6 @@ define([
                     setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
                     
                     $('#sutures').html(compiledSutureCountsTemplate(data));
-                    $('#sutures .select2').select2({ width: '100%' }).on('select2:select', sutureChanged);
 
                     setupTab($('#instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 
@@ -1201,6 +1200,7 @@ define([
                             $select.val($select.data('original-value'));
                         });
 
+                    $('#sutures .select2').select2({ width: '100%' }).on('select2:select', sutureChanged);
                     initSliders();
                 });
         };
