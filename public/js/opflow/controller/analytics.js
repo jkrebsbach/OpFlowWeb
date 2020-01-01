@@ -26,6 +26,7 @@ define([
     'text!opflow/view/analytics/tray-concordance-report-template.html',
     'text!opflow/view/analytics/tray-concordance-report-summary.html',
     'text!opflow/view/analytics/supply-concordance-report-template.html',
+    'text!opflow/view/analytics/supply-concordance-report-summary.html',
     'text!opflow/view/analytics/service-line-review.html',
     'text!opflow/view/analytics/service-line-review-summary.html',
     'text!opflow/view/analytics/supply-waste-template.html',
@@ -59,7 +60,8 @@ define([
     horizontalOutputTemplate,
     trayConcordanceReportTemplate,
     trayConcordanceReportSummary,
-    supplyConcordanceReportTemplate,
+        supplyConcordanceReportTemplate,
+        supplyConcordanceReportSummary,
     serviceLineReview,
     serviceLineReviewSummary,
     supplyWasteTemplate,
@@ -84,7 +86,8 @@ define([
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
     var compiledTrayConcordanceReport = hbr.compile(trayConcordanceReportTemplate);
     var compiledTrayConcordanceReportSummary = hbr.compile(trayConcordanceReportSummary);
-    var compiledSupplyConcordanceReport = hbr.compile(supplyConcordanceReportTemplate);
+        var compiledSupplyConcordanceReport = hbr.compile(supplyConcordanceReportTemplate);
+        var compiledSupplyConcordanceReportSummary = hbr.compile(supplyConcordanceReportSummary);
     var compiledReportTemplate = hbr.compile(reportTemplate);
     var compiledServiceLineReview = hbr.compile(serviceLineReview);
     var compiledServiceLineReviewSummary = hbr.compile(serviceLineReviewSummary);
@@ -1253,7 +1256,7 @@ define([
                         var $report = $('#supply-concordance-report');
                         var $summary = $('#supply-concordance-report-summary');
                         $report.html(compiledHorizontalOutputTemplate(data.Images));
-                        $summary.html(compiledTrayConcordanceReportSummary(data.Summary));
+                        $summary.html(compiledSupplyConcordanceReportSummary(data.Summary));
                     });
             } else {
                 analytics.supplyConcordanceReportExport(specialtyId,
