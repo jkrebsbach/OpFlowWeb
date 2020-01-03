@@ -32,6 +32,7 @@ define([
     'text!opflow/view/analytics/supply-waste-template.html',
     'text!opflow/view/analytics/supply-open-template.html',
     'text!opflow/view/analytics/supply-usage-variance.html',
+    'text!opflow/view/analytics/supply-savings-template.html',
     'text!opflow/view/analytics/card-redundancy-template.html',
     'text!opflow/view/analytics/excess-inventory-template.html',
     'text!opflow/view/analytics/report-template.html',
@@ -66,7 +67,8 @@ define([
     serviceLineReviewSummary,
     supplyWasteTemplate,
     supplyOpenTemplate,
-    supplyUsageVarianceTemplate,
+        supplyUsageVarianceTemplate,
+    supplySavingsTemplate,
     cardRedundancyTemplate,
     excessInventoryTemplate,
     reportTemplate,
@@ -93,7 +95,8 @@ define([
     var compiledServiceLineReviewSummary = hbr.compile(serviceLineReviewSummary);
     var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
     var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
-    var compiledSupplyUsageVarianceTemplate = hbr.compile(supplyUsageVarianceTemplate);
+        var compiledSupplyUsageVarianceTemplate = hbr.compile(supplyUsageVarianceTemplate);
+        var compiledSupplySavingsTemplate = hbr.compile(supplySavingsTemplate);
     var compiledCardRedundancyTemplate = hbr.compile(cardRedundancyTemplate);
     var compiledExcessInventoryTemplate = hbr.compile(excessInventoryTemplate);
     var compiledVendorTrayConcordanceTemplate = hbr.compile(vendorTrayConcordanceTemplate);
@@ -134,6 +137,7 @@ define([
             renderSupplyWaste(data);
             renderSupplyCost(data);
             renderSupplyUsageVariance(data);
+            renderSupplySavings(data);
             renderCardRedundancy(data);
             renderExcessInventory(data);
 
@@ -1662,6 +1666,59 @@ define([
         }
 
     };
+        var renderSupplySavings = function (data) {
+            var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Savings Estimator"]');
+            $supplyCost.html(compiledSupplySavingsTemplate(data.Parameters));
+            $supplyCost.find('.select2').select2({ width: '400px' })
+                .on('change', refreshSupplySavingsData);
+
+            $supplyCost.on('click', '.run-report', renderSupplySavingsData);
+        };
+
+        var refreshSupplySavingsData = function () {
+            var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Savings Estimator"]');
+            var specialtyId = $supplyCost.find('.rationalization-specialty').val();
+
+            refreshSurgeon(specialtyId, $supplyCost.find('.rationalization-surgeon'));
+        };
+
+        var renderSupplySavingsData = function () {
+            var $target = $(this);
+            var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Savings Estimator"]');
+            var specialtyId = $supplyCost.find('.rationalization-specialty').val();
+            var cardCatgoryId = $supplyCost.find('.rationalization-card-category').val();
+            var surgeonId = $supplyCost.find('.rationalization-surgeon').val();
+            var itemId = $supplyCost.find('.rationalization-item').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.supplySavings(specialtyId,
+                    cardCatgoryId,
+                    surgeonId,
+                    itemId,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#supply-savings');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.supplySavings(specialtyId,
+                    cardCatgoryId,
+                    surgeonId,
+                    itemId,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Supply Savings Estimator.pdf';
+                        var contentType = 'data: application/pdf';
+                        download(data, filename, contentType);
+                    });
+            }
+
+        };
 
     var renderCardRedundancy = function(data) {
         var $cardRedundancy = $('#report-content').find('.embedded-report[data-report="Card Instrument Redundancy"]');

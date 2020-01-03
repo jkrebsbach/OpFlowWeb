@@ -318,6 +318,19 @@ define([
             );
         },
 
+        supplySavings: function (specialtyId, cardCatgoryId, surgeonId, itemId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/supplySavings',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CardCategoryID: cardCatgoryId,
+                    ItemID: itemId
+                },
+                successCallback
+            );
+        },
+
         cardRedundancy: function(specialtyId, surgeonId, cardId, minQty, redundancy, successCallback) {
             opflowXhr.post(
                 '/api/analytics/cardRedundancy',
@@ -647,7 +660,7 @@ define([
             );
         },
 
-        supplyCostExport: function(startDate, endDate, specialtyId, surgeonId, cardCategoryID, type, successCallback) {
+        supplyCostExport: function (startDate, endDate, specialtyId, surgeonId, cardCatgoryId, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/supplyCost/' + type,
                 {
@@ -656,6 +669,19 @@ define([
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
                     CardCategoryID: cardCatgoryId
+                },
+                successCallback
+            );
+        },
+
+        supplySavingsExport: function (specialtyId, cardCatgoryId, surgeonId, itemId, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/supplySavings/' + type,
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    CardCategoryID: cardCatgoryId,
+                    ItemID: itemId
                 },
                 successCallback
             );
