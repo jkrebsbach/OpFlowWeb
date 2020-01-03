@@ -28,17 +28,22 @@ text-align: center;
 text-decoration: none;
 }
 section #services li {
-width: 120px;
+width: 160px;
 height: 140px;
 display: inline-block;
-margin: 20px;
+margin: 20px 60px;
 list-style: none;
 text-decoration: none;
+}
+section #services li.header {
+    height: 20px;
+    color: #FFF;
 }
 section #services li div {
 width: 120px;
 height: 120px;
 color: #23b7e5; 
+margin: 0 auto;
 /*color: #74d4b3; */
 font-size: 3.4em;
 text-align: center;
@@ -47,7 +52,9 @@ background-color: white;
 transition: all 0.5s ease;
 text-decoration: none;
 }
-
+section #services li span {
+margin: 0 auto;
+}
 section #services li div:hover {
 transform: rotate(360deg);
 border-radius: 100px;
