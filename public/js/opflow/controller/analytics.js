@@ -1629,7 +1629,8 @@ define([
         var endDate = $supplyCost.find('.rationalization-end-date').val();
         var specialtyId = $supplyCost.find('.rationalization-specialty').val();
         var surgeonId = $supplyCost.find('.rationalization-surgeon').val();
-        
+        var cardCatgoryId = $supplyCost.find('.rationalization-card-category').val();
+
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
@@ -1637,6 +1638,7 @@ define([
                 endDate,
                 specialtyId,
                 surgeonId,
+                cardCatgoryId,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -1648,6 +1650,7 @@ define([
                 endDate,
                 specialtyId,
                 surgeonId,
+                cardCatgoryId,
                 type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');

@@ -304,14 +304,15 @@ define([
             );
         },
 
-        supplyCost: function(startDate, endDate, specialtyId, surgeonId, successCallback) {
+        supplyCost: function (startDate, endDate, specialtyId, surgeonId, cardCatgoryId, successCallback) {
             opflowXhr.post(
                 '/api/analytics/supplyCost',
                 {
                     StartDate: startDate,
                     EndDate: endDate,
                     SpecialtyID: specialtyId,
-                    SurgeonID: surgeonId
+                    SurgeonID: surgeonId,
+                    CardCategoryID: cardCatgoryId
                 },
                 successCallback
             );
@@ -646,14 +647,15 @@ define([
             );
         },
 
-        supplyCostExport: function(startDate, endDate, specialtyId, surgeonId, type, successCallback) {
+        supplyCostExport: function(startDate, endDate, specialtyId, surgeonId, cardCategoryID, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/supplyCost/' + type,
                 {
                     StartDate: startDate,
                     EndDate: endDate,
                     SpecialtyID: specialtyId,
-                    SurgeonID: surgeonId
+                    SurgeonID: surgeonId,
+                    CardCategoryID: cardCatgoryId
                 },
                 successCallback
             );
