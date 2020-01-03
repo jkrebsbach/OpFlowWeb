@@ -1607,7 +1607,7 @@ define([
     };
 
     var renderSupplyCost = function(data) {
-        var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Cost Report"]');
+        var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Card Cost Report"]');
         $supplyCost.html(compiledSupplyCost(data.Parameters));
         $supplyCost.find('.select2').select2({ width: '400px' })
             .on('change', refreshSupplyCostData);
@@ -1616,7 +1616,7 @@ define([
     };
 
     var refreshSupplyCostData = function() {
-        var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Cost Report"]');
+        var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Card Cost Report"]');
         var specialtyId = $supplyCost.find('.rationalization-specialty').val();
         
         refreshSurgeon(specialtyId, $supplyCost.find('.rationalization-surgeon'));
@@ -1624,7 +1624,7 @@ define([
 
     var renderSupplyCostData = function() {
         var $target = $(this);
-        var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Cost Report"]');
+        var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Card Cost Report"]');
         var startDate = $supplyCost.find('.rationalization-start-date').val();
         var endDate = $supplyCost.find('.rationalization-end-date').val();
         var specialtyId = $supplyCost.find('.rationalization-specialty').val();
