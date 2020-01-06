@@ -29,18 +29,30 @@
             <option value="200">200%</option>
         </select>
     </div>
+</div>
+<div class="row">
     <div class="col col-sm-4">
-        Projected savings based on estimate:
-        <input type="text" value="${{TotalSavings}}" disabled="disabled" />
+        Projected savings based on estimate (waste):
+    </div>
+    <div class="col col-sm-4">
+        Units:
+        <input type="number" value="{{TotalUnitDelta}}" disabled="disabled" />
+    </div>
+    <div class="col col-sm-4">
+        Cost:
+        $<input type="number" value="{{TotalUnitDelta}}" disabled="disabled" />
     </div>
 </div>
 <div class="row">
     <div class="col col-sm-4">
+        Projected savings based on estimate (overallocation):
+    </div>
+    <div class="col col-sm-4">
         Units:
-        <input type="text" value="${{TotalUnitDelta}}" disabled="disabled" />
+        <input type="number" value="{{TotalUnitDelta}}" disabled="disabled" />
     </div>
     <div class="col col-sm-4">
         Cost:
-        <input type="text" value="${{TotalUnitDelta}}" disabled="disabled" />
+        $<input type="number" value="{{TotalUnitDelta}}" disabled="disabled" />
     </div>
 </div>
