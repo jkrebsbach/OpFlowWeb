@@ -33,6 +33,7 @@ define([
     'text!opflow/view/analytics/supply-open-template.html',
     'text!opflow/view/analytics/supply-usage-variance.html',
     'text!opflow/view/analytics/supply-savings-template.html',
+    'text!opflow/view/analytics/supply-savings-summary.html',
     'text!opflow/view/analytics/card-redundancy-template.html',
     'text!opflow/view/analytics/excess-inventory-template.html',
     'text!opflow/view/analytics/report-template.html',
@@ -69,6 +70,7 @@ define([
     supplyOpenTemplate,
         supplyUsageVarianceTemplate,
     supplySavingsTemplate,
+        supplySavingsSummary,
     cardRedundancyTemplate,
     excessInventoryTemplate,
     reportTemplate,
@@ -97,6 +99,7 @@ define([
     var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
         var compiledSupplyUsageVarianceTemplate = hbr.compile(supplyUsageVarianceTemplate);
         var compiledSupplySavingsTemplate = hbr.compile(supplySavingsTemplate);
+        var compiledSupplySavingsSummary = hbr.compile(supplySavingsSummary);
     var compiledCardRedundancyTemplate = hbr.compile(cardRedundancyTemplate);
     var compiledExcessInventoryTemplate = hbr.compile(excessInventoryTemplate);
     var compiledVendorTrayConcordanceTemplate = hbr.compile(vendorTrayConcordanceTemplate);
@@ -1700,8 +1703,10 @@ define([
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
-                        var $report = $('#supply-savings');
-                        $report.html(compiledReportOutputTemplate(data));
+                        var $summary = $('#supply-savings-summary');
+                        var $report = $('#supply-savings-report');
+                        $summary.html(compiledSupplySavingsSummary(data.Summary));
+                        $report.html(compiledReportOutputTemplate(data.Images));
                     });
             } else {
                 analytics.supplySavings(specialtyId,
