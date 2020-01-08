@@ -725,7 +725,8 @@ define([
                             RoleID: $itemCountRow.find('.item-requestor').val(),
                             Setup: $itemCountRow.find('input.qty-setup').val(),
                             SetupAdded: $itemCountRow.find('input.qty-setup-added').val(),
-                            Usage: $itemCountRow.find('input.qty-usage').val()
+                            Usage: $itemCountRow.find('input.qty-usage').val(),
+                            Notes: $itemCountRow.find('textarea.qty-notes').val()
                         };
 
                         var customUsage = $itemCountRow.find('input.custom-item-added').val();
