@@ -40,7 +40,7 @@
     </thead>
     <tbody id="suture-body">
         {{#each this.SutureCounts}}
-        <tr data-id="{{this.SutureID}}" class="item-usage-count">
+        <tr data-id="{{this.SutureID}}" class="suture-usage-count usage-count">
             <td class="col col-3 col-lg-3 item-description">
                 <select class="select2 description initializable" data-original-value="{{this.ItemID}}">
                     <option value=""></option>
@@ -109,7 +109,7 @@
 </table>
 <div id="suture-usage-template" style="display: none;">
     <table>
-        <tr class="item-usage-count">
+        <tr class="suture-usage-count usage-count">
             <td class="col col-3 col-lg-3 item-description">
                 <select class="description">
                     <option value=""></option>

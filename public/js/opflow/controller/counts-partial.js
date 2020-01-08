@@ -263,7 +263,7 @@ define([
         };
         var calculateTotals = function () {
             var $activeTab = getActiveTab();
-            var itemRows = $activeTab.find('tr.item-usage-count');
+            var itemRows = $activeTab.find('tr.usage-count');
             var itemType = $activeTab.data('type');
 
             var totalSetup = 0;
@@ -801,7 +801,7 @@ define([
             var result = new Array();
             var proceed = true;
 
-            $.each($('#suture-body tr.item-usage-count'), function (index, itemCountRowElement) {
+            $.each($('#suture-body tr.suture-usage-count'), function (index, itemCountRowElement) {
                 var $itemCountRow = $(itemCountRowElement);
 
                 var suture = {
@@ -811,7 +811,8 @@ define([
                     Size: $itemCountRow.find('.size').val(),
                     PackSize: $itemCountRow.find('.pack-size').val(),
                     SetupAdded: $itemCountRow.find('.qty-setup-added').val(),
-                    Usage: $itemCountRow.find('.qty-usage').val()
+                    Usage: $itemCountRow.find('.qty-usage').val(),
+                    Notes: $itemCountRow.find('textarea.qty-notes').val()
                 };
 
                 if (suture.ItemID == '' && (suture.Manufacturer == '' ||
