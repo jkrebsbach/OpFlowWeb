@@ -34,6 +34,7 @@
             <th>
                 Used
             </th>
+            <th>Notes</th>
             <th></th>
         </tr>
     </thead>
@@ -87,6 +88,9 @@
             </td>
             <td class="col col-1">
                 <input type="number" class="form-control qty-usage" value="{{this.Used}}" />
+            </td>
+            <td class="col col-1">
+                <textarea class="form-control qty-notes">{{this.Notes}}</textarea>
             </td>
             <td class="col col-1">
                 <a href="#" class="delete-suture-btn" title="Remove Suture"><em class="fa fa-trash-o"></em></a>
@@ -153,6 +157,9 @@
             </td>
             <td class="col col-1">
                 <input type="number" class="form-control qty-usage" />
+            </td>
+            <td class="col col-1">
+                <textarea class="form-control qty-notes"></textarea>
             </td>
             <td>
                 <a href="#" class="delete-suture-btn" title="Remove Suture"><em class="fa fa-trash-o"></em></a>

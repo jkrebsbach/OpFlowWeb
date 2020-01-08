@@ -70,7 +70,15 @@
             <th>
                 Reason Description
             </th>
+            <th>
+                Notes
+            </th>
             <th></th>
+            {{/ifvalue}}
+            {{#ifvalue ItemType value='ROOM'}}
+            <th class="col col-1">
+                Notes
+            </th>
             {{/ifvalue}}
         </tr>
     </thead>
@@ -143,8 +151,16 @@
                     <option value="10">Miscommunication</option>
                 </select>
             </td>
+            <td class="col col-1">
+                <textarea class="form-control qty-notes"></textarea>
+            </td>
             <td>
                 <button class="btn btn-info remove-item-btn" type="button" title="Remove this item for all counts">Remove</button>
+            </td>
+            {{/ifvalue}}
+            {{#ifvalue ItemType value='ROOM'}}
+            <td class="col col-1">
+                <textarea class="form-control qty-notes"></textarea>
             </td>
             {{/ifvalue}}
         </tr>
