@@ -152,7 +152,7 @@
                 </select>
             </td>
             <td class="col col-1">
-                <textarea class="form-control qty-notes"></textarea>
+                <textarea class="form-control qty-notes">{{Notes}}</textarea>
             </td>
             <td>
                 <button class="btn btn-info remove-item-btn" type="button" title="Remove this item for all counts">Remove</button>
@@ -160,7 +160,7 @@
             {{/ifvalue}}
             {{#ifvalue ItemType value='ROOM'}}
             <td class="col col-1">
-                <textarea class="form-control qty-notes"></textarea>
+                <textarea class="form-control qty-notes">{{Notes}}</textarea>
             </td>
             {{/ifvalue}}
         </tr>
