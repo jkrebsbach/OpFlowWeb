@@ -93,13 +93,13 @@
                     <!--  OPFLOW                                -->
                     <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
                     <!--
-    This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
-    /public/js/opflow/controller/cards.js
-    /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
-                                                                appropriate directory in /public/js/opflow/views following
-                                                                the example for the header for the cards page.
+                    This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+                    /public/js/opflow/controller/cards.js
+                    /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                                                appropriate directory in /public/js/opflow/views following
+                                                                                the example for the header for the cards page.
 
-    -->
+                    -->
                     <!--  -----------------------------------------------------------------------------------------------------------    -->
                     <!--  -----------------------------------------------------------------------------------------------------------    -->
 
@@ -177,6 +177,29 @@
         </footer>
 
 
+    </div>
+
+    <!-- please wait modal -->
+    <div class="modal" id="please-wait-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Please Wait...</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="count-header">
+                        Talking with database...
+                    </div>
+                    <div class="container">
+                        <div class="row">
+                            Please wait.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- =============== APP SCRIPTS ===============-->

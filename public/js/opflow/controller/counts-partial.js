@@ -809,7 +809,8 @@ define([
                     Manufacturer: $itemCountRow.find('.manufacturer').val(),
                     Size: $itemCountRow.find('.size').val(),
                     PackSize: $itemCountRow.find('.pack-size').val(),
-                    Quantity: $itemCountRow.find('.qty-usage').val()
+                    SetupAdded: $itemCountRow.find('.qty-setup-added').val(),
+                    Usage: $itemCountRow.find('.qty-usage').val()
                 };
 
                 if (suture.ItemID == '' && (suture.Manufacturer == '' ||
@@ -819,7 +820,7 @@ define([
                     proceed = false;
                     return false;
                 }
-                if (suture.Quantity == '') {
+                if (suture.SetupAdded == '' && suture.Usage == '') {
                     alert('Provide quantity used for all sutures');
                     proceed = false;
                     return false;
