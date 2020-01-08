@@ -801,7 +801,7 @@ define([
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
             surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, deletedSutures,
-                updatedAnswers, surgeryCpts, surgery.CountComments, function (data) {
+                updatedAnswers, surgeryCpts, surgery.CountComments, surgeryType, function (data) {
                 window.location.reload();
             });
         };
