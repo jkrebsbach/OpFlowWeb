@@ -41,7 +41,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             NeedleCount: null,
             LapCount: null,
             SpecimenCount: null,
-            CountComments: null
+            CountComments: null,
+            SurgeryCountType: null
         };
     }
 
@@ -88,6 +89,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.LapCount = source.LapCount;
             this.SpecimenCount = source.SpecimenCount;
             this.CountComments = source.CountComments;
+            this.SurgeryCountType = source.SurgeryCountType;
         },
 
         /**

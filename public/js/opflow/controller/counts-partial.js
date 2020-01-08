@@ -1126,6 +1126,8 @@ define([
         var setupItemCountTabs = function () {
             surgery.getCardItemCounts(surgeryId,
                 function (data) {
+                    surgery.map(data.Surgery);
+
                     // reset sliders
                     slidersObjects = {};
 
@@ -1181,6 +1183,7 @@ define([
                     });
 
                     $('#count-comments').val(surgery.CountComments);
+                    $('#surgery-count-type').val(surgery.SurgeryCountType);
 
                     // make appropriate tab active
                     if (activeCountTab == null)
