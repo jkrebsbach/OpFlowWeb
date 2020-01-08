@@ -62,6 +62,9 @@ define([
         $('body').append(countsModals);
         
         $('#counts-pnl').on('click', '.update-use-count-btn', function (e) {
+            $('#surgery-type-modal').modal('show');
+        });
+        $('#surgery-type-modal').on('click', '.update-use-count-btn', function (e) {
             updateSurgeryItemUseCounts();
         });
 
@@ -691,6 +694,12 @@ define([
         };
 
         var updateSurgeryItemUseCounts = function () {
+            var surgeryType = $('#surgery-count-type').val();
+            if (surgeryType == '') {
+                alert('Please provide surgery count type');
+                return;
+            }
+
             var updatedItemCounts = new Array();
             var updatedProposedCounts = new Array();
             var updatedInstrumentCounts = new Array();
