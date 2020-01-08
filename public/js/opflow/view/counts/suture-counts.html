@@ -29,7 +29,10 @@
                 Pack Size
             </th>
             <th>
-                Quantity
+                Opened
+            </th>
+            <th>
+                Used
             </th>
             <th></th>
         </tr>
@@ -49,7 +52,7 @@
                 &nbsp;
             </td>
             <td class="col col-1">
-                <select class="form-control manufacturer custom-item" {{#if this.ItemID}}disabled="disabled"{{/if}}>
+                <select class="form-control manufacturer custom-item" {{#if this.ItemID}} disabled="disabled" {{/if}}>
                     <option value=""></option>
                     <option value="C" {{#ifvalue Manufacturer value='C'}} selected="selected" {{/ifvalue}}>Covidien</option>
                     <option value="T" {{#ifvalue Manufacturer value='T'}} selected="selected" {{/ifvalue}}>Teleflex</option>
@@ -61,7 +64,7 @@
                 </select>
             </td>
             <td class="col col-1">
-                <select type="text" class="form-control size custom-item" {{#if this.ItemID}}disabled="disabled"{{/if}}>
+                <select type="text" class="form-control size custom-item" {{#if this.ItemID}} disabled="disabled" {{/if}}>
                     <option value=""></option>
                     <option value="3" {{#ifvalue Size value='3'}} selected="selected" {{/ifvalue}}>3-0</option>
                     <option value="4" {{#ifvalue Size value='4'}} selected="selected" {{/ifvalue}}>4-0</option>
@@ -70,7 +73,7 @@
                 </select>
             </td>
             <td class="col col-1 item-usage">
-                <select type="text" class="form-control pack-size custom-item" {{#if this.ItemID}}disabled="disabled"{{/if}}>
+                <select type="text" class="form-control pack-size custom-item" {{#if this.ItemID}} disabled="disabled" {{/if}}>
                     <option value=""></option>
                     <option value="1" {{#ifvalue PackSize value='1'}} selected="selected" {{/ifvalue}}>1</option>
                     <option value="2" {{#ifvalue PackSize value='2'}} selected="selected" {{/ifvalue}}>2</option>
@@ -80,7 +83,10 @@
                 </select>
             </td>
             <td class="col col-1">
-                <input type="number" class="form-control qty-usage" value="{{this.Quantity}}" />
+                <input type="number" class="form-control qty-setup-added" value="{{this.Opened}}" />
+            </td>
+            <td class="col col-1">
+                <input type="number" class="form-control qty-usage" value="{{this.Used}}" />
             </td>
             <td class="col col-1">
                 <a href="#" class="delete-suture-btn" title="Remove Suture"><em class="fa fa-trash-o"></em></a>
@@ -91,6 +97,7 @@
     <tfoot>
         <tr>
             <td colspan="5">TOTALS</td>
+            <td class="setup-added-grand-total">{{OpenedCount}}</td>
             <td class="usage-count-usage">{{UsageCount}}</td>
             <td></td>
         </tr>
@@ -140,6 +147,9 @@
                     <option value="10">10</option>
                     <option value="12">12</option>
                 </select>
+            </td>
+            <td class="col col-1">
+                <input type="number" class="form-control qty-setup-added" />
             </td>
             <td class="col col-1">
                 <input type="number" class="form-control qty-usage" />

@@ -276,12 +276,12 @@ define([
             $.each(itemRows,
                 function (index, itemRowElement) {
                     var $itemRow = $(itemRowElement);
-                    var $setupUsage = $itemRow.find('input.qty-setup');
+                    var $setup = $itemRow.find('input.qty-setup');
                     var $setupAdded = $itemRow.find('input.qty-setup-added');
                     var $qtyUsage = $itemRow.find('input.qty-usage');
 
                     var itemSetup = $itemRow.find('input.qty-setup').val();
-                    var setupQuantity = $setupUsage.data('slider-max');
+                    var setupQuantity = $setup.data('slider-max');
                     var itemSetupAdded = $setupAdded.val();
                     var itemUsage = $qtyUsage.val();
                     var itemQuantity = $qtyUsage.data('slider-max');
