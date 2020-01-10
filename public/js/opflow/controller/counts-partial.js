@@ -1270,13 +1270,6 @@ define([
                     item.SliderUsageLabels = sliderLabels + ']';
 
                     context.UsageCount += item.Usage;
-                    var setup = item.Setup + item.SetupAdded;
-                    var added = item.Usage - setup;
-                    if (added > 0) {
-                        context.AddedCount += added;
-                        item.Usage = setup;
-                        item.Added = added;
-                    }
                 }
             );
 
