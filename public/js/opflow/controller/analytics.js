@@ -429,7 +429,7 @@ define([
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
             if (type == 'PNG') {
-                analytics.countSummary(specialtyId,
+                analytics.supplyCount(specialtyId,
                     surgeonId,
                     roomGroupId,
                     cardId,
@@ -442,7 +442,7 @@ define([
                         $report.html(compiledReportOutputTemplate(data));
                     });
             } else {
-                analytics.countSummaryExport(specialtyId,
+                analytics.supplyCountExport(specialtyId,
                     surgeonId,
                     roomGroupId,
                     cardId,
