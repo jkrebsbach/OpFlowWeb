@@ -85,13 +85,13 @@
                     <!--  OPFLOW                                -->
                     <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
                     <!--
-                This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
-                /public/js/opflow/controller/cards.js
-                /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
-                                                                            appropriate directory in /public/js/opflow/views following
-                                                                            the example for the header for the cards page.
+                    This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+                    /public/js/opflow/controller/cards.js
+                    /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                                                appropriate directory in /public/js/opflow/views following
+                                                                                the example for the header for the cards page.
 
-                -->
+                    -->
                     <!--  -----------------------------------------------------------------------------------------------------------    -->
                     <!--  -----------------------------------------------------------------------------------------------------------    -->
 
@@ -109,7 +109,7 @@
                         <!--  OPFLOW                                 -->
                         <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
                         <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
-                     <!-- (as we do for example on the card.html page) is  -->
+                        <!-- (as we do for example on the card.html page) is  -->
                         <!--  at your discretion.  -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
@@ -198,6 +198,36 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
                     <button type="button" id="save-specialty-button" class="btn btn-success">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="add-procedure-group-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Procedure Group</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="new-procedure-properties">
+                        <div class="row">
+                            <div class="col col-3 col-lg-3">
+                                Procedure Group
+                            </div>
+                            <div class="col col-9 col-lg-9">
+                                <select class="form-control" id="new-procedure-group" >
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" id="save-procedure-group-button" class="btn btn-success">Create</button>
                 </div>
             </div>
         </div>

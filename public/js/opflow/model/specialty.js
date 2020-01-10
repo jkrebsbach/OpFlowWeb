@@ -114,8 +114,35 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 );
         },
 
+        addProcedureGroup: function (specialtyId, procedureGroupId, successCallback) {
+            opflowXhr.put(
+                '/api/specialty/procedureGroup?' +
+                $.param(
+                    {
+                        specialtyId: specialtyId,
+                        procedureGroupId: procedureGroupId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
 
-
+        removeProcedureGroup: function (specialtyId, procedureGroupId, successCallback) {
+            opflowXhr.delete(
+                '/api/specialty/procedureGroup?' +
+                $.param(
+                    {
+                        specialtyId: specialtyId,
+                        procedureGroupId: procedureGroupId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        }
 
     };
 });

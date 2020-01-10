@@ -10,6 +10,7 @@
             <th>
                 Description
             </th>
+            <th></th>
         </tr>
     </thead>
     <tbody id="listBody">
@@ -42,8 +43,18 @@
                 <td>
                     <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                     <a href="#" class="btn btn-xs btn-danger item-cancel">Cancel</a>
+                    <a href="#" class="btn btn-xs btn-info add-procedure-group">Add Procedure Group</a>
                 </td>
             </tr>
+            {{#each ProcedureGroups}}
+            <tr data-group-id="{{ProcedureGroupID}}">
+                <td colspan="2"></td>
+                <td>{{ProcedoureGroupName}}</td>
+                <td class="col col-1 col-lg-1">
+                    <a href="#" class="remove-procedure-group"><em class="fa fa-trash"></em></a>
+                </td>
+            </tr>
+            {{/each}}
         {{/each}}
       <!--  -->
     </tbody>

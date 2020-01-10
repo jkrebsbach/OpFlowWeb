@@ -2,27 +2,85 @@
  * /useradmin.html page.
  */
 define(['jquery', 
-        'handlebars', 
-        'moment',
-        'datepicker',  
-        'opflow/model/specialty',  
-        'text!opflow/view/specialtyadmin/app-content-header.html', 
-        'text!opflow/view/specialtyadmin/list.html' ], 
-    function($, hbr, moment, datepicker, specialty, template, listTemplate) {
+    'handlebars', 
+    'moment',
+    'datepicker',
+    'opflow/model/cards',  
+    'opflow/model/specialty',  
+    'text!opflow/view/specialtyadmin/app-content-header.html', 
+    'text!opflow/view/specialtyadmin/list.html' ], 
+    function($, hbr, moment, datepicker, cards, specialty, template, listTemplate) {
 
     
     /**
      * Initialize the page.
      * @return void
      */
-        var init = function() {
+        var init = function () {
 
             $('.action-buttons-table').on("click", '#new-specialty-button', function () {
                 showNewSpecialtyModal();
             });
 
+            $('#add-procedure-group-modal').on("click", '#save-procedure-group-button', function (e) {
+                e.preventDefault();
+
+                var specialtyId = $(this).data('specialty');
+                saveNewProcedureGroup(specialtyId);
+            });
+
             $('#add-specialty-modal').on("click", '#save-specialty-button', function () {
                 saveNewSpecialty();
+            });
+
+            // Save Item button clicked
+            $('#search-list-target').on('click', '.item-save', function (e) {
+                // Update the user interface
+                e.preventDefault();
+
+                var $this = $(this);
+                var $editRow = $this.closest('tr');
+                var $readRow = $editRow.prev();
+                var specialtyId = $editRow.data('item-id');
+
+                $editRow.addClass('hidden');
+                $readRow.removeClass('hidden');
+
+                // Persist the changes to the database.
+                var specialtyName = $editRow.find('.item-edit-specialtyName').val();
+                var specialtyDescription = $editRow.find('.item-edit-specialtyDescription').val();
+                specialty.editSpecialty(specialtyId, specialtyName, specialtyDescription, function (data) {
+                    getListOfSpecialties();
+                });
+            });
+
+            // Discard Edits button clicked
+            $('#search-list-target').on('click', '.item-cancel', function (e) {
+                e.preventDefault();
+
+                var $this = $(this);
+                var $editRow = $this.closest('tr');
+                var $readRow = $editRow.prev();
+
+                $editRow.addClass('hidden');
+                $readRow.removeClass('hidden');
+            });
+
+            // Discard Edits button clicked
+            $('#search-list-target').on('click', '.add-procedure-group', function (e) {
+                e.preventDefault();
+
+                var specialtyId = $(this).closest('tr').data('item-id');
+                showNewProcedureGroupModal(specialtyId);
+            });
+
+            // Discard Edits button clicked
+            $('#search-list-target').on('click', '.remove-procedure-group', function (e) {
+                e.preventDefault();
+
+                var specialtyId = $(this).closest('tr').data('item-id');
+                var procedureGroupId = $(this).data('item-id');
+                removeProcedureGroup(specialtyId, procedureGroupId);
             });
 
             // Event handler to edit card items
@@ -34,9 +92,8 @@ define(['jquery',
             $('#content-app-heading').html(compiledHeader(context));
 
             getListOfSpecialties();
-
-            
-        }
+            getListOfProcedureGroups();
+        };
 
         var getListOfSpecialties = function() {
             specialty.get(
@@ -52,6 +109,21 @@ define(['jquery',
             );
         };
 
+        var getListOfProcedureGroups = function () {
+            var $procedureGroup = $('#new-procedure-group');
+            $procedureGroup.empty();
+
+            cards.getCategories(
+                function (data) {
+                    $.each(data, function (idx, procedureGroup) {
+                        $procedureGroup.append(`<option value="${procedureGroup.CategoryID}"> 
+                                       ${procedureGroup.CategoryName} 
+                                  </option>`); 
+                    });
+                }
+            );
+        };
+
         /**
          * Allow administrators to edit a specialty.
          * @param e
@@ -61,33 +133,9 @@ define(['jquery',
             var $this = $(this);
             var $readRow = $this.parent().parent();
             var $editRow = $readRow.next();
-            var specialtyId = $editRow.data('item-id');
+
             $readRow.addClass('hidden');
-            $editRow
-                .removeClass('hidden')
-
-                // Save Item button clicked
-                .on('click', '.item-save', function (e) {
-
-                    // Update the user interface
-                    e.preventDefault();
-                    $editRow.addClass('hidden');
-                    $readRow.removeClass('hidden');
-
-                    // Persist the changes to the database.
-                    var specialtyName = $editRow.find('.item-edit-specialtyName').val();
-                    var specialtyDescription = $editRow.find('.item-edit-specialtyDescription').val();
-                    specialty.editSpecialty(specialtyId, specialtyName, specialtyDescription, function (data) {
-                        getListOfSpecialties();
-                    });
-                })
-
-                // Discard Edits button clicked
-                .on('click', '.item-cancel', function (e) {
-                    e.preventDefault();
-                    $editRow.addClass('hidden');
-                    $readRow.removeClass('hidden');
-                });
+            $editRow.removeClass('hidden');
         };
 
         var showNewSpecialtyModal = function () {
@@ -98,7 +146,14 @@ define(['jquery',
             $('#add-specialty-modal').modal('show');
         };
 
-        var saveNewSpecialty = function() {
+        var showNewProcedureGroupModal = function (specialtyId) {
+            $('#new-procedure-group').val('');
+            
+            $('#save-procedure-group-button').data('specialty', specialtyId);
+            $('#add-procedure-group-modal').modal('show');
+        };
+
+        var saveNewSpecialty = function () {
             var specialtyName = $('#new-specialty-name').val();
             var specialtyDescription = $('#new-specialty-description').val();
 
@@ -108,7 +163,28 @@ define(['jquery',
                 // refresh user table as appropriate
                 getListOfSpecialties();
             });
-        }
+        };
+
+        var saveNewProcedureGroup = function (specialtyId) {
+            var procedureGroupId = $('#new-procedure-group').val();
+            if (procedureGroupId == null || procedureGroupId == '') {
+                alert('Please select procedure group');
+                return;
+            }
+
+            $('#add-procedure-group-modal').modal('hide');
+            specialty.addProcedureGroup(specialtyId, procedureGroupId, function (data) {
+                // refresh user table as appropriate
+                getListOfSpecialties();
+            });
+        };
+
+        var removeProcedureGroup = function (specialtyId, procedureGroupId) {
+            specialty.removeProcedureGroup(specialtyId, procedureGroupId, function (data) {
+                // refresh user table as appropriate
+                getListOfSpecialties();
+            });
+        };
 
     // Initialize the page.
     init();
