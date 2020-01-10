@@ -41,7 +41,7 @@
     <tbody id="suture-body">
         {{#each this.SutureCounts}}
         <tr data-id="{{this.SutureID}}" class="suture-usage-count usage-count">
-            <td class="col col-3 col-lg-3 item-description">
+            <td class="col col-2 col-lg-2 item-description">
                 <select class="select2 description initializable" data-original-value="{{this.ItemID}}">
                     <option value=""></option>
                     {{#each ../Sutures}}
@@ -67,10 +67,15 @@
             <td class="col col-1">
                 <select type="text" class="form-control size custom-item" {{#if this.ItemID}} disabled="disabled" {{/if}}>
                     <option value=""></option>
+                    <option value="3" {{#ifvalue Size value='1'}} selected="selected" {{/ifvalue}}>1-0</option>
+                    <option value="3" {{#ifvalue Size value='2'}} selected="selected" {{/ifvalue}}>2-0</option>
                     <option value="3" {{#ifvalue Size value='3'}} selected="selected" {{/ifvalue}}>3-0</option>
                     <option value="4" {{#ifvalue Size value='4'}} selected="selected" {{/ifvalue}}>4-0</option>
                     <option value="5" {{#ifvalue Size value='5'}} selected="selected" {{/ifvalue}}>5-0</option>
                     <option value="6" {{#ifvalue Size value='6'}} selected="selected" {{/ifvalue}}>6-0</option>
+                    <option value="6" {{#ifvalue Size value='7'}} selected="selected" {{/ifvalue}}>7-0</option>
+                    <option value="6" {{#ifvalue Size value='8'}} selected="selected" {{/ifvalue}}>8-0</option>
+                    <option value="6" {{#ifvalue Size value='9'}} selected="selected" {{/ifvalue}}>9-0</option>
                 </select>
             </td>
             <td class="col col-1 item-usage">
@@ -89,7 +94,7 @@
             <td class="col col-1">
                 <input type="number" class="form-control qty-usage" value="{{this.Used}}" />
             </td>
-            <td class="col col-1">
+            <td class="col col-2">
                 <textarea class="form-control qty-notes">{{this.Notes}}</textarea>
             </td>
             <td class="col col-1">
@@ -110,7 +115,7 @@
 <div id="suture-usage-template" style="display: none;">
     <table>
         <tr class="suture-usage-count usage-count">
-            <td class="col col-3 col-lg-3 item-description">
+            <td class="col col-2 col-lg-2 item-description">
                 <select class="description">
                     <option value=""></option>
                     {{#each Sutures}}
@@ -136,10 +141,15 @@
             <td class="col col-1">
                 <select class="form-control size custom-item">
                     <option value=""></option>
+                    <option value="1">1-0</option>
+                    <option value="2">2-0</option>
                     <option value="3">3-0</option>
                     <option value="4">4-0</option>
                     <option value="5">5-0</option>
                     <option value="6">6-0</option>
+                    <option value="7">7-0</option>
+                    <option value="8">8-0</option>
+                    <option value="9">9-0</option>
                 </select>
             </td>
             <td class="col col-1 item-usage">
@@ -158,7 +168,7 @@
             <td class="col col-1">
                 <input type="number" class="form-control qty-usage" />
             </td>
-            <td class="col col-1">
+            <td class="col col-2">
                 <textarea class="form-control qty-notes"></textarea>
             </td>
             <td>
