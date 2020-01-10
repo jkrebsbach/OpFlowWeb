@@ -13,6 +13,7 @@ define([
     'opflow/model/analytics',
     'opflow/model/cards',
     'text!opflow/view/analytics/count-summary-template.html',
+    'text!opflow/view/analytics/supply-count-template.html',
     'text!opflow/view/analytics/tray-consolidation-template.html',
     'text!opflow/view/analytics/tray-consolidation-list.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
@@ -50,6 +51,7 @@ define([
     analytics,
     cards,
     countSummaryTemplate,
+    supplyCountTemplate,
     trayConsolidationTemplate,
     trayConsolidationList,
     trayRationalizationTemplate,
@@ -78,6 +80,7 @@ define([
 ) {
     
     var compiledCountSummary = hbr.compile(countSummaryTemplate);
+    var compiledSupplyCount = hbr.compile(supplyCountTemplate);
     var compiledTrayConsolidation = hbr.compile(trayConsolidationTemplate);
     var compiledTrayConsolidationList = hbr.compile(trayConsolidationList);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
@@ -125,6 +128,7 @@ define([
             caseProfiles = data.Parameters.CaseProfiles;
 
             renderCountSummary(data);
+            renderSupplyCount(data);
             renderCountSummaryByCard(data);
             renderTrayConsolidation(data);
             renderTrayRationalization(data);
@@ -392,7 +396,68 @@ define([
                     download(data, filename, contentType);
                 });
         }
-    };
+        };
+
+        var renderSupplyCount = function (data) {
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Count"]');
+            $countSummary.html(compiledSupplyCount(data.Parameters));
+            $countSummary.find('.select2').select2({ width: '400px' })
+                .on('change', refreshSupplyCountData);
+
+            $countSummary.on('click', '.run-report', renderSupplyCountData);
+        };
+
+        var refreshSupplyCountData = function () {
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Count"]');
+            var specialtyId = $countSummary.find('.rationalization-specialty').val();
+            var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+
+            refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
+            refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+        };
+
+        var renderSupplyCountData = function () {
+            var $target = $(this);
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Count"]');
+            var specialtyId = $countSummary.find('.rationalization-specialty').val();
+            var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+            var roomGroupId = $countSummary.find('.rationalization-room-group').val();
+            var cardId = $countSummary.find('.rationalization-card').val();
+            var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
+            var order = $countSummary.find('.rationalization-order').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.countSummary(specialtyId,
+                    surgeonId,
+                    roomGroupId,
+                    cardId,
+                    cardCategoryId,
+                    order,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $countSummary.find('.count-summary-pnl');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.countSummaryExport(specialtyId,
+                    surgeonId,
+                    roomGroupId,
+                    cardId,
+                    cardCategoryId,
+                    order,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Count Summary.' + type;
+                        var contentType = 'data: application/' + type;
+                        download(data, filename, contentType);
+                    });
+            }
+        };
 
     var renderCountSummaryByCard = function(data) {
          var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
