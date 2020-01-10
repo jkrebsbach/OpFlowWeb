@@ -46,10 +46,11 @@
                     <a href="#" class="btn btn-xs btn-info add-procedure-group">Add Procedure Group</a>
                 </td>
             </tr>
-            {{#each ProcedureGroups}}
-            <tr data-group-id="{{ProcedureGroupID}}">
-                <td colspan="2"></td>
-                <td>{{ProcedoureGroupName}}</td>
+            {{#each CardCategories}}
+            <tr data-specialty-id="{{SpecialtyID}}" data-group-id="{{CardCategoryID}}">
+                <td></td>
+                <td>Procedure Group:</td>
+                <td>{{CategoryName}}</td>
                 <td class="col col-1 col-lg-1">
                     <a href="#" class="remove-procedure-group"><em class="fa fa-trash"></em></a>
                 </td>

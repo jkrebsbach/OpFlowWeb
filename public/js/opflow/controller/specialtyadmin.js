@@ -78,8 +78,8 @@ define(['jquery',
             $('#search-list-target').on('click', '.remove-procedure-group', function (e) {
                 e.preventDefault();
 
-                var specialtyId = $(this).closest('tr').data('item-id');
-                var procedureGroupId = $(this).data('item-id');
+                var specialtyId = $(this).closest('tr').data('specialty-id');
+                var procedureGroupId = $(this).closest('tr').data('group-id');
                 removeProcedureGroup(specialtyId, procedureGroupId);
             });
 
@@ -180,6 +180,10 @@ define(['jquery',
         };
 
         var removeProcedureGroup = function (specialtyId, procedureGroupId) {
+            var proceed = confirm('Remove this procedure group from the specialty?');
+            if (!proceed)
+                return;
+
             specialty.removeProcedureGroup(specialtyId, procedureGroupId, function (data) {
                 // refresh user table as appropriate
                 getListOfSpecialties();
