@@ -469,6 +469,8 @@ define([
             $countSummary.find('.select2').select2({ width: '400px' })
                 .on('change', refreshSupplyDistributionData);
 
+            $countSummary.find('.filter-switch').on('click', updateSupplyDistributionToggles);
+
             $countSummary.on('click', '.run-report', renderSupplyDistributionData);
         };
 
@@ -481,6 +483,25 @@ define([
             refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
         };
 
+        var updateSupplyDistributionToggles = function (e) {
+            var $supplyDistribution = $('#report-content').find('.embedded-report[data-report="Supply Distribution"]');
+            var $target = $(this);
+
+            var type = $target.data('type');
+            var value = $target.data('value');
+
+            var $checks = $supplyDistribution.find('.filter-switch[data-type="' + type + '"]');
+            $.each($checks, function (idx, dom) {
+                if ($(dom).data('value') != value) {
+                    dom.checked = false;
+                }
+            });
+
+            if (!$target.is(':checked')) {
+                $checks[0].checked = true;
+            }
+        };
+
         var renderSupplyDistributionData = function () {
             var $target = $(this);
             var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Distribution"]');
@@ -488,6 +509,8 @@ define([
             var surgeonId = $countSummary.find('.rationalization-surgeon').val();
             var cardId = $countSummary.find('.rationalization-card').val();
             var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
+            var cardFilter = $countSummary.find('.filter-switch[data-type="card"]:checked').data('value');
+            var surgeonFilter = $countSummary.find('.filter-switch[data-type="surgeon"]:checked').data('value');
             var group = $countSummary.find('.rationalization-group').val();
 
             var type = $target.data('type');
@@ -497,6 +520,7 @@ define([
                     surgeonId,
                     cardId,
                     cardCategoryId,
+                    cardFilter, surgeonFilter,
                     group,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
@@ -511,6 +535,7 @@ define([
                     surgeonId,
                     cardId,
                     cardCategoryId,
+                    cardFilter, surgeonFilter,
                     group,
                     type,
                     function (data) {

@@ -52,7 +52,8 @@ define([
             );
         },
 
-        supplyDistribution: function (specialtyId, surgeonId, cardId, cardCategoryId, group, successCallback) {
+        supplyDistribution: function (specialtyId, surgeonId, cardId, cardCategoryId, 
+            cardFilter, surgeonFilter, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/supplyDistribution',
                 {
@@ -60,6 +61,8 @@ define([
                     surgeonId: surgeonId,
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
+                    cardFilter: cardFilter,
+                    surgeonFilter: surgeonFilter,
                     group: group
                 },
                 successCallback
@@ -417,7 +420,7 @@ define([
             );
         },
 
-        supplyDistributionExport: function (specialtyId, surgeonId, cardId, cardCategoryId, group, type, successCallback) {
+        supplyDistributionExport: function (specialtyId, surgeonId, cardId, cardCategoryId, cardFilter, surgeonFilter, group, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/supplyDistribution/' + type,
                 {
@@ -426,6 +429,8 @@ define([
                     roomGroupId: roomGroupId,
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
+                    cardFilter: cardFilter,
+                    surgeonFilter: surgeonFilter,
                     group: group
                 },
                 successCallback
