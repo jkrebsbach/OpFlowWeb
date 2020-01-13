@@ -14,6 +14,7 @@ define([
     'opflow/model/cards',
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/supply-count-template.html',
+    'text!opflow/view/analytics/supply-distribution-template.html',
     'text!opflow/view/analytics/tray-consolidation-template.html',
     'text!opflow/view/analytics/tray-consolidation-list.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
@@ -51,7 +52,8 @@ define([
     analytics,
     cards,
     countSummaryTemplate,
-    supplyCountTemplate,
+        supplyCountTemplate,
+        supplyDistributionTemplate,
     trayConsolidationTemplate,
     trayConsolidationList,
     trayRationalizationTemplate,
@@ -81,6 +83,7 @@ define([
     
     var compiledCountSummary = hbr.compile(countSummaryTemplate);
     var compiledSupplyCount = hbr.compile(supplyCountTemplate);
+    var compiledSupplyDistribution = hbr.compile(supplyDistributionTemplate);
     var compiledTrayConsolidation = hbr.compile(trayConsolidationTemplate);
     var compiledTrayConsolidationList = hbr.compile(trayConsolidationList);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
@@ -93,8 +96,8 @@ define([
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
     var compiledTrayConcordanceReport = hbr.compile(trayConcordanceReportTemplate);
     var compiledTrayConcordanceReportSummary = hbr.compile(trayConcordanceReportSummary);
-        var compiledSupplyConcordanceReport = hbr.compile(supplyConcordanceReportTemplate);
-        var compiledSupplyConcordanceReportSummary = hbr.compile(supplyConcordanceReportSummary);
+    var compiledSupplyConcordanceReport = hbr.compile(supplyConcordanceReportTemplate);
+    var compiledSupplyConcordanceReportSummary = hbr.compile(supplyConcordanceReportSummary);
     var compiledReportTemplate = hbr.compile(reportTemplate);
     var compiledServiceLineReview = hbr.compile(serviceLineReview);
     var compiledServiceLineReviewSummary = hbr.compile(serviceLineReviewSummary);
@@ -129,6 +132,7 @@ define([
 
             renderCountSummary(data);
             renderSupplyCount(data);
+            renderSupplyDistribution(data);
             renderCountSummaryByCard(data);
             renderTrayConsolidation(data);
             renderTrayRationalization(data);
@@ -441,6 +445,64 @@ define([
                     });
             } else {
                 analytics.supplyCountExport(specialtyId,
+                    surgeonId,
+                    cardId,
+                    cardCategoryId,
+                    group,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Count Summary.' + type;
+                        var contentType = 'data: application/' + type;
+                        download(data, filename, contentType);
+                    });
+            }
+        };
+
+        var renderSupplyDistribution = function (data) {
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Distribution"]');
+            $countSummary.html(compiledSupplyDistribution(data.Parameters));
+            $countSummary.find('.select2').select2({ width: '400px' })
+                .on('change', refreshSupplyDistributionData);
+
+            $countSummary.on('click', '.run-report', renderSupplyDistributionData);
+        };
+
+        var refreshSupplyDistributionData = function () {
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Distribution"]');
+            var specialtyId = $countSummary.find('.rationalization-specialty').val();
+            var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+
+            refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
+            refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+        };
+
+        var renderSupplyDistributionData = function () {
+            var $target = $(this);
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Distribution"]');
+            var specialtyId = $countSummary.find('.rationalization-specialty').val();
+            var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+            var cardId = $countSummary.find('.rationalization-card').val();
+            var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
+            var group = $countSummary.find('.rationalization-group').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.supplyDistribution(specialtyId,
+                    surgeonId,
+                    cardId,
+                    cardCategoryId,
+                    group,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $countSummary.find('.supply-distribution-pnl');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.supplyDistributionExport(specialtyId,
                     surgeonId,
                     cardId,
                     cardCategoryId,

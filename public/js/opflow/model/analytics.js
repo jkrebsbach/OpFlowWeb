@@ -52,6 +52,20 @@ define([
             );
         },
 
+        supplyDistribution: function (specialtyId, surgeonId, cardId, cardCategoryId, group, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/supplyDistribution',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    cardId: cardId,
+                    cardCategoryId: cardCategoryId,
+                    group: group
+                },
+                successCallback
+            );
+        },
+
         countSummaryByCard: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/countSummaryByCard',
@@ -391,6 +405,21 @@ define([
         supplyCountExport: function (specialtyId, surgeonId, cardId, cardCategoryId, group, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/supplyCount/' + type,
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    roomGroupId: roomGroupId,
+                    cardId: cardId,
+                    cardCategoryId: cardCategoryId,
+                    group: group
+                },
+                successCallback
+            );
+        },
+
+        supplyDistributionExport: function (specialtyId, surgeonId, cardId, cardCategoryId, group, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/supplyDistribution/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
