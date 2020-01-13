@@ -421,20 +421,18 @@ define([
             var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Count"]');
             var specialtyId = $countSummary.find('.rationalization-specialty').val();
             var surgeonId = $countSummary.find('.rationalization-surgeon').val();
-            var roomGroupId = $countSummary.find('.rationalization-room-group').val();
             var cardId = $countSummary.find('.rationalization-card').val();
             var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
-            var order = $countSummary.find('.rationalization-order').val();
+            var group = $countSummary.find('.rationalization-group').val();
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
             if (type == 'PNG') {
                 analytics.supplyCount(specialtyId,
                     surgeonId,
-                    roomGroupId,
                     cardId,
                     cardCategoryId,
-                    order,
+                    group,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -444,10 +442,9 @@ define([
             } else {
                 analytics.supplyCountExport(specialtyId,
                     surgeonId,
-                    roomGroupId,
                     cardId,
                     cardCategoryId,
-                    order,
+                    group,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
