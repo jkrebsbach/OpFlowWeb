@@ -15,6 +15,7 @@ define([
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/supply-count-template.html',
     'text!opflow/view/analytics/supply-distribution-template.html',
+    'text!opflow/view/analytics/supply-distribution-summary.html',
     'text!opflow/view/analytics/tray-consolidation-template.html',
     'text!opflow/view/analytics/tray-consolidation-list.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
@@ -54,6 +55,7 @@ define([
     countSummaryTemplate,
         supplyCountTemplate,
         supplyDistributionTemplate,
+        supplyDistributionSummary,
     trayConsolidationTemplate,
     trayConsolidationList,
     trayRationalizationTemplate,
@@ -84,6 +86,7 @@ define([
     var compiledCountSummary = hbr.compile(countSummaryTemplate);
     var compiledSupplyCount = hbr.compile(supplyCountTemplate);
     var compiledSupplyDistribution = hbr.compile(supplyDistributionTemplate);
+    var compiledSupplyDistributionSummary = hbr.compile(supplyDistributionSummary);
     var compiledTrayConsolidation = hbr.compile(trayConsolidationTemplate);
     var compiledTrayConsolidationList = hbr.compile(trayConsolidationList);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
@@ -499,7 +502,9 @@ define([
                         $('#please-wait-modal').modal('hide');
 
                         var $report = $countSummary.find('.supply-distribution-pnl');
-                        $report.html(compiledReportOutputTemplate(data));
+                        var $summary = $countSummary.find('#supply-distribution-report-summary');
+                        $report.html(compiledReportOutputTemplate(data.Images));
+                        $summary.html(compiledSupplyDistributionSummary(data.Summary));
                     });
             } else {
                 analytics.supplyDistributionExport(specialtyId,
