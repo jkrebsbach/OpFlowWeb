@@ -17,12 +17,6 @@
             {{/each}}
         </select>
     </div>
-</div>
-<div class="row">
-    <div class="col col-2 col-lg-2">
-        Card
-        <select class="rationalization-card select2" multiple="multiple"></select>
-    </div>
     <div class="col col-2 col-lg-2">
         Procedure Group
         <select class="rationalization-card-category select2" multiple="multiple">
@@ -32,17 +26,100 @@
             {{/each}}
         </select>
     </div>
+</div>
+<div class="row">
     <div class="col col-2 col-lg-2">
-        Group By
-        <select class="rationalization-group select2">
+    </div>
+    <div class="col col-2 col-lg-2">
+        Item Category
+        <select class="rationalization-item-category select2" multiple="multiple"></select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Item Name
+        <select class="rationalization-item select2">
             <option value="specialty">Service Line</option>
             <option value="procedure">Procedure Group</option>
             <option value="surgeon">Surgeon</option>
         </select>
     </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Total Num Supplies Affected
+        <input type="number" />
+    </div>
+</div>
+<div class="row">
+    <div class="col col-4 col-lg-4">
+        Total Surgeons affected (with counts)
+        <input type="number" />
+    </div>
+    <div class="col col-4 col-lg-4">
+        Total Surgeons affected (without counts)
+        <input type="number" />
+    </div>
+</div>
+<div class="row">
+    <div class="col col-4 col-lg-4">
+        Total Cards affected (with counts)
+        <input type="number" />
+    </div>
+    <div class="col col-4 col-lg-4">
+        Total Cards affected (without counts)
+        <input type="number" />
+    </div>
     <div class="col col-2 col-lg-2">
         <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
         <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Surgeons with counts
+        <label class="switch switch-sm">
+            <input type="checkbox" class="switch-procedure-active">
+            <span></span>
+        </label>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Surgeons without counts
+        <label class="switch switch-sm">
+            <input type="checkbox" class="switch-procedure-active">
+            <span></span>
+        </label>
+    </div>
+    <div class="col col-2 col-lg-2">
+        All surgeons
+        <label class="switch switch-sm">
+            <input type="checkbox" checked="checked" class="switch-procedure-active">
+            <span></span>
+        </label>
+    </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Cards with counts
+        <label class="switch switch-sm">
+            <input type="checkbox" class="switch-procedure-active">
+            <span></span>
+        </label>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Cards without counts
+        <label class="switch switch-sm">
+            <input type="checkbox" class="switch-procedure-active">
+            <span></span>
+        </label>
+    </div>
+    <div class="col col-2 col-lg-2">
+        All Cards
+        <label class="switch switch-sm">
+            <input type="checkbox" checked="checked" class="switch-procedure-active">
+            <span></span>
+        </label>
+    </div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success filter-report">Filter</button>
     </div>
 </div>
 <div class="supply-distribution-pnl"></div>
