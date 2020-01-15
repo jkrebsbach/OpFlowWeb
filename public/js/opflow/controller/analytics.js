@@ -297,7 +297,9 @@ define([
             return { id: el[0].CardCategoryID, text: el[0].CategoryName };
         });
 
-        $procedureGroupSelect.select2({ 'data': data });
+        $procedureGroupSelect.select2({
+            'data': data, width: '400px'
+        });
 
         $procedureGroupSelect.val('');
         $procedureGroupSelect.trigger('change');
