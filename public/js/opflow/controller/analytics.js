@@ -114,6 +114,8 @@ define([
     var compiledVendorTrayConcordanceTemplate = hbr.compile(vendorTrayConcordanceTemplate);
     
     var surgeons;
+    var specialties;
+    var procedureGroups;
     var proposedTrays;
     var caseProfiles;
 
@@ -130,6 +132,8 @@ define([
             $('#report-content').html(compiledReportTemplate(data));
 
             surgeons = data.Parameters.Surgeons;
+            specialties = data.Parameters.Specialties;
+            procedureGroups = data.Parameters.CardCategories;
             proposedTrays = data.Parameters.ProposedTrays;
             caseProfiles = data.Parameters.CaseProfiles;
 
@@ -269,6 +273,36 @@ define([
         $cardSelect.trigger('change');
     };
 
+    var refreshProcedureGroup = function (specialtyId, $procedureGroupSelect) {
+        var specialty = $procedureGroupSelect.data('specialty-id');
+
+        if ($(specialtyId).not(specialty).length === 0 && $(specialty).not(specialtyId).length === 0)
+            return;
+
+        $procedureGroupSelect.data('specialty-id', specialtyId).html('');
+
+        var filterProcs = new Array();
+        if (specialtyId == '' || specialtyId == null) {
+            filterProcs = procedureGroups;
+        } else {
+            $.each(specialties, function (idx, specialty) {
+                if (specialtyId.includes(specialty.SpecialtyID.toString())) {
+                    filterProcs = filterProcs.concat(specialty.CardCategories);
+                }
+            });
+        }
+
+        var groupProcs = _.groupBy(filterProcs, 'CardCategoryID');
+        var data = _.map(groupProcs, function (el) {
+            return { id: el[0].CardCategoryID, text: el[0].CategoryName };
+        });
+
+        $procedureGroupSelect.select2({ 'data': data });
+
+        $procedureGroupSelect.val('');
+        $procedureGroupSelect.trigger('change');
+    };
+
     var refreshUsedCard = function(surgeonId, trayId, categoryId, $cardSelect) {
         var surgeon = $cardSelect.data('surgeon-id');
         var tray = $cardSelect.data('tray-id');
@@ -360,6 +394,7 @@ define([
     
         refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+        refreshProcedureGroup(specialtyId, $countSummary.find('.rationalization-card-category'));
     };
     
     var renderCountSummaryData = function() {
@@ -421,6 +456,7 @@ define([
 
             refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
             refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+            refreshProcedureGroup(specialtyId, $countSummary.find('.rationalization-card-category'));
         };
 
         var renderSupplyCountData = function () {
@@ -481,6 +517,7 @@ define([
 
             refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
             refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+            refreshProcedureGroup(specialtyId, $countSummary.find('.rationalization-card-category'));
         };
 
         var updateSupplyDistributionToggles = function (e) {
@@ -564,6 +601,7 @@ define([
         
         refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
         refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+        refreshProcedureGroup(specialtyId, $countSummary.find('.rationalization-card-category'));
     };
 
     var renderCountSummaryByCardData = function () {
@@ -1162,6 +1200,7 @@ define([
 
             refreshSurgeon(specialtyId, $disposableUsage.find('.rationalization-surgeon'));
             refreshCard(surgeonId, $disposableUsage.find('.rationalization-card'));
+            refreshProcedureGroup(specialtyId, $disposableUsage.find('.rationalization-card-category'));
         };
 
         var renderDisposableUsageData = function () {
@@ -1386,6 +1425,7 @@ define([
 
             refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
             refreshUsedCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
+            refreshProcedureGroup(specialtyId, $concordanceReport.find('.rationalization-card-category'));
         };
 
         var renderSupplyConcordanceReportData = function () {
@@ -1455,6 +1495,7 @@ define([
         
         refreshSurgeon(specialtyId, $supplyWaste.find('.rationalization-surgeon'));
         refreshUsedCard(surgeonId, null, null, $supplyWaste.find('.rationalization-card'));
+        refreshProcedureGroup(specialtyId, $supplyWaste.find('.rationalization-card-category'));
     };
 
     var renderSupplyWasteData = function() {
@@ -1523,6 +1564,7 @@ define([
 
             refreshSurgeon(specialtyId, $serviceLine.find('.rationalization-surgeon'));
             refreshUsedCard(surgeonId, null, null, $serviceLine.find('.rationalization-card'));
+            refreshProcedureGroup(specialtyId, $serviceLine.find('.rationalization-card-category'));
         };
 
         var updateServiceLineReviewToggles = function (e) {
@@ -1635,6 +1677,7 @@ define([
         
         refreshSurgeon(specialtyId, $supplyOpen.find('.rationalization-surgeon'));
         refreshUsedCard(surgeonId, null, null, $supplyOpen.find('.rationalization-card'));
+        refreshProcedureGroup(specialtyId, $supplyOpen.find('.rationalization-card-category'));
     };
 
     var renderSupplyOpenData = function() {
@@ -1715,6 +1758,7 @@ define([
 
         refreshSurgeon(specialtyId, $supplyUsage.find('.rationalization-surgeon'));
         refreshUsedCard(surgeonId, null, null, $supplyUsage.find('.rationalization-card'));
+        refreshProcedureGroup(specialtyId, $supplyUsage.find('.rationalization-card-category'));
     };
 
     var renderSupplyUsageVarianceData = function () {
@@ -1781,6 +1825,7 @@ define([
         var specialtyId = $supplyCost.find('.rationalization-specialty').val();
         
         refreshSurgeon(specialtyId, $supplyCost.find('.rationalization-surgeon'));
+        refreshProcedureGroup(specialtyId, $supplyCost.find('.rationalization-card-category'));
     };
 
     var renderSupplyCostData = function() {
@@ -1837,6 +1882,7 @@ define([
             var specialtyId = $supplyCost.find('.rationalization-specialty').val();
 
             refreshSurgeon(specialtyId, $supplyCost.find('.rationalization-surgeon'));
+            refreshProcedureGroup(specialtyId, $supplyCost.find('.rationalization-card-category'));
         };
 
         var renderSupplySavingsData = function () {
@@ -1895,6 +1941,7 @@ define([
         
         refreshSurgeon(specialtyId, $cardRedundancy.find('.rationalization-surgeon'));
         refreshCard(surgeonId, $cardRedundancy.find('.rationalization-card'));
+        refreshProcedureGroup(specialtyId, $cardRedundancy.find('.rationalization-card-category'));
     };
 
     var renderCardRedundancyData = function() {
