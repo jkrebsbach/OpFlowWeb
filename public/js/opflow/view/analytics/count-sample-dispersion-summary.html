@@ -4,8 +4,6 @@
             <th class="col col-sm-1">Specialty</th>
             <th class="col col-sm-1">Surgeon</th>
             <th class="col col-sm-1">Card</th>
-            <th class="col col-sm-1">Card Counts</th>
-            <th class="col col-sm-1">Tray</th>
             <th class="col col-sm-1">Item</th>
         </tr>
     </thead>
@@ -15,19 +13,17 @@
             <td>{{Specialty}}</td>
             <td>{{Surgeon}}</td>
             <td># Pref Cards: {{Cards.length}}</td>
-            <td colspan="3"></td>
+            <td></td>
         </tr>
             {{#each Cards}}
             <tr>
                 <td colspan="2"></td>
                 <td>{{Card}}</td>
-                <td>{{CardCount}}</td>
-                <td colspan="3"></td>
+                <td># Counts: {{CardCount}}</td>
             </tr>
                 {{#each Instruments}}
     <tr>
-        <td colspan="4"></td>
-        <td>{{Tray}}</td>
+        <td colspan="3"></td>
         <td>{{Item}}</td>
     </tr>
                 {{/each}}
