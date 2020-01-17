@@ -32,7 +32,7 @@
         <select class="rationalization-tray select2" multiple="multiple">
             <option value="">All</option>
             {{#each Trays}}
-            <option value="{{TrayItemID}}">{{TrayName}}</option>
+        <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
         </select>
     </div>
@@ -41,7 +41,7 @@
         <select class="rationalization-item select2" multiple="multiple">
             <option value="">All</option>
             {{#each Items}}
-            <option value="{{TrayItemID}}">{{TrayName}}</option>
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
         </select>
     </div>
@@ -73,6 +73,14 @@
                 <span class="fa fa-calendar text-muted"></span>
             </span>
         </div>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Group By
+        <select class="rationalization-group form-control">
+            <option value="P">Pref Card</option>
+            <option value="G">Procedure Group</option>
+            <option value="S">Specialty</option>
+        </select>
     </div>
     <div class="col col-2 col-lg-2">
         <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>

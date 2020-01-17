@@ -479,6 +479,7 @@ define([
             var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
             var startDate = $countSummary.find('.rationalization-start-date').val();
             var endDate = $countSummary.find('.rationalization-end-date').val();
+            var group = $countSummary.find('.rationalization-group').val();
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
@@ -491,6 +492,7 @@ define([
                     cardCategoryId,
                     startDate,
                     endDate,
+                    group,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -506,6 +508,7 @@ define([
                     cardCategoryId,
                     startDate,
                     endDate,
+                    group,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');

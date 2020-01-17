@@ -39,7 +39,7 @@ define([
         },
 
         countSampleDispersion: function (countType, specialtyId, surgeonId,
-            trayId, itemId, cardCategoryId, startDate, endDate, successCallback) {
+            trayId, itemId, cardCategoryId, startDate, endDate, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/countSampleDispersion',
                 {
@@ -50,7 +50,8 @@ define([
                     itemId: itemId,
                     cardCategoryId: cardCategoryId,
                     startDate: startDate,
-                    endDate: endDate
+                    endDate: endDate,
+                    group: group
                 },
                 successCallback
             );
@@ -424,7 +425,7 @@ define([
         },
 
         countSampleDispersionExport: function (countType, specialtyId, surgeonId, trayId, itemId,
-            cardCategoryId, startDate, endDate, type, successCallback) {
+            cardCategoryId, startDate, endDate, group, type, successCallback) {
             opflowXhr.post(
                 '/api/analytics/countSampleDispersion/' + type,
                 {
@@ -435,7 +436,8 @@ define([
                     itemId: itemId,
                     cardCategoryId: cardCategoryId,
                     startDate: startDate,
-                    endDate: emdDate
+                    endDate: endDate,
+                    group: group
                 },
                 successCallback
             );
