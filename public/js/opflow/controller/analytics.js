@@ -13,6 +13,7 @@ define([
     'opflow/model/analytics',
     'opflow/model/cards',
     'text!opflow/view/analytics/count-summary-template.html',
+    'text!opflow/view/analytics/count-sample-dispersion.html',
     'text!opflow/view/analytics/supply-count-template.html',
     'text!opflow/view/analytics/supply-distribution-template.html',
     'text!opflow/view/analytics/supply-distribution-summary.html',
@@ -52,7 +53,8 @@ define([
     select2,
     analytics,
     cards,
-    countSummaryTemplate,
+        countSummaryTemplate,
+    countSampleDispersion,
         supplyCountTemplate,
         supplyDistributionTemplate,
         supplyDistributionSummary,
@@ -83,7 +85,8 @@ define([
     vendorTrayConcordanceTemplate
 ) {
     
-    var compiledCountSummary = hbr.compile(countSummaryTemplate);
+        var compiledCountSummary = hbr.compile(countSummaryTemplate);
+        var compiledCountSampleDispersion = hbr.compile(countSampleDispersion);
     var compiledSupplyCount = hbr.compile(supplyCountTemplate);
     var compiledSupplyDistribution = hbr.compile(supplyDistributionTemplate);
     var compiledSupplyDistributionSummary = hbr.compile(supplyDistributionSummary);
@@ -138,6 +141,7 @@ define([
             caseProfiles = data.Parameters.CaseProfiles;
 
             renderCountSummary(data);
+            renderCountSampleDispersion(data);
             renderSupplyCount(data);
             renderSupplyDistribution(data);
             renderCountSummaryByCard(data);
@@ -440,6 +444,68 @@ define([
                     download(data, filename, contentType);
                 });
         }
+        };
+
+        var renderCountSampleDispersion = function (data) {
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Sample Dispersion"]');
+            $countSummary.html(compiledCountSampleDispersion(data.Parameters));
+            $countSummary.find('.select2').select2({ width: '400px' })
+                .on('change', refreshCountSampleDispersionData);
+
+            $countSummary.on('click', '.run-report', renderCountSampleDispersionData);
+        };
+
+        var refreshCountSampleDispersionData = function () {
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Sample Dispersion"]');
+            var specialtyId = $countSummary.find('.rationalization-specialty').val();
+            var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+
+            refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
+            refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+            refreshProcedureGroup(specialtyId, $countSummary.find('.rationalization-card-category'));
+        };
+
+        var renderCountSampleDispersionData = function () {
+            var $target = $(this);
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Sample Dispersion"]');
+            var specialtyId = $countSummary.find('.rationalization-specialty').val();
+            var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+            var roomGroupId = $countSummary.find('.rationalization-room-group').val();
+            var cardId = $countSummary.find('.rationalization-card').val();
+            var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
+            var order = $countSummary.find('.rationalization-order').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.countSampleDispersion(specialtyId,
+                    surgeonId,
+                    roomGroupId,
+                    cardId,
+                    cardCategoryId,
+                    order,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $countSummary.find('.count-sample-dispersion-pnl');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.countSampleDispersionExport(specialtyId,
+                    surgeonId,
+                    roomGroupId,
+                    cardId,
+                    cardCategoryId,
+                    order,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Count Sample Dispersion.' + type;
+                        var contentType = 'data: application/' + type;
+                        download(data, filename, contentType);
+                    });
+            }
         };
 
         var renderSupplyCount = function (data) {

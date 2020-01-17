@@ -1,0 +1,57 @@
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Specialty
+        <select class="rationalization-specialty select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Surgeon - <a href="#" class="lnk-all-surgeons">Select All</a>
+        <select class="rationalization-surgeon select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Room Group
+        <select class="rationalization-room-group select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each RoomGroups}}
+            <option value="{{RoomGroupID}}">{{RoomGroupDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Card
+        <select class="rationalization-card select2" multiple="multiple"></select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Card Category
+        <select class="rationalization-card-category select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each CardCategories}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Order By
+        <select class="rationalization-order select2">
+            <option value="count">Tray Count High/Low</option>
+            <option value="specialty">Specialty Alpha</option>
+            <option value="card">Card Name Alpha</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
+        <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
+    </div>
+</div>
+<div class="count-sample-dispersion-pnl"></div>
