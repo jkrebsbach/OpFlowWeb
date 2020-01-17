@@ -468,22 +468,26 @@ define([
         var renderCountSampleDispersionData = function () {
             var $target = $(this);
             var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Sample Dispersion"]');
+            var countType = $countSummary.find('.rationalization-count').val();
             var specialtyId = $countSummary.find('.rationalization-specialty').val();
             var surgeonId = $countSummary.find('.rationalization-surgeon').val();
-            var roomGroupId = $countSummary.find('.rationalization-room-group').val();
-            var cardId = $countSummary.find('.rationalization-card').val();
+            var trayId = $countSummary.find('.rationalization-tray').val();
+            var itemId = $countSummary.find('.rationalization-item').val();
             var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
-            var order = $countSummary.find('.rationalization-order').val();
+            var startDate = $countSummary.find('.rationalization-start-date').val();
+            var endDate = $countSummary.find('.rationalization-end-date').val();
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
             if (type == 'PNG') {
-                analytics.countSampleDispersion(specialtyId,
+                analytics.countSampleDispersion(countType,
+                    specialtyId,
                     surgeonId,
-                    roomGroupId,
-                    cardId,
+                    trayId,
+                    itemId,
                     cardCategoryId,
-                    order,
+                    startDate,
+                    endDate,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -491,12 +495,14 @@ define([
                         $report.html(compiledReportOutputTemplate(data));
                     });
             } else {
-                analytics.countSampleDispersionExport(specialtyId,
+                analytics.countSampleDispersionExport(countType,
+                    specialtyId,
                     surgeonId,
-                    roomGroupId,
-                    cardId,
+                    trayId,
+                    itemId,
                     cardCategoryId,
-                    order,
+                    startDate,
+                    endDate,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
