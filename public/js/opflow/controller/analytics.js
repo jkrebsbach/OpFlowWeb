@@ -14,6 +14,7 @@ define([
     'opflow/model/cards',
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/count-sample-dispersion.html',
+    'text!opflow/view/analytics/count-sample-dispersion-summary.html',
     'text!opflow/view/analytics/supply-count-template.html',
     'text!opflow/view/analytics/supply-distribution-template.html',
     'text!opflow/view/analytics/supply-distribution-summary.html',
@@ -54,7 +55,8 @@ define([
     analytics,
     cards,
         countSummaryTemplate,
-    countSampleDispersion,
+        countSampleDispersion,
+        countSampleDispersionSummary,
         supplyCountTemplate,
         supplyDistributionTemplate,
         supplyDistributionSummary,
@@ -87,6 +89,7 @@ define([
     
         var compiledCountSummary = hbr.compile(countSummaryTemplate);
         var compiledCountSampleDispersion = hbr.compile(countSampleDispersion);
+        var compiledCountSampleDispersionSummary = hbr.compile(countSampleDispersionSummary);
     var compiledSupplyCount = hbr.compile(supplyCountTemplate);
     var compiledSupplyDistribution = hbr.compile(supplyDistributionTemplate);
     var compiledSupplyDistributionSummary = hbr.compile(supplyDistributionSummary);
@@ -492,7 +495,7 @@ define([
                         $('#please-wait-modal').modal('hide');
 
                         var $report = $countSummary.find('.count-sample-dispersion-pnl');
-                        $report.html(compiledReportOutputTemplate(data));
+                        $report.html(compiledCountSampleDispersionSummary(data));
                     });
             } else {
                 analytics.countSampleDispersionExport(countType,
