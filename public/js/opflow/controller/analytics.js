@@ -580,7 +580,7 @@ define([
         };
 
         var renderSupplyDistribution = function (data) {
-            var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Distribution"]');
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Distribution"]');
             $countSummary.html(compiledSupplyDistribution(data.Parameters));
             $countSummary.find('.select2').select2({ width: '400px' })
                 .on('change', refreshSupplyDistributionData);
@@ -591,7 +591,7 @@ define([
         };
 
         var refreshSupplyDistributionData = function () {
-            var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Distribution"]');
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Distribution"]');
             var specialtyId = $countSummary.find('.rationalization-specialty').val();
             var surgeonId = $countSummary.find('.rationalization-surgeon').val();
 
@@ -601,7 +601,7 @@ define([
         };
 
         var updateSupplyDistributionToggles = function (e) {
-            var $supplyDistribution = $('#report-content').find('.embedded-report[data-report="Supply Distribution"]');
+            var $supplyDistribution = $('#report-content').find('.embedded-report[data-report="Count Distribution"]');
             var $target = $(this);
 
             var type = $target.data('type');
@@ -621,7 +621,7 @@ define([
 
         var renderSupplyDistributionData = function () {
             var $target = $(this);
-            var $countSummary = $('#report-content').find('.embedded-report[data-report="Supply Distribution"]');
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Distribution"]');
             var specialtyId = $countSummary.find('.rationalization-specialty').val();
             var surgeonId = $countSummary.find('.rationalization-surgeon').val();
             var cardId = $countSummary.find('.rationalization-card').val();
