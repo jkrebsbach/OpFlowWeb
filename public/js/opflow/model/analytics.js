@@ -71,10 +71,10 @@ define([
             );
         },
 
-        supplyDistribution: function (specialtyId, surgeonId, cardId, cardCategoryId, 
+        countDistribution: function (specialtyId, surgeonId, cardId, cardCategoryId, 
             cardFilter, surgeonFilter, group, successCallback) {
             opflowXhr.post(
-                '/api/analytics/supplyDistribution',
+                '/api/analytics/countDistribution',
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
@@ -458,9 +458,9 @@ define([
             );
         },
 
-        supplyDistributionExport: function (specialtyId, surgeonId, cardId, cardCategoryId, cardFilter, surgeonFilter, group, type, successCallback) {
+        countDistributionExport: function (specialtyId, surgeonId, cardId, cardCategoryId, cardFilter, surgeonFilter, group, type, successCallback) {
             opflowXhr.putFileRequest(
-                '/api/analytics/supplyDistribution/' + type,
+                '/api/analytics/countDistribution/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
