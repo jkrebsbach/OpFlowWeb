@@ -642,10 +642,8 @@ define([
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
-                        var $report = $countDistribution.find('.count-distribution-pnl');
                         var $summary = $countDistribution.find('#count-distribution-report-summary');
-                        $report.html(compiledReportOutputTemplate(data.Images));
-                        $summary.html(compiledCountDistributionSummary(data.Summary));
+                        $summary.html(compiledCountDistributionSummary(data));
                     });
             } else {
                 analytics.countDistributionExport(specialtyId,

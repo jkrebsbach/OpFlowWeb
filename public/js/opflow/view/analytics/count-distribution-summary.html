@@ -24,3 +24,70 @@
         <input type="number" value="{{CardNoCounts}}" />
     </div>
 </div>
+<table>
+    <thead>
+        <tr>
+            <th>Count Type</th>
+            <th>Service Line</th>
+            <th>Surgeon</th>
+            <th>Card</th>
+            <th>Item</th>
+            <th>Counts</th>
+            <th>Card Qty</th>
+            <th>Avg Open</th>
+            <th>Avg Added</th>
+            <th>Avg Used</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Data}}
+        <tr>
+            <td>{{CountType}}</td>
+        </tr>
+        {{#each Data}}
+        <tr>
+            <td></td>
+            <td>{{ServiceLine}}</td>
+        </tr>
+        {{#each Data}}
+        <tr>
+            <td></td>
+            <td></td>
+            <td>{{Surgeon}}</td>
+        </tr>
+        {{#each Data}}
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>{{Card}}</td>
+        </tr>
+        {{#each Data}}
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>{{ItemName}}</td>
+        </tr>
+        {{#each Data}}
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>{{Counts}}</td>
+        <td>{{CardQty}}</td>
+        <td>{{AvgOpen}}</td>
+        <td>{{AvgAdded}}</td>
+        <td>{{AvgUsed}}</td>
+    </tr>
+        {{/each}}
+        {{/each}}
+        {{/each}}
+        {{/each}}
+        {{/each}}
+        {{/each}}
+    </tbody>
+</table>
