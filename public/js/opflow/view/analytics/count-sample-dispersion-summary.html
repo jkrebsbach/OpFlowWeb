@@ -1,16 +1,16 @@
 <table class="table">
     <thead>
         <tr>
-            <th class="col col-sm-1">Specialty</th>
+            <th class="col col-sm-1">{{GroupType}}</th>
             <th class="col col-sm-1">Surgeon</th>
             <th class="col col-sm-1">Card</th>
             <th class="col col-sm-1">Item</th>
         </tr>
     </thead>
     <tbody>
-        {{#each this}}
+        {{#each Surgeons}}
         <tr>
-            <td>{{Specialty}}</td>
+            <td>{{GroupValue}}</td>
             <td>{{Surgeon}}</td>
             <td># Pref Cards: {{Cards.length}}</td>
             <td></td>
