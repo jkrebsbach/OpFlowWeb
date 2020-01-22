@@ -484,7 +484,6 @@ define(['jquery',
                 .on('change', loadAuditSummary);
 
             $('#communication-history .select2').select2({ width: '400px' });
-            $('#consolidation-plan .select2').select2({ width: '400px' });
 
             $('#schedule-rule-pnl .select2').select2({ width: '400px' });
             $('a[href="#imp-0"]').tab('show');
@@ -786,6 +785,8 @@ define(['jquery',
                     width: '400px',
                     tags: true
                 });
+
+                $('#consolidation-plan .select2').select2({ width: '400px' });
 
                 $('.datepicker').datetimepicker({
                     format: 'MM/DD/YYYY'
