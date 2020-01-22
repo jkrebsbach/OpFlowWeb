@@ -37,6 +37,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
         'text!opflow/view/tray-implementation/implementation-grid.html',
+        'text!opflow/view/tray-implementation/consolidation-plan.html',
         'text!opflow/view/tray-implementation/tray-communication.html',
         'text!opflow/view/tray-implementation/org-chart.html',
         'text!opflow/view/tray-implementation/communication-header.html',
@@ -74,7 +75,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
-        trayImplementationGrid, implementationCommunication, implementationOrganization,
+        trayImplementationGrid, consolidationPlan, implementationCommunication, implementationOrganization,
         implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
         trayChangeTemplate,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
@@ -111,6 +112,7 @@ define(['jquery',
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
 
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
+        var compiledConsolidationPlan = hbr.compile(consolidationPlan);
         var compiledImplementationCommunication = hbr.compile(implementationCommunication);
         var compiledImplementationOrganization = hbr.compile(implementationOrganization);
         var compiledCommunicationHeader = hbr.compile(implementationCommunicationHeader);
@@ -440,6 +442,7 @@ define(['jquery',
             $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(data)).find('.select2').select2({ width: '400px' });
 
             $('#implementation-process').html(compiledImplementationGrid(data));
+            $('#consolidation-plan').html(compiledConsolidationPlan(data));
             $('#communication-role').html(compiledImplementationCommunication(data));
             $('#communication-org').html(compiledImplementationOrganization(data));
             $('#communication-history').html(compiledCommunicationHeader(data));
