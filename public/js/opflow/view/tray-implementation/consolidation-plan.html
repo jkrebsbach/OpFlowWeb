@@ -15,18 +15,46 @@
     </thead>
     <tbody>
         {{#each Proposals}}
-        <tr data-id="{{TrayProposalID}}">
-            <th>{{TrayName}}</th>
-            <th>{{Instances}}</th>
-            <th>{{Counts}}</th>
-            <th>{{InstrumentCount}}</th>
-            <th>{{Level1Target}}</th>
-            <th>{{Level1Instances}}</th>
-            <th>{{Level2Target}}</th>
-            <th>{{Level2Instances}}</th>
-            <th>{{Level3Target}}</th>
-            <th>{{Level3Instances}}</th>
+        <tr class="consolidation-plan-row" data-id="{{TrayProposalID}}">
+            <td>{{TrayName}}</td>
+            <td>{{Instances}}</td>
+            <td>{{Counts}}</td>
+            <td>{{InstrumentCount}}</td>
+            <td>
+                <select class="select2 initializable level-1-target" data-original-value="{{Level1Target}}">
+                    <option value=""></option>
+                    {{#each ../Trays}}
+                    <option value="{{ItemID}}">{{ItemDescription}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <input type="number" class="form-control level-1-instances" value="{{Level1Instances}}" />
+            </td>
+            <td>
+                <select class="select2 initializable level-2-target" data-original-value="{{Level2Target}}">
+                    <option value=""></option>
+                    {{#each ../Trays}}
+                    <option value="{{ItemID}}">{{ItemDescription}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <input type="number" class="form-control level-2-instances" value="{{Level2Instances}}" />
+            </td>
+            <td>
+                <select class="select2 initializable level-3-target" data-original-value="{{Level3Target}}">
+                    <option value=""></option>
+                    {{#each ../Trays}}
+                    <option value="{{ItemID}}">{{ItemDescription}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <input type="number" class="form-control level-3-instances" value="{{Level3Instances}}" />
+            </td>
         </tr>
         {{/each}}
     </tbody>
 </table>
+<button id="consolidation-plan-btn" class="btn btn-success">Update Plan</button>

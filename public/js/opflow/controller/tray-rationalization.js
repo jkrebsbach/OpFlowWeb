@@ -313,6 +313,7 @@ define(['jquery',
         $('#communication-history').on('click', '.save-communication-btn', saveCommunicationComments);
         $('#communication-history').on('click', '#new-communication-btn', newCommunication);
         $('#implementation-modal-pnl').on('click', '.save-history-btn', saveCommunicationHistory);
+        $('#consolidation-plan').on('click', '#consolidation-plan-btn', saveConsolidationPlan);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -483,6 +484,7 @@ define(['jquery',
                 .on('change', loadAuditSummary);
 
             $('#communication-history .select2').select2({ width: '400px' });
+            $('#consolidation-plan .select2').select2({ width: '400px' });
 
             $('#schedule-rule-pnl .select2').select2({ width: '400px' });
             $('a[href="#imp-0"]').tab('show');
@@ -1968,6 +1970,27 @@ define(['jquery',
                 $modal.find('.history-audience').val('');
 
                 loadCommunicationSummary();
+            });
+        };
+
+        var saveConsolidationPlan = function () {
+            var proposals = new Array();
+            $.each($('.consolidation-plan-row'), function (idx, dom) {
+                var $proposal = $(dom);
+
+                proposals.push({
+                    TrayProposalID: $proposal.data('id'),
+                    Level1Target: $proposal.find('.level-1-target').val(),
+                    Level1Instances: $proposal.find('.level-1-instances').val(),
+                    Level2Target: $proposal.find('.level-2-target').val(),
+                    Level2Instances: $proposal.find('.level-2-instances').val(),
+                    Level3Target: $proposal.find('.level-3-target').val(),
+                    Level3Instances: $proposal.find('.level-3-instances').val()
+                });
+            });
+
+            trayRationalization.updateConsolidationPlan(proposals, function (data) {
+                alert('Saved');
             });
         };
 
