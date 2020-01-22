@@ -1,1 +1,32 @@
-CONSOLIDATION PLAN
+<table class="table">
+    <thead>
+        <tr>
+            <th>Proposed Tray</th>
+            <th>Instances</th>
+            <th># Counts</th>
+            <th># Instruments</th>
+            <th>Level 1 Target</th>
+            <th>Level 1 Instances</th>
+            <th>Level 2 Target</th>
+            <th>Level 2 Instances</th>
+            <th>Level 3 Target</th>
+            <th>Level 3 Instances</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Proposals}}
+        <tr data-id="{{TrayProposalID}}">
+            <th>{{TrayName}}</th>
+            <th>{{Instances}}</th>
+            <th>{{Counts}}</th>
+            <th>{{InstrumentCount}}</th>
+            <th>{{Level1Target}}</th>
+            <th>{{Level1Instances}}</th>
+            <th>{{Level2Target}}</th>
+            <th>{{Level2Instances}}</th>
+            <th>{{Level3Target}}</th>
+            <th>{{Level3Instances}}</th>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
