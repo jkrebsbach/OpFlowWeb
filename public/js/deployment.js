@@ -1,1 +1,1 @@
-OpFlow.ApiBaseUrl = 'https://opflowservice.azurewebsites.net';
+OpFlow.ApiBaseUrl = 'https://opflowsvc.azurewebsites.net';
