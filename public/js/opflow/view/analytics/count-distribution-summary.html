@@ -28,6 +28,7 @@
     <thead>
         <tr>
             <th class="col col-sm-1">Count Type</th>
+            <th class="col col-sm-1">Procedure Group</th>
             <th class="col col-sm-1">Service Line</th>
             <th class="col col-sm-1">Surgeon</th>
             <th class="col col-sm-1">Card</th>
@@ -48,35 +49,45 @@
         {{#each Data}}
         <tr>
             <td></td>
-            <td>{{ServiceLine}}</td>
+            <td>{{ProcedureGroup}}</td>
         </tr>
         {{#each Data}}
-        <tr>
-            <td></td>
-            <td></td>
-            <td>{{Surgeon}}</td>
-        </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td>{{ServiceLine}}</td>
+    </tr>
         {{#each Data}}
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>{{Card}}</td>
-        </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>{{Surgeon}}</td>
+    </tr>
         {{#each Data}}
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>{{ItemName}}</td>
-            <td>{{CardCount}}</td>
-            <td>{{CardQty}}</td>
-            <td>{{UnitCost}}</td>
-            <td>{{formatNumber AvgOpen 2}}</td>
-            <td>{{formatNumber AvgAdded 2}}</td>
-            <td>{{formatNumber AvgUsed 2}}</td>
-        </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>{{Card}}</td>
+    </tr>
+        {{#each Data}}
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>{{ItemName}}</td>
+        <td>{{CardCount}}</td>
+        <td>{{CardQty}}</td>
+        <td>{{UnitCost}}</td>
+        <td>{{formatNumber AvgOpen 2}}</td>
+        <td>{{formatNumber AvgAdded 2}}</td>
+        <td>{{formatNumber AvgUsed 2}}</td>
+    </tr>
+        {{/each}}
         {{/each}}
         {{/each}}
         {{/each}}
