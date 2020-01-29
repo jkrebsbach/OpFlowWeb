@@ -5,17 +5,28 @@
             <th>Procedure Group</th>
             <th>Surgeon</th>
             <th>Target Counts</th>
-            <th>Actual Counts</th>
+            <th>Counts Scheduled</th>
         </tr>
     </thead>
     <tbody>
         {{#each Proposals}}
         <tr class="{{ProposalDashboardColor}}">
             <td>{{TrayName}}</td>
-            <td>{{ProcedureGroup}}</td>
-            <td>{{Surgeon}}</td>
-            <td>{{Target}}</td>
-            <td>{{Actual}}</td>
+            <td>
+                {{#each CardCategories}}
+                {{CardCategoryID}}
+                {{/each}}
+            </td>
+            <td>
+                {{#each CardCategories}}
+                {{#each Surgeons}}
+                {{SurgeonID}}
+                {{/each}}
+                {{/each}}
+                {{Surgeon}}
+            </td>
+            <td>5</td>
+            <td>{{CountsScheduled}}</td>
         </tr>
         {{/each}}
     </tbody>
