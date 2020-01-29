@@ -10,17 +10,17 @@
     </thead>
     <tbody>
         {{#each Proposals}}
-        <tr class="{{ProposalDashboardColor}}">
+        <tr class="{{DashboardCountColor}}">
             <td>{{TrayName}}</td>
             <td>
                 {{#each CardCategories}}
-                {{CardCategoryID}}
+                <div>{{CardCategory}}</div>
                 {{/each}}
             </td>
             <td>
                 {{#each CardCategories}}
                 {{#each Surgeons}}
-                {{SurgeonID}}
+                <div>{{Surgeon}}</div>
                 {{/each}}
                 {{/each}}
                 {{Surgeon}}
