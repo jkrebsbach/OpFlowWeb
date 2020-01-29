@@ -626,6 +626,7 @@ define([
             var surgeonId = $countDistribution.find('.rationalization-surgeon').val();
             var cardId = $countDistribution.find('.rationalization-card').val();
             var cardCategoryId = $countDistribution.find('.rationalization-card-category').val();
+            var minCost = $countDistribution.find('.rationalization-cost').val();
             var cardFilter = $countDistribution.find('.filter-switch[data-type="card"]:checked').data('value');
             var surgeonFilter = $countDistribution.find('.filter-switch[data-type="surgeon"]:checked').data('value');
             var group = $countDistribution.find('.rationalization-group').val();
@@ -636,7 +637,7 @@ define([
                 analytics.countDistribution(specialtyId,
                     surgeonId,
                     cardId,
-                    cardCategoryId,
+                    cardCategoryId, minCost,
                     cardFilter, surgeonFilter,
                     group,
                     function (data) {
@@ -649,7 +650,7 @@ define([
                 analytics.countDistributionExport(specialtyId,
                     surgeonId,
                     cardId,
-                    cardCategoryId,
+                    cardCategoryId, minCost,
                     cardFilter, surgeonFilter,
                     group,
                     type,
