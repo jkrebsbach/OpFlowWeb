@@ -29,7 +29,8 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-venn-header.html',    
         'text!opflow/view/tray-rationalization/tray-venn-list.html', 
         'text!opflow/view/tray-rationalization/tray-audit-list.html', 
-        'text!opflow/view/tray-rationalization/tray-count-list.html', 
+        'text!opflow/view/tray-rationalization/tray-count-list.html',
+        'text!opflow/view/tray-rationalization/tray-count-dashboard.html', 
         'text!opflow/view/tray-rationalization/tray-approval-template.html', 
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
         'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
@@ -73,7 +74,7 @@ define(['jquery',
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
-        auditListTemplate, countListTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
+        auditListTemplate, countListTemplate, countDashboardTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
         trayImplementationGrid, consolidationPlan, implementationCommunication, implementationOrganization,
         implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
@@ -104,6 +105,7 @@ define(['jquery',
         var compiledVennList = hbr.compile(vennListTemplate);
         var compiledAuditList = hbr.compile(auditListTemplate);
         var compiledCountList = hbr.compile(countListTemplate);
+        var compiledCountDashboard = hbr.compile(countDashboardTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
@@ -441,6 +443,7 @@ define(['jquery',
             $('#tray-group-pnl').html(compiledTraySchedulingGroup(data));
             $('#schedule-rule-pnl').html(compiledTraySchedulingRules(data));
             $('#surgeon-preference-pnl').html(compiledSurgeonPreferenceTemplate(data)).find('.select2').select2({ width: '400px' });
+            $('#tray-count').html(compiledCountDashboard(data));
 
             $('#implementation-process').html(compiledImplementationGrid(data));
             $('#consolidation-plan').html(compiledConsolidationPlan(data));

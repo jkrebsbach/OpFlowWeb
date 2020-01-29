@@ -1,0 +1,22 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Procedure Group</th>
+            <th>Surgeon</th>
+            <th>Target Counts</th>
+            <th>Actual Counts</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Proposals}}
+        <tr class="{{ProposalDashboardColor}}">
+            <td>{{TrayName}}</td>
+            <td>{{ProcedureGroup}}</td>
+            <td>{{Surgeon}}</td>
+            <td>{{Target}}</td>
+            <td>{{Actual}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
