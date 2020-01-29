@@ -316,6 +316,7 @@ define(['jquery',
         $('#communication-history').on('click', '#new-communication-btn', newCommunication);
         $('#implementation-modal-pnl').on('click', '.save-history-btn', saveCommunicationHistory);
         $('#consolidation-plan').on('click', '#consolidation-plan-btn', saveConsolidationPlan);
+        $('#tray-count').on('click', '.add-case-btn', showSearchCountCaseDashboard);
 
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -2305,15 +2306,34 @@ define(['jquery',
 
         var showSearchAuditCase = function() {
             $('#tray-audit-modal').find('.modal-title').text('Add Case for Audit');
+
+            var proposedTrayId = $('.configure-tray-select').val();
+
             $('.audit-case-search-btn').data('target', 'A');
             $('.add-selected-cases-btn').data('target', 'A');
+            $('.add-selected-cases-btn').data('tray', proposedTrayId);
             $('#tray-audit-modal').modal('show');
         };
 
         var showSearchCountCase = function() {
             $('#tray-audit-modal').find('.modal-title').text('Add Case for Counting');
+
+            var proposedTrayId = $('.configure-tray-select').val();
+
             $('.audit-case-search-btn').data('target', 'A');
             $('.add-selected-cases-btn').data('target', 'C');
+            $('.add-selected-cases-btn').data('tray', proposedTrayId);
+            $('#tray-audit-modal').modal('show');
+        };
+
+        var showSearchCountCaseDashboard = function () {
+            $('#tray-audit-modal').find('.modal-title').text('Add Case for Counting');
+
+            var proposedTrayId = $(this).data('tray');
+
+            $('.audit-case-search-btn').data('target', 'A');
+            $('.add-selected-cases-btn').data('target', 'C');
+            $('.add-selected-cases-btn').data('tray', proposedTrayId);
             $('#tray-audit-modal').modal('show');
         };
 
@@ -2516,6 +2536,7 @@ define(['jquery',
         var addAuditCases = function() {
             var surgeries = new Array();
             var target = $(this).data('target');
+            var proposedTrayId = $(this).data('tray');
 
             $.each($('#tray-audit-search-pnl input'), function(idx, row) {
                 var checked = $(this).is(':checked');
@@ -2531,7 +2552,6 @@ define(['jquery',
 
             $('#tray-audit-modal').modal('hide');
 
-            var proposedTrayId = $('.configure-tray-select').val();
             
             trayRationalization.addCaseAudit(proposedTrayId, surgeries, target, function(data) {
                 refreshPage(proposedTrayId);

@@ -6,6 +6,7 @@
             <th>Surgeon</th>
             <th>Target Counts</th>
             <th>Counts Scheduled</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -27,6 +28,9 @@
             </td>
             <td>5</td>
             <td>{{CountsScheduled}}</td>
+            <td>
+                <button class="btn btn-info add-case-btn" data-tray="{{TrayProposalID}}">Schedule Count</button>
+            </td>
         </tr>
         {{/each}}
     </tbody>
