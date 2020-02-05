@@ -116,7 +116,7 @@ define(['jquery',
             cards.getCategories(
                 function (data) {
                     $.each(data, function (idx, procedureGroup) {
-                        $procedureGroup.append(`<option value="${procedureGroup.CategoryID}"> 
+                        $procedureGroup.append(`<option value="${procedureGroup.CardCategoryID}"> 
                                        ${procedureGroup.CategoryName} 
                                   </option>`); 
                     });
