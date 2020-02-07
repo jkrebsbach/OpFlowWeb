@@ -330,40 +330,39 @@ define([
             // Compile handlebars templates while waiting for ajax response
             var patientTemplate = hbr.compile($('#patient-template').html());
             
-            // Fetch patient data
-            //patient.get(surgery.PatientID, function (patientData) {
             var patientData = surgery.Patient;
 
+            if (patientData != null && patientData.BirthDate != null)
                 patientData.Age = moment().diff(patientData.BirthDate, 'years');
-                $('#patient').html(patientTemplate(patientData));
 
-                // Asynchronously load and compile the content-app-header template for this page.
-                var compiledHeaderTemplate = hbr.compile(headerTemplate);
-                var context = {
-                    surgery: surgery,
-                    patient: patientData
-                };
+            $('#patient').html(patientTemplate(patientData));
 
-                // Insert the compiled app-header-template into the DOM.
-                $('#content-app-heading').html(compiledHeaderTemplate(context));
+            // Asynchronously load and compile the content-app-header template for this page.
+            var compiledHeaderTemplate = hbr.compile(headerTemplate);
+            var context = {
+                surgery: surgery,
+                patient: patientData
+            };
 
-                // load surgeon list & colored user name grid
-                loadSurgeryUsers();
+            // Insert the compiled app-header-template into the DOM.
+            $('#content-app-heading').html(compiledHeaderTemplate(context));
 
-                // Wire up send message buttons
-                $('button.chat-panel-send').attr('data-surgery-id', surgeryId);
+            // load surgeon list & colored user name grid
+            loadSurgeryUsers();
 
-                // Populate the Flow Procedures List
-                surgery.getProcedures(surgery.SurgeryID,
-                    function (data) {
-                        if (data.length == 0) {
-                            $('#flow-procedure-list').html('No bundle assigned to surgery');
-                        } else {
-                            var procedureTemplate = hbr.compile(flowProcedureListTemplate);
-                            $('#flow-procedure-list').html(procedureTemplate(data));
-                        }
-                    });
-            //});
+            // Wire up send message buttons
+            $('button.chat-panel-send').attr('data-surgery-id', surgeryId);
+
+            // Populate the Flow Procedures List
+            surgery.getProcedures(surgery.SurgeryID,
+                function (data) {
+                    if (data.length == 0) {
+                        $('#flow-procedure-list').html('No bundle assigned to surgery');
+                    } else {
+                        var procedureTemplate = hbr.compile(flowProcedureListTemplate);
+                        $('#flow-procedure-list').html(procedureTemplate(data));
+                    }
+                });
 
             if (surgery.CardID == null) {
                 $('#card').html('No card assigned to surgery');
