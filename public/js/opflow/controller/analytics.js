@@ -1670,6 +1670,7 @@ define([
             var surgeonId = $serviceLine.find('.rationalization-surgeon').val();
             var cardId = $serviceLine.find('.rationalization-card').val();
             var itemId = $serviceLine.find('.rationalization-item').val();
+            var cardCategoryId = $serviceLine.find('.rationalization-card-category').val();
             var minCost = $serviceLine.find('.rationalization-cost').val();
             var minOpen = $serviceLine.find('.rationalization-min-open').val();
             var minHold = $serviceLine.find('.rationalization-min-cost').val();
@@ -1688,6 +1689,7 @@ define([
                     surgeonId,
                     cardId,
                     itemId,
+                    cardCategoryId,
                     minCost,
                     minOpen,
                     minHold,
@@ -1708,6 +1710,7 @@ define([
                     surgeonId,
                     cardId,
                     itemId,
+                    cardCategoryId,
                     minCost,
                     minOpen,
                     minHold,

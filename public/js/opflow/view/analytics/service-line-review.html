@@ -53,6 +53,15 @@
 </div>
 <div class="row">
     <div class="col col-2 col-lg-2">
+        Procedure Group
+        <select class="rationalization-card-category select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each CardCategories}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
         Min Item Cost
         <input type="number" class="rationalization-cost form-control" />
     </div>
@@ -70,6 +79,7 @@
             <option value="SCI">Service Line / Card / Item</option>
             <option value="SI">Service Line / Item</option>
             <option value="I">Item</option>
+            <option value="P">Procedure Group</option>
         </select>
     </div>
 </div>
