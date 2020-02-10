@@ -4,7 +4,9 @@
             <th class="col-1">Specialty</th>
             <th class="col-2">Procedure</th>
             <th class="col-1">Surgeon</th>
-            <th class="col-1">Card</th>
+            <th class="col-1">
+                {{#ifvalue GroupBy value='P'}}Procedure Group{{else}}Card{{/ifvalue}}
+            </th>
             <th class="col-1">Waste</th>
             <th class="col-1">Allocation</th>
             <th class="col-2">Item</th>
@@ -14,13 +16,16 @@
         </tr>
     </thead>
     <tbody>
-        {{#each this}}
+        {{#each Summary}}
             {{#each Results}}
             <tr>
                 <td>{{Specialty}}</td>
                 <td>{{ProcedureName}}</td>
                 <td>{{Surgeon}}</td>
-                <td>{{CardName}}</td>
+                <td>
+                    {{CardName}}
+                    {{CardCategory}}
+                </td>
                 <td>{{Waste}}</td>
                 <td>{{Allocation}}</td>
                 <td>{{ItemName}}</td>

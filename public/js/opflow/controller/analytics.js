@@ -1698,10 +1698,15 @@ define([
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
+                        var summary = {
+                            GroupBy: groupBy,
+                            Summary: data.Summary
+                        };
+
                         var $report = $('#service-line-review');
                         var $summary = $('#service-line-review-summary');
                         $report.html(compiledReportOutputTemplate(data.Images));
-                        $summary.html(compiledServiceLineReviewSummary(data.Summary));
+                        $summary.html(compiledServiceLineReviewSummary(summary));
                     });
             } else {
                 analytics.serviceLineReviewExport(startDate,
