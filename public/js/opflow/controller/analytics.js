@@ -1518,6 +1518,7 @@ define([
             var cardId = $concordanceReport.find('.rationalization-card').val();
             var instruments = $concordanceReport.find('.rationalization-instrument').val();
             var order = $concordanceReport.find('.rationalization-order').val();
+            var showSummary = $concordanceReport.find('.rationalization-show-summary').val();
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
@@ -1532,9 +1533,15 @@ define([
                     order,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
-
                         var $report = $('#supply-concordance-report');
                         var $summary = $('#supply-concordance-report-summary');
+
+                        if (showSummary == 'S') {
+                            $summary.show();
+                        } else {
+                            $summary.hide();
+                        }
+
                         $report.html(compiledHorizontalOutputTemplate(data.Images));
                         $summary.html(compiledSupplyConcordanceReportSummary(data.Summary));
                     });
