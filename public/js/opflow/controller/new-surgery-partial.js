@@ -26,7 +26,11 @@ define(['jquery',
             // Disable surgeonName/Card until Speciality has been chosen
             $('#surgeonName').attr('disabled', 'disabled');
             $('#Card').attr('disabled', 'disabled');
-            
+
+            if (OpFlow.AuthorizedUser.PHILocation) {
+                $('.phi-row').show();
+            }
+
             var today = moment();
 
             $('.datepicker').datetimepicker({
