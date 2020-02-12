@@ -1783,6 +1783,7 @@ define([
         var surgeonId = $supplyOpen.find('.rationalization-surgeon').val();
         var cardId = $supplyOpen.find('.rationalization-card').val();
         var itemId = $supplyOpen.find('.rationalization-item').val();
+        var cardCategoryId = $supplyOpen.find('.rationalization-procedure-group').val();
         var minCost = $supplyOpen.find('.rationalization-cost').val();
         var minOpen = $supplyOpen.find('.rationalization-min-open').val();
         var minHold = $supplyOpen.find('.rationalization-min-cost').val();
@@ -1801,6 +1802,7 @@ define([
                 surgeonId,
                 cardId,
                 itemId,
+                cardCategoryId,
                 minCost,
                 minOpen,
                 minHold,
@@ -1819,6 +1821,7 @@ define([
                 surgeonId,
                 cardId,
                 itemId,
+                cardCategoryId,
                 minCost,
                 minOpen,
                 minHold,
