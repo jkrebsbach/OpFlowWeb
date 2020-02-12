@@ -37,6 +37,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
+        'text!opflow/view/tray-rationalization/comparable-instrument-modal.html',
         'text!opflow/view/tray-implementation/implementation-grid.html',
         'text!opflow/view/tray-implementation/consolidation-plan.html',
         'text!opflow/view/tray-implementation/tray-communication.html',
@@ -75,7 +76,7 @@ define(['jquery',
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, countDashboardTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
-        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate,
+        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, comparableInstrumentModal,
         trayImplementationGrid, consolidationPlan, implementationCommunication, implementationOrganization,
         implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
         trayChangeTemplate,
@@ -112,6 +113,7 @@ define(['jquery',
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
+        var compiledComparableInstrumentModal = hbr.compile(comparableInstrumentModal);
 
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
         var compiledConsolidationPlan = hbr.compile(consolidationPlan);
@@ -318,7 +320,8 @@ define(['jquery',
         $('#implementation-modal-pnl').on('click', '.save-history-btn', saveCommunicationHistory);
         $('#consolidation-plan').on('click', '#consolidation-plan-btn', saveConsolidationPlan);
         $('#tray-count').on('click', '.add-case-btn', showSearchCountCaseDashboard);
-
+        
+        $('#comparable-instrument-modal').on('click', '.comparable-instrument-btn', addComparableInstrument);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
         $('#tray-photo-modal').on('click', '.delete-image-btn', deleteTrayPhoto);
@@ -453,6 +456,7 @@ define(['jquery',
             $('#communication-org').html(compiledImplementationOrganization(data));
             $('#communication-history').html(compiledCommunicationHeader(data));
             $('#implementation-modal-pnl').html(compiledImplementationModal(data));
+            $('#comparable-instrument-modal').html(compiledComparableInstrumentModal(data));
 
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
@@ -1599,6 +1603,27 @@ define(['jquery',
                 $('#tray-communication-modal').modal('hide');
 
                 alert('Notification sent');
+            });
+        };
+
+        var addComparableInstrument = function (e) {
+            e.preventDefault();
+
+            var $target = $(this);
+
+            var comparableInstrumentId = $('.comparable-instrument').val();
+            if (comparableInstrumentId == '') {
+                alert('Please select instrument');
+                return;
+            }
+
+            var trayProposalId = $('.configure-tray-select').val();
+            var sourceInstrumentId = $target.data('instrument-id');
+            
+            trayRationalization.addComparableInstrument(trayProposalId, sourceInstrumentId, comparableInstrumentId, function (data) {
+                $('#comparable-instrument-modal').modal('hide');
+
+                refreshPage();
             });
         };
 

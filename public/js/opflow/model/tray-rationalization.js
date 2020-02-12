@@ -691,6 +691,32 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        addComparableInstrument: function (trayProposalId, instrumentId, comparableInstrumentId, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/comparableInstrument?' + $.param({
+                    trayProposalId: trayProposalId,
+                    instrumentID: instrumentId,
+                    comparableInstrumentID: comparableInstrumentId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        deleteComparableInstrument: function (trayProposalId, instrumentId, comparableInstrumentId, successCallback) {
+            opflowXhr.delete(
+                '/api/trayproposal/comparableInstrument?' + $.param({
+                    trayProposalId: trayProposalId,
+                    instrumentID: instrumentId,
+                    comparableInstrumentID: comparableInstrumentId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         updateScheduleCase: function (surgeryId, trays, caseProfiles, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/traySchedule?' + $.param({

@@ -263,11 +263,13 @@ define([
             addComparableInstrument: function (e) {
                 e.preventDefault();
 
-                var trayProposalId = $(this).data('tray-id');
+                var trayId = $(this).data('tray-id');
                 var instrumentId = $(this).data('instrument-id');
 
-                alert('adding comparable instrument');
+                $('.comparable-instrument-btn').data('tray-id', trayId);
+                $('.comparable-instrument-btn').data('instrument-id', instrumentId);
 
+                $('#comparable-instrument-modal').modal('show');
             }
         };
     });
