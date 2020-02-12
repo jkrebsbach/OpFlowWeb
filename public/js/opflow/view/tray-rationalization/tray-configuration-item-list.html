@@ -141,6 +141,15 @@
                     {{/if}}
                 </td>
             </tr>
+            {{#each ComparableInstruments}}
+        <tr>
+            <td></td>
+            <td colspan="6">{{ItemDescription}} (Comparable Instrument)</td>
+            <td>
+                <a href="#" class="comparable-item-delete" data-instrument-id="{{InstrumentID}}" data-comparable-id="{{ComparableInstrumentID}}" title="Remove comparable instrument"><em class="fa fa-trash"></em></a>
+            </td>
+        </tr>
+            {{/each}}
             {{/each}}
         </tbody>
         <tfoot>
