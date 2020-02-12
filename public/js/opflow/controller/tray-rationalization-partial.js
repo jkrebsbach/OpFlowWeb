@@ -258,6 +258,16 @@ define([
                 trayRationalization.deleteProposedTrayItem(trayProposalId, instrumentId, function(data) {
                     _refreshPage(trayProposalId);
                 });
+            },
+
+            addComparableInstrument: function (e) {
+                e.preventDefault();
+
+                var trayProposalId = $(this).data('tray-id');
+                var instrumentId = $(this).data('instrument-id');
+
+                alert('adding comparable instrument');
+
             }
         };
     });

@@ -215,6 +215,7 @@ define(['jquery',
         $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
         $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
         $('#tray-configuration-list').on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
+        $('#tray-configuration-list').on('click', '.comparable-item-add', trayRationalizationPartial.addComparableInstrument);
         
         $('#tray-configuration-list #tray-approval').on('change', '.approval-filter-select', toggleApprovalFilter);
 
