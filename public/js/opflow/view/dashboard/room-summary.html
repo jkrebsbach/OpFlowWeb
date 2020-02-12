@@ -26,6 +26,7 @@
 </div>
 <div class="patient-wrapper">
     <div class="">
+        {{#if Surgery.Patient}}
         <div class="surgery-data">
             Name: <div class="surgery-label" style="color: red;">{{Surgery.Patient.LastName}}, {{Surgery.Patient.FirstName}} {{Surgery.Patient.MiddleInitial}}</div>
         </div>
@@ -35,6 +36,7 @@
         <div class="surgery-data">
             MRN: <div class="surgery-label" style="color: red;">{{Surgery.Patient.PatientAcctNbr}}</div>
         </div>
+        {{/if}}
         <div class="surgery-data">
             Schedule Start: <div class="surgery-label"> {{formatDate Surgery.ScheduleDateTime 'HH:mm'}}</div>
         </div>

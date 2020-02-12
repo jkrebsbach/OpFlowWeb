@@ -15,7 +15,11 @@
              {{/if}}>
             <div style="display: inline-block;">
                 <a style="color: #333;" href="/dashboard.html?surgeryId={{SurgeryID}}">
-                    {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}<br />
+                    {{SurgeonLastName}}
+                    {{#if Patient}}
+                    - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}
+                    {{/if}}
+                    <br />
                     {{#if AuditSurgery}}
                     <b>AUDIT</b>
                     {{/if}}

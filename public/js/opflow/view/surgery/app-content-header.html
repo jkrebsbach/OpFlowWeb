@@ -1,6 +1,7 @@
 <div class="row">
     <div id="flow-header-overview" class="col col-2 col-lg-2">
         <div class="content-app-heading-table">
+            {{#if patient}}
             <div class="row">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Patient</div>
                 <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{patient.LastName}}, {{patient.FirstName}} {{patient.MiddleInitial}}</div>
@@ -13,7 +14,9 @@
                 <div class="content-app-heading-table-label col col-5 col-lg-5">MRN</div>
                 <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-bottom: 1px solid black;border-left:1px solid black; border-right: 1px solid black;">{{patient.PatientAcctNbr}}&nbsp;</div>
             </div>
-            <div class="row" style="margin-top:20px;">
+            <div class="row" style="margin-top:20px;"></div>
+            {{/if}}
+            <div class="row" style="">
                 <div class="content-app-heading-table-label col col-5 col-lg-5">Surg Start</div>
                 <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-top: 1px solid black;border-left:1px solid black; border-right: 1px solid black;padding-bottom:0;margin-bottom:0;">{{formatDate this.Header.ScheduleDateTime 'HH:mm'}}&nbsp;</div>
             </div>
@@ -30,7 +33,7 @@
                 <div class="content-app-heading-table-content col col-7 col-lg-7" style="border-left:1px solid black; border-right: 1px solid black; border-bottom: 1px solid black; padding-bottom:0;margin-bottom:0;">REX</div>
             </div>
         </div>
-    </div>
+        </div>
     <div class="col col-2 col-lg-2">
 
 
