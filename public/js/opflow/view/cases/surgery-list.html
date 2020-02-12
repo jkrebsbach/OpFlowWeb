@@ -1,8 +1,10 @@
 {{#each this}}
     <tr class="surgery-event" data-surgery-id="{{SurgeryID}}" style="{{showPatient}}{{showAudit}}{{showCount}}">
+        {{#if Patient}}
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{Patient.LastName}}, {{Patient.FirstName}} {{Patient.MiddleInitial}}
         </td>
+        {{/if}}
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
             {{#if AuditSurgery}}
@@ -31,8 +33,10 @@
         <td class="col-md-3 surgery-link" style="cursor: pointer;">
             <div class="row">
                 <div class="col-md-2">{{RoomDescription}}</div>
+                {{#if Patient}}
                 <div class="col-md-2">{{Patient.PatientAge}}</div>
                 <div class="col-md-2">{{Patient.Gender}}</div>
+                {{/if}}
                 <div class="col-md-2">
                     {{#ifvalue SurgeryStatus value="A"}}
                     Active
@@ -44,7 +48,7 @@
                     Closed
                     {{/ifvalue}}
                 </div>
-                
+
                 <div class="col-md-2">
                     {{FlowStepDescription}}
                 </div>
@@ -54,7 +58,7 @@
             </div>
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
-            {{ProcedureDescription}}
+            {{CardDescription}}
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{SurgeryTeam}}

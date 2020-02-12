@@ -156,6 +156,8 @@ define(['jquery',
 
             surgery.getScheduleHeader(function (data) {
 
+                data.PHILocation = OpFlow.AuthorizedUser.PHILocation;
+
                 // Asynchronously load and compile the search criteria template for this page.
                 var compiledScheduleTable = hbr.compile(scheduleTableTemplate);
                 var compiledRoomsTable = hbr.compile(roomTableTemplate);
