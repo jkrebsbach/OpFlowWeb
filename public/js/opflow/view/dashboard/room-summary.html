@@ -12,7 +12,11 @@
             {{/ifvalue}}
            
             href="/dashboard.html?surgeryId={{SurgeryID}}">
-                {{SurgeonLastName}} - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}<br />
+                {{SurgeonLastName}}
+            {{#if Patient}}
+            - {{Patient.LastName}}, {{Patient.FirstName}} - {{BundleDescription}}
+            {{/if}}
+            <br />
             Sch St: {{formatDate ScheduleDateTime 'HH:mm'}} Act St: {{formatDate ActualStartDateTime 'HH:mm'}} Duration: {{TotalMinutes}} Flow Step: <span style="font-weight: bold">{{CurrentStep}}</span>
         </a>
         {{#if IdleMinutes}}
