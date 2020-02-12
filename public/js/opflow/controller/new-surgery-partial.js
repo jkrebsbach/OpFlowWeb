@@ -89,6 +89,10 @@ define(['jquery',
 
         function initAPIcall() {
             surgery.getNewSurgerySetup(function (data) {
+                if (OpFlow.AuthorizedUser.PHILocation) {
+                    $('.phi-row').show();
+                }
+
                 PopulateSpecialtyDropDown(data.Specialties);
                 PopulateLateralityDropDown(data.Lateralities);
                 PopulateRoomDropDown(data.Rooms);
@@ -289,9 +293,14 @@ define(['jquery',
                 alert('Surgery date is required');
                 return;
             }
-            if (patientId == '') {
-                alert('Patient ID is required');
-                return;
+
+            // For sites with phi - verify PHI data has been added
+            if (OpFlow.AuthorizedUser.PHILocation) {
+
+                if (patientId == '') {
+                    alert('Patient ID is required');
+                    return;
+                }
             }
 
             surgeryDate = surgeryDate + ' ' + $('#surgery-hour').val() + ':' + $('#surgery-minute').val() + ':00.000Z';
