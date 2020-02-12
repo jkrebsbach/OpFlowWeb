@@ -136,7 +136,8 @@
                 <td>
                     {{#if HistoryType}}
                     {{else}}
-                    <a href="#" class="item-delete" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayProposalID}}"><em class="fa fa-trash"></em></a>
+                    <a href="#" class="item-delete" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayProposalID}}" title="Remove instrument from tray"><em class="fa fa-trash"></em></a>
+                    <a href="#" class="comparable-item-add" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayProposalID}}" title="Add comparable item"><em class="fa fa-plus"></em></a>
                     {{/if}}
                 </td>
             </tr>
