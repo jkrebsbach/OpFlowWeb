@@ -5,26 +5,47 @@ define([
     'jquery',
     'opflow/model/cards',
     'handlebars',
-    'text!opflow/view/room/app-content-header.html'
-], function ($, cards, hbr, headerTemplate) {
+    'text!opflow/view/procedure-profile/required-template.html',
+    'text!opflow/view/procedure-profile/comparable-template.html'
+], function ($, cards, hbr, requiredTemplate, comparableTemplate) {
 
-    /**
-     * Initialize the page.
-     * @return void
-     */
-    var init = function () {
+        var compiledRequired = hbr.compile(requiredTemplate);
+        var compiledComparable = hbr.compile(comparableTemplate);
 
-        // Asynchronously load and compile the content-app-header template for this page.
-        var compiledHeader = hbr.compile(headerTemplate);
-        var context = { opflow: OpFlow };
+        var init = function () {
 
-        // Insert the compiled app-header-template into the DOM.
-        $('#content-app-heading').html(compiledHeader(context));
-    };
+            $('#procedure-group-select').on('change', loadProcedureGroup);
 
-    // Initialize the page.
-    init();
+            refreshPage();
+        };
 
-    // Public API
-    return {};
+        var refreshPage = function () {
+            var $option = $('#procedure-group-select');
+            $option.empty();
+
+            cards.getCategories(function (data) {
+                var option = '';
+                for (var i = 0; i < data.length; i++) {
+                    option += '<option value="' + data[i].CardCategoryID + '">' + data[i].CategoryName + '</option>';
+                }
+                $option.append(option);
+
+                loadProcedureGroup();
+            });
+        };
+
+        var loadProcedureGroup = function () {
+            var cardCategoryId = $('#procedure-group-select').val();
+
+            cards.getProcedureProfile(cardCategoryId, function (data) {
+                $('#root-required').html(compiledRequired(data));
+                $('#root-comparable').html(compiledComparable(data));
+            });
+        };
+
+        // Initialize the page.
+        init();
+
+        // Public API
+        return {};
 });

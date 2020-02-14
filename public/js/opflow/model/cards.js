@@ -152,6 +152,16 @@ define([
             );
         },
 
+        getProcedureProfile: function (cardCategoryId, successCallback) {
+            opflowXhr.get(
+                '/api/card/procedureProfile',
+                {
+                    cardCategoryId: cardCategoryId
+                },
+                successCallback
+            );
+        },
+
         getEditFeedback: function (specialtyId, userId, cardId, beginDate, endDate,
             successCallback) {
             opflowXhr.get(
