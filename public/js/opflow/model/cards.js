@@ -162,6 +162,15 @@ define([
             );
         },
 
+        getCptCodes: function (successCallback) {
+            opflowXhr.get(
+                '/api/card/cptCode',
+                {
+                },
+                successCallback
+            );
+        },
+
         getEditFeedback: function (specialtyId, userId, cardId, beginDate, endDate,
             successCallback) {
             opflowXhr.get(

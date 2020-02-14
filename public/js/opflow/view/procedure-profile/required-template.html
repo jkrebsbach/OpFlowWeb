@@ -1,1 +1,20 @@
-this is the required template
+<table class="table">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Type</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Items}}
+        <tr>
+            <td>{{ItemDescription}}</td>
+            <td>{{ItemType}}</td>
+            <td>
+                <a href="#" class="delete-item" title="Remove this item"><em class="fa fa-trash"></em></a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

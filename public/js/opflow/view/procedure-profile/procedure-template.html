@@ -1,0 +1,20 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>CPT</th>
+            <th>Procedure</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Procedures}}
+        <tr>
+            <td>{{CPT}}</td>
+            <td>{{Procedure}}</td>
+            <td>
+                <a href="#" class="delete-procedure" title="Remove this procedure"><em class="fa fa-trash"></em></a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
