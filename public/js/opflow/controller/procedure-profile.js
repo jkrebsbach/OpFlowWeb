@@ -20,6 +20,9 @@ define([
             $('#procedure-group-select').on('change', loadProcedureGroup);
             $('#item-type-select').on('change', loadItems);
 
+            $('#add-procedure-modal').on('click', '#save-procedure-btn', saveAddProcedure);
+            $('#add-item-modal').on('click', '#save-item-btn', saveAddItem);
+
             refreshPage();
         };
 
@@ -89,6 +92,35 @@ define([
                     $item.append(option);
                 });
             }
+        };
+
+        var saveAddProcedure = function () {
+            var cardCategoryId = $('#procedure-group-select').val();
+            var cptCode = $('#add-procedure-select').val();
+
+            $('#add-procedure-modal').modal('hide');
+            
+            cards.addCardCategoryProcedure(cardCategoryId, cptCode, function (data) {
+                loadProcedureGroup();
+            });
+        };
+
+        var saveAddItem = function () {
+            var cardCategoryId = $('#procedure-group-select').val();
+            var itemType = $('#item-type-select').val();
+            var itemId = $('#add-item-select').val();
+            var quantity = $('#add-item-qty').val();
+
+            if (quantity == '') {
+                alert('Provide item quantity');
+                return;
+            }
+
+            $('#add-item-modal').modal('hide');
+
+            cards.addCardCategoryItem(cardCategoryId, itemType, itemId, quantity, function (data) {
+                loadProcedureGroup();
+            });
         };
 
         // Initialize the page.

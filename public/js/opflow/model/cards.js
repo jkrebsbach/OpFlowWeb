@@ -152,6 +152,32 @@ define([
             );
         },
 
+        addCardCategoryProcedure: function (cardCategoryId, cptCode, successCallback) {
+            opflowXhr.put(
+                '/api/card/cardCategoryProcedure?' + $.param({
+                    CardCategoryId: cardCategoryId,
+                    cptCode: cptCode
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        addCardCategoryItem: function (cardCategoryId, itemType, itemId, quantity, successCallback) {
+            opflowXhr.put(
+                '/api/card/cardCategoryItem?' + $.param({
+                    CardcategoryId: cardCategoryId,
+                    ItemType: itemType,
+                    ItemID: itemId,
+                    Quantity: quantity
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         getProcedureProfile: function (cardCategoryId, successCallback) {
             opflowXhr.get(
                 '/api/card/procedureProfile',
@@ -198,11 +224,6 @@ define([
             );
         },
 
-        /**
-         * Delete item from card.
-         * @param cardId
-         * @param itemId
-         */
         deleteCardItem: function (cardId, itemId, successCallback) {
             opflowXhr.delete(
                 '/api/card/cardItem?' + $.param(
@@ -216,14 +237,6 @@ define([
             );
         },
 
-        /**
-         * Adds an item to the specified card
-         * @param cardId
-         * @param itemId
-         * @param openQty
-         * @param holdQty
-         * @param successCallback
-         */
         addCardItem: function(cardId, itemId, openQty, holdQty, successCallback) {
             opflowXhr.put(
                 '/api/card/cardItem?' + $.param(
@@ -240,12 +253,6 @@ define([
             );
         },
 
-        /**
-         * Pass a list of users assigned to the card to the success callback
-         * @param cardId
-         * @param typeId
-         * @param successCallback
-         */
         getUsers: function(cardId, typeId, successCallback) {
             opflowXhr.get(
                 '/api/card/users',
@@ -256,7 +263,6 @@ define([
                 successCallback
             );
         },
-
 
         getBundleDefault: function (bundleId, userId, successCallback) {
             opflowXhr.get(
