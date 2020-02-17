@@ -23,6 +23,11 @@ define([
             $('#add-procedure-modal').on('click', '#save-procedure-btn', saveAddProcedure);
             $('#add-item-modal').on('click', '#save-item-btn', saveAddItem);
 
+            $('#root-procedure').on('click', '.delete-procedure', deleteProcedure);
+            $('#root-required').on('click', '.delete-item', deleteItem);
+            $('#root-required').on('click', '.edit-item', editItem);
+            $('#root-required').on('click', '.save-item', saveEditItem);
+
             refreshPage();
         };
 
@@ -118,7 +123,68 @@ define([
 
             $('#add-item-modal').modal('hide');
 
-            cards.addCardCategoryItem(cardCategoryId, itemType, itemId, quantity, function (data) {
+            cards.updateCardCategoryItem(cardCategoryId, itemType, itemId, quantity, function (data) {
+                loadProcedureGroup();
+            });
+        };
+
+        var deleteProcedure = function (e) {
+            e.preventDefault();
+
+            var cardCategoryId = $('#procedure-group-select').val();
+            var cptCode = $(this).data('id');
+
+            var proceed = confirm('Remove this procedure?');
+
+            if (!proceed) {
+                return;
+            }
+
+            cards.deleteCardCategoryProcedure(cardCategoryId, cptCode, function (data) {
+                loadProcedureGroup();
+            });
+        };
+
+        var deleteItem = function (e) {
+            e.preventDefault();
+
+            var cardCategoryId = $('#procedure-group-select').val();
+            var itemType = $(this).data('type');
+            var itemId = $(this).data('id');
+
+            var proceed = confirm('Remove this item?');
+
+            if (!proceed) {
+                return;
+            }
+
+            cards.deleteCardCategoryItem(cardCategoryId, itemType, itemId, function (data) {
+                loadProcedureGroup();
+            });
+        };
+
+        var editItem = function (e) {
+            e.preventDefault();
+
+            var $row = $(this).closest('tr');
+            $row.find('.read-view').hide();
+            $row.find('.edit-view').show();
+        };
+
+        var saveEditItem = function (e) {
+            e.preventDefault();
+
+            var cardCategoryId = $('#procedure-group-select').val();
+            var itemType = $(this).data('type');
+            var itemId = $(this).data('id');
+            var quantity = $(this).closest('tr').find('.item-qty').val();
+
+            if (quantity == '') {
+                alert('Provide item quantity');
+                return;
+            }
+
+            cards.updateCardCategoryItem(cardCategoryId, itemType, itemId, quantity, function (data) {
                 loadProcedureGroup();
             });
         };

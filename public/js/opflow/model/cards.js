@@ -164,7 +164,32 @@ define([
             );
         },
 
-        addCardCategoryItem: function (cardCategoryId, itemType, itemId, quantity, successCallback) {
+        deleteCardCategoryProcedure: function (cardCategoryId, cptCode, successCallback) {
+            opflowXhr.delete(
+                '/api/card/cardCategoryProcedure?' + $.param({
+                    CardCategoryId: cardCategoryId,
+                    cptCode: cptCode
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        deleteCardCategoryItem: function (cardCategoryId, itemType, itemId, successCallback) {
+            opflowXhr.delete(
+                '/api/card/cardCategoryItem?' + $.param({
+                    CardcategoryId: cardCategoryId,
+                    ItemType: itemType,
+                    ItemID: itemId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        updateCardCategoryItem: function (cardCategoryId, itemType, itemId, quantity, successCallback) {
             opflowXhr.put(
                 '/api/card/cardCategoryItem?' + $.param({
                     CardcategoryId: cardCategoryId,

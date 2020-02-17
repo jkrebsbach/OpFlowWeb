@@ -11,10 +11,21 @@
         {{#each Items}}
         <tr>
             <td>{{ItemDescription}}</td>
-            <td>{{ItemType}}</td>
-            <td>{{Quantity}}</td>
             <td>
-                <a href="#" class="delete-item" title="Remove this item"><em class="fa fa-trash"></em></a>
+            {{#ifvalue ItemType value='I'}}Instrument{{else}}Supplies{{/ifvalue}}
+            </td>
+            <td>
+                <div class="read-view">
+                    {{Quantity}}
+                </div>
+                <div class="edit-view" style="display: none;">
+                    <input class="item-qty form-control" type="number" value="{{Quantity}}" />
+                </div>
+            </td>
+            <td>
+                <a href="#" class="edit-item read-view" title="Edit this item"><em class="fa fa-edit"></em></a>
+                <a href="#" class="save-item edit-view" style="display: none;" data-id="{{ItemID}}" data-type="{{ItemType}}" title="Save this edit"><em class="fa fa-save"></em></a>
+                <a href="#" class="delete-item" title="Remove this item" data-id="{{ItemID}}" data-type="{{ItemType}}"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
         {{/each}}
