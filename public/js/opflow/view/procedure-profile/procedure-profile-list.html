@@ -1,0 +1,20 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Procedure Name</th>
+            <th>Service Line(s)</th>
+            <th>Procedure Group</th>
+            <th>CPT Code(s)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each ProcedureProfiles}}
+        <tr data-id="{{ProcedureProfileID}}">
+            <td>{{ProcedureName}}</td>
+            <td>{{ServiceLine}}</td>
+            <td>{{ProcedureGroup}}</td>
+            <td>{{CPTCode}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
