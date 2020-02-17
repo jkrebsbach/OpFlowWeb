@@ -122,11 +122,21 @@
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
                         <ul class="nav nav-tabs">
-                            <li class="active"><a data-toggle="tab" href="#root-procedure">Procedures</a></li>
+                            <li class="active"><a data-toggle="tab" href="#root-summary">Summary</a></li>
+                            <li><a data-toggle="tab" href="#root-procedure">CPT Codes(s)</a></li>
                             <li><a data-toggle="tab" href="#root-required">Required</a></li>
                         </ul>
                         <div class="tab-content">
-                            <div id="root-procedure" class="tab-pane active">
+                            <div id="root-summary" class="tab-pane active">
+                                <div id="summary-pnl">
+                                    Select procedure profile<br />
+                                    <hr />
+                                    Procedure Name: ABC XYZ<br />
+                                    Service Line(s): ABC XYZ<br />
+                                    Procedure Group: ABC XYZ
+                                </div>
+                            </div>
+                            <div id="root-procedure" class="tab-pane">
                                 <button id="add-procedure-btn" class="btn btn-info">Add Procedure</button>
                                 <div id="procedure-pnl">
                                     Select procedure profile
