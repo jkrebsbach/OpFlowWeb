@@ -6,18 +6,22 @@ define([
     'opflow/model/cards',
     'opflow/model/item',
     'handlebars',
+    'text!opflow/view/procedure-profile/profile-summary.html',
     'text!opflow/view/procedure-profile/procedure-template.html',
     'text!opflow/view/procedure-profile/required-template.html'
-], function ($, cards, item, hbr, procedureTemplate, requiredTemplate) {
+], function ($, cards, item, hbr,
+    profileSummaryTemplate, procedureTemplate, requiredTemplate) {
 
+        var compiledSummary = hbr.compile(profileSummaryTemplate);
         var compiledProcedure = hbr.compile(procedureTemplate);
         var compiledRequired = hbr.compile(requiredTemplate);
+
+        var procedureProfileId = window.getParameterByName('procedureProfileId');
 
         var init = function () {
             $('#root-procedure').on('click', '#add-procedure-btn', showAddProcedureModal);
             $('#root-required').on('click', '#add-item-btn', showAddItemModal);
 
-            $('#procedure-group-select').on('change', loadProcedureGroup);
             $('#item-type-select').on('change', loadItems);
 
             $('#add-procedure-modal').on('click', '#save-procedure-btn', saveAddProcedure);
@@ -32,24 +36,8 @@ define([
         };
 
         var refreshPage = function () {
-            var $procedureGroup = $('#procedure-group-select');
-            $procedureGroup.empty();
-
-            cards.getCategories(function (data) {
-                var option = '';
-                for (var i = 0; i < data.length; i++) {
-                    option += '<option value="' + data[i].CardCategoryID + '">' + data[i].CategoryName + '</option>';
-                }
-                $procedureGroup.append(option);
-
-                loadProcedureGroup();
-            });
-        };
-
-        var loadProcedureGroup = function () {
-            var cardCategoryId = $('#procedure-group-select').val();
-
-            cards.getProcedureProfile(cardCategoryId, function (data) {
+            cards.getProcedureProfile(procedureProfileId, function (data) {
+                $('#summary-pnl').html(compiledSummary(data));
                 $('#procedure-pnl').html(compiledProcedure(data));
                 $('#required-pnl').html(compiledRequired(data));
             });
@@ -106,7 +94,7 @@ define([
             $('#add-procedure-modal').modal('hide');
             
             cards.addCardCategoryProcedure(cardCategoryId, cptCode, function (data) {
-                loadProcedureGroup();
+                refreshPage();
             });
         };
 
@@ -124,7 +112,7 @@ define([
             $('#add-item-modal').modal('hide');
 
             cards.updateCardCategoryItem(cardCategoryId, itemType, itemId, quantity, function (data) {
-                loadProcedureGroup();
+                refreshPage();
             });
         };
 
@@ -141,7 +129,7 @@ define([
             }
 
             cards.deleteCardCategoryProcedure(cardCategoryId, cptCode, function (data) {
-                loadProcedureGroup();
+                refreshPage();
             });
         };
 
@@ -159,7 +147,7 @@ define([
             }
 
             cards.deleteCardCategoryItem(cardCategoryId, itemType, itemId, function (data) {
-                loadProcedureGroup();
+                refreshPage();
             });
         };
 
@@ -185,7 +173,7 @@ define([
             }
 
             cards.updateCardCategoryItem(cardCategoryId, itemType, itemId, quantity, function (data) {
-                loadProcedureGroup();
+                refreshPage();
             });
         };
 

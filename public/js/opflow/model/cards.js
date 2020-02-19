@@ -203,6 +203,15 @@ define([
             );
         },
 
+        getProcedureProfiles: function (successCallback) {
+            opflowXhr.get(
+                '/api/card/procedureProfiles',
+                {
+                },
+                successCallback
+            );
+        },
+
         getProcedureProfile: function (cardCategoryId, successCallback) {
             opflowXhr.get(
                 '/api/card/procedureProfile',
