@@ -1,3 +1,4 @@
+<button id="add-item-btn" class="btn btn-info">Add Required Item</button>
 <table class="table">
     <thead>
         <tr>
@@ -12,7 +13,7 @@
         <tr>
             <td>{{ItemDescription}}</td>
             <td>
-            {{#ifvalue ItemType value='I'}}Instrument{{else}}Supplies{{/ifvalue}}
+                {{#ifvalue ItemType value='I'}}Instrument{{else}}Supplies{{/ifvalue}}
             </td>
             <td>
                 <div class="read-view">

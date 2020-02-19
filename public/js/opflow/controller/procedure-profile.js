@@ -19,6 +19,7 @@ define([
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
         var init = function () {
+            $('#summary-pnl').on('click', '#save-profile-btn', saveProcedureProfile);
             $('#root-procedure').on('click', '#add-procedure-btn', showAddProcedureModal);
             $('#root-required').on('click', '#add-item-btn', showAddItemModal);
 
@@ -38,8 +39,29 @@ define([
         var refreshPage = function () {
             cards.getProcedureProfile(procedureProfileId, function (data) {
                 $('#summary-pnl').html(compiledSummary(data));
-                $('#procedure-pnl').html(compiledProcedure(data));
-                $('#required-pnl').html(compiledRequired(data));
+
+                if (procedureProfileId != null) {
+                    $('#procedure-pnl').html(compiledProcedure(data));
+                    $('#required-pnl').html(compiledRequired(data));
+                }
+            });
+        };
+
+        var saveProcedureProfile = function () {
+            var profileName = $('#procedure-name').val();
+            var cardCategoryId = $('#procedure-group-select').val();
+
+            if (profileName == '') {
+                alert('Provide profile name');
+                return;
+            }
+
+            cards.saveProcedureProfile(procedureProfileId, profileName, cardCategoryId, function (data) {
+                if (procedureProfileId == null) {
+                    window.location.replace('procedure-profile.html?procedureProfileId=' + data);
+                } else {
+                    alert('Saved');
+                }
             });
         };
 

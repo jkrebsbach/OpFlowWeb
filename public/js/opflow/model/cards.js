@@ -203,6 +203,19 @@ define([
             );
         },
 
+        saveProcedureProfile: function (procedureProfileId, profileName, cardCategoryId, successCallback) {
+            opflowXhr.post(
+                '/api/card/procedureProfile?' + $.param({
+                    ProcedureProfileID: procedureProfileId
+                }),
+                {
+                    ProfileName: profileName,
+                    CardCategoryID: cardCategoryId
+                },
+                successCallback
+            );
+        },
+
         getProcedureProfiles: function (successCallback) {
             opflowXhr.get(
                 '/api/card/procedureProfiles',
