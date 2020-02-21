@@ -5,15 +5,27 @@
             <th>Service Line(s)</th>
             <th>Procedure Group</th>
             <th>CPT Code(s)</th>
+            <th>Edit</th>
         </tr>
     </thead>
     <tbody>
-        {{#each ProcedureProfiles}}
+        {{#each this}}
         <tr data-id="{{ProcedureProfileID}}">
-            <td>{{ProcedureName}}</td>
-            <td>{{ServiceLine}}</td>
+            <td>{{ProcedureProfileName}}</td>
+            <td>
+                {{#each Specialties}}
+                    {{SpecialtyName}}<br />
+                {{/each}}
+            </td>
             <td>{{ProcedureGroup}}</td>
-            <td>{{CPTCode}}</td>
+            <td>
+                {{#each Procedures}}
+                {{CPTCode}}<br />
+                {{/each}}
+            </td>
+            <td>
+                <a href="procedure-profile.html?procedureProfileId={{ProcedureProfileID}}" class="btn btn-info">New Profile</a>
+            </td>
         </tr>
         {{/each}}
     </tbody>

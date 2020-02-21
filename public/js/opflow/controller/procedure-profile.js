@@ -50,13 +50,25 @@ define([
         var saveProcedureProfile = function () {
             var profileName = $('#procedure-name').val();
             var cardCategoryId = $('#procedure-group-select').val();
+            var specialties = new Array();
 
             if (profileName == '') {
                 alert('Provide profile name');
                 return;
             }
+            if (cardCategoryId == '') {
+                alert('Provide procedure group');
+                return;
+            }
 
-            cards.saveProcedureProfile(procedureProfileId, profileName, cardCategoryId, function (data) {
+            $.each($('.specialty-select'), function (idx, dom) {
+                var specialtyId = $(dom).val();
+                if (specialtyId != '') {
+                    specialties.push(specialtyId);
+                }
+            });
+
+            cards.saveProcedureProfile(procedureProfileId, profileName, cardCategoryId, specialties, function (data) {
                 if (procedureProfileId == null) {
                     window.location.replace('procedure-profile.html?procedureProfileId=' + data);
                 } else {

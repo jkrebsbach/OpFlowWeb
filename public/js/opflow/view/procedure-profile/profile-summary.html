@@ -3,7 +3,7 @@
         Procedure Name
     </div>
     <div class="col-sm-6">
-        <input type="text" id="procedure-name" class="form-control" value="{{ProcedureName}}" />
+        <input type="text" id="procedure-name" class="form-control" value="{{ProcedureProfile.ProcedureProfileName}}" />
     </div>
 </div>
 <div class="row">
@@ -11,7 +11,7 @@
         Service Line(s)
     </div>
     <div class="col-sm-6">
-        <select class="form-control specialty-select initializable" original-value="{{Procedure.Specialties.0.SpecialtyID}}">
+        <select class="form-control specialty-select initializable" original-value="{{ProcedureProfile.Specialties.0.SpecialtyID}}">
             <option value=""></option>
             {{#each Specialties}}
             <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
@@ -22,7 +22,7 @@
         <a href="#" class="add-specialty" title="Add service line"><em class="fa fa-plus"></em></a>
     </div>
 </div>
-{{#each Procedure.Specialties}}
+{{#each ProcedureProfile.Specialties}}
 {{#ifvalue @index value=0}}
 {{else}}
 <div class="row">
@@ -49,7 +49,7 @@
         Procedure Group
     </div>
     <div class="col-sm-6">
-        <select id="procedure-group-select" class="form-control">
+        <select id="procedure-group-select" class="form-control initializable" original-value="{{ProcedureProfile.CardCategoryID}}">
             <option value=""></option>
             {{#each CardCategories}}
             <option value="{{CardCategoryID}}">{{CategoryName}}</option>
