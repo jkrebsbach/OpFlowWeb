@@ -11,7 +11,7 @@
         Service Line(s)
     </div>
     <div class="col-sm-6">
-        <select class="form-control specialty-select initializable" original-value="{{ProcedureProfile.Specialties.0.SpecialtyID}}">
+        <select class="form-control specialty-select initializable" data-original-value="{{ProcedureProfile.Specialties.0.SpecialtyID}}">
             <option value=""></option>
             {{#each Specialties}}
             <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
@@ -30,7 +30,7 @@
 
     </div>
     <div class="col-sm-6">
-        <select class="form-control specialty-select initializable" original-value="{{SpecialtyID}}">
+        <select class="form-control specialty-select initializable" data-original-value="{{SpecialtyID}}">
             <option value=""></option>
             {{#each ../Specialties}}
             <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
@@ -49,7 +49,7 @@
         Procedure Group
     </div>
     <div class="col-sm-6">
-        <select id="procedure-group-select" class="form-control initializable" original-value="{{ProcedureProfile.CardCategoryID}}">
+        <select id="procedure-group-select" class="form-control initializable" data-original-value="{{ProcedureProfile.CardCategoryID}}">
             <option value=""></option>
             {{#each CardCategories}}
             <option value="{{CardCategoryID}}">{{CategoryName}}</option>

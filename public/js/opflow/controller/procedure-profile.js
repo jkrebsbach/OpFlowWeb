@@ -20,6 +20,8 @@ define([
 
         var init = function () {
             $('#summary-pnl').on('click', '#save-profile-btn', saveProcedureProfile);
+            $('#summary-pnl').on('click', '.add-specialty', addProcedureSpecialty);
+            $('#summary-pnl').on('click', '.remove-specialty', removeProcedureSpecialty);
             $('#root-procedure').on('click', '#add-procedure-btn', showAddProcedureModal);
             $('#root-required').on('click', '#add-item-btn', showAddItemModal);
 
@@ -44,6 +46,12 @@ define([
                     $('#procedure-pnl').html(compiledProcedure(data));
                     $('#required-pnl').html(compiledRequired(data));
                 }
+
+                $.each($('select.initializable'),
+                    function (index, select) {
+                        var $select = $(select);
+                        $select.val($select.data('original-value'));
+                    });
             });
         };
 
@@ -75,6 +83,18 @@ define([
                     alert('Saved');
                 }
             });
+        };
+
+        var addProcedureSpecialty = function (e) {
+            e.preventDefault();
+
+            $('#secondary-service-line').children().first().clone().appendTo('#secondary-specialty-pnl');
+        };
+
+        var removeProcedureSpecialty = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.row').remove();
         };
 
         var showAddProcedureModal = function () {
