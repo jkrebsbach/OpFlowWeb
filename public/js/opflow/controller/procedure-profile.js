@@ -34,6 +34,7 @@ define([
             $('#root-required').on('click', '.delete-item', deleteItem);
             $('#root-required').on('click', '.edit-item', editItem);
             $('#root-required').on('click', '.save-item', saveEditItem);
+            $('#root-required').on('click', '.comparable-item-add', showAddComparableModal);
 
             refreshPage();
         };
@@ -43,8 +44,8 @@ define([
                 $('#summary-pnl').html(compiledSummary(data));
 
                 if (procedureProfileId != null) {
-                    $('#procedure-pnl').html(compiledProcedure(data));
-                    $('#required-pnl').html(compiledRequired(data));
+                    $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
+                    $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
                 }
 
                 $.each($('select.initializable'),
@@ -117,6 +118,12 @@ define([
             loadItems();
         };
 
+        var showAddComparableModal = function () {
+            $('#add-comparable-item-modal').modal('show');
+
+            loadItems();
+        };
+
         var loadItems = function () {
             var itemType = $('#item-type-select').val();
             var $item = $('#add-item-select');
@@ -142,18 +149,16 @@ define([
         };
 
         var saveAddProcedure = function () {
-            var cardCategoryId = $('#procedure-group-select').val();
             var cptCode = $('#add-procedure-select').val();
 
             $('#add-procedure-modal').modal('hide');
             
-            cards.addCardCategoryProcedure(cardCategoryId, cptCode, function (data) {
+            cards.addProcedureProfileCpt(procedureProfileId, cptCode, function (data) {
                 refreshPage();
             });
         };
 
         var saveAddItem = function () {
-            var cardCategoryId = $('#procedure-group-select').val();
             var itemType = $('#item-type-select').val();
             var itemId = $('#add-item-select').val();
             var quantity = $('#add-item-qty').val();
@@ -165,7 +170,7 @@ define([
 
             $('#add-item-modal').modal('hide');
 
-            cards.updateCardCategoryItem(cardCategoryId, itemType, itemId, quantity, function (data) {
+            cards.updateProcedureProfileItem(procedureProfileId, itemType, itemId, quantity, function (data) {
                 refreshPage();
             });
         };
@@ -173,7 +178,6 @@ define([
         var deleteProcedure = function (e) {
             e.preventDefault();
 
-            var cardCategoryId = $('#procedure-group-select').val();
             var cptCode = $(this).data('id');
 
             var proceed = confirm('Remove this procedure?');
@@ -182,7 +186,7 @@ define([
                 return;
             }
 
-            cards.deleteCardCategoryProcedure(cardCategoryId, cptCode, function (data) {
+            cards.deleteProcedureProfileCpt(procedureProfileId, cptCode, function (data) {
                 refreshPage();
             });
         };
@@ -190,7 +194,6 @@ define([
         var deleteItem = function (e) {
             e.preventDefault();
 
-            var cardCategoryId = $('#procedure-group-select').val();
             var itemType = $(this).data('type');
             var itemId = $(this).data('id');
 
@@ -200,7 +203,7 @@ define([
                 return;
             }
 
-            cards.deleteCardCategoryItem(cardCategoryId, itemType, itemId, function (data) {
+            cards.deleteProcedureProfileItem(procedureProfileId, itemType, itemId, function (data) {
                 refreshPage();
             });
         };
@@ -216,7 +219,6 @@ define([
         var saveEditItem = function (e) {
             e.preventDefault();
 
-            var cardCategoryId = $('#procedure-group-select').val();
             var itemType = $(this).data('type');
             var itemId = $(this).data('id');
             var quantity = $(this).closest('tr').find('.item-qty').val();
@@ -226,7 +228,7 @@ define([
                 return;
             }
 
-            cards.updateCardCategoryItem(cardCategoryId, itemType, itemId, quantity, function (data) {
+            cards.updateProcedureProfileItem(procedureProfileId, itemType, itemId, quantity, function (data) {
                 refreshPage();
             });
         };

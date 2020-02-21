@@ -152,10 +152,10 @@ define([
             );
         },
 
-        addCardCategoryProcedure: function (cardCategoryId, cptCode, successCallback) {
+        addProcedureProfileCpt: function (procedureProfileId, cptCode, successCallback) {
             opflowXhr.put(
-                '/api/card/cardCategoryProcedure?' + $.param({
-                    CardCategoryId: cardCategoryId,
+                '/api/card/procedureProfileCpt?' + $.param({
+                    ProcedureProfileID: procedureProfileId,
                     cptCode: cptCode
                 }),
                 {
@@ -164,10 +164,10 @@ define([
             );
         },
 
-        deleteCardCategoryProcedure: function (cardCategoryId, cptCode, successCallback) {
+        deleteProcedureProfileCpt: function (procedureProfileId, cptCode, successCallback) {
             opflowXhr.delete(
-                '/api/card/cardCategoryProcedure?' + $.param({
-                    CardCategoryId: cardCategoryId,
+                '/api/card/procedureProfileCpt?' + $.param({
+                    ProcedureProfileID: procedureProfileId,
                     cptCode: cptCode
                 }),
                 {
@@ -176,10 +176,10 @@ define([
             );
         },
 
-        deleteCardCategoryItem: function (cardCategoryId, itemType, itemId, successCallback) {
+        deleteProcedureProfileItem: function (procedureProfileId, itemType, itemId, successCallback) {
             opflowXhr.delete(
-                '/api/card/cardCategoryItem?' + $.param({
-                    CardcategoryId: cardCategoryId,
+                '/api/card/procedureProfileItem?' + $.param({
+                    ProcedureProfileID: procedureProfileId,
                     ItemType: itemType,
                     ItemID: itemId
                 }),
@@ -189,10 +189,10 @@ define([
             );
         },
 
-        updateCardCategoryItem: function (cardCategoryId, itemType, itemId, quantity, successCallback) {
+        updateProcedureProfileItem: function (procedureProfileId, itemType, itemId, quantity, successCallback) {
             opflowXhr.put(
-                '/api/card/cardCategoryItem?' + $.param({
-                    CardcategoryId: cardCategoryId,
+                '/api/card/procedureProfileItem?' + $.param({
+                    ProcedureProfileID: procedureProfileId,
                     ItemType: itemType,
                     ItemID: itemId,
                     Quantity: quantity
