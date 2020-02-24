@@ -9,14 +9,18 @@ define([
     'text!opflow/view/procedure-profile/profile-summary.html',
     'text!opflow/view/procedure-profile/procedure-template.html',
     'text!opflow/view/procedure-profile/required-template.html',
-    'text!opflow/view/procedure-profile/profile-tray.html'
+    'text!opflow/view/procedure-profile/profile-tray.html',
+    'text!opflow/view/procedure-profile/card-comparison.html',
+    'text!opflow/view/procedure-profile/card-comparison-list.html'
 ], function ($, cards, item, hbr,
-    profileSummaryTemplate, procedureTemplate, requiredTemplate, trayTemplate) {
+    profileSummaryTemplate, procedureTemplate, requiredTemplate, trayTemplate, cardComparison, cardComparisonList) {
 
         var compiledSummary = hbr.compile(profileSummaryTemplate);
         var compiledProcedure = hbr.compile(procedureTemplate);
         var compiledRequired = hbr.compile(requiredTemplate);
         var compiledTray = hbr.compile(trayTemplate);
+        var compiledCardComparison = hbr.compile(cardComparison);
+        var compiledCardComparisonList = hbr.compile(cardComparisonList);
 
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
@@ -49,6 +53,8 @@ define([
             $('#root-tray').on('click', '.delete-comparable', deleteComparable);
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
 
+            $('#root-compare').on('click', '#compare-card-btn', compareCard);
+
             refreshPage();
         };
 
@@ -59,7 +65,8 @@ define([
                 if (procedureProfileId != null) {
                     $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                     $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
-                    
+                    $('#compare-pnl').html(compiledCardComparison(data));
+
                     $('#tray-procedure-pnl').html(compiledTray({ TrayType: 'P', TrayItems: data.ProcedureProfile.ProcedureTrays }));
                     $('#tray-specialty-pnl').html(compiledTray({ TrayType: 'S', TrayItems: data.ProcedureProfile.SpecialtyTrays }));
                     $('#tray-shared-pnl').html(compiledTray({ TrayType: 'H', TrayItems: data.ProcedureProfile.SharedTrays }));
@@ -198,6 +205,14 @@ define([
                     $item.append(option);
                 });
             }
+        };
+
+        var compareCard = function () {
+            var cardId = $('#card-compare-select').val();
+
+            cards.getProcedureProfileCompare(procedureProfileId, cardId, function (data) {
+                $('#card-compare-pnl').html(compiledCardComparisonList({}));
+            });
         };
 
         var saveAddProcedure = function () {

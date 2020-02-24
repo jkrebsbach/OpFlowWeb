@@ -268,11 +268,22 @@ define([
             );
         },
 
-        getProcedureProfile: function (cardCategoryId, successCallback) {
+        getProcedureProfile: function (procedureProfileId, successCallback) {
             opflowXhr.get(
                 '/api/card/procedureProfile',
                 {
-                    cardCategoryId: cardCategoryId
+                    procedureProfileId: procedureProfileId
+                },
+                successCallback
+            );
+        },
+
+        getProcedureProfileCompare: function (cardCategoryId, cardId, successCallback) {
+            opflowXhr.get(
+                '/api/card/procedureProfileCompare',
+                {
+                    cardCategoryId: cardCategoryId,
+                    cardId: cardId
                 },
                 successCallback
             );
