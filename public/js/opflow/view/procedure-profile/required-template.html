@@ -4,6 +4,7 @@
         <tr>
             <th>Item</th>
             <th>Type</th>
+            <th>Avg Used</th>
             <th>Quantity</th>
             <th></th>
         </tr>
@@ -15,6 +16,7 @@
             <td>
                 {{#ifvalue ItemType value='I'}}Instrument{{else}}Supplies{{/ifvalue}}
             </td>
+            <td>{{AvgUsed}}</td>
             <td>
                 <div class="read-view">
                     {{Quantity}}
@@ -29,7 +31,7 @@
                 <a href="#" class="save-item edit-view" style="display: none;" data-id="{{ItemID}}" data-type="{{ItemType}}" title="Save this edit"><em class="fa fa-save"></em></a>
                 <a href="#" class="delete-item" title="Remove this item" data-id="{{ItemID}}" data-type="{{ItemType}}"><em class="fa fa-trash"></em></a>
             </td>
-            </tr>
+        </tr>
             {{#each ComparableItems}}
             <tr>
                 <td colspan="2">Comparable Item - {{ItemDescription}}</td>
