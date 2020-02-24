@@ -8,13 +8,15 @@ define([
     'handlebars',
     'text!opflow/view/procedure-profile/profile-summary.html',
     'text!opflow/view/procedure-profile/procedure-template.html',
-    'text!opflow/view/procedure-profile/required-template.html'
+    'text!opflow/view/procedure-profile/required-template.html',
+    'text!opflow/view/procedure-profile/profile-tray.html'
 ], function ($, cards, item, hbr,
-    profileSummaryTemplate, procedureTemplate, requiredTemplate) {
+    profileSummaryTemplate, procedureTemplate, requiredTemplate, trayTemplate) {
 
         var compiledSummary = hbr.compile(profileSummaryTemplate);
         var compiledProcedure = hbr.compile(procedureTemplate);
         var compiledRequired = hbr.compile(requiredTemplate);
+        var compiledTray = hbr.compile(trayTemplate);
 
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
@@ -48,6 +50,7 @@ define([
                 if (procedureProfileId != null) {
                     $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                     $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
+                    $('#tray-pnl').html(compiledTray(data.ProcedureProfile));
                 }
 
                 $.each($('select.initializable'),
