@@ -25,20 +25,29 @@ define([
             $('#summary-pnl').on('click', '.add-specialty', addProcedureSpecialty);
             $('#summary-pnl').on('click', '.remove-specialty', removeProcedureSpecialty);
             $('#root-procedure').on('click', '#add-procedure-btn', showAddProcedureModal);
-            $('#root-required').on('click', '#add-item-btn', showAddItemModal);
-
+            
             $('#item-type-select').on('change', loadAddItemModal);
 
             $('#add-procedure-modal').on('click', '#save-procedure-btn', saveAddProcedure);
             $('#add-item-modal').on('click', '#save-item-btn', saveAddItem);
             $('#add-comparable-item-modal').on('click', '#save-comparable-btn', saveAddComparable);
+            $('#add-tray-modal').on('click', '#save-tray-btn', importTray);
 
             $('#root-procedure').on('click', '.delete-procedure', deleteProcedure);
+
             $('#root-required').on('click', '.delete-item', deleteItem);
-            $('#root-required').on('click', '.delete-comparable', deleteComparable);
             $('#root-required').on('click', '.edit-item', editItem);
             $('#root-required').on('click', '.save-item', saveEditItem);
+            $('#root-required').on('click', '#add-item-btn', showAddItemModal);
+            $('#root-required').on('click', '.delete-comparable', deleteComparable);
             $('#root-required').on('click', '.comparable-item-add', showAddComparableModal);
+            $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
+
+            $('#root-tray').on('click', '.delete-item', deleteTrayItem);
+            $('#root-tray').on('click', '.edit-item', editItem);
+            $('#root-tray').on('click', '.save-item', saveEditTrayItem);
+            $('#root-tray').on('click', '.delete-comparable', deleteComparable);
+            $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
 
             refreshPage();
         };
@@ -50,7 +59,10 @@ define([
                 if (procedureProfileId != null) {
                     $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                     $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
-                    $('#tray-pnl').html(compiledTray(data.ProcedureProfile));
+                    
+                    $('#tray-procedure-pnl').html(compiledTray({ TrayType: 'P', TrayItems: data.ProcedureProfile.ProcedureTrays }));
+                    $('#tray-specialty-pnl').html(compiledTray({ TrayType: 'S', TrayItems: data.ProcedureProfile.SpecialtyTrays }));
+                    $('#tray-shared-pnl').html(compiledTray({ TrayType: 'H', TrayItems: data.ProcedureProfile.SharedTrays }));
                 }
 
                 $.each($('select.initializable'),
@@ -147,6 +159,25 @@ define([
             loadItems(itemType, $item);
         };
 
+        var showImportTrayModal = function (e) {
+            e.preventDefault();
+
+            $('#add-tray-modal').modal('show');
+            var trayType = $(this).data('type');
+            $('#save-tray-btn').data('type', trayType);
+
+            var $tray = $('#add-tray-select');
+            $tray.empty();
+
+            item.find('tray', null, null, function (data) {
+                var option = '';
+                for (var i = 0; i < data.length; i++) {
+                    option += '<option value="' + data[i].ItemID + '">' + data[i].ItemDescription + '</option>';
+                }
+                $tray.append(option);
+            });
+        };
+
         var loadItems = function (itemType, $item) {
             $item.empty();
 
@@ -208,6 +239,17 @@ define([
             });
         };
 
+        var importTray = function () {
+            var trayItemId = $('#add-tray-select').val();
+
+            $('#add-tray-modal').modal('hide');
+            var trayType = $(this).data('type');
+
+            cards.addProcedureProfileTray(procedureProfileId, trayItemId, trayType, function (data) {
+                refreshPage();
+            });
+        };
+
         var deleteProcedure = function (e) {
             e.preventDefault();
 
@@ -237,6 +279,24 @@ define([
             }
 
             cards.deleteProcedureProfileItem(procedureProfileId, itemType, itemId, function (data) {
+                refreshPage();
+            });
+        };
+
+        var deleteTrayItem = function (e) {
+            e.preventDefault();
+
+            var trayType = $(this).data('type');
+            var itemId = $(this).data('id');
+            var trayItemId = $(this).data('tray');
+            
+            var proceed = confirm('Remove this item?');
+
+            if (!proceed) {
+                return;
+            }
+
+            cards.deleteProcedureProfileTray(procedureProfileId, trayType, itemId, trayItemId, function (data) {
                 refreshPage();
             });
         };
@@ -280,6 +340,24 @@ define([
             }
 
             cards.updateProcedureProfileItem(procedureProfileId, itemType, itemId, quantity, function (data) {
+                refreshPage();
+            });
+        };
+
+        var saveEditTrayItem = function (e) {
+            e.preventDefault();
+
+            var trayType = $(this).data('type');
+            var itemId = $(this).data('id');
+            var trayItemId = $(this).data('tray');
+            var quantity = $(this).closest('tr').find('.item-qty').val();
+
+            if (quantity == '') {
+                alert('Provide item quantity');
+                return;
+            }
+
+            cards.updateProcedureProfileTray(procedureProfileId, trayType, itemId, trayItemId, quantity, function (data) {
                 refreshPage();
             });
         };

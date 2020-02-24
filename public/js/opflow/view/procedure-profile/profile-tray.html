@@ -1,22 +1,44 @@
-<ul class="nav nav-tabs">
-    <li class="active"><a data-toggle="tab" href="#tray-procedure">Procedure</a></li>
-    <li><a data-toggle="tab" href="#tray-specialty">Service Line</a></li>
-    <li><a data-toggle="tab" href="#tray-shared">Shared</a></li>
-</ul>
-<div class="tab-content">
-    <div id="tray-procedure" class="tab-pane active">
-        <div id="tray-procedure-pnl">
-            Tray Procedure Data
-        </div>
-    </div>
-    <div id="tray-specialty" class="tab-pane">
-        <div id="tray-specialty-pnl">
-            Service Line Data
-        </div>
-    </div>
-    <div id="tray-shared-required" class="tab-pane">
-        <div id="tray-shared-pnl">
-            Shared Data
-        </div>
-    </div>
-</div>
+<button class="add-tray-btn btn btn-info" data-type="{{TrayType}}">Import Existing Tray</button>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tray Name</th>
+            <th>Instrument Name</th>
+            <th>Avg Used</th>
+            <th>Quantity</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each TrayItems}}
+        <tr>
+            <td>{{TrayName}}</td>
+            <td>{{ItemDescription}}</td>
+            <td>{{AvgUsed}}</td>
+            <td>
+                <div class="read-view">
+                    {{Quantity}}
+                </div>
+                <div class="edit-view" style="display: none;">
+                    <input class="item-qty form-control" type="number" value="{{Quantity}}" />
+                </div>
+            </td>
+            <td>
+                <a href="#" class="comparable-item-add" data-id="{{ItemID}}" data-type="I" title="Add comparable item"><em class="fa fa-plus"></em></a>
+                <a href="#" class="edit-item read-view" title="Edit this item"><em class="fa fa-edit"></em></a>
+                <a href="#" class="save-item edit-view" style="display: none;" data-id="{{ItemID}}" data-tray="{{TrayID}}" data-type="{{../TrayType}}" title="Save this edit"><em class="fa fa-save"></em></a>
+                <a href="#" class="delete-item" title="Remove this item" data-id="{{ItemID}}" data-tray="{{TrayID}}" data-type="{{../TrayType}}"><em class="fa fa-trash"></em></a>
+            </td>
+        </tr>
+        {{#each ComparableItems}}
+        <tr>
+            <td colspan="2">Comparable Item - {{ItemDescription}}</td>
+            <td>N/A</td>
+            <td>
+                <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ItemID}}" data-comparable="{{ComparableItemID}}" data-type="I"><em class="fa fa-trash"></em></a>
+            </td>
+        </tr>
+        {{/each}}
+        {{/each}}
+    </tbody>
+</table>

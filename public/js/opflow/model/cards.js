@@ -164,6 +164,19 @@ define([
             );
         },
 
+        addProcedureProfileTray: function (procedureProfileId, trayItemId, trayType, successCallback) {
+            opflowXhr.put(
+                '/api/card/procedureProfileTray?' + $.param({
+                    ProcedureProfileID: procedureProfileId,
+                    TrayItemId: trayItemId,
+                    TrayType: trayType
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         deleteProcedureProfileCpt: function (procedureProfileId, cptCode, successCallback) {
             opflowXhr.delete(
                 '/api/card/procedureProfileCpt?' + $.param({
@@ -178,10 +191,24 @@ define([
 
         deleteProcedureProfileItem: function (procedureProfileId, itemType, itemId, successCallback) {
             opflowXhr.delete(
-                '/api/card/procedureProfileItem?' + $.param({
+                '/api/card/procedureProfileTray?' + $.param({
                     ProcedureProfileID: procedureProfileId,
                     ItemType: itemType,
                     ItemID: itemId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        deleteProcedureProfileTray: function (procedureProfileId, trayType, itemId, trayItemId, successCallback) {
+            opflowXhr.delete(
+                '/api/card/procedureProfileTray?' + $.param({
+                    ProcedureProfileID: procedureProfileId,
+                    TrayType: trayType,
+                    ItemID: itemId,
+                    TrayItemID: trayItemId
                 }),
                 {
                 },
@@ -195,6 +222,21 @@ define([
                     ProcedureProfileID: procedureProfileId,
                     ItemType: itemType,
                     ItemID: itemId,
+                    Quantity: quantity
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        updateProcedureProfileTray: function (procedureProfileId, trayType, itemId, trayItemId, quantity, successCallback) {
+            opflowXhr.put(
+                '/api/card/procedureProfileTray?' + $.param({
+                    ProcedureProfileID: procedureProfileId,
+                    TrayType: trayType,
+                    ItemID: itemId,
+                    TrayItemID: trayItemId,
                     Quantity: quantity
                 }),
                 {
