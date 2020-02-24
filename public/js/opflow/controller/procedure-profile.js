@@ -25,13 +25,15 @@ define([
             $('#root-procedure').on('click', '#add-procedure-btn', showAddProcedureModal);
             $('#root-required').on('click', '#add-item-btn', showAddItemModal);
 
-            $('#item-type-select').on('change', loadItems);
+            $('#item-type-select').on('change', loadAddItemModal);
 
             $('#add-procedure-modal').on('click', '#save-procedure-btn', saveAddProcedure);
             $('#add-item-modal').on('click', '#save-item-btn', saveAddItem);
+            $('#add-comparable-item-modal').on('click', '#save-comparable-btn', saveAddComparable);
 
             $('#root-procedure').on('click', '.delete-procedure', deleteProcedure);
             $('#root-required').on('click', '.delete-item', deleteItem);
+            $('#root-required').on('click', '.delete-comparable', deleteComparable);
             $('#root-required').on('click', '.edit-item', editItem);
             $('#root-required').on('click', '.save-item', saveEditItem);
             $('#root-required').on('click', '.comparable-item-add', showAddComparableModal);
@@ -112,21 +114,37 @@ define([
             });
         };
 
-        var showAddItemModal = function () {
+        var showAddItemModal = function (e) {
+            e.preventDefault();
+
             $('#add-item-modal').modal('show');
 
-            loadItems();
+            loadAddItemModal();
         };
 
-        var showAddComparableModal = function () {
-            $('#add-comparable-item-modal').modal('show');
-
-            loadItems();
-        };
-
-        var loadItems = function () {
+        var loadAddItemModal = function () {
             var itemType = $('#item-type-select').val();
             var $item = $('#add-item-select');
+
+            loadItems(itemType, $item);
+        };
+
+        var showAddComparableModal = function (e) {
+            e.preventDefault();
+
+            $('#add-comparable-item-modal').modal('show');
+
+            var itemType = $(this).data('type');
+            var itemId = $(this).data('id');
+            var $item = $('#add-comparable-select');
+
+            $('#save-comparable-btn').data('type', itemType);
+            $('#save-comparable-btn').data('id', itemId);
+
+            loadItems(itemType, $item);
+        };
+
+        var loadItems = function (itemType, $item) {
             $item.empty();
 
             if (itemType == 'I') {
@@ -175,6 +193,18 @@ define([
             });
         };
 
+        var saveAddComparable = function () {
+            var itemType = $(this).data('type');
+            var itemId = $(this).data('id');
+            var comparableItemId = $('#add-comparable-select').val();
+
+            $('#add-comparable-item-modal').modal('hide');
+
+            item.addComparableItem(itemType, itemId, comparableItemId, function (data) {
+                refreshPage();
+            });
+        };
+
         var deleteProcedure = function (e) {
             e.preventDefault();
 
@@ -204,6 +234,24 @@ define([
             }
 
             cards.deleteProcedureProfileItem(procedureProfileId, itemType, itemId, function (data) {
+                refreshPage();
+            });
+        };
+
+        var deleteComparable = function (e) {
+            e.preventDefault();
+
+            var itemType = $(this).data('type');
+            var itemId = $(this).data('id');
+            var comparableItemId = $(this).data('comparable');
+
+            var proceed = confirm('Remove this comparable item?');
+
+            if (!proceed) {
+                return;
+            }
+
+            item.deleteComparableItem(itemType, itemId, comparableItemId, function (data) {
                 refreshPage();
             });
         };

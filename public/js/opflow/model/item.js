@@ -78,6 +78,32 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        addComparableItem: function (itemType, itemId, comparableItemId, successCallback) {
+            opflowXhr.put(
+                '/api/item/comparableItem?' + $.param({
+                    itemType: itemType,
+                    itemId: itemId,
+                    comparableItemId: comparableItemId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        deleteComparableItem: function (itemType, itemId, comparableItemId, successCallback) {
+            opflowXhr.delete(
+                '/api/item/comparableItem?' + $.param({
+                    itemType: itemType,
+                    itemId: itemId,
+                    comparableItemId: comparableItemId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         addToCard: function(cardId, itemId, openQty, holdQty, successCallback) {
             opflowXhr.put(
                 '/api/card/cardItem?cardId=' + cardId + '&itemId=' + itemId,

@@ -24,12 +24,21 @@
                 </div>
             </td>
             <td>
-                <a href="#" class="comparable-item-add" data-instrument-id="{{ItemID}}" data-type="{{ItemType}}" title="Add comparable item"><em class="fa fa-plus"></em></a>
+                <a href="#" class="comparable-item-add" data-id="{{ItemID}}" data-type="{{ItemType}}" title="Add comparable item"><em class="fa fa-plus"></em></a>
                 <a href="#" class="edit-item read-view" title="Edit this item"><em class="fa fa-edit"></em></a>
                 <a href="#" class="save-item edit-view" style="display: none;" data-id="{{ItemID}}" data-type="{{ItemType}}" title="Save this edit"><em class="fa fa-save"></em></a>
                 <a href="#" class="delete-item" title="Remove this item" data-id="{{ItemID}}" data-type="{{ItemType}}"><em class="fa fa-trash"></em></a>
             </td>
-        </tr>
+            </tr>
+            {{#each ComparableItems}}
+            <tr>
+                <td colspan="2">Comparable Item - {{ItemDescription}}</td>
+                <td>N/A</td>
+                <td>
+                    <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ItemID}}" data-comparable="{{ComparableItemID}}" data-type="{{../ItemType}}"><em class="fa fa-trash"></em></a>
+                </td>
+            </tr>
+            {{/each}}
         {{/each}}
     </tbody>
 </table>
