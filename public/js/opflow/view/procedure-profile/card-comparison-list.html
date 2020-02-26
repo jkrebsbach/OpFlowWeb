@@ -1,16 +1,19 @@
+{{#each this}}
+<h3>{{ItemType}}</h3>
 <table class="table">
     <thead>
         <tr>
-            <th>Tray</th>
+            <th>Item Description</th>
             <th># Instruments</th>
         </tr>
     </thead>
     <tbody>
-        {{#each Comparisons}}
+        {{#each Items}}
         <tr>
-            <td>{{TrayName}}</td>
-            <td>{{TrayInstruments}}</td>
+            <td>{{ItemDescription}}</td>
+            <td>{{Quantity}}</td>
         </tr>
         {{/each}}
     </tbody>
 </table>
+{{/each}}

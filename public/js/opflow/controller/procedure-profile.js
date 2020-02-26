@@ -11,11 +11,10 @@ define([
     'text!opflow/view/procedure-profile/required-template.html',
     'text!opflow/view/procedure-profile/profile-tray.html',
     'text!opflow/view/procedure-profile/card-comparison.html',
-    'text!opflow/view/procedure-profile/card-comparison-list.html',
-    'text!opflow/view/card-comparison/items.html'
+    'text!opflow/view/procedure-profile/card-comparison-list.html'
 ], function ($, cards, item, hbr,
         profileSummaryTemplate, procedureTemplate, requiredTemplate,
-        trayTemplate, cardComparison, cardComparisonList, cardComparisonDetail) {
+        trayTemplate, cardComparison, cardComparisonList) {
 
         var compiledSummary = hbr.compile(profileSummaryTemplate);
         var compiledProcedure = hbr.compile(procedureTemplate);
@@ -23,7 +22,6 @@ define([
         var compiledTray = hbr.compile(trayTemplate);
         var compiledCardComparison = hbr.compile(cardComparison);
         var compiledCardComparisonList = hbr.compile(cardComparisonList);
-        var compiledCardComparisonDetail = hbr.compile(cardComparisonDetail);
 
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
@@ -214,8 +212,8 @@ define([
             var cardId = $('#card-compare-select').val();
 
             cards.getProcedureProfileCompare(procedureProfileId, cardId, function (data) {
-                $('#compare-card-pnl').html(compiledCardComparisonDetail(data));
-                $('#compare-profile-pnl').html(compiledCardComparisonDetail(data));
+                $('#compare-card-pnl').html(compiledCardComparisonList(data.Card));
+                $('#compare-profile-pnl').html(compiledCardComparisonList(data.Profile));
             });
         };
 
