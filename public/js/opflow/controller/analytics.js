@@ -30,6 +30,7 @@ define([
     'text!opflow/view/analytics/horizontal-output-template.html',
     'text!opflow/view/analytics/tray-concordance-report-template.html',
     'text!opflow/view/analytics/tray-concordance-report-summary.html',
+    'text!opflow/view/analytics/tray-concordance-report-legend.html',
     'text!opflow/view/analytics/supply-concordance-report-template.html',
     'text!opflow/view/analytics/supply-concordance-report-summary.html',
     'text!opflow/view/analytics/service-line-review.html',
@@ -71,7 +72,8 @@ define([
     reportOutputTemplate,
     horizontalOutputTemplate,
     trayConcordanceReportTemplate,
-    trayConcordanceReportSummary,
+        trayConcordanceReportSummary,
+        trayConcordanceReportLegend,
         supplyConcordanceReportTemplate,
         supplyConcordanceReportSummary,
     serviceLineReview,
@@ -104,7 +106,8 @@ define([
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
     var compiledTrayConcordanceReport = hbr.compile(trayConcordanceReportTemplate);
-    var compiledTrayConcordanceReportSummary = hbr.compile(trayConcordanceReportSummary);
+        var compiledTrayConcordanceReportSummary = hbr.compile(trayConcordanceReportSummary);
+        var compiledTrayConcordanceReportLegend = hbr.compile(trayConcordanceReportLegend);
     var compiledSupplyConcordanceReport = hbr.compile(supplyConcordanceReportTemplate);
     var compiledSupplyConcordanceReportSummary = hbr.compile(supplyConcordanceReportSummary);
     var compiledReportTemplate = hbr.compile(reportTemplate);
@@ -1445,6 +1448,7 @@ define([
         var cardCategoryId = $concordanceReport.find('.rationalization-card-category').val();
         var cardId = $concordanceReport.find('.rationalization-card').val();
         var instruments = $concordanceReport.find('.rationalization-instrument').val();
+        var label = $concordanceReport.find('.rationalization-label').val();
         var order = $concordanceReport.find('.rationalization-order').val();
 
         var type = $target.data('type');
@@ -1457,14 +1461,17 @@ define([
                 cardCategoryId,
                 cardId,
                 instruments,
+                label,
                 order,
                 function (data) {
                     $('#please-wait-modal').modal('hide');
 
                     var $report = $('#tray-concordance-report');
                     var $summary = $('#tray-concordance-report-summary');
+                    var $legend = $('#tray-concordance-report-legend');
                     $report.html(compiledHorizontalOutputTemplate(data.Images));
-                    $summary.html(compiledTrayConcordanceReportSummary(data.Summary));
+                    $summary.html(compiledTrayConcordanceReportSummary(data.Summary.TrayData));
+                    $legend.html(compiledTrayConcordanceReportLegend(data.Summary.Items));
                 });
         } else {
             analytics.trayConcordanceReportExport(specialtyId,
@@ -1474,6 +1481,7 @@ define([
                 cardCategoryId,
                 cardId,
                 instruments,
+                label,
                 order,
                 type,
                 function (data) {

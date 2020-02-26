@@ -65,10 +65,18 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
+        Item Labels
+        <select class="rationalization-label form-control">
+            <option value="DESC" selected="selected">Description</option>
+            <option value="ID">Item ID</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
         <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
         <button class="btn btn-success run-report" data-type="CSV">Export CSV</button>
         <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
     </div>
 </div>
-<div id="tray-concordance-report-summary" ></div>
+<div id="tray-concordance-report-summary"></div>
 <div id="tray-concordance-report" style="overflow: auto;"></div>
+<div id="tray-concordance-report-legend"></div>
