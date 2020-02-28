@@ -2,6 +2,7 @@
     <div class="col-sm-3">Card</div>
     <div class="col-sm-3">
         <select id="card-compare-select" class="form-control">
+            <option value=""></option>
             {{#each Cards}}
             <option value="{{CardID}}">{{CardDescription}}</option>
             {{/each}}
@@ -12,8 +13,35 @@
     </div>
 </div>
 <div class="row">
-    <div class="col-sm-6">Profile Summary</div>
-    <div class="col-sm-6">Card Summary</div>
+    <div class="col-sm-3">Tray</div>
+    <div class="col-sm-3">
+        <select class="form-control tray-compare-select">
+            <option value=""></option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <a href="#" class="add-compare-tray" title="Add Tray"><em class="fa fa-plus"></em></a>
+    </div>
 </div>
+<div id="compare-tray-pnl"></div>
 <div id="compare-card-pnl" class="row">
+</div>
+<div id="compare-tray-template" style="display: none;">
+    <div class="row">
+        <div class="col-sm-3"></div>
+        <div class="col-sm-3">
+            <select class="form-control tray-compare-select">
+                <option value=""></option>
+                {{#each Trays}}
+                <option value="{{ItemID}}">{{ItemDescription}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <a href="#" class="remove-compare-tray" title="Remove Tray"><em class="fa fa-trash"></em></a>
+        </div>
+    </div>
 </div>

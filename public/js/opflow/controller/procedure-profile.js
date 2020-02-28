@@ -55,6 +55,8 @@ define([
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
 
             $('#root-compare').on('click', '#compare-card-btn', compareCard);
+            $('#root-compare').on('click', '.add-compare-tray', addCompareTray);
+            $('#root-compare').on('click', '.remove-compare-tray', removeCompareTray);
 
             refreshPage();
         };
@@ -118,6 +120,18 @@ define([
         };
 
         var removeProcedureSpecialty = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.row').remove();
+        };
+
+        var addCompareTray = function (e) {
+            e.preventDefault();
+
+            $('#compare-tray-template').children().first().clone().appendTo('#compare-tray-pnl');
+        };
+
+        var removeCompareTray = function (e) {
             e.preventDefault();
 
             $(this).closest('.row').remove();
