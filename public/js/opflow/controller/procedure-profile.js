@@ -224,8 +224,20 @@ define([
 
         var compareCard = function () {
             var cardId = $('#card-compare-select').val();
+            var trays = new Array();
+            $.each($('.tray-compare-select'), function (idx, dom) {
+                var $tray = $(dom);
+                if ($tray.val() != '') {
+                    trays.push($tray.val());
+                }
+            });
 
-            cards.getProcedureProfileCompare(procedureProfileId, cardId, function (data) {
+            if (cardId == '' && trays.length == 0) {
+                alert('Please provide compare filters');
+                return;
+            }
+
+            cards.getProcedureProfileCompare(procedureProfileId, cardId, trays, function (data) {
                 $('#compare-card-pnl').html(compiledCardComparisonList(data));
             });
         };

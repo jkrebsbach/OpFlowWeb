@@ -278,12 +278,14 @@ define([
             );
         },
 
-        getProcedureProfileCompare: function (procedureProfileId, cardId, successCallback) {
-            opflowXhr.get(
-                '/api/card/procedureProfileCompare',
-                {
+        getProcedureProfileCompare: function (procedureProfileId, cardId, trays, successCallback) {
+            opflowXhr.post(
+                '/api/card/procedureProfileCompare?' + $.param({
                     procedureProfileId: procedureProfileId,
-                    cardId: cardId
+                }),
+                {
+                    cardId: cardId,
+                    trays: trays
                 },
                 successCallback
             );
