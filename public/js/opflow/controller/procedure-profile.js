@@ -258,11 +258,13 @@ define([
                 return;
             }
 
+            $('#venn-canvas').find('.venn-data,.venn-header').remove();
+
             cards.getProcedureProfileVenn(procedureProfileId, cardId, trays, function (data) {
                 $('#venn-summary').html(compiledVennDiagramDetail(data));
 
                 vennProposedString(200, data.Proposed, 'venn-data venn-proposed');
-                vennProposedString(1250, data.Trays, 'venn-data venn-tray');
+                vennProposedString(1250, data.Card, 'venn-data venn-tray');
                 vennProposedString(800, data.Shared, 'venn-data venn-shared');
             });
         };
@@ -296,8 +298,8 @@ define([
                         .attr('data-instrument-id', item.InstrumentID)
                         .attr('data-tray-id', item.TrayItemID)
                         .attr('data-quantity', item.Quantity)
-                        .attr('data-instrument', item.InstrumentName)
-                        .text(item.InstrumentName + ' - ' + item.Quantity + ' - ' + item.AvgUsed + ' - $' + item.InstrumentCost);
+                        .attr('data-instrument', item.ItemDescription)
+                        .text(item.ItemDescription + ' - ' + item.Quantity + ' - ' + item.AvgUsed + ' - $' + item.UnitCost);
 
                     y += 20;
                 });
