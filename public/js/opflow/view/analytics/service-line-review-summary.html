@@ -5,7 +5,7 @@
             <th class="col-2">Procedure</th>
             <th class="col-1">Surgeon</th>
             <th class="col-1">
-                {{#ifvalue GroupBy value='P'}}Procedure Group{{else}}Card{{/ifvalue}}
+                {{#ifvalue GroupBy value='PI'}}Procedure Group{{else}}Card{{/ifvalue}}
             </th>
             <th class="col-1">Waste</th>
             <th class="col-1">Allocation</th>
@@ -13,6 +13,7 @@
             <th class="col-1">Quantity</th>
             <th class="col-1">Cost</th>
             <th class="col-1">Case Count</th>
+            <th class="col-1">Avg Usage</th>
         </tr>
     </thead>
     <tbody>
@@ -32,6 +33,7 @@
                 <td>{{CardQuantity}}</td>
                 <td>${{formatNumber ItemCost 2}}</td>
                 <td>{{CaseCount}}</td>
+                <td>{{AvgUsed}}</td>
             </tr>
             {{/each}}
             <tr>
@@ -42,6 +44,7 @@
                 <th>{{CardQuantity}}</th>
                 <th>${{formatNumber ItemCost 2}}</th>
                 <th>{{formatNumber CaseCount 0}}</th>
+                <th>{{formatNumber AvgUsed 0}}</th>
             </tr>
         {{/each}}
 
