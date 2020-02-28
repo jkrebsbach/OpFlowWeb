@@ -212,8 +212,7 @@ define([
             var cardId = $('#card-compare-select').val();
 
             cards.getProcedureProfileCompare(procedureProfileId, cardId, function (data) {
-                $('#compare-card-pnl').html(compiledCardComparisonList(data.Card));
-                $('#compare-profile-pnl').html(compiledCardComparisonList(data.Profile));
+                $('#compare-card-pnl').html(compiledCardComparisonList(data));
             });
         };
 

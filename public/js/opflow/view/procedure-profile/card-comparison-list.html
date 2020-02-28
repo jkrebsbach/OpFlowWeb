@@ -1,19 +1,46 @@
+<div class="row">
+    <h1 class="col-sm-6">Profile Summary</h1>
+    <h1 class="col-sm-6">Card Summary</h1>
+</div>
 {{#each this}}
-<h3>{{ItemType}}</h3>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Item Description</th>
-            <th># Instruments</th>
-        </tr>
-    </thead>
-    <tbody>
-        {{#each Items}}
-        <tr>
-            <td>{{ItemDescription}}</td>
-            <td>{{Quantity}}</td>
-        </tr>
-        {{/each}}
-    </tbody>
-</table>
+<div class="row">
+    <div class="col-sm-6">
+        <h3>{{ItemType}}</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Item Description</th>
+                    <th># Instruments</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each CardItems}}
+                <tr>
+                    <td>{{ItemDescription}}</td>
+                    <td>{{Quantity}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    <div class="col-sm-6">
+        <h3>{{ItemType}}</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Item Description</th>
+                    <th># Instruments</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each ProfileItems}}
+                <tr>
+                    <td>{{ItemDescription}}</td>
+                    <td>{{Quantity}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>
 {{/each}}
