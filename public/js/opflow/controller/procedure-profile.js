@@ -11,10 +11,12 @@ define([
     'text!opflow/view/procedure-profile/required-template.html',
     'text!opflow/view/procedure-profile/profile-tray.html',
     'text!opflow/view/procedure-profile/card-comparison.html',
-    'text!opflow/view/procedure-profile/card-comparison-list.html'
+    'text!opflow/view/procedure-profile/card-comparison-list.html',
+    'text!opflow/view/procedure-profile/venn-diagram.html',
+    'text!opflow/view/procedure-profile/venn-diagram-detail.html'
 ], function ($, cards, item, hbr,
         profileSummaryTemplate, procedureTemplate, requiredTemplate,
-        trayTemplate, cardComparison, cardComparisonList) {
+        trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail) {
 
         var compiledSummary = hbr.compile(profileSummaryTemplate);
         var compiledProcedure = hbr.compile(procedureTemplate);
@@ -22,6 +24,8 @@ define([
         var compiledTray = hbr.compile(trayTemplate);
         var compiledCardComparison = hbr.compile(cardComparison);
         var compiledCardComparisonList = hbr.compile(cardComparisonList);
+        var compiledVennDiagram = hbr.compile(vennDiagram);
+        var compiledVennDiagramDetail = hbr.compile(vennDiagramDetail);
 
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
@@ -58,6 +62,8 @@ define([
             $('#root-compare').on('click', '.add-compare-tray', addCompareTray);
             $('#root-compare').on('click', '.remove-compare-tray', removeCompareTray);
 
+            $('#root-venn').on('click', '#compare-venn-btn', compareVenn);
+
             refreshPage();
         };
 
@@ -69,6 +75,7 @@ define([
                     $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                     $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
                     $('#compare-pnl').html(compiledCardComparison(data));
+                    $('#venn-pnl').html(compiledVennDiagram(data));
 
                     $('#tray-procedure-pnl').html(compiledTray({ TrayType: 'P', TrayItems: data.ProcedureProfile.ProcedureTrays }));
                     $('#tray-specialty-pnl').html(compiledTray({ TrayType: 'S', TrayItems: data.ProcedureProfile.SpecialtyTrays }));
@@ -239,6 +246,63 @@ define([
 
             cards.getProcedureProfileCompare(procedureProfileId, cardId, trays, function (data) {
                 $('#compare-card-pnl').html(compiledCardComparisonList(data));
+            });
+        };
+
+        var compareVenn = function () {
+            var cardId = $('#card-venn-select').val();
+            var trays = new Array();
+
+            if (cardId == '') {
+                alert('Please provide venn filters');
+                return;
+            }
+
+            cards.getProcedureProfileVenn(procedureProfileId, cardId, trays, function (data) {
+                $('#venn-summary').html(compiledVennDiagramDetail(data));
+
+                vennProposedString(200, data.Proposed, 'venn-data venn-proposed');
+                vennProposedString(1250, data.Trays, 'venn-data venn-tray');
+                vennProposedString(800, data.Shared, 'venn-data venn-shared');
+            });
+        };
+
+        var vennProposedString = function (x, trays, className) {
+            var canvas = d3.select('svg');
+            var y = 220;
+
+            $.each(trays, function (i, tray) {
+                canvas.append('text')
+                    .attr('x', x)
+                    .attr('y', y)
+                    .attr('fill', 'green')
+                    .attr('class', 'venn-header')
+                    .text(tray.TrayName);
+                y += 20;
+                canvas.append('text')
+                    .attr('x', x)
+                    .attr('y', y)
+                    .attr('fill', 'green')
+                    .attr('class', 'venn-header')
+                    .text('Instrument - Quantity - Used - Cost');
+                y += 20;
+
+                $.each(tray.Instruments, function (idx, item) {
+                    var text = canvas.append('text')
+                        .attr('x', x)
+                        .attr('y', y)
+                        .attr('fill', item.Warning ? 'red' : 'blue')
+                        .attr('class', className)
+                        .attr('data-instrument-id', item.InstrumentID)
+                        .attr('data-tray-id', item.TrayItemID)
+                        .attr('data-quantity', item.Quantity)
+                        .attr('data-instrument', item.InstrumentName)
+                        .text(item.InstrumentName + ' - ' + item.Quantity + ' - ' + item.AvgUsed + ' - $' + item.InstrumentCost);
+
+                    y += 20;
+                });
+
+                y += 20;
             });
         };
 

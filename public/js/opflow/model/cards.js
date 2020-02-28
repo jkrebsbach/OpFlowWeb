@@ -281,6 +281,19 @@ define([
         getProcedureProfileCompare: function (procedureProfileId, cardId, trays, successCallback) {
             opflowXhr.post(
                 '/api/card/procedureProfileCompare?' + $.param({
+                    procedureProfileId: procedureProfileId
+                }),
+                {
+                    cardId: cardId,
+                    trays: trays
+                },
+                successCallback
+            );
+        },
+
+        getProcedureProfileVenn: function (procedureProfileId, cardId, trays, successCallback) {
+            opflowXhr.post(
+                '/api/card/procedureProfileVenn?' + $.param({
                     procedureProfileId: procedureProfileId,
                 }),
                 {
