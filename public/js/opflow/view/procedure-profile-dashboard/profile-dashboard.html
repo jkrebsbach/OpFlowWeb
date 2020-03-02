@@ -16,10 +16,11 @@
             <select class="form-control card-select initializable" data-original-value="{{CardID}}">
                 <option value=""></option>
                 {{#each ../Cards}}
-                <option value="{{CardID}}">{{CardDescription}}</option>
+            <option value="{{CardID}}">{{CardDescription}}</option>
                 {{/each}}
             </select>
             <span class="input-group-addon">
+                {{NbrInstruments}}
                 <a href="#" class="remove-card" title="Remove card"><em class="fa fa-trash"></em></a>
             </span>
         </div>
@@ -43,6 +44,7 @@
                 {{/each}}
             </select>
             <span class="input-group-addon">
+                {{NbrInstruments}}
                 <a href="#" class="remove-tray" title="Remove tray"><em class="fa fa-trash"></em></a>
             </span>
         </div>
