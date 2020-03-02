@@ -1,0 +1,110 @@
+<div class="row">
+    <div class="col-sm-4">
+        Procedure Profile Name
+    </div>
+    <div class="col-sm-6">
+        <input type="text" id="procedure-name" class="form-control" value="{{ProcedureProfile.ProcedureProfileName}}" />
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-4">
+        Card(s)
+    </div>
+    <div class="col-sm-6">
+        {{#each ProcedureProfile.Cards}}
+        <select class="form-control specialty-select initializable" data-original-value="{{CardID}}">
+            <option value=""></option>
+            {{#each ../Cards}}
+            <option value="{{CardID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+        {{/each}}
+    </div>
+    <div class="col-sm-2">
+        <a href="#" class="add-card" title="Add card"><em class="fa fa-plus"></em></a>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-4">
+        Trays(s)
+    </div>
+    <div class="col-sm-6">
+        {{#each ProcedureProfile.Trays}}
+        <select class="form-control specialty-select initializable" data-original-value="{{TrayID}}">
+            <option value=""></option>
+            {{#each ../Trays}}
+            <option value="{{TrayID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+        {{/each}}
+    </div>
+    <div class="col-sm-2">
+        <a href="#" class="add-tray" title="Add tray"><em class="fa fa-plus"></em></a>
+    </div>
+</div>
+<div id="secondary-specialty-pnl"></div>
+<div class="row">
+    <div class="col-sm-4">
+        Total Supply / Instruments
+    </div>
+    <div class="col-sm-6">
+        AAABBB
+    </div>
+</div>
+<div id="secondary-specialty-pnl"></div>
+<div class="row">
+    <div class="col-sm-4">
+        # counts
+    </div>
+    <div class="col-sm-6">
+        AAABBB
+    </div>
+</div>
+<div id="secondary-specialty-pnl"></div>
+<div class="row">
+    <div class="col-sm-4">
+        # audits
+    </div>
+    <div class="col-sm-6">
+        AAABBB
+    </div>
+</div>
+<button id="save-profile-btn" class="btn btn-info">Save Procedure Profile</button>
+
+<div id="secondary-card" style="display:none;">
+    <div class="row">
+        <div class="col-sm-4">
+
+        </div>
+        <div class="col-sm-6">
+            <select class="form-control specialty-select">
+                <option value=""></option>
+                {{#each Cards}}
+                <option value="{{CardID}}">{{SpecialtyName}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-sm-2">
+            <a href="#" class="remove-card" title="Remove card"><em class="fa fa-trash"></em></a>
+        </div>
+    </div>
+</div>
+
+<div id="secondary-tray" style="display:none;">
+    <div class="row">
+        <div class="col-sm-4">
+
+        </div>
+        <div class="col-sm-6">
+            <select class="form-control specialty-select">
+                <option value=""></option>
+                {{#each Trays}}
+                <option value="{{TrayID}}">{{SpecialtyName}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-sm-2">
+            <a href="#" class="remove-tray" title="Remove tray"><em class="fa fa-trash"></em></a>
+        </div>
+    </div>
+</div>

@@ -66,6 +66,9 @@ define([
 
             $('#root-venn').on('click', '#compare-venn-btn', compareVenn);
 
+            if (procedureProfileId != null)
+                $('#dashboard-link-btn').show();
+
             refreshPage();
         };
 
