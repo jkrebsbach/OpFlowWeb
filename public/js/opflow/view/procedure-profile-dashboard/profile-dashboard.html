@@ -10,14 +10,19 @@
     <div class="col-sm-4">
         Card(s)
     </div>
-    <div class="col-sm-6">
+    <div id="profile-card-pnl" class="col-sm-6">
         {{#each ProcedureProfile.Cards}}
-        <select class="form-control specialty-select initializable" data-original-value="{{CardID}}">
-            <option value=""></option>
-            {{#each ../Cards}}
-            <option value="{{CardID}}">{{SpecialtyName}}</option>
-            {{/each}}
-        </select>
+        <div class="profile-card input-group">
+            <select class="form-control specialty-select initializable" data-original-value="{{CardID}}">
+                <option value=""></option>
+                {{#each ../Cards}}
+                <option value="{{CardID}}">{{CardDescription}}</option>
+                {{/each}}
+            </select>
+            <span class="input-group-addon">
+                <a href="#" class="remove-card" title="Remove card"><em class="fa fa-trash"></em></a>
+            </span>
+        </div>
         {{/each}}
     </div>
     <div class="col-sm-2">
@@ -28,14 +33,19 @@
     <div class="col-sm-4">
         Trays(s)
     </div>
-    <div class="col-sm-6">
+    <div id="profile-tray-pnl" class="col-sm-6">
         {{#each ProcedureProfile.Trays}}
-        <select class="form-control specialty-select initializable" data-original-value="{{TrayID}}">
-            <option value=""></option>
-            {{#each ../Trays}}
-            <option value="{{TrayID}}">{{SpecialtyName}}</option>
-            {{/each}}
-        </select>
+        <div class="profile-tray input-group">
+            <select class="form-control specialty-select initializable" data-original-value="{{TrayID}}">
+                <option value=""></option>
+                {{#each ../Trays}}
+                <option value="{{ItemID}}">{{ItemDescription}}</option>
+                {{/each}}
+            </select>
+            <span class="input-group-addon">
+                <a href="#" class="remove-tray" title="Remove tray"><em class="fa fa-trash"></em></a>
+            </span>
+        </div>
         {{/each}}
     </div>
     <div class="col-sm-2">
@@ -72,39 +82,29 @@
 <button id="save-profile-btn" class="btn btn-info">Save Procedure Profile</button>
 
 <div id="secondary-card" style="display:none;">
-    <div class="row">
-        <div class="col-sm-4">
-
-        </div>
-        <div class="col-sm-6">
-            <select class="form-control specialty-select">
-                <option value=""></option>
-                {{#each Cards}}
-                <option value="{{CardID}}">{{SpecialtyName}}</option>
-                {{/each}}
-            </select>
-        </div>
-        <div class="col-sm-2">
+    <div class="profile-card input-group" ">
+        <select class="form-control specialty-select">
+            <option value=""></option>
+            {{#each Cards}}
+            <option value="{{CardID}}">{{CardDescription}}</option>
+            {{/each}}
+        </select>
+        <span class="input-group-addon">
             <a href="#" class="remove-card" title="Remove card"><em class="fa fa-trash"></em></a>
-        </div>
+        </span>
     </div>
 </div>
 
 <div id="secondary-tray" style="display:none;">
-    <div class="row">
-        <div class="col-sm-4">
-
-        </div>
-        <div class="col-sm-6">
-            <select class="form-control specialty-select">
-                <option value=""></option>
-                {{#each Trays}}
-                <option value="{{TrayID}}">{{SpecialtyName}}</option>
-                {{/each}}
-            </select>
-        </div>
-        <div class="col-sm-2">
+    <div class="profile-tray input-group" ">
+        <select class="form-control specialty-select">
+            <option value=""></option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+        <span class="input-group-addon">
             <a href="#" class="remove-tray" title="Remove tray"><em class="fa fa-trash"></em></a>
-        </div>
+        </span>
     </div>
 </div>

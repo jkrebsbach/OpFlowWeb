@@ -21,6 +21,11 @@ define([
         var init = function () {
             $('#profile-link-btn').on('click', navigateProfile);
 
+            $('#summary-pnl').on('click', '.add-card', addCard);
+            $('#summary-pnl').on('click', '.add-tray', addTray);
+            $('#summary-pnl').on('click', '.remove-card', removeCard);
+            $('#summary-pnl').on('click', '.remove-tray', removeTray);
+
             refreshPage();
         };
 
@@ -33,6 +38,30 @@ define([
 
         var navigateProfile = function () {
             location.href = 'procedure-profile.html?procedureProfileId=' + procedureProfileId;
+        };
+
+        var addCard = function (e) {
+            e.preventDefault();
+
+            $('#secondary-card').children().first().clone().appendTo('#profile-card-pnl');
+        };
+
+        var addTray = function (e) {
+            e.preventDefault();
+
+            $('#secondary-tray').children().first().clone().appendTo('#profile-tray-pnl');
+        };
+
+        var removeCard = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.profile-card').remove();
+        };
+
+        var removeTray = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.profile-tray').remove();
         };
 
         // Initialize the page.
