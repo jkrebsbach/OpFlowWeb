@@ -216,6 +216,19 @@ define([
             );
         },
 
+        updateProcedureProfileDashboard: function (procedureProfileId, cards, trays, successCallback) {
+            opflowXhr.post(
+                '/api/card/procedureProfileDashboard?' + $.param({
+                    ProcedureProfileID: procedureProfileId
+                }),
+                {
+                    cards: cards,
+                    trays: trays
+                },
+                successCallback
+            );
+        },
+
         updateProcedureProfileItem: function (procedureProfileId, itemType, itemId, quantity, successCallback) {
             opflowXhr.put(
                 '/api/card/procedureProfileItem?' + $.param({

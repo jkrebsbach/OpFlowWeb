@@ -3,7 +3,7 @@
         Procedure Profile Name
     </div>
     <div class="col-sm-6">
-        <input type="text" id="procedure-name" class="form-control" value="{{ProcedureProfile.ProcedureProfileName}}" />
+        {{ProcedureProfile.ProcedureProfileName}}
     </div>
 </div>
 <div class="row">
@@ -13,7 +13,7 @@
     <div id="profile-card-pnl" class="col-sm-6">
         {{#each ProcedureProfile.Cards}}
         <div class="profile-card input-group">
-            <select class="form-control specialty-select initializable" data-original-value="{{CardID}}">
+            <select class="form-control card-select initializable" data-original-value="{{CardID}}">
                 <option value=""></option>
                 {{#each ../Cards}}
                 <option value="{{CardID}}">{{CardDescription}}</option>
@@ -36,7 +36,7 @@
     <div id="profile-tray-pnl" class="col-sm-6">
         {{#each ProcedureProfile.Trays}}
         <div class="profile-tray input-group">
-            <select class="form-control specialty-select initializable" data-original-value="{{TrayID}}">
+            <select class="form-control tray-select initializable" data-original-value="{{ItemID}}">
                 <option value=""></option>
                 {{#each ../Trays}}
                 <option value="{{ItemID}}">{{ItemDescription}}</option>
@@ -58,7 +58,7 @@
         Total Supply / Instruments
     </div>
     <div class="col-sm-6">
-        AAABBB
+        {{ProcedureProfile.NbrInstruments}}
     </div>
 </div>
 <div id="secondary-specialty-pnl"></div>
@@ -67,7 +67,7 @@
         # counts
     </div>
     <div class="col-sm-6">
-        AAABBB
+        {{ProcedureProfile.NbrCounts}}
     </div>
 </div>
 <div id="secondary-specialty-pnl"></div>
@@ -76,14 +76,14 @@
         # audits
     </div>
     <div class="col-sm-6">
-        AAABBB
+        {{ProcedureProfile.NbrAudits}}
     </div>
 </div>
 <button id="save-profile-btn" class="btn btn-info">Save Procedure Profile</button>
 
 <div id="secondary-card" style="display:none;">
     <div class="profile-card input-group" ">
-        <select class="form-control specialty-select">
+        <select class="form-control card-select">
             <option value=""></option>
             {{#each Cards}}
             <option value="{{CardID}}">{{CardDescription}}</option>
@@ -97,7 +97,7 @@
 
 <div id="secondary-tray" style="display:none;">
     <div class="profile-tray input-group" ">
-        <select class="form-control specialty-select">
+        <select class="form-control tray-select">
             <option value=""></option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>

@@ -21,6 +21,7 @@ define([
         var init = function () {
             $('#profile-link-btn').on('click', navigateProfile);
 
+            $('#summary-pnl').on('click', '#save-profile-btn', saveProfileDashboard);
             $('#summary-pnl').on('click', '.add-card', addCard);
             $('#summary-pnl').on('click', '.add-tray', addTray);
             $('#summary-pnl').on('click', '.remove-card', removeCard);
@@ -33,11 +34,39 @@ define([
             cards.getProcedureProfile(procedureProfileId, function (data) {
                 $('#summary-pnl').html(compiledDashboard(data));
                 $('#chart-pnl').html(compiledChart(data));
+
+                $.each($('select.initializable'),
+                    function (index, select) {
+                        var $select = $(select);
+                        $select.val($select.data('original-value'));
+                    });
             });
         };
 
         var navigateProfile = function () {
             location.href = 'procedure-profile.html?procedureProfileId=' + procedureProfileId;
+        };
+
+        var saveProfileDashboard = function (e) {
+            e.preventDefault();
+
+            var profileCards = new Array();
+            var profileTrays = new Array();
+
+            $.each($('#profile-card-pnl').find('.card-select'), function (idx, dom) {
+                var cardId = $(dom).val();
+                if (cardId != '')
+                    profileCards.push(cardId);
+            });
+            $.each($('#profile-tray-pnl').find('.tray-select'), function (idx, dom) {
+                var trayId = $(dom).val();
+                if (trayId != '')
+                    profileTrays.push(trayId);
+            });
+
+            cards.updateProcedureProfileDashboard(procedureProfileId, profileCards, profileTrays, function (data) {
+                refreshPage();
+            });
         };
 
         var addCard = function (e) {
