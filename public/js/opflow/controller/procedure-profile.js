@@ -30,6 +30,8 @@ define([
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
         var init = function () {
+            $('#dashboard-link-btn').on('click', navigateDashboard);
+
             $('#summary-pnl').on('click', '#save-profile-btn', saveProcedureProfile);
             $('#summary-pnl').on('click', '.add-specialty', addProcedureSpecialty);
             $('#summary-pnl').on('click', '.remove-specialty', removeProcedureSpecialty);
@@ -88,6 +90,10 @@ define([
                         $select.val($select.data('original-value'));
                     });
             });
+        };
+
+        var navigateDashboard = function () {
+            location.href = 'procedure-profile-dashboard.html?procedureProfileId=' + procedureProfileId;
         };
 
         var saveProcedureProfile = function () {

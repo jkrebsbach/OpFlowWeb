@@ -8,22 +8,34 @@ define([
     'text!opflow/view/procedure-profile/procedure-profile-list.html'
 ], function ($, cards, hbr, procedureProfileTemplate) {
 
-    var compiledProcedureProfile = hbr.compile(procedureProfileTemplate);
+        var compiledProcedureProfile = hbr.compile(procedureProfileTemplate);
 
-    /**
-     * Initialize the page.
-     * @return void
-     */
-    var init = function () {
+        var procedureProfileId = window.getParameterByName('procedureProfileId');
 
-        cards.getProcedureProfiles(function (data) {
-            $('#procedure-profile-list').html(compiledProcedureProfile(data));
-        });
-    };
+        /**
+         * Initialize the page.
+         * @return void
+         */
+        var init = function () {
+            $('#profile-link-btn').on('click', navigateProfile);
 
-    // Initialize the page.
-    init();
+            refreshPage();
+        };
 
-    // Public API
-    return {};
+        var refreshPage = function () {
+
+            cards.getProcedureProfiles(function (data) {
+                $('#procedure-profile-list').html(compiledProcedureProfile(data));
+            });
+        };
+
+        var navigateProfile = function () {
+            location.href = 'procedure-profile.html?procedureProfileId=' + procedureProfileId;
+        };
+
+        // Initialize the page.
+        init();
+
+        // Public API
+        return {};
 });
