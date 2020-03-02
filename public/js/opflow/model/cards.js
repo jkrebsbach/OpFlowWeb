@@ -189,9 +189,9 @@ define([
             );
         },
 
-        deleteProcedureProfileItem: function (procedureProfileId, itemType, itemId, successCallback) {
+        deleteProcedureProfileItemInstrument: function (procedureProfileId, itemType, itemId, successCallback) {
             opflowXhr.delete(
-                '/api/card/procedureProfileTray?' + $.param({
+                '/api/card/procedureProfileTrayInstrument?' + $.param({
                     ProcedureProfileID: procedureProfileId,
                     ItemType: itemType,
                     ItemID: itemId
@@ -202,9 +202,9 @@ define([
             );
         },
 
-        deleteProcedureProfileTray: function (procedureProfileId, trayType, itemId, trayItemId, successCallback) {
+        deleteProcedureProfileTrayInstrument: function (procedureProfileId, trayType, itemId, trayItemId, successCallback) {
             opflowXhr.delete(
-                '/api/card/procedureProfileTray?' + $.param({
+                '/api/card/procedureProfileTrayInstrument?' + $.param({
                     ProcedureProfileID: procedureProfileId,
                     TrayType: trayType,
                     ItemID: itemId,
@@ -230,9 +230,9 @@ define([
             );
         },
 
-        updateProcedureProfileTray: function (procedureProfileId, trayType, itemId, trayItemId, quantity, successCallback) {
-            opflowXhr.put(
-                '/api/card/procedureProfileTray?' + $.param({
+        updateProcedureProfileTrayInstrument: function (procedureProfileId, trayType, itemId, trayItemId, quantity, successCallback) {
+            opflowXhr.post(
+                '/api/card/procedureProfileTrayInstrument?' + $.param({
                     ProcedureProfileID: procedureProfileId,
                     TrayType: trayType,
                     ItemID: itemId,

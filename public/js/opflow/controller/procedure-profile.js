@@ -362,7 +362,7 @@ define([
             $('#add-tray-modal').modal('hide');
             var trayType = $(this).data('type');
 
-            cards.addProcedureProfileTray(procedureProfileId, trayItemId, trayType, function (data) {
+            cards.addProcedureProfileTrayInstrument(procedureProfileId, trayItemId, trayType, function (data) {
                 refreshPage();
             });
         };
@@ -413,7 +413,7 @@ define([
                 return;
             }
 
-            cards.deleteProcedureProfileTray(procedureProfileId, trayType, itemId, trayItemId, function (data) {
+            cards.deleteProcedureProfileTrayInstrument(procedureProfileId, trayType, itemId, trayItemId, function (data) {
                 refreshPage();
             });
         };
@@ -474,7 +474,7 @@ define([
                 return;
             }
 
-            cards.updateProcedureProfileTray(procedureProfileId, trayType, itemId, trayItemId, quantity, function (data) {
+            cards.updateProcedureProfileTrayInstrument(procedureProfileId, trayType, itemId, trayItemId, quantity, function (data) {
                 refreshPage();
             });
         };
