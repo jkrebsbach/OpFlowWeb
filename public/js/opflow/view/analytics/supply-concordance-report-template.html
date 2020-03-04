@@ -25,10 +25,16 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
-        Order By
-        <select class="rationalization-order form-control">
-            <option value="card_qty">Card Qty (Default)</option>
-            <option value="usage">Instrument Usage</option>
+        Card
+        <select class="rationalization-card select2" multiple="multiple"></select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Procedure
+        <select class="rationalization-procedure select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Procedures}}
+            <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
+            {{/each}}
         </select>
     </div>
 </div>
@@ -43,23 +49,24 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
-        Card
-        <select class="rationalization-card select2" multiple="multiple"></select>
-    </div>
-    <div class="col col-2 col-lg-2">
-        Procedure
-        <select class="rationalization-procedure select2" multiple="multiple">
-            <option value="">All</option>
-            {{#each Procedures}}
-            <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col col-2 col-lg-2">
         Preference Card Summary
         <select class="form-control rationalization-show-summary">
             <option value="H" selected="selected">Hide</option>
             <option value="S">Show</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Item Labels
+        <select class="rationalization-label form-control">
+            <option value="DESC" selected="selected">Description</option>
+            <option value="ID">Item ID</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Order By
+        <select class="rationalization-order form-control">
+            <option value="card_qty">Card Qty (Default)</option>
+            <option value="usage">Instrument Usage</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">
@@ -70,3 +77,4 @@
 </div>
 <div id="supply-concordance-report-summary"></div>
 <div id="supply-concordance-report" style="overflow: auto;"></div>
+<div id="supply-concordance-report-legend"></div>
