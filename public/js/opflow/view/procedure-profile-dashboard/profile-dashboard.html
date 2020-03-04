@@ -13,14 +13,17 @@
     <div id="profile-card-pnl" class="col-sm-6">
         {{#each ProcedureProfile.Cards}}
         <div class="profile-card input-group">
-            <select class="form-control card-select initializable" data-original-value="{{CardID}}">
-                <option value=""></option>
-                {{#each ../Cards}}
-            <option value="{{CardID}}">{{CardDescription}}</option>
-                {{/each}}
-            </select>
+            <span class="form-control card-select initializable" data-original-value="{{CardID}}">
+                {{CardDescription}}
+            </span>
             <span class="input-group-addon">
                 {{NbrInstruments}} ({{formatNumber PcntChange 2}} %)
+                {{#ifvalue Increase value=1}}
+                <span title="Increase"><em class="fa fa-arrow-up" style="color: green;"></em></span>
+                {{/ifvalue}}
+                {{#ifvalue Increase value=-1}}
+                <span title="Decrease"><em class="fa fa-arrow-down" style="color: red;"></em></span>
+                {{/ifvalue}}
                 <a href="#" class="remove-card" title="Remove card"><em class="fa fa-trash"></em></a>
             </span>
         </div>
@@ -37,14 +40,17 @@
     <div id="profile-tray-pnl" class="col-sm-6">
         {{#each ProcedureProfile.Trays}}
         <div class="profile-tray input-group">
-            <select class="form-control tray-select initializable" data-original-value="{{ItemID}}">
-                <option value=""></option>
-                {{#each ../Trays}}
-                <option value="{{ItemID}}">{{ItemDescription}}</option>
-                {{/each}}
-            </select>
+            <span class="form-control tray-select initializable" data-original-value="{{ItemID}}">
+                {{ItemDescription}}
+            </span>
             <span class="input-group-addon">
                 {{NbrInstruments}} ({{formatNumber PcntChange 2}} %)
+                {{#ifvalue Increase value=1}}
+                <span title="Increase"><em class="fa fa-arrow-up" style="color: green;"></em></span>
+                {{/ifvalue}}
+                {{#ifvalue Increase value=-1}}
+                <span title="Decrease"><em class="fa fa-arrow-down" style="color: red;"></em></span>
+                {{/ifvalue}}
                 <a href="#" class="remove-tray" title="Remove tray"><em class="fa fa-trash"></em></a>
             </span>
         </div>

@@ -6,11 +6,11 @@ define([
     'opflow/model/cards',
     'handlebars',
     'text!opflow/view/procedure-profile-dashboard/profile-dashboard.html',
-    'text!opflow/view/procedure-profile-dashboard/dashboard-chart.html'
-], function ($, cards, hbr, dashboardTemplate, chartTemplate) {
+    'text!opflow/view/analytics/report-output-template.html'
+], function ($, cards, hbr, dashboardTemplate, reportTemplate) {
 
         var compiledDashboard = hbr.compile(dashboardTemplate);
-        var compiledChart = hbr.compile(chartTemplate);
+        var compiledReportTemplate = hbr.compile(reportTemplate);
 
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
@@ -33,13 +33,16 @@ define([
         var refreshPage = function () {
             cards.getProcedureProfile(procedureProfileId, function (data) {
                 $('#summary-pnl').html(compiledDashboard(data));
-                $('#chart-pnl').html(compiledChart(data));
-
+                
                 $.each($('select.initializable'),
                     function (index, select) {
                         var $select = $(select);
                         $select.val($select.data('original-value'));
                     });
+            });
+
+            cards.getProcedureProfileChart(procedureProfileId, function (data) {
+                $('#chart-pnl').html(compiledReportTemplate(data));
             });
         };
 
