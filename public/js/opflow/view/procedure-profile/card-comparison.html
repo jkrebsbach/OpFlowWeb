@@ -1,4 +1,21 @@
 <div class="row">
+    <div class="col-sm-3">
+        Procedure Group
+    </div>
+    <div class="col-sm-3">
+        <select id="compare-procedure-group-select" class="form-control initializable" data-original-value="{{ProcedureProfile.CardCategoryID}}">
+            <option value=""></option>
+            {{#each CardCategories}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <button id="procedure-group-btn" class="btn btn-info">Update Procedure Group</button>
+    </div>
+</div>
+<hr />
+<div class="row">
     <div class="col-sm-3">Card</div>
     <div class="col-sm-3">
         <select id="card-compare-select" class="form-control">
@@ -10,6 +27,7 @@
     </div>
     <div class="col-sm-3">
         <button id="compare-card-btn" class="btn btn-info">Compare</button>
+        <button id="associate-card-btn" class="btn btn-info">Associate Card</button>
     </div>
 </div>
 <div class="row">

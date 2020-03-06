@@ -75,7 +75,9 @@ define([
             $('#root-tray').on('click', '.delete-comparable', deleteComparable);
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
 
+            $('#root-compare').on('click', '#procedure-group-btn', updateProcedureGroup);
             $('#root-compare').on('click', '#compare-card-btn', compareCard);
+            $('#root-compare').on('click', '#associate-card-btn', associateCard);
             $('#root-compare').on('click', '.add-compare-tray', addCompareTray);
             $('#root-compare').on('click', '.remove-compare-tray', removeCompareTray);
 
@@ -118,6 +120,14 @@ define([
             cards.getProcedureProfileChart(procedureProfileId, function (data) {
                 $('#chart-pnl').html(compiledReportTemplate(data));
             });
+        };
+
+        var updateProcedureGroup = function (e) {
+            var cardCategoryId = $('#compare-procedure-group-select').val();
+
+            $('#procedure-group-select').val(cardCategoryId);
+
+            saveProcedureProfile();
         };
 
         var saveProcedureProfile = function () {
@@ -359,6 +369,44 @@ define([
 
             cards.getProcedureProfileCompare(procedureProfileId, cardId, trays, function (data) {
                 $('#compare-card-pnl').html(compiledCardComparisonList(data));
+            });
+        };
+
+        var associateCard = function () {
+            var associateCardId = $('#card-compare-select').val();
+
+            if (associateCardId == '') {
+                alert('No card selected');
+                return;
+            }
+            var proceed = confirm('Associate this card to profile?');
+            if (!proceed)
+                return;
+
+            var profileCards = new Array();
+            var profileTrays = new Array();
+            var profileProposals = new Array();
+
+            $.each($('#profile-card-pnl').find('.card-select'), function (idx, dom) {
+                var cardId = $(dom).val();
+                if (cardId != '')
+                    profileCards.push(cardId);
+            });
+            $.each($('#profile-tray-pnl').find('.profile-tray'), function (idx, dom) {
+                if (trayId != '') {
+                    var trayType = $(dom).find('.tray-type').val();
+                    var trayId = $(dom).find('.tray-select').val();
+
+                    if (trayType == 'proposed')
+                        profileProposals.push(trayId);
+                    else
+                        profileTrays.push(trayId);
+                }
+            });
+            profileCards.push(associateCardId);
+
+            cards.updateProcedureProfileDashboard(procedureProfileId, profileCards, profileTrays, profileProposals, function (data) {
+                refreshPage();
             });
         };
 
