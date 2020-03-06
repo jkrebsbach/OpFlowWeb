@@ -155,6 +155,7 @@ define([
 
             var profileCards = new Array();
             var profileTrays = new Array();
+            var profileProposals = new Array();
 
             $.each($('#profile-card-pnl').find('.card-select'), function (idx, dom) {
                 var cardId = $(dom).val();
@@ -162,16 +163,18 @@ define([
                     profileCards.push(cardId);
             });
             $.each($('#profile-tray-pnl').find('.profile-tray'), function (idx, dom) {
-                var trayType = $(dom).find('.tray-type').val();
-                var trayId = $(dom).find('.tray-select').val();
-                if (trayId != '')
-                    profileTrays.push({
-                        TrayType: trayType,
-                        TrayID: trayId
-                    });
+                if (trayId != '') {
+                    var trayType = $(dom).find('.tray-type').val();
+                    var trayId = $(dom).find('.tray-select').val();
+
+                    if (trayType == 'proposed')
+                        profileProposals.push(trayId);
+                    else
+                        profileTrays.push(trayId);
+                }
             });
 
-            cards.updateProcedureProfileDashboard(procedureProfileId, profileCards, profileTrays, function (data) {
+            cards.updateProcedureProfileDashboard(procedureProfileId, profileCards, profileTrays, profileProposals, function (data) {
                 refreshPage();
             });
         };

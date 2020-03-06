@@ -216,14 +216,15 @@ define([
             );
         },
 
-        updateProcedureProfileDashboard: function (procedureProfileId, cards, trays, successCallback) {
+        updateProcedureProfileDashboard: function (procedureProfileId, cards, trays, proposals, successCallback) {
             opflowXhr.post(
                 '/api/card/procedureProfileDashboard?' + $.param({
                     ProcedureProfileID: procedureProfileId
                 }),
                 {
                     cards: cards,
-                    trays: trays
+                    trays: trays,
+                    proposals: proposals
                 },
                 successCallback
             );
