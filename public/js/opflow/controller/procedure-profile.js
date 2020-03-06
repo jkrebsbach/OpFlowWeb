@@ -13,10 +13,13 @@ define([
     'text!opflow/view/procedure-profile/card-comparison.html',
     'text!opflow/view/procedure-profile/card-comparison-list.html',
     'text!opflow/view/procedure-profile/venn-diagram.html',
-    'text!opflow/view/procedure-profile/venn-diagram-detail.html'
+    'text!opflow/view/procedure-profile/venn-diagram-detail.html',
+    'text!opflow/view/procedure-profile/profile-dashboard.html',
+    'text!opflow/view/analytics/report-output-template.html'
 ], function ($, cards, item, hbr,
         profileSummaryTemplate, procedureTemplate, requiredTemplate,
-        trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail) {
+        trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
+        dashboardTemplate, reportTemplate) {
 
         var compiledSummary = hbr.compile(profileSummaryTemplate);
         var compiledProcedure = hbr.compile(procedureTemplate);
@@ -26,16 +29,22 @@ define([
         var compiledCardComparisonList = hbr.compile(cardComparisonList);
         var compiledVennDiagram = hbr.compile(vennDiagram);
         var compiledVennDiagramDetail = hbr.compile(vennDiagramDetail);
+        var compiledDashboard = hbr.compile(dashboardTemplate);
+        var compiledReportTemplate = hbr.compile(reportTemplate);
 
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
         var init = function () {
-            $('#dashboard-link-btn').on('click', navigateDashboard);
-
             $('#summary-pnl').on('click', '#save-profile-btn', saveProcedureProfile);
             $('#summary-pnl').on('click', '.add-specialty', addProcedureSpecialty);
             $('#summary-pnl').on('click', '.remove-specialty', removeProcedureSpecialty);
             $('#root-procedure').on('click', '#add-procedure-btn', showAddProcedureModal);
+
+            $('#dashboard-pnl').on('click', '#save-profile-btn', saveProfileDashboard);
+            $('#dashboard-pnl').on('click', '.add-card', addCard);
+            $('#dashboard-pnl').on('click', '.add-tray', addTray);
+            $('#dashboard-pnl').on('click', '.remove-card', removeCard);
+            $('#dashboard-pnl').on('click', '.remove-tray', removeTray);
             
             $('#item-type-select').on('change', loadAddItemModal);
 
@@ -77,6 +86,7 @@ define([
                 $('#summary-pnl').html(compiledSummary(data));
 
                 if (procedureProfileId != null) {
+                    $('#dashboard-pnl').html(compiledDashboard(data));
                     $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                     $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
                     $('#compare-pnl').html(compiledCardComparison(data));
@@ -93,10 +103,10 @@ define([
                         $select.val($select.data('original-value'));
                     });
             });
-        };
 
-        var navigateDashboard = function () {
-            location.href = 'procedure-profile-dashboard.html?procedureProfileId=' + procedureProfileId;
+            cards.getProcedureProfileChart(procedureProfileId, function (data) {
+                $('#chart-pnl').html(compiledReportTemplate(data));
+            });
         };
 
         var saveProcedureProfile = function () {
@@ -127,6 +137,52 @@ define([
                     alert('Saved');
                 }
             });
+        };
+
+        var saveProfileDashboard = function (e) {
+            e.preventDefault();
+
+            var profileCards = new Array();
+            var profileTrays = new Array();
+
+            $.each($('#profile-card-pnl').find('.card-select'), function (idx, dom) {
+                var cardId = $(dom).val();
+                if (cardId != '')
+                    profileCards.push(cardId);
+            });
+            $.each($('#profile-tray-pnl').find('.tray-select'), function (idx, dom) {
+                var trayId = $(dom).val();
+                if (trayId != '')
+                    profileTrays.push(trayId);
+            });
+
+            cards.updateProcedureProfileDashboard(procedureProfileId, profileCards, profileTrays, function (data) {
+                refreshPage();
+            });
+        };
+
+        var addCard = function (e) {
+            e.preventDefault();
+
+            $('#secondary-card').children().first().clone().appendTo('#profile-card-pnl');
+        };
+
+        var addTray = function (e) {
+            e.preventDefault();
+
+            $('#secondary-tray').children().first().clone().appendTo('#profile-tray-pnl');
+        };
+
+        var removeCard = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.profile-card').remove();
+        };
+
+        var removeTray = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.profile-tray').remove();
         };
 
         var addProcedureSpecialty = function (e) {

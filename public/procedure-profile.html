@@ -113,19 +113,25 @@
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
                         <a href="procedure-profiles.html" class="btn btn-info">Procedure Profiles</a>
-                        <button id="dashboard-link-btn" class="btn btn-info" style="display: none;">Dashboard</button>
                         <ul class="nav nav-tabs">
                             <li class="active"><a data-toggle="tab" href="#root-summary">Summary</a></li>
+                            <li><a data-toggle="tab" href="#root-dashboard">Dashboard</a></li>
                             <li><a data-toggle="tab" href="#root-procedure">CPT Codes(s)</a></li>
                             <li><a data-toggle="tab" href="#root-tray">Tray</a></li>
                             <li><a data-toggle="tab" href="#root-required">Supplies</a></li>
                             <li><a data-toggle="tab" href="#root-compare">Supply Comparison</a></li>
                             <li><a data-toggle="tab" href="#root-venn">Venn Diagram</a></li>
+                            <li><a data-toggle="tab" href="#root-chart">Bar Charts</a></li>
                         </ul>
                         <div class="tab-content">
                             <div id="root-summary" class="tab-pane active">
                                 <div id="summary-pnl">
                                     Loading procedure profile
+                                </div>
+                            </div>
+                            <div id="root-dashboard" class="tab-pane active">
+                                <div id="dashboard-pnl">
+                                    Loading dashboard
                                 </div>
                             </div>
                             <div id="root-procedure" class="tab-pane">
@@ -170,6 +176,11 @@
                             <div id="root-venn" class="tab-pane">
                                 <div id="venn-pnl">
                                     Save procedure profile before editing items
+                                </div>
+                            </div>
+                            <div id="root-chart" class="tab-pane active">
+                                <div id="chart-pnl">
+                                    Generating bar chart
                                 </div>
                             </div>
                         </div>
