@@ -13,7 +13,8 @@
     <div id="profile-card-pnl" class="col-sm-6">
         {{#each ProcedureProfile.Cards}}
         <div class="profile-card input-group">
-            <span class="form-control card-select initializable" data-original-value="{{CardID}}">
+            <input type="hidden" class="card-select" value="{{CardID}}" />
+            <span class="form-control">
                 {{CardDescription}}
             </span>
             <span class="input-group-addon">
@@ -40,7 +41,9 @@
     <div id="profile-tray-pnl" class="col-sm-6">
         {{#each ProcedureProfile.Trays}}
         <div class="profile-tray input-group">
-            <span class="form-control tray-select initializable" data-original-value="{{ItemID}}">
+            <input type="hidden" class="tray-type" value="{{TrayType}}" />
+            <input type="hidden" class="tray-select" value="{{ItemID}}" />
+            <span class="form-control">
                 {{ItemDescription}}
             </span>
             <span class="input-group-addon">

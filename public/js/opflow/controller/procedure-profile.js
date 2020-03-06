@@ -161,10 +161,14 @@ define([
                 if (cardId != '')
                     profileCards.push(cardId);
             });
-            $.each($('#profile-tray-pnl').find('.tray-select'), function (idx, dom) {
-                var trayId = $(dom).val();
+            $.each($('#profile-tray-pnl').find('.profile-tray'), function (idx, dom) {
+                var trayType = $(dom).find('.tray-type').val();
+                var trayId = $(dom).find('.tray-select').val();
                 if (trayId != '')
-                    profileTrays.push(trayId);
+                    profileTrays.push({
+                        TrayType: trayType,
+                        TrayID: trayId
+                    });
             });
 
             cards.updateProcedureProfileDashboard(procedureProfileId, profileCards, profileTrays, function (data) {
