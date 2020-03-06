@@ -90,7 +90,7 @@
 <button id="save-profile-btn" class="btn btn-info">Save Procedure Profile</button>
 
 <div id="secondary-card" style="display:none;">
-    <div class="profile-card input-group" ">
+    <div class="profile-card input-group">
         <select class="form-control card-select">
             <option value=""></option>
             {{#each Cards}}
@@ -104,14 +104,14 @@
 </div>
 
 <div id="secondary-tray" style="display:none;">
-    <div class="profile-tray input-group" ">
+    <div class="profile-tray input-group">
         <select class="form-control tray-select">
             <option value=""></option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
         </select>
-        <span class="input-group-addon">
+        <span>
             <a href="#" class="remove-tray" title="Remove tray"><em class="fa fa-trash"></em></a>
         </span>
     </div>

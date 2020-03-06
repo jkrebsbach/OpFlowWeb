@@ -3,9 +3,10 @@
  */
 define([
     'jquery',
+    'handlebars',
+    'select2',
     'opflow/model/cards',
     'opflow/model/item',
-    'handlebars',
     'text!opflow/view/procedure-profile/profile-summary.html',
     'text!opflow/view/procedure-profile/procedure-template.html',
     'text!opflow/view/procedure-profile/required-template.html',
@@ -16,7 +17,7 @@ define([
     'text!opflow/view/procedure-profile/venn-diagram-detail.html',
     'text!opflow/view/procedure-profile/profile-dashboard.html',
     'text!opflow/view/analytics/report-output-template.html'
-], function ($, cards, item, hbr,
+], function ($, hbr, select2, cards, item, 
         profileSummaryTemplate, procedureTemplate, requiredTemplate,
         trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
         dashboardTemplate, reportTemplate) {
@@ -97,6 +98,8 @@ define([
                     $('#tray-shared-pnl').html(compiledTray({ TrayType: 'H', TrayItems: data.ProcedureProfile.SharedTrays }));
                 }
 
+                $('.select2').select2({width: '400px'});
+
                 $.each($('select.initializable'),
                     function (index, select) {
                         var $select = $(select);
@@ -165,12 +168,16 @@ define([
             e.preventDefault();
 
             $('#secondary-card').children().first().clone().appendTo('#profile-card-pnl');
+
+            $('#profile-card-pnl').find('select').select2({});
         };
 
         var addTray = function (e) {
             e.preventDefault();
 
             $('#secondary-tray').children().first().clone().appendTo('#profile-tray-pnl');
+
+            $('#profile-tray-pnl').find('select').select2({});
         };
 
         var removeCard = function (e) {
