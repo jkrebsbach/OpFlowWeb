@@ -4,6 +4,7 @@
 define([
     'jquery',
     'handlebars',
+    'lodash',
     'select2',
     'opflow/model/cards',
     'opflow/model/item',
@@ -17,7 +18,7 @@ define([
     'text!opflow/view/procedure-profile/venn-diagram-detail.html',
     'text!opflow/view/procedure-profile/profile-dashboard.html',
     'text!opflow/view/analytics/report-output-template.html'
-], function ($, hbr, select2, cards, item, 
+], function ($, hbr, lodash, select2, cards, item, 
         profileSummaryTemplate, procedureTemplate, requiredTemplate,
         trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
         dashboardTemplate, reportTemplate) {
@@ -33,6 +34,9 @@ define([
         var compiledDashboard = hbr.compile(dashboardTemplate);
         var compiledReportTemplate = hbr.compile(reportTemplate);
 
+        var _trays;
+        var _proposed;
+
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
         var init = function () {
@@ -46,6 +50,7 @@ define([
             $('#dashboard-pnl').on('click', '.add-tray', addTray);
             $('#dashboard-pnl').on('click', '.remove-card', removeCard);
             $('#dashboard-pnl').on('click', '.remove-tray', removeTray);
+            $('#dashboard-pnl').on('change', '.tray-type', refreshTrayList);
             
             $('#item-type-select').on('change', loadAddItemModal);
 
@@ -85,6 +90,9 @@ define([
         var refreshPage = function () {
             cards.getProcedureProfile(procedureProfileId, function (data) {
                 $('#summary-pnl').html(compiledSummary(data));
+
+                _trays = data.Trays;
+                _proposed = data.Proposed;
 
                 if (procedureProfileId != null) {
                     $('#dashboard-pnl').html(compiledDashboard(data));
@@ -169,7 +177,7 @@ define([
 
             $('#secondary-card').children().first().clone().appendTo('#profile-card-pnl');
 
-            $('#profile-card-pnl').find('select').select2({});
+            $('#profile-card-pnl').find('select.card-select').select2({});
         };
 
         var addTray = function (e) {
@@ -177,7 +185,7 @@ define([
 
             $('#secondary-tray').children().first().clone().appendTo('#profile-tray-pnl');
 
-            $('#profile-tray-pnl').find('select').select2({});
+            $('#profile-tray-pnl').find('select.tray-select').select2({});
         };
 
         var removeCard = function (e) {
@@ -190,6 +198,32 @@ define([
             e.preventDefault();
 
             $(this).closest('.profile-tray').remove();
+        };
+
+        var refreshTrayList = function (e) {
+            var type = $(this).val();
+            var $select = $(this).closest('.profile-tray').find('.tray-select');
+
+            $select.empty();
+
+            var data = Array();
+            if (type == 'proposed') {
+                data = _.map(_proposed, function (el) {
+                    return { id: el.TrayProposalID, text: el.TrayName };
+                });
+            } else {
+                data = _.map(_trays, function (el) {
+                    return { id: el.ItemID, text: el.ItemDescription };
+                });
+            }
+
+
+            $select.select2({
+                'data': data, width: '400px'
+            });
+
+            $select.val('');
+            $select.trigger('change');
         };
 
         var addProcedureSpecialty = function (e) {

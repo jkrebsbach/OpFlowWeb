@@ -105,6 +105,10 @@
 
 <div id="secondary-tray" style="display:none;">
     <div class="profile-tray input-group">
+        <select class="tray-type">
+            <option value="tray">External</option>
+            <option value="proposed">Internal</option>
+        </select>
         <select class="form-control tray-select">
             <option value=""></option>
             {{#each Trays}}
