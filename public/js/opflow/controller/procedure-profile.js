@@ -42,6 +42,9 @@ define([
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
         var init = function () {
+            $('#procedure-profile-list').on('click', '.procedure-create-btn', createProcedureProfile);
+            $('#procedure-profile-list').on('click', '.procedure-edit-btn', loadProcedureProfile);
+
             $('#summary-pnl').on('click', '#save-profile-btn', saveProcedureProfile);
             $('#summary-pnl').on('click', '.add-specialty', addProcedureSpecialty);
             $('#summary-pnl').on('click', '.remove-specialty', removeProcedureSpecialty);
@@ -129,6 +132,24 @@ define([
                     $('#chart-pnl').html(compiledReportTemplate(data));
                 });
             }
+        };
+
+        var createProcedureProfile = function (e) {
+            var proceed = confirm('Create new procedure profile?');
+            if (!proceed)
+                return;
+
+            procedureProfileId = null;
+            refreshPage();
+
+            $('[href="#tab-dashboard"]').tab('show');
+        };
+
+        var loadProcedureProfile = function (e) {
+            procedureProfileId = $(this).data('id');
+            refreshPage();
+
+            $('[href="#tab-dashboard"]').tab('show');
         };
 
         var updateProcedureGroup = function (e) {

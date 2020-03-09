@@ -1,3 +1,4 @@
+<button class="btn btn-info procedure-create-btn">Create New Profile</button>
 <table class="table">
     <thead>
         <tr>
@@ -14,7 +15,7 @@
             <td>{{ProcedureProfileName}}</td>
             <td>
                 {{#each Specialties}}
-                    {{SpecialtyName}}<br />
+                {{SpecialtyName}}<br />
                 {{/each}}
             </td>
             <td>{{CardCategoryName}}</td>
@@ -24,7 +25,7 @@
                 {{/each}}
             </td>
             <td>
-                <a href="procedure-profile.html?procedureProfileId={{ProcedureProfileID}}" class="btn btn-info">Edit Profile</a>
+                <button class="btn btn-info procedure-edit-btn" data-id="{{ProcedureProfileID}}">Edit Profile</button>
             </td>
         </tr>
         {{/each}}
