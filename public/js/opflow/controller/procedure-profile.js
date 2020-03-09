@@ -97,6 +97,8 @@ define([
         };
 
         var refreshPage = function () {
+            $('#please-wait-modal').modal('show');
+
             cards.getProcedureProfile(procedureProfileId, function (data) {
                 $('#summary-pnl').html(compiledSummary(data));
 
@@ -109,6 +111,7 @@ define([
                 $('#compare-pnl').html(compiledCardComparison(data));
                 $('#venn-pnl').html(compiledVennDiagram(data));
 
+                $('#please-wait-modal').modal('hide');
 
                 if (data.ProcedureProfile != null) {
                     $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
