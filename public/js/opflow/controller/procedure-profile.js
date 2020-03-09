@@ -8,6 +8,7 @@ define([
     'select2',
     'opflow/model/cards',
     'opflow/model/item',
+    'text!opflow/view/procedure-profile/procedure-profile-list.html',
     'text!opflow/view/procedure-profile/profile-summary.html',
     'text!opflow/view/procedure-profile/procedure-template.html',
     'text!opflow/view/procedure-profile/required-template.html',
@@ -19,10 +20,11 @@ define([
     'text!opflow/view/procedure-profile/profile-dashboard.html',
     'text!opflow/view/analytics/report-output-template.html'
 ], function ($, hbr, lodash, select2, cards, item, 
-        profileSummaryTemplate, procedureTemplate, requiredTemplate,
+        procedureListTemplate, profileSummaryTemplate, procedureTemplate, requiredTemplate,
         trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
         dashboardTemplate, reportTemplate) {
 
+        var compiledProcedureProfileList = hbr.compile(procedureListTemplate);
         var compiledSummary = hbr.compile(profileSummaryTemplate);
         var compiledProcedure = hbr.compile(procedureTemplate);
         var compiledRequired = hbr.compile(requiredTemplate);
@@ -86,7 +88,9 @@ define([
             if (procedureProfileId != null)
                 $('#dashboard-link-btn').show();
 
-            refreshPage();
+            cards.getProcedureProfiles(function (data) {
+                $('#procedure-profile-list').html(compiledProcedureProfileList(data));
+            });
         };
 
         var refreshPage = function () {

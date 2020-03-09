@@ -112,102 +112,105 @@
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-                        <a href="procedure-profiles.html" class="btn btn-info">Procedure Profile List</a>
                         <h4>
-                            Procedure Profile: <span id="procedure-profile-name"></span>
+                            Procedure Profile: <span id="procedure-profile-name">No profile selected</span>
                         </h4>
                         <ul class="nav nav-tabs">
-                            <li class="active"><a data-toggle="tab" href="#tab-dashboard">Dashboard</a></li>
+                            <li class="active"><a data-toggle="tab" href="#tab-list">List</a></li>
+                            <li><a data-toggle="tab" href="#tab-dashboard">Dashboard</a></li>
                             <li><a data-toggle="tab" href="#tab-profile">Profile</a></li>
                         </ul>
                         <div class="tab-content">
-                            <div id="tab-dashboard" class="tab-pane active">
-                                <ul class="nav nav-tabs">
-                                    <li class="active"><a data-toggle="tab" href="#root-dashboard">Dashboard</a></li>
-                                    <li><a data-toggle="tab" href="#root-chart">Bar Charts</a></li>
-                                    <li><a data-toggle="tab" href="#root-alignment">Alignment</a></li>
-                                </ul>
-                                <div class="tab-content">
-                                    <div id="root-dashboard" class="tab-pane active">
-                                        <div id="dashboard-pnl">
-                                            Loading dashboard
+                            <div id="tab-list" class="tab-pane active">
+                                <div id="procedure-profile-list"></div>
+                            </div>
+                                <div id="tab-dashboard" class="tab-pane">
+                                    <ul class="nav nav-tabs">
+                                        <li class="active"><a data-toggle="tab" href="#root-dashboard">Dashboard</a></li>
+                                        <li><a data-toggle="tab" href="#root-chart">Bar Charts</a></li>
+                                        <li><a data-toggle="tab" href="#root-alignment">Alignment</a></li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div id="root-dashboard" class="tab-pane active">
+                                            <div id="dashboard-pnl">
+                                                Loading dashboard
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div id="root-chart" class="tab-pane">
-                                        <div id="chart-pnl">
-                                            Generating bar chart
+                                        <div id="root-chart" class="tab-pane">
+                                            <div id="chart-pnl">
+                                                Generating bar chart
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div id="root-alignment" class="tab-pane">
-                                        <div id="alignment-pnl">
-                                            Generating alignment
+                                        <div id="root-alignment" class="tab-pane">
+                                            <div id="alignment-pnl">
+                                                Generating alignment
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div id="tab-profile" class="tab-pane">
-                                <ul class="nav nav-tabs">
-                                    <li class="active"><a data-toggle="tab" href="#root-summary">Summary</a></li>
-                                    <li><a data-toggle="tab" href="#root-procedure">CPT Codes(s)</a></li>
-                                    <li><a data-toggle="tab" href="#root-tray">Tray</a></li>
-                                    <li><a data-toggle="tab" href="#root-required">Supplies</a></li>
-                                    <li><a data-toggle="tab" href="#root-compare">Supply Comparison</a></li>
-                                    <li><a data-toggle="tab" href="#root-venn">Venn Diagram</a></li>
-                                </ul>
-                                <div class="tab-content">
-                                    <div id="root-summary" class="tab-pane active">
-                                        <div id="summary-pnl">
-                                            Loading procedure profile
-                                        </div>
-                                    </div>
-                                    <div id="root-procedure" class="tab-pane">
-                                        <div id="procedure-pnl">
-                                            Save procedure profile before editing procedures
-                                        </div>
-                                    </div>
-                                    <div id="root-required" class="tab-pane">
-                                        <div id="required-pnl">
-                                            Save procedure profile before editing items
-                                        </div>
-                                    </div>
-                                    <div id="root-tray" class="tab-pane">
-                                        <ul class="nav nav-tabs">
-                                            <li class="active"><a data-toggle="tab" href="#tray-procedure">Procedure</a></li>
-                                            <li><a data-toggle="tab" href="#tray-specialty">Service Line</a></li>
-                                            <li><a data-toggle="tab" href="#tray-shared">Shared</a></li>
-                                        </ul>
-                                        <div class="tab-content">
-                                            <div id="tray-procedure" class="tab-pane active">
-                                                <div id="tray-procedure-pnl">
-                                                    Tray Procedure Data
-                                                </div>
-                                            </div>
-                                            <div id="tray-specialty" class="tab-pane">
-                                                <div id="tray-specialty-pnl">
-                                                    Service Line Data
-                                                </div>
-                                            </div>
-                                            <div id="tray-shared" class="tab-pane">
-                                                <div id="tray-shared-pnl">
-                                                    Shared Data
-                                                </div>
+                                <div id="tab-profile" class="tab-pane">
+                                    <ul class="nav nav-tabs">
+                                        <li class="active"><a data-toggle="tab" href="#root-summary">Summary</a></li>
+                                        <li><a data-toggle="tab" href="#root-procedure">CPT Codes(s)</a></li>
+                                        <li><a data-toggle="tab" href="#root-tray">Tray</a></li>
+                                        <li><a data-toggle="tab" href="#root-required">Supplies</a></li>
+                                        <li><a data-toggle="tab" href="#root-compare">Supply Comparison</a></li>
+                                        <li><a data-toggle="tab" href="#root-venn">Venn Diagram</a></li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div id="root-summary" class="tab-pane active">
+                                            <div id="summary-pnl">
+                                                Loading procedure profile
                                             </div>
                                         </div>
-                                    </div>
-                                    <div id="root-compare" class="tab-pane">
-                                        <div id="compare-pnl">
-                                            Save procedure profile before editing items
+                                        <div id="root-procedure" class="tab-pane">
+                                            <div id="procedure-pnl">
+                                                Save procedure profile before editing procedures
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div id="root-venn" class="tab-pane">
-                                        <div id="venn-pnl">
-                                            Save procedure profile before editing items
+                                        <div id="root-required" class="tab-pane">
+                                            <div id="required-pnl">
+                                                Save procedure profile before editing items
+                                            </div>
+                                        </div>
+                                        <div id="root-tray" class="tab-pane">
+                                            <ul class="nav nav-tabs">
+                                                <li class="active"><a data-toggle="tab" href="#tray-procedure">Procedure</a></li>
+                                                <li><a data-toggle="tab" href="#tray-specialty">Service Line</a></li>
+                                                <li><a data-toggle="tab" href="#tray-shared">Shared</a></li>
+                                            </ul>
+                                            <div class="tab-content">
+                                                <div id="tray-procedure" class="tab-pane active">
+                                                    <div id="tray-procedure-pnl">
+                                                        Tray Procedure Data
+                                                    </div>
+                                                </div>
+                                                <div id="tray-specialty" class="tab-pane">
+                                                    <div id="tray-specialty-pnl">
+                                                        Service Line Data
+                                                    </div>
+                                                </div>
+                                                <div id="tray-shared" class="tab-pane">
+                                                    <div id="tray-shared-pnl">
+                                                        Shared Data
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="root-compare" class="tab-pane">
+                                            <div id="compare-pnl">
+                                                Save procedure profile before editing items
+                                            </div>
+                                        </div>
+                                        <div id="root-venn" class="tab-pane">
+                                            <div id="venn-pnl">
+                                                Save procedure profile before editing items
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
                 </div>
 
 
