@@ -103,19 +103,25 @@ define([
                 _trays = data.Trays;
                 _proposed = data.Proposed;
 
-                if (procedureProfileId != null) {
+                $('#dashboard-pnl').html(compiledDashboard(data));
+                $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
+                $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
+                $('#compare-pnl').html(compiledCardComparison(data));
+                $('#venn-pnl').html(compiledVennDiagram(data));
+
+
+                if (data.ProcedureProfile != null) {
                     $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
-                    $('#dashboard-pnl').html(compiledDashboard(data));
-                    $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
-                    $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
-                    $('#compare-pnl').html(compiledCardComparison(data));
-                    $('#venn-pnl').html(compiledVennDiagram(data));
 
                     $('#tray-procedure-pnl').html(compiledTray({ TrayType: 'P', TrayItems: data.ProcedureProfile.ProcedureTrays }));
                     $('#tray-specialty-pnl').html(compiledTray({ TrayType: 'S', TrayItems: data.ProcedureProfile.SpecialtyTrays }));
                     $('#tray-shared-pnl').html(compiledTray({ TrayType: 'H', TrayItems: data.ProcedureProfile.SharedTrays }));
                 } else {
                     $('#procedure-profile-name').html('New procedure profile');
+
+                    $('#tray-procedure-pnl').html('Save new procedure profile before proceeding');
+                    $('#tray-specialty-pnl').html('Save new procedure profile before proceeding');
+                    $('#tray-shared-pnl').html('Save new procedure profile before proceeding');
                 }
 
                 $('.select2').select2({width: '400px'});
@@ -142,7 +148,8 @@ define([
             procedureProfileId = null;
             refreshPage();
 
-            $('[href="#tab-dashboard"]').tab('show');
+            $('[href="#tab-profile"]').tab('show');
+            $('[href="#root-summary"]').tab('show');
         };
 
         var loadProcedureProfile = function (e) {
@@ -150,6 +157,7 @@ define([
             refreshPage();
 
             $('[href="#tab-dashboard"]').tab('show');
+            $('[href="#root-dashboard"]').tab('show');
         };
 
         var updateProcedureGroup = function (e) {
