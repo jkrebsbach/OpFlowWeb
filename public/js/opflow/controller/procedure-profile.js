@@ -97,6 +97,7 @@ define([
                 _proposed = data.Proposed;
 
                 if (procedureProfileId != null) {
+                    $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
                     $('#dashboard-pnl').html(compiledDashboard(data));
                     $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                     $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
@@ -106,6 +107,8 @@ define([
                     $('#tray-procedure-pnl').html(compiledTray({ TrayType: 'P', TrayItems: data.ProcedureProfile.ProcedureTrays }));
                     $('#tray-specialty-pnl').html(compiledTray({ TrayType: 'S', TrayItems: data.ProcedureProfile.SpecialtyTrays }));
                     $('#tray-shared-pnl').html(compiledTray({ TrayType: 'H', TrayItems: data.ProcedureProfile.SharedTrays }));
+                } else {
+                    $('#procedure-profile-name').html('New procedure profile');
                 }
 
                 $('.select2').select2({width: '400px'});
@@ -117,9 +120,11 @@ define([
                     });
             });
 
-            cards.getProcedureProfileChart(procedureProfileId, function (data) {
-                $('#chart-pnl').html(compiledReportTemplate(data));
-            });
+            if (procedureProfileId != null) {
+                cards.getProcedureProfileChart(procedureProfileId, function (data) {
+                    $('#chart-pnl').html(compiledReportTemplate(data));
+                });
+            }
         };
 
         var updateProcedureGroup = function (e) {
