@@ -5,7 +5,7 @@
                 <tr>
                     <td class="content-app-heading-table-label">Surgeon</td>
                     <td>
-                        <select id="card-search-user-id">
+                        <select id="card-search-user-id" class="select2">
                             {{#each users}}
                             <option value="{{this.UserID}}" data-specialty-id="{{this.SpecialtyID}}">{{this.LastName}}, {{this.FirstName}}</option>
                             {{/each}}

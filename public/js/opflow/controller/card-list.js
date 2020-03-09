@@ -31,6 +31,8 @@ define([
             // Default user search to authenticated user when applicable
             $('#card-search-user-id').val(OpFlow.AuthorizedUser.UserID);
             refreshBundleList($('#card-search-user-id'));
+
+            $('.select2').select2({});
         });
 
         $('#card-list-target').on('click', '.select-card-row', function() {
