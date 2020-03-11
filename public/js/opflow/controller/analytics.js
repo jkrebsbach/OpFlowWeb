@@ -1511,7 +1511,7 @@ define([
             var categoryId = $concordanceReport.find('.rationalization-card-category').val();
 
             refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
-            refreshCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
+            refreshCard(surgeonId, $concordanceReport.find('.rationalization-card'));
             refreshProcedureGroup(specialtyId, $concordanceReport.find('.rationalization-card-category'));
         };
 
