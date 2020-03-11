@@ -22,14 +22,14 @@
     <div id="compare-card-list-pnl" class="col-sm-3">
         {{#each ProcedureProfile.Cards}}
         <div class="input-group">
-            <select class="form-control card-compare-select" data-original-value="{{CardID}}">
+            <select class="form-control initializable card-compare-select" data-original-value="{{CardID}}">
                 <option value=""></option>
                 {{#each ../Cards}}
                 <option value="{{CardID}}">{{CardDescription}}</option>
                 {{/each}}
             </select>
             <span class="input-group-addon">
-                <a href="#" class="remove-compare-tray" title="Remove Tray"><em class="fa fa-trash"></em></a>
+                <a href="#" class="remove-compare-card" title="Remove Card"><em class="fa fa-trash"></em></a>
             </span>
         </div>
         {{/each}}
@@ -80,7 +80,7 @@
             {{/each}}
         </select>
         <span class="input-group-addon">
-            <a href="#" class="remove-compare-tray" title="Remove Tray"><em class="fa fa-trash"></em></a>
+            <a href="#" class="remove-compare-card" title="Remove Card"><em class="fa fa-trash"></em></a>
         </span>
     </div>
 </div>

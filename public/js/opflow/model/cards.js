@@ -314,13 +314,13 @@ define([
             );
         },
 
-        getProcedureProfileCompare: function (procedureProfileId, cardId, trays, successCallback) {
+        getProcedureProfileCompare: function (procedureProfileId, cards, trays, successCallback) {
             opflowXhr.post(
                 '/api/card/procedureProfileCompare?' + $.param({
                     procedureProfileId: procedureProfileId
                 }),
                 {
-                    cardId: cardId,
+                    cards: cards,
                     trays: trays
                 },
                 successCallback

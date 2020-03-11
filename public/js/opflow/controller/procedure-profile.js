@@ -88,6 +88,7 @@ define([
             $('#root-compare').on('click', '#associate-card-btn', associateCard);
             $('#root-compare').on('click', '.add-compare-card', addCompareCard);
             $('#root-compare').on('click', '.add-compare-tray', addCompareTray);
+            $('#root-compare').on('click', '.remove-compare-card', removeCompareCard);
             $('#root-compare').on('click', '.remove-compare-tray', removeCompareTray);
 
             $('#root-venn').on('click', '#compare-venn-btn', compareVenn);
@@ -313,6 +314,12 @@ define([
             $('#compare-tray-template').children().first().clone().appendTo('#compare-tray-pnl');
         };
 
+        var removeCompareCard = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.input-group').remove();
+        };
+
         var removeCompareTray = function (e) {
             e.preventDefault();
 
@@ -427,8 +434,14 @@ define([
         };
 
         var compareCard = function () {
-            var cardId = $('#card-compare-select').val();
+            var cardArray = new Array();
             var trays = new Array();
+            $.each($('.card-compare-select'), function (idx, dom) {
+                var $card = $(dom);
+                if ($card.val() != '') {
+                    cardArray.push($card.val());
+                }
+            });
             $.each($('.tray-compare-select'), function (idx, dom) {
                 var $tray = $(dom);
                 if ($tray.val() != '') {
@@ -436,28 +449,33 @@ define([
                 }
             });
 
-            if (cardId == '' && trays.length == 0) {
+            if (cardArray.length == 0 && trays.length == 0) {
                 alert('Please provide compare filters');
                 return;
             }
 
-            cards.getProcedureProfileCompare(procedureProfileId, cardId, trays, function (data) {
+            cards.getProcedureProfileCompare(procedureProfileId, cardArray, trays, function (data) {
                 $('#compare-card-pnl').html(compiledCardComparisonList(data));
             });
         };
 
         var associateCard = function () {
-            var associateCardId = $('#card-compare-select').val();
+            var profileCards = new Array();
+            $.each($('.card-compare-select'), function (idx, dom) {
+                var $card = $(dom);
+                if ($card.val() != '') {
+                    profileCards.push($card.val());
+                }
+            });
 
-            if (associateCardId == '') {
-                alert('No card selected');
+            if (profileCards.length == 0) {
+                alert('No cards selected');
                 return;
             }
-            var proceed = confirm('Associate this card to profile?');
+            var proceed = confirm('Associate cards to profile?');
             if (!proceed)
                 return;
 
-            var profileCards = new Array();
             var profileTrays = new Array();
             var profileProposals = new Array();
 
@@ -477,8 +495,7 @@ define([
                         profileTrays.push(trayId);
                 }
             });
-            profileCards.push(associateCardId);
-
+            
             cards.updateProcedureProfileDashboard(procedureProfileId, profileCards, profileTrays, profileProposals, function (data) {
                 refreshPage();
             });
