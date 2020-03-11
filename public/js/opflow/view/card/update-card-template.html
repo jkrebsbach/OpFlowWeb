@@ -1,0 +1,100 @@
+<form id="update-card-form" class="form-horizontal" action="">
+    <fieldset>
+        <div class="form-group edit-card-field">
+            <label class="col-lg-2 control-label">Card Name</label>
+            <div class="col-lg-10">
+                <input id="card-name" name="card-name" class="form-control"
+                       style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAPhJREFUOBHlU70KgzAQPlMhEvoQTg6OPoOjT+JWOnRqkUKHgqWP4OQbOPokTk6OTkVULNSLVc62oJmbIdzd95NcuGjX2/3YVI/Ts+t0WLE2ut5xsQ0O+90F6UxFjAI8qNcEGONia08e6MNONYwCS7EQAizLmtGUDEzTBNd1fxsYhjEBnHPQNG3KKTYV34F8ec/zwHEciOMYyrIE3/ehKAqIoggo9inGXKmFXwbyBkmSQJqmUNe15IRhCG3byphitm1/eUzDM4qR0TTNjEixGdAnSi3keS5vSk2UDKqqgizLqB4YzvassiKhGtZ/jDMtLOnHz7TE+yf8BaDZXA509yeBAAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%; cursor: auto;"
+                       autocomplete="off" type="text" value="{{Card.CardDescription}}" required>
+            </div>
+        </div>
+        <div class="form-group new-card-field">
+            <label class="col-lg-2 control-label">Surgeon</label>
+            <div class="col-lg-5">
+                <select name="surgeon" id="surgeon" data-original-value="{{Card.OwnerUserID}}"></select>
+            </div>
+            <hr />
+        </div>
+        <div class="form-group edit-card-field">
+            <label class="col-lg-2 control-label">Procedure Group</label>
+            <div class="col-lg-8">
+            </div>
+            <div class="col-lg-2">
+                <a href="#" class="procedure-add" title="Add procedure group"><em class="fa fa-plus"></em></a>
+            </div>
+        </div>
+        {{#each Card.CardCategories}}
+        <div class="procedure-group-data-pnl row">
+            <label class="col-lg-2 control-label"></label>
+            <div class="col-lg-4">
+                <select class="card-hierarchy initializable form-control" data-original-value="{{HierarchyLevel}}">
+                    <option value="A">System</option>
+                    <option value="H">Hospital</option>
+                    <option value="S">Service Line</option>
+                    <option value="U">Surgeon</option>
+                </select>
+            </div>
+            <div class="col-lg-4">
+                <select class="card-category initializable" data-original-value="{{CardCategoryID}}">
+                    <option value="">Select One</option>
+                    {{#each ../CardCategories}}
+                    <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+                    {{/each}}
+                </select>
+            </div>
+            <div class="col-lg-2">
+                <a href="#" class="procedure-delete" title="Remove procedure"><em class="fa fa-trash"></em></a>
+            </div>
+        </div>
+        {{/each}}
+        <div id="procedure-group-pnl">
+        </div>
+        <div class="form-group initialize-card-field">
+            <div class="col-lg-12">
+                Import Procedures:
+                <hr />
+            </div>
+            <div class="col-lg-12">
+                <div id="card-import-procedure-selection"></div>
+            </div>
+            <div class="col-lg-12">
+                <button id="add-import-btn" class="btn btn-success pull-right">Add Additional Procedure</button>
+            </div>
+        </div>
+        <div class="form-group edit-card-field">
+            <div class="col-lg-offset-2 col-lg-5">
+                <div class="checkbox c-checkbox">
+                    <label>
+                        <input type="checkbox" id="default" name="default">
+                        <span class="fa fa-check"></span>Default
+                    </label>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</form>
+
+<div id="add-procedure-group-pnl" style="display: none;">
+    <div class="procedure-group-data-pnl row">
+        <label class="col-lg-2 control-label"></label>
+        <div class="col-lg-4">
+            <select class="card-hierarchy form-control">
+                <option value="A">System</option>
+                <option value="H">Hospital</option>
+                <option value="S">Service Line</option>
+                <option value="U">Surgeon</option>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <select name="category" class="card-category">
+                <option value="">Select One</option>
+                {{#each CardCategories}}
+                <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-lg-2">
+            <a href="#" class="procedure-delete" title="Remove procedure"><em class="fa fa-trash"></em></a>
+        </div>
+    </div>
+</div>

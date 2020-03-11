@@ -555,7 +555,7 @@ define([
             $('#add-tray-modal').modal('hide');
             var trayType = $(this).data('type');
 
-            cards.addProcedureProfileTrayInstrument(procedureProfileId, trayItemId, trayType, function (data) {
+            cards.addProcedureProfileTray(procedureProfileId, trayItemId, trayType, function (data) {
                 refreshPage();
             });
         };

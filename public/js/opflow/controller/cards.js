@@ -17,6 +17,7 @@ define([
     'text!opflow/view/card/app-content-header.html',
     'text!opflow/view/card/card-import-template.html',
     'text!opflow/view/card/tabs.html',
+    'text!opflow/view/card/update-card-template.html',
     'text!opflow/view/flow-list/list.html',
     'opflow/controller/flow-partial',
     'text!opflow/view/room-setup-list/list.html',
@@ -40,6 +41,7 @@ define([
     headerTemplate,
     cardImportTemplate,
     tabsTemplate,
+    updateCardTemplate,
     flowListTemplate,
     flowPartial,
     roomSetupsListTemplate,
@@ -74,7 +76,7 @@ define([
     var init = function() {
 
         $('#edit-notification-modal').html(editNotificationModal);
-
+        
         $('#update-card-form').validate({
             rules: {
                 'card-name': { required: true },
@@ -95,7 +97,6 @@ define([
             success: 'valid'
         });
 
-        initializeUpdateCardModal();
         cardId = window.getParameterByName('cardId');
         var $tabsTarget = $('#tabs-target');
 
@@ -131,78 +132,69 @@ define([
                     });
             });
 
-        if (cardId == null) {
-            // If the request is for a new card, display a blank page.
-            $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
-
-            // Display the modal allowing users to enter new card data.
-            $('#update-card-modal').modal('show');
-
-        } else {
-
-
-            $('#new-room-setup-btn').attr('href', 'room-setup.html?cardId=' + cardId);
-
             cards.getDetails(cardId,
                 function(cardData) {
-                    loadedCard = cardData;
+                    loadedCard = cardData.Card;
+                    initializeUpdateCardModal(cardData);
 
-                    compiledCardTemplateContext.items = cardData.CardItems;
-                    compiledCardTemplateContext.surgeryAdditionalItems = cardData.SurgeryAdditionalItems;
+                    if (cardId == null) {
 
-                    $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
+                        // If the request is for a new card, display a blank page.
+                        $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
 
-                    flowId = cardData.TemplateFlowID;
+                        // Display the modal allowing users to enter new card data.
+                        $('#update-card-modal').modal('show');
 
-                    // Fetch flow data
-                    if (flowId != null && flowId != 0) {
-                        flowPartial.setFlowId(flowId);
-                        flowPartial.refreshPage();
+                    } else {
+                        $('#new-room-setup-btn').attr('href', 'room-setup.html?cardId=' + cardId);
 
-                        // TODO: Refactor so that an API call to get flow data is done only once.
-                        flows.get(flowId,
-                            function(data) {
-                                debriefController.setFlowOnly(true);
-                                debriefController.loadFlow(data);
-                                debriefController.assignRefreshCommand(flowPartial.refreshPage);
-                            });
-                    }
+                        compiledCardTemplateContext.items = loadedCard.CardItems;
+                        compiledCardTemplateContext.surgeryAdditionalItems = loadedCard.SurgeryAdditionalItems;
 
-                    compiledHeaderTemplateContext = {
-                        cardData: cardData,
-                        cardUsers: cardData.Users,
-                        bundles: cardData.Bundles,
-                        cardProcedures: cardData.CardProcedures,
-                        opflow: OpFlow
-                    };
+                        $('#tabs-target').html(compiledCardTemplate(compiledCardTemplateContext));
 
-                    // Insert the compiled app-header-template into the DOM.
-                    $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
+                        flowId = loadedCard.TemplateFlowID;
 
-                    roomSetupPartial.showRoomSetup(cardData.TemplateRoomSetupID, true, function() {});
+                        // Fetch flow data
+                        if (flowId != null && flowId != 0) {
+                            flowPartial.setFlowId(flowId);
+                            flowPartial.refreshPage();
 
-                    // Load procedures dropdown
-                    procedures.find(function(procedureData) {
-                        var procedureEditModalTemplate = hbr.compile(surgeryProcedureModalsTemplate);
-                        $('#card-procedure-edit-modal-container').html(procedureEditModalTemplate(procedureData));
+                            // TODO: Refactor so that an API call to get flow data is done only once.
+                            flows.get(flowId,
+                                function(data) {
+                                    debriefController.setFlowOnly(true);
+                                    debriefController.loadFlow(data);
+                                    debriefController.assignRefreshCommand(flowPartial.refreshPage);
+                                });
+                        }
 
-                        $('#new-procedure-cpt').select2({ width: '500px' });
-                    });
-                });
-        }
+                        compiledHeaderTemplateContext = {
+                            cardData: loadedCard,
+                            cardUsers: loadedCard.Users,
+                            bundles: loadedCard.Bundles,
+                            cardProcedures: loadedCard.CardProcedures,
+                            opflow: OpFlow
+                        };
 
+                        // Insert the compiled app-header-template into the DOM.
+                        $('#content-app-heading').html(compiledHeaderTemplate(compiledHeaderTemplateContext));
 
-        specialties.get(function(specialties) {
-            populateUpdateModalSpecialtiesDropdown(specialties);
-        });
+                        roomSetupPartial.showRoomSetup(loadedCard.TemplateRoomSetupID, true, function() {});
 
-        cards.getCategories(function(categories) {
-            populateCardCategoriesDropdown(categories);
-        });
+                        // Load procedures dropdown
+                        procedures.find(function(procedureData) {
+                            var procedureEditModalTemplate = hbr.compile(surgeryProcedureModalsTemplate);
+                            $('#card-procedure-edit-modal-container').html(procedureEditModalTemplate(procedureData));
 
-        cards.getImportSurgeons(function(importSurgeons) {
+                            $('#new-procedure-cpt').select2({ width: '500px' });
+                        });
+                }
+            });
+
+        cards.getImportSurgeons(function (data) {
             var compiledImportTemplate = hbr.compile(cardImportTemplate);
-            _compiledImportSection = compiledImportTemplate({ surgeons: importSurgeons });
+            _compiledImportSection = compiledImportTemplate({ surgeons: data.Surgeons });
 
             addImportSource();
         });
@@ -232,6 +224,9 @@ define([
 
         // Event handler to delete card items
         $tabsTarget.on('click', '.item-delete', deleteItem);
+
+        $('#update-card-modal').on('click', '.procedure-add', addProcedureGroup);
+        $('#update-card-modal').on('click', '.procedure-delete', removeProcedureGroup);
 
         // Event handler for Select Flow button
         $('#select-flow-modal').on('click',
@@ -388,9 +383,8 @@ define([
                     });
             });
         
-        $('#card-category').select2({
-            width: '500px',
-            tags: true
+        $('.select2').select2({
+            width: '500px'
         });
     };
 
@@ -469,6 +463,19 @@ define([
         cards.deleteCardItem(cardId, itemId, function(data) {
             // no action needed
         });
+    };
+
+    var addProcedureGroup = function (e) {
+        e.preventDefault();
+
+        $('#add-procedure-group-pnl').children().first().clone().appendTo('#procedure-group-pnl');
+        $('#procedure-group-pnl').find('.card-category').select2({ width: '500px' });
+    };
+
+    var removeProcedureGroup = function (e) {
+        e.preventDefault();
+
+        $(this).closest('div.row').remove();
     };
 
     /**
@@ -597,28 +604,38 @@ define([
         $('#card-import-procedure-selection').append(_compiledImportSection);
     };
 
-    /**
-     * Register event listeners for the Update Card modal.
-     */
-    var initializeUpdateCardModal = function() {
+        /**
+         * Register event listeners for the Update Card modal.
+         */
+        var initializeUpdateCardModal = function(data) {
+            var compiledUpdateCardTemplate = hbr.compile(updateCardTemplate);
+            $('#update-card-modal div.modal-body').html(compiledUpdateCardTemplate(data));
 
-        var $cardName = $('#card-name');
-        var $cardCategory = $('#card-category');
-        var $bundle = $('#bundle');
-        var $specialty = $('#specialty');
-        var $surgeon = $('#surgeon');
-        var $default = $('#default');
+            var $cardName = $('#card-name');
+            var $cardCategory = $('#card-category');
+            var $bundle = $('#bundle');
+            var $specialty = $('#specialty');
+            var $surgeon = $('#surgeon');
+            var $default = $('#default');
 
-        var importProcedures = new Array();
-        $.each($('.card-import-section'), function(idx, section) {
-            var $importSurgeon = $(section).find('.import-surgeon');
-            var $importProcedure = $(section).find('.import-procedure');
+            var importProcedures = new Array();
+            $.each($('.card-import-section'), function (idx, section) {
+                var $importSurgeon = $(section).find('.import-surgeon');
+                var $importProcedure = $(section).find('.import-procedure');
 
-            importProcedures.append({
-                ImportSurgeon: $importSurgeon.val(),
-                ImportProcedure: $importProcedure.val()
+                importProcedures.append({
+                    ImportSurgeon: $importSurgeon.val(),
+                    ImportProcedure: $importProcedure.val()
+                });
             });
-        });
+
+            $.each($('select.initializable'),
+                function (index, select) {
+                    var $select = $(select);
+                    $select.val($select.data('original-value'));
+                });
+
+            $('.procedure-group-data-pnl').find('.card-category').select2({ width: '500px' });
         
         /**
          * Enable the additional fields only after the user has entered values for cardName and bundle.
@@ -670,6 +687,19 @@ define([
                 });
             }
 
+            cardObject.CardCategories = new Array();
+            $.each($('.procedure-group-data-pnl'), function (idx, dom) {
+                var hierarchy = $(dom).find('.card-hierarchy').val();
+                var cardCategoryId = $(dom).find('.card-category').val();
+
+                if (cardCategoryId != '') {
+                    cardObject.CardCategories.push({
+                        HierarchyLevel: hierarchy,
+                        CardCategoryID: cardCategoryId
+                    });
+                }
+            });
+
             var success = $('#update-card-form').valid();
 
             if (!success)
@@ -697,8 +727,6 @@ define([
         if (typeof (loadedCard.CardDescription) != 'undefined')
         {
             $('#card-name').val(loadedCard.CardDescription);
-            $('#specialty').val(loadedCard.SpecialtyID);
-            $('#card-category').val(loadedCard.CardCategoryID).trigger('change');
 
             $('#card-import-procedure-selection').empty();
             addImportSource();
@@ -744,9 +772,9 @@ define([
     };
     
     var populateCardCategoriesDropdown = function(cardCategories) {
-        var $category = $('#card-category');
+        var $category = $('.card-category');
         $.each(cardCategories, function() {
-            $category.append('<option value="' + this.CategoryID + '">' + this.CategoryName + '</option>');
+            $category.append('<option value="' + this.CardCategoryID + '">' + this.CategoryName + '</option>');
         });
     };
 
@@ -759,9 +787,7 @@ define([
         });
     };
 
-    // Initialize the page.  Wait until after the global.js scripts have all ran, because those scripts are
-    // what populate the OpFlow.AuthorizedUser global.
-    window.setTimeout(init, 2000);
+    init();
 
     // Public API
     return {};
