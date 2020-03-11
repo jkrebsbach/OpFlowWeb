@@ -1,4 +1,5 @@
 <button id="add-item-btn" class="btn btn-info">Add Required Item</button>
+<button id="add-card-btn" class="btn btn-info">Import Card</button>
 <table class="table">
     <thead>
         <tr>
@@ -32,15 +33,15 @@
                 <a href="#" class="delete-item" title="Remove this item" data-id="{{ItemID}}" data-type="{{ItemType}}"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
-            {{#each ComparableItems}}
-            <tr>
-                <td colspan="2">Comparable Item - {{ItemDescription}}</td>
-                <td>N/A</td>
-                <td>
-                    <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ItemID}}" data-comparable="{{ComparableItemID}}" data-type="{{../ItemType}}"><em class="fa fa-trash"></em></a>
-                </td>
-            </tr>
-            {{/each}}
+        {{#each ComparableItems}}
+        <tr>
+            <td colspan="2">Comparable Item - {{ItemDescription}}</td>
+            <td>N/A</td>
+            <td>
+                <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ItemID}}" data-comparable="{{ComparableItemID}}" data-type="{{../ItemType}}"><em class="fa fa-trash"></em></a>
+            </td>
+        </tr>
+        {{/each}}
         {{/each}}
     </tbody>
 </table>

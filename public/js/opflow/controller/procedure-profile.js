@@ -38,6 +38,7 @@ define([
 
         var _trays;
         var _proposed;
+        var _cards;
 
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
@@ -61,6 +62,7 @@ define([
 
             $('#add-procedure-modal').on('click', '#save-procedure-btn', saveAddProcedure);
             $('#add-item-modal').on('click', '#save-item-btn', saveAddItem);
+            $('#add-card-modal').on('click', '#save-card-btn', saveAddCard);
             $('#add-comparable-item-modal').on('click', '#save-comparable-btn', saveAddComparable);
             $('#add-tray-modal').on('click', '#save-tray-btn', importTray);
 
@@ -70,6 +72,7 @@ define([
             $('#root-required').on('click', '.edit-item', editItem);
             $('#root-required').on('click', '.save-item', saveEditItem);
             $('#root-required').on('click', '#add-item-btn', showAddItemModal);
+            $('#root-required').on('click', '#add-card-btn', showAddCardModal);
             $('#root-required').on('click', '.delete-comparable', deleteComparable);
             $('#root-required').on('click', '.comparable-item-add', showAddComparableModal);
             $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
@@ -104,6 +107,7 @@ define([
 
                 _trays = data.Trays;
                 _proposed = data.Proposed;
+                _cards = data.Cards;
 
                 $('#dashboard-pnl').html(compiledDashboard(data));
                 $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
@@ -330,6 +334,14 @@ define([
             loadAddItemModal();
         };
 
+        var showAddCardModal = function (e) {
+            e.preventDefault();
+
+            $('#add-card-modal').modal('show');
+
+            loadCards();
+        };
+
         var loadAddItemModal = function () {
             var itemType = $('#item-type-select').val();
             var $item = $('#add-item-select');
@@ -391,6 +403,20 @@ define([
                     $item.append(option);
                 });
             }
+        };
+
+        var loadCards = function () {
+            var $card = $('#add-card-select');
+            $card.empty();
+
+            $card.append('<option value="">Please select</option>');
+
+            var option = '';
+            for (var i = 0; i < _cards.length; i++) {
+                option += '<option value="' + _cards[i].CardID + '">' +
+                    _cards[i].OwnerLastName + ' - ' + _cards[i].CardDescription + '</option>';
+            }
+            $card.append(option);
         };
 
         var compareCard = function () {
@@ -533,6 +559,21 @@ define([
             $('#add-item-modal').modal('hide');
 
             cards.updateProcedureProfileItem(procedureProfileId, itemType, itemId, quantity, function (data) {
+                refreshPage();
+            });
+        };
+
+        var saveAddCard = function () {
+            var cardId = $('#add-card-select').val();
+            
+            if (cardId == '') {
+                alert('Select card');
+                return;
+            }
+
+            $('#add-card-modal').modal('hide');
+
+            cards.updateProcedureProfileCard(procedureProfileId, cardId, function (data) {
                 refreshPage();
             });
         };
