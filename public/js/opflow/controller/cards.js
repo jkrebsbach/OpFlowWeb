@@ -111,26 +111,6 @@ define([
         var compiledCardTemplate = hbr.compile(tabsTemplate);
         var compiledCardTemplateContext = { items: [] };
 
-        // Fetch a list of available users
-        users.searchUsers(null,
-            1,
-            function(users) {
-                var $userIdSelect = $('#new-user-id'); // adding surgeons to card
-                var $surgeonSelect = $('#surgeon'); // new card owner
-                $.each(users,
-                    function(i, user) {
-                        var option = '<option value="' +
-                            user.UserID +
-                            '">' +
-                            user.LastName +
-                            ', ' +
-                            user.FirstName +
-                            '</option>';
-
-                        $userIdSelect.append($(option));
-                        $surgeonSelect.append($(option));
-                    });
-            });
 
             cards.getDetails(cardId,
                 function(cardData) {
@@ -191,13 +171,6 @@ define([
                         });
                 }
             });
-
-        cards.getImportSurgeons(function (data) {
-            var compiledImportTemplate = hbr.compile(cardImportTemplate);
-            _compiledImportSection = compiledImportTemplate({ surgeons: data.Surgeons });
-
-            addImportSource();
-        });
 
         // Event handler for Select Flow modal
         $tabsTarget.on('click',
@@ -338,6 +311,7 @@ define([
             '#add-surgeon-btn',
             function(e) {
                 e.preventDefault();
+                alert('Function deprecated');
                 $('#add-surgeon-modal').modal('show');
             });
 
@@ -635,7 +609,7 @@ define([
                     $select.val($select.data('original-value'));
                 });
 
-            $('.procedure-group-data-pnl').find('.card-category').select2({ width: '500px' });
+            $('#procedure-group-pnl').find('.card-category').select2({ width: '500px' });
         
         /**
          * Enable the additional fields only after the user has entered values for cardName and bundle.
@@ -718,28 +692,34 @@ define([
 
         toggleDisabledFields();
         $cardName.on('change', toggleDisabledFields);
-        $bundle.on('change', toggleDisabledFields);
+            $bundle.on('change', toggleDisabledFields);
+
+            cards.getImportSurgeons(function (data) {
+                var compiledImportTemplate = hbr.compile(cardImportTemplate);
+                _compiledImportSection = compiledImportTemplate({ surgeons: data });
+
+                addImportSource();
+            });
     };
 
-    var setupEditCardDialog = function() {
+        var setupEditCardDialog = function () {
 
-        // If a card is loaded, pre-select that bundle.
-        if (typeof (loadedCard.CardDescription) != 'undefined')
-        {
-            $('#card-name').val(loadedCard.CardDescription);
+            // If a card is loaded, pre-select that bundle.
+            if (typeof (loadedCard.CardDescription) != 'undefined') {
+                $('#card-name').val(loadedCard.CardDescription);
 
-            $('#card-import-procedure-selection').empty();
-            addImportSource();
+                $('#card-import-procedure-selection').empty();
+                addImportSource();
 
-            if (loadedCard.SpecialtyDefaultFlag) {
-                $('#default').prop('checked', true);
-            } else {
-                $('#default').prop('checked', false);
+                if (loadedCard.SpecialtyDefaultFlag) {
+                    $('#default').prop('checked', true);
+                } else {
+                    $('#default').prop('checked', false);
+                }
+
+                updateNewCardBundles();
             }
-
-            updateNewCardBundles();
-        }
-    }
+        };
 
     /**
      * Populate the Bundles dropdown on the Update Card modal with previously-fetched bundles data.
@@ -758,24 +738,6 @@ define([
         if (loadedCard != null) {
             $('#bundle').val(loadedCard.BundleID);
         }
-    };
-
-    /**
-     * Populate the Specialties dropdown on the Update Card modal with previously-fetched specialties data.
-     * @param {Array} specialties
-     */
-    var populateUpdateModalSpecialtiesDropdown = function(specialties) {
-        var $specialty = $('#specialty');
-        $.each(specialties, function() {
-            $specialty.append('<option value="' + this.SpecialtyID + '">' + this.SpecialtyName + '</option>');
-        });
-    };
-    
-    var populateCardCategoriesDropdown = function(cardCategories) {
-        var $category = $('.card-category');
-        $.each(cardCategories, function() {
-            $category.append('<option value="' + this.CardCategoryID + '">' + this.CategoryName + '</option>');
-        });
     };
 
     var populateUpdateModalImportProceduresDropdown = function (importProcedures, $importProcedure) {

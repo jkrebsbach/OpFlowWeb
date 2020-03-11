@@ -11,7 +11,11 @@
         <div class="form-group new-card-field">
             <label class="col-lg-2 control-label">Surgeon</label>
             <div class="col-lg-5">
-                <select name="surgeon" id="surgeon" data-original-value="{{Card.OwnerUserID}}"></select>
+                <select name="surgeon" id="surgeon" data-original-value="{{Card.OwnerUserID}}">
+                    {{#each Surgeons}}
+                    <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                    {{/each}}
+                </select>
             </div>
             <hr />
         </div>
@@ -23,31 +27,31 @@
                 <a href="#" class="procedure-add" title="Add procedure group"><em class="fa fa-plus"></em></a>
             </div>
         </div>
-        {{#each Card.CardCategories}}
-        <div class="procedure-group-data-pnl row">
-            <label class="col-lg-2 control-label"></label>
-            <div class="col-lg-4">
-                <select class="card-hierarchy initializable form-control" data-original-value="{{HierarchyLevel}}">
-                    <option value="A">System</option>
-                    <option value="H">Hospital</option>
-                    <option value="S">Service Line</option>
-                    <option value="U">Surgeon</option>
-                </select>
-            </div>
-            <div class="col-lg-4">
-                <select class="card-category initializable" data-original-value="{{CardCategoryID}}">
-                    <option value="">Select One</option>
-                    {{#each ../CardCategories}}
-                    <option value="{{CardCategoryID}}">{{CategoryName}}</option>
-                    {{/each}}
-                </select>
-            </div>
-            <div class="col-lg-2">
-                <a href="#" class="procedure-delete" title="Remove procedure"><em class="fa fa-trash"></em></a>
-            </div>
-        </div>
-        {{/each}}
         <div id="procedure-group-pnl">
+            {{#each Card.CardCategories}}
+            <div class="procedure-group-data-pnl row">
+                <label class="col-lg-2 control-label"></label>
+                <div class="col-lg-4">
+                    <select class="card-hierarchy initializable form-control" data-original-value="{{HierarchyLevel}}">
+                        <option value="A">System</option>
+                        <option value="H">Hospital</option>
+                        <option value="S">Service Line</option>
+                        <option value="U">Surgeon</option>
+                    </select>
+                </div>
+                <div class="col-lg-4">
+                    <select class="card-category initializable" data-original-value="{{CardCategoryID}}">
+                        <option value="">Select One</option>
+                        {{#each ../CardCategories}}
+                        <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-lg-2">
+                    <a href="#" class="procedure-delete" title="Remove procedure"><em class="fa fa-trash"></em></a>
+                </div>
+            </div>
+            {{/each}}
         </div>
         <div class="form-group initialize-card-field">
             <div class="col-lg-12">
@@ -55,7 +59,8 @@
                 <hr />
             </div>
             <div class="col-lg-12">
-                <div id="card-import-procedure-selection"></div>
+                <div id="card-import-procedure-selection">
+                </div>
             </div>
             <div class="col-lg-12">
                 <button id="add-import-btn" class="btn btn-success pull-right">Add Additional Procedure</button>
