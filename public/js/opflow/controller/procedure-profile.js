@@ -91,6 +91,8 @@ define([
             $('#root-compare').on('click', '.remove-compare-card', removeCompareCard);
             $('#root-compare').on('click', '.remove-compare-tray', removeCompareTray);
 
+            $('#root-venn').on('click', '.add-venn-card', addVennCard);
+            $('#root-venn').on('click', '.remove-venn-card', removeVennCard);
             $('#root-venn').on('click', '#compare-venn-btn', compareVenn);
 
             if (procedureProfileId != null)
@@ -326,6 +328,18 @@ define([
             $(this).closest('.input-group').remove();
         };
 
+        var addVennCard = function (e) {
+            e.preventDefault();
+
+            $('#venn-card-template').children().first().clone().appendTo('#venn-card-list-pnl');
+        };
+
+        var removeVennCard = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.input-group').remove();
+        };
+
         var showAddProcedureModal = function () {
             $('#add-procedure-modal').modal('show');
             var $procedureCode = $('#add-procedure-select');
@@ -508,17 +522,24 @@ define([
         };
 
         var compareVenn = function () {
-            var cardId = $('#card-venn-select').val();
+            var cardList = new Array();
             var trays = new Array();
 
-            if (cardId == '') {
+            $.each($('.card-venn-select'), function (idx, dom) {
+                var cardId = $(dom).val();
+                if (cardId != '') {
+                    cardList.push(cardId);
+                }
+            });
+
+            if (cardList.Length == 0) {
                 alert('Please provide venn filters');
                 return;
             }
 
             $('#venn-canvas').find('.venn-data,.venn-header').remove();
 
-            cards.getProcedureProfileVenn(procedureProfileId, cardId, trays, function (data) {
+            cards.getProcedureProfileVenn(procedureProfileId, cardList, trays, function (data) {
                 $('#venn-summary').html(compiledVennDiagramDetail(data));
 
                 vennProposedString(200, data.Proposed, 'venn-data venn-proposed');

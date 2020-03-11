@@ -327,13 +327,13 @@ define([
             );
         },
 
-        getProcedureProfileVenn: function (procedureProfileId, cardId, trays, successCallback) {
+        getProcedureProfileVenn: function (procedureProfileId, cards, trays, successCallback) {
             opflowXhr.post(
                 '/api/card/procedureProfileVenn?' + $.param({
-                    procedureProfileId: procedureProfileId,
+                    procedureProfileId: procedureProfileId
                 }),
                 {
-                    cardId: cardId,
+                    cards: cards,
                     trays: trays
                 },
                 successCallback
