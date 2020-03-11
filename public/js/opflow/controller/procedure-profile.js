@@ -323,7 +323,7 @@ define([
         var removeCompareTray = function (e) {
             e.preventDefault();
 
-            $(this).closest('.row').remove();
+            $(this).closest('.input-group').remove();
         };
 
         var showAddProcedureModal = function () {
@@ -461,22 +461,28 @@ define([
 
         var associateCard = function () {
             var profileCards = new Array();
+            var profileTrays = new Array();
             $.each($('.card-compare-select'), function (idx, dom) {
                 var $card = $(dom);
                 if ($card.val() != '') {
                     profileCards.push($card.val());
                 }
             });
+            $.each($('.tray-compare-select'), function (idx, dom) {
+                var $tray = $(dom);
+                if ($tray.val() != '') {
+                    profileTrays.push($tray.val());
+                }
+            });
 
-            if (profileCards.length == 0) {
-                alert('No cards selected');
+            if (profileCards.length == 0 && profileTrays.length == 0) {
+                alert('No associations selected');
                 return;
             }
             var proceed = confirm('Associate cards to profile?');
             if (!proceed)
                 return;
 
-            var profileTrays = new Array();
             var profileProposals = new Array();
 
             $.each($('#profile-card-pnl').find('.card-select'), function (idx, dom) {
