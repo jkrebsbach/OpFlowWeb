@@ -1511,7 +1511,7 @@ define([
             var categoryId = $concordanceReport.find('.rationalization-card-category').val();
 
             refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
-            refreshUsedCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
+            refreshCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
             refreshProcedureGroup(specialtyId, $concordanceReport.find('.rationalization-card-category'));
         };
 
@@ -1593,7 +1593,7 @@ define([
         var surgeonId = $supplyWaste.find('.rationalization-surgeon').val();
         
         refreshSurgeon(specialtyId, $supplyWaste.find('.rationalization-surgeon'));
-        refreshUsedCard(surgeonId, null, null, $supplyWaste.find('.rationalization-card'));
+        refreshCard(surgeonId, null, null, $supplyWaste.find('.rationalization-card'));
         refreshProcedureGroup(specialtyId, $supplyWaste.find('.rationalization-card-category'));
     };
 

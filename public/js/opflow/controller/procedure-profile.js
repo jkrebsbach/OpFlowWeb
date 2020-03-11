@@ -86,6 +86,7 @@ define([
             $('#root-compare').on('click', '#procedure-group-btn', updateProcedureGroup);
             $('#root-compare').on('click', '#compare-card-btn', compareCard);
             $('#root-compare').on('click', '#associate-card-btn', associateCard);
+            $('#root-compare').on('click', '.add-compare-card', addCompareCard);
             $('#root-compare').on('click', '.add-compare-tray', addCompareTray);
             $('#root-compare').on('click', '.remove-compare-tray', removeCompareTray);
 
@@ -298,6 +299,12 @@ define([
             e.preventDefault();
 
             $(this).closest('.row').remove();
+        };
+
+        var addCompareCard = function (e) {
+            e.preventDefault();
+
+            $('#compare-card-template').children().first().clone().appendTo('#compare-card-list-pnl');
         };
 
         var addCompareTray = function (e) {
