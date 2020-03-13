@@ -314,6 +314,16 @@ define([
             );
         },
 
+        getProcedureProfileAlignment: function (procedureProfileId, successCallback) {
+            opflowXhr.get(
+                '/api/card/procedureProfileAlignment',
+                {
+                    procedureProfileId: procedureProfileId
+                },
+                successCallback
+            );
+        },
+
         getProcedureProfileCompare: function (procedureProfileId, cards, trays, successCallback) {
             opflowXhr.post(
                 '/api/card/procedureProfileCompare?' + $.param({

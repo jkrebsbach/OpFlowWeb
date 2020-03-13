@@ -150,6 +150,10 @@ define([
                 cards.getProcedureProfileChart(procedureProfileId, function (data) {
                     $('#chart-pnl').html(compiledReportTemplate(data));
                 });
+
+                cards.getProcedureProfileAlignment(procedureProfileId, function (data) {
+                    $('#alignment-pnl').html(compiledReportTemplate(data));
+                });
             }
         };
 
