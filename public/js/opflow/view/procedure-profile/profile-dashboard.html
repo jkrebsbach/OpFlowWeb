@@ -90,6 +90,27 @@
         {{ProcedureProfile.NbrAudits}}
     </div>
 </div>
+<h4>Associations</h4>
+<div class="row">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tray</th>
+                <th>Card Count</th>
+                <th>Surgeon Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each TrayUsage}}
+            <tr>
+                <td>{{TrayName}}</td>
+                <td>{{CardCount}}</td>
+                <td>{{SurgeonCount}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
 <button id="save-profile-btn" class="btn btn-info">Associate Card/Tray to Procedure Profile</button>
 
 <div id="secondary-card" style="display:none;">
