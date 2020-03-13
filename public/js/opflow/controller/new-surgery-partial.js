@@ -316,7 +316,6 @@ define(['jquery',
                 $('#minit').val(),
                 $('#bmi').val(),
                 $('#Specialty').val(),
-                $('#countType').val(),
                 $('#surgeonName').val(),
                 $('#roomList').val(),
                 null, // BundleID
