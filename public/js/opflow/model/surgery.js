@@ -272,11 +272,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        getCases: function (scheduleDate, successCallback) {
+        getCases: function (userFilter, scheduleDate, successCallback) {
             opflowXhr.get(
                 '/api/surgery/searchCases',
                 {
-                    userId: OpFlow.AuthorizedUser.UserID,
+                    userId: userFilter ? OpFlow.AuthorizedUser.UserID : null,
                     begDate: scheduleDate,
                     endDate: scheduleDate,
                     successCallback: successCallback
