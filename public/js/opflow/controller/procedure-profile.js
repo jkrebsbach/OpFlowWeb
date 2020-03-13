@@ -93,6 +93,8 @@ define([
 
             $('#root-venn').on('click', '.add-venn-card', addVennCard);
             $('#root-venn').on('click', '.remove-venn-card', removeVennCard);
+            $('#root-venn').on('click', '.add-venn-tray', addVennTray);
+            $('#root-venn').on('click', '.remove-venn-tray', removeVennTray);
             $('#root-venn').on('click', '#compare-venn-btn', compareVenn);
 
             if (procedureProfileId != null)
@@ -340,6 +342,18 @@ define([
             $(this).closest('.input-group').remove();
         };
 
+        var addVennTray = function (e) {
+            e.preventDefault();
+
+            $('#venn-tray-template').children().first().clone().appendTo('#venn-tray-list-pnl');
+        };
+
+        var removeVennTray = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.input-group').remove();
+        };
+
         var showAddProcedureModal = function () {
             $('#add-procedure-modal').modal('show');
             var $procedureCode = $('#add-procedure-select');
@@ -523,7 +537,7 @@ define([
 
         var compareVenn = function () {
             var cardList = new Array();
-            var trays = new Array();
+            var trayList = new Array();
 
             $.each($('.card-venn-select'), function (idx, dom) {
                 var cardId = $(dom).val();
@@ -531,15 +545,21 @@ define([
                     cardList.push(cardId);
                 }
             });
+            $.each($('.tray-venn-select'), function (idx, dom) {
+                var trayId = $(dom).val();
+                if (trayId != '') {
+                    trayList.push(trayId);
+                }
+            });
 
-            if (cardList.Length == 0) {
+            if (cardList.Length == 0 && trayList.Length == 0) {
                 alert('Please provide venn filters');
                 return;
             }
 
             $('#venn-canvas').find('.venn-data,.venn-header').remove();
 
-            cards.getProcedureProfileVenn(procedureProfileId, cardList, trays, function (data) {
+            cards.getProcedureProfileVenn(procedureProfileId, cardList, trayList, function (data) {
                 $('#venn-summary').html(compiledVennDiagramDetail(data));
 
                 vennProposedString(200, data.Proposed, 'venn-data venn-proposed');

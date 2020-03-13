@@ -22,6 +22,27 @@
         <button id="compare-venn-btn" class="btn btn-info">Load</button>
     </div>
 </div>
+<div class="row">
+    <div class="col-sm-3">Tray</div>
+    <div id="venn-tray-list-pnl" class="col-sm-3">
+        {{#each ProcedureProfile.Trays}}
+        <div class="input-group">
+            <select class="form-control initializable tray-venn-select" data-original-value="{{ItemID}}">
+                <option value=""></option>
+                {{#each ../Trays}}
+                <option value="{{ItemID}}">{{ItemDescription}}</option>
+                {{/each}}
+            </select>
+            <span class="input-group-addon">
+                <a href="#" class="remove-venn-tray" title="Remove Tray"><em class="fa fa-trash"></em></a>
+            </span>
+        </div>
+        {{/each}}
+    </div>
+    <div class="col-sm-3">
+        <a href="#" class="add-venn-tray" title="Add Tray"><em class="fa fa-plus"></em></a>
+    </div>
+</div>
 <div id="venn-summary" class="row">
 </div>
 
@@ -35,6 +56,20 @@
         </select>
         <span class="input-group-addon">
             <a href="#" class="remove-venn-card" title="Remove Card"><em class="fa fa-trash"></em></a>
+        </span>
+    </div>
+</div>
+
+<div id="venn-tray-template" style="display: none;">
+    <div class="input-group">
+        <select class="form-control tray-venn-select">
+            <option value=""></option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+        <span class="input-group-addon">
+            <a href="#" class="remove-venn-tray" title="Remove Tray"><em class="fa fa-trash"></em></a>
         </span>
     </div>
 </div>
