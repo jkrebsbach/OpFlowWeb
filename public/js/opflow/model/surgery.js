@@ -340,8 +340,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         newSurgery: function (vendorlocationId, caseNbr, ptAcctNbr, ptDOB, 
             ptGender, ptFirstName, ptLastName, ptMiddleInitial, ptBMI, specialtyID, surgeonUserID,
-            roomID, bundleID, cardID, lateralityID, caseProfileId, surgeonPreferenceId, trayGroupId,
-            secondarySurgeons, scheduleDate, successCallback, errorCallback) {
+            roomID, cardID, lateralityID, caseProfileId, surgeonPreferenceId, trayGroupId,
+            secondarySurgeons, scheduleDate, counts, audits, successCallback, errorCallback) {
 
             opflowXhr.withErrorHandler(
                 'post',
@@ -359,14 +359,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     SpecialtyID: specialtyID,
                     SurgeonUserID: surgeonUserID,
                     RoomID: roomID,
-                    BundleID: bundleID,
                     CardID: cardID,
                     LateralityID: lateralityID,
                     CaseProfileID: caseProfileId,
                     SurgeonPreferenceID: surgeonPreferenceId,
                     TrayGroupID: trayGroupId,
                     SecondarySurgeons: secondarySurgeons,
-                    ScheduleDate: scheduleDate
+                    ScheduleDate: scheduleDate,
+                    TrayProposalCounts: counts,
+                    TrayProposalAudits: audits
                 },
                 successCallback,
                 errorCallback

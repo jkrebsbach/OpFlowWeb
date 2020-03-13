@@ -96,6 +96,7 @@ define(['jquery',
                 PopulateSpecialtyDropDown(data.Specialties);
                 PopulateLateralityDropDown(data.Lateralities);
                 PopulateRoomDropDown(data.Rooms);
+                PopulateTrayProposalDown(data.Proposals);
                 PopulateSecondarySurgeonDropDown(data.Surgeons);
             });
         }
@@ -218,6 +219,15 @@ define(['jquery',
             }
         }
 
+        function PopulateTrayProposalDown(data) {
+            $.each(data, function (i, item) {
+                $('.tray-proposal').append($('<option>', {
+                    value: item.TrayProposalID,
+                    text: item.TrayName
+                }));
+            });
+        }
+
         function PopulateSurgeonDropDown(data) {
             $('#surgeonName').empty();
             $.each(data, function (i, item) {
@@ -289,6 +299,7 @@ define(['jquery',
                 alert('Hospital is required');
                 return;
             }
+
             if (surgeryDate == '') {
                 alert('Surgery date is required');
                 return;
@@ -318,7 +329,6 @@ define(['jquery',
                 $('#Specialty').val(),
                 $('#surgeonName').val(),
                 $('#roomList').val(),
-                null, // BundleID
                 $('#Card').val(),
                 $('#Laterality').val(),
                 $('#case-profile').val(),
@@ -326,6 +336,8 @@ define(['jquery',
                 $('#tray-group').val(),
                 $('#secondarySurgeon').val(),
                 surgeryDate, //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
+                $('#proposal-count').val(),
+                $('#proposal-audit').val(),
                 function (data) {       //Success callback
                     successCallback(data);
                 },
