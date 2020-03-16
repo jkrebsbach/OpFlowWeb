@@ -171,15 +171,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          * @param surgeryDate
          * @param successCallback
          */
-        getRoomOverview: function (specialtyId, roomGroupId, roomId, surgeonId, surgeryDate, successCallback) {
-            opflowXhr.get(
+        getRoomOverview: function (specialtyId, roomGroupId, roomId, surgeonId, surgeryDate, countStatus, successCallback) {
+            opflowXhr.post(
                 '/api/surgery/roomOverview',
                 {
                     specialtyId: specialtyId,
                     roomGroupId: roomGroupId,
                     roomId: roomId,
                     surgeonId: surgeonId,
-                    surgeryDate: surgeryDate
+                    surgeryDate: surgeryDate,
+                    countStatus: countStatus
                 },
                 successCallback
             );
@@ -242,15 +243,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        searchCases: function (surgeonUserId, roomGroupId, roomId, bundleId, procedureId, begDate, endDate, successCallback) {
-            opflowXhr.get(
+        searchCases: function (surgeonUserId, roomGroupId, roomId, procedureId, countStatus,
+            begDate, endDate, successCallback) {
+            opflowXhr.post(
                 '/api/surgery/searchCases',
                 {
                     surgeonUserId: surgeonUserId,
                     roomGroupId: roomGroupId,
                     roomId: roomId,
-                    bundleId: bundleId,
                     procedureId: procedureId,
+                    countStatus: countStatus,
                     begDate: begDate,
                     endDate: endDate
                 },
@@ -259,26 +261,28 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
 
-        roomSchedule: function (roomId, scheduleDate, successCallback) {
-            opflowXhr.get(
+        roomSchedule: function (roomId, scheduleDate, countStatus, successCallback) {
+            opflowXhr.post(
                 '/api/surgery/searchCases',
                 {
                     roomId: roomId,
                     begDate: scheduleDate,
                     endDate: scheduleDate,
+                    countStatus: countStatus,
                     successCallback: successCallback
                 },
                 successCallback
             );
         },
 
-        getCases: function (userFilter, scheduleDate, successCallback) {
-            opflowXhr.get(
+        getCases: function (userFilter, scheduleDate, countStatus, successCallback) {
+            opflowXhr.post(
                 '/api/surgery/searchCases',
                 {
                     userId: userFilter ? OpFlow.AuthorizedUser.UserID : null,
                     begDate: scheduleDate,
                     endDate: scheduleDate,
+                    countStatus: countStatus,
                     successCallback: successCallback
                 },
                 successCallback

@@ -107,6 +107,10 @@ define(['jquery',
                 selectDate($(this));
             });
 
+            $scheduleTab.on('change', '.search-count-status', function (e) {
+                executeScheduleSearch($(this));
+            });
+
             $scheduleTab.on('click', '.backWeek', function () {
                 showDate = showDate.subtractWeek();
                 loadDates($('#schedule-tab'));
@@ -371,29 +375,29 @@ define(['jquery',
             $('.search-patient').val('');
             $('.search-start').val('');
             $('.search-end').val('');
-
+            $('.search-count-status').val(null).trigger('change');
 
             $('.search-surgeon').empty();
             $('.search-surgeon').append('<option value="">Select Specialty First</option>');
         };
 
         var executeCaseSearch = function () {
-            var specialtyId = $('#search-tab').find('.search-specialty').val();
-            var roomGroupId = $('#search-tab').find('.search-room-group').val();
-            var roomId = $('#search-tab').find('.search-room').val();
-            var surgeonId = $('#search-tab').find('.search-surgeon').val();
-            var bundleId = $('#search-tab').find('.search-bundle').val();
-            var procedureId = $('#search-tab').find('.search-procedure').val();
+            var $searchTab = $('#search-tab');
+            var specialtyId = $searchTab.find('.search-specialty').val();
+            var roomGroupId = $searchTab.find('.search-room-group').val();
+            var roomId = $searchTab.find('.search-room').val();
+            var surgeonId = $searchTab.find('.search-surgeon').val();
+            var procedureId = $searchTab.find('.search-procedure').val();
+            var countStatus = $searchTab.find('.search-count-status').val();
 
-            var startDate = $('#search-tab').find('.search-start').val();
-            var endDate = $('#search-tab').find('.search-end').val();
+            var startDate = $searchTab.find('.search-start').val();
+            var endDate = $searchTab.find('.search-end').val();
 
             var $resultsTable = $('#search-table');
 
             if (specialtyId == '' &&
                 roomGroupId == '' &&
                 roomId == '' &&
-                bundleId == '' &&
                 procedureId == '' &&
                 startDate == '' &&
                 endDate == '') {
@@ -404,8 +408,8 @@ define(['jquery',
                 surgeonId,
                 roomGroupId,
                 roomId,
-                bundleId,
                 procedureId,
+                countStatus,
                 startDate,
                 endDate,
                 function (data) {
@@ -421,13 +425,16 @@ define(['jquery',
             var dateParm = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
             var $resultsTable = $('#schedule-table');
 
+            var countStatus = $('#schedule-tab').find('.search-count-status').val();
             var userChecked = $('#userChecked').is(":checked");
+
             if ($('#roomChecked').is(":checked")) {
                 var roomId = $('#scheduleRoom').val();
 
                 surgery.roomSchedule(
                     roomId,
                     dateParm,
+                    countStatus,
                     function (data) {
                         populateSchedule(data, $resultsTable);
                     }
@@ -436,6 +443,7 @@ define(['jquery',
                 surgery.getCases(
                     userChecked,
                     dateParm,
+                    countStatus,
                     function (data) {
                         populateSchedule(data, $resultsTable);
                     }

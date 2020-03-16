@@ -138,7 +138,7 @@ define(['jquery',
             $('.search-room').val('');
             $('.search-room-group').val('');
             $('.search-surgeon').val('');
-
+            $('.search-count-status').val(null).trigger('change');
 
             $('.search-surgeon').empty();
             $('.search-surgeon').append('<option value="">Select Specialty First</option>');
@@ -153,7 +153,8 @@ define(['jquery',
         var roomGroupId = $container.find('.search-room-group').val();
         var roomId = $container.find('.search-room').val();
         var surgeonId = $container.find('.search-surgeon').val();
-        
+        var countStatus = $container.find('.search-count-status').val();
+
         // Have to format into datetime for db: YYYY-MM-DDT00:00:00
         var surgeryDate = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
 
@@ -163,6 +164,7 @@ define(['jquery',
             roomId,
             surgeonId,
             surgeryDate,
+            countStatus,
             function (data) {
                 populateSchedule(data);
             }
