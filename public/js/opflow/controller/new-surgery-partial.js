@@ -16,6 +16,8 @@ define(['jquery',
 
         var surgeonPreferences = null;
         var trayGroups = null;
+        var profiles = null;
+        var proposals = null;
 
         /**
          * Initialize the page.
@@ -51,6 +53,10 @@ define(['jquery',
                 specialtyChanged();
             });
 
+            $('#procedure-profile').change(function () {
+                profileChanged();
+            });
+
             $('#case-profile').change(function () {
                 PopulateSurgeonPreferenceDropdown();
             });
@@ -72,7 +78,7 @@ define(['jquery',
             $('#savedone-button').click(function () {
                 saveSurgery(function (data) {
                     var surgeryId = data;
-                    window.location.href = "/surgery.html?surgeryId=" + surgeryId; //Go to new surgery page for done button
+                    window.location.href = "/counts.html?surgeryId=" + surgeryId; //Go to new surgery page for done button
 
                 });
             });
@@ -93,11 +99,15 @@ define(['jquery',
                     $('.phi-row').show();
                 }
 
+                profiles = data.Profiles;
+                proposals = data.Proposals;
+
                 PopulateSpecialtyDropDown(data.Specialties);
                 PopulateLateralityDropDown(data.Lateralities);
                 PopulateRoomDropDown(data.Rooms);
-                PopulateTrayProposalDown(data.Proposals);
+                PopulateProcedureProfileDropDown(data.Profiles);
                 PopulateSecondarySurgeonDropDown(data.Surgeons);
+                PopulateTrayProposalDropDown(data.Proposals);
             });
         }
 
@@ -120,6 +130,25 @@ define(['jquery',
             specialty.getSurgeonBySpecialty(specialtyId, function (surgeons) {
                 PopulateSurgeonDropDown(surgeons);
             });
+        }
+
+        function profileChanged() {
+            //Enable DropDowns
+            $('#proposal-count').removeAttr('disabled');
+
+            var procedureProfileId = $('#procedure-profile').val();
+            if (procedureProfileId != '')
+                procedureProfileId = parseInt(procedureProfileId);
+
+            var profile = _.find(profiles, { ProcedureProfileID: procedureProfileId });
+            var filteredProposals = new Array();
+            if (profile == null) {
+                filteredProposals = proposals;
+            } else {
+                filteredProposals = _.filter(profile.Trays, { TrayType: 'internal' });
+            }
+
+            PopulateTrayProposalDropDown(filteredProposals);
         }
 
         function CardFlowRoomAPIcall() {
@@ -219,11 +248,11 @@ define(['jquery',
             }
         }
 
-        function PopulateTrayProposalDown(data) {
+        function PopulateProcedureProfileDropDown(data) {
             $.each(data, function (i, item) {
-                $('.tray-proposal').append($('<option>', {
-                    value: item.TrayProposalID,
-                    text: item.TrayName
+                $('#procedure-profile').append($('<option>', {
+                    value: item.ProcedureProfileID,
+                    text: item.ProcedureProfileName
                 }));
             });
         }
@@ -242,6 +271,16 @@ define(['jquery',
 
             CardFlowRoomAPIcall();
             SurgeonPreferencesAPIcall();
+        }
+
+        function PopulateTrayProposalDropDown(data) {
+            $('#proposal-count').empty().append('<option value=""></option');
+            $.each(data, function (i, item) {
+                $('#proposal-count').append($('<option>', {
+                    value: item.TrayProposalID,
+                    text: item.TrayName
+                }));
+            });
         }
 
         function PopulateRoomDropDown(data) {

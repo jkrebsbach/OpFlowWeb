@@ -1,4 +1,27 @@
 <h4>Alignment Summary</h4>
-<div>
-    Data goes here
-</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Procedure Group</th>
+            <th>Procedure Profile</th>
+            <th>Avg Supply</th>
+            <th>Avg Cost</th>
+            <th>Profile Card Cost</th>
+            <th>Group Avg Instruments</th>
+            <th>Profile Avg Instruments</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr>
+            <td>Procedure Group</td>
+            <td>Procedure Profile</td>
+            <td>Avg Supply</td>
+            <td>Avg Cost</td>
+            <td>Profile Card Cost</td>
+            <td>Group Avg Instruments</td>
+            <td>Profile Avg Instruments</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
