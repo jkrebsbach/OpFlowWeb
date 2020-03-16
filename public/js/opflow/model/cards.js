@@ -191,7 +191,7 @@ define([
 
         deleteProcedureProfileItem: function (procedureProfileId, itemType, itemId, successCallback) {
             opflowXhr.delete(
-                '/api/card/procedureProfileTrayInstrument?' + $.param({
+                '/api/card/procedureProfileItem?' + $.param({
                     ProcedureProfileID: procedureProfileId,
                     ItemType: itemType,
                     ItemID: itemId
