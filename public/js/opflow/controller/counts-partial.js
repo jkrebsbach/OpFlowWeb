@@ -7,6 +7,7 @@ define([
     'slider',
     'opflow/controller/tray-rationalization-partial',
     'opflow/model/item',
+    'opflow/model/cards',
     'opflow/model/item-rationalization',
     'opflow/model/surgery',
     'opflow/model/tray-rationalization',
@@ -20,7 +21,7 @@ define([
     'text!opflow/view/counts/consolidation-template.html',
     'text!opflow/view/counts/usage-slider-template.html',
     'text!opflow/view/counts/case-counts-assign-profile.html'
-], function ($, hbr, slider, trayRationalizationPartial, item, itemRationalization, surgery, trayRationalization,
+], function ($, hbr, slider, trayRationalizationPartial, item, cards, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
     trayQuestionsTemplate,
@@ -116,6 +117,9 @@ define([
         $('#case-profile-modal').on('click', '#save-schedule-btn', assignCaseProfile);
 
         $('#surgeon-preference-modal').on('click', '#save-preference-btn', saveSurgeonPreference);
+
+        $('#card-btn').on('click', surgeryCardEdit);
+        $('#surgeon-card-modal').on('click', '#save-card-btn', saveSurgeryCard);
 
         $('#consolidation').on('click', '.edit-btn', function (e) {
             e.preventDefault();
@@ -1012,6 +1016,36 @@ define([
                 window.location.reload();
             });
         };
+        var surgeryCardEdit = function (e) {
+            e.preventDefault();
+            var $modal = $('#surgeon-card-modal');
+            var $card = $modal.find('#surgeon-card');
+            
+            var surgeonId = $(this).data('id');
+            $('#please-wait-modal').modal('show');
+
+            $card.empty();
+            cards.search(null, surgeonId, null, function (data) {
+                $.each(data, function (index, card) {
+                    $card.append($('<option></option>').val(card.CardID)
+                        .html(card.CardDescription));
+                });
+
+                $('#please-wait-modal').modal('hide');
+                $modal.modal('show');
+            });
+        };
+        var saveSurgeryCard = function (e) {
+            e.preventDefault();
+
+            var $modal = $('#surgeon-card-modal');
+            var cardId = $modal.find('#surgeon-card').val();
+
+            surgery.assignCard(surgeryId, cardId, function (data) {
+                $modal.modal('hide');
+                reloadCounts();
+            });
+        };
         var saveProfileQuestions = function (e) {
             var questions = new Array();
             $.each($('.case-profile-answer').find('.tray-question'), function (idx, dom) {
@@ -1132,6 +1166,9 @@ define([
                     slidersObjects = {};
 
                     $('#consolidation').html(compiledConsolidationTemplate(data));
+                    $('#surgeon-name').html(data.Surgery.SurgeonLastName + ', ' + data.Surgery.SurgeonFirstName);
+                    $('#card-name').html(data.Surgery.CardDescription);
+                    $('#card-btn').data('id', data.Surgery.UserID);
 
                     setupTab($('#supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
                     setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
