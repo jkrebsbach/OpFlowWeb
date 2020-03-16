@@ -15,21 +15,8 @@
             </b>
         </p>
     </td>
-        <td class="col-md-3 surgery-link" style="cursor: pointer">
-            <div class="row">
-                <div class="col-md-3">
-                    {{formatDate ActualStartTime 'M/D/YYYY HH:mm'}}
-                </div>
-                <div class="col-md-3">
-                    {{formatDate EstimatedCompletionTime 'M/D/YYYY HH:mm'}}
-                </div>
-                <div class="col-md-3">
-                    {{formatDate ActualCompletionTime 'M/D/YYYY HH:mm'}}
-                </div>
-                <div class="col-md-3">
-                    {{LateralityDescription}}
-                </div>
-            </div>
+        <td class="col-md-1 surgery-link" style="cursor: pointer">
+            {{formatDate ActualCompletionTime 'M/D/YYYY HH:mm'}}
         </td>
         <td class="col-md-3 surgery-link" style="cursor: pointer;">
             <div class="row">
@@ -58,7 +45,7 @@
                 </div>
             </div>
         </td>
-        <td class="col-md-1 surgery-link" style="cursor: pointer;">
+        <td class="col-md-3 surgery-link" style="cursor: pointer;">
             {{CardDescription}}
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
@@ -71,15 +58,8 @@
             </label>
         </td>
         <td class="col-md-1">
-            <a href="/surgery.html?surgeryId={{SurgeryID}}" class='btn btn-success' role='button' title="Edit selected surgery">EDIT SURGERY</a>
             <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-primary' role='button' title="View dashboard for selected surgery">DASHBOARD</a>
             <a href="/counts.html?surgeryId={{SurgeryID}}" class='btn btn-info' role='button' title="View counts for selected surgery">Counts</a>
-            {{#if needReview}}
-            <button class='btn btn-danger review-button' role='button' data-surgery-id='{{SurgeryID}}'>REVIEW</button>
-            <button class='btn btn-warning debrief-button' role='button' data-surgery-id='{{SurgeryID}}' style="display: none" title="Review changes made within surgery to apply to future cases">DEBRIEF</button>
-            {{else}}
-            <button class='btn btn-warning debrief-button' role='button' data-surgery-id='{{SurgeryID}}' title="Review changes made within surgery to apply to future cases">DEBRIEF</button>
-            {{/if}}
             <a href="#" class="delete-surgery-button" data-surgery-id="{{SurgeryID}}" title="Delete"><em class="fa fa-trash-o"></em></a>
         </td>
     </tr>
