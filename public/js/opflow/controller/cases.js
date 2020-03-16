@@ -4,6 +4,7 @@
 define(['jquery',
         'handlebars',
         'lodash',
+        'select2',
         'moment',
         'datepicker',
         'opflow/controller/debrief',
@@ -21,6 +22,7 @@ define(['jquery',
         $,
         hbr,
         lodash,
+        select2,
         moment,
         datepicker,
         debriefController,
@@ -178,6 +180,7 @@ define(['jquery',
                     format: 'MM/DD/YYYY'
                 });
 
+                $('.select2').select2({width: '400px'});
                 $('#scheduleRoom').hide();
             });
         };
