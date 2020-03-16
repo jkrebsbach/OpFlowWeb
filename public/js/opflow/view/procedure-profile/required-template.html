@@ -17,7 +17,7 @@
             <td>
                 {{#ifvalue ItemType value='I'}}Instrument{{else}}Supplies{{/ifvalue}}
             </td>
-            <td>{{AvgUsed}}</td>
+            <td>{{formatNumber AvgUsed 2}}</td>
             <td>
                 <div class="read-view">
                     {{Quantity}}
