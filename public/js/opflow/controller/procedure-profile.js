@@ -18,11 +18,12 @@ define([
     'text!opflow/view/procedure-profile/venn-diagram.html',
     'text!opflow/view/procedure-profile/venn-diagram-detail.html',
     'text!opflow/view/procedure-profile/profile-dashboard.html',
+    'text!opflow/view/procedure-profile/alignment-summary.html',
     'text!opflow/view/analytics/report-output-template.html'
 ], function ($, hbr, lodash, select2, cards, item, 
         procedureListTemplate, profileSummaryTemplate, procedureTemplate, requiredTemplate,
         trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
-        dashboardTemplate, reportTemplate) {
+        dashboardTemplate, alignmentSummary, reportTemplate) {
 
         var compiledProcedureProfileList = hbr.compile(procedureListTemplate);
         var compiledSummary = hbr.compile(profileSummaryTemplate);
@@ -34,6 +35,7 @@ define([
         var compiledVennDiagram = hbr.compile(vennDiagram);
         var compiledVennDiagramDetail = hbr.compile(vennDiagramDetail);
         var compiledDashboard = hbr.compile(dashboardTemplate);
+        var compiledAlignmentSummary = hbr.compile(alignmentSummary);
         var compiledReportTemplate = hbr.compile(reportTemplate);
 
         var _trays;
@@ -152,7 +154,8 @@ define([
                 });
 
                 cards.getProcedureProfileAlignment(procedureProfileId, function (data) {
-                    $('#alignment-pnl').html(compiledReportTemplate(data));
+                    $('#alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
+                    $('#alignment-pnl').html(compiledReportTemplate(data.Images));
                 });
             }
         };
