@@ -337,7 +337,6 @@ define(['jquery',
                 $('#secondarySurgeon').val(),
                 surgeryDate, //scheduleDate (dateTime) "03/05/2018 22:14:34.303Z"
                 $('#proposal-count').val(),
-                $('#proposal-audit').val(),
                 function (data) {       //Success callback
                     successCallback(data);
                 },
