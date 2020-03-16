@@ -189,7 +189,7 @@ define([
             );
         },
 
-        deleteProcedureProfileItemInstrument: function (procedureProfileId, itemType, itemId, successCallback) {
+        deleteProcedureProfileItem: function (procedureProfileId, itemType, itemId, successCallback) {
             opflowXhr.delete(
                 '/api/card/procedureProfileTrayInstrument?' + $.param({
                     ProcedureProfileID: procedureProfileId,
