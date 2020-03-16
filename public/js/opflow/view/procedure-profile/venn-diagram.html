@@ -6,7 +6,7 @@
             <select class="form-control initializable card-venn-select" data-original-value="{{CardID}}">
                 <option value=""></option>
                 {{#each ../Cards}}
-                <option value="{{CardID}}">{{CardDescription}}</option>
+                    <option value="{{CardID}}">{{OwnerLastName}} - {{CardDescription}}</option>
                 {{/each}}
             </select>
             <span class="input-group-addon">
@@ -51,7 +51,7 @@
         <select class="form-control card-venn-select">
             <option value=""></option>
             {{#each Cards}}
-            <option value="{{CardID}}">{{CardDescription}}</option>
+            <option value="{{CardID}}">{{OwnerLastName}} - {{CardDescription}}</option>
             {{/each}}
         </select>
         <span class="input-group-addon">
