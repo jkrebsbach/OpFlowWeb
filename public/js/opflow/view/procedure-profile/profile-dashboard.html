@@ -15,7 +15,7 @@
         <div class="profile-card input-group">
             <input type="hidden" class="card-select" value="{{CardID}}" />
             <span class="form-control">
-                {{CardDescription}}
+                {{OwnerLastName}} - {{CardDescription}}
             </span>
             <span class="input-group-addon">
                 {{NbrInstruments}} ({{formatNumber PcntChange 2}} %)
@@ -118,7 +118,7 @@
         <select class="form-control card-select">
             <option value=""></option>
             {{#each Cards}}
-            <option value="{{CardID}}">{{CardDescription}}</option>
+                <option value="{{CardID}}">{{OwnerLastName}} - {{CardDescription}}</option>
             {{/each}}
         </select>
         <span class="input-group-addon">
