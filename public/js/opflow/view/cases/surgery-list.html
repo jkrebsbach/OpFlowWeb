@@ -5,15 +5,16 @@
             {{Patient.LastName}}, {{Patient.FirstName}} {{Patient.MiddleInitial}}
         </td>
         {{/if}}
-        <td class="col-md-1 surgery-link" style="cursor: pointer;">
-            {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
-            {{#if AuditSurgery}}
-            <p><b>AUDIT</b></p>
-            {{/if}}
-            {{#if CountSurgery}}
-            <p><b>COUNT</b></p>
-            {{/if}}
-        </td>
+    <td class="col-md-1 surgery-link" style="cursor: pointer;">
+        {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
+        <p>
+            <b>
+                {{#if AuditSurgery}}AUDIT{{/if}}
+                {{#if CountSurgery}}COUNT{{/if}}
+                {{#if SurgeryCountType}}COMPLETED{{/if}}
+            </b>
+        </p>
+    </td>
         <td class="col-md-3 surgery-link" style="cursor: pointer">
             <div class="row">
                 <div class="col-md-3">
