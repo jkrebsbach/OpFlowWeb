@@ -33,7 +33,6 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-count-dashboard.html', 
         'text!opflow/view/tray-rationalization/tray-approval-template.html', 
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
-        'text!opflow/view/tray-rationalization/tray-audit-case-list.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/analytics-modal-template.html',
@@ -75,7 +74,7 @@ define(['jquery',
         configurationHeaderTemplate, configurationItemListTemplate, configurationCardListTemplate, 
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
-        auditListTemplate, countListTemplate, countDashboardTemplate, approvalTemplate, auditSearchModal, auditCaseListTemplate,
+        auditListTemplate, countListTemplate, countDashboardTemplate, approvalTemplate, auditSearchModal, 
         auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, comparableInstrumentModal,
         trayImplementationGrid, consolidationPlan, implementationCommunication, implementationOrganization,
         implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
@@ -109,7 +108,6 @@ define(['jquery',
         var compiledCountDashboard = hbr.compile(countDashboardTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
-        var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
         var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
@@ -242,16 +240,14 @@ define(['jquery',
         $('#tray-detail-list').on('click', '.update-detail-btn', updateQuantityDetail);
         $('#tray-detail-list').on('click', '#detail-analytics-btn', loadDetailReports);
 
-        $('#audits').on('click', '.add-case-btn', showSearchAuditCase);
-        $('#counts').on('click', '.add-case-btn', showSearchCountCase);
+        $('#audits').on('click', '.add-case-btn', trayRationalizationPartial.showSearchAuditCase);
+        $('#counts').on('click', '.add-case-btn', trayRationalizationPartial.showSearchCountCase);
+
         $('#approval').on('click', '.summary-download-btn', downloadSummary);
         $('#approval').on('click', '.analytic-download-btn', showDownloadAnalytics);
         $('#approval').on('click', '.approval-upload-btn', uploadApproval);
         $('#approval').on('click', '.approval-download-btn', downloadApproval);
 
-        $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
-        $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
-        $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
         $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
         $('#tray-audit-list').on('click', '.delete-audit-btn', deleteCaseAudit);
         $('#tray-audit-list').on('click', '#tray-audit-update-btn', updateAuditDetails);
@@ -2310,48 +2306,6 @@ define(['jquery',
                 });
         };
 
-        var auditSurgeonChanged = function(e) {
-            var surgeonId = $(e.target).val();
-            
-            var $cardSelect = $('#tray-audit-modal .audit-case-card');
-            $cardSelect.empty();
-
-            if (surgeonId == '') {
-                $cardSelect.append('<option value="">Select surgeon</option>');
-            } else {
-                $cardSelect.append('<option value=""></option>');
-                trayRationalization.surgeonCards([surgeonId], function(cards) {
-                    $.each(cards, function() {
-                        $cardSelect.append($('<option></option')
-                            .attr('value', this.CardID)
-                            .text(this.OwnerLastName + ' - ' + this.CardDescription));
-                    }); 
-                });
-            }
-        };
-
-        var showSearchAuditCase = function() {
-            $('#tray-audit-modal').find('.modal-title').text('Add Case for Audit');
-
-            var proposedTrayId = $('.configure-tray-select').val();
-
-            $('.audit-case-search-btn').data('target', 'A');
-            $('.add-selected-cases-btn').data('target', 'A');
-            $('.add-selected-cases-btn').data('tray', proposedTrayId);
-            $('#tray-audit-modal').modal('show');
-        };
-
-        var showSearchCountCase = function() {
-            $('#tray-audit-modal').find('.modal-title').text('Add Case for Counting');
-
-            var proposedTrayId = $('.configure-tray-select').val();
-
-            $('.audit-case-search-btn').data('target', 'A');
-            $('.add-selected-cases-btn').data('target', 'C');
-            $('.add-selected-cases-btn').data('tray', proposedTrayId);
-            $('#tray-audit-modal').modal('show');
-        };
-
         var showSearchCountCaseDashboard = function () {
             $('#tray-audit-modal').find('.modal-title').text('Add Case for Counting');
 
@@ -2530,57 +2484,6 @@ define(['jquery',
             trayRationalization.getTrayApproval(trayProposalId, typeId, function(data) {
                 var contentType = 'data: application/octet-stream';
                 download(data, filename, contentType);
-            });
-        };
-
-        var searchAuditCase = function() {
-            var trayProposalId = $('.configure-tray-select').val();
-
-            var surgeonUserId = $('.audit-case-surgeon').val();
-            var specialtyId = $('.audit-case-specialty').val();
-            var trayId = $('.audit-case-tray').val();
-            var cardId = $('.audit-case-card').val();
-            var beginDate = $('.audit-case-begin-date').val();
-            var endDate = $('.audit-case-end-date').val();
-            var target = $(this).data('target');
-            
-            $('#tray-audit-search-pnl').html('Searching...');
-
-            trayRationalization.searchCases(trayProposalId,
-                surgeonUserId,
-                specialtyId,
-                trayId,
-                cardId,
-                beginDate,
-                endDate,
-                target,
-                function(data) {
-                    $('#tray-audit-search-pnl').html(compiledAuditCaseList(data));
-                });
-        };
-
-        var addAuditCases = function() {
-            var surgeries = new Array();
-            var target = $(this).data('target');
-            var proposedTrayId = $(this).data('tray');
-
-            $.each($('#tray-audit-search-pnl input'), function(idx, row) {
-                var checked = $(this).is(':checked');
-                if (checked) {
-                    surgeries.push($(this).data('surgery-id'));
-                }
-            });
-            
-            if (surgeries.length == 0) {
-                alert('No cases selected');
-                return;
-            }
-
-            $('#tray-audit-modal').modal('hide');
-
-            
-            trayRationalization.addCaseAudit(proposedTrayId, surgeries, target, function(data) {
-                refreshPage(proposedTrayId);
             });
         };
 

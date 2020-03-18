@@ -9,13 +9,16 @@ define([
         'opflow/model/item',
         'text!opflow/view/tray-rationalization/tray-custom-instrument.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-template.html',
-        'text!opflow/view/tray-rationalization/manage-proposal-items.html'
+    'text!opflow/view/tray-rationalization/manage-proposal-items.html',
+    'text!opflow/view/tray-rationalization/tray-audit-case-list.html'
     ],
-    function ($, hbr, moment, trayRationalization, item, customInstrumentTemplate, manageProposalTemplate, manageProposalItems) {
+    function ($, hbr, moment, trayRationalization, item, customInstrumentTemplate,
+        manageProposalTemplate, manageProposalItems, auditCaseListTemplate) {
         
         var compiledCustomInstrumentTemplate = hbr.compile(customInstrumentTemplate);
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
         var compiledManageProposalItems = hbr.compile(manageProposalItems);
+        var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
 
         var _specialties = null;
         var _trays = null;
@@ -35,7 +38,11 @@ define([
 
             $('#configure-tray-modal').on('click', '.filter-instrument-btn', loadConfigurationItems);
             $('#configure-tray-modal').on('click', '.add-tray-btn', addProposedTrayInstruments);
-        
+
+            $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
+            $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
+            $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
+
             $('#custom-instrument-modal').on('click', '.custom-instrument-btn', addCustomInstrument);
             $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
         };
@@ -92,6 +99,77 @@ define([
             });
 
             loadConfigurationItems();
+        };
+
+        var searchAuditCase = function () {
+            var trayProposalId = $('.configure-tray-select').val();
+
+            var surgeonUserId = $('.audit-case-surgeon').val();
+            var specialtyId = $('.audit-case-specialty').val();
+            var trayId = $('.audit-case-tray').val();
+            var cardId = $('.audit-case-card').val();
+            var beginDate = $('.audit-case-begin-date').val();
+            var endDate = $('.audit-case-end-date').val();
+            var target = $(this).data('target');
+
+            $('#tray-audit-search-pnl').html('Searching...');
+
+            trayRationalization.searchCases(trayProposalId,
+                surgeonUserId,
+                specialtyId,
+                trayId,
+                cardId,
+                beginDate,
+                endDate,
+                target,
+                function (data) {
+                    $('#tray-audit-search-pnl').html(compiledAuditCaseList(data));
+                });
+        };
+
+        var addAuditCases = function () {
+            var surgeries = new Array();
+            var target = $(this).data('target');
+            var proposedTrayId = $(this).data('tray');
+
+            $.each($('#tray-audit-search-pnl input'), function (idx, row) {
+                var checked = $(this).is(':checked');
+                if (checked) {
+                    surgeries.push($(this).data('surgery-id'));
+                }
+            });
+
+            if (surgeries.length == 0) {
+                alert('No cases selected');
+                return;
+            }
+
+            $('#tray-audit-modal').modal('hide');
+
+
+            trayRationalization.addCaseAudit(proposedTrayId, surgeries, target, function (data) {
+                _refreshPage(proposedTrayId);
+            });
+        };
+
+        var auditSurgeonChanged = function (e) {
+            var surgeonId = $(e.target).val();
+
+            var $cardSelect = $('#tray-audit-modal .audit-case-card');
+            $cardSelect.empty();
+
+            if (surgeonId == '') {
+                $cardSelect.append('<option value="">Select surgeon</option>');
+            } else {
+                $cardSelect.append('<option value=""></option>');
+                trayRationalization.surgeonCards([surgeonId], function (cards) {
+                    $.each(cards, function () {
+                        $cardSelect.append($('<option></option')
+                            .attr('value', this.CardID)
+                            .text(this.OwnerLastName + ' - ' + this.CardDescription));
+                    });
+                });
+            }
         };
 
         var loadConfigurationItems = function() {
@@ -238,6 +316,28 @@ define([
                     body.html(compiledCustomInstrumentTemplate(data));
                     body.find('.select2').select2({ width: '400px' });
                 });
+            },
+
+            showSearchAuditCase: function () {
+                $('#tray-audit-modal').find('.modal-title').text('Add Case for Audit');
+
+                var proposedTrayId = $('.configure-tray-select').val();
+
+                $('.audit-case-search-btn').data('target', 'A');
+                $('.add-selected-cases-btn').data('target', 'A');
+                $('.add-selected-cases-btn').data('tray', proposedTrayId);
+                $('#tray-audit-modal').modal('show');
+            },
+
+            showSearchCountCase: function () {
+                $('#tray-audit-modal').find('.modal-title').text('Add Case for Counting');
+
+                var proposedTrayId = $('.configure-tray-select').val();
+
+                $('.audit-case-search-btn').data('target', 'A');
+                $('.add-selected-cases-btn').data('target', 'C');
+                $('.add-selected-cases-btn').data('tray', proposedTrayId);
+                $('#tray-audit-modal').modal('show');
             },
             
             createProposal: function() {
