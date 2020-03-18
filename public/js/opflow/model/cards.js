@@ -314,7 +314,17 @@ define([
             );
         },
 
-        getProcedureProfileAlignment: function (procedureProfileId, successCallback) {
+        getProcedureProfileTrayAlignment: function (procedureProfileId, successCallback) {
+            opflowXhr.get(
+                '/api/card/procedureProfileAlignment',
+                {
+                    procedureProfileId: procedureProfileId
+                },
+                successCallback
+            );
+        },
+
+        getProcedureProfileSupplyAlignment: function (procedureProfileId, successCallback) {
             opflowXhr.get(
                 '/api/card/procedureProfileAlignment',
                 {

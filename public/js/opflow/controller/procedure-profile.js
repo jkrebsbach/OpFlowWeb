@@ -153,9 +153,14 @@ define([
                     $('#chart-pnl').html(compiledReportTemplate(data));
                 });
 
-                cards.getProcedureProfileAlignment(procedureProfileId, function (data) {
-                    $('#alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
-                    $('#alignment-pnl').html(compiledReportTemplate(data.Images));
+                cards.getProcedureProfileTrayAlignment(procedureProfileId, function (data) {
+                    $('#tray-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
+                    $('#tray-alignment-pnl').html(compiledReportTemplate(data.Images));
+                });
+
+                cards.getProcedureProfileSupplyAlignment(procedureProfileId, function (data) {
+                    $('#supply-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
+                    $('#supply-alignment-pnl').html(compiledReportTemplate(data.Images));
                 });
             }
         };
