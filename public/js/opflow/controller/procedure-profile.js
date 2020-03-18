@@ -24,7 +24,7 @@ define([
 ], function ($, hbr, lodash, select2, cards, item, 
         procedureListTemplate, profileSummaryTemplate, procedureTemplate, requiredTemplate,
         trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
-        dashboardTemplate, alignmentSummary, reportTemplate, horizontalOutputTemplate) {
+        dashboardTemplate, alignmentSummary, reportTemplate, horizontalReportTemplate) {
 
         var compiledProcedureProfileList = hbr.compile(procedureListTemplate);
         var compiledSummary = hbr.compile(profileSummaryTemplate);
