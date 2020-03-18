@@ -316,7 +316,7 @@ define([
 
         getProcedureProfileTrayAlignment: function (procedureProfileId, successCallback) {
             opflowXhr.get(
-                '/api/card/procedureProfileAlignment',
+                '/api/card/procedureProfileTrayAlignment',
                 {
                     procedureProfileId: procedureProfileId
                 },
@@ -326,7 +326,7 @@ define([
 
         getProcedureProfileSupplyAlignment: function (procedureProfileId, successCallback) {
             opflowXhr.get(
-                '/api/card/procedureProfileAlignment',
+                '/api/card/procedureProfileSupplyAlignment',
                 {
                     procedureProfileId: procedureProfileId
                 },
