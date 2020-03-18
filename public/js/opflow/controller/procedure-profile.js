@@ -166,13 +166,10 @@ define([
         };
 
         var createProcedureProfile = function (e) {
-            var proceed = confirm('Create new procedure profile?');
-            if (!proceed)
-                return;
-
             procedureProfileId = null;
             refreshPage();
 
+            $('.hidden-tab').show();
             $('[href="#tab-profile"]').tab('show');
             $('[href="#root-summary"]').tab('show');
         };
@@ -181,6 +178,7 @@ define([
             procedureProfileId = $(this).data('id');
             refreshPage();
 
+            $('.hidden-tab').show();
             $('[href="#tab-dashboard"]').tab('show');
             $('[href="#root-dashboard"]').tab('show');
         };
