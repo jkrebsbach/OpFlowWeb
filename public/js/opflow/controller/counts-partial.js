@@ -20,7 +20,8 @@ define([
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
     'text!opflow/view/counts/consolidation-template.html',
     'text!opflow/view/counts/usage-slider-template.html',
-    'text!opflow/view/counts/case-counts-assign-profile.html'
+    'text!opflow/view/counts/case-counts-assign-profile.html',
+    'text!opflow/view/tray-rationalization/tray-audit-search-modal.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, cards, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
@@ -31,7 +32,8 @@ define([
     trayRationalizationTemplate,
     consolidationTemplate,
     usageSliderTemplate,
-    traySchedulingAssignProfile) {
+        traySchedulingAssignProfile,
+    auditSearchModal) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -52,6 +54,7 @@ define([
         var compiledConsolidationTemplate = hbr.compile(consolidationTemplate);
         var compiledUsageSlider = hbr.compile(usageSliderTemplate);
         var compiledTraySchedulingAssignProfile = hbr.compile(traySchedulingAssignProfile);
+        var compiledAuditSearch = hbr.compile(auditSearchModal);
 
         var reloadCountsModal = null;
 
@@ -119,6 +122,7 @@ define([
         $('#surgeon-preference-modal').on('click', '#save-preference-btn', saveSurgeonPreference);
 
         $('#card-btn').on('click', surgeryCardEdit);
+        $('#tray-schedule-btn').on('click', trayAuditEdit);
         $('#surgeon-card-modal').on('click', '#save-card-btn', saveSurgeryCard);
 
         $('#consolidation').on('click', '.edit-btn', function (e) {
@@ -200,6 +204,8 @@ define([
         });
 
         trayRationalization.getTrayRationalization(function (data) {
+            $('#tray-audit-modal').html(compiledAuditSearch(data));
+
             trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, data.Vendor, refreshAuditsModal);
 
             surgery.getTrayAudits(surgeryId,
@@ -1034,6 +1040,11 @@ define([
                 $('#please-wait-modal').modal('hide');
                 $modal.modal('show');
             });
+        };
+        var trayAuditEdit = function (e) {
+            e.preventDefault();
+
+            $('#tray-audit-modal').modal('show');
         };
         var saveSurgeryCard = function (e) {
             e.preventDefault();

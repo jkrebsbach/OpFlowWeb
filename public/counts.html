@@ -105,14 +105,17 @@
 
                     <div class="row">
                         <div class="col-sm-3">
-                            <a href="/cases.html" class='btn btn-info' role='button' title="Edit selected surgery">SCHEDULE</a>
+                            <a href="/cases.html" class='btn btn-info' role='button' title="Edit selected surgery">CASE SCHEDULE</a>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-3">
                             <p>Surgeon: <span id="surgeon-name"></span></p>
                             <p>
                                 Card: <span id="card-name"></span>
-                                <button id="card-btn" type="button" class='btn btn-success' role='button' title="Select new card for surgery">CHANGE CARD</button>
                             </p>
+                        </div>
+                        <div class="col-sm-3">
+                            <button id="card-btn" type="button" class='btn btn-success' role='button' title="Select new card for surgery">CHANGE CARD</button>
+                            <button id="tray-schedule-btn" class='btn btn-success' title="Assign counts and audits to case">SCHEDULE COUNTS/AUDITS</button>
                         </div>
                         <div class="col-sm-3">
                             <div style="float:right">
@@ -239,6 +242,9 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <div class="modal" id="tray-audit-modal" role="dialog" aria-hidden="true">
     </div>
 
     <!-- =============== APP SCRIPTS ===============-->
