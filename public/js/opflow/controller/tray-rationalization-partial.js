@@ -145,6 +145,7 @@ define([
             }
 
             $('#tray-audit-modal').modal('hide');
+            $('#tray-audit-search-pnl').html('');
 
 
             trayRationalization.addCaseAudit(proposedTrayId, surgeries, target, function (data) {
