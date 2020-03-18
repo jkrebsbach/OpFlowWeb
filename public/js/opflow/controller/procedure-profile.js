@@ -19,11 +19,12 @@ define([
     'text!opflow/view/procedure-profile/venn-diagram-detail.html',
     'text!opflow/view/procedure-profile/profile-dashboard.html',
     'text!opflow/view/procedure-profile/alignment-summary.html',
-    'text!opflow/view/analytics/report-output-template.html'
+    'text!opflow/view/analytics/report-output-template.html',
+    'text!opflow/view/analytics/horizontal-output-template.html'
 ], function ($, hbr, lodash, select2, cards, item, 
         procedureListTemplate, profileSummaryTemplate, procedureTemplate, requiredTemplate,
         trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
-        dashboardTemplate, alignmentSummary, reportTemplate) {
+        dashboardTemplate, alignmentSummary, reportTemplate, horizontalOutputTemplate) {
 
         var compiledProcedureProfileList = hbr.compile(procedureListTemplate);
         var compiledSummary = hbr.compile(profileSummaryTemplate);
@@ -37,6 +38,7 @@ define([
         var compiledDashboard = hbr.compile(dashboardTemplate);
         var compiledAlignmentSummary = hbr.compile(alignmentSummary);
         var compiledReportTemplate = hbr.compile(reportTemplate);
+        var compiledHorizontalReportTemplate = hbr.compile(horizontalReportTemplate);
 
         var _trays;
         var _proposed;
@@ -155,12 +157,12 @@ define([
 
                 cards.getProcedureProfileTrayAlignment(procedureProfileId, function (data) {
                     $('#tray-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
-                    $('#tray-alignment-pnl').html(compiledReportTemplate(data.Images));
+                    $('#tray-alignment-pnl').html(compiledHorizontalReportTemplate(data.Images));
                 });
 
                 cards.getProcedureProfileSupplyAlignment(procedureProfileId, function (data) {
                     $('#supply-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
-                    $('#supply-alignment-pnl').html(compiledReportTemplate(data.Images));
+                    $('#supply-alignment-pnl').html(compiledHorizontalReportTemplate(data.Images));
                 });
             }
         };
