@@ -257,13 +257,14 @@ define([
             );
         },
 
-        updateProcedureProfileTrayInstrument: function (procedureProfileId, trayType, itemId, trayItemId, quantity, successCallback) {
+        updateProcedureProfileTrayInstrument: function (procedureProfileId, trayType, itemId, trayItemId, categoryId, quantity, successCallback) {
             opflowXhr.post(
                 '/api/card/procedureProfileTrayInstrument?' + $.param({
                     ProcedureProfileID: procedureProfileId,
                     TrayType: trayType,
                     ItemID: itemId,
                     TrayItemID: trayItemId,
+                    CategoryID: categoryId,
                     Quantity: quantity
                 }),
                 {

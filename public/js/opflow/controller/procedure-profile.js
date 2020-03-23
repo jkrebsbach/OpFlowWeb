@@ -131,6 +131,7 @@ define([
                 if (data.ProcedureProfile != null) {
                     $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
 
+                    data.ProcedureProfile.TrayCategories = _.groupBy(data.ProcedureProfile.TrayItems, 'Category');
                     $('#tray-instruments-pnl').html(compiledTray(data));
                 } else {
                     $('#procedure-profile-name').html('New procedure profile');
@@ -425,8 +426,6 @@ define([
             e.preventDefault();
 
             $('#add-tray-modal').modal('show');
-            var trayType = $(this).data('type');
-            $('#save-tray-btn').data('type', trayType);
 
             var $tray = $('#add-tray-select');
             $tray.empty();
@@ -691,7 +690,7 @@ define([
             var trayItemId = $('#add-tray-select').val();
 
             $('#add-tray-modal').modal('hide');
-            var trayType = $(this).data('type');
+            var trayType = 'P';
 
             cards.addProcedureProfileTray(procedureProfileId, trayItemId, trayType, function (data) {
                 refreshPage();
@@ -800,14 +799,16 @@ define([
             var trayType = $(this).data('type');
             var itemId = $(this).data('id');
             var trayItemId = $(this).data('tray');
-            var quantity = $(this).closest('tr').find('.item-qty').val();
+            var $row = $(this).closest('tr');
+            var quantity = $row.find('.item-qty').val();
+            var categoryId = $row.find('.item-category').val();
 
             if (quantity == '') {
                 alert('Provide item quantity');
                 return;
             }
 
-            cards.updateProcedureProfileTrayInstrument(procedureProfileId, trayType, itemId, trayItemId, quantity, function (data) {
+            cards.updateProcedureProfileTrayInstrument(procedureProfileId, trayType, itemId, trayItemId, categoryId, quantity, function (data) {
                 refreshPage();
             });
         };
