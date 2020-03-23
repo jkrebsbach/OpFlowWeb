@@ -68,6 +68,7 @@ define([
             $('#add-item-modal').on('click', '#save-item-btn', saveAddItem);
             $('#add-card-modal').on('click', '#save-card-btn', saveAddCard);
             $('#add-comparable-item-modal').on('click', '#save-comparable-btn', saveAddComparable);
+            $('#add-comparable-item-modal').on('click', '#create-new-comparable-btn', showCreateComparable);
             $('#add-tray-modal').on('click', '#save-tray-btn', importTray);
 
             $('#root-procedure').on('click', '.delete-procedure', deleteProcedure);
@@ -406,12 +407,16 @@ define([
         var showAddComparableModal = function (e) {
             e.preventDefault();
 
-            $('#add-comparable-item-modal').modal('show');
-
+            var $modal = $('#add-comparable-item-modal');
+            $modal.find('.existing-item').show();
+            $modal.find('.new-item').hide();
+            $modal.modal('show');
+            
             var itemType = $(this).data('type');
             var itemId = $(this).data('id');
             var $item = $('#add-comparable-select');
 
+            $('#save-comparable-btn').data('status', 'E');
             $('#save-comparable-btn').data('type', itemType);
             $('#save-comparable-btn').data('id', itemId);
 
@@ -662,15 +667,26 @@ define([
         };
 
         var saveAddComparable = function () {
+            var status = $(this).data('status');
             var itemType = $(this).data('type');
             var itemId = $(this).data('id');
             var comparableItemId = $('#add-comparable-select').val();
+            var itemName = $('#add-comparable-name').val();
 
             $('#add-comparable-item-modal').modal('hide');
 
-            item.addComparableItem(itemType, itemId, comparableItemId, function (data) {
+            item.addComparableItem(status, itemType, itemId, comparableItemId, itemName, function (data) {
                 refreshPage();
             });
+        };
+
+        var showCreateComparable = function () {
+            var $modal = $('#add-comparable-item-modal');
+            $modal.find('.existing-item').hide();
+            $modal.find('.new-item').show();
+
+            $('#add-comparable-name').val('');
+            $('#save-comparable-btn').data('status', 'NEW');
         };
 
         var importTray = function () {

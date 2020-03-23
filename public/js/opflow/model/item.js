@@ -78,14 +78,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        addComparableItem: function (itemType, itemId, comparableItemId, successCallback) {
+        addComparableItem: function (status, itemType, itemId, comparableItemId, itemName, successCallback) {
             opflowXhr.put(
                 '/api/item/comparableItem?' + $.param({
                     itemType: itemType,
-                    itemId: itemId,
-                    comparableItemId: comparableItemId
+                    itemId: itemId
                 }),
                 {
+                    status: status,
+                    comparableItemId: comparableItemId,
+                    itemName: itemName
                 },
                 successCallback
             );
