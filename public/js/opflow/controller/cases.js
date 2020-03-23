@@ -10,14 +10,17 @@ define(['jquery',
         'opflow/controller/debrief',
         'opflow/controller/room-schedule',
         'opflow/controller/team-assignment-partial',
+        'opflow/controller/tray-rationalization-partial',
         'opflow/model/room',
         'opflow/model/patient',
         'opflow/model/surgery',
         'opflow/model/specialty',
+        'opflow/model/tray-rationalization',
         'text!opflow/view/cases/schedule-table-template.html',
         'text!opflow/view/schedule/room-table-template.html',
         'text!opflow/view/cases/search-table-template.html',
-        'text!opflow/view/cases/surgery-list.html'],
+        'text!opflow/view/cases/surgery-list.html',
+        'text!opflow/view/tray-rationalization/tray-audit-search-modal.html'],
     function (
         $,
         hbr,
@@ -28,18 +31,22 @@ define(['jquery',
         debriefController,
         roomScheduleController,
         teamAssignmentController,
+        trayRationalizationPartial,
         room,
         patient,
         surgery,
         specialty,
+        trayRationalization,
         scheduleTableTemplate,
         roomTableTemplate, 
         searchCriteriaTemplate,
-        surgeryTemplate
-        ) {
+        surgeryTemplate,
+        auditSearchModal) {
 
         //will be used to trace the date along
         var showDate = new Date();
+
+        var compiledAuditSearch = hbr.compile(auditSearchModal);
         
         /**
          * Initialize the page.
@@ -81,6 +88,10 @@ define(['jquery',
             $searchTab.on('click', '.clear-search-button', function () {
                 clearCaseSearch();
             });
+
+            $searchTab.on('click', '.tray-schedule-btn', trayAuditSelect);
+
+            $scheduleTab.on('click', '.tray-schedule-btn', trayAuditSelect);
 
             $scheduleTab.on('change', '#scheduleRoom', function () {
                 executeScheduleSearch();
@@ -150,6 +161,17 @@ define(['jquery',
                 showTeamAssignmentDialog($(this));
             });
 
+            $('#counts-audit-modal').on('click', '#add-audit-btn', function (e) {
+                e.preventDefault();
+                $('#counts-audit-modal').modal('hide');
+                trayRationalizationPartial.showSearchAuditCase(e);
+            });
+            $('#counts-audit-modal').on('click', '#add-count-btn', function (e) {
+                e.preventDefault();
+                $('#counts-audit-modal').modal('hide');
+                trayRationalizationPartial.showSearchCountCase(e);
+            });
+
             initPage();
         };
 
@@ -159,6 +181,15 @@ define(['jquery',
 
                 data.PHILocation = OpFlow.AuthorizedUser.PHILocation;
 
+                trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, refreshAuditsModal);
+
+                var $proposals = $('.configure-tray-select');
+                $proposals.empty();
+                $.each(data.Proposals, function (index, proposal) {
+                    $proposals.append($('<option></option>').val(proposal.TrayProposalID)
+                        .html(proposal.TrayName));
+                });
+
                 // Asynchronously load and compile the search criteria template for this page.
                 var compiledScheduleTable = hbr.compile(scheduleTableTemplate);
                 var compiledRoomsTable = hbr.compile(roomTableTemplate);
@@ -167,6 +198,7 @@ define(['jquery',
                 teamAssignmentController.loadUsers(data.Users);
 
                 // Insert the compiled app-header-template into the DOM.
+                $('#tray-audit-modal').html(compiledAuditSearch(data));
                 $('#schedule-tab').html(compiledScheduleTable(data));
                 $('#rooms-tab').html(compiledRoomsTable(data));
                 $('#search-tab').html(compiledSearchCriteria(data));
@@ -208,6 +240,11 @@ define(['jquery',
             }
 
             teamAssignmentController.loadSurgeries(selectedSurgeries);
+        };
+        var trayAuditSelect = function (e) {
+            e.preventDefault();
+
+            $('#counts-audit-modal').modal('show');
         };
 
         var openSurgery = function(surgeryRow) {
@@ -350,6 +387,11 @@ define(['jquery',
                 });
             });
         };
+
+        var refreshAuditsModal = function () {
+            executeScheduleSearch();
+            executeCaseSearch();
+        };            
 
         var executeRoomGroupSearch = function () {
             var $searchTab = $('#search-tab');

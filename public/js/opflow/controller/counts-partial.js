@@ -125,17 +125,6 @@ define([
         $('#tray-schedule-btn').on('click', trayAuditSelect);
         $('#surgeon-card-modal').on('click', '#save-card-btn', saveSurgeryCard);
 
-        $('#counts-audit-modal').on('click', '#add-audit-btn', function (e) {
-            e.preventDefault();
-            $('#counts-audit-modal').modal('hide');
-            trayRationalizationPartial.showSearchAuditCase(e);
-        });
-        $('#counts-audit-modal').on('click', '#add-count-btn', function (e) {
-            e.preventDefault();
-            $('#counts-audit-modal').modal('hide');
-            trayRationalizationPartial.showSearchCountCase(e);
-        });
-
         $('#consolidation').on('click', '.edit-btn', function (e) {
             e.preventDefault();
             var $tray = $(this).closest('tr');
@@ -217,14 +206,7 @@ define([
         trayRationalization.getTrayRationalization(function (data) {
             $('#tray-audit-modal').html(compiledAuditSearch(data));
 
-            trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, refreshAuditsModal);
-
-            var $proposals = $('.configure-tray-select');
-            $proposals.empty();
-            $.each(data.Proposals, function (index, proposal) {
-                $proposals.append($('<option></option>').val(proposal.TrayProposalID)
-                    .html(proposal.TrayName));
-            });
+            trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, reloadCounts);
 
             surgery.getTrayAudits(surgeryId,
                 function (data) {
@@ -267,10 +249,6 @@ define([
 
             if (reloadCountsModal != null)
                 reloadCountsModal();
-        };
-
-        var refreshAuditsModal = function () {
-            reloadCounts();
         };
 
     var initSliders = function () {

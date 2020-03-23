@@ -127,53 +127,78 @@
         </footer>
     </div>
 
-<div id="debrief-modal-container">
+    <div id="debrief-modal-container">
 
-</div>
-    
-    
-<div id="team-assignment-modal-container">
-    
-</div>
+    </div>
 
-<!-- Surgery Chat modal -->
-<div class="modal" id="surgery-chat-modal" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div id="lightbox-modal-title" class="modal-title">
-                    <div class="row">
-                        <div class="col col-10 col-lg-10 p-lg">
-                            <h5 class="modal-title">Chat</h5>
-                        </div>
-                        <div class="col col-2 col-lg-2 p-lg">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="container">
-                    <div class="row">
-                        <div id="surgery-chat-overview"></div>
-                    </div>
-                    <div class="row" style="border: 1px solid black;">
-                        <div id="surgery-chat-panel" class="chat-panel">
 
+    <div id="team-assignment-modal-container">
+
+    </div>
+
+    <!-- Surgery Chat modal -->
+    <div class="modal" id="surgery-chat-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div id="lightbox-modal-title" class="modal-title">
+                        <div class="row">
+                            <div class="col col-10 col-lg-10 p-lg">
+                                <h5 class="modal-title">Chat</h5>
+                            </div>
+                            <div class="col col-2 col-lg-2 p-lg">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <div class="modal-body">
+                    <div class="container">
+                        <div class="row">
+                            <div id="surgery-chat-overview"></div>
+                        </div>
+                        <div class="row" style="border: 1px solid black;">
+                            <div id="surgery-chat-panel" class="chat-panel">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- =============== APP SCRIPTS ===============-->
+    <!-- Tray rationalization count screen intermediate dialog -->
+    <div class="modal" id="counts-audit-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Select Tray Proposal</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <select class="configure-tray-select"></select>
+                </div>
+                <div class="modal-footer">
+                    <button id="add-audit-btn" type="button" class="btn btn-info">Add Cases for Audit</button>
+                    <button id="add-count-btn" type="button" class="btn btn-info">Add Cases for Count</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="tray-audit-modal" role="dialog" aria-hidden="true">
+    </div>
+
+    <!-- =============== APP SCRIPTS ===============-->
     <script src="js/app.js"></script>
 </body>
 
