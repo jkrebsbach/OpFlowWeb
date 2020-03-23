@@ -131,7 +131,7 @@ define([
                 if (data.ProcedureProfile != null) {
                     $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
 
-                    data.ProcedureProfile.TrayCategories = _.groupBy(data.ProcedureProfile.TrayItems, 'Category');
+                    aggregateTrayCategories(data.ProcedureProfile);
                     $('#tray-instruments-pnl').html(compiledTray(data));
                 } else {
                     $('#procedure-profile-name').html('New procedure profile');
@@ -165,6 +165,20 @@ define([
                     $('#supply-alignment-pnl').html(compiledHorizontalReportTemplate(data.Images));
                 });
             }
+        };
+
+        var aggregateTrayCategories = function (procedureProfile) {
+            procedureProfile.TrayCategories = new Array();
+            
+            $.each(_.groupBy(procedureProfile.TrayItems, 'Category'), function (category, items) {
+                procedureProfile.TrayCategories.push({
+                    Category: category,
+                    Quantity: _.sumBy(items, 'Quantity'),
+                    Items: items
+                });
+            });
+
+            procedureProfile.Quantity = _.sumBy(procedureProfile.TrayCategories, 'Quantity');
         };
 
         var createProcedureProfile = function (e) {

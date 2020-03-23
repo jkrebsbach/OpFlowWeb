@@ -11,7 +11,8 @@
         </tr>
     </thead>
     <tbody>
-        {{#each ProcedureProfile.TrayItems}}
+        {{#each ProcedureProfile.TrayCategories}}
+        {{#each Items}}
         <tr>
             <td>{{TrayName}}</td>
             <td>{{ItemDescription}}</td>
@@ -22,7 +23,7 @@
                 <div class="edit-view" style="display: none;">
                     <select class="item-category form-control initializable" data-original-value="{{CategoryID}}">
                         <option value=""></option>
-                        {{#each ../InstrumentCategories}}
+                        {{#each ../../InstrumentCategories}}
                         <option value="{{CategoryID}}">{{CategoryDescription}}</option>
                         {{/each}}
                     </select>
@@ -54,5 +55,15 @@
         </tr>
         {{/each}}
         {{/each}}
+
+        <tr>
+            <td colspan="4">{{Category}} - SubTotal</td>
+            <td>{{Quantity}}</td>
+        </tr>
+        {{/each}}
+        <tr>
+            <td colspan="4">Grand Total</td>
+            <td>{{ProcedureProfile.Quantity}}</td>
+        </tr>
     </tbody>
 </table>
