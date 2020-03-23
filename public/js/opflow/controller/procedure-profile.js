@@ -131,9 +131,7 @@ define([
                 if (data.ProcedureProfile != null) {
                     $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
 
-                    $('#tray-procedure-pnl').html(compiledTray({ TrayType: 'P', TrayItems: data.ProcedureProfile.ProcedureTrays, InstrumentCategories: data.InstrumentCategories }));
-                    $('#tray-specialty-pnl').html(compiledTray({ TrayType: 'S', TrayItems: data.ProcedureProfile.SpecialtyTrays, InstrumentCategories: data.InstrumentCategories }));
-                    $('#tray-shared-pnl').html(compiledTray({ TrayType: 'H', TrayItems: data.ProcedureProfile.SharedTrays, InstrumentCategories: data.InstrumentCategories }));
+                    $('#tray-instruments-pnl').html(compiledTray(data));
                 } else {
                     $('#procedure-profile-name').html('New procedure profile');
 

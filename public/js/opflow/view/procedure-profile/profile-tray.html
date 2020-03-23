@@ -1,4 +1,4 @@
-<button class="add-tray-btn btn btn-info" data-type="{{TrayType}}">Import Existing Tray</button>
+<button class="add-tray-btn btn btn-info">Import Existing Tray</button>
 <table class="table">
     <thead>
         <tr>
@@ -11,7 +11,7 @@
         </tr>
     </thead>
     <tbody>
-        {{#each TrayItems}}
+        {{#each ProcedureProfile.TrayItems}}
         <tr>
             <td>{{TrayName}}</td>
             <td>{{ItemDescription}}</td>
