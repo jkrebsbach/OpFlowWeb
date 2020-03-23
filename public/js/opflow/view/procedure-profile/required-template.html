@@ -5,17 +5,37 @@
         <tr>
             <th>Item</th>
             <th>Type</th>
+            <th>Category</th>
             <th>Avg Used</th>
             <th>Quantity</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-        {{#each Items}}
+        {{#each ProcedureProfile.Items}}
         <tr>
             <td>{{ItemDescription}}</td>
             <td>
                 {{#ifvalue ItemType value='I'}}Instrument{{else}}Supplies{{/ifvalue}}
+            </td>
+            <td>
+                <div class="read-view">
+                    {{Category}}
+                </div>
+                <div class="edit-view" style="display: none;">
+                    <select class="item-category form-control initializable" data-original-value="{{CategoryID}}">
+                        <option value=""></option>
+                        {{#ifvalue ItemType value='I'}}
+                        {{#each ../InstrumentCategories}}
+                        <option value="{{CategoryID}}">{{CategoryDescription}}</option>
+                        {{/each}}
+                        {{else}}
+                        {{#each ../ItemCategories}}
+                        <option value="{{CategoryDescription}}">{{CategoryDescription}}</option>
+                        {{/each}}
+                        {{/ifvalue}}
+                    </select>
+                </div>
             </td>
             <td>{{formatNumber AvgUsed 2}}</td>
             <td>
@@ -35,7 +55,7 @@
         </tr>
         {{#each ComparableItems}}
         <tr>
-            <td colspan="2">Comparable Item - {{ItemDescription}}</td>
+            <td colspan="3">Comparable Item - {{ItemDescription}}</td>
             <td>N/A</td>
             <td>
                 <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ItemID}}" data-comparable="{{ComparableItemID}}" data-type="{{../ItemType}}"><em class="fa fa-trash"></em></a>

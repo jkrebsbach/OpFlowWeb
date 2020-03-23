@@ -4,6 +4,7 @@
         <tr>
             <th>Tray Name</th>
             <th>Instrument Name</th>
+            <th>Category</th>
             <th>Avg Used</th>
             <th>Quantity</th>
             <th></th>
@@ -14,6 +15,19 @@
         <tr>
             <td>{{TrayName}}</td>
             <td>{{ItemDescription}}</td>
+            <td>
+                <div class="read-view">
+                    {{Category}}
+                </div>
+                <div class="edit-view" style="display: none;">
+                    <select class="item-category form-control initializable" data-original-value="{{CategoryID}}">
+                        <option value=""></option>
+                        {{#each ../InstrumentCategories}}
+                        <option value="{{CategoryID}}">{{CategoryDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+            </td>
             <td>{{formatNumber AvgUsed 2}}</td>
             <td>
                 <div class="read-view">
@@ -32,7 +46,7 @@
         </tr>
         {{#each ComparableItems}}
         <tr>
-            <td colspan="2">Comparable Item - {{ItemDescription}}</td>
+            <td colspan="3">Comparable Item - {{ItemDescription}}</td>
             <td>N/A</td>
             <td>
                 <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ItemID}}" data-comparable="{{ComparableItemID}}" data-type="I"><em class="fa fa-trash"></em></a>

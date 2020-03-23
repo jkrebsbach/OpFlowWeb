@@ -230,12 +230,13 @@ define([
             );
         },
 
-        updateProcedureProfileItem: function (procedureProfileId, itemType, itemId, quantity, successCallback) {
+        updateProcedureProfileItem: function (procedureProfileId, itemType, itemId, category, quantity, successCallback) {
             opflowXhr.put(
                 '/api/card/procedureProfileItem?' + $.param({
                     ProcedureProfileID: procedureProfileId,
                     ItemType: itemType,
                     ItemID: itemId,
+                    Category: category,
                     Quantity: quantity
                 }),
                 {

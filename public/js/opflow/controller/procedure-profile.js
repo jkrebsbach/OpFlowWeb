@@ -122,7 +122,7 @@ define([
 
                 $('#dashboard-pnl').html(compiledDashboard(data));
                 $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
-                $('#required-pnl').html(compiledRequired(data.ProcedureProfile));
+                $('#required-pnl').html(compiledRequired(data));
                 $('#compare-pnl').html(compiledCardComparison(data));
                 $('#venn-pnl').html(compiledVennDiagram(data));
 
@@ -131,9 +131,9 @@ define([
                 if (data.ProcedureProfile != null) {
                     $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
 
-                    $('#tray-procedure-pnl').html(compiledTray({ TrayType: 'P', TrayItems: data.ProcedureProfile.ProcedureTrays }));
-                    $('#tray-specialty-pnl').html(compiledTray({ TrayType: 'S', TrayItems: data.ProcedureProfile.SpecialtyTrays }));
-                    $('#tray-shared-pnl').html(compiledTray({ TrayType: 'H', TrayItems: data.ProcedureProfile.SharedTrays }));
+                    $('#tray-procedure-pnl').html(compiledTray({ TrayType: 'P', TrayItems: data.ProcedureProfile.ProcedureTrays, InstrumentCategories: data.InstrumentCategories }));
+                    $('#tray-specialty-pnl').html(compiledTray({ TrayType: 'S', TrayItems: data.ProcedureProfile.SpecialtyTrays, InstrumentCategories: data.InstrumentCategories }));
+                    $('#tray-shared-pnl').html(compiledTray({ TrayType: 'H', TrayItems: data.ProcedureProfile.SharedTrays, InstrumentCategories: data.InstrumentCategories }));
                 } else {
                     $('#procedure-profile-name').html('New procedure profile');
 
@@ -646,7 +646,7 @@ define([
 
             $('#add-item-modal').modal('hide');
 
-            cards.updateProcedureProfileItem(procedureProfileId, itemType, itemId, quantity, function (data) {
+            cards.updateProcedureProfileItem(procedureProfileId, itemType, itemId, '-1', quantity, function (data) {
                 refreshPage();
             });
         };
@@ -782,14 +782,16 @@ define([
 
             var itemType = $(this).data('type');
             var itemId = $(this).data('id');
-            var quantity = $(this).closest('tr').find('.item-qty').val();
+            var $row = $(this).closest('tr');
+            var quantity = $row.find('.item-qty').val();
+            var category = $row.find('.item-category').val();
 
             if (quantity == '') {
                 alert('Provide item quantity');
                 return;
             }
 
-            cards.updateProcedureProfileItem(procedureProfileId, itemType, itemId, quantity, function (data) {
+            cards.updateProcedureProfileItem(procedureProfileId, itemType, itemId, category, quantity, function (data) {
                 refreshPage();
             });
         };
