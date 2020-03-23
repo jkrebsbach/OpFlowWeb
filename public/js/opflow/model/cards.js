@@ -316,21 +316,23 @@ define([
             );
         },
 
-        getProcedureProfileTrayAlignment: function (procedureProfileId, successCallback) {
+        getProcedureProfileTrayAlignment: function (procedureProfileId, orderBy, successCallback) {
             opflowXhr.get(
                 '/api/card/procedureProfileTrayAlignment',
                 {
-                    procedureProfileId: procedureProfileId
+                    procedureProfileId: procedureProfileId,
+                    orderBy: orderBy
                 },
                 successCallback
             );
         },
 
-        getProcedureProfileSupplyAlignment: function (procedureProfileId, successCallback) {
+        getProcedureProfileSupplyAlignment: function (procedureProfileId, orderBy, successCallback) {
             opflowXhr.get(
                 '/api/card/procedureProfileSupplyAlignment',
                 {
-                    procedureProfileId: procedureProfileId
+                    procedureProfileId: procedureProfileId,
+                    orderBy: orderBy
                 },
                 successCallback
             );

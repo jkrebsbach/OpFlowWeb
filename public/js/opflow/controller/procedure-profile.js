@@ -102,6 +102,8 @@ define([
             $('#root-venn').on('click', '.remove-venn-tray', removeVennTray);
             $('#root-venn').on('click', '#compare-venn-btn', compareVenn);
 
+            $('#root-alignment').on('click', '.alignment-refresh-btn', refreshProfileAlignmentReport);
+
             if (procedureProfileId != null)
                 $('#dashboard-link-btn').show();
 
@@ -155,12 +157,13 @@ define([
                     $('#chart-pnl').html(compiledReportTemplate(data));
                 });
 
-                cards.getProcedureProfileTrayAlignment(procedureProfileId, function (data) {
+                var orderBy = 'OPP';
+                cards.getProcedureProfileTrayAlignment(procedureProfileId, orderBy, function (data) {
                     $('#tray-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
                     $('#tray-alignment-pnl').html(compiledHorizontalReportTemplate(data.Images));
                 });
 
-                cards.getProcedureProfileSupplyAlignment(procedureProfileId, function (data) {
+                cards.getProcedureProfileSupplyAlignment(procedureProfileId, orderBy, function (data) {
                     $('#supply-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
                     $('#supply-alignment-pnl').html(compiledHorizontalReportTemplate(data.Images));
                 });
@@ -354,6 +357,27 @@ define([
             e.preventDefault();
 
             $(this).closest('.input-group').remove();
+        };
+
+        var refreshProfileAlignmentReport = function (e) {
+            var type = $(this).attr('data-type');
+            var orderBy = $(this).closest('div.row').find('.alignment-order-by').val();
+
+            if (type == 'tray') {
+                $('#tray-alignment-summary-pnl').html('Loading profile');
+                $('#tray-alignment-pnl').html('');
+                cards.getProcedureProfileTrayAlignment(procedureProfileId, orderBy, function (data) {
+                    $('#tray-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
+                    $('#tray-alignment-pnl').html(compiledHorizontalReportTemplate(data.Images));
+                });
+            } else {
+                $('#supply-alignment-summary-pnl').html('Loading profile');
+                $('#supply-alignment-pnl').html('');
+                cards.getProcedureProfileSupplyAlignment(procedureProfileId, orderBy, function (data) {
+                    $('#supply-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
+                    $('#supply-alignment-pnl').html(compiledHorizontalReportTemplate(data.Images));
+                });
+            }
         };
 
         var addVennCard = function (e) {
