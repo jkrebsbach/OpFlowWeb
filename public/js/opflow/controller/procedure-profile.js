@@ -360,9 +360,16 @@ define([
             var $params = $('#tray-alignment-parameter-pnl');
             var orderBy = $params.find('.alignment-order-by').val();
 
+            var cardId = $.map($params.find('.template-card:checked'), function (card) {
+                return $(card).data('id');
+            });
+            var trayId = $.map($params.find('.template-tray:checked'), function (tray) {
+                return $(tray).data('id');
+            });
+
             $('#tray-alignment-summary-pnl').html('Loading profile');
             $('#tray-alignment-pnl').html('');
-            cards.getProcedureProfileTrayAlignment(procedureProfileId, orderBy, function (data) {
+            cards.getProcedureProfileTrayAlignment(procedureProfileId, cardId, trayId, orderBy, function (data) {
                 $('#tray-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
                 $('#tray-alignment-pnl').html(compiledHorizontalReportTemplate(data.Images));
             });            
@@ -372,9 +379,16 @@ define([
             var $params = $('#supply-alignment-parameter-pnl');
             var orderBy = $params.find('.alignment-order-by').val();
 
+            var cardId = $.map($params.find('.template-card:checked'), function (card) {
+                return $(card).data('id');
+            });
+            var trayId = $.map($params.find('.template-tray:checked'), function (tray) {
+                return $(tray).data('id');
+            });
+
             $('#supply-alignment-summary-pnl').html('Loading profile');
             $('#supply-alignment-pnl').html('');
-            cards.getProcedureProfileSupplyAlignment(procedureProfileId, orderBy, function (data) {
+            cards.getProcedureProfileSupplyAlignment(procedureProfileId, cardId, trayId, orderBy, function (data) {
                 $('#supply-alignment-summary-pnl').html(compiledAlignmentSummary(data.Summary));
                 $('#supply-alignment-pnl').html(compiledHorizontalReportTemplate(data.Images));
             });
