@@ -307,20 +307,16 @@ define([
         },
 
         getProcedureProfileChart: function (procedureProfileId, successCallback) {
-            opflowXhr.get(
-                '/api/card/procedureProfileChart',
-                {
-                    procedureProfileId: procedureProfileId
-                },
+            opflowXhr.post(
+                '/api/card/procedureProfileChart/' + procedureProfileId,
+                {},
                 successCallback
             );
         },
 
         getProcedureProfileTrayAlignment: function (procedureProfileId, cardId, trayId, orderBy, successCallback) {
             opflowXhr.post(
-                '/api/card/procedureProfileTrayAlignment?' + $.param({
-                    procedureProfileId: procedureProfileId
-                }),
+                '/api/card/procedureProfileTrayAlignment/' + procedureProfileId,
                 {
                     CardID: cardId,
                     TrayID: trayId,
@@ -332,9 +328,39 @@ define([
 
         getProcedureProfileSupplyAlignment: function (procedureProfileId, cardId, trayId, orderBy, successCallback) {
             opflowXhr.post(
-                '/api/card/procedureProfileSupplyAlignment?' + $.param({
-                    procedureProfileId: procedureProfileId
-                }),
+                '/api/card/procedureProfileSupplyAlignment/' + procedureProfileId,
+                {
+                    CardID: cardId,
+                    TrayID: trayId,
+                    OrderBy: orderBy
+                },
+                successCallback
+            );
+        },
+
+        getProcedureProfileChartExport: function (procedureProfileId, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/card/procedureProfileChart/' + type + '/' + procedureProfileId,
+                {},
+                successCallback
+            );
+        },
+
+        getProcedureProfileTrayAlignmentExport: function (procedureProfileId, cardId, trayId, orderBy, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/card/procedureProfileTrayAlignment/' + type + '/' + procedureProfileId,
+                {
+                    CardID: cardId,
+                    TrayID: trayId,
+                    OrderBy: orderBy
+                },
+                successCallback
+            );
+        },
+
+        getProcedureProfileSupplyAlignmentExport: function (procedureProfileId, cardId, trayId, orderBy, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/card/procedureProfileSupplyAlignment/' + type + '/' + procedureProfileId,
                 {
                     CardID: cardId,
                     TrayID: trayId,
