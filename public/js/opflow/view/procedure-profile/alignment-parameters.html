@@ -1,0 +1,42 @@
+<div class="col-xs-6">
+    <h3>Cards</h3>
+    {{#each ProcedureProfile.Cards}}
+    <div class="row">
+        <div class="col-xs-3">{{CardDescription}}</div>
+        <div class="col-xs-3">
+            <label class="switch switch-sm">
+                <input class="template-card" type="checkbox" checked="checked" data-id="{{CardID}}">
+                <span></span>
+            </label>
+        </div>
+    </div>
+    {{/each}}
+</div>
+<div class="col-xs-6">
+    <h3>Trays</h3>
+    {{#each ProcedureProfile.Trays}}
+    <div class="row">
+        <div class="col-xs-3">{{TrayName}}</div>
+        <div class="col-xs-3">
+            <label class="switch switch-sm">
+                <input class="template-tray" type="checkbox" checked="checked" data-id="{{ItemID}}">
+                <span></span>
+            </label>
+        </div>
+    </div>
+    {{/each}}
+</div>
+<div class="row">
+    <div class="col-xs-3">Order By</div>
+    <div class="col-xs-3">
+        <select class="alignment-order-by form-control">
+            <option value="OPP">Highest OPP</option>
+            <option value="HIGH">Highest Usage</option>
+            <option value="LOW">Lowest Usage</option>
+            <option value="VAR">Highest Variance</option>
+        </select>
+    </div>
+    <div class="col-xs-3">
+        <button class="alignment-refresh-btn btn btn-success">Refresh</button>
+    </div>
+</div>
