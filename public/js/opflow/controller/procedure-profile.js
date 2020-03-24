@@ -151,8 +151,8 @@ define([
                     $('#chart-pnl').html(compiledReportTemplate(data));
                 });
 
-                $('#tray-alignment-parameter-pnl').html(compiledAlignmentParameters(data));
-                $('#supply-alignment-parameter-pnl').html(compiledAlignmentParameters(data));
+                $('#tray-alignment-parameter-pnl').html(compiledAlignmentParameters({ ProcedureProfile: data.ProcedureProfile, ShowTrays: true }));
+                $('#supply-alignment-parameter-pnl').html(compiledAlignmentParameters({ ProcedureProfile: data.ProcedureProfile, ShowCards: true }));
 
                 runProfileTrayAlignmentReport();
                 runProfileSupplyAlignmentReport();

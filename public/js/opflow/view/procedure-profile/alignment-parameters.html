@@ -1,4 +1,5 @@
 <div class="row">
+    {{#if ShowCards}}
     <div class="col-xs-6">
         <h3>Cards</h3>
         {{#each ProcedureProfile.Cards}}
@@ -13,6 +14,8 @@
         </div>
         {{/each}}
     </div>
+    {{/if}}
+    {{#if ShowTrays}}
     <div class="col-xs-6">
         <h3>Trays</h3>
         {{#each ProcedureProfile.Trays}}
@@ -27,18 +30,19 @@
         </div>
         {{/each}}
     </div>
-    <div class="row">
-        <div class="col-xs-3">Order By</div>
-        <div class="col-xs-3">
-            <select class="alignment-order-by form-control">
-                <option value="OPP">Highest OPP</option>
-                <option value="HIGH">Highest Usage</option>
-                <option value="LOW">Lowest Usage</option>
-                <option value="VAR">Highest Variance</option>
-            </select>
-        </div>
-        <div class="col-xs-3">
-            <button class="alignment-refresh-btn btn btn-success">Refresh</button>
-        </div>
+    {{/if}}
+</div>
+<div class="row">
+    <div class="col-xs-3">Order By</div>
+    <div class="col-xs-3">
+        <select class="alignment-order-by form-control">
+            <option value="OPP">Highest OPP</option>
+            <option value="HIGH">Highest Usage</option>
+            <option value="LOW">Lowest Usage</option>
+            <option value="VAR">Highest Variance</option>
+        </select>
+    </div>
+    <div class="col-xs-3">
+        <button class="alignment-refresh-btn btn btn-success">Refresh</button>
     </div>
 </div>
