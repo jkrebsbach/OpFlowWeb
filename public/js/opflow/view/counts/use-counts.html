@@ -17,7 +17,7 @@
         <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}">SEARCH ITEMS</button>
         {{else}}
             {{#ifvalue ItemType value='INSTRUMENT'}}
-            <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}">ADD NEW INSTRUMENT</button>
+            <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}" title="Add instrument not found in tray">ADD NEW INSTRUMENT</button>
             {{else}}
             <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}">ADD NEW ITEM</button>
             {{/ifvalue}}
@@ -26,7 +26,7 @@
     <div class="col-xs-6">
         Filter:
         <input type="text" class=" filter-text form-control" style="display: inline; width: 200px;" />
-        <button class="btn btn-success apply-filter-btn" type="button">FILTER</button>
+        <button class="btn btn-success apply-filter-btn" type="button" title="Filter instruments based on keyword">FILTER</button>
         <button class="btn btn-success clear-filter-btn" type="button">CLEAR</button>
     </div>
     
