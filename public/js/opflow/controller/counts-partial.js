@@ -799,11 +799,6 @@ define([
             if (updatedSutures == null)
                 return false;
 
-            surgeryCpts.push($('#cpt-code-1').val());
-            surgeryCpts.push($('#cpt-code-2').val());
-            surgeryCpts.push($('#cpt-code-3').val());
-            surgery.CountComments = $('#count-comments').val();
-
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
             surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, deletedSutures,
