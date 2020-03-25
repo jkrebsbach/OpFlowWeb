@@ -6,10 +6,10 @@
             <th>Procedure Profile</th>
             <th>Group Avg Supply Count</th>
             <th>Group Avg Supply Cost</th>
-            <th>Profile Avg Supply Count</th>
+            <th>Profile Supply Count</th>
             <th>Profile Avg Supply Cost</th>
             <th>Group Avg Instruments</th>
-            <th>Profile Avg Instruments</th>
+            <th>Profile Instruments</th>
         </tr>
     </thead>
     <tbody>
@@ -21,7 +21,7 @@
             <td>${{formatNumber GroupAvgCost 2}}</td>
             <td>{{ProfileAvgCount}}</td>
             <td>${{formatNumber ProfileAvgCost 2}}</td>
-            <td>{{GroupAvgInstruments}}</td>
+            <td>{{formatNumber GroupAvgInstruments 2}}</td>
             <td>{{ProfileAvgInstruments}}</td>
         </tr>
         {{/each}}
