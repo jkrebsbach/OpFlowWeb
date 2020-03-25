@@ -4,10 +4,10 @@
         <tr>
             <th>Procedure Group</th>
             <th>Procedure Profile</th>
-            <th>Group Avg Count</th>
-            <th>Group Avg Cost</th>
-            <th>Profile Avg Count</th>
-            <th>Profile Avg Cost</th>
+            <th>Group Avg Supply Count</th>
+            <th>Group Avg Supply Cost</th>
+            <th>Profile Avg Supply Count</th>
+            <th>Profile Avg Supply Cost</th>
             <th>Group Avg Instruments</th>
             <th>Profile Avg Instruments</th>
         </tr>
@@ -18,11 +18,11 @@
             <td>{{CardCategory}}</td>
             <td>{{ProcedureProfile}}</td>
             <td>{{GroupAvgCount}}</td>
-            <td>{{GroupAvgCost}}</td>
+            <td>${{formatNumber GroupAvgCost 2}}</td>
             <td>{{ProfileAvgCount}}</td>
-            <td>{{ProfileAvgCost}}</td>
-            <td>Group Avg Instruments</td>
-            <td>Profile Avg Instruments</td>
+            <td>${{formatNumber ProfileAvgCost 2}}</td>
+            <td>{{GroupAvgInstruments}}</td>
+            <td>{{ProfileAvgInstruments}}</td>
         </tr>
         {{/each}}
     </tbody>
