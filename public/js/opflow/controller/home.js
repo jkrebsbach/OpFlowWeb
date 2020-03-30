@@ -2,13 +2,15 @@
  * /home.html page.
  */
 define(['jquery',
-        'handlebars',
-        'text!opflow/view/home/admin-link-template.html',
-        'text!opflow/view/home/default-link-template.html',
-        'text!opflow/view/home/vendor-link-template.html'],
+    'handlebars',
+    'opflow/model/home',
+    'text!opflow/view/home/admin-link-template.html',
+    'text!opflow/view/home/default-link-template.html',
+    'text!opflow/view/home/vendor-link-template.html'],
     function (
         $,
         hbr,
+        home,
         adminLinkTemplate,
         defaultLinkTemplate,
         vendorLinkTemplate
@@ -28,6 +30,8 @@ define(['jquery',
                 return;
             }
 
+            $('body').on('click', '.download-implementation-btn', downloadImplementation);
+
             // vendor has special view
             if (OpFlow.AuthorizedUser.IsAdmin) {
                 $('#link-pnl').html(compiledAdmin());
@@ -36,6 +40,16 @@ define(['jquery',
             } else {
                 $('#link-pnl').html(compiledDefault());
             }
+        };
+
+        var downloadImplementation = function (e) {
+            var attachmentId = $(this).data('file');
+            var filename = $(this).data('filename');
+
+            home.getImplementationAttachment(attachmentId, function (data) {
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
+            });
         };
         
         // Initialize the page.
