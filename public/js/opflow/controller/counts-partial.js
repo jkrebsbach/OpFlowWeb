@@ -583,6 +583,8 @@ define([
                         .html('GROUP - ' + trayGroup.GroupName));
                 });
             }
+
+            $('select.new-tray-select').select2({ width: '300px' });
         };
 
         var assignCaseProfile = function (e) {
