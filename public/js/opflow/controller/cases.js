@@ -185,6 +185,8 @@ define(['jquery',
 
                 var $proposals = $('.configure-tray-select');
                 $proposals.empty();
+                $proposals.append($('<option></option>').val('').html('N/A'));
+
                 $.each(data.Proposals, function (index, proposal) {
                     $proposals.append($('<option></option>').val(proposal.TrayProposalID)
                         .html(proposal.TrayName));
