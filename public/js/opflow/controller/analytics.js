@@ -132,43 +132,46 @@ define([
             {
                 "Category": "Sampling",
                 "Reports": [
-                    { ReportID: 1, Name: "Count Distribution" },
-                    { ReportID: 2, Name: "Count Sample Dispersion" }
+                    { ReportID: 1, Name: "Count Distribution", Description: "Use to determine which surgeons/cards have low counts" },
+                    { ReportID: 2, Name: "Count Sample Dispersion", Description: "Use to see when/which surgeons/cards have been collected" }
                 ]
             },
             {
                 "Category": "Trays",
                 "Reports": [
-                    { ReportID: 11, Name: "Count Summary" },
-                    { ReportID: 12, Name: "Count Summary by Card" },
-                    { ReportID: 13, Name: "Tray Consolidation" },
-                    { ReportID: 14, Name: "Tray Rationalization" },
-                    { ReportID: 15, Name: "Tray Scope Report" },
-                    { ReportID: 16, Name: "Instrument Usage" },
-                    { ReportID: 17, Name: "Tray Concordance Report" },
-                    { ReportID: 18, Name: "Card Instrument Redundancy" },
-                    { ReportID: 19, Name: "Excess Inventory for Finalized Trays" }
+                    { ReportID: 11, Name: "Count Summary", Description: "Use to see when/which surgeons/cards have been collected" },
+                    { ReportID: 12, Name: "Count Summary by Card", Description: "Use to determine how many counts have been performed for OPP and rationalization" },
+                    { ReportID: 13, Name: "Tray Consolidation", Description: "Use to create consolidation plan" },
+                    { ReportID: 14, Name: "Tray Rationalization", Description: "Use to see which trays need to be rationalized" },
+                    {
+                        ReportID: 15, Name: "Tray Scope Report",
+                        Description: "Use in consolidation to see whcih cards certain trays are on and rationalization to see the spread of counts across cards"
+                    },
+                    { ReportID: 16, Name: "Instrument Usage", Description: "Use to see usage over multiple cases" },
+                    { ReportID: 17, Name: "Tray Concordance Report", Description: "Use to compare instrument usages in trays across surgeons" },
+                    { ReportID: 18, Name: "Card Instrument Redundancy", Description: "Use to decide if instruments can be taken off trays commonly used together" },
+                    { ReportID: 19, Name: "Excess Inventory for Finalized Trays", Description: "Used to show total proposed instruments to remove from trays" }
                 ]
             },
             {
                 "Category": "Vendor",
                 "Reports": [
-                    { ReportID: 21, Name: "Vendor Tray Rationalization" },
-                    { ReportID: 22, Name: "Vendor Tray Concordance Report" }
+                    { ReportID: 21, Name: "Vendor Tray Rationalization", Description: "Used by vendors to see which trays need to be rationalized" },
+                    { ReportID: 22, Name: "Vendor Tray Concordance Report", Description: "Used by vendors to compare instrument usages in trays across surgeons" }
                 ]
             },
             {
                 "Category": "Supplies",
                 "Reports": [
-                    { ReportID: 31, Name: "Disposable Usage" },
-                    { ReportID: 32, Name: "Supply Card Cost Report" },
-                    { ReportID: 33, Name: "Supply Waste Report" },
-                    { ReportID: 34, Name: "Supply Open vs Used" },
-                    { ReportID: 35, Name: "Supply Usage Variance" },
-                    { ReportID: 36, Name: "Service Line Review" },
-                    { ReportID: 37, Name: "Supply Concordance Report" },
-                    { ReportID: 38, Name: "Supply Savings Estimator" },
-                    { ReportID: 39, Name: "Supply Count" }
+                    { ReportID: 31, Name: "Disposable Usage", Description: "Use to see supply usage over multiple counts" },
+                    { ReportID: 32, Name: "Supply Card Cost Report", Description: "Use to view cost of supplies on cards" },
+                    { ReportID: 33, Name: "Supply Waste Report", Description: "Use to show supply waste" },
+                    { ReportID: 34, Name: "Supply Open vs Used", Description: "Use to see open and usage data from counts" },
+                    { ReportID: 35, Name: "Supply Usage Variance", Description: "Use to determine where changes need to be made in cards" },
+                    { ReportID: 36, Name: "Service Line Review", Description: "Use to summarize count data over a service line" },
+                    { ReportID: 37, Name: "Supply Concordance Report", Description: "Use to compare supply usages of surgeons" },
+                    { ReportID: 38, Name: "Supply Savings Estimator", Description: "Use to see cost savings from card changes" },
+                    { ReportID: 39, Name: "Supply Count", Description: "Use to determine surgeons/cards/procedures needing to be counted" }
                 ]
             }
         ];
