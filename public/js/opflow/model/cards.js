@@ -40,20 +40,6 @@ define([
         },
 
         /**
-         * Passes an array of Card objects to the success callback.
-         * @param function successCallback
-         */
-        find: function(successCallback) {
-            opflowXhr.get(
-                '/api/card/list',
-                {
-                    userId: 1
-                },
-                successCallback
-            );
-        },
-
-        /**
          * Passes an array of Card objects valid for the specified surgery to the success callback function.
          * The API returns the currently selected card for the surgery first, followed by the others.
          * @param successCallback

@@ -11,11 +11,10 @@ define(['jquery',
         'opflow/controller/room-schedule',
         'opflow/controller/team-assignment-partial',
         'opflow/controller/tray-rationalization-partial',
-        'opflow/model/room',
+        'opflow/model/cards',
         'opflow/model/patient',
         'opflow/model/surgery',
         'opflow/model/specialty',
-        'opflow/model/tray-rationalization',
         'text!opflow/view/cases/schedule-table-template.html',
         'text!opflow/view/schedule/room-table-template.html',
         'text!opflow/view/cases/search-table-template.html',
@@ -32,11 +31,10 @@ define(['jquery',
         roomScheduleController,
         teamAssignmentController,
         trayRationalizationPartial,
-        room,
+        cards,
         patient,
         surgery,
         specialty,
-        trayRationalization,
         scheduleTableTemplate,
         roomTableTemplate, 
         searchCriteriaTemplate,
@@ -90,8 +88,10 @@ define(['jquery',
             });
 
             $searchTab.on('click', '.tray-schedule-btn', trayAuditSelect);
-
             $scheduleTab.on('click', '.tray-schedule-btn', trayAuditSelect);
+
+            $searchTab.on('click', '.change-card-btn', changeCard);
+            $scheduleTab.on('click', '.change-card-btn', changeCard);
 
             $scheduleTab.on('change', '#scheduleRoom', function () {
                 executeScheduleSearch();
@@ -172,6 +172,8 @@ define(['jquery',
                 trayRationalizationPartial.showSearchCountCase(e);
             });
 
+            $('#change-card-modal').on('click', '#save-card-btn', updateCard);
+
             initPage();
         };
 
@@ -248,7 +250,43 @@ define(['jquery',
 
             $('#counts-audit-modal').modal('show');
         };
+        var changeCard = function (e) {
+            e.preventDefault();
+            e.stopPropagation();
 
+            var surgeonId = $(this).data('surgeon-id');
+            var cardId = $(this).data('card-id');
+            var surgeryId = $(this).data('surgery-id');
+
+            var $modal = $('#change-card-modal');
+            $modal.modal('show');
+            var $button = $modal.find('#save-card-btn');
+            $button.data('surgery-id', surgeryId);
+            var $select = $modal.find('#surgeon-card');
+            $select.empty();
+
+            cards.search(null, surgeonId, null, function (data) {
+                $.each(data, function (i, card) {
+                    $select.append($('<option>', {
+                        value: card.CardID,
+                        text: card.CardDescription
+                    }));
+                });
+
+                $select.val(cardId);
+            });
+        };
+        var updateCard = function (e) {
+            var $modal = $('#change-card-modal');
+
+            var surgeryId = $modal.find('#save-card-btn').data('surgery-id');
+            var cardId = $modal.find('#surgeon-card').val();
+
+            surgery.assignCard(surgeryId, cardId, function (data) {
+                $modal.modal('hide');
+                refreshAuditsModal();
+            });
+        };
         var openSurgery = function(surgeryRow) {
             var surgeryId = surgeryRow.closest('tr').data('surgery-id');
 
