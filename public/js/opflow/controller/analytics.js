@@ -128,6 +128,51 @@ define([
     var proposedTrays;
     var caseProfiles;
 
+        var reportCategories = [
+            {
+                "Category": "Sampling",
+                "Reports": [
+                    { ReportID: 1, Name: "Count Distribution" },
+                    { ReportID: 2, Name: "Count Sample Dispersion" }
+                ]
+            },
+            {
+                "Category": "Trays",
+                "Reports": [
+                    { ReportID: 11, Name: "Count Summary" },
+                    { ReportID: 12, Name: "Count Summary by Card" },
+                    { ReportID: 13, Name: "Tray Consolidation" },
+                    { ReportID: 14, Name: "Tray Rationalization" },
+                    { ReportID: 15, Name: "Tray Scope Report" },
+                    { ReportID: 16, Name: "Instrument Usage" },
+                    { ReportID: 17, Name: "Tray Concordance Report" },
+                    { ReportID: 18, Name: "Card Instrument Redundancy" },
+                    { ReportID: 19, Name: "Excess Inventory for Finalized Trays" }
+                ]
+            },
+            {
+                "Category": "Vendor",
+                "Reports": [
+                    { ReportID: 21, Name: "Vendor Tray Rationalization" },
+                    { ReportID: 22, Name: "Vendor Tray Concordance Report" }
+                ]
+            },
+            {
+                "Category": "Supplies",
+                "Reports": [
+                    { ReportID: 31, Name: "Disposable Usage" },
+                    { ReportID: 32, Name: "Supply Card Cost Report" },
+                    { ReportID: 33, Name: "Supply Waste Report" },
+                    { ReportID: 34, Name: "Supply Open vs Used" },
+                    { ReportID: 35, Name: "Supply Usage Variance" },
+                    { ReportID: 36, Name: "Service Line Review" },
+                    { ReportID: 37, Name: "Supply Concordance Report" },
+                    { ReportID: 38, Name: "Supply Savings Estimator" },
+                    { ReportID: 39, Name: "Supply Count" }
+                ]
+            }
+        ];
+
     var init = function() {
         var $contentAppHeading = $('#content-app-heading');
 
@@ -136,10 +181,11 @@ define([
         refreshPage();
     };
 
-    var refreshPage = function() {
-        analytics.getReports(function(data) {
-            $('#report-content').html(compiledReportTemplate(data));
+    var refreshPage = function () {
+        $('#report-content').html(compiledReportTemplate(reportCategories));
 
+        $('#please-wait-modal').modal('show');
+        analytics.getReports(function (data) {
             surgeons = data.Parameters.Surgeons;
             specialties = data.Parameters.Specialties;
             procedureGroups = data.Parameters.CardCategories;
@@ -172,6 +218,8 @@ define([
             $('.datepicker').datetimepicker({
                 format: 'MM/DD/YYYY'
             });
+
+            $('#please-wait-modal').modal('hide');
         });
     };
 

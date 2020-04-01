@@ -1,27 +1,21 @@
-{{#each this.ReportCategories}}
+{{#each this}}
     <h3>{{Category}} Reports</h3>
     <div class="panel-group" id="accordion-{{Category}}">
     {{#each Reports}}
     <div class="panel panel-default b0">
         <div class="panel-heading">
             <h4 class="panel-title">
-                <a data-toggle="collapse" data-parent="#accordion-{{Category}}" href="#{{TableID}}">
+                <a data-toggle="collapse" data-parent="#accordion-{{Category}}" href="#{{ReportID}}">
                     <small>
                         <em class="fa fa-chevron-up text-primary mr"></em>
                     </small>
-                    <span>{{TableName}}</span>
+                    <span>{{Name}}</span>
                 </a>
             </h4>
         </div>
-        <div class="panel-collapse collapse" id="{{TableID}}">
+        <div class="panel-collapse collapse" id="{{ReportID}}">
             <div class="panel-body">
-                {{#if PowerBILink}}
-                <!--<iframe src="{{PowerBILink}}"
-                        width="1520" height="600" frameborder="0" allowFullScreen="true"></iframe>
-                -->
-                {{else}}
-                <div class="embedded-report" data-report="{{TableName}}"></div>
-                {{/if}}
+                <div class="embedded-report" data-report="{{Name}}"></div>
             </div>
         </div>
     </div>
