@@ -24,7 +24,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         setLocation: function (providerId, locationId, successCallback) {
             opflowXhr.put(
-                '/api/internal/location?' + $.param({
+                '/api/internal/userLocation?' + $.param({
                     providerId: providerId,
                     locationId: locationId
                 }),
@@ -40,6 +40,29 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 {
                     Provider: provider,
                     Location: location
+                },
+                successCallback
+            );
+        },
+
+        updateLocation: function (locationId,
+            trayHigh, trayMed, trayLow,
+            surgeonHigh, surgeonMed, surgeonLow,
+            auditHigh, auditMed, auditLow,
+            dailyTarget, successCallback) {
+            opflowXhr.put(
+                '/api/internal/location/' + locationId,
+                {
+                    TrayHigh: trayHigh,
+                    TrayMed: trayMed,
+                    TrayLow: trayLow,
+                    SurgeonHigh: surgeonHigh,
+                    SurgeonMed: surgeonMed,
+                    SurgeonLow: surgeonLow,
+                    AuditHigh: auditHigh,
+                    AuditMed: auditMed,
+                    AuditLow: auditLow,
+                    DailyTarget: dailyTarget
                 },
                 successCallback
             );

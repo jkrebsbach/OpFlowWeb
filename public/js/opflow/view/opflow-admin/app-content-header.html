@@ -68,24 +68,56 @@
         </thead>
         <tbody>
             {{#each Providers}}
+            {{#each Locations}}
             <tr>
-                <td>{{ProviderName}}</td>
+                <td>{{../ProviderName}}</td>
                 <td>{{LocationName}}</td>
-                <td style="border-left: 1px solid"><input type="number" class="narrow-input tray-high" /></td>
-                <td><input type="number" class="narrow-input tray-med" /></td>
-                <td><input type="number" class="narrow-input tray-low" /></td>
-                <td style="border-left: 1px solid"><input type="number" class="narrow-input surgeon-high" /></td>
-                <td><input type="number" class="narrow-input surgeon-med" /></td>
-                <td><input type="number" class="narrow-input surgeon-low" /></td>
-                <td style="border-left: 1px solid"><input type="number" class="narrow-input audit-high" /></td>
-                <td><input type="number" class="narrow-input audit-med" /></td>
-                <td><input type="number" class="narrow-input audit-low" /></td>
-                <td style="border-left: 1px solid"><input type="number" class="narrow-input target" /></td>
+                <td style="border-left: 1px solid">
+                    <p class="read-cell">{{TrayHigh}}</p>
+                    <input type="number" class="edit-cell narrow-input tray-high" value="{{TrayHigh}}" />
+                </td>
                 <td>
-                    <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
-                    <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                    <p class="read-cell">{{TrayMed}}</p>
+                    <input type="number" class="edit-cell narrow-input tray-med" value="{{TrayMed}}" />
+                </td>
+                <td>
+                    <p class="read-cell">{{TrayLow}}</p>
+                    <input type="number" class="edit-cell narrow-input tray-low" value="{{TrayLow}}" />
+                </td>
+                <td style="border-left: 1px solid">
+                    <p class="read-cell">{{SurgeonHigh}}</p>
+                    <input type="number" class="edit-cell narrow-input surgeon-high" value="{{SurgeonHigh}}" />
+                </td>
+                <td>
+                    <p class="read-cell">{{SurgeonMed}}</p>
+                    <input type="number" class="edit-cell narrow-input surgeon-med" value="{{SurgeonMed}}" />
+                </td>
+                <td>
+                    <p class="read-cell">{{SurgeonLow}}</p>
+                    <input type="number" class="edit-cell narrow-input surgeon-low" value="{{SurgeonLow}}" />
+                </td>
+                <td style="border-left: 1px solid">
+                    <p class="read-cell">{{AuditHigh}}</p>
+                    <input type="number" class="edit-cell narrow-input audit-high" value="{{AuditHigh}}" />
+                </td>
+                <td>
+                    <p class="read-cell">{{AuditMed}}</p>
+                    <input type="number" class="edit-cell narrow-input audit-med" value="{{AuditMed}}" />
+                </td>
+                <td>
+                    <p class="read-cell">{{AuditLow}}</p>
+                    <input type="number" class="edit-cell narrow-input audit-low" value="{{AuditLow}}" />
+                </td>
+                <td style="border-left: 1px solid">
+                    <p class="read-cell">{{DailyTarget}}</p>
+                    <input type="number" class="edit-cell narrow-input target" value="{{DailyTarget}}" />
+                </td>
+                <td>
+                    <a href="#" class="show-edit-item read-cell"><em class="fa fa-edit"></em></a>
+                    <a href="#" class="btn btn-xs btn-success item-save edit-cell" data-id="{{LocationID}}">Save</a>
                 </td>
             </tr>
+            {{/each}}
             {{/each}}
         </tbody>
     </table>

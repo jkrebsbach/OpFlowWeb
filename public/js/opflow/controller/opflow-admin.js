@@ -19,6 +19,9 @@ define([
         $('.main-content-row').on('click', '#assign-update-btn', updateAssignedLocation);
         $('.admin-div').on('change', '#assign-provider', updateProvider);
 
+        $('.admin-div').on('click', '.show-edit-item', toggleEditMode);
+        $('.admin-div').on('click', '.item-save', saveLocationEdit);
+
         $('.main-content-row').on('click', '#location-create-btn', createLocation);
         
         // Populate the page with data
@@ -41,10 +44,42 @@ define([
             $('.admin-div').html(compiledHeaderTemplate(context));
             $('.select2').select2({ tags: true });
 
+            $('.admin-div').find('.edit-cell').hide();
+
             $('#assign-provider').val(OpFlow.AuthorizedUser.ProviderID);
             $('#assign-location').val(OpFlow.AuthorizedUser.LocationID);
         });
-    };
+        };
+
+        var toggleEditMode = function (e) {
+            e.preventDefault();
+
+            var $row = $(this).closest('tr');
+            $row.find('.read-cell').hide();
+            $row.find('.edit-cell').show();
+        };
+
+        var saveLocationEdit = function (e) {
+            e.preventDefault();
+
+            var locationId = $(this).data('id');
+            var $row = $(this).closest('tr');
+            
+            internal.updateLocation(locationId,
+                $row.find('.tray-high').val(),
+                $row.find('.tray-med').val(),
+                $row.find('.tray-low').val(),
+                $row.find('.surgeon-high').val(),
+                $row.find('.surgeon-med').val(),
+                $row.find('.surgeon-low').val(),
+                $row.find('.audit-high').val(),
+                $row.find('.audit-med').val(),
+                $row.find('.audit-low').val(),
+                $row.find('.daily-target').val(),
+                function (data) {
+                refreshPage();
+            });
+        };
 
     var updateProvider = function() {
         var $providerSelect = $('#assign-provider');
