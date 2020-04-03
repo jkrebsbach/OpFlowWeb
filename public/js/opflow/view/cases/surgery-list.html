@@ -43,7 +43,8 @@
         <td class="col-md-1">
             <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-primary' role='button' title="View dashboard for selected surgery">Dashboard</a>
             <a href="/counts.html?surgeryId={{SurgeryID}}" class='btn btn-info' role='button' title="View counts for selected surgery">Counts</a>
-            <a href="#" class="delete-surgery-button" data-surgery-id="{{SurgeryID}}" title="Delete"><em class="fa fa-trash-o"></em></a>
+            <a href="#" class="delete-surgery-button" data-surgery-id="{{SurgeryID}}" 
+               title="Delete - All scheduled cases are counted via analytics to ensure accurate an accurate count of data.  Deleting will not lower target number of counts/audit."><em class="fa fa-trash-o"></em></a>
         </td>
     </tr>
 {{/each}}
