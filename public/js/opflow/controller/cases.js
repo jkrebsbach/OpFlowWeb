@@ -118,9 +118,8 @@ define(['jquery',
                 selectDate($(this));
             });
 
-            $scheduleTab.on('change', '.search-count-status', function (e) {
-                executeScheduleSearch($(this));
-            });
+            $scheduleTab.on('change', '.filter-type', executeScheduleSearch);
+            $scheduleTab.on('change', '.search-count-status', executeScheduleSearch);
 
             $scheduleTab.on('click', '.backWeek', function () {
                 showDate = showDate.subtractWeek();
@@ -544,6 +543,8 @@ define(['jquery',
                 patients.push(schedule.PatientID);
             });
 
+            scheduleData = applyTargetFilters(scheduleData);
+
             //run through and check if active, and write that out, or inactive, and write that out
             patient.getList(patients, function (data) {
                 var patientFilter = $('.search-patient').val().toLowerCase();
@@ -577,6 +578,22 @@ define(['jquery',
                 $resultsTable.html(compiledHeader(scheduleData));
             });
         };
+
+        var applyTargetFilters = function (scheduleData) {
+            var trayFilter = $('#tray-target-filter').val();
+            var surgeonFilter = $('#surgeon-target-filter').val();
+            var auditFilter = $('#audit-target-filter').val();
+
+            var result = new Array();
+            $.each(scheduleData, function (idx, surgery) {
+                if ((trayFilter == '' || surgery.ProposalStatus == trayFilter) &&
+                    (surgeonFilter == '' || surgery.SurgeonStatus == surgeonFilter) &&
+                    (auditFilter == '' || surgery.AuditStatus == auditFilter))
+                    result.push(surgery);
+            });
+
+            return result;
+        }
 
         // Initialize the page.
         init();
