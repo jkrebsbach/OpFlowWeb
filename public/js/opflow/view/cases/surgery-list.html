@@ -14,6 +14,11 @@
                     {{#if SurgeryCountType}}COMPLETED{{/if}}
                 </b>
             </p>
+            <p>
+                T-{{ProposalCounts}}
+                S-{{SurgeonCounts}}
+                A-{{AuditCounts}}
+            </p>
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer">
             {{formatDate ActualCompletionTime 'M/D/YYYY HH:mm'}}
