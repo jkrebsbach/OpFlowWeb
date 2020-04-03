@@ -14,10 +14,8 @@
                     {{#if SurgeryCountType}}COMPLETED{{/if}}
                 </b>
             </p>
-            <p>
-                T-{{ProposalCounts}}
-                S-{{SurgeonCounts}}
-                A-{{AuditCounts}}
+            <p title="T-{{ProposalCounts}}|S-{{SurgeonCounts}}|A-{{AuditCounts}}">
+                Priority: {{PriorityStatus}}                
             </p>
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer">
