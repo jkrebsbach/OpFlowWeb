@@ -1,3 +1,40 @@
+<div class="row">
+    <div class="col col-3 col-lg-3">
+        Tray Targets
+        <select id="tray-target-filter" class="form-control">
+            <option value=""></option>
+            <option value="H">High</option>
+            <option value="M">Med</option>
+            <option value="L">Low</option>
+        </select>
+    </div>
+    <div class="col col-3 col-lg-3">
+        Surgeon Targets
+        <select id="surgeon-target-filter" class="form-control">
+            <option value=""></option>
+            <option value="H">High</option>
+            <option value="M">Med</option>
+            <option value="L">Low</option>
+        </select>
+    </div>
+    <div class="col col-3 col-lg-3">
+        Audit Targets
+        <select id="audit-target-filter" class="form-control">
+            <option value=""></option>
+            <option value="H">High</option>
+            <option value="M">Med</option>
+            <option value="L">Low</option>
+        </select>
+    </div>
+    <div class="col col-3 col-lg-3">
+        Count Status
+        <select class="search-count-status select2" multiple="multiple">
+            <option value="Count">Counts</option>
+            <option value="Audit">Audits</option>
+            <option value="Complete">Completed</option>
+        </select>
+    </div>
+</div>
 
 <div class="row">
     <div class="col col-1 col-lg-1 content-app-heading-table-label">
@@ -13,14 +50,6 @@
                 {{#each this.Rooms}}
                 <option value="{{RoomID}}">{{RoomDescription}}</option>
                 {{/each}}
-            </select>
-        </div>
-        <div>
-            <b>Count Status</b>
-            <select class="search-count-status select2" multiple="multiple">
-                <option value="Count">Counts</option>
-                <option value="Audit">Audits</option>
-                <option value="Complete">Completed</option>
             </select>
         </div>
     </div>
