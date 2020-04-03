@@ -476,6 +476,7 @@ define(['jquery',
             var endDate = $searchTab.find('.search-end').val();
 
             var $resultsTable = $('#search-table');
+            $resultsTable.html('searching...');
 
             if (specialtyId == '' &&
                 roomGroupId == '' &&
@@ -510,6 +511,7 @@ define(['jquery',
             var countStatus = $('#schedule-tab').find('.search-count-status').val();
             var userChecked = $('#userChecked').is(":checked");
 
+            $resultsTable.html('searching...');
             if ($('#roomChecked').is(":checked")) {
                 var roomId = $('#scheduleRoom').val();
 
