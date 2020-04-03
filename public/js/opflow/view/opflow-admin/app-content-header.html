@@ -37,4 +37,56 @@
     <div class="row">
         <button id="location-create-btn" class="btn btn-success">Create New Location</button>
     </div>
+    <hr />
+    <h5 class="row">Administer Thresholds:</h5>
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+                <th colspan="3" style="border-left: 1px solid; text-align:center">Tray Count</th>
+                <th colspan="3" style="border-left: 1px solid; text-align:center">Surgeon</th>
+                <th colspan="3" style="border-left: 1px solid; text-align:center">Audits</th>
+                <th style="border-left: 1px solid;">Target</th>
+                <th></th>
+            </tr>
+            <tr>
+                <th>Provider</th>
+                <th>Location</th>
+                <th style="border-left: 1px solid">High</th>
+                <th>Med</th>
+                <th>Low</th>
+                <th style="border-left: 1px solid">High</th>
+                <th>Med</th>
+                <th>Low</th>
+                <th style="border-left: 1px solid">High</th>
+                <th>Med</th>
+                <th>Low</th>
+                <th style="border-left: 1px solid">Daily Count</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each Providers}}
+            <tr>
+                <td>{{ProviderName}}</td>
+                <td>{{LocationName}}</td>
+                <td style="border-left: 1px solid"><input type="number" class="narrow-input tray-high" /></td>
+                <td><input type="number" class="narrow-input tray-med" /></td>
+                <td><input type="number" class="narrow-input tray-low" /></td>
+                <td style="border-left: 1px solid"><input type="number" class="narrow-input surgeon-high" /></td>
+                <td><input type="number" class="narrow-input surgeon-med" /></td>
+                <td><input type="number" class="narrow-input surgeon-low" /></td>
+                <td style="border-left: 1px solid"><input type="number" class="narrow-input audit-high" /></td>
+                <td><input type="number" class="narrow-input audit-med" /></td>
+                <td><input type="number" class="narrow-input audit-low" /></td>
+                <td style="border-left: 1px solid"><input type="number" class="narrow-input target" /></td>
+                <td>
+                    <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                    <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
 </div>
