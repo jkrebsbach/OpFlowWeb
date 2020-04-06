@@ -27,7 +27,14 @@
             </p>
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer">
-            {{formatDate ActualCompletionTime 'M/D/YYYY HH:mm'}}
+            {{#if ActualCompletionTime}}
+            {{formatDate ActualCompletionTime 'HH:mm'}}
+            {{else if EstimatedCompletionTime}}
+            {{formatDate EstimatedCompletionTime 'HH:mm'}} (Est)
+            <a href="#" class="est-complete-button" data-surgery-id="{{SurgeryID}}" title="Set estimated completion"><em class="fa fa-edit"></em></a>
+            {{else}}
+            <a href="#" class="est-complete-button" data-surgery-id="{{SurgeryID}}" title="Set estimated completion"><em class="fa fa-edit"></em></a>
+            {{/if}}
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             <div class="row">
