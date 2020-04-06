@@ -14,9 +14,15 @@
             {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
             <p>
                 <b>
-                    {{#if AuditSurgery}}AUDIT{{/if}}
-                    {{#if CountSurgery}}COUNT{{/if}}
-                    {{#if SurgeryCountType}}COMPLETED{{/if}}
+                    {{#if AuditSurgery}}
+                        AUDIT
+                        {{#if SurgeryCountType}}COMPLETED{{/if}}
+                    {{else if CountSurgery}}
+                        COUNT
+                        {{#if SurgeryCountType}}COMPLETED{{/if}}
+                    {{else}}
+                        {{#if SurgeryCountType}}COUNT COMPLETED{{/if}}
+                    {{/if}}
                 </b>
             </p>
         </td>
