@@ -521,6 +521,7 @@ define(['jquery',
             patient.getList(patients, function (data) {
                 var patientFilter = $('.search-patient').val().toLowerCase();
 
+                var dailyCounts, dailyAudits; dailyCounts = dailyAudits = 0;
                 $.each(scheduleData, function (i, schedule) {
                     var surgeryUser = _.find(schedule.SurgeryUsers, { UserID: OpFlow.AuthorizedUser.UserID });
 
@@ -535,6 +536,9 @@ define(['jquery',
                     if (schedule.Patient != null && schedule.Patient.FirstName != null)
                         firstName = schedule.Patient.FirstName.toLowerCase();
 
+                    dailyCounts += schedule.CountSurgery ? 1 : 0;
+                    dailyAudits += schedule.AuditSurgery ? 1 : 0;
+
                     schedule.showPatient = (patientFilter === '' || lastName.indexOf(patientFilter) !== -1
                         || firstName.indexOf(patientFilter) !== -1) ? '' : 'display:none;';
                     if (schedule.SurgeryCountType != null) {
@@ -545,6 +549,9 @@ define(['jquery',
                         schedule.showCount = schedule.CountSurgery ? 'background-color:lightgreen;' : '';
                     }
                 });
+
+                $('#daily-counts').html(dailyCounts);
+                $('#daily-audits').html(dailyAudits);
 
                 var compiledHeader = hbr.compile(surgeryTemplate);
                 $resultsTable.html(compiledHeader(scheduleData));
