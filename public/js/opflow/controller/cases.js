@@ -134,6 +134,13 @@ define(['jquery',
                 reviewSurgery($(this));
             });
 
+            $scheduleTab.on('click', '.est-complete-button', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                showEditEstCompTime($(this));
+            });
+
             $scheduleTab.on('click', '.delete-surgery-button', function (e) {
                 e.preventDefault();
                 deleteSurgery($(this));
@@ -163,6 +170,7 @@ define(['jquery',
             });
 
             $('#change-card-modal').on('click', '#save-card-btn', updateCard);
+            $('#est-comp-time-modal').on('click', '#save-est-comp-time-btn', updateEstCompTime);
 
             initPage();
         };
@@ -277,6 +285,15 @@ define(['jquery',
                 refreshAuditsModal();
             });
         };
+        var updateEstCompTime = function (e) {
+            var estCompTime = $('#comp-hour').val() + ':' + $('#comp-minute').val();
+            var surgeryId = $('#save-est-comp-time-btn').data('surgery-id');
+
+            surgery.updateEstCompTime(surgeryId, estCompTime, function (data) {
+                $('#est-comp-time-modal').modal('hide');
+                refreshAuditsModal();
+            });
+        };
         var openSurgery = function(surgeryRow) {
             var surgeryId = surgeryRow.closest('tr').data('surgery-id');
 
@@ -316,13 +333,13 @@ define(['jquery',
             });
         };
 
-        var deleteSurgery = function (button) {
+        var deleteSurgery = function ($button) {
             var proceed = confirm('Delete this surgery from Operative Flow?');
 
             if (!proceed)
                 return;
 
-            var surgeryId = button.data('surgery-id');
+            var surgeryId = $button.data('surgery-id');
 
             surgery.delete(surgeryId, function (data) {
                 var activeTab = $('.nav-tabs li.active');
@@ -331,6 +348,16 @@ define(['jquery',
                 else
                     executeCaseSearch();
             });
+        };
+
+        var showEditEstCompTime = function ($button) {
+            var surgeryId = $button.data('surgery-id');
+            
+            $('#comp-hour').val($button.data('hour'));
+            $('#comp-minute').val($button.data('minute'));
+
+            $('#save-est-comp-time-btn').data('surgery-id', surgeryId);
+            $('#est-comp-time-modal').modal('show');
         };
 
         var selectDate = function (button) {

@@ -31,9 +31,13 @@
             {{formatDate ActualCompletionTime 'HH:mm'}}
             {{else if EstimatedCompletionTime}}
             {{formatDate EstimatedCompletionTime 'HH:mm'}} (Est)
-            <a href="#" class="est-complete-button" data-surgery-id="{{SurgeryID}}" title="Set estimated completion"><em class="fa fa-edit"></em></a>
+            <a href="#" class="est-complete-button" data-surgery-id="{{SurgeryID}}" 
+               data-hour="{{formatDate EstimatedCompletionTime 'HH'}}" data-minute="{{formatDate EstimatedCompletionTime 'mm'}}" 
+               title="Set estimated completion"><em class="fa fa-edit"></em></a>
             {{else}}
-            <a href="#" class="est-complete-button" data-surgery-id="{{SurgeryID}}" title="Set estimated completion"><em class="fa fa-edit"></em></a>
+            <a href="#" class="est-complete-button" data-surgery-id="{{SurgeryID}}" 
+               data-hour="{{formatDate EstimatedCompletionTime 'HH'}}" data-minute="{{formatDate EstimatedCompletionTime 'mm'}}" 
+               title="Set estimated completion"><em class="fa fa-edit"></em></a>
             {{/if}}
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">

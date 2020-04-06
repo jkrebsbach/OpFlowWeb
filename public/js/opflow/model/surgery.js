@@ -457,6 +457,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        updateEstCompTime: function (surgeryId, estCompTime, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/estCompTime/' + surgeryId + '?' + $.param({
+                    EstCompTime: estCompTime
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         addSurgeryItem: function (surgeryId, items, successCallback)
         {
             opflowXhr.post(
