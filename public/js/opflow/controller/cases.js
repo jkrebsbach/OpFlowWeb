@@ -105,15 +105,6 @@ define(['jquery',
                 showTeamAssignmentDialog($(this));
             });
 
-            $scheduleTab.on('click', '.userRoom', function (event) {
-                if ($(this).attr('id') == 'roomChecked') {
-                    $('#scheduleRoom').show();
-                } else {
-                    $('#scheduleRoom').hide();
-                }
-                executeScheduleSearch();
-            });
-
             $scheduleTab.on('click', '.date-button', function (e) {
                 selectDate($(this));
             });
@@ -508,30 +499,11 @@ define(['jquery',
             var $resultsTable = $('#schedule-table');
 
             var countStatus = $('#schedule-tab').find('.search-count-status').val();
-            var userChecked = $('#userChecked').is(":checked");
-
+            
             $resultsTable.html('searching...');
-            if ($('#roomChecked').is(":checked")) {
-                var roomId = $('#scheduleRoom').val();
-
-                surgery.roomSchedule(
-                    roomId,
-                    dateParm,
-                    countStatus,
-                    function (data) {
-                        populateSchedule(data, $resultsTable);
-                    }
-                );
-            } else {
-                surgery.getCases(
-                    userChecked,
-                    dateParm,
-                    countStatus,
-                    function (data) {
-                        populateSchedule(data, $resultsTable);
-                    }
-                );
-            }
+            surgery.getCases(dateParm, countStatus, function (data) {
+                    populateSchedule(data, $resultsTable);
+                });
         };
 
         var populateSchedule = function (scheduleData, $resultsTable) {
