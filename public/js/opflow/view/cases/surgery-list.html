@@ -1,12 +1,14 @@
 {{#each this}}
     <tr class="surgery-event" data-surgery-id="{{SurgeryID}}" style="{{showPatient}}{{showAudit}}{{showCount}}">
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
-            <p title="T-{{ProposalTray}}-{{ProposalCounts}}|S-{{SurgeonCounts}}|A-{{AuditCounts}}">
+            <p title="S-{{SurgeonCounts}}|A-{{AuditCounts}}">
                 {{PriorityStatus}}
-                {{#each ProposalCounts}}
-                    {{CountName}} - {{ProposalStatus}}
-                {{/each}}
             </p>
+            {{#each ProposalCounts}}
+            <p title="{{ProposalCounts}}">
+                {{CountName}} - {{ProposalStatus}}
+            </p>
+            {{/each}}
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
