@@ -580,13 +580,14 @@ define(['jquery',
         };
 
         var applyTargetFilters = function (scheduleData) {
-            var priorityFilter = $('#priority-target-filter').val();
+            var countPriority = $('#count-priority-filter').val();
+            var auditPriority = $('#audit-priority-filter').val();
             
             var result = new Array();
             $.each(scheduleData, function (idx, surgery) {
-                if ((priorityFilter == '' || surgery.ProposalStatus == priorityFilter) &&
-                    (priorityFilter == '' || surgery.SurgeonStatus == priorityFilter) &&
-                    (priorityFilter == '' || surgery.AuditStatus == priorityFilter))
+                if ((countPriority == '' || surgery.ProposalStatus == priorityFilter) &&
+                    (countPriority == '' || surgery.SurgeonStatus == priorityFilter) &&
+                    (auditPriority == '' || surgery.AuditStatus == priorityFilter))
                     result.push(surgery);
             });
 
