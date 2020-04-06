@@ -3,6 +3,9 @@
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             <p title="T-{{ProposalTray}}-{{ProposalCounts}}|S-{{SurgeonCounts}}|A-{{AuditCounts}}">
                 {{PriorityStatus}}
+                {{#each ProposalCounts}}
+                    {{CountName}} - {{ProposalStatus}}
+                {{/each}}
             </p>
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
