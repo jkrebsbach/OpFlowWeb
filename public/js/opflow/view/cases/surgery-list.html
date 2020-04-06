@@ -1,6 +1,6 @@
 {{#each this}}
     <tr class="surgery-event" data-surgery-id="{{SurgeryID}}" style="{{showPatient}}{{showAudit}}{{showCount}}">
-        <td class="col-md-1 surgery-link" style="cursor: pointer;">
+        <td class="col-md-2 surgery-link" style="cursor: pointer;">
             <p title="S-{{SurgeonCounts}}|A-{{AuditCounts}}">
                 {{PriorityStatus}}
             </p>
@@ -29,7 +29,7 @@
                 <div class="col-md-6">{{CPTCode}}</div>
             </div>
         </td>
-        <td class="col-md-5 surgery-link" style="cursor: pointer;">
+        <td class="col-md-4 surgery-link" style="cursor: pointer;">
             {{CardDescription}}
             <button class="change-card-btn btn btn-success pull-right" data-surgeon-id="{{UserID}}" data-surgery-id="{{SurgeryID}}" data-card-id="{{CardID}}">Change Card</button>
         </td>
