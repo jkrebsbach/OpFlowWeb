@@ -44,6 +44,10 @@ define(['jquery',
         //will be used to trace the date along
         var showDate = new Date();
 
+        var caseSortField = 'CompletionTime';
+        var caseSortDir = null;
+        var cachedData = null;
+
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         
         /**
@@ -71,21 +75,14 @@ define(['jquery',
                 }
             });
 
-            $searchTab.on('change', '.search-specialty', function () {
-                executeSurgeonSearch();
-            });
+            $searchTab.on('change', '.search-specialty', executeSurgeonSearch);
+            $searchTab.on('change', '.search-room-group', executeRoomGroupSearch);
 
-            $searchTab.on('change', '.search-room-group', function () {
-                executeRoomGroupSearch();
-            });
+            $searchTab.on('click', '#searchCaseButton', executeCaseSearch);
+            $searchTab.on('click', '.clear-search-button', clearCaseSearch);
 
-            $searchTab.on('click', '#searchCaseButton', function () {
-                executeCaseSearch();
-            });
-
-            $searchTab.on('click', '.clear-search-button', function () {
-                clearCaseSearch();
-            });
+            $searchTab.on('click', '.sort-arrow', sortCases);
+            $scheduleTab.on('click', '.sort-arrow', sortCases);
 
             $searchTab.on('click', '.tray-schedule-btn', trayAuditSelect);
             $scheduleTab.on('click', '.tray-schedule-btn', trayAuditSelect);
@@ -480,6 +477,18 @@ define(['jquery',
             $('.search-surgeon').append('<option value="">Select Specialty First</option>');
         };
 
+        var sortCases = function (e) {
+            e.preventDefault();
+
+            var $target = $(this);
+            caseSortField = $target.data('sort-by');
+            caseSortDir = $target.data('sort-dir');
+
+            var $resultsTable = $target.closest('.tab-pane').find('table tbody');
+
+            populateSchedule(cachedData, $resultsTable);
+        };
+
         var executeCaseSearch = function () {
             var $searchTab = $('#search-tab');
             var specialtyId = $searchTab.find('.search-specialty').val();
@@ -513,6 +522,7 @@ define(['jquery',
                 startDate,
                 endDate,
                 function (data) {
+                    cachedData = data;
                     populateSchedule(data, $resultsTable);
                 }
             );
@@ -529,60 +539,43 @@ define(['jquery',
             
             $resultsTable.html('searching...');
             surgery.getCases(dateParm, countStatus, function (data) {
-                    populateSchedule(data, $resultsTable);
-                });
+                cachedData = data;
+                populateSchedule(data, $resultsTable);
+            });
         };
 
         var populateSchedule = function (scheduleData, $resultsTable) {
             if (scheduleData == null)
                 return;
             
-            var patients = new Array();
-            $.each(scheduleData, function(i, schedule) {
-                patients.push(schedule.PatientID);
-            });
-
             scheduleData = applyTargetFilters(scheduleData);
 
-            //run through and check if active, and write that out, or inactive, and write that out
-            patient.getList(patients, function (data) {
-                var patientFilter = $('.search-patient').val().toLowerCase();
+            scheduleData = _.orderBy(scheduleData, [caseSortField], [caseSortDir]);
 
-                var dailyCounts, dailyAudits; dailyCounts = dailyAudits = 0;
-                $.each(scheduleData, function (i, schedule) {
-                    var surgeryUser = _.find(schedule.SurgeryUsers, { UserID: OpFlow.AuthorizedUser.UserID });
+            var dailyCounts, dailyAudits; dailyCounts = dailyAudits = 0;
+            $.each(scheduleData, function (i, schedule) {
+                var surgeryUser = _.find(schedule.SurgeryUsers, { UserID: OpFlow.AuthorizedUser.UserID });
 
-                    schedule.openCase = schedule.SurgeryStatus == 'O';
-                    schedule.needReview = (surgeryUser != null && surgeryUser.RoleID == 1 && surgeryUser.SurgeryReview == null);
-                    schedule.Patient = _.find(data, { 'PatientID': schedule.PatientID });
+                schedule.openCase = schedule.SurgeryStatus == 'O';
+                schedule.needReview = (surgeryUser != null && surgeryUser.RoleID == 1 && surgeryUser.SurgeryReview == null);
+                
+                dailyCounts += schedule.CountSurgery ? 1 : 0;
+                dailyAudits += schedule.AuditSurgery ? 1 : 0;
 
-                    var lastName = '';
-                    var firstName = '';
-                    if (schedule.Patient != null && schedule.Patient.LastName != null)
-                        lastName = schedule.Patient.LastName.toLowerCase();
-                    if (schedule.Patient != null && schedule.Patient.FirstName != null)
-                        firstName = schedule.Patient.FirstName.toLowerCase();
-
-                    dailyCounts += schedule.CountSurgery ? 1 : 0;
-                    dailyAudits += schedule.AuditSurgery ? 1 : 0;
-
-                    schedule.showPatient = (patientFilter === '' || lastName.indexOf(patientFilter) !== -1
-                        || firstName.indexOf(patientFilter) !== -1) ? '' : 'display:none;';
-                    if (schedule.SurgeryCountType != null) {
-                        // Counted surgery - when audit blue, else lightblue
-                        schedule.showAudit = schedule.AuditSurgery ? 'background-color:blue;color: white;' : 'background-color:lightblue;';
-                    } else {
-                        schedule.showAudit = schedule.AuditSurgery ? 'background-color:pink;' : '';
-                        schedule.showCount = schedule.CountSurgery ? 'background-color:lightgreen;' : '';
-                    }
-                });
-
-                $('#daily-counts').html(dailyCounts);
-                $('#daily-audits').html(dailyAudits);
-
-                var compiledHeader = hbr.compile(surgeryTemplate);
-                $resultsTable.html(compiledHeader(scheduleData));
+                if (schedule.SurgeryCountType != null) {
+                    // Counted surgery - when audit blue, else lightblue
+                    schedule.showAudit = schedule.AuditSurgery ? 'background-color:blue;color: white;' : 'background-color:lightblue;';
+                } else {
+                    schedule.showAudit = schedule.AuditSurgery ? 'background-color:pink;' : '';
+                    schedule.showCount = schedule.CountSurgery ? 'background-color:lightgreen;' : '';
+                }
             });
+
+            $('#daily-counts').html(dailyCounts);
+            $('#daily-audits').html(dailyAudits);
+
+            var compiledHeader = hbr.compile(surgeryTemplate);
+            $resultsTable.html(compiledHeader(scheduleData));
         };
 
         var applyTargetFilters = function (scheduleData) {
