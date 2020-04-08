@@ -547,30 +547,30 @@ define(['jquery',
         var populateSchedule = function (scheduleData, $resultsTable) {
             if (scheduleData == null)
                 return;
-            
-            scheduleData = applyTargetFilters(scheduleData);
+
+            var dailyCounts, dailyAudits; dailyCounts = dailyAudits = 0;            
 
             $.each(scheduleData, function (idx, group) {
                 group.Schedule = _.orderBy(group.Schedule, [caseSortField], [caseSortDir]);
-            });
+                group.Schedule = applyTargetFilters(group.Schedule);
 
-            var dailyCounts, dailyAudits; dailyCounts = dailyAudits = 0;
-            $.each(scheduleData, function (i, schedule) {
-                var surgeryUser = _.find(schedule.SurgeryUsers, { UserID: OpFlow.AuthorizedUser.UserID });
+                $.each(group.Schedule, function (i, schedule) {
+                    var surgeryUser = _.find(schedule.SurgeryUsers, { UserID: OpFlow.AuthorizedUser.UserID });
 
-                schedule.openCase = schedule.SurgeryStatus == 'O';
-                schedule.needReview = (surgeryUser != null && surgeryUser.RoleID == 1 && surgeryUser.SurgeryReview == null);
-                
-                dailyCounts += schedule.CountSurgery ? 1 : 0;
-                dailyAudits += schedule.AuditSurgery ? 1 : 0;
+                    schedule.openCase = schedule.SurgeryStatus == 'O';
+                    schedule.needReview = (surgeryUser != null && surgeryUser.RoleID == 1 && surgeryUser.SurgeryReview == null);
 
-                if (schedule.SurgeryCountType != null) {
-                    // Counted surgery - when audit blue, else lightblue
-                    schedule.showAudit = schedule.AuditSurgery ? 'background-color:blue;color: white;' : 'background-color:lightblue;';
-                } else {
-                    schedule.showAudit = schedule.AuditSurgery ? 'background-color:pink;' : '';
-                    schedule.showCount = schedule.CountSurgery ? 'background-color:lightgreen;' : '';
-                }
+                    dailyCounts += schedule.CountSurgery ? 1 : 0;
+                    dailyAudits += schedule.AuditSurgery ? 1 : 0;
+
+                    if (schedule.SurgeryCountType != null) {
+                        // Counted surgery - when audit blue, else lightblue
+                        schedule.showAudit = schedule.AuditSurgery ? 'background-color:blue;color: white;' : 'background-color:lightblue;';
+                    } else {
+                        schedule.showAudit = schedule.AuditSurgery ? 'background-color:pink;' : '';
+                        schedule.showCount = schedule.CountSurgery ? 'background-color:lightgreen;' : '';
+                    }
+                });
             });
 
             $('#daily-counts').html(dailyCounts);
