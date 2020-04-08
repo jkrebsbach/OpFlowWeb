@@ -28,7 +28,12 @@ define([
         var _proposedTrayId = null;
         var _refreshPage = null;
 
-        var init = function(specialties, trays, surgeons, questions, refreshPage) {
+        var _initialized = false;
+
+        var init = function (specialties, trays, surgeons, questions, refreshPage) {
+            if (_initialized) // prevent firing twice
+                return;
+
             _specialties = specialties;
             _trays = trays;
             _surgeons = surgeons;
@@ -45,6 +50,8 @@ define([
 
             $('#custom-instrument-modal').on('click', '.custom-instrument-btn', addCustomInstrument);
             $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
+
+            _initialized = true;
         };
 
         var showConfigureModal = function(proposedTrayId, trayName) {
@@ -86,7 +93,7 @@ define([
             var $surgeonSelect = $('#tray-configuration-header .config-surgeon');
             $surgeonSelect.empty();
 
-            $.each(surgeons, function() {
+            $.each(_surgeons, function() {
                 var specialtyId = (this.SpecialtyID == null ? null : this.SpecialtyID.toString());
 
                 if (selectedSpecialties == null ||

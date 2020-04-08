@@ -38,8 +38,11 @@ define(['jquery',
         var instrumentCategories;
         var cardCategories;
         var instruments;
+        var _initialized = false;
         
     var init = function(specialtyParam, trayParam, instrumentCategoryParam, cardCategoryParam, instrumentParam) {
+        if (_initialized) // prevent firing twice
+            return;
 
         $('#tray-planning-pnl').on('change', '#select-tray-plan', function(e) {
             $('#tray-plan-specialty').val('');
@@ -65,6 +68,7 @@ define(['jquery',
         $('#new-tray-plan-modal').on('click', '#new-tray-plan-btn', createTrayPlan);
 
         refreshPage(null);
+        _initialized = true;
     };
 
     var refreshPage = function(trayPlanId) {
