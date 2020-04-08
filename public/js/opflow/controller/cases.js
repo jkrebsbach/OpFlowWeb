@@ -550,7 +550,9 @@ define(['jquery',
             
             scheduleData = applyTargetFilters(scheduleData);
 
-            scheduleData = _.orderBy(scheduleData, [caseSortField], [caseSortDir]);
+            $.each(scheduleData, function (idx, group) {
+                group.Schedule = _.orderBy(group.Schedule, [caseSortField], [caseSortDir]);
+            });
 
             var dailyCounts, dailyAudits; dailyCounts = dailyAudits = 0;
             $.each(scheduleData, function (i, schedule) {

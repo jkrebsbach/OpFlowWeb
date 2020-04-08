@@ -728,3 +728,8 @@ tr.highlight-tray  td {
 .thickheader th {
     padding-bottom: 30px !important; 
 }
+
+.surgery-event-group {
+    font-weight: bold;
+    background-color: lightgray;
+}
