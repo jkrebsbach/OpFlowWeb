@@ -41,9 +41,11 @@ define([
             
             _refreshPage = refreshPage;
 
+            $('#configure-tray-modal').on('click', '.config-all-item-chk', toggleItemCheckAll);
             $('#configure-tray-modal').on('click', '.filter-instrument-btn', loadConfigurationItems);
             $('#configure-tray-modal').on('click', '.add-tray-btn', addProposedTrayInstruments);
 
+            $('#tray-audit-modal').on('click', '.config-all-item-chk', toggleCaseCheckAll);
             $('#tray-audit-modal').on('click', '.audit-case-search-btn', searchAuditCase);
             $('#tray-audit-modal').on('click', '.add-selected-cases-btn', addAuditCases);
             $('#tray-audit-modal').on('change', '.audit-case-surgeon', auditSurgeonChanged);
@@ -106,6 +108,11 @@ define([
             });
 
             loadConfigurationItems();
+        };
+
+        var toggleCaseCheckAll = function () {
+            var checkAll = $(this).is(':checked');
+            $('#tray-audit-modal').find('.select-case-chk').prop("checked", checkAll);
         };
 
         var searchAuditCase = function () {
@@ -179,6 +186,11 @@ define([
                 });
             }
         };
+
+        var toggleItemCheckAll = function () {
+            var checkAll = $(this).is(':checked');
+            $('#configure-tray-modal').find('.config-item-chk').prop("checked", checkAll);
+        }
 
         var loadConfigurationItems = function() {
             var $header = $('#configure-tray-modal');
