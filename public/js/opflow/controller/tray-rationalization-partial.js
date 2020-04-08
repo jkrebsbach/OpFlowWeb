@@ -146,7 +146,7 @@ define([
             var target = $(this).data('target');
             var proposedTrayId = $(this).data('tray');
 
-            $.each($('#tray-audit-search-pnl input'), function (idx, row) {
+            $.each($('#tray-audit-search-pnl input.select-case-chk'), function (idx, row) {
                 var checked = $(this).is(':checked');
                 if (checked) {
                     surgeries.push($(this).data('surgery-id'));
