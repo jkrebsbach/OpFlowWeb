@@ -567,8 +567,10 @@ define(['jquery',
                         // Counted surgery - when audit blue, else lightblue
                         schedule.showAudit = schedule.AuditSurgery ? 'background-color:blue;color: white;' : 'background-color:lightblue;';
                     } else {
-                        schedule.showAudit = schedule.AuditSurgery ? 'background-color:pink;' : '';
-                        schedule.showCount = schedule.CountSurgery ? 'background-color:lightgreen;' : '';
+                        if (schedule.AuditSurgery)
+                            schedule.showAudit = 'background-color:pink;';
+                        else if (schedule.CountSurgery)
+                            schedule.showCount = 'background-color:lightgreen;';
                     }
                 });
             });
