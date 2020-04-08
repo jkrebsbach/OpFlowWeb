@@ -45,7 +45,7 @@ define(['jquery',
         var showDate = new Date();
 
         var caseSortField = 'CompletionTime';
-        var caseSortDir = null;
+        var caseSortDir = 'desc';
         var cachedData = null;
 
         var compiledAuditSearch = hbr.compile(auditSearchModal);
