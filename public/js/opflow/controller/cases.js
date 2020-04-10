@@ -44,7 +44,7 @@ define(['jquery',
         //will be used to trace the date along
         var showDate = new Date();
 
-        var caseSortField = 'CompletionTime';
+        var caseSortField = 'ScheduleTime';
         var caseSortDir = 'desc';
         var cachedData = null;
 
