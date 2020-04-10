@@ -42,19 +42,19 @@
             {{/if}}
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
-            <div class="row">
-                <div class="col-md-6">{{RoomDescription}}</div>
-                <div class="col-md-6">{{CPTCode}}</div>
-            </div>
+            <div class="col-md-6">{{RoomDescription}}</div>
         </td>
-        <td class="col-md-4 surgery-link" style="cursor: pointer;">
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">>
+            <div class="col-md-6">{{CPTCode}}</div>
+        </td>
+        <td class="col-md-3 surgery-link" style="cursor: pointer;">
             {{CardDescription}}
             <button class="change-card-btn btn btn-success pull-right" data-surgeon-id="{{UserID}}" data-surgery-id="{{SurgeryID}}" data-card-id="{{CardID}}">Change Card</button>
         </td>
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{SurgeryTeam}}
         </td>
-        <td class="col-md-1 ">
+        <td class="col-md-1">
             <label class="switch switch-sm">
                 <input class="surgery-select" type="checkbox" data-surgery-id="{{SurgeryID}}">
                 <span></span>
@@ -63,7 +63,7 @@
         <td class="col-md-1">
             <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-primary' role='button' title="View dashboard for selected surgery">Dashboard</a>
             <a href="/counts.html?surgeryId={{SurgeryID}}" class='btn btn-info' role='button' title="View counts for selected surgery">Counts</a>
-            <a href="#" class="delete-surgery-button" data-surgery-id="{{SurgeryID}}" 
+            <a href="#" class="delete-surgery-button" data-surgery-id="{{SurgeryID}}"
                title="Delete - All scheduled cases are counted via analytics to ensure accurate an accurate count of data.  Deleting will not lower target number of counts/audit."><em class="fa fa-trash-o"></em></a>
         </td>
     </tr>
