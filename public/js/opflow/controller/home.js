@@ -3,6 +3,7 @@
  */
 define(['jquery',
     'handlebars',
+    'lodash',
     'opflow/model/home',
     'text!opflow/view/home/admin-link-template.html',
     'text!opflow/view/home/default-link-template.html',
@@ -11,6 +12,7 @@ define(['jquery',
     function (
         $,
         hbr,
+        lodash,
         home,
         adminLinkTemplate,
         defaultLinkTemplate,
@@ -23,6 +25,11 @@ define(['jquery',
         var compiledVendor = hbr.compile(vendorLinkTemplate);
         var compiledDashboardTemplate = hbr.compile(dashboardTemplate);
 
+        var _proposals = null;
+
+        var dashboardSortField = null;
+        var dashboardSortDir = null;
+
         var init = function () {
             initPage();
         };
@@ -33,8 +40,6 @@ define(['jquery',
                 return;
             }
 
-            $('body').on('click', '.download-implementation-btn', downloadImplementation);
-
             // vendor has special view
             if (OpFlow.AuthorizedUser.IsAdmin) {
                 $('#link-pnl').html(compiledAdmin());
@@ -44,7 +49,12 @@ define(['jquery',
                 $('#link-pnl').html(compiledDefault());
             }
 
+            $('body').on('click', '.download-implementation-btn', downloadImplementation);
+            $('#dashboard-list').on('click', '.sort-arrow', sortTrayDashboard);
+
             home.getTrayRationalization(function (data) {
+                _proposals = data.Proposals;
+
                 $('#dashboard-list').html(compiledDashboardTemplate(data));
             });
         };
@@ -57,6 +67,19 @@ define(['jquery',
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
             });
+        };
+
+        var sortTrayDashboard = function (e) {
+            e.preventDefault();
+
+            var $target = $(this);
+            dashboardSortField = $target.data('sort-by');
+            dashboardSortDir = $target.data('sort-dir');
+
+            var context = { Proposals: _proposals };
+            context.Proposals = _.orderBy(context.Proposals, [dashboardSortField], [dashboardSortDir]);
+        
+            $('#dashboard-list').html(compiledDashboardTemplate(context));
         };
         
         // Initialize the page.
