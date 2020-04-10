@@ -13,12 +13,12 @@ background-image: "bg1.jpg";
 /* background-color: #74d4b3; */
 }
 
-section #services {
+section .services {
 text-align: center;
 transform: translatez(0);
 text-decoration: none;
 }
-section #services h1 {
+section .services h1 {
 margin: 20px;
 color: #04050ea8;
 font-size: 3.2em;
@@ -27,7 +27,7 @@ text-transform: uppercase;
 text-align: center;
 text-decoration: none;
 }
-section #services li {
+section .services li {
 width: 160px;
 height: 140px;
 display: inline-block;
@@ -35,7 +35,7 @@ margin: 20px 60px;
 list-style: none;
 text-decoration: none;
 }
-section #services li.header {
+section .services li.header {
     height: 20px;
     color: #FFF;
 }
@@ -44,6 +44,7 @@ section #services li.header {
     border: 5px solid #AAA;
 }
 .dashboard-category {
+    min-height: 300px;
     height: 100%;
     border: 5px solid #AAA;
 }
@@ -51,8 +52,8 @@ section #services li.header {
     padding: 20px;
     padding-bottom: 0px;
 }
-section #services li div,
-section #services .simple-icon {
+section .services li div,
+section .services .simple-icon {
     width: 90px;
     height: 90px;
     color: #23b7e5;
@@ -65,16 +66,16 @@ section #services .simple-icon {
     transition: all 0.5s ease;
     text-decoration: none;
 }
-section #services li span {
+section .services li span {
 margin: 0 auto;
 }
-section #services li div:hover,
-section #services .simple-icon:hover {
+section .services li div:hover,
+section .services .simple-icon:hover {
     transform: rotate(360deg);
     border-radius: 100px;
     text-decoration: none;
 }
-section #services li span {
+section .services li span {
 width: 120px;
 height: 20px;
 display: block;
@@ -86,9 +87,10 @@ font-size: 1.2em;
 text-align: center;
 text-decoration: none;
 }
-section #services a{
+section .services a{
     text-decoration: none;
 }
 .dashboard-content {
     background-color: white;
+    margin: 0px 15px;
 }
