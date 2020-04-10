@@ -152,9 +152,11 @@ define([
                 $('#tray-alignment-parameter-pnl').html(compiledAlignmentParameters({ ProcedureProfile: data.ProcedureProfile, ShowTrays: true }));
                 $('#supply-alignment-parameter-pnl').html(compiledAlignmentParameters({ ProcedureProfile: data.ProcedureProfile, ShowCards: true }));
 
-                runProcedureProfileChartReport();
-                runProfileTrayAlignmentReport();
-                runProfileSupplyAlignmentReport();
+                if (procedureProfileId != null) {
+                    runProcedureProfileChartReport();
+                    runProfileTrayAlignmentReport();
+                    runProfileSupplyAlignmentReport();
+                }
 
                 $('.select2').select2({ width: '400px' });
 
