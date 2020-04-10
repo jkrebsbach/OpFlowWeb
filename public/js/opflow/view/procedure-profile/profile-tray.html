@@ -10,39 +10,27 @@
             <th></th>
         </tr>
     </thead>
-    <tbody>
+    <tbody id="profile-tray-tbl">
         {{#each ProcedureProfile.TrayCategories}}
         {{#each Items}}
-        <tr>
+        <tr data-id="{{ItemID}}" data-tray="{{TrayID}}" data-type="{{../TrayType}}">
             <td>{{TrayName}}</td>
             <td>{{ItemDescription}}</td>
             <td>
-                <div class="read-view">
-                    {{Category}}
-                </div>
-                <div class="edit-view" style="display: none;">
-                    <select class="item-category form-control initializable" data-original-value="{{CategoryID}}">
-                        <option value=""></option>
-                        {{#each ../../InstrumentCategories}}
-                        <option value="{{CategoryID}}">{{CategoryDescription}}</option>
-                        {{/each}}
-                    </select>
-                </div>
+                <select class="item-category form-control initializable" data-original-value="{{CategoryID}}">
+                    <option value=""></option>
+                    {{#each ../../InstrumentCategories}}
+                    <option value="{{CategoryID}}">{{CategoryDescription}}</option>
+                    {{/each}}
+                </select>
             </td>
             <td>{{formatNumber AvgUsed 2}}</td>
             <td>
-                <div class="read-view">
-                    {{Quantity}}
-                </div>
-                <div class="edit-view" style="display: none;">
-                    <input class="item-qty form-control" type="number" value="{{Quantity}}" />
-                </div>
+                <input class="item-qty form-control" type="number" value="{{Quantity}}" />
             </td>
             <td>
-                <a href="#" class="comparable-item-add" data-id="{{ItemID}}" data-type="I" title="Add comparable item"><em class="fa fa-plus"></em></a>
-                <a href="#" class="edit-item read-view" title="Edit this item"><em class="fa fa-edit"></em></a>
-                <a href="#" class="save-item edit-view" style="display: none;" data-id="{{ItemID}}" data-tray="{{TrayID}}" data-type="{{../TrayType}}" title="Save this edit"><em class="fa fa-save"></em></a>
-                <a href="#" class="delete-item" title="Remove this item" data-id="{{ItemID}}" data-tray="{{TrayID}}" data-type="{{../TrayType}}"><em class="fa fa-trash"></em></a>
+                <a href="#" class="comparable-item-add" title="Add comparable item"><em class="fa fa-plus"></em></a>
+                <a href="#" class="delete-item" title="Remove this item"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
         {{#each ComparableItems}}
@@ -67,3 +55,4 @@
         </tr>
     </tbody>
 </table>
+<button id="save-item-btn" class="btn btn-info">Save Tray Changes</button>

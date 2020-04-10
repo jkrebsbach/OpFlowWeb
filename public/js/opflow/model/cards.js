@@ -216,21 +216,6 @@ define([
             );
         },
 
-        updateProcedureProfileItem: function (procedureProfileId, itemType, itemId, category, quantity, successCallback) {
-            opflowXhr.put(
-                '/api/card/procedureProfileItem?' + $.param({
-                    ProcedureProfileID: procedureProfileId,
-                    ItemType: itemType,
-                    ItemID: itemId,
-                    Category: category,
-                    Quantity: quantity
-                }),
-                {
-                },
-                successCallback
-            );
-        },
-
         updateProcedureProfileCard: function (procedureProfileId, cardId, successCallback) {
             opflowXhr.put(
                 '/api/card/procedureProfileCard?' + $.param({
@@ -243,17 +228,25 @@ define([
             );
         },
 
-        updateProcedureProfileTrayInstrument: function (procedureProfileId, trayType, itemId, trayItemId, categoryId, quantity, successCallback) {
-            opflowXhr.post(
-                '/api/card/procedureProfileTrayInstrument?' + $.param({
-                    ProcedureProfileID: procedureProfileId,
-                    TrayType: trayType,
-                    ItemID: itemId,
-                    TrayItemID: trayItemId,
-                    CategoryID: categoryId,
-                    Quantity: quantity
+        updateProcedureProfileItem: function (procedureProfileId, items, successCallback) {
+            opflowXhr.put(
+                '/api/card/procedureProfileItem?' + $.param({
+                    ProcedureProfileID: procedureProfileId
                 }),
                 {
+                    Items: items
+                },
+                successCallback
+            );
+        },
+
+        updateProcedureProfileTrayInstrument: function (procedureProfileId, items, successCallback) {
+            opflowXhr.post(
+                '/api/card/procedureProfileTrayInstrument?' + $.param({
+                    ProcedureProfileID: procedureProfileId
+                }),
+                {
+                    Items: items
                 },
                 successCallback
             );

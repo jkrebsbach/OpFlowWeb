@@ -78,17 +78,15 @@ define([
             $('#root-procedure').on('click', '.delete-procedure', deleteProcedure);
 
             $('#root-required').on('click', '.delete-item', deleteItem);
-            $('#root-required').on('click', '.edit-item', editItem);
-            $('#root-required').on('click', '.save-item', saveEditItem);
+            $('#root-required').on('click', '.save-item-btn', saveEditItem);
             $('#root-required').on('click', '#add-item-btn', showAddItemModal);
             $('#root-required').on('click', '#add-card-btn', showAddCardModal);
             $('#root-required').on('click', '.delete-comparable', deleteComparable);
             $('#root-required').on('click', '.comparable-item-add', showAddComparableModal);
-            $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
 
+            $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
             $('#root-tray').on('click', '.delete-item', deleteTrayItem);
-            $('#root-tray').on('click', '.edit-item', editItem);
-            $('#root-tray').on('click', '.save-item', saveEditTrayItem);
+            $('#root-tray').on('click', '.save-item-btn', saveEditTrayItem);
             $('#root-tray').on('click', '.delete-comparable', deleteComparable);
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
 
@@ -511,9 +509,10 @@ define([
             $modal.find('.existing-item').show();
             $modal.find('.new-item').hide();
             $modal.modal('show');
-            
-            var itemType = $(this).data('type');
-            var itemId = $(this).data('id');
+
+            var $row = $(this).closest('tr');
+            var itemType = $row.data('type');
+            var itemId = $row.data('id');
             var $item = $('#add-comparable-select');
 
             $('#save-comparable-btn').data('status', 'E');
@@ -817,8 +816,9 @@ define([
         var deleteItem = function (e) {
             e.preventDefault();
 
-            var itemType = $(this).data('type');
-            var itemId = $(this).data('id');
+            var $row = $(this).closest('tr');
+            var itemType = $row.data('type');
+            var itemId = $row.data('id');
 
             var proceed = confirm('Remove this item?');
 
@@ -834,9 +834,10 @@ define([
         var deleteTrayItem = function (e) {
             e.preventDefault();
 
-            var trayType = $(this).data('type');
-            var itemId = $(this).data('id');
-            var trayItemId = $(this).data('tray');
+            var $row = $(this).closest('tr');
+            var trayType = $row.data('type');
+            var itemId = $row.data('id');
+            var trayItemId = $row.data('tray');
             
             var proceed = confirm('Remove this item?');
 
@@ -867,29 +868,35 @@ define([
             });
         };
 
-        var editItem = function (e) {
-            e.preventDefault();
-
-            var $row = $(this).closest('tr');
-            $row.find('.read-view').hide();
-            $row.find('.edit-view').show();
-        };
-
         var saveEditItem = function (e) {
             e.preventDefault();
 
-            var itemType = $(this).data('type');
-            var itemId = $(this).data('id');
-            var $row = $(this).closest('tr');
-            var quantity = $row.find('.item-qty').val();
-            var category = $row.find('.item-category').val();
+            var success = true;
+            var items = new Array();
+            $.each($('#required-item-tbl tr'), function (idx, tr) {
+                var $row = $(tr);
 
-            if (quantity == '') {
-                alert('Provide item quantity');
+                var quantity = $row.find('.item-qty').val();
+                
+                if (quantity == '') {
+                    alert('Provide quantity for all items');
+                    success = false;
+                    return false;
+                }
+
+                items.push({
+                    ItemType: $row.data('type'),
+                    ItemID: $row.data('id'),
+                    Quantity: quantity,
+                    Category: $row.find('.item-category').val()
+                });
+            });
+
+            // check data valid before proceeding
+            if (!success)
                 return;
-            }
 
-            cards.updateProcedureProfileItem(procedureProfileId, itemType, itemId, category, quantity, function (data) {
+            cards.updateProcedureProfileItem(procedureProfileId, items, function (data) {
                 refreshPage();
             });
         };
@@ -897,19 +904,33 @@ define([
         var saveEditTrayItem = function (e) {
             e.preventDefault();
 
-            var trayType = $(this).data('type');
-            var itemId = $(this).data('id');
-            var trayItemId = $(this).data('tray');
-            var $row = $(this).closest('tr');
-            var quantity = $row.find('.item-qty').val();
-            var categoryId = $row.find('.item-category').val();
+            var success = true;
+            var items = new Array();
 
-            if (quantity == '') {
-                alert('Provide item quantity');
+            $.each($('#profile-tray-tbl tr'), function (idx, tr) {
+                var $row = $(tr);
+
+                var quantity = $row.find('.item-qty').val();
+
+                if (quantity == '') {
+                    alert('Provide quantity for all items');
+                    success = false;
+                    return false;
+                }
+
+                items.push({
+                    ItemId: $(this).data('id'),
+                    TrayItemId: $(this).data('tray'),
+                    Quantity: quantity,
+                    CategoryId: $row.find('.item-category').val()
+                });
+            });
+
+            // check data valid before proceeding
+            if (!success)
                 return;
-            }
 
-            cards.updateProcedureProfileTrayInstrument(procedureProfileId, trayType, itemId, trayItemId, categoryId, quantity, function (data) {
+            cards.updateProcedureProfileTrayInstrument(procedureProfileId, items, function (data) {
                 refreshPage();
             });
         };
