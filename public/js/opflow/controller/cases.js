@@ -471,7 +471,7 @@ define(['jquery',
             $('.search-patient').val('');
             $('.search-start').val('');
             $('.search-end').val('');
-            $('.search-count-status').val(null).trigger('change');
+            $('.search-count-status').val('');
 
             $('.search-surgeon').empty();
             $('.search-surgeon').append('<option value="">Select Specialty First</option>');
@@ -583,14 +583,13 @@ define(['jquery',
         };
 
         var applyTargetFilters = function (scheduleData) {
-            var countPriority = $('#count-priority-filter').val();
-            var auditPriority = $('#audit-priority-filter').val();
+            var priority = $('#priority-filter').val();
             
             var result = new Array();
             $.each(scheduleData, function (idx, surgery) {
-                if ((countPriority == '' || surgery.ProposalStatus == priorityFilter) &&
-                    (countPriority == '' || surgery.SurgeonStatus == priorityFilter) &&
-                    (auditPriority == '' || surgery.AuditStatus == priorityFilter))
+                if ((priority == '' || surgery.ProposalStatus == priorityFilter) &&
+                    (priority == '' || surgery.SurgeonStatus == priorityFilter) &&
+                    (priority == '' || surgery.AuditStatus == priorityFilter))
                     result.push(surgery);
             });
 

@@ -138,7 +138,7 @@ define(['jquery',
             $('.search-room').val('');
             $('.search-room-group').val('');
             $('.search-surgeon').val('');
-            $('.search-count-status').val(null).trigger('change');
+            $('.search-count-status').val('');
 
             $('.search-surgeon').empty();
             $('.search-surgeon').append('<option value="">Select Specialty First</option>');

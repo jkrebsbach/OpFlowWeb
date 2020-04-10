@@ -1,25 +1,17 @@
 <div class="row">
     <div class="col col-1 col-lg-1">
-        Count Type
-        <select class="search-count-status select2" multiple="multiple">
-            <option value="Count">Counts</option>
-            <option value="Audit">Audits</option>
-            <option value="Complete">Completed</option>
-        </select>
-    </div>
-    <div class="col col-1 col-lg-1">
         <div>
-            Count Priority
-            <select id="count-priority-filter" class="form-control filter-type">
+            Count Type
+            <select class="search-count-status form-control">
                 <option value=""></option>
-                <option value="HIGH">High</option>
-                <option value="MED">Med</option>
-                <option value="LOW">Low</option>
+                <option value="Count">Counts</option>
+                <option value="Audit">Audits</option>
+                <option value="Complete">Completed</option>
             </select>
         </div>
         <div>
-            Audit Priority
-            <select id="audit-priority-filter" class="form-control filter-type">
+            Priority
+            <select id="priority-filter" class="form-control filter-type">
                 <option value=""></option>
                 <option value="HIGH">High</option>
                 <option value="MED">Med</option>
@@ -27,7 +19,7 @@
             </select>
         </div>
     </div>
-    <div class="col col-8 col-lg-8 schedule-header">
+    <div class="col col-9 col-lg-9 schedule-header">
         <span class="month-label" style="text-align: center; display: block;"></span>
         <span class="year-label" style="text-align: center; display: block;"></span>
         <ul class="list-inline row">
