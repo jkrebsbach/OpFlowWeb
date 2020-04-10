@@ -729,7 +729,12 @@ tr.highlight-tray  td {
     padding-bottom: 30px !important; 
 }
 
-.surgery-event-group {
-    font-weight: bold;
-    background-color: lightgray;
+@media (min-width: 992px) {
+    .col-md-1-5 {
+        width: 12.5%;
+    }
+
+    .col-md-0-75 {
+        width: 6.25%;
+    }
 }

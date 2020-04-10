@@ -6,19 +6,22 @@ define(['jquery',
     'opflow/model/home',
     'text!opflow/view/home/admin-link-template.html',
     'text!opflow/view/home/default-link-template.html',
-    'text!opflow/view/home/vendor-link-template.html'],
+    'text!opflow/view/home/vendor-link-template.html',
+    'text!opflow/view/tray-rationalization/dashboard-template.html'],
     function (
         $,
         hbr,
         home,
         adminLinkTemplate,
         defaultLinkTemplate,
-        vendorLinkTemplate
+        vendorLinkTemplate,
+        dashboardTemplate
         ) {
 
         var compiledAdmin = hbr.compile(adminLinkTemplate);
         var compiledDefault = hbr.compile(defaultLinkTemplate);
         var compiledVendor = hbr.compile(vendorLinkTemplate);
+        var compiledDashboardTemplate = hbr.compile(dashboardTemplate);
 
         var init = function () {
             initPage();

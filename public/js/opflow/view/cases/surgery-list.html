@@ -11,7 +11,7 @@
             </p>
             {{/each}}
         </td>
-        <td class="col-md-1 surgery-link" style="cursor: pointer;">
+        <td class="col-md-1-5 surgery-link" style="cursor: pointer;">
             {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
             <p>
                 <b>
@@ -44,7 +44,7 @@
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             <div class="col-md-6">{{RoomDescription}}</div>
         </td>
-        <td class="col-md-1 surgery-link" style="cursor: pointer;">>
+        <td class="col-md-1 surgery-link" style="cursor: pointer;">
             <div class="col-md-6">{{CPTCode}}</div>
         </td>
         <td class="col-md-3 surgery-link" style="cursor: pointer;">
@@ -54,13 +54,13 @@
         <td class="col-md-1 surgery-link" style="cursor: pointer;">
             {{SurgeryTeam}}
         </td>
-        <td class="col-md-1">
+        <td class="col-md-0-75">
             <label class="switch switch-sm">
                 <input class="surgery-select" type="checkbox" data-surgery-id="{{SurgeryID}}">
                 <span></span>
             </label>
         </td>
-        <td class="col-md-1">
+        <td class="col-md-0-75">
             <a href="/dashboard.html?surgeryId={{SurgeryID}}" class='btn btn-primary' role='button' title="View dashboard for selected surgery">Dashboard</a>
             <a href="/counts.html?surgeryId={{SurgeryID}}" class='btn btn-info' role='button' title="View counts for selected surgery">Counts</a>
             <a href="#" class="delete-surgery-button" data-surgery-id="{{SurgeryID}}"
