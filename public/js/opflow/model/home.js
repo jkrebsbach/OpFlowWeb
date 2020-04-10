@@ -17,6 +17,15 @@ function home() {
                 },
                 successCallback
             );
+        },
+
+        getTrayRationalization: function (successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/trayRationalization',
+                {
+                },
+                successCallback
+            );
         }
     };
 });

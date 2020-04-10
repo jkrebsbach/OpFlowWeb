@@ -1,0 +1,94 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Specialty
+                <a href="#" class="sort-arrow" data-sort-by="Specialty" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Specialty" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Proposed Tray
+                <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Status
+                <a href="#" class="sort-arrow" data-sort-by="DeploymentStatusName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="DeploymentStatusName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                # Counts
+                <a href="#" class="sort-arrow" data-sort-by="Counts" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Counts" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                # Counts Scheduled
+                <a href="#" class="sort-arrow" data-sort-by="CountsScheduled" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="CountsScheduled" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                # Audits
+                <a href="#" class="sort-arrow" data-sort-by="Audits" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Audits" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                # Audits Scheduled
+                <a href="#" class="sort-arrow" data-sort-by="AuditsScheduled" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="AuditsScheduled" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Phase
+                <a href="#" class="sort-arrow" data-sort-by="TrayProposalPhase" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="TrayProposalPhase" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Projected Reduction %
+                <a href="#" class="sort-arrow" data-sort-by="PcntChange" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="PcntChange" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                # of Instances of Each Tray
+                <a href="#" class="sort-arrow" data-sort-by="Instances" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Instances" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Target Date for Count Complete
+                <a href="#" class="sort-arrow" data-sort-by="CountCompleteTarget" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="CountCompleteTarget" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Target Date for Audit Complete
+                <a href="#" class="sort-arrow" data-sort-by="AuditCompleteTarget" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="AuditCompleteTarget" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Target Date for Physical Tray Changes
+                <a href="#" class="sort-arrow" data-sort-by="TrayChangesTarget" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="TrayChangesTarget" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Proposals}}
+        <tr class="read-row" data-proposal-id="{{TrayProposalID}}"
+            {{#ifvalue DeploymentStatus value='A'}} style="background-color:lightgreen;" {{/ifvalue}}
+            {{#ifvalue DeploymentStatus value='B'}} style="background-color:pink;" {{/ifvalue}}
+            {{#ifvalue DeploymentStatus value='H'}} style="background-color:yellow;" {{/ifvalue}}
+            {{#ifvalue DeploymentStatus value='C'}} style="background-color:lightblue;" {{/ifvalue}}>
+            <td>{{Specialty}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{DeploymentStatusName}}</td>
+            <td>{{Counts}}</td>
+            <td>{{CountsScheduled}}</td>
+            <td>{{Audits}}</td>
+            <td>{{AuditsScheduled}}</td>
+            <td>{{TrayProposalPhase}}</td>
+            <td>{{formatNumber PcntChange 2}} %</td>
+            <td>{{Instances}}</td>
+            <td>{{formatDate CountCompleteTarget 'M/D/YYYY'}}</td>
+            <td>{{formatDate AuditCompleteTarget 'M/D/YYYY'}}</td>
+            <td>{{formatDate TrayChangesTarget 'M/D/YYYY'}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

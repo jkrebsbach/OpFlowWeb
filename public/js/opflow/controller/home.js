@@ -7,7 +7,7 @@ define(['jquery',
     'text!opflow/view/home/admin-link-template.html',
     'text!opflow/view/home/default-link-template.html',
     'text!opflow/view/home/vendor-link-template.html',
-    'text!opflow/view/tray-rationalization/dashboard-template.html'],
+    'text!opflow/view/home/tray-rationalization-dashboard.html'],
     function (
         $,
         hbr,
@@ -43,6 +43,10 @@ define(['jquery',
             } else {
                 $('#link-pnl').html(compiledDefault());
             }
+
+            home.getTrayRationalization(function (data) {
+                $('#dashboard-list').html(compiledDashboardTemplate(data));
+            });
         };
 
         var downloadImplementation = function (e) {
