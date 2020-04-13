@@ -6,19 +6,22 @@ define([
         'handlebars',
         'moment',
         'opflow/model/tray-rationalization',
-        'opflow/model/item',
+    'opflow/model/item',
+    'text!opflow/view/tray-rationalization/analytics-modal-template.html',
         'text!opflow/view/tray-rationalization/tray-custom-instrument.html', 
         'text!opflow/view/tray-rationalization/manage-proposal-template.html',
     'text!opflow/view/tray-rationalization/manage-proposal-items.html',
     'text!opflow/view/tray-rationalization/tray-audit-case-list.html'
     ],
-    function ($, hbr, moment, trayRationalization, item, customInstrumentTemplate,
+    function ($, hbr, moment, trayRationalization, item,
+        analyticsModalTemplate, customInstrumentTemplate,
         manageProposalTemplate, manageProposalItems, auditCaseListTemplate) {
         
         var compiledCustomInstrumentTemplate = hbr.compile(customInstrumentTemplate);
         var compiledManageProposal = hbr.compile(manageProposalTemplate);
         var compiledManageProposalItems = hbr.compile(manageProposalItems);
         var compiledAuditCaseList = hbr.compile(auditCaseListTemplate);
+        var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
 
         var _specialties = null;
         var _trays = null;
@@ -41,6 +44,18 @@ define([
             
             _refreshPage = refreshPage;
 
+            var data = {
+                Specialties: specialties,
+                Trays: trays
+            };
+            $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px' });
+
+            $('#approval').on('click', '.summary-download-btn', downloadSummary);
+            $('#approval').on('click', '.analytic-download-btn', showDownloadAnalytics);
+            $('#approval').on('click', '.approval-upload-btn', uploadApproval);
+            $('#approval').on('click', '.approval-download-btn', downloadApproval);
+            $('#analytics-modal').on('click', '.download-analytics-btn', downloadAnalytics);
+
             $('#configure-tray-modal').on('click', '.config-all-item-chk', toggleItemCheckAll);
             $('#configure-tray-modal').on('click', '.filter-instrument-btn', loadConfigurationItems);
             $('#configure-tray-modal').on('click', '.add-tray-btn', addProposedTrayInstruments);
@@ -52,6 +67,23 @@ define([
 
             $('#custom-instrument-modal').on('click', '.custom-instrument-btn', addCustomInstrument);
             $('.content-wrapper').on('click', '.tray-audit-process-btn', showAuditProcess);
+
+            // Event handler for Tray photo import submit button
+            $('#file-upload-form').submit(function (e) {
+                e.preventDefault();
+
+                var target = $(this).data('type-id');
+                uploadApprovalExecute(target);
+            });
+
+            // Event handler for Implementation attachment upload button
+            $('#implementation-upload-form').submit(function (e) {
+                e.preventDefault();
+
+                var type = $(this).data('type');
+                var target = $(this).data('target');
+                uploadImplementationExecute(type, target);
+            });
 
             _initialized = true;
         };
@@ -314,6 +346,129 @@ define([
                 });
 
             return instruments;
+        };
+
+        var downloadSummary = function () {
+            var trayProposalId = $('.configure-tray-select').val();
+            $('#please-wait-modal').modal('show');
+
+            trayRationalization.getTraySummary(trayProposalId, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                var proposedName = $('.configure-tray-select option:selected').text().trim();
+                var filename = proposedName + ' Tray Summary.pdf';
+                var contentType = 'data: application/pdf';
+                download(data, filename, contentType);
+            });
+        };
+
+        var downloadApproval = function (e) {
+            e.preventDefault();
+            var trayProposalId = $('.configure-tray-select').val();
+            var typeId = $(this).data('type-id');
+            var filename = $(this).data('file');
+
+            trayRationalization.getTrayApproval(trayProposalId, typeId, function (data) {
+                var contentType = 'data: application/octet-stream';
+                download(data, filename, contentType);
+            });
+        };
+
+        var showDownloadAnalytics = function () {
+            $('#analytics-modal').modal('show');
+        };
+
+        var downloadAnalytics = function () {
+            var trayProposalId = $('.configure-tray-select').val();
+            $('#analytics-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
+            var specialtyId = $('#analytic-specialty').val();
+            var trayId = $('#analytic-tray').val();
+
+            trayRationalization.getTraySummaryAnalytics(trayProposalId, specialtyId, trayId, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                var proposedName = $('.configure-tray-select option:selected').text().trim();
+                var filename = proposedName + ' Tray Summary.pdf';
+                var contentType = 'data: application/pdf';
+                download(data, filename, contentType);
+            });
+        };
+
+        var uploadApproval = function () {
+            $('#upload-approval-modal').modal('show');
+            var typeId = $(this).data('type-id');
+
+            $('#file-upload-form').data('type-id', typeId);
+        };
+
+        var uploadApprovalExecute = function (typeId) {
+            var fileSource = $('#import-file-source')[0];
+
+            if (fileSource.files.length == 0) {
+                alert('Please select a file to import');
+                return;
+            }
+
+            var trayProposalId = $('.configure-tray-select').val();
+            var file = fileSource.files[0];
+
+            var formData = new FormData();
+            formData.append('filename', file, file.name);
+
+            $('#upload-approval-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
+            trayRationalization.putApproval(trayProposalId,
+                typeId,
+                formData,
+                function (data) {
+                    $('#please-wait-modal').modal('hide');
+                    $('#import-file-source').val('');
+                    refreshPage(trayProposalId);
+                });
+        };
+        var uploadImplementationExecute = function (type, target) {
+            var fileSource = $('#implementation-file-source')[0];
+
+            if (fileSource.files.length == 0) {
+                alert('Please select a file to import');
+                return;
+            }
+
+            var file = fileSource.files[0];
+
+            var formData = new FormData();
+            formData.append('filename', file, file.name);
+
+            $('#implementation-upload-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
+            if (type == 'I') {
+                trayRationalization.putImplementation(target,
+                    formData,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var context = { Implementation: data };
+                        $('#implementation-process').html(compiledImplementationGrid(context));
+
+                        $('a[href="#imp-0"]').tab('show');
+                    });
+            } else {
+                trayRationalization.putOrgChart(type,
+                    target,
+                    formData,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var context = { Proposals: data };
+                        $('#implementation-org').html(compiledImplementationOrganization(context));
+
+                        loadOrgPhotos();
+                    });
+            }
         };
 
         // Public API

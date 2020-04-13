@@ -35,7 +35,6 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
-        'text!opflow/view/tray-rationalization/analytics-modal-template.html',
         'text!opflow/view/tray-rationalization/comparable-instrument-modal.html',
         'text!opflow/view/tray-implementation/implementation-grid.html',
         'text!opflow/view/tray-implementation/consolidation-plan.html',
@@ -75,7 +74,7 @@ define(['jquery',
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, countDashboardTemplate, approvalTemplate, auditSearchModal, 
-        auditSummaryHeader, auditSummaryListTemplate, analyticsModalTemplate, comparableInstrumentModal,
+        auditSummaryHeader, auditSummaryListTemplate, comparableInstrumentModal,
         trayImplementationGrid, consolidationPlan, implementationCommunication, implementationOrganization,
         implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
         trayChangeTemplate,
@@ -243,11 +242,6 @@ define(['jquery',
         $('#audits').on('click', '.add-case-btn', trayRationalizationPartial.showSearchAuditCase);
         $('#counts').on('click', '.add-case-btn', trayRationalizationPartial.showSearchCountCase);
 
-        $('#approval').on('click', '.summary-download-btn', downloadSummary);
-        $('#approval').on('click', '.analytic-download-btn', showDownloadAnalytics);
-        $('#approval').on('click', '.approval-upload-btn', uploadApproval);
-        $('#approval').on('click', '.approval-download-btn', downloadApproval);
-
         $('#tray-audit-list').on('click', '.case-audited-btn', markCaseAudited);
         $('#tray-audit-list').on('click', '.delete-audit-btn', deleteCaseAudit);
         $('#tray-audit-list').on('click', '#tray-audit-update-btn', updateAuditDetails);
@@ -265,7 +259,6 @@ define(['jquery',
         $('#edit-tray-proposal-modal').on('click', '.edit-add-group-btn', addTrayGroup);
         $('#edit-tray-proposal-modal').on('click', '.edit-remove-category-btn', removeTrayProposalCategory);
         $('#edit-tray-proposal-modal').on('click', '.edit-remove-group-btn', removeTrayProposalGroup);
-        $('#analytics-modal').on('click', '.download-analytics-btn', downloadAnalytics);
         
         $('#audit-summary').on('click', '.audit-summary-row', loadAuditSurgery);
         $('#audit-summary').on('click', '#summary-audit-export-btn', summaryAuditExport);
@@ -336,23 +329,6 @@ define(['jquery',
 
             var trayProposalId = $('#tray-photo-upload-btn').data('tray-id');
             uploadTrayPhoto(trayProposalId);
-        });
-
-        // Event handler for Tray photo import submit button
-        $('#file-upload-form').submit(function (e) {
-            e.preventDefault();
-
-            var target = $(this).data('type-id');
-            uploadApprovalExecute(target);
-        });
-
-        // Event handler for Implementation attachment upload button
-        $('#implementation-upload-form').submit(function (e) {
-            e.preventDefault();
-
-            var type = $(this).data('type');
-            var target = $(this).data('target');
-            uploadImplementationExecute(type, target);
         });
 
         var step = window.getParameterByName('step');
@@ -2316,117 +2292,6 @@ define(['jquery',
             $('.add-selected-cases-btn').data('tray', proposedTrayId);
             $('#tray-audit-modal').modal('show');
         };
-
-        var downloadSummary = function() {
-            var trayProposalId = $('.configure-tray-select').val();
-            $('#please-wait-modal').modal('show');
-            
-            trayRationalization.getTraySummary(trayProposalId, function(data) {
-                $('#please-wait-modal').modal('hide');
-
-                var proposedName = $('.configure-tray-select option:selected').text().trim();
-                var filename = proposedName + ' Tray Summary.pdf';
-                var contentType = 'data: application/pdf';
-                download(data, filename, contentType);
-            });
-        };
-
-        var showDownloadAnalytics = function() {
-            $('#analytics-modal').modal('show');
-        };
-
-        var downloadAnalytics = function() {
-            var trayProposalId = $('.configure-tray-select').val();
-            $('#analytics-modal').modal('hide');
-            $('#please-wait-modal').modal('show');
-
-            var specialtyId = $('#analytic-specialty').val();
-            var trayId = $('#analytic-tray').val();
-
-            trayRationalization.getTraySummaryAnalytics(trayProposalId, specialtyId, trayId, function(data) {
-                $('#please-wait-modal').modal('hide');
-
-                var proposedName = $('.configure-tray-select option:selected').text().trim();
-                var filename = proposedName + ' Tray Summary.pdf';
-                var contentType = 'data: application/pdf';
-                download(data, filename, contentType);
-            });
-        };
-
-        var uploadApproval = function() {
-            $('#upload-approval-modal').modal('show');
-            var typeId = $(this).data('type-id');
-
-            $('#file-upload-form').data('type-id', typeId);
-        };
-
-        var uploadApprovalExecute = function(typeId) {
-            var fileSource = $('#import-file-source')[0];
-
-            if (fileSource.files.length == 0) {
-                alert('Please select a file to import');
-                return;
-            }
-            
-            var trayProposalId = $('.configure-tray-select').val();
-            var file = fileSource.files[0];
-
-            var formData = new FormData();
-            formData.append('filename', file, file.name);
-            
-            $('#upload-approval-modal').modal('hide');
-            $('#please-wait-modal').modal('show');
-
-            trayRationalization.putApproval(trayProposalId,
-                typeId,
-                formData,
-                function(data) {
-                    $('#please-wait-modal').modal('hide');
-                    $('#import-file-source').val('');
-                    refreshPage(trayProposalId);
-                });
-        };
-        var uploadImplementationExecute = function (type, target) {
-            var fileSource = $('#implementation-file-source')[0];
-
-            if (fileSource.files.length == 0) {
-                alert('Please select a file to import');
-                return;
-            }
-
-            var file = fileSource.files[0];
-
-            var formData = new FormData();
-            formData.append('filename', file, file.name);
-
-            $('#implementation-upload-modal').modal('hide');
-            $('#please-wait-modal').modal('show');
-
-            if (type == 'I') {
-                trayRationalization.putImplementation(target,
-                    formData,
-                    function (data) {
-                        $('#please-wait-modal').modal('hide');
-
-                        var context = { Implementation: data };
-                        $('#implementation-process').html(compiledImplementationGrid(context));
-
-                        $('a[href="#imp-0"]').tab('show');
-                    });
-            } else {
-                trayRationalization.putOrgChart(type,
-                    target,
-                    formData,
-                    function (data) {
-                        $('#please-wait-modal').modal('hide');
-
-                        var context = { Proposals: data };
-                        $('#implementation-org').html(compiledImplementationOrganization(context));
-
-                        loadOrgPhotos();
-                    });
-            }
-        };
         var rotateTrayPhoto = function (e) {
             var trayProposalId = $(this).data('id');
             var direction = $(this).data('direction');
@@ -2473,18 +2338,6 @@ define(['jquery',
                 function (data) {
                     loadTrayPhoto(trayProposalId);
                 });
-        };
-
-        var downloadApproval = function(e) {
-            e.preventDefault();
-            var trayProposalId = $('.configure-tray-select').val();
-            var typeId = $(this).data('type-id');
-            var filename = $(this).data('file');
-            
-            trayRationalization.getTrayApproval(trayProposalId, typeId, function(data) {
-                var contentType = 'data: application/octet-stream';
-                download(data, filename, contentType);
-            });
         };
 
         var markCaseAudited = function() {

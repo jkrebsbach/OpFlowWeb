@@ -125,8 +125,6 @@ define(['jquery',
             $('#surgeonName').removeAttr('disabled');
 
             var specialtyId = $('#Specialty').val();
-
-
             specialty.getSurgeonBySpecialty(specialtyId, function (surgeons) {
                 PopulateSurgeonDropDown(surgeons);
             });

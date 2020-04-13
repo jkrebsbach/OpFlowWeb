@@ -119,7 +119,7 @@ define([
             updateNewTrayOptions();
         });
 
-        $('#count-approval').on('change', '#count-approval-select', function (e) {
+        $('#approval').on('change', '#count-approval-select', function (e) {
             loadTrayRationalizationApproval($(this).val());
         });
 
@@ -211,7 +211,7 @@ define([
 
         trayRationalization.getTrayRationalization(function (data) {
             $('#tray-audit-modal').html(compiledAuditSearch(data));
-            $('#count-approval').html(compiledCountApprovalTemplate(data));
+            $('#approval').html(compiledCountApprovalTemplate(data));
 
             trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, reloadCounts);
 
@@ -596,14 +596,18 @@ define([
         };
 
         var loadTrayRationalizationApproval = function (proposedTrayId) {
+            $('.configure-tray-select').val(proposedTrayId);
             
             $('#please-wait-modal').modal('show');
-            trayRationalization.trayRationalizationDetail(proposedTrayId, null, null, function (data) {
-                $('#please-wait-modal').modal('hide');
-            
+            trayRationalization.getManageProposedTray(proposedTrayId, null, function (data) {
                 var summaryData = data; // TODO: fix this
-                summaryData.Detail = data;
-                $('#tray-approval').html(compiledApprovalTemplate(summaryData));
+
+                trayRationalization.trayRationalizationDetail(proposedTrayId, null, null, function (detail) {
+                    $('#please-wait-modal').modal('hide');
+
+                    summaryData.Detail = detail;
+                    $('#tray-approval').html(compiledApprovalTemplate(summaryData));
+                });
             });
         };
 
