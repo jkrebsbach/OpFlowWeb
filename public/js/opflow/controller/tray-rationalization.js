@@ -109,7 +109,6 @@ define(['jquery',
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
-        var compiledAnalyticsModalTemplate = hbr.compile(analyticsModalTemplate);
         var compiledComparableInstrumentModal = hbr.compile(comparableInstrumentModal);
 
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
@@ -414,7 +413,6 @@ define(['jquery',
             $('#tray-venn-header').html(compiledVennHdr(data));
             $('#tray-audit-modal').html(compiledAuditSearch(data));
             $('#tray-audit-summary-header').html(compiledAuditSummaryHdr(data));
-            $('#analytics-modal').html(compiledAnalyticsModalTemplate(data)).find('.select2').select2({ width: '400px'});
             $('#tray-scheduling-pnl').html(compiledTraySchedulingTemplate(data));
             $('#case-profiles-pnl').html(compiledTraySchedulingCaseProfile(data));
             $('#tray-group-pnl').html(compiledTraySchedulingGroup(data));
