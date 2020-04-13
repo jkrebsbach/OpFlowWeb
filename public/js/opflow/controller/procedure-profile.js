@@ -78,7 +78,7 @@ define([
             $('#root-procedure').on('click', '.delete-procedure', deleteProcedure);
 
             $('#root-required').on('click', '.delete-item', deleteItem);
-            $('#root-required').on('click', '.save-item-btn', saveEditItem);
+            $('#root-required').on('click', '#save-required-item-btn', saveEditItem);
             $('#root-required').on('click', '#add-item-btn', showAddItemModal);
             $('#root-required').on('click', '#add-card-btn', showAddCardModal);
             $('#root-required').on('click', '.delete-comparable', deleteComparable);
@@ -86,7 +86,7 @@ define([
 
             $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
             $('#root-tray').on('click', '.delete-item', deleteTrayItem);
-            $('#root-tray').on('click', '.save-item-btn', saveEditTrayItem);
+            $('#root-tray').on('click', '#save-tray-item-btn', saveEditTrayItem);
             $('#root-tray').on('click', '.delete-comparable', deleteComparable);
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
 
@@ -896,7 +896,9 @@ define([
             if (!success)
                 return;
 
+            $('#please-wait-modal').modal('show');
             cards.updateProcedureProfileItem(procedureProfileId, items, function (data) {
+                $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
         };
@@ -930,7 +932,9 @@ define([
             if (!success)
                 return;
 
+            $('#please-wait-modal').modal('show');
             cards.updateProcedureProfileTrayInstrument(procedureProfileId, items, function (data) {
+                $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
         };
