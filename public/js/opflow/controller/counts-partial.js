@@ -21,7 +21,9 @@ define([
     'text!opflow/view/counts/consolidation-template.html',
     'text!opflow/view/counts/usage-slider-template.html',
     'text!opflow/view/counts/case-counts-assign-profile.html',
-    'text!opflow/view/tray-rationalization/tray-audit-search-modal.html'
+    'text!opflow/view/counts/counts-select-approval.html',
+    'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
+    'text!opflow/view/tray-rationalization/tray-approval-template.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, cards, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
@@ -33,7 +35,9 @@ define([
     consolidationTemplate,
     usageSliderTemplate,
         traySchedulingAssignProfile,
-    auditSearchModal) {
+        countApprovalTemplate,
+        auditSearchModal,
+        approvalTemplate) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -55,6 +59,8 @@ define([
         var compiledUsageSlider = hbr.compile(usageSliderTemplate);
         var compiledTraySchedulingAssignProfile = hbr.compile(traySchedulingAssignProfile);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
+        var compiledCountApprovalTemplate = hbr.compile(countApprovalTemplate);
+        var compiledApprovalTemplate = hbr.compile(approvalTemplate);
 
         var reloadCountsModal = null;
 
@@ -78,13 +84,11 @@ define([
 
         $('#new-item-modal').on('click', '.extra-search-item-btn', function (e) {
             e.preventDefault();
-
             extraNewItemSurgeryUse($(this));
         });
 
         $('#new-item-modal').on('click', '.delete-search-item-btn', function (e) {
             e.preventDefault();
-
             deleteNewItemSurgeryUse($(this));
         });
 
@@ -94,13 +98,11 @@ define([
 
         $('#new-item-modal').on('click', '.extra-create-item-btn', function (e) {
             e.preventDefault();
-
             extraCreateNewItemSurgeryUse($(this));
         });
 
         $('#new-item-modal').on('click', '.delete-create-item-btn', function (e) {
             e.preventDefault();
-
             deleteCreateNewItemSurgeryUse($(this));
         });
 
@@ -115,6 +117,10 @@ define([
         // Event handler to update totals when custom usage changes
         $('#new-tray-modal').on('change', 'select.new-tray-category', function (e) {
             updateNewTrayOptions();
+        });
+
+        $('#count-approval').on('change', '#count-approval-select', function (e) {
+            loadTrayRationalizationApproval($(this).val());
         });
 
         $('#case-profile-modal').on('click', '#save-schedule-btn', assignCaseProfile);
@@ -205,11 +211,13 @@ define([
 
         trayRationalization.getTrayRationalization(function (data) {
             $('#tray-audit-modal').html(compiledAuditSearch(data));
+            $('#count-approval').html(compiledCountApprovalTemplate(data));
 
             trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, reloadCounts);
 
             surgery.getTrayAudits(surgeryId,
                 function (data) {
+
                     $('#case-profile').html(compiledTrayQuestionsTemplate(data));
                     $('#case-profile .select2').select2({ width: '300px' });
                     $('#count-audit').html(compiledTrayAuditTemplate(data));
@@ -585,6 +593,18 @@ define([
             }
 
             $('select.new-tray-select').select2({ width: '300px' });
+        };
+
+        var loadTrayRationalizationApproval = function (proposedTrayId) {
+            
+            $('#please-wait-modal').modal('show');
+            trayRationalization.trayRationalizationDetail(proposedTrayId, null, null, function (data) {
+                $('#please-wait-modal').modal('hide');
+            
+                var summaryData = data; // TODO: fix this
+                summaryData.Detail = data;
+                $('#tray-approval').html(compiledApprovalTemplate(summaryData));
+            });
         };
 
         var assignCaseProfile = function (e) {
