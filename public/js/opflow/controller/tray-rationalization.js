@@ -2211,6 +2211,9 @@ define(['jquery',
             var proposedTrayId = $('.configure-tray-select').val();
             var vennTrays = new Array();
 
+            if (proposedTrayId == '' || proposedTrayId == null)
+                return;
+
             $.each($('.venn-tray-row'), function (idx, dom) {
                 var $row = $(dom);
                 var trayId = $row.find('.venn-tray-choice').val();
