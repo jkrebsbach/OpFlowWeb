@@ -153,10 +153,10 @@ define([
 
                     $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
 
+                    aggregateCategories(data.ProcedureProfile);
+
                     $('#tray-instruments-pnl').html(compiledTray(data));
                     $('#required-pnl').html(compiledRequired(data));
-
-                    aggregateTrayCategories(data.ProcedureProfile);
                 } else {
                     $('#procedure-profile-name').html('New procedure profile');
 
@@ -186,11 +186,19 @@ define([
             });
         };
 
-        var aggregateTrayCategories = function (procedureProfile) {
+        var aggregateCategories = function (procedureProfile) {
             procedureProfile.TrayCategories = new Array();
+            procedureProfile.SupplyCategories = new Array();
             
             $.each(_.groupBy(procedureProfile.TrayItems, 'Category'), function (category, items) {
                 procedureProfile.TrayCategories.push({
+                    Category: category,
+                    Quantity: _.sumBy(items, 'Quantity'),
+                    Items: items
+                });
+            });
+            $.each(_.groupBy(procedureProfile.Items, 'Category'), function (category, items) {
+                procedureProfile.SupplyCategories.push({
                     Category: category,
                     Quantity: _.sumBy(items, 'Quantity'),
                     Items: items

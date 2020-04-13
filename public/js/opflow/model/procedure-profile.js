@@ -23,7 +23,7 @@ define([
         return {
             getCptCodes: function (successCallback) {
                 opflowXhr.get(
-                    '/api/card/cptCode',
+                    '/api/procedureProfile/cptCode',
                     {
                     },
                     successCallback

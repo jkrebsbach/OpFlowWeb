@@ -32,7 +32,8 @@
         </tr>
     </thead>
     <tbody id="required-item-tbl">
-        {{#each ProcedureProfile.Items}}
+        {{#each ProcedureProfile.SupplyCategories}}
+        {{#each Items}}
         <tr data-id="{{ItemID}}" data-type="{{ItemType}}">
             <td>{{ItemDescription}}</td>
             <td>
@@ -70,6 +71,12 @@
             </td>
         </tr>
         {{/each}}
+        {{/each}}
+
+        <tr>
+            <td colspan="4">{{Category}} - SubTotal</td>
+            <td>{{Quantity}}</td>
+        </tr>
         {{/each}}
     </tbody>
 </table>
