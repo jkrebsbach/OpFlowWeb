@@ -64,8 +64,9 @@
         </tr>
         {{#each ComparableItems}}
         <tr>
-            <td colspan="3">Comparable Item - {{ItemDescription}}</td>
-            <td>N/A</td>
+            <td colspan="2">Comparable Item - {{ItemDescription}}</td>
+            <td>{{ItemID}}</td>
+            <td>{{Manufacturer}}</td>
             <td>
                 <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ItemID}}" data-comparable="{{ComparableItemID}}" data-type="{{../ItemType}}"><em class="fa fa-trash"></em></a>
             </td>
