@@ -1,0 +1,270 @@
+define([
+    'jquery',
+    'opflow/model/opflowxhr',
+    'opflow/model/users'
+], function (
+    $,
+    opflowXhr,
+    users
+) {
+
+    // Private members
+    function procedureProfile() {
+        return {
+            CardId: null,
+            ProcedureID: null,
+            SpecialtyID: null,
+            ProcedureDescription: null,
+            CardDescription: null
+        };
+    }
+
+    // Public API
+        return {
+            getCptCodes: function (successCallback) {
+                opflowXhr.get(
+                    '/api/card/cptCode',
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            getProcedureProfiles: function (successCallback) {
+                opflowXhr.get(
+                    '/api/procedureProfile/procedureProfiles',
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            getProcedureProfile: function (procedureProfileId, successCallback) {
+                opflowXhr.get(
+                    '/api/procedureProfile/procedureProfile',
+                    {
+                        procedureProfileId: procedureProfileId
+                    },
+                    successCallback
+                );
+            },
+
+            saveProcedureProfile: function (procedureProfileId, profileName, cardCategoryId, specialtyId, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfile?' + $.param({
+                        ProcedureProfileID: procedureProfileId
+                    }),
+                    {
+                        ProfileName: profileName,
+                        CardCategoryID: cardCategoryId,
+                        SpecialtyID: specialtyId
+                    },
+                    successCallback
+                );
+            },
+
+            getProcedureProfileChart: function (procedureProfileId, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileChart/' + procedureProfileId,
+                    {},
+                    successCallback
+                );
+            },
+
+            getProcedureProfileTrayAlignment: function (procedureProfileId, cardId, trayId, orderBy, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileTrayAlignment/' + procedureProfileId,
+                    {
+                        CardID: cardId,
+                        TrayID: trayId,
+                        OrderBy: orderBy
+                    },
+                    successCallback
+                );
+            },
+
+            addProcedureProfileCpt: function (procedureProfileId, cptCode, successCallback) {
+                opflowXhr.put(
+                    '/api/procedureProfile/procedureProfileCpt?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        cptCode: cptCode
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            addProcedureProfileTray: function (procedureProfileId, trayItemId, trayType, successCallback) {
+                opflowXhr.put(
+                    '/api/procedureProfile/procedureProfileTray?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        TrayItemId: trayItemId,
+                        TrayType: trayType
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            deleteProcedureProfileCpt: function (procedureProfileId, cptCode, successCallback) {
+                opflowXhr.delete(
+                    '/api/procedureProfile/procedureProfileCpt?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        cptCode: cptCode
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            deleteProcedureProfileItem: function (procedureProfileId, itemType, itemId, successCallback) {
+                opflowXhr.delete(
+                    '/api/procedureProfile/procedureProfileItem?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        ItemType: itemType,
+                        ItemID: itemId
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            deleteProcedureProfileTrayInstrument: function (procedureProfileId, trayType, itemId, trayItemId, successCallback) {
+                opflowXhr.delete(
+                    '/api/procedureProfile/procedureProfileTrayInstrument?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        TrayType: trayType,
+                        ItemID: itemId,
+                        TrayItemID: trayItemId
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            updateProcedureProfileDashboard: function (procedureProfileId, cards, trays, proposals, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileDashboard?' + $.param({
+                        ProcedureProfileID: procedureProfileId
+                    }),
+                    {
+                        cards: cards,
+                        trays: trays,
+                        proposals: proposals
+                    },
+                    successCallback
+                );
+            },
+
+            updateProcedureProfileCard: function (procedureProfileId, cardId, successCallback) {
+                opflowXhr.put(
+                    '/api/procedureProfile/procedureProfileCard?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        CardID: cardId
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            updateProcedureProfileItem: function (procedureProfileId, items, successCallback) {
+                opflowXhr.put(
+                    '/api/procedureProfile/procedureProfileItem?' + $.param({
+                        ProcedureProfileID: procedureProfileId
+                    }),
+                    {
+                        Items: items
+                    },
+                    successCallback
+                );
+            },
+
+            updateProcedureProfileTrayInstrument: function (procedureProfileId, items, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileTrayInstrument?' + $.param({
+                        ProcedureProfileID: procedureProfileId
+                    }),
+                    {
+                        Items: items
+                    },
+                    successCallback
+                );
+            },
+
+            getProcedureProfileSupplyAlignment: function (procedureProfileId, cardId, trayId, orderBy, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileSupplyAlignment/' + procedureProfileId,
+                    {
+                        CardID: cardId,
+                        TrayID: trayId,
+                        OrderBy: orderBy
+                    },
+                    successCallback
+                );
+            },
+
+            getProcedureProfileChartExport: function (procedureProfileId, type, successCallback) {
+                opflowXhr.putFileRequest(
+                    '/api/procedureProfile/procedureProfileChart/' + type + '/' + procedureProfileId,
+                    {},
+                    successCallback
+                );
+            },
+
+            getProcedureProfileTrayAlignmentExport: function (procedureProfileId, cardId, trayId, orderBy, type, successCallback) {
+                opflowXhr.putFileRequest(
+                    '/api/procedureProfile/procedureProfileTrayAlignment/' + type + '/' + procedureProfileId,
+                    {
+                        CardID: cardId,
+                        TrayID: trayId,
+                        OrderBy: orderBy
+                    },
+                    successCallback
+                );
+            },
+
+            getProcedureProfileSupplyAlignmentExport: function (procedureProfileId, cardId, trayId, orderBy, type, successCallback) {
+                opflowXhr.putFileRequest(
+                    '/api/procedureProfile/procedureProfileSupplyAlignment/' + type + '/' + procedureProfileId,
+                    {
+                        CardID: cardId,
+                        TrayID: trayId,
+                        OrderBy: orderBy
+                    },
+                    successCallback
+                );
+            },
+
+            getProcedureProfileCompare: function (procedureProfileId, cards, trays, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileCompare?' + $.param({
+                        procedureProfileId: procedureProfileId
+                    }),
+                    {
+                        cards: cards,
+                        trays: trays
+                    },
+                    successCallback
+                );
+            },
+
+            getProcedureProfileVenn: function (procedureProfileId, cards, trays, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileVenn?' + $.param({
+                        procedureProfileId: procedureProfileId
+                    }),
+                    {
+                        cards: cards,
+                        trays: trays
+                    },
+                    successCallback
+                );
+            }
+    };
+});
