@@ -15,8 +15,8 @@
             </th>
             <th>
                 Category
-                <a href="#" class="sort-arrow" data-sort-by="CategoryDescription" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
-                <a href="#" class="sort-arrow" data-sort-by="CategoryDescription" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Category" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Category" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
             <th>
                 Avg Used
@@ -43,11 +43,11 @@
                 <select class="item-category form-control initializable" data-original-value="{{CategoryID}}">
                     <option value=""></option>
                     {{#ifvalue ItemType value='I'}}
-                    {{#each ../InstrumentCategories}}
+                    {{#each ../../InstrumentCategories}}
                     <option value="{{CategoryID}}">{{CategoryDescription}}</option>
                     {{/each}}
                     {{else}}
-                    {{#each ../ItemCategories}}
+                    {{#each ../../ItemCategories}}
                     <option value="{{CategoryDescription}}">{{CategoryDescription}}</option>
                     {{/each}}
                     {{/ifvalue}}
