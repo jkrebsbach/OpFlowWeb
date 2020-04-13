@@ -602,7 +602,7 @@ define([
             trayRationalization.getManageProposedTray(proposedTrayId, null, function (data) {
                 var summaryData = data; // TODO: fix this
 
-                trayRationalization.trayRationalizationDetail(proposedTrayId, null, null, function (detail) {
+                trayRationalization.trayRationalizationDetail(proposedTrayId, 'I', null, function (detail) {
                     $('#please-wait-modal').modal('hide');
 
                     summaryData.Detail = detail;
