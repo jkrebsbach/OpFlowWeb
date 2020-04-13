@@ -2,12 +2,12 @@
     <ul id="categories-tab-bar" class="nav nav-tabs">
         <li class="active"><a data-toggle="tab" href="#counts-tab">Tray Count</a></li>
         <li><a data-toggle="tab" href="#count-audit-tab">Audits</a></li>
+        <li><a data-toggle="tab" href="#approval-tab">Approval</a></li>
         <li><a data-toggle="tab" href="#supplies-tab">Supply Count</a></li>
         <li><a data-toggle="tab" href="#instruments-tab">Add Instrument</a></li>
         <li><a data-toggle="tab" href="#consolidation-tab">Consolidation</a></li>
         <li><a data-toggle="tab" href="#case-profile-tab">Case Profile</a></li>
         <li><a data-toggle="tab" href="#implementation-resource-tab">Implementation Resources</a></li>
-        <li><a data-toggle="tab" href="#approval-tab">Approval</a></li>
     </ul>
     <div id="categories-tab" class="tab-content">
         <div id="counts-tab" class="tab-pane category-tab active">
@@ -39,6 +39,10 @@
                 Loading Related Proposed Trays...
             </div>
             <button class="update-use-count-btn btn btn-success" type="button">UPDATE</button>
+        </div>
+        <div id="approval-tab" class="tab-pane">
+            <input type="hidden" class="configure-tray-select" />
+            <div id="approval">Loading...</div>
         </div>
         <div id="supplies-tab" class="tab-pane category-tab">
             <ul class="nav nav-tabs">
@@ -87,10 +91,6 @@
         <div id="implementation-resource-tab" class="tab-pane">
             Guides &amp; Videos
             <hr />
-        </div>
-        <div id="approval-tab" class="tab-pane">
-            <input type="hidden" class="configure-tray-select" />
-            <div id="approval">Loading...</div>
         </div>
     </div>
 </div>

@@ -48,6 +48,12 @@ define([
         var _proposed;
         var _cards;
 
+        var requiredSortField = null;
+        var requiredSortDir = null;
+
+        var traySortField = null;
+        var traySortDir = null;
+
         var procedureProfileId = window.getParameterByName('procedureProfileId');
 
         var init = function () {
@@ -83,12 +89,14 @@ define([
             $('#root-required').on('click', '#add-card-btn', showAddCardModal);
             $('#root-required').on('click', '.delete-comparable', deleteComparable);
             $('#root-required').on('click', '.comparable-item-add', showAddComparableModal);
+            $('#root-required').on('click', '.sort-arrow', sortRequired);
 
             $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
             $('#root-tray').on('click', '.delete-item', deleteTrayItem);
             $('#root-tray').on('click', '#save-tray-item-btn', saveEditTrayItem);
             $('#root-tray').on('click', '.delete-comparable', deleteComparable);
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
+            $('#root-tray').on('click', '.sort-arrow', sortTray);
 
             $('#root-compare').on('click', '#procedure-group-btn', updateProcedureGroup);
             $('#root-compare').on('click', '#compare-card-btn', compareCard);
@@ -120,6 +128,7 @@ define([
             $('#please-wait-modal').modal('show');
 
             cards.getProcedureProfile(procedureProfileId, function (data) {
+
                 $('#summary-pnl').html(compiledSummary(data));
 
                 _trays = data.Trays;
@@ -128,23 +137,34 @@ define([
 
                 $('#dashboard-pnl').html(compiledDashboard(data));
                 $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
-                $('#required-pnl').html(compiledRequired(data));
                 $('#compare-pnl').html(compiledCardComparison(data));
                 $('#venn-pnl').html(compiledVennDiagram(data));
+
+                $('#tray-instruments-pnl').html(compiledTray(data));
+                $('#required-pnl').html(compiledRequired(data));
 
                 $('#please-wait-modal').modal('hide');
 
                 if (data.ProcedureProfile != null) {
+                    if (requiredSortField != null)
+                        data.ProcedureProfile.Items = _.orderBy(data.ProcedureProfile.Items, [requiredSortField], [requiredSortDir]);
+                    if (traySortField != null)
+                        data.ProcedureProfile.TrayCategories = _.orderBy(data.ProcedureProfile.TrayCategories, [traySortField], [traySortDir]);
+
                     $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
 
-                    aggregateTrayCategories(data.ProcedureProfile);
                     $('#tray-instruments-pnl').html(compiledTray(data));
+                    $('#required-pnl').html(compiledRequired(data));
+
+                    aggregateTrayCategories(data.ProcedureProfile);
                 } else {
                     $('#procedure-profile-name').html('New procedure profile');
 
                     $('#tray-procedure-pnl').html('Save new procedure profile before proceeding');
                     $('#tray-specialty-pnl').html('Save new procedure profile before proceeding');
                     $('#tray-shared-pnl').html('Save new procedure profile before proceeding');
+                    $('#tray-instruments-pnl').html('Save new procedure profile before proceeding');
+                    $('#required-pnl').html('Save new procedure profile before proceeding');
                 }
 
                 $('#tray-alignment-parameter-pnl').html(compiledAlignmentParameters({ ProcedureProfile: data.ProcedureProfile, ShowTrays: true }));
@@ -537,6 +557,26 @@ define([
                 }
                 $tray.append(option);
             });
+        };
+
+        var sortRequired = function (e) {
+            e.preventDefault();
+
+            var $target = $(this);
+            requiredSortField = $target.data('sort-by');
+            requiredSortDir = $target.data('sort-dir');
+
+            refreshPage();
+        };
+
+        var sortTray = function (e) {
+            e.preventDefault();
+
+            var $target = $(this);
+            traySortField = $target.data('sort-by');
+            traySortDir = $target.data('sort-dir');
+
+            refreshPage();
         };
 
         var loadItems = function (itemType, $item) {
