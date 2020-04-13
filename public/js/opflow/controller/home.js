@@ -52,7 +52,7 @@ define(['jquery',
             $('body').on('click', '.download-implementation-btn', downloadImplementation);
             $('#dashboard-list').on('click', '.sort-arrow', sortTrayDashboard);
 
-            home.getTrayRationalization(function (data) {
+            home.getDashboard(function (data) {
                 _proposals = data.Proposals;
 
                 $('#dashboard-list').html(compiledDashboardTemplate(data));

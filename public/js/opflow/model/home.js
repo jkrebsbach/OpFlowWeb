@@ -19,9 +19,9 @@ function home() {
             );
         },
 
-        getTrayRationalization: function (successCallback) {
+        getDashboard: function (successCallback) {
             opflowXhr.get(
-                '/api/trayproposal/trayRationalization',
+                '/api/trayproposal/homeDashboard',
                 {
                 },
                 successCallback
