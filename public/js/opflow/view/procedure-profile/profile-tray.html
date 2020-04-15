@@ -18,6 +18,11 @@
                 <a href="#" class="sort-arrow" data-sort-by="Category" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
             <th>
+                Reason
+                <a href="#" class="sort-arrow" data-sort-by="Reason" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Reason" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
                 Avg Used
                 <a href="#" class="sort-arrow" data-sort-by="AvgUsed" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
                 <a href="#" class="sort-arrow" data-sort-by="AvgUsed" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
@@ -44,7 +49,12 @@
                     {{/each}}
                 </select>
             </td>
-            <td>{{formatNumber AvgUsed 2}}</td>
+            <td>
+                <input class="item-reason form-control" type="text" value="{{Reason}}" />
+            </td>
+            <td>
+                {{formatNumber AvgUsed 2}}
+            </td>
             <td>
                 <input class="item-qty form-control" type="number" value="{{Quantity}}" />
             </td>
