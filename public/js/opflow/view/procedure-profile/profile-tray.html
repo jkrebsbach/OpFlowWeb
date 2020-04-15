@@ -38,7 +38,7 @@
     <tbody id="profile-tray-tbl">
         {{#each ProcedureProfile.TrayCategories}}
         {{#each Items}}
-        <tr data-id="{{ItemID}}" data-tray="{{TrayID}}" data-type="{{../TrayType}}">
+        <tr data-id="{{ItemID}}" data-tray="{{TrayID}}" data-type="I">
             <td>{{TrayName}}</td>
             <td>{{ItemDescription}}</td>
             <td>
@@ -68,6 +68,7 @@
             <td colspan="2">Comparable Item - {{ItemDescription}}</td>
             <td>{{ItemID}}</td>
             <td>{{Manufacturer}}</td>
+            <td colspan="2"></td>
             <td>
                 <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ItemID}}" data-comparable="{{ComparableItemID}}" data-type="I"><em class="fa fa-trash"></em></a>
             </td>
