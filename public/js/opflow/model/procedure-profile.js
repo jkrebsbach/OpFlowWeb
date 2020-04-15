@@ -63,6 +63,18 @@ define([
                 );
             },
 
+            getDashboardComparison: function (procedureProfileId, specialtyId, cardCategoryId, surgeonId, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/dashboardComparison/' + procedureProfileId,
+                    {
+                        SpecialtyID: specialtyId,
+                        CardCategoryID: cardCategoryId,
+                        SurgeonID: surgeonId
+                    },
+                    successCallback
+                );
+            },
+
             getProcedureProfileChart: function (procedureProfileId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileChart/' + procedureProfileId,

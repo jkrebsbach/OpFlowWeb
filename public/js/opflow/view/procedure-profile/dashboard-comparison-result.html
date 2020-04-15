@@ -1,0 +1,20 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Surgeon</th>
+            <th>Usage</th>
+            <th>Quantity</th>
+            <th>Reason</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr>
+            <th>{{LastName}}, {{FirstName}}</th>
+            <th>{{Usage}}</th>
+            <th>{{Quantity}}</th>
+            <th>{{Reason}}</th>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
