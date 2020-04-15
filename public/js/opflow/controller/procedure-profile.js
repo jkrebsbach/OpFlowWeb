@@ -951,6 +951,7 @@ define([
                     ItemType: $row.data('type'),
                     ItemID: $row.data('id'),
                     Quantity: quantity,
+                    Reason: $row.find('.item-reason').val(),
                     Category: $row.find('.item-category').val()
                 });
             });
