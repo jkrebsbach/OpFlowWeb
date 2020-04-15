@@ -15,7 +15,7 @@
         <div class="input-group">
             <select class="form-control specialty-select initializable" data-original-value="{{SpecialtyID}}">
                 <option value=""></option>
-                {{#each ../../Specialties}}
+                {{#each ../Specialties}}
                 <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
                 {{/each}}
             </select>
@@ -39,7 +39,7 @@
         <div class="input-group">
             <select class="form-control initializable card-category-select" data-original-value="{{CardCategoryID}}">
                 <option value=""></option>
-                {{#each ../../CardCategories}}
+                {{#each ../CardCategories}}
                 <option value="{{CardCategoryID}}">{{CategoryName}}</option>
                 {{/each}}
             </select>
