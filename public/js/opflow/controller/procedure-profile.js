@@ -100,7 +100,7 @@ define([
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
             $('#root-tray').on('click', '.sort-arrow', sortTray);
 
-            $('#root-compare').on('click', '#procedure-group-btn', updateProcedureGroup);
+            //$('#root-compare').on('click', '#procedure-group-btn', updateProcedureGroup);
             $('#root-compare').on('click', '#compare-card-btn', compareCard);
             $('#root-compare').on('click', '#associate-card-btn', associateCard);
             $('#root-compare').on('click', '.add-compare-card', addCompareCard);
@@ -228,13 +228,13 @@ define([
             $('[href="#root-dashboard"]').tab('show');
         };
 
-        var updateProcedureGroup = function (e) {
-            var cardCategoryId = $('#compare-procedure-group-select').val();
+        //var updateProcedureGroup = function (e) {
+        //    var cardCategoryId = $('#compare-procedure-group-select').val();
 
-            $('#procedure-group-select').val(cardCategoryId);
+        //    $('#procedure-group-select').val(cardCategoryId);
 
-            saveProcedureProfile();
-        };
+        //    saveProcedureProfile();
+        //};
 
         var saveProcedureProfile = function () {
             var profileName = $('#procedure-name').val();
@@ -899,7 +899,6 @@ define([
             e.preventDefault();
 
             var $row = $(this).closest('tr');
-            var trayType = $row.data('type');
             var itemId = $row.data('id');
             var trayItemId = $row.data('tray');
             
@@ -909,7 +908,7 @@ define([
                 return;
             }
 
-            procedureProfile.deleteProcedureProfileTrayInstrument(procedureProfileId, trayType, itemId, trayItemId, function (data) {
+            procedureProfile.deleteProcedureProfileTrayInstrument(procedureProfileId, itemId, trayItemId, function (data) {
                 refreshPage();
             });
         };
