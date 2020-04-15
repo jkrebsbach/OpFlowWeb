@@ -21,12 +21,13 @@ define([
     'text!opflow/view/procedure-profile/profile-dashboard.html',
     'text!opflow/view/procedure-profile/alignment-summary.html',
     'text!opflow/view/procedure-profile/alignment-parameters.html',
+    'text!opflow/view/procedure-profile/dashboard-comparison.html',
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html'
 ], function ($, hbr, downloadjs, lodash, select2, procedureProfile, item, 
         procedureListTemplate, profileSummaryTemplate, procedureTemplate, requiredTemplate,
         trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
-        dashboardTemplate, alignmentSummary, alignmentParameters,
+        dashboardTemplate, alignmentSummary, alignmentParameters, dashboardComparison,
         reportTemplate, horizontalReportTemplate) {
 
         var compiledProcedureProfileList = hbr.compile(procedureListTemplate);
@@ -41,12 +42,14 @@ define([
         var compiledDashboard = hbr.compile(dashboardTemplate);
         var compiledAlignmentSummary = hbr.compile(alignmentSummary);
         var compiledAlignmentParameters = hbr.compile(alignmentParameters);
+        var compiledDashboardComparison = hbr.compile(dashboardComparison);
         var compiledReportTemplate = hbr.compile(reportTemplate);
         var compiledHorizontalReportTemplate = hbr.compile(horizontalReportTemplate);
 
         var _trays;
         var _proposed;
         var _cards;
+        var _surgeons;
 
         var requiredSortField = null;
         var requiredSortDir = null;
@@ -73,6 +76,9 @@ define([
             $('#dashboard-pnl').on('click', '.remove-card', removeCard);
             $('#dashboard-pnl').on('click', '.remove-tray', removeTray);
             $('#dashboard-pnl').on('change', '.tray-type', refreshTrayList);
+
+            $('#dashboard-comparison-pnl').on('change', '#comparison-specialty', populateSurgeonDropDown);
+            $('#dashboard-comparison-pnl').on('click', '#dashboard-comparison-btn', runDashboardComparison);
             
             $('#item-type-select').on('change', loadAddItemModal);
 
@@ -136,11 +142,13 @@ define([
                 _trays = data.Trays;
                 _proposed = data.Proposed;
                 _cards = data.Cards;
+                _surgeons = data.Surgeons;
 
                 $('#dashboard-pnl').html(compiledDashboard(data));
                 $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                 $('#compare-pnl').html(compiledCardComparison(data));
                 $('#venn-pnl').html(compiledVennDiagram(data));
+                $('#dashboard-comparison-pnl').html(compiledDashboardComparison(data));
 
                 $('#tray-instruments-pnl').html(compiledTray(data));
                 $('#required-pnl').html(compiledRequired(data));
@@ -156,6 +164,7 @@ define([
                     $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
 
                     aggregateCategories(data.ProcedureProfile);
+                    populateSurgeonDropDown();
 
                     $('#tray-instruments-pnl').html(compiledTray(data));
                     $('#required-pnl').html(compiledRequired(data));
@@ -637,6 +646,25 @@ define([
                     _cards[i].OwnerLastName + ' - ' + _cards[i].CardDescription + '</option>';
             }
             $card.append(option);
+        };
+
+        var populateSurgeonDropDown = function () {
+            var specialtyId = $('#comparison-specialty').val();
+
+            $('#comparison-surgeon').empty();
+            $('#comparison-surgeon').append($('<option value=""></option'));
+            $.each(_surgeons, function (i, item) {
+                if (specialtyId == '' || item.SpecialtyID == parseInt(specialtyId)) {
+                    $('#comparison-surgeon').append($('<option>', {
+                        value: item.UserID,
+                        text: item.LastName + ', ' + item.FirstName
+                    }));
+                }
+            });
+        };
+
+        var runDashboardComparison = function() {
+            alert('here');
         };
 
         var compareCard = function () {

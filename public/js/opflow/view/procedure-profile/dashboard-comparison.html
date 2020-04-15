@@ -1,0 +1,35 @@
+<div class="row">
+    <div class="col-sm-3">Service Line</div>
+    <div class="col-sm-9">
+        <select id="comparison-specialty" class="form-control initializable" data-original-value="{{ProcedureProfile.Specialties.0.SpecialtyID}}">
+            <option value=""></option>
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">Procedure Group</div>
+    <div class="col-sm-9">
+        <select id="comparison-card-category" class="form-control initializable" data-original-value="{{ProcedureProfile.CardCategories.0.CardCategoryID}}">
+            <option value=""></option>
+            {{#each CardCategories}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">Surgeon</div>
+    <div class="col-sm-9">
+        <select id="comparison-surgeon" class="form-control">
+            <option value=""></option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<button id="dashboard-comparison-btn" class="btn btn-info">Run Comparison</button>
+<div id="dashboard-comparison-result-pnl"></div>
