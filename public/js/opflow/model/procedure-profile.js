@@ -49,14 +49,14 @@ define([
                 );
             },
 
-            saveProcedureProfile: function (procedureProfileId, profileName, cardCategoryId, specialtyId, successCallback) {
+            saveProcedureProfile: function (procedureProfileId, profileName, cardCategories, specialtyId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfile?' + $.param({
                         ProcedureProfileID: procedureProfileId
                     }),
                     {
                         ProfileName: profileName,
-                        CardCategoryID: cardCategoryId,
+                        CardCategoryID: cardCategories,
                         SpecialtyID: specialtyId
                     },
                     successCallback

@@ -10,70 +10,74 @@
     <div class="col-sm-4">
         Service Line(s)
     </div>
-    <div class="col-sm-6">
-        <select class="form-control specialty-select initializable" data-original-value="{{ProcedureProfile.Specialties.0.SpecialtyID}}">
-            <option value=""></option>
-            {{#each Specialties}}
-            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
-            {{/each}}
-        </select>
+    <div id="specialty-pnl" class="col-sm-6">
+        {{#each ProcedureProfile.Specialties}}
+        <div class="input-group">
+            <select class="form-control specialty-select initializable" data-original-value="{{SpecialtyID}}">
+                <option value=""></option>
+                {{#each ../../Specialties}}
+                <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+                {{/each}}
+            </select>
+            <span class="input-group-addon">
+                <a href="#" class="remove-specialty" title="Remove service line"><em class="fa fa-trash"></em></a>
+            </span>
+        </div>
+        {{/each}}
     </div>
     <div class="col-sm-2">
         <a href="#" class="add-specialty" title="Add service line"><em class="fa fa-plus"></em></a>
     </div>
 </div>
-{{#each ProcedureProfile.Specialties}}
-{{#ifvalue @index value=0}}
-{{else}}
-<div class="row">
-    <div class="col-sm-4">
-
-    </div>
-    <div class="col-sm-6">
-        <select class="form-control specialty-select initializable" data-original-value="{{SpecialtyID}}">
-            <option value=""></option>
-            {{#each ../Specialties}}
-            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col-sm-2">
-        <a href="#" class="remove-specialty" title="Remove service line"><em class="fa fa-trash"></em></a>
-    </div>
-</div>
-{{/ifvalue}}
-{{/each}}
 <div id="secondary-specialty-pnl"></div>
 <div class="row">
     <div class="col-sm-4">
         Procedure Group
     </div>
-    <div class="col-sm-6">
-        <select id="procedure-group-select" class="form-control initializable" data-original-value="{{ProcedureProfile.CardCategoryID}}">
+    <div id="card-category-pnl" class="col-sm-6">
+        {{#each ProcedureProfile.CardCategories}}
+        <div class="input-group">
+            <select class="form-control initializable card-category-select" data-original-value="{{CardCategoryID}}">
+                <option value=""></option>
+                {{#each ../../CardCategories}}
+                <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+                {{/each}}
+            </select>
+            <span class="input-group-addon">
+                <a href="#" class="remove-procedure-group" title="Remove procedure group"><em class="fa fa-trash"></em></a>
+            </span>
+        </div>
+        {{/each}}
+    </div>
+    <div class="col-sm-2">
+        <a href="#" class="add-card-category" title="Add procedure group"><em class="fa fa-plus"></em></a>
+    </div>
+</div>
+<button id="summary-save-profile-btn" class="btn btn-info">Save Procedure Profile</button>
+
+<div id="secondary-service-line" style="display:none;">
+    <div class="input-group">
+        <select class="form-control specialty-select">
+            <option value=""></option>
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+        <span class="input-group-addon">
+            <a href="#" class="remove-specialty" title="Remove service line"><em class="fa fa-trash"></em></a>
+        </span>
+    </div>
+</div>
+<div id="secondary-card-category" style="display:none;">
+    <div class="input-group">
+        <select class="form-control card-category-select">
             <option value=""></option>
             {{#each CardCategories}}
             <option value="{{CardCategoryID}}">{{CategoryName}}</option>
             {{/each}}
         </select>
-    </div>
-</div>
-<button id="save-profile-btn" class="btn btn-info">Save Procedure Profile</button>
-
-<div id="secondary-service-line" style="display:none;">
-    <div class="row">
-        <div class="col-sm-4">
-
-        </div>
-        <div class="col-sm-6">
-            <select class="form-control specialty-select">
-                <option value=""></option>
-                {{#each Specialties}}
-                <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
-                {{/each}}
-            </select>
-        </div>
-        <div class="col-sm-2">
-            <a href="#" class="remove-specialty" title="Remove service line"><em class="fa fa-trash"></em></a>
-        </div>
+        <span class="input-group-addon">
+            <a href="#" class="remove-card-category" title="Remove procedure group"><em class="fa fa-trash"></em></a>
+        </span>
     </div>
 </div>

@@ -60,9 +60,11 @@ define([
             $('#procedure-profile-list').on('click', '.procedure-create-btn', createProcedureProfile);
             $('#procedure-profile-list').on('click', '.procedure-edit-btn', loadProcedureProfile);
 
-            $('#summary-pnl').on('click', '#save-profile-btn', saveProcedureProfile);
+            $('#summary-pnl').on('click', '#summary-save-profile-btn', saveProcedureProfile);
             $('#summary-pnl').on('click', '.add-specialty', addProcedureSpecialty);
             $('#summary-pnl').on('click', '.remove-specialty', removeProcedureSpecialty);
+            $('#summary-pnl').on('click', '.add-card-category', addCardCategory);
+            $('#summary-pnl').on('click', '.remove-card-category', removeCardCategory);
             $('#root-procedure').on('click', '#add-procedure-btn', showAddProcedureModal);
 
             $('#dashboard-pnl').on('click', '#save-profile-btn', saveProfileDashboard);
@@ -236,15 +238,11 @@ define([
 
         var saveProcedureProfile = function () {
             var profileName = $('#procedure-name').val();
-            var cardCategoryId = $('#procedure-group-select').val();
             var specialties = new Array();
+            var cardCategories = new Array();
 
             if (profileName == '') {
                 alert('Provide profile name');
-                return;
-            }
-            if (cardCategoryId == '') {
-                alert('Provide procedure group');
                 return;
             }
 
@@ -254,8 +252,14 @@ define([
                     specialties.push(specialtyId);
                 }
             });
+            $.each($('.card-category-select'), function (idx, dom) {
+                var cardCategoryId = $(dom).val();
+                if (cardCategoryId != '') {
+                    cardCategories.push(cardCategoryId);
+                }
+            });
 
-            procedureProfile.saveProcedureProfile(procedureProfileId, profileName, cardCategoryId, specialties, function (data) {
+            procedureProfile.saveProcedureProfile(procedureProfileId, profileName, cardCategories, specialties, function (data) {
                 if (procedureProfileId == null) {
                     window.location.replace('procedure-profile.html?procedureProfileId=' + data);
                 } else {
@@ -350,13 +354,25 @@ define([
         var addProcedureSpecialty = function (e) {
             e.preventDefault();
 
-            $('#secondary-service-line').children().first().clone().appendTo('#secondary-specialty-pnl');
+            $('#secondary-service-line').children().first().clone().appendTo('#specialty-pnl');
         };
 
         var removeProcedureSpecialty = function (e) {
             e.preventDefault();
 
-            $(this).closest('.row').remove();
+            $(this).closest('.input-group').remove();
+        };
+
+        var addCardCategory = function (e) {
+            e.preventDefault();
+
+            $('#secondary-card-category').children().first().clone().appendTo('#card-category-pnl');
+        };
+
+        var removeCardCategory = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.input-group').remove();
         };
 
         var addCompareCard = function (e) {

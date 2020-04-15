@@ -18,7 +18,11 @@
                 {{SpecialtyName}}<br />
                 {{/each}}
             </td>
-            <td>{{CardCategoryName}}</td>
+            <td>
+                {{#each CardCategories}}
+                {{CardCategoryName}}<br />
+                {{/each}}
+            </td>
             <td>
                 {{#each Procedures}}
                 {{CPTCode}}<br />
