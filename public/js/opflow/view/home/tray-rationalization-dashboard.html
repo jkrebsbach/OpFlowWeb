@@ -81,6 +81,7 @@
                 <a href="#" class="sort-arrow" data-sort-by="TrayChangesTarget" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
                 <a href="#" class="sort-arrow" data-sort-by="TrayChangesTarget" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -106,6 +107,11 @@
             <td>{{formatDate CountCompleteTarget 'M/D/YYYY'}}</td>
             <td>{{formatDate AuditCompleteTarget 'M/D/YYYY'}}</td>
             <td>{{formatDate TrayChangesTarget 'M/D/YYYY'}}</td>
+            <td>
+                <a href="#" class="icon edit-proposal-notes view-control" title="Edit">
+                    <em class="fa fa-edit"></em>
+                </a>
+            </td>
         </tr>
         {{/each}}
     </tbody>

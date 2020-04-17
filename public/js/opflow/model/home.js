@@ -26,6 +26,25 @@ function home() {
                 },
                 successCallback
             );
+        },
+
+        getProposalNotes: function (trayProposalId, successCallback) {
+            opflowXhr.get(
+                '/api/trayproposal/proposedTray/' + trayProposalId,
+                {
+                },
+                successCallback
+            );
+        },
+
+        updateProposalNotes: function (trayProposalId, notes, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/proposalNotes/' + trayProposalId,
+                {
+                    Notes: notes
+                },
+                successCallback
+            );
         }
     };
 });

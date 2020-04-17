@@ -51,6 +51,8 @@ define(['jquery',
 
             $('body').on('click', '.download-implementation-btn', downloadImplementation);
             $('#dashboard-list').on('click', '.sort-arrow', sortTrayDashboard);
+            $('#dashboard-list').on('click', '.edit-proposal-notes', editProposalNotes);
+            $('#proposal-notes-modal').on('click', '#save-notes-btn', saveProposalNotes);
 
             home.getDashboard(function (data) {
                 _proposals = data.Proposals;
@@ -66,6 +68,30 @@ define(['jquery',
             home.getImplementationAttachment(attachmentId, function (data) {
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
+            });
+        };
+
+        var editProposalNotes = function (e) {
+            e.preventDefault();
+
+            var trayProposalId = $(this).closest('tr').data('proposal-id');
+            $('#save-notes-btn').data('proposal-id', trayProposalId);
+
+            $('#please-wait-modal').modal('show');
+            home.getProposalNotes(trayProposalId, function (data) {
+                $('#please-wait-modal').modal('hide');
+                $('#proposal-notes-modal').modal('show');
+                $('#proposal-notes').val(data.ProposedTray.Comments);
+            });
+        };
+
+        var saveProposalNotes = function () {
+            $('#proposal-notes-modal').modal('hide');
+            var trayProposalId = $(this).data('proposal-id');
+            var notes = $('#proposal-notes').val();
+
+            home.updateProposalNotes(trayProposalId, notes, function (data) {
+                // no action needed
             });
         };
 
