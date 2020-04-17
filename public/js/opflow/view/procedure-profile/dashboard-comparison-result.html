@@ -3,21 +3,25 @@
         <tr>
             <th>Tray</th>
             <th>Instrument</th>
-            <th>Surgeon</th>
             <th>Tray Quantity</th>
             <th>Avg Usage</th>
             <th>Reason</th>
+            {{#each Categories}}
+                <th>{{this}}</th>
+            {{/each}}
         </tr>
     </thead>
     <tbody>
-        {{#each this}}
+        {{#each Groups}}
         <tr>
-            <th>{{TrayName}}</th>
-            <th>{{InstrumentName}}</th>
-            <th>{{GroupName}}</th>
-            <th>{{TrayQuantity}}</th>
-            <th>{{AvgUsage}}</th>
-            <th>{{Reason}}</th>
+            <td>{{TrayName}}</td>
+            <td>{{InstrumentName}}</td>
+            <td>{{TrayQuantity}}</td>
+            <td>{{AvgUsage}}</td>
+            <td>{{Reason}}</td>
+            {{#each Results}}
+            <td>{{AvgUsage}}</td>
+            {{/each}}
         </tr>
         {{/each}}
     </tbody>
