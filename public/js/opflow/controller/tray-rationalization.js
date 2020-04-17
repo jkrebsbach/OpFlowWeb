@@ -336,6 +336,9 @@ define(['jquery',
         } else if (step == 'implementation') {
             $('a[href="#root-process"]').tab('show');
             $('a[href="#implementation-process"]').tab('show');
+        } else if (step == 'planning') {
+            $('a[href="#root-rationalization"]').tab('show');
+            $('a[href="#tray-planning"]').tab('show');
         }
 
         refreshPage();

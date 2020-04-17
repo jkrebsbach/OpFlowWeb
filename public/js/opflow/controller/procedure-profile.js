@@ -78,7 +78,6 @@ define([
             $('#dashboard-pnl').on('click', '.remove-card', removeCard);
             $('#dashboard-pnl').on('click', '.remove-tray', removeTray);
             $('#dashboard-pnl').on('change', '.tray-type', refreshTrayList);
-            $('#dashboard-pnl').on('click', '#tray-planning-btn', showComparisonTab);
 
             $('#dashboard-comparison-pnl').on('change', '#comparison-specialty', populateSurgeonDropDown);
             $('#dashboard-comparison-pnl').on('click', '#dashboard-comparison-btn', runDashboardComparison);
@@ -281,10 +280,6 @@ define([
                     alert('Saved');
                 }
             });
-        };
-
-        var showComparisonTab = function () {
-            $('[href="#dashboard-comparison"]').tab('show');
         };
 
         var saveProfileDashboard = function (e) {
