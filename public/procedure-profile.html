@@ -202,15 +202,8 @@
                                         </div>
                                     </div>
                                     <div id="root-tray" class="tab-pane">
-                                        <ul class="nav nav-tabs">
-                                            <li class="active"><a data-toggle="tab" href="#tray-instruments">Instruments</a></li>
-                                        </ul>
-                                        <div class="tab-content">
-                                            <div id="tray-instruments" class="tab-pane active">
-                                                <div id="tray-instruments-pnl">
-                                                    Loading profile
-                                                </div>
-                                            </div>
+                                        <div id="tray-instruments-pnl">
+                                            Loading profile
                                         </div>
                                     </div>
                                     <div id="root-compare" class="tab-pane">
@@ -342,8 +335,8 @@
                             </div>
                             <div class="col-xs-9">
                                 <select id="item-type-select" class="form-control">
-                                    <option value="I" selected="selected">Instrument</option>
-                                    <option value="S">Supplies</option>
+                                    <option value="S" selected="selected">Supplies</option>
+                                    <option value="I">Instrument</option>
                                 </select>
                             </div>
                         </div>
@@ -412,6 +405,66 @@
         </div>
     </div>
 
+    <div class="modal" id="add-comparable-instrument-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <div class="row">
+                            <div class="col col-10 col-lg-10 p-lg">
+                                <h5 class="modal-title">Add Comparable Instrument</h5>
+                            </div>
+                            <div class="col col-2 col-lg-2 p-lg">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="container">
+                        <div class="row existing-item">
+                            <div class="col-xs-3">
+                                Tray Filter
+                            </div>
+                            <div class="col-xs-6">
+                                <select class="add-comparable-tray select2">
+                                </select>
+                            </div>
+                            <div class="col-xs-3">
+                            </div>
+                        </div>
+                        <div class="row existing-item">
+                            <div class="col-xs-3">
+                                Comparable
+                            </div>
+                            <div class="col-xs-6">
+                                <select class="add-comparable-select select2">
+                                </select>
+                            </div>
+                            <div class="col-xs-3">
+                                <button type="button" class="create-new-comparable-btn btn btn-success" title="Create new item for relationship">Create New Instrument</button>
+                            </div>
+                        </div>
+                        <div class="row new-item" style="display: none;">
+                            <div class="col-xs-3">
+                                New Instrument Name
+                            </div>
+                            <div class="col-xs-9">
+                                <input class="add-comparable-name form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="save-comparable-btn btn btn-success">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal" id="add-comparable-item-modal" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -436,11 +489,11 @@
                                 Comparable
                             </div>
                             <div class="col-xs-6">
-                                <select id="add-comparable-select" class="select2">
+                                <select class="add-comparable-select select2">
                                 </select>
                             </div>
                             <div class="col-xs-3">
-                                <button id="create-new-comparable-btn" type="button" class="btn btn-success" title="Create new item for relationship">Create New Item</button>
+                                <button type="button" class="create-new-comparable-btn btn btn-success" title="Create new item for relationship">Create New Item</button>
                             </div>
                         </div>
                         <div class="row new-item" style="display: none;">
@@ -448,14 +501,14 @@
                                 New Item Name
                             </div>
                             <div class="col-xs-9">
-                                <input id="add-comparable-name" class="form-control" />
+                                <input class="add-comparable-name form-control" />
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                    <button id="save-comparable-btn" type="button" class="btn btn-success">Save</button>
+                    <button type="button" id="save-comparable-btn" class="btn btn-success">Save</button>
                 </div>
             </div>
         </div>
