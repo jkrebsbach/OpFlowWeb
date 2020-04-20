@@ -1,28 +1,28 @@
-<table class="table">
+<table class="table table-fixed">
     <thead>
         <tr>
-            <th>Tray</th>
-            <th>Instrument</th>
-            <th>Category</th>
-            <th>Tray Quantity</th>
-            <th>Avg Usage</th>
-            <th>Reason</th>
+            <th class="col-sm-2">Tray</th>
+            <th class="col-sm-2">Instrument</th>
+            <th class="col-sm-1">Category</th>
+            <th class="col-sm-1">Tray Quantity</th>
+            <th class="col-sm-1">Avg Usage</th>
+            <th class="col-sm-1">Reason</th>
             {{#each Categories}}
-            <th>{{this}}</th>
+            <th class="col-sm-1">{{this}}</th>
             {{/each}}
         </tr>
     </thead>
     <tbody>
         {{#each Groups}}
         <tr>
-            <td>{{TrayName}}</td>
-            <td>{{InstrumentName}}</td>
-            <td>{{Category}}</td>
-            <td>{{TrayQuantity}}</td>
-            <td>{{formatNumber AvgUsage 2}}</td>
-            <td>{{Reason}}</td>
+            <td class="col-sm-2">{{TrayName}}</td>
+            <td class="col-sm-2">{{InstrumentName}}</td>
+            <td class="col-sm-1">{{Category}}</td>
+            <td class="col-sm-1">{{TrayQuantity}}</td>
+            <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
+            <td class="col-sm-1">{{Reason}}</td>
             {{#each Results}}
-            <td>{{formatNumber AvgUsage 2}}</td>
+            <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
             {{/each}}
         </tr>
         {{/each}}
