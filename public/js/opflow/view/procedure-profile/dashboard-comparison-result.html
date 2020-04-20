@@ -17,10 +17,10 @@
             <td>{{TrayName}}</td>
             <td>{{InstrumentName}}</td>
             <td>{{TrayQuantity}}</td>
-            <td>{{AvgUsage}}</td>
+            <td>{{formatNumber AvgUsage 2}}</td>
             <td>{{Reason}}</td>
             {{#each Results}}
-            <td>{{AvgUsage}}</td>
+            <td>{{formatNumber AvgUsage 2}}</td>
             {{/each}}
         </tr>
         {{/each}}
