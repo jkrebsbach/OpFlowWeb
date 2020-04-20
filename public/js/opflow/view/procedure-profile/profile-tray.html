@@ -63,14 +63,14 @@
                 <a href="#" class="delete-item" title="Remove this item"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
-        {{#each ComparableItems}}
+        {{#each ComparableInstruments}}
         <tr>
-            <td colspan="2">Comparable Item - {{ItemDescription}}</td>
-            <td>{{ItemID}}</td>
+            <td colspan="2">Comparable Instrument - {{TrayName}} - {{ItemDescription}}</td>
+            <td>{{InstrumentNbr}}</td>
             <td>{{Manufacturer}}</td>
             <td colspan="2"></td>
             <td>
-                <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ItemID}}" data-comparable="{{ComparableItemID}}" data-type="I"><em class="fa fa-trash"></em></a>
+                <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{InstrumentID}}" data-comparable="{{ComparableItemID}}" data-type="I"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
         {{/each}}
