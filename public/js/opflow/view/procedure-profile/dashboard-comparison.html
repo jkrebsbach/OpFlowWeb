@@ -12,7 +12,7 @@
 <div class="row">
     <div class="col-sm-3">Procedure Group</div>
     <div class="col-sm-9">
-        <select id="comparison-card-category" class="form-control initializable" data-original-value="{{ProcedureProfile.CardCategories.0.CardCategoryID}}">
+        <select id="comparison-card-category" class="select2 initializable" data-original-value="{{ProcedureProfile.CardCategories.0.CardCategoryID}}" multiple="multiple">
             <option value=""></option>
             {{#each CardCategories}}
             <option value="{{CardCategoryID}}">{{CategoryName}}</option>

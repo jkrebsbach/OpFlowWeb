@@ -78,16 +78,31 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        addComparableItem: function (status, itemType, itemId, comparableItemId, itemName, successCallback) {
+        addComparableItem: function (status, itemId, relatedItemId, itemName, successCallback) {
             opflowXhr.put(
                 '/api/item/comparableItem?' + $.param({
-                    itemType: itemType,
                     itemId: itemId
                 }),
                 {
                     status: status,
-                    comparableItemId: comparableItemId,
+                    relatedItemId: relatedItemId,
                     itemName: itemName
+                },
+                successCallback
+            );
+        },
+
+        addComparableInstrument: function (status, instrumentId, trayId, relatedInstrumentId, relatedTrayId, instrumentName, successCallback) {
+            opflowXhr.put(
+                '/api/item/comparableInstrument?' + $.param({
+                    trayId: trayId,
+                    instrumentId: instrumentId
+                }),
+                {
+                    status: status,
+                    relatedTrayId: relatedTrayId,
+                    relatedInstrumentId: relatedInstrumentId,
+                    itemName: instrumentName
                 },
                 successCallback
             );

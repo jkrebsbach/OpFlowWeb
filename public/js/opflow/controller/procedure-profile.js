@@ -87,10 +87,10 @@ define([
             $('#add-procedure-modal').on('click', '#save-procedure-btn', saveAddProcedure);
             $('#add-item-modal').on('click', '#save-item-btn', saveAddItem);
             $('#add-card-modal').on('click', '#save-card-btn', saveAddCard);
-            $('#add-comparable-item-modal').on('click', '.save-comparable-btn', saveAddComparable);
+            $('#add-comparable-item-modal').on('click', '.save-comparable-btn', saveAddComparableItem);
             $('#add-comparable-item-modal').on('click', '.create-new-comparable-btn', showCreateComparable);
             $('#add-comparable-instrument-modal').on('change', '.add-comparable-tray', setComparableTrayFilter);
-            $('#add-comparable-instrument-modal').on('click', '.save-comparable-btn', saveAddComparable);
+            $('#add-comparable-instrument-modal').on('click', '.save-comparable-btn', saveAddComparableInstrument);
             $('#add-comparable-instrument-modal').on('click', '.create-new-comparable-btn', showCreateComparable);
             $('#add-tray-modal').on('click', '#save-tray-btn', importTray);
 
@@ -192,13 +192,13 @@ define([
                     runProfileSupplyAlignmentReport();
                 }
 
-                $('.select2').select2({ width: '400px' });
-
                 $.each($('select.initializable'),
                     function (index, select) {
                         var $select = $(select);
                         $select.val($select.data('original-value'));
                     });
+
+                $('.select2').select2({ width: '400px' });
             });
         };
 
@@ -566,6 +566,7 @@ define([
             var $row = $(this).closest('tr');
             var itemType = $row.data('type');
             var itemId = $row.data('id');
+            var trayId = $row.data('tray');
             var $modal = ((itemType == 'I') ? $('#add-comparable-instrument-modal') :  $('#add-comparable-item-modal'));
 
             var $item = $modal.find('.add-comparable-select');
@@ -575,11 +576,13 @@ define([
             $modal.modal('show');
 
             $modal.find('.save-comparable-btn').data('status', 'E');
-            $modal.find('.save-comparable-btn').data('type', itemType);
             $modal.find('.save-comparable-btn').data('id', itemId);
+            $modal.find('.save-comparable-btn').data('tray', trayId);
 
-            loadTrays($modal.find('.add-comparable-tray'));
-            loadItems(itemType, $item);
+            if (itemType == 'I')
+                loadTrays($modal.find('.add-comparable-tray'), $item);
+            else
+                loadItems(itemType, $item);
         };
 
         var showImportTrayModal = function (e) {
@@ -641,15 +644,18 @@ define([
             }
         };
 
-        var loadTrays = function ($tray) {
+        var loadTrays = function ($tray, $item) {
             $tray.empty();
 
-            $tray.append('<option value="">All Trays</option>');
+            $tray.append('<option value="">Select tray</option>');
             var option = '';
             for (var i = 0; i < _trays.length; i++) {
                 option += '<option value="' + _trays[i].ItemID + '">' + _trays[i].ItemDescription + '</option>';
             }
             $tray.append(option);
+
+            $item.empty();
+            $item.append('<option value=""></option>');
         };
 
         var setComparableTrayFilter = function () {
@@ -659,23 +665,16 @@ define([
 
             $item.empty();
             $item.append('<option value=""></option>');
-            if ($tray.val() == '') {
-                item.getInstruments(function (data) {
-                    var option = '';
-                    for (var i = 0; i < data.length; i++) {
-                        option += '<option value="' + data[i].ItemID + '">' + data[i].ItemDescription + '</option>';
-                    }
-                    $item.append(option);
-                });
-            } else {
-                item.getTrayItems($tray.val(), function (data) {
-                    var option = '';
-                    for (var i = 0; i < data.length; i++) {
-                        option += '<option value="' + data[i].InstrumentID + '">' + data[i].ItemDescription + '</option>';
-                    }
-                    $item.append(option);
-                });
-            }
+            if ($tray.val() == '')
+                return;
+
+            item.getTrayItems($tray.val(), function (data) {
+                var option = '';
+                for (var i = 0; i < data.length; i++) {
+                    option += '<option value="' + data[i].InstrumentID + '">' + data[i].ItemDescription + '</option>';
+                }
+                $item.append(option);
+            });
         };
 
         var loadCards = function () {
@@ -908,18 +907,39 @@ define([
             });
         };
 
-        var saveAddComparable = function () {
+        var saveAddComparableItem = function () {
             var $modal = $(this).closest('.modal');
 
             var status = $(this).data('status');
-            var itemType = $(this).data('type');
             var itemId = $(this).data('id');
-            var comparableItemId = $modal.find('.add-comparable-select').val();
+            var relatedItemId = $modal.find('.add-comparable-select').val();
             var itemName = $modal.find('.add-comparable-name').val();
 
             $modal.modal('hide');
 
-            item.addComparableItem(status, itemType, itemId, comparableItemId, itemName, function (data) {
+            item.addComparableItem(status, itemId, relatedItemId, itemName, function (data) {
+                refreshPage();
+            });
+        };
+
+        var saveAddComparableInstrument = function () {
+            var $modal = $(this).closest('.modal');
+
+            var status = $(this).data('status');
+            var instrumentId = $(this).data('id');
+            var trayId = $(this).data('tray');
+            var relatedInstrumentId = $modal.find('.add-comparable-select').val();
+            var relatedTrayId = $modal.find('.add-comparable-tray').val();
+            var itemName = $modal.find('.add-comparable-name').val();
+
+            if (relatedInstrumentId == '' && itemName == '') {
+                alert('Provide comparable instrument');
+                return;
+            }
+
+            $modal.modal('hide');
+
+            item.addComparableInstrument(status, instrumentId, trayId, relatedInstrumentId, relatedTrayId, itemName, function (data) {
                 refreshPage();
             });
         };
