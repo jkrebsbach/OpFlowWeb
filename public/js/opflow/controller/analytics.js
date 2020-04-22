@@ -139,7 +139,7 @@ define([
             {
                 "Category": "Trays",
                 "Reports": [
-                    { ReportID: 11, Name: "Count Summary", Description: "Use to see when/which surgeons/cards have been collected" },
+                    { ReportID: 11, Name: "Count Summary", Description: "Use to determine how many counts have been performed for OPP and rationalization" },
                     { ReportID: 12, Name: "Count Summary by Card", Description: "Use to determine how many counts have been performed for OPP and rationalization" },
                     { ReportID: 13, Name: "Tray Consolidation", Description: "Use to create consolidation plan" },
                     { ReportID: 14, Name: "Tray Rationalization", Description: "Use to see which trays need to be rationalized" },
