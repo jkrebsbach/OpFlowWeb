@@ -1,8 +1,8 @@
 <div class="row">
     <div class="col-sm-3">Service Line</div>
     <div class="col-sm-9">
-        <select id="comparison-specialty" class="form-control initializable" data-original-value="{{ProcedureProfile.Specialties.0.SpecialtyID}}">
-            <option value=""></option>
+        <select id="comparison-specialty" class="select2 initializable" 
+                data-original-value="{{#each ProcedureProfile.Specialties}}{{SpecialtyID}},{{/each}}" multiple="multiple">
             {{#each Specialties}}
             <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
             {{/each}}
@@ -12,8 +12,7 @@
 <div class="row">
     <div class="col-sm-3">Procedure Group</div>
     <div class="col-sm-9">
-        <select id="comparison-card-category" class="select2 initializable" data-original-value="{{ProcedureProfile.CardCategories.0.CardCategoryID}}" multiple="multiple">
-            <option value=""></option>
+        <select id="comparison-card-category" class="select2 initializable" data-original-value="{{#each ProcedureProfile.CardCategories}}{{CardCategoryID}},{{/each}}" multiple="multiple">
             {{#each CardCategories}}
             <option value="{{CardCategoryID}}">{{CategoryName}}</option>
             {{/each}}

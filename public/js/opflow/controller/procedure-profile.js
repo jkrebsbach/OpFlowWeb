@@ -195,7 +195,7 @@ define([
                 $.each($('select.initializable'),
                     function (index, select) {
                         var $select = $(select);
-                        $select.val($select.data('original-value'));
+                        $select.val($select.data('original-value').toString().split(','));
                     });
 
                 $('.select2').select2({ width: '400px' });
@@ -696,11 +696,11 @@ define([
 
             $('#comparison-surgeon').empty();
             $('#comparison-surgeon').append($('<option value=""></option'));
-            $.each(_surgeons, function (i, item) {
-                if (specialtyId == '' || item.SpecialtyID == parseInt(specialtyId)) {
+            $.each(_surgeons, function (i, surgeon) {
+                if (specialtyId == null || $.inArray(surgeon.SpecialtyID, specialtyId) >= 0) {
                     $('#comparison-surgeon').append($('<option>', {
-                        value: item.UserID,
-                        text: item.LastName + ', ' + item.FirstName
+                        value: surgeon.UserID,
+                        text: surgeon.LastName + ', ' + surgeon.FirstName
                     }));
                 }
             });
