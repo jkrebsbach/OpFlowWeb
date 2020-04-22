@@ -90,21 +90,6 @@ define([
             );
         },
 
-        countSummaryByCard: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, order, successCallback) {
-            opflowXhr.post(
-                '/api/analytics/countSummaryByCard',
-                {
-                    specialtyId: specialtyId,
-                    surgeonId: surgeonId,
-                    roomGroupId: roomGroupId,
-                    cardId: cardId,
-                    cardCategoryId: cardCategoryId,
-                    order: order
-                },
-                successCallback
-            );
-        },
-
         trayConsolidation: function (specialtyId, trayId, maxSize, minCards, minConsolidationInstances, minTargetInstances,
             overlap, reallocation, effect, procedureGroup, group, successCallback) {
             opflowXhr.post(
@@ -480,21 +465,6 @@ define([
                     cardFilter: cardFilter,
                     surgeonFilter: surgeonFilter,
                     group: group
-                },
-                successCallback
-            );
-        },
-
-        countSummaryByCardExport: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, order, successCallback) {
-            opflowXhr.putFileRequest(
-                '/api/analytics/countSummaryByCard/PDF',
-                {
-                    specialtyId: specialtyId,
-                    surgeonId: surgeonId,
-                    roomGroupId: roomGroupId,
-                    cardId: cardId,
-                    cardCategoryId: cardCategoryId,
-                    order: order
                 },
                 successCallback
             );

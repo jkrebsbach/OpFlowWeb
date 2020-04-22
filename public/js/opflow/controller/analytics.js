@@ -140,17 +140,13 @@ define([
                 "Category": "Trays",
                 "Reports": [
                     { ReportID: 11, Name: "Count Summary", Description: "Use to determine how many counts have been performed for OPP and rationalization" },
-                    { ReportID: 12, Name: "Count Summary by Card", Description: "Use to determine how many counts have been performed for OPP and rationalization" },
-                    { ReportID: 13, Name: "Tray Consolidation", Description: "Use to create consolidation plan" },
-                    { ReportID: 14, Name: "Tray Rationalization", Description: "Use to see which trays need to be rationalized" },
-                    {
-                        ReportID: 15, Name: "Tray Scope Report",
-                        Description: "Use in consolidation to see whcih cards certain trays are on and rationalization to see the spread of counts across cards"
-                    },
-                    { ReportID: 16, Name: "Instrument Usage", Description: "Use to see usage over multiple cases" },
-                    { ReportID: 17, Name: "Tray Concordance Report", Description: "Use to compare instrument usages in trays across surgeons" },
-                    { ReportID: 18, Name: "Card Instrument Redundancy", Description: "Use to decide if instruments can be taken off trays commonly used together" },
-                    { ReportID: 19, Name: "Excess Inventory for Finalized Trays", Description: "Used to show total proposed instruments to remove from trays" }
+                    { ReportID: 12, Name: "Tray Consolidation", Description: "Use to create consolidation plan" },
+                    { ReportID: 13, Name: "Tray Rationalization", Description: "Use to see which trays need to be rationalized" },
+                    { ReportID: 14, Name: "Tray Scope Report", Description: "Use in consolidation to see whcih cards certain trays are on and rationalization to see the spread of counts across cards" },
+                    { ReportID: 15, Name: "Instrument Usage", Description: "Use to see usage over multiple cases" },
+                    { ReportID: 16, Name: "Tray Concordance Report", Description: "Use to compare instrument usages in trays across surgeons" },
+                    { ReportID: 17, Name: "Card Instrument Redundancy", Description: "Use to decide if instruments can be taken off trays commonly used together" },
+                    { ReportID: 18, Name: "Excess Inventory for Finalized Trays", Description: "Used to show total proposed instruments to remove from trays" }
                 ]
             },
             {
@@ -199,7 +195,6 @@ define([
             renderCountSampleDispersion(data);
             renderSupplyCount(data);
             renderCountDistribution(data);
-            renderCountSummaryByCard(data);
             renderTrayConsolidation(data);
             renderTrayRationalization(data);
             renderVendorTrayRationalization(data);
@@ -719,67 +714,6 @@ define([
                         download(data, filename, contentType);
                     });
             }
-        };
-
-    var renderCountSummaryByCard = function(data) {
-         var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
-        $countSummary.html(compiledCountSummary(data.Parameters));
-        $countSummary.find('.select2').select2({ width: '400px' })
-                .on('change', refreshCountSummaryByCardData);
-        
-        $countSummary.on('click', '.run-report', renderCountSummaryByCardData);
-    };
-
-    var refreshCountSummaryByCardData = function() {
-        var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
-        var specialtyId = $countSummary.find('.rationalization-specialty').val();
-        var surgeonId = $countSummary.find('.rationalization-surgeon').val();
-        
-        refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
-        refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
-        refreshProcedureGroup(specialtyId, $countSummary.find('.rationalization-card-category'));
-    };
-
-    var renderCountSummaryByCardData = function () {
-        var $target = $(this);
-        var $countSummary = $('#report-content').find('.embedded-report[data-report="Count Summary by Card"]');
-        var specialtyId = $countSummary.find('.rationalization-specialty').val();
-        var surgeonId = $countSummary.find('.rationalization-surgeon').val();
-        var roomGroupId = $countSummary.find('.rationalization-room-group').val();
-        var cardId = $countSummary.find('.rationalization-card').val();
-        var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
-        var order = $countSummary.find('.rationalization-order').val();
-        
-        var type = $target.data('type');
-        $('#please-wait-modal').modal('show');
-        if (type == 'PNG') {
-            analytics.countSummaryByCard(specialtyId,
-                surgeonId,
-                roomGroupId,
-                cardId,
-                cardCategoryId,
-                order,
-                function(data) {
-                    $('#please-wait-modal').modal('hide');
-
-                    var $report = $countSummary.find('.count-summary-pnl');
-                    $report.html(compiledReportOutputTemplate(data));
-                });
-        } else {
-            analytics.countSummaryByCardExport(specialtyId,
-                surgeonId,
-                roomGroupId,
-                cardId,
-                cardCategoryId,
-                order,
-                function(data) {
-                    $('#please-wait-modal').modal('hide');
-
-                    var filename = 'Count Summary by Card.pdf';
-                    var contentType = 'data: application/pdf';
-                    download(data, filename, contentType);
-                });
-        }
         };
 
         var renderTrayConsolidation = function (data) {
