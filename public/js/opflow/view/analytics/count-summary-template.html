@@ -17,6 +17,14 @@
             {{/each}}
         </select>
     </div>
+    <div class="col col-2 col-lg-2">
+        Order By
+        <select class="rationalization-order select2">
+            <option value="count">Tray Count High/Low</option>
+            <option value="specialty">Specialty</option>
+            <option value="card">Card</option>
+        </select>
+    </div>
 </div>
 <div class="row">
     <div class="col col-2 col-lg-2">
@@ -33,10 +41,9 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
-        Order By
-        <select class="rationalization-order select2">
-            <option value="count">Tray Count High/Low</option>
-            <option value="specialty">Specialty</option>
+        Group By
+        <select class="rationalization-group select2">
+            <option value="specialty">Card</option>
             <option value="card">Card</option>
         </select>
     </div>
