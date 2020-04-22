@@ -100,14 +100,14 @@ define([
             $('#root-required').on('click', '#save-required-item-btn', saveEditItem);
             $('#root-required').on('click', '#add-item-btn', showAddItemModal);
             $('#root-required').on('click', '#add-card-btn', showAddCardModal);
-            $('#root-required').on('click', '.delete-comparable', deleteComparable);
+            $('#root-required').on('click', '.delete-comparable', deleteComparableItem);
             $('#root-required').on('click', '.comparable-item-add', showAddComparableModal);
             $('#root-required').on('click', '.sort-arrow', sortRequired);
 
             $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
             $('#root-tray').on('click', '.delete-item', deleteTrayItem);
             $('#root-tray').on('click', '#save-tray-item-btn', saveEditTrayItem);
-            $('#root-tray').on('click', '.delete-comparable', deleteComparable);
+            $('#root-tray').on('click', '.delete-comparable', deleteComparableInstrument);
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
             $('#root-tray').on('click', '.sort-arrow', sortTray);
 
@@ -1016,20 +1016,32 @@ define([
             });
         };
 
-        var deleteComparable = function (e) {
+        var deleteComparableItem = function (e) {
             e.preventDefault();
-
-            var itemType = $(this).data('type');
-            var itemId = $(this).data('id');
-            var comparableItemId = $(this).data('comparable');
-
+            var comparableItemId = $(this).data('id');
+            
             var proceed = confirm('Remove this comparable item?');
 
             if (!proceed) {
                 return;
             }
 
-            item.deleteComparableItem(itemType, itemId, comparableItemId, function (data) {
+            item.deleteComparableItem(comparableItemId, function (data) {
+                refreshPage();
+            });
+        };
+
+        var deleteComparableInstrument = function (e) {
+            e.preventDefault();
+            var comparableInstrumentId = $(this).data('id');
+
+            var proceed = confirm('Remove this comparable instrument?');
+
+            if (!proceed) {
+                return;
+            }
+
+            item.deleteComparableInstrument(comparableInstrumentId, function (data) {
                 refreshPage();
             });
         };

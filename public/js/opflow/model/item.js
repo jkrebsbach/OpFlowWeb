@@ -108,12 +108,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        deleteComparableItem: function (itemType, itemId, comparableItemId, successCallback) {
+        deleteComparableItem: function (comparableItemId, successCallback) {
             opflowXhr.delete(
                 '/api/item/comparableItem?' + $.param({
-                    itemType: itemType,
-                    itemId: itemId,
                     comparableItemId: comparableItemId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
+        deleteComparableInstrument: function (comparableInstrumentId, successCallback) {
+            opflowXhr.delete(
+                '/api/item/comparableInstrument?' + $.param({
+                    comparableInstrumentId: comparableInstrumentId
                 }),
                 {
                 },
