@@ -587,9 +587,9 @@ define(['jquery',
             
             var result = new Array();
             $.each(scheduleData, function (idx, surgery) {
-                if ((priority == '' || surgery.ProposalStatus == priorityFilter) &&
-                    (priority == '' || surgery.SurgeonStatus == priorityFilter) &&
-                    (priority == '' || surgery.AuditStatus == priorityFilter))
+                if ((priority == '' || surgery.ProposalStatus == priority) &&
+                    (priority == '' || surgery.SurgeonStatus == priority) &&
+                    (priority == '' || surgery.AuditStatus == priority))
                     result.push(surgery);
             });
 
