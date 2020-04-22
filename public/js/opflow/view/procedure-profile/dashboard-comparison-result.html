@@ -6,6 +6,7 @@
             <th class="col-sm-1">Category</th>
             <th class="col-sm-1">Tray Quantity</th>
             <th class="col-sm-1">Avg Usage</th>
+            <th class="col-sm-1">Max Usage</th>
             <th class="col-sm-1">Reason</th>
             {{#each Categories}}
             <th class="col-sm-1">{{this}}</th>
@@ -20,6 +21,7 @@
             <td class="col-sm-1">{{Category}}</td>
             <td class="col-sm-1">{{TrayQuantity}}</td>
             <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
+            <td class="col-sm-1">{{MaxUsage}}</td>
             <td class="col-sm-1">{{Reason}}</td>
             {{#each Results}}
             <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
