@@ -61,12 +61,12 @@
     <div class="col-sm-6">
         <select id="location-filter-select" class="select2" multiple="multiple">
             {{#each Locations}}
-            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            <option value="{{LocationID}}">{{LocationName}}</option>
             {{/each}}
         </select>
     </div>
     <div class="col-sm-2">
-        <a href="#" class="add-card-category" title="Add procedure group"><em class="fa fa-plus"></em></a>
+        <button id="refresh-profile-btn" class="btn btn-info">Refresh</button>
     </div>
 </div>
 

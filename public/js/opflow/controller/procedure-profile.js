@@ -66,6 +66,7 @@ define([
             $('#procedure-profile-list').on('click', '.procedure-edit-btn', loadProcedureProfile);
 
             $('#summary-pnl').on('click', '#summary-save-profile-btn', saveProcedureProfile);
+            $('#summary-pnl').on('click', '#refresh-profile-btn', refreshPage);
             $('#summary-pnl').on('click', '.add-specialty', addProcedureSpecialty);
             $('#summary-pnl').on('click', '.remove-specialty', removeProcedureSpecialty);
             $('#summary-pnl').on('click', '.add-card-category', addCardCategory);
@@ -142,6 +143,8 @@ define([
         var refreshPage = function () {
             $('#please-wait-modal').modal('show');
 
+            // track persistent fields
+            var locationFilter = $('#location-filter-select').val();
             procedureProfile.getProcedureProfile(procedureProfileId, function (data) {
 
                 $('#summary-pnl').html(compiledSummary(data));
@@ -193,6 +196,9 @@ define([
                     runProfileTrayAlignmentReport();
                     runProfileSupplyAlignmentReport();
                 }
+
+                // restore persistent fields
+                $('#location-filter-select').val(locationFilter);
 
                 $.each($('select.initializable'),
                     function (index, select) {
