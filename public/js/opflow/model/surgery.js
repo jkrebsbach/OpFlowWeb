@@ -243,11 +243,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        searchCases: function (surgeonUserId, roomGroupId, roomId, procedureId, countStatus,
+        searchCases: function (specialtyId, surgeonUserId, roomGroupId, roomId, procedureId, countStatus,
             begDate, endDate, successCallback) {
             opflowXhr.post(
                 '/api/surgery/searchCases',
                 {
+                    specialtyId: specialtyId,
                     surgeonUserId: surgeonUserId,
                     roomGroupId: roomGroupId,
                     roomId: roomId,

@@ -29,7 +29,6 @@
         <a href="#" class="add-specialty" title="Add service line"><em class="fa fa-plus"></em></a>
     </div>
 </div>
-<div id="secondary-specialty-pnl"></div>
 <div class="row">
     <div class="col-sm-4">
         Procedure Group
@@ -54,6 +53,22 @@
     </div>
 </div>
 <button id="summary-save-profile-btn" class="btn btn-info">Save Procedure Profile</button>
+<hr />
+<div class="row">
+    <div class="col-sm-4">
+        Location Filter
+    </div>
+    <div class="col-sm-6">
+        <select id="location-filter-select" class="select2" multiple="multiple">
+            {{#each Locations}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-2">
+        <a href="#" class="add-card-category" title="Add procedure group"><em class="fa fa-plus"></em></a>
+    </div>
+</div>
 
 <div id="secondary-service-line" style="display:none;">
     <div class="input-group">

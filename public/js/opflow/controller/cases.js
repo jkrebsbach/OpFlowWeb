@@ -514,6 +514,7 @@ define(['jquery',
             }
 
             surgery.searchCases(
+                specialtyId,
                 surgeonId,
                 roomGroupId,
                 roomId,
