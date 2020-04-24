@@ -98,6 +98,7 @@ define([
 
             $('#root-required').on('click', '.delete-item', deleteItem);
             $('#root-required').on('click', '#save-required-item-btn', saveEditItem);
+            $('#root-required').on('click', '#export-required-item-btn', exportItemCsv);
             $('#root-required').on('click', '#add-item-btn', showAddItemModal);
             $('#root-required').on('click', '#add-card-btn', showAddCardModal);
             $('#root-required').on('click', '.delete-comparable', deleteComparableItem);
@@ -107,6 +108,7 @@ define([
             $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
             $('#root-tray').on('click', '.delete-item', deleteTrayItem);
             $('#root-tray').on('click', '#save-tray-item-btn', saveEditTrayItem);
+            $('#root-tray').on('click', '#export-tray-item-btn', exportTrayCsv);
             $('#root-tray').on('click', '.delete-comparable', deleteComparableInstrument);
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
             $('#root-tray').on('click', '.sort-arrow', sortTray);
@@ -1080,7 +1082,6 @@ define([
                 refreshPage();
             });
         };
-
         var saveEditTrayItem = function (e) {
             e.preventDefault();
 
@@ -1115,6 +1116,30 @@ define([
             procedureProfile.updateProcedureProfileTrayInstrument(procedureProfileId, items, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
+            });
+        };
+        var exportItemCsv = function (e) {
+            e.preventDefault();
+
+            $('#please-wait-modal').modal('show');
+            procedureProfile.exportProcedureProfileTrayInstrument(procedureProfileId, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                var filename = 'ProposedItems.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
+            });
+        };
+        var exportTrayCsv = function (e) {
+            e.preventDefault();
+
+            $('#please-wait-modal').modal('show');
+            procedureProfile.exportProcedureProfileTrayInstrument(procedureProfileId, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                var filename = 'ProposedTray.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
             });
         };
 

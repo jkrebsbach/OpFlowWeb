@@ -208,6 +208,24 @@ define([
                 );
             },
 
+            exportProcedureProfileItem: function (procedureProfileId, successCallback) {
+                opflowXhr.get(
+                    '/api/procedureProfile/csvItem/' + procedureProfileId,
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            exportProcedureProfileTrayInstrument: function (procedureProfileId, successCallback) {
+                opflowXhr.get(
+                    '/api/procedureProfile/csvTray/' + procedureProfileId,
+                    {
+                    },
+                    successCallback
+                );
+            },
+
             getProcedureProfileSupplyAlignment: function (procedureProfileId, cardId, trayId, orderBy, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileSupplyAlignment/' + procedureProfileId,
