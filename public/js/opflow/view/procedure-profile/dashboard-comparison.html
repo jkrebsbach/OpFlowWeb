@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col-sm-3">Service Line</div>
     <div class="col-sm-9">
-        <select id="comparison-specialty" class="select2 initializable" 
+        <select id="comparison-specialty" class="select2 initializable"
                 data-original-value="{{#each ProcedureProfile.Specialties}}{{SpecialtyID}},{{/each}}" multiple="multiple">
             {{#each Specialties}}
             <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
@@ -23,9 +23,18 @@
     <div class="col-sm-3">Surgeon</div>
     <div class="col-sm-9">
         <select id="comparison-surgeon" class="select2" multiple="multiple">
-            <option value=""></option>
             {{#each Surgeons}}
             <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">Proposed Tray</div>
+    <div class="col-sm-9">
+        <select id="comparison-proposal" class="select2" multiple="multiple">
+            {{#each Proposed}}
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>

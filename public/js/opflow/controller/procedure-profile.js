@@ -712,9 +712,10 @@ define([
             var specialtyId = $('#comparison-specialty').val();
             var cardCategoryId = $('#comparison-card-category').val();
             var surgeonId = $('#comparison-surgeon').val();
+            var proposalId = $('#comparison-proposal').val();
 
             $('#please-wait-modal').modal('show');
-            procedureProfile.getDashboardComparison(procedureProfileId, specialtyId, cardCategoryId, surgeonId, function (data) {
+            procedureProfile.getDashboardComparison(procedureProfileId, specialtyId, cardCategoryId, surgeonId, proposalId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 $('#dashboard-comparison-result-pnl').html(compiledDashboardComparisonResult(data));

@@ -8,6 +8,9 @@
             <th class="col-sm-1">Avg Usage</th>
             <th class="col-sm-1">Max Usage</th>
             <th class="col-sm-1">Reason</th>
+            {{#each ProposedTrays}}
+            <th class="col-sm-1">{{this}}</th>
+            {{/each}}
             {{#each Categories}}
             <th class="col-sm-1">{{this}}</th>
             {{/each}}
@@ -23,6 +26,9 @@
             <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
             <td class="col-sm-1">{{MaxUsage}}</td>
             <td class="col-sm-1">{{Reason}}</td>
+            {{#each Proposals}}
+            <td class="col-sm-1">{{Quantity}}</td>
+            {{/each}}
             {{#each Results}}
             <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
             {{/each}}
