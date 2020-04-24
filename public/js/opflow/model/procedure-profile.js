@@ -209,7 +209,7 @@ define([
             },
 
             exportProcedureProfileItem: function (procedureProfileId, successCallback) {
-                opflowXhr.get(
+                opflowXhr.getFile(
                     '/api/procedureProfile/csvItem/' + procedureProfileId,
                     {
                     },
@@ -218,7 +218,7 @@ define([
             },
 
             exportProcedureProfileTrayInstrument: function (procedureProfileId, successCallback) {
-                opflowXhr.get(
+                opflowXhr.getFile(
                     '/api/procedureProfile/csvTray/' + procedureProfileId,
                     {
                     },
