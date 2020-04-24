@@ -28,6 +28,11 @@
                 <a href="#" class="sort-arrow" data-sort-by="AvgUsed" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
             <th>
+                MAx Used
+                <a href="#" class="sort-arrow" data-sort-by="MaxUsed" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="MaxUsed" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
                 Quantity
                 <a href="#" class="sort-arrow" data-sort-by="Quantity" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
                 <a href="#" class="sort-arrow" data-sort-by="Quantity" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
@@ -56,6 +61,9 @@
                 {{formatNumber AvgUsed 2}}
             </td>
             <td>
+                {{MaxUsed}}
+            </td>
+            <td>
                 <input class="item-qty form-control" type="number" value="{{Quantity}}" />
             </td>
             <td>
@@ -68,7 +76,7 @@
             <td colspan="2">Comparable Instrument - {{TrayName}} - {{ItemDescription}}</td>
             <td>{{InstrumentNbr}}</td>
             <td>{{Manufacturer}}</td>
-            <td colspan="2"></td>
+            <td colspan="3"></td>
             <td>
                 <a href="#" class="delete-comparable" title="Remove this comparable item" data-id="{{ComparableInstrumentID}}" data-type="I"><em class="fa fa-trash"></em></a>
             </td>
@@ -78,12 +86,12 @@
 
         <tr class="lightgray">
             <td colspan="4">{{Category}} - SubTotal</td>
-            <td colspan="2">{{Quantity}}</td>
+            <td colspan="4">{{Quantity}}</td>
         </tr>
         {{/each}}
         <tr>
             <td colspan="4">Grand Total</td>
-            <td colspan="2">{{ProcedureProfile.Quantity}}</td>
+            <td colspan="4">{{ProcedureProfile.Quantity}}</td>
         </tr>
     </tbody>
 </table>
