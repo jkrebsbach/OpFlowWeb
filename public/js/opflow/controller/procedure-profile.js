@@ -1122,7 +1122,7 @@ define([
             e.preventDefault();
 
             $('#please-wait-modal').modal('show');
-            procedureProfile.exportProcedureProfileTrayInstrument(procedureProfileId, function (data) {
+            procedureProfile.exportProcedureProfileItem(procedureProfileId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 var filename = 'ProposedItems.csv';
