@@ -33,7 +33,7 @@ requirejs.config({
         bootstrap: '../vendor/bootstrap/dist/js/bootstrap',
         slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'
     },
-    urlArgs: 'v=1.140',
+    urlArgs: 'v=1.141',
     shim: {
         bootstrap: { deps: ['jquery'] },
         venn: { deps: ['d3'] },
