@@ -93,7 +93,7 @@
         {{ProcedureProfile.NbrAudits}}
     </div>
 </div>
-<h4>Associations</h4>
+<h4>Tray Usage</h4>
 <div class="row">
     <table class="table">
         <thead>
@@ -104,11 +104,30 @@
             </tr>
         </thead>
         <tbody>
-            {{#each TrayUsage}}
+            {{#each ProcedureProfile.TrayUsage}}
             <tr>
                 <td>{{TrayName}}</td>
                 <td>{{CardCount}}</td>
                 <td>{{SurgeonCount}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+<h4>Associated Trays</h4>
+<div class="row">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tray</th>
+                <th>Card</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each ProcedureProfile.AssociatedTrays}}
+            <tr>
+                <td>{{TrayName}}</td>
+                <td>{{CardName}}</td>
             </tr>
             {{/each}}
         </tbody>
@@ -121,7 +140,7 @@
         <select class="form-control card-select">
             <option value=""></option>
             {{#each Cards}}
-                <option value="{{CardID}}">{{OwnerLastName}} - {{CardDescription}}</option>
+            <option value="{{CardID}}">{{OwnerLastName}} - {{CardDescription}}</option>
             {{/each}}
         </select>
         <span class="input-group-addon">

@@ -52,6 +52,7 @@ define([
         var _proposed;
         var _cards;
         var _surgeons;
+        var _locationFilter;
 
         var requiredSortField = null;
         var requiredSortDir = null;
@@ -144,8 +145,8 @@ define([
             $('#please-wait-modal').modal('show');
 
             // track persistent fields
-            var locationFilter = $('#location-filter-select').val();
-            procedureProfile.getProcedureProfile(procedureProfileId, locationFilter, function (data) {
+            _locationFilter = $('#location-filter-select').val();
+            procedureProfile.getProcedureProfile(procedureProfileId, _locationFilter, function (data) {
 
                 $('#summary-pnl').html(compiledSummary(data));
 
@@ -198,7 +199,7 @@ define([
                 }
 
                 // restore persistent fields
-                $('#location-filter-select').val(locationFilter);
+                $('#location-filter-select').val(_locationFilter);
 
                 $.each($('select.initializable'),
                     function (index, select) {
@@ -281,10 +282,12 @@ define([
                 }
             });
 
-            procedureProfile.saveProcedureProfile(procedureProfileId, profileName, cardCategories, specialties, function (data) {
+            $('#please-wait-modal').modal('show');
+            procedureProfile.saveProcedureProfile(procedureProfileId, profileName, _locationFilter, cardCategories, specialties, function (data) {
                 if (procedureProfileId == null) {
                     window.location.replace('procedure-profile.html?procedureProfileId=' + data);
                 } else {
+                    $('#please-wait-modal').modal('hide');
                     alert('Saved');
                 }
             });
@@ -296,7 +299,7 @@ define([
             var profileCards = new Array();
             var profileTrays = new Array();
             var profileProposals = new Array();
-
+            
             $.each($('#profile-card-pnl').find('.card-select'), function (idx, dom) {
                 var cardId = $(dom).val();
                 if (cardId != '')
@@ -314,7 +317,9 @@ define([
                 }
             });
 
-            procedureProfile.updateProcedureProfileDashboard(procedureProfileId, profileCards, profileTrays, profileProposals, function (data) {
+            $('#please-wait-modal').modal('show');
+            procedureProfile.updateProcedureProfileDashboard(procedureProfileId, _locationFilter, profileCards, profileTrays, profileProposals, function (data) {
+                $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
         };
@@ -633,8 +638,7 @@ define([
         var loadItems = function (itemType, $item) {
             $item.empty();
 
-            var locationFilter = $('#location-filter-select').val();
-            procedureProfile.getItems(locationFilter, function (data) {
+            procedureProfile.getItems(_locationFilter, function (data) {
                 var option = '';
                 for (var i = 0; i < data.length; i++) {
                     option += '<option value="' + data[i].ItemID + '">' + data[i].ItemDescription + '</option>';
@@ -740,7 +744,7 @@ define([
                 return;
             }
 
-            procedureProfile.getProcedureProfileCompare(procedureProfileId, cardArray, trays, function (data) {
+            procedureProfile.getProcedureProfileCompare(procedureProfileId, _locationFilter, cardArray, trays, function (data) {
                 $('#compare-card-pnl').html(compiledCardComparisonList(data));
             });
         };
@@ -748,6 +752,7 @@ define([
         var associateCard = function () {
             var profileCards = new Array();
             var profileTrays = new Array();
+
             $.each($('.card-compare-select'), function (idx, dom) {
                 var $card = $(dom);
                 if ($card.val() != '') {
@@ -788,7 +793,7 @@ define([
                 }
             });
             
-            procedureProfile.updateProcedureProfileDashboard(procedureProfileId, profileCards, profileTrays, profileProposals, function (data) {
+            procedureProfile.updateProcedureProfileDashboard(procedureProfileId, _locationFilter, profileCards, profileTrays, profileProposals, function (data) {
                 refreshPage();
             });
         };
@@ -817,7 +822,7 @@ define([
 
             $('#venn-canvas').find('.venn-data,.venn-header').remove();
 
-            procedureProfile.getProcedureProfileVenn(procedureProfileId, cardList, trayList, function (data) {
+            procedureProfile.getProcedureProfileVenn(procedureProfileId, _locationFilter, cardList, trayList, function (data) {
                 $('#venn-summary').html(compiledVennDiagramDetail(data));
 
                 vennProposedString(200, data.Proposed, 'venn-data venn-proposed');

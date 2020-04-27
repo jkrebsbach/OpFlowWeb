@@ -59,13 +59,14 @@ define([
                 );
             },
 
-            saveProcedureProfile: function (procedureProfileId, profileName, cardCategories, specialtyId, successCallback) {
+            saveProcedureProfile: function (procedureProfileId, profileName, locationFilter, cardCategories, specialtyId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfile?' + $.param({
                         ProcedureProfileID: procedureProfileId
                     }),
                     {
                         ProfileName: profileName,
+                        LocationFilter: locationFilter,
                         CardCategoryID: cardCategories,
                         SpecialtyID: specialtyId
                     },
@@ -169,12 +170,13 @@ define([
                 );
             },
 
-            updateProcedureProfileDashboard: function (procedureProfileId, cards, trays, proposals, successCallback) {
+            updateProcedureProfileDashboard: function (procedureProfileId, locationFilter, cards, trays, proposals, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileDashboard?' + $.param({
                         ProcedureProfileID: procedureProfileId
                     }),
                     {
+                        locationFilter: locationFilter,
                         cards: cards,
                         trays: trays,
                         proposals: proposals
@@ -281,12 +283,13 @@ define([
                 );
             },
 
-            getProcedureProfileCompare: function (procedureProfileId, cards, trays, successCallback) {
+            getProcedureProfileCompare: function (procedureProfileId, locationFilter, cards, trays, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileCompare?' + $.param({
                         procedureProfileId: procedureProfileId
                     }),
                     {
+                        locationFilter: locationFilter,
                         cards: cards,
                         trays: trays
                     },
@@ -294,12 +297,13 @@ define([
                 );
             },
 
-            getProcedureProfileVenn: function (procedureProfileId, cards, trays, successCallback) {
+            getProcedureProfileVenn: function (procedureProfileId, locationFilter, cards, trays, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileVenn?' + $.param({
                         procedureProfileId: procedureProfileId
                     }),
                     {
+                        locationFilter: locationFilter,
                         cards: cards,
                         trays: trays
                     },
