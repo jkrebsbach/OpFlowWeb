@@ -119,12 +119,11 @@ define([
                 );
             },
 
-            addProcedureProfileTray: function (procedureProfileId, trayItemId, trayType, successCallback) {
+            addProcedureProfileTray: function (procedureProfileId, trayItemId, successCallback) {
                 opflowXhr.put(
                     '/api/procedureProfile/procedureProfileTray?' + $.param({
                         ProcedureProfileID: procedureProfileId,
-                        TrayItemId: trayItemId,
-                        TrayType: trayType
+                        TrayItemId: trayItemId
                     }),
                     {
                     },
@@ -223,7 +222,7 @@ define([
 
             downloadImportSample: function (successCallback) {
                 opflowXhr.getFile(
-                    '/api/procedureProfile/trayImportSample',
+                    '/api/administration/sample/3',
                     {
                     },
                     successCallback

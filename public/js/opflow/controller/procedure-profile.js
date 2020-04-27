@@ -981,9 +981,8 @@ define([
             var trayItemId = $('#add-tray-select').val();
 
             $('#add-tray-modal').modal('hide');
-            var trayType = 'P';
-
-            procedureProfile.addProcedureProfileTray(procedureProfileId, trayItemId, trayType, function (data) {
+            
+            procedureProfile.addProcedureProfileTray(procedureProfileId, trayItemId, function (data) {
                 refreshPage();
             });
         };
