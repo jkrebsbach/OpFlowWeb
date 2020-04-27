@@ -95,6 +95,7 @@ define([
             $('#add-comparable-instrument-modal').on('click', '.save-comparable-btn', saveAddComparableInstrument);
             $('#add-comparable-instrument-modal').on('click', '.create-new-comparable-btn', showCreateComparable);
             $('#add-tray-modal').on('click', '#save-tray-btn', importTray);
+            $('#import-tray-modal').on('click', '#import-tray-btn', importTrayCsv);
 
             $('#root-procedure').on('click', '.delete-procedure', deleteProcedure);
 
@@ -108,6 +109,8 @@ define([
             $('#root-required').on('click', '.sort-arrow', sortRequired);
 
             $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
+            $('#root-tray').on('click', '.import-tray-btn', showImportFileModal);
+            $('#root-tray').on('click', '.import-sample-btn', downloadImportSample);
             $('#root-tray').on('click', '.delete-item', deleteTrayItem);
             $('#root-tray').on('click', '#save-tray-item-btn', saveEditTrayItem);
             $('#root-tray').on('click', '#export-tray-item-btn', exportTrayCsv);
@@ -615,6 +618,22 @@ define([
             });
         };
 
+        var showImportFileModal = function (e) {
+            e.preventDefault();
+
+            $('#import-tray-modal').modal('show');
+        };
+
+        var downloadImportSample = function (e) {
+            e.preventDefault();
+
+            procedureProfile.downloadImportSample(function (data) {
+                var filename = 'TrayImportSample.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
+            });
+        };
+
         var sortRequired = function (e) {
             e.preventDefault();
 
@@ -965,6 +984,31 @@ define([
             var trayType = 'P';
 
             procedureProfile.addProcedureProfileTray(procedureProfileId, trayItemId, trayType, function (data) {
+                refreshPage();
+            });
+        };
+
+        var importTrayCsv = function () {
+            var trayItemId = $('#add-tray-select').val();
+
+            var fileSource = $('#import-file-source')[0];
+
+            if (fileSource.files.length == 0) {
+                alert('Please select a file to import');
+                return;
+            }
+
+            var file = fileSource.files[0];
+
+            var formData = new FormData();
+            formData.append('filename', file, file.name);
+
+            $('#import-tray-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
+            procedureProfile.importTrayCsv(procedureProfileId, formData, function (data) {
+                $('#please-wait-modal').modal('hide');
+
                 refreshPage();
             });
         };

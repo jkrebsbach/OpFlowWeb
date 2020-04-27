@@ -221,6 +221,26 @@ define([
                 );
             },
 
+            downloadImportSample: function (successCallback) {
+                opflowXhr.getFile(
+                    '/api/procedureProfile/trayImportSample',
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            importTrayCsv: function (procedureProfileId, filePayload, successCallback) {
+                opflowXhr.putFile(
+                    '/api/administration/trayImportCsv?' + $.param(
+                        {
+                            procedureProfileId: procedureProfileId
+                        }),
+                    filePayload,
+                    successCallback
+                );
+            },
+
             exportProcedureProfileItem: function (procedureProfileId, successCallback) {
                 opflowXhr.getFile(
                     '/api/procedureProfile/csvItem/' + procedureProfileId,
