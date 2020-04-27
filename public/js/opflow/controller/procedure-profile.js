@@ -145,7 +145,7 @@ define([
 
             // track persistent fields
             var locationFilter = $('#location-filter-select').val();
-            procedureProfile.getProcedureProfile(procedureProfileId, function (data) {
+            procedureProfile.getProcedureProfile(procedureProfileId, locationFilter, function (data) {
 
                 $('#summary-pnl').html(compiledSummary(data));
 
@@ -633,23 +633,14 @@ define([
         var loadItems = function (itemType, $item) {
             $item.empty();
 
-            if (itemType == 'I') {
-                item.getInstruments(function (data) {
-                    var option = '';
-                    for (var i = 0; i < data.length; i++) {
-                        option += '<option value="' + data[i].ItemID + '">' + data[i].ItemDescription + '</option>';
-                    }
-                    $item.append(option);
-                });
-            } else {
-                item.find(null, null, 0, function (data) {
-                    var option = '';
-                    for (var i = 0; i < data.length; i++) {
-                        option += '<option value="' + data[i].ItemID + '">' + data[i].ItemDescription + '</option>';
-                    }
-                    $item.append(option);
-                });
-            }
+            var locationFilter = $('#location-filter-select').val();
+            procedureProfile.getItems(locationFilter, function (data) {
+                var option = '';
+                for (var i = 0; i < data.length; i++) {
+                    option += '<option value="' + data[i].ItemID + '">' + data[i].ItemDescription + '</option>';
+                }
+                $item.append(option);
+            });
         };
 
         var loadTrays = function ($tray, $item) {

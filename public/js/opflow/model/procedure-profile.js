@@ -39,11 +39,21 @@ define([
                 );
             },
 
-            getProcedureProfile: function (procedureProfileId, successCallback) {
-                opflowXhr.get(
-                    '/api/procedureProfile/procedureProfile',
+            getProcedureProfile: function (procedureProfileId, locationFilter, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfile/' + procedureProfileId,
                     {
-                        procedureProfileId: procedureProfileId
+                        locationFilter
+                    },
+                    successCallback
+                );
+            },
+
+            getItems: function (locationFilter, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/items',
+                    {
+                        locationFilter
                     },
                     successCallback
                 );
