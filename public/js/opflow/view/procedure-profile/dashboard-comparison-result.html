@@ -20,6 +20,15 @@
         </tr>
     </thead>
     <tbody>
+        {{#each Results}}
+        <tr>
+            <td class="col-sm-2">{{CategoryName}}</td>
+            <td class="col-sm-2"></td>
+            <td class="col-sm-1"></td>
+            <td class="col-sm-1"></td>
+            <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
+            <td class="col-sm-1">{{MaxUsage}}</td>
+        </tr>
         {{#each Groups}}
         <tr>
             <td class="col-sm-2">{{TrayName}}</td>
@@ -39,6 +48,7 @@
             <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
             {{/each}}
         </tr>
+        {{/each}}
         {{/each}}
     </tbody>
 </table>
