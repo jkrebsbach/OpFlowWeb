@@ -231,7 +231,7 @@ define([
 
             importTrayCsv: function (procedureProfileId, filePayload, successCallback) {
                 opflowXhr.putFile(
-                    '/api/administration/trayImportCsv?' + $.param(
+                    '/api/procedureProfile/trayImportCsv?' + $.param(
                         {
                             procedureProfileId: procedureProfileId
                         }),
