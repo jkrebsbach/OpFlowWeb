@@ -142,7 +142,7 @@ define([
                     { ReportID: 11, Name: "Count Summary", Description: "Use to determine how many counts have been performed for OPP and rationalization" },
                     { ReportID: 12, Name: "Tray Consolidation", Description: "Use to create consolidation plan" },
                     { ReportID: 13, Name: "Tray Rationalization", Description: "Use to see which trays need to be rationalized" },
-                    { ReportID: 14, Name: "Tray Scope Report", Description: "Use in consolidation to see whcih cards certain trays are on and rationalization to see the spread of counts across cards" },
+                    { ReportID: 14, Name: "Tray Scope Report", Description: "Use in consolidation to see which cards certain trays are on and rationalization to see the spread of counts across cards" },
                     { ReportID: 15, Name: "Instrument Usage", Description: "Use to see usage over multiple cases" },
                     { ReportID: 16, Name: "Tray Concordance Report", Description: "Use to compare instrument usages in trays across surgeons" },
                     { ReportID: 17, Name: "Card Instrument Redundancy", Description: "Use to decide if instruments can be taken off trays commonly used together" },

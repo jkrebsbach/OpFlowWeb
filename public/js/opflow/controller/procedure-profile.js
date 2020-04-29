@@ -257,14 +257,6 @@ define([
             $('[href="#root-dashboard"]').tab('show');
         };
 
-        //var updateProcedureGroup = function (e) {
-        //    var cardCategoryId = $('#compare-procedure-group-select').val();
-
-        //    $('#procedure-group-select').val(cardCategoryId);
-
-        //    saveProcedureProfile();
-        //};
-
         var saveProcedureProfile = function () {
             var profileName = $('#procedure-name').val();
             var specialties = new Array();
