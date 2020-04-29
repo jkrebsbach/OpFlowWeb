@@ -249,10 +249,11 @@ define([
                 );
             },
 
-            exportProcedureProfileTrayInstrument: function (procedureProfileId, successCallback) {
+            exportProcedureProfileTrayInstrument: function (procedureProfileId, locationId, successCallback) {
                 opflowXhr.getFile(
                     '/api/procedureProfile/csvTray/' + procedureProfileId,
                     {
+                        locationId: locationId
                     },
                     successCallback
                 );

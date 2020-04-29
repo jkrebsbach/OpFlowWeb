@@ -48,6 +48,7 @@ define([
         var compiledReportTemplate = hbr.compile(reportTemplate);
         var compiledHorizontalReportTemplate = hbr.compile(horizontalReportTemplate);
 
+        var _locations;
         var _trays;
         var _proposed;
         var _cards;
@@ -114,6 +115,7 @@ define([
             $('#root-tray').on('click', '.delete-item', deleteTrayItem);
             $('#root-tray').on('click', '#save-tray-item-btn', saveEditTrayItem);
             $('#root-tray').on('click', '#export-tray-item-btn', exportTrayCsv);
+            $('#export-procedure-profile-modal').on('click', '#export-profile-btn', downloadProfileCsv);
             $('#root-tray').on('click', '.delete-comparable', deleteComparableInstrument);
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
             $('#root-tray').on('click', '.sort-arrow', sortTray);
@@ -153,6 +155,7 @@ define([
 
                 $('#summary-pnl').html(compiledSummary(data));
 
+                _locations = data.Locations;
                 _trays = data.Trays;
                 _proposed = data.Proposed;
                 _cards = data.Cards;
@@ -1179,8 +1182,24 @@ define([
         var exportTrayCsv = function (e) {
             e.preventDefault();
 
+            var $locationFilter = $('#export-profile-location-select');
+            $locationFilter.empty();
+
+            $.each(_locations, function (idx, location) {
+                var option = '<option value="' + location.LocationID + '">' + location.LocationName + '</option>';
+                $locationFilter.append(option);
+            });
+
+            $('#export-procedure-profile-modal').modal('show');            
+        };
+        var downloadProfileCsv = function (e) {
+            e.preventDefault();
+
+            var locationId = $('#export-profile-location-select').val();
+
+            $('#export-procedure-profile-modal').modal('hide'); 
             $('#please-wait-modal').modal('show');
-            procedureProfile.exportProcedureProfileTrayInstrument(procedureProfileId, function (data) {
+            procedureProfile.exportProcedureProfileTrayInstrument(procedureProfileId, locationId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 var filename = 'ProposedTray.csv';
