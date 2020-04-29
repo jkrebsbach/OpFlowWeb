@@ -92,7 +92,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        addComparableInstrument: function (status, instrumentId, trayId, relatedInstrumentId, relatedTrayId, instrumentName, successCallback) {
+        addComparableInstrument: function (status, instrumentId, trayId, relatedInstrumentId, relatedTrayId, successCallback) {
             opflowXhr.put(
                 '/api/item/comparableInstrument?' + $.param({
                     trayId: trayId,
@@ -101,8 +101,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 {
                     status: status,
                     relatedTrayId: relatedTrayId,
-                    relatedInstrumentId: relatedInstrumentId,
-                    itemName: instrumentName
+                    relatedInstrumentId: relatedInstrumentId
                 },
                 successCallback
             );

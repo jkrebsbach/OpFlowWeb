@@ -59,6 +59,16 @@ define([
                 );
             },
 
+            getTrayItems: function (trayId, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/trayItems',
+                    {
+                        trayId
+                    },
+                    successCallback
+                );
+            },
+
             saveProcedureProfile: function (procedureProfileId, profileName, locationFilter, cardCategories, specialtyId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfile?' + $.param({

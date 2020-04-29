@@ -672,7 +672,6 @@ define([
         var loadTrays = function ($tray, $item) {
             $tray.empty();
 
-            $tray.append('<option value="">Select tray</option>');
             var option = '';
             for (var i = 0; i < _trays.length; i++) {
                 option += '<option value="' + _trays[i].ItemID + '">' + _trays[i].ItemDescription + '</option>';
@@ -693,10 +692,12 @@ define([
             if ($tray.val() == '')
                 return;
 
-            item.getTrayItems($tray.val(), function (data) {
+            procedureProfile.getTrayItems($tray.val(), function (data) {
                 var option = '';
                 for (var i = 0; i < data.length; i++) {
-                    option += '<option value="' + data[i].InstrumentID + '">' + data[i].ItemDescription + '</option>';
+                    var instrument = data[i];
+                    option += '<option value="' + instrument.TrayItemID + '|' + instrument.InstrumentID + '">' +
+                        instrument.TrayName + ' - ' + instrument.ItemDescription + '</option>';
                 }
                 $item.append(option);
             });
@@ -955,18 +956,20 @@ define([
             var status = $(this).data('status');
             var instrumentId = $(this).data('id');
             var trayId = $(this).data('tray');
-            var relatedInstrumentId = $modal.find('.add-comparable-select').val();
-            var relatedTrayId = $modal.find('.add-comparable-tray').val();
-            var itemName = $modal.find('.add-comparable-name').val();
 
-            if (relatedInstrumentId == '' && itemName == '') {
+            var relatedInstrument = $modal.find('.add-comparable-select').val();
+
+            if (relatedInstrumentId == '') {
                 alert('Provide comparable instrument');
                 return;
             }
 
+            var relatedInstrumentId = relatedInstrument.split('|')[1];
+            var relatedTrayId = relatedInstrument.split('|')[0];
+            
             $modal.modal('hide');
 
-            item.addComparableInstrument(status, instrumentId, trayId, relatedInstrumentId, relatedTrayId, itemName, function (data) {
+            item.addComparableInstrument(status, instrumentId, trayId, relatedInstrumentId, relatedTrayId, function (data) {
                 refreshPage();
             });
         };
