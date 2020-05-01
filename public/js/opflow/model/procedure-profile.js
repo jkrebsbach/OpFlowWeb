@@ -84,10 +84,11 @@ define([
                 );
             },
 
-            getDashboardComparison: function (procedureProfileId, specialtyId, cardCategoryId, surgeonId, proposalId, successCallback) {
+            getDashboardComparison: function (procedureProfileId, locationFilter, specialtyId, cardCategoryId, surgeonId, proposalId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/dashboardComparison/' + procedureProfileId,
                     {
+                        LocationFilter: locationFilter,
                         SpecialtyID: specialtyId,
                         CardCategoryID: cardCategoryId,
                         SurgeonID: surgeonId,

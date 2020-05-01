@@ -731,7 +731,7 @@ define([
             var proposalId = $('#comparison-proposal').val();
 
             $('#please-wait-modal').modal('show');
-            procedureProfile.getDashboardComparison(procedureProfileId, specialtyId, cardCategoryId, surgeonId, proposalId, function (data) {
+            procedureProfile.getDashboardComparison(procedureProfileId, _locationFilter, specialtyId, cardCategoryId, surgeonId, proposalId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 $('#dashboard-comparison-result-pnl').html(compiledDashboardComparisonResult(data));
