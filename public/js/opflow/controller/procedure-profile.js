@@ -55,6 +55,9 @@ define([
         var _surgeons;
         var _locationFilter;
 
+        var comparisonSortField = null;
+        var comparisonSortDir = null;
+
         var requiredSortField = null;
         var requiredSortDir = null;
 
@@ -84,7 +87,8 @@ define([
 
             $('#dashboard-comparison-pnl').on('change', '#comparison-specialty', populateSurgeonDropDown);
             $('#dashboard-comparison-pnl').on('click', '#dashboard-comparison-btn', runDashboardComparison);
-            
+            $('#dashboard-comparison-pnl').on('click', '.sort-arrow', sortComparison);
+
             $('#item-type-select').on('change', loadAddItemModal);
 
             $('#add-procedure-modal').on('click', '#save-procedure-btn', saveAddProcedure);
@@ -629,6 +633,16 @@ define([
             });
         };
 
+        var sortComparison = function (e) {
+            e.preventDefault();
+
+            var $target = $(this);
+            comparisonSortField = $target.data('sort-by');
+            comparisonSortDir = $target.data('sort-dir');
+
+            runDashboardComparison();
+        };
+
         var sortRequired = function (e) {
             e.preventDefault();
 
@@ -733,6 +747,12 @@ define([
             $('#please-wait-modal').modal('show');
             procedureProfile.getDashboardComparison(procedureProfileId, _locationFilter, specialtyId, cardCategoryId, surgeonId, proposalId, function (data) {
                 $('#please-wait-modal').modal('hide');
+
+                if (comparisonSortField != null) {
+                    $.each(data.Results, function (idx, category) {
+                        category.Groups = _.orderBy(category.Groups, [comparisonSortField], [comparisonSortDir]);
+                    });
+                }
 
                 $('#dashboard-comparison-result-pnl').html(compiledDashboardComparisonResult(data));
             });

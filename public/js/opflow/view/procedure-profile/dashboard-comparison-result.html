@@ -1,13 +1,41 @@
 <table class="table table-fixed table-striped">
     <thead>
         <tr>
-            <th class="col-sm-2">Tray</th>
-            <th class="col-sm-2">Instrument</th>
-            <th class="col-sm-1">Category</th>
-            <th class="col-sm-1">Tray Quantity</th>
-            <th class="col-sm-1">Avg Usage</th>
-            <th class="col-sm-1">Max Usage</th>
-            <th class="col-sm-1">Reason</th>
+            <th class="col-sm-2">
+                Tray
+                <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th class="col-sm-2">
+                Instrument
+                <a href="#" class="sort-arrow" data-sort-by="InstrumentName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="InstrumentName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th class="col-sm-1">
+                Category
+                <a href="#" class="sort-arrow" data-sort-by="Category" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Category" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th class="col-sm-1">
+                Tray Quantity
+                <a href="#" class="sort-arrow" data-sort-by="TrayQuantity" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="TrayQuantity" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th class="col-sm-1">
+                Avg Usage
+                <a href="#" class="sort-arrow" data-sort-by="AvgUsage" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="AvgUsage" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th class="col-sm-1">
+                Max Usage
+                <a href="#" class="sort-arrow" data-sort-by="MaxUsage" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="MaxUsage" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th class="col-sm-1">
+                Reason
+                <a href="#" class="sort-arrow" data-sort-by="Reason" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Reason" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
             {{#each ProposedTrays}}
             <th class="col-sm-1">{{this}}</th>
             {{/each}}
