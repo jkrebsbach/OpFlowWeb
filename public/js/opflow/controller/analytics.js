@@ -411,7 +411,7 @@ define([
                 return true;
             }
 
-            var trayData = new Option( proposedTray.TrayName, proposedTray.ProposedTrayID, false, false);
+            var trayData = new Option(proposedTray.TrayName, proposedTray.TrayProposalID, false, false);
             $traySelect.append(trayData);
         });
         
@@ -2102,7 +2102,7 @@ define([
         var $target = $(this);
         var $excessInventory = $('#report-content').find('.embedded-report[data-report="Excess Inventory for Finalized Trays"]');
         var specialtyId = $excessInventory.find('.rationalization-specialty').val();
-        var proposedTrayId = $excessInventory.find('.rationalization-proposed').val();
+        var trayProposalId = $excessInventory.find('.rationalization-proposed').val();
         var trayStatus = $excessInventory.find('.rationalization-status').val();
         var trayPhaseId = $excessInventory.find('.rationalization-phase').val();
         var groupBy = $excessInventory.find('.rationalization-group').val();
@@ -2110,7 +2110,7 @@ define([
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.excessInventory(specialtyId, proposedTrayId, trayStatus, trayPhaseId, groupBy,
+            analytics.excessInventory(specialtyId, trayProposalId, trayStatus, trayPhaseId, groupBy,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -2118,7 +2118,7 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.excessInventoryExport(specialtyId, proposedTrayId, trayStatus, trayPhaseId, groupBy, type,
+            analytics.excessInventoryExport(specialtyId, trayProposalId, trayStatus, trayPhaseId, groupBy, type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
