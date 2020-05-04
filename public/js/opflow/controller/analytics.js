@@ -1588,6 +1588,8 @@ define([
     var renderSupplyWasteData = function() {
         var $target = $(this);
         var $supplyWaste = $('#report-content').find('.embedded-report[data-report="Supply Waste Report"]');
+        var startDate = $supplyWaste.find('.rationalization-start-date').val();
+        var endDate = $supplyWaste.find('.rationalization-end-date').val();
         var specialtyId = $supplyWaste.find('.rationalization-specialty').val();
         var surgeonId = $supplyWaste.find('.rationalization-surgeon').val();
         var cardId = $supplyWaste.find('.rationalization-card').val();
@@ -1600,7 +1602,9 @@ define([
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.supplyWaste(specialtyId,
+            analytics.supplyWaste(startDate,
+                endDate,
+                specialtyId,
                 surgeonId,
                 cardId,
                 itemId,
@@ -1615,7 +1619,9 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.supplyWasteExport(specialtyId,
+            analytics.supplyWasteExport(startDate,
+                endDate,
+                specialtyId,
                 surgeonId,
                 cardId,
                 itemId,
