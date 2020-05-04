@@ -1581,7 +1581,7 @@ define([
         var surgeonId = $supplyWaste.find('.rationalization-surgeon').val();
         
         refreshSurgeon(specialtyId, $supplyWaste.find('.rationalization-surgeon'));
-        refreshCard(surgeonId, null, null, $supplyWaste.find('.rationalization-card'));
+        refreshCard(surgeonId, $supplyWaste.find('.rationalization-card'));
         refreshProcedureGroup(specialtyId, $supplyWaste.find('.rationalization-card-category'));
     };
 
@@ -1594,7 +1594,7 @@ define([
         var itemId = $supplyWaste.find('.rationalization-item').val();
         var minCost = $supplyWaste.find('.rationalization-cost').val();
         var minOpen = $supplyWaste.find('.rationalization-min-open').val();
-        var minHold = $supplyWaste.find('.rationalization-min-cost').val();
+        var minHold = $supplyWaste.find('.rationalization-min-hold').val();
         var groupBy = $supplyWaste.find('.rationalization-group').val();
         
         var type = $target.data('type');
