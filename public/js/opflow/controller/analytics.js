@@ -1929,8 +1929,6 @@ define([
     var renderSupplyCostData = function() {
         var $target = $(this);
         var $supplyCost = $('#report-content').find('.embedded-report[data-report="Supply Card Cost Report"]');
-        var startDate = $supplyCost.find('.rationalization-start-date').val();
-        var endDate = $supplyCost.find('.rationalization-end-date').val();
         var specialtyId = $supplyCost.find('.rationalization-specialty').val();
         var surgeonId = $supplyCost.find('.rationalization-surgeon').val();
         var cardCatgoryId = $supplyCost.find('.rationalization-card-category').val();
@@ -1938,9 +1936,7 @@ define([
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
         if (type == 'PNG') {
-            analytics.supplyCost(startDate,
-                endDate,
-                specialtyId,
+            analytics.supplyCost(specialtyId,
                 surgeonId,
                 cardCatgoryId,
                 function(data) {
@@ -1950,9 +1946,7 @@ define([
                     $report.html(compiledReportOutputTemplate(data));
                 });
         } else {
-            analytics.supplyCostExport(startDate,
-                endDate,
-                specialtyId,
+            analytics.supplyCostExport(specialtyId,
                 surgeonId,
                 cardCatgoryId,
                 type,
