@@ -124,13 +124,14 @@ define([
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
             $('#root-tray').on('click', '.sort-arrow', sortTray);
 
-            //$('#root-compare').on('click', '#procedure-group-btn', updateProcedureGroup);
             $('#root-compare').on('click', '#compare-card-btn', compareCard);
             $('#root-compare').on('click', '#associate-card-btn', associateCard);
             $('#root-compare').on('click', '.add-compare-card', addCompareCard);
             $('#root-compare').on('click', '.add-compare-tray', addCompareTray);
-            $('#root-compare').on('click', '.remove-compare-card', removeCompareCard);
-            $('#root-compare').on('click', '.remove-compare-tray', removeCompareTray);
+            $('#root-compare').on('click', '#add-compare-card-category', addCompareCardCategory);
+            $('#root-compare').on('click', '.remove-compare-card', removeCompareOption);
+            $('#root-compare').on('click', '.remove-compare-tray', removeCompareOption);
+            $('#root-compare').on('click', '.remove-compare-card-category', removeCompareOption);
 
             $('#root-venn').on('click', '.add-venn-card', addVennCard);
             $('#root-venn').on('click', '.remove-venn-card', removeVennCard);
@@ -416,13 +417,13 @@ define([
             $('#compare-tray-template').children().first().clone().appendTo('#compare-tray-pnl');
         };
 
-        var removeCompareCard = function (e) {
+        var addCompareCardCategory = function (e) {
             e.preventDefault();
 
-            $(this).closest('.input-group').remove();
+            $('#compare-card-category-template').children().first().clone().appendTo('#compare-card-category-pnl');
         };
 
-        var removeCompareTray = function (e) {
+        var removeCompareOption = function (e) {
             e.preventDefault();
 
             $(this).closest('.input-group').remove();
