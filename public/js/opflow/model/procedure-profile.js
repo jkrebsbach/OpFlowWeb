@@ -314,7 +314,7 @@ define([
                 );
             },
 
-            getProcedureProfileCompare: function (procedureProfileId, locationFilter, cards, trays, successCallback) {
+            getProcedureProfileCompare: function (procedureProfileId, locationFilter, cards, trays, cardCategories, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileCompare?' + $.param({
                         procedureProfileId: procedureProfileId
@@ -322,7 +322,8 @@ define([
                     {
                         locationFilter: locationFilter,
                         cards: cards,
-                        trays: trays
+                        trays: trays,
+                        cardCategories: cardCategories
                     },
                     successCallback
                 );

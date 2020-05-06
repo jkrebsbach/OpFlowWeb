@@ -50,7 +50,7 @@
     <div id="compare-card-category-pnl" class="col-sm-3">
         {{#each ProcedureProfile.CardCategories}}
         <div class="input-group">
-            <select class="form-control initializable procedure-group-compare-select" data-original-value="{{CardCategoryID}}">
+            <select class="form-control initializable card-category-compare-select" data-original-value="{{CardCategoryID}}">
                 <option value=""></option>
                 {{#each ../CardCategories}}
                 <option value="{{CardCategoryID}}">{{CategoryName}}</option>
@@ -94,7 +94,7 @@
 </div>
 <div id="compare-card-category-template" style="display: none;">
     <div class="input-group">
-        <select class="form-control procedure-group-compare-select">
+        <select class="form-control card-category-compare-select">
             <option value=""></option>
             {{#each CardCategories}}
         <option value="{{CardCategoryID}}">{{CategoryName}}</option>

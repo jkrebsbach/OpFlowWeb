@@ -762,6 +762,7 @@ define([
         var compareCard = function () {
             var cardArray = new Array();
             var trays = new Array();
+            var cardCategories = new Array();
             $.each($('.card-compare-select'), function (idx, dom) {
                 var $card = $(dom);
                 if ($card.val() != '') {
@@ -774,13 +775,22 @@ define([
                     trays.push($tray.val());
                 }
             });
+            $.each($('.card-category-compare-select'), function (idx, dom) {
+                var $tray = $(dom);
+                if ($tray.val() != '') {
+                    cardCategories.push($tray.val());
+                }
+            });
 
-            if (cardArray.length == 0 && trays.length == 0) {
+            if (cardArray.length == 0 && trays.length == 0 && cardCategories.length == 0) {
                 alert('Please provide compare filters');
                 return;
             }
 
-            procedureProfile.getProcedureProfileCompare(procedureProfileId, _locationFilter, cardArray, trays, function (data) {
+            $('#please-wait-modal').modal('show');
+            procedureProfile.getProcedureProfileCompare(procedureProfileId, _locationFilter, cardArray, trays, cardCategories, function (data) {
+                $('#please-wait-modal').modal('hide');
+
                 $('#compare-card-pnl').html(compiledCardComparisonList(data));
             });
         };
