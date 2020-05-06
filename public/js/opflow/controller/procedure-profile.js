@@ -868,9 +868,13 @@ define([
 
             $('#venn-canvas').find('.venn-data,.venn-header').remove();
 
+            $('#please-wait-modal').modal('show');
             procedureProfile.getProcedureProfileVenn(procedureProfileId, _locationFilter, cardList, trayList, function (data) {
-                $('#venn-summary').html(compiledVennDiagramDetail(data));
+                $('#please-wait-modal').modal('hide');
+                $('#venn-canvas').show();
 
+                $('#venn-summary').html(compiledVennDiagramDetail(data));
+                
                 vennProposedString(200, data.Proposed, 'venn-data venn-proposed');
                 vennProposedString(1250, data.Card, 'venn-data venn-tray');
                 vennProposedString(800, data.Shared, 'venn-data venn-shared');
@@ -907,7 +911,7 @@ define([
                         .attr('data-tray-id', item.TrayItemID)
                         .attr('data-quantity', item.Quantity)
                         .attr('data-instrument', item.ItemDescription)
-                        .text(item.ItemDescription + ' - ' + item.Quantity + ' - ' + item.AvgUsed + ' - $' + item.UnitCost);
+                        .text(item.ItemDescription + ' - ' + item.Quantity + ' - ' + item.AvgUsed.toFixed(2) + ' - $' + item.UnitCost);
 
                     y += 20;
                 });
