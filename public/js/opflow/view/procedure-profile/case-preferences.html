@@ -1,0 +1,45 @@
+<div class="row">
+    <div class="col-sm-3">
+        Procedure
+    </div>
+    <div class="col-sm-3">
+        <div class="input-group">
+            <select id="case-preferences-procedure" class="select2" multiple="multiple">
+                <option value=""></option>
+                {{#each Procedures}}
+                <option value="{{ProcedureID}}">{{CPTCode}} - {{ProcedureDescription}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">
+        Procedure Group
+    </div>
+    <div class="col-sm-3">
+        <div class="input-group">
+            <select id="case-preferences-card-category" class="select2" multiple="multiple">
+                <option value=""></option>
+                {{#each CardCategories}}
+                <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">Surgeons</div>
+    <div class="col-sm-3">
+        <div class="input-group">
+            <select id="case-preferences-surgeon" class="select2" multiple="multiple">
+                <option value=""></option>
+                {{#each Surgeons}}
+                <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+</div>
+<button id="filter-opp-btn" class="btn btn-info">Filter OPP</button>
+<div id="case-preferences-results-pnl"></div>

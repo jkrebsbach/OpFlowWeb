@@ -270,6 +270,18 @@ define([
                 );
             },
 
+            filterCasePreferencesOpp: function (procedureId, cardCategoryId, surgeonId, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/filterCasePreferencesOpp',
+                    {
+                        procedureId: procedureId,
+                        cardCategoryId: cardCategoryId,
+                        surgeonId: surgeonId
+                    },
+                    successCallback
+                );
+            },
+
             getProcedureProfileSupplyAlignment: function (procedureProfileId, cardId, trayId, orderBy, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileSupplyAlignment/' + procedureProfileId,

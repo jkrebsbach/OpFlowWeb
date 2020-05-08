@@ -1,0 +1,47 @@
+<div class="row">
+    <div class="col-sm-3">
+        Procedure Profile
+    </div>
+    <div class="col-sm-3">
+        <div class="input-group">
+            <select id="case-preferences-procedure" class="select2" multiple="multiple">
+                <option value=""></option>
+                {{#each ProcedureProfiles}}
+                <option value="{{ProcedureID}}">{{CPTCode}} - {{ProcedureDescription}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">
+        Proposed Tray
+    </div>
+    <div class="col-sm-3">
+        <div class="input-group">
+            <select id="case-preferences-card-category" class="select2" multiple="multiple">
+                <option value=""></option>
+                {{#each Proposals}}
+                <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">
+        Internal Tray
+    </div>
+    <div class="col-sm-3">
+        <div class="input-group">
+            <select id="case-preferences-surgeon" class="select2" multiple="multiple">
+                <option value=""></option>
+                {{#each Trays}}
+                <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+</div>
+<button id="case-preferences-report-btn" class="btn btn-info">Run Report</button>
+<div id="case-preferences-report-pnl"></div>

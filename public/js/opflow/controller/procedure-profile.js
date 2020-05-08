@@ -23,12 +23,15 @@ define([
     'text!opflow/view/procedure-profile/alignment-parameters.html',
     'text!opflow/view/procedure-profile/dashboard-comparison.html',
     'text!opflow/view/procedure-profile/dashboard-comparison-result.html',
+    'text!opflow/view/procedure-profile/case-preferences.html',
+    'text!opflow/view/procedure-profile/case-preferences-filter.html',
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html'
 ], function ($, hbr, downloadjs, lodash, select2, procedureProfile, item, 
         procedureListTemplate, profileSummaryTemplate, procedureTemplate, requiredTemplate,
         trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
         dashboardTemplate, alignmentSummary, alignmentParameters, dashboardComparison, dashboardComparisonResult,
+        casePreferences, casePreferencesFilter,
         reportTemplate, horizontalReportTemplate) {
 
         var compiledProcedureProfileList = hbr.compile(procedureListTemplate);
@@ -45,6 +48,8 @@ define([
         var compiledAlignmentParameters = hbr.compile(alignmentParameters);
         var compiledDashboardComparison = hbr.compile(dashboardComparison);
         var compiledDashboardComparisonResult = hbr.compile(dashboardComparisonResult);
+        var compiledCasePreferences = hbr.compile(casePreferences);
+        var compiledCasePreferencesFilter = hbr.compile(casePreferencesFilter);
         var compiledReportTemplate = hbr.compile(reportTemplate);
         var compiledHorizontalReportTemplate = hbr.compile(horizontalReportTemplate);
 
@@ -139,6 +144,8 @@ define([
             $('#root-venn').on('click', '.remove-venn-tray', removeVennTray);
             $('#root-venn').on('click', '#compare-venn-btn', compareVenn);
 
+            $('#dashboard-preferences').on('click', '#filter-opp-btn', filterCasePreferencesOpp);
+
             $('#root-chart').on('click', '.chart-refresh-btn', runProcedureProfileChartReport);
             $('#tray-alignment-parameter-pnl').on('click', '.alignment-refresh-btn', runProfileTrayAlignmentReport);
             $('#supply-alignment-parameter-pnl').on('click', '.alignment-refresh-btn', runProfileSupplyAlignmentReport);
@@ -171,6 +178,7 @@ define([
                 $('#compare-pnl').html(compiledCardComparison(data));
                 $('#venn-pnl').html(compiledVennDiagram(data));
                 $('#dashboard-comparison-pnl').html(compiledDashboardComparison(data));
+                $('#dashboard-case-preferences-pnl').html(compiledCasePreferences(data));
 
                 $('#tray-instruments-pnl').html(compiledTray(data));
                 $('#required-pnl').html(compiledRequired(data));
@@ -841,6 +849,19 @@ define([
             
             procedureProfile.updateProcedureProfileDashboard(procedureProfileId, _locationFilter, profileCards, profileTrays, profileProposals, function (data) {
                 refreshPage();
+            });
+        };
+
+        var filterCasePreferencesOpp = function () {
+            var procedureId = $('#case-preferences-procedure').val();
+            var cardCategoryId = $('#case-preferences-card-category').val();
+            var surgeonId = $('#case-preferences-surgeon').val();
+
+            $('#please-wait-modal').modal('show');
+            procedureProfile.filterCasePreferencesOpp(procedureId, cardCategoryId, surgeonId, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                $('#case-preferences-results-pnl').html(compiledCasePreferencesFilter(data));
             });
         };
 
