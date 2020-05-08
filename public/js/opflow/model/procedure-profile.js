@@ -296,6 +296,19 @@ define([
                 );
             },
 
+            exportCasePreferencesOpp: function (locationFilter, procedureProfileId, proposalId, trayId, format, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/executeCasePreferencesOpp/' + format,
+                    {
+                        locationFilter: locationFilter,
+                        procedureProfileId: procedureProfileId,
+                        proposalId: proposalId,
+                        trayId: trayId
+                    },
+                    successCallback
+                );
+            },
+
             getProcedureProfileSupplyAlignment: function (procedureProfileId, cardId, trayId, orderBy, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileSupplyAlignment/' + procedureProfileId,

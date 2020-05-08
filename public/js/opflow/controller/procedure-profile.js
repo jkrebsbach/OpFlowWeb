@@ -147,7 +147,7 @@ define([
             $('#root-venn').on('click', '#compare-venn-btn', compareVenn);
 
             $('#dashboard-preferences').on('click', '#filter-opp-btn', filterCasePreferencesOpp);
-            $('#dashboard-preferences').on('click', '#case-preferences-report-btn', executeCasePreferencesOpp);
+            $('#dashboard-preferences').on('click', '.case-preferences-report-btn', executeCasePreferencesOpp);
 
             $('#root-chart').on('click', '.chart-refresh-btn', runProcedureProfileChartReport);
             $('#tray-alignment-parameter-pnl').on('click', '.alignment-refresh-btn', runProfileTrayAlignmentReport);
@@ -870,8 +870,10 @@ define([
         };
 
         var executeCasePreferencesOpp = function () {
+            var format = $(this).data('format');
+
             var procedureProfileId = $('#case-preferences-profile').val();
-            var proposalId = $('#case-preferences-card-proposed').val();
+            var proposalId = $('#case-preferences-proposed').val();
             var trayId = $('#case-preferences-tray').val();
 
             if (procedureProfileId == '' || proposalId == '' || trayId == '') {
@@ -880,11 +882,22 @@ define([
             }
 
             $('#please-wait-modal').modal('show');
-            procedureProfile.executeCasePreferencesOpp(_locationFilter, procedureProfileId, proposalId, trayId, function (data) {
-                $('#please-wait-modal').modal('hide');
+            if (format == 'png') {
+                procedureProfile.executeCasePreferencesOpp(_locationFilter, procedureProfileId, proposalId, trayId, function (data) {
+                    $('#please-wait-modal').modal('hide');
 
-                $('#case-preferences-report-pnl').html(compiledCasePreferencesReport(data));
-            });
+                    $('#case-preferences-report-pnl').html(compiledCasePreferencesReport(data));
+                });
+            } else {
+                procedureProfile.exportCasePreferencesOpp(_locationFilter, procedureProfileId, proposalId, trayId, format, function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'Case Prefences.' + format;
+                    var contentType = 'data: application/' + format;
+                    download(data, filename, contentType);
+                });
+
+            }
         };
 
         var compareVenn = function () {
