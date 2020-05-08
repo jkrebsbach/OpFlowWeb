@@ -4,10 +4,10 @@
         Procedure Profile
     </div>
     <div class="col-sm-3">
-        <select id="case-preferences-profile" class="form-control">
+        <select id="case-preferences-profile" class="select2">
             <option value=""></option>
             {{#each ProcedureProfiles}}
-            <option value="{{ProcedureID}}">{{CPTCode}} - {{ProcedureDescription}}</option>
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
             {{/each}}
         </select>
     </div>
@@ -17,10 +17,10 @@
         Proposed Tray
     </div>
     <div class="col-sm-3">
-        <select id="case-preferences-proposed" class="form-control">
+        <select id="case-preferences-proposed" class="select2">
             <option value=""></option>
             {{#each Proposals}}
-            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>
@@ -30,10 +30,10 @@
         Internal Tray
     </div>
     <div class="col-sm-3">
-        <select id="case-preferences-tray" class="form-control">
+        <select id="case-preferences-tray" class="select2">
             <option value=""></option>
             {{#each Trays}}
-            <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
             {{/each}}
         </select>
     </div>

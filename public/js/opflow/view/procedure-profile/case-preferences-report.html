@@ -1,0 +1,30 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Instrument</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Avg</th>
+            <th>Max</th>
+            <th>Tray Qty</th>
+            <th>Tray Avg</th>
+            <th>Tray Max</th>
+            <th>Proposed Qty</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr>
+            <td>{{InstrumentName}}</td>
+            <td>{{Category}}</td>
+            <td>{{OppQuantity}}</td>
+            <td>{{formatNumber OppAvg 2}}</td>
+            <td>{{OppMax}}</td>
+            <td>{{TrayQty}}</td>
+            <td>{{formatNumber TrayAvg 2}}</td>
+            <td>{{TrayMax}}</td>
+            <td>{{ProposedQty}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

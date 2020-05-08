@@ -270,13 +270,27 @@ define([
                 );
             },
 
-            filterCasePreferencesOpp: function (procedureId, cardCategoryId, surgeonId, successCallback) {
+            filterCasePreferencesOpp: function (locationFilter, procedureId, cardCategoryId, surgeonId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/filterCasePreferencesOpp',
                     {
+                        locationFilter: locationFilter,
                         procedureId: procedureId,
                         cardCategoryId: cardCategoryId,
                         surgeonId: surgeonId
+                    },
+                    successCallback
+                );
+            },
+
+            executeCasePreferencesOpp: function (locationFilter, procedureProfileId, proposalId, trayId, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/executeCasePreferencesOpp',
+                    {
+                        locationFilter: locationFilter, 
+                        procedureProfileId: procedureProfileId,
+                        proposalId: proposalId,
+                        trayId: trayId
                     },
                     successCallback
                 );
