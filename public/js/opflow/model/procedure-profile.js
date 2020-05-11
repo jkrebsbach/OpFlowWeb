@@ -284,7 +284,7 @@ define([
             },
 
             executeCasePreferencesOpp: function (locationFilter, procedureProfileId, proposalId, trayId, successCallback) {
-                opflowXhr.put(
+                opflowXhr.post(
                     '/api/procedureProfile/executeCasePreferencesOpp',
                     {
                         locationFilter: locationFilter, 
