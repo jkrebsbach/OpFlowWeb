@@ -126,6 +126,7 @@ define([
             $('#root-tray').on('click', '.delete-item', deleteTrayItem);
             $('#root-tray').on('click', '#save-tray-item-btn', saveEditTrayItem);
             $('#root-tray').on('click', '#export-tray-item-btn', exportTrayCsv);
+            $('#root-tray').on('click', '#export-unmapped-tray-item-btn', exportUnmappedTrayCsv);
             $('#export-procedure-profile-modal').on('click', '#export-profile-btn', downloadProfileCsv);
             $('#root-tray').on('click', '.delete-comparable', deleteComparableInstrument);
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
@@ -1321,22 +1322,50 @@ define([
                 $locationFilter.append(option);
             });
 
+            $('#export-profile-btn').data('mode', 'export');
             $('#export-procedure-profile-modal').modal('show');            
+        };
+        var exportUnmappedTrayCsv = function (e) {
+            e.preventDefault();
+
+            var $locationFilter = $('#export-profile-location-select');
+            $locationFilter.empty();
+
+            $.each(_locations, function (idx, location) {
+                var option = '<option value="' + location.LocationID + '">' + location.LocationName + '</option>';
+                $locationFilter.append(option);
+            });
+
+            $('#export-profile-btn').data('mode', 'unnmapped');
+            $('#export-procedure-profile-modal').modal('show');
         };
         var downloadProfileCsv = function (e) {
             e.preventDefault();
 
             var locationId = $('#export-profile-location-select').val();
 
-            $('#export-procedure-profile-modal').modal('hide'); 
-            $('#please-wait-modal').modal('show');
-            procedureProfile.exportProcedureProfileTrayInstrument(procedureProfileId, locationId, function (data) {
-                $('#please-wait-modal').modal('hide');
+            var mode = $(this).data('mode');
 
-                var filename = 'ProposedTray.csv';
-                var contentType = 'data: application/csv';
-                download(data, filename, contentType);
-            });
+            $('#export-procedure-profile-modal').modal('hide'); 
+            if (mode == 'export') {
+                $('#please-wait-modal').modal('show');
+                procedureProfile.exportProcedureProfileTrayInstrument(procedureProfileId, locationId, function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'ProposedTray.csv';
+                    var contentType = 'data: application/csv';
+                    download(data, filename, contentType);
+                });
+            } else {
+                $('#please-wait-modal').modal('show');
+                procedureProfile.exportUnmappedProcedureProfileTrayInstrument(procedureProfileId, locationId, function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'UnmappedInstruments.csv';
+                    var contentType = 'data: application/csv';
+                    download(data, filename, contentType);
+                });
+            }
         };
 
         // Initialize the page.

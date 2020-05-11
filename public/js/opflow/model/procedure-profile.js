@@ -270,6 +270,16 @@ define([
                 );
             },
 
+            exportUnmappedProcedureProfileTrayInstrument: function (procedureProfileId, locationId, successCallback) {
+                opflowXhr.getFile(
+                    '/api/procedureProfile/csvUnmapped/' + procedureProfileId,
+                    {
+                        locationId: locationId
+                    },
+                    successCallback
+                );
+            },
+
             filterCasePreferencesOpp: function (locationFilter, procedureId, cardCategoryId, surgeonId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/filterCasePreferencesOpp',
