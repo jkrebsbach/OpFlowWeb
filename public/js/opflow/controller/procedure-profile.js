@@ -179,6 +179,8 @@ define([
                 _cards = data.Cards;
                 _surgeons = data.Surgeons;
 
+                data.LocalSurgeons = _.filter(data.Surgeons, { LocationID: OpFlow.AuthorizedUser.LocationID });
+
                 $('#dashboard-pnl').html(compiledDashboard(data));
                 $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                 $('#compare-pnl').html(compiledCardComparison(data));
@@ -864,7 +866,7 @@ define([
             var surgeonId = $('#case-preferences-surgeon').val();
 
             $('#please-wait-modal').modal('show');
-            procedureProfile.filterCasePreferencesOpp(_locationFilter, procedureId, cardCategoryId, surgeonId, function (data) {
+            procedureProfile.filterCasePreferencesOpp([OpFlow.AuthorizedUser.LocationID], procedureId, cardCategoryId, surgeonId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 $('#case-preferences-results-pnl').html(compiledCasePreferencesFilter(data));
