@@ -148,6 +148,8 @@ define([
 
             $('#dashboard-preferences').on('click', '#filter-opp-btn', filterCasePreferencesOpp);
             $('#dashboard-preferences').on('click', '.case-preferences-report-btn', executeCasePreferencesOpp);
+            $('#dashboard-preferences').on('click', '#case-preferences-email-btn', promptCasePreferencesEmail);
+            $('#case-preferences-email-modal').on('click', '#send-email-btn', sendCasePreferencesEmail);
 
             $('#root-chart').on('click', '.chart-refresh-btn', runProcedureProfileChartReport);
             $('#tray-alignment-parameter-pnl').on('click', '.alignment-refresh-btn', runProfileTrayAlignmentReport);
@@ -867,6 +869,49 @@ define([
                 $('#case-preferences-results-pnl').html(compiledCasePreferencesFilter(data));
                 $('#case-preferences-results-pnl .select2').select2({ width: '400px' });
             });
+        };
+
+        var promptCasePreferencesEmail = function () {
+            var procedureProfileId = $('#case-preferences-profile').val();
+            var proposalId = $('#case-preferences-proposed').val();
+            var trayId = $('#case-preferences-tray').val();
+
+            if (procedureProfileId == '' || proposalId == '' || trayId == '') {
+                alert('Please report provide criteria');
+                return;
+            }
+
+            $('#case-preferences-email-modal').modal('show');
+        };
+
+        var sendCasePreferencesEmail = function () {
+            var procedureProfileId = $('#case-preferences-profile').val();
+            var proposalId = $('#case-preferences-proposed').val();
+            var trayId = $('#case-preferences-tray').val();
+            var email = $('#case-preferences-email').val();
+
+            if (!checkEmail(email)) {
+                alert('Please provide valid email');
+                return;
+            }
+            if (procedureProfileId == '' || proposalId == '' || trayId == '') {
+                alert('Please report provide criteria');
+                return;
+            }
+
+            $('#case-preferences-email-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            procedureProfile.emailCasePreferencesOpp(_locationFilter, procedureProfileId, proposalId, trayId, email, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                alert('Email sent');
+            });
+        };
+
+        var checkEmail = function (email) {
+            var re =
+                /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
         };
 
         var executeCasePreferencesOpp = function () {

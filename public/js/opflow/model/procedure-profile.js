@@ -283,6 +283,20 @@ define([
                 );
             },
 
+            emailCasePreferencesOpp: function (locationFilter, procedureProfileId, proposalId, trayId, email, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/executeCasePreferencesOpp/email',
+                    {
+                        locationFilter: locationFilter,
+                        procedureProfileId: procedureProfileId,
+                        proposalId: proposalId,
+                        trayId: trayId,
+                        email: email
+                    },
+                    successCallback
+                );
+            },
+
             executeCasePreferencesOpp: function (locationFilter, procedureProfileId, proposalId, trayId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/executeCasePreferencesOpp',
