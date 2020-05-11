@@ -49,6 +49,16 @@ define([
                 );
             },
 
+            getCardCategoriesBySpecialty: function (specialtyId, successCallback) {
+                opflowXhr.get(
+                    '/api/procedureProfile/cardCategories',
+                    {
+                        specialtyId
+                    },
+                    successCallback
+                );
+            },
+
             getItems: function (locationFilter, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/items',

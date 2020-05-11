@@ -1,12 +1,26 @@
 <div class="row">
     <div class="col-sm-3">
+        Specialty
+    </div>
+    <div class="col-sm-3">
+        <select id="case-preferences-specialty" class="select2">
+            <option value=""></option>
+            {{#each LocalSpecialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<hr />
+<div class="row">
+    <div class="col-sm-3">
         Procedure
     </div>
     <div class="col-sm-3">
         <div class="input-group">
             <select id="case-preferences-procedure" class="select2" multiple="multiple">
                 <option value=""></option>
-                {{#each Procedures}}
+                {{#each ProcedureProfile.Procedures}}
                 <option value="{{ProcedureID}}">{{CPTCode}} - {{ProcedureDescription}}</option>
                 {{/each}}
             </select>
