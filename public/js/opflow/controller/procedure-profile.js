@@ -910,8 +910,8 @@ define([
             var proposalId = $('#case-preferences-proposed').val();
             var trayId = $('#case-preferences-tray').val();
 
-            if (procedureProfileId == '' || proposalId == '' || trayId == '') {
-                alert('Please report provide criteria');
+            if (procedureProfileId == null || procedureProfileId.length == 0) {
+                alert('Please provide report criteria');
                 return;
             }
 
@@ -928,8 +928,8 @@ define([
                 alert('Please provide valid email');
                 return;
             }
-            if (procedureProfileId == '' || proposalId == '' || trayId == '') {
-                alert('Please report provide criteria');
+            if (procedureProfileId == null || procedureProfileId.length == 0) {
+                alert('Please provide report criteria');
                 return;
             }
 
