@@ -1437,6 +1437,7 @@ define([
         var cardId = $concordanceReport.find('.rationalization-card').val();
         var instruments = $concordanceReport.find('.rationalization-instrument').val();
         var label = $concordanceReport.find('.rationalization-label').val();
+        var showMax = $concordanceReport.find('.rationalization-max').is(':checked');
         var order = $concordanceReport.find('.rationalization-order').val();
 
         var type = $target.data('type');
@@ -1449,9 +1450,15 @@ define([
                 cardCategoryId,
                 cardId,
                 instruments,
+                showMax,
                 label,
                 order,
                 function (data) {
+                    if (showMax)
+                        $('#tray-concordance-report-summary').show();
+                    else
+                        $('#tray-concordance-report-summary').hide();
+
                     $('#please-wait-modal').modal('hide');
 
                     var $report = $('#tray-concordance-report');
@@ -1469,6 +1476,7 @@ define([
                 cardCategoryId,
                 cardId,
                 instruments,
+                showMax,
                 label,
                 order,
                 type,
