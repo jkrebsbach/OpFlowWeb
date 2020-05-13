@@ -41,9 +41,6 @@
                 <a href="#" class="sort-arrow" data-sort-by="Reason" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
                 <a href="#" class="sort-arrow" data-sort-by="Reason" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
             </th>
-            {{#each ProposedTrays}}
-            <th class="col-sm-1">{{this}}</th>
-            {{/each}}
         </tr>
         <tr>
             <th class="col-sm-1">&nbsp;</th>
@@ -55,7 +52,7 @@
     <tbody>
         {{#each Results}}
         <tr>
-            <td class="col-sm-5">Category - {{CategoryName}}</td>
+            <td class="col-sm-5">Group - {{CategoryName}}</td>
             <td class="col-sm-1"></td>
             <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
             <td class="col-sm-1">{{MaxUsage}}</td>
@@ -70,9 +67,6 @@
             <td class="col-sm-1">{{formatNumber AvgUsage 2}}</td>
             <td class="col-sm-1">{{MaxUsage}}</td>
             <td class="col-sm-1">{{Reason}}</td>
-            {{#each Proposals}}
-            <td class="col-sm-1">{{Quantity}}</td>
-            {{/each}}
         </tr>
         <tr>
             <td class="col-sm-1">&nbsp;</td>
