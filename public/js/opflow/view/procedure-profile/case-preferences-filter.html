@@ -4,7 +4,7 @@
         Procedure Profile
     </div>
     <div class="col-sm-3">
-        <select id="case-preferences-profile" class="select2">
+        <select id="case-preferences-profile" class="select2" multiple="multiple">
             <option value=""></option>
             {{#each ProcedureProfiles}}
             <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
@@ -17,7 +17,7 @@
         Proposed Tray
     </div>
     <div class="col-sm-3">
-        <select id="case-preferences-proposed" class="select2">
+        <select id="case-preferences-proposed" class="select2" multiple="multiple">
             <option value=""></option>
             {{#each Proposals}}
             <option value="{{TrayProposalID}}">{{TrayName}}</option>
@@ -30,7 +30,7 @@
         Internal Tray
     </div>
     <div class="col-sm-3">
-        <select id="case-preferences-tray" class="select2">
+        <select id="case-preferences-tray" class="select2" multiple="multiple">
             <option value=""></option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
