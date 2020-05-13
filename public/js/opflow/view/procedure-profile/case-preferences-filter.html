@@ -14,19 +14,6 @@
 </div>
 <div class="row">
     <div class="col-sm-3">
-        Proposed Tray
-    </div>
-    <div class="col-sm-3">
-        <select id="case-preferences-proposed" class="select2" multiple="multiple">
-            <option value=""></option>
-            {{#each Proposals}}
-            <option value="{{TrayProposalID}}">{{TrayName}}</option>
-            {{/each}}
-        </select>
-    </div>
-</div>
-<div class="row">
-    <div class="col-sm-3">
         Internal Tray
     </div>
     <div class="col-sm-3">
@@ -34,6 +21,19 @@
             <option value=""></option>
             {{#each Trays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">
+        Proposed Tray
+    </div>
+    <div class="col-sm-3">
+        <select id="case-preferences-proposed" class="select2" multiple="multiple">
+            <option value=""></option>
+            {{#each Proposals}}
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
             {{/each}}
         </select>
     </div>
