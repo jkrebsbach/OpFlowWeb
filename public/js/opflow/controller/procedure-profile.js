@@ -935,7 +935,7 @@ define([
 
             $('#case-preferences-email-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            procedureProfile.emailCasePreferencesOpp(_locationFilter, procedureProfileId, proposalId, trayId, email, function (data) {
+            procedureProfile.emailCasePreferencesOpp([OpFlow.AuthorizedUser.LocationID], procedureProfileId, proposalId, trayId, email, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 alert('Email sent');
@@ -962,13 +962,13 @@ define([
 
             $('#please-wait-modal').modal('show');
             if (format == 'png') {
-                procedureProfile.executeCasePreferencesOpp(_locationFilter, procedureProfileId, proposalId, trayId, function (data) {
+                procedureProfile.executeCasePreferencesOpp([OpFlow.AuthorizedUser.LocationID], procedureProfileId, proposalId, trayId, function (data) {
                     $('#please-wait-modal').modal('hide');
 
                     $('#case-preferences-report-pnl').html(compiledCasePreferencesReport(data));
                 });
             } else {
-                procedureProfile.exportCasePreferencesOpp(_locationFilter, procedureProfileId, proposalId, trayId, format, function (data) {
+                procedureProfile.exportCasePreferencesOpp([OpFlow.AuthorizedUser.LocationID], procedureProfileId, proposalId, trayId, format, function (data) {
                     $('#please-wait-modal').modal('hide');
 
                     var filename = 'Case Prefences.' + format;
