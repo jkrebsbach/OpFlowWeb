@@ -56,6 +56,7 @@ define([
         var compiledHorizontalReportTemplate = hbr.compile(horizontalReportTemplate);
 
         var _procedureProfile;
+        var _procedures;
         var _specialties;
         var _locations;
         var _trays;
@@ -167,9 +168,9 @@ define([
                 _specialties = data.Specialties;
                 _locations = data.Locations;
                 _surgeons = data.Surgeons;
+                _procedures = data.Procedures;
                 _cardCategories = data.CardCategories;
 
-                data.LocalSpecialties = _.filter(data.Specialties, { LocationID: OpFlow.AuthorizedUser.LocationID });
                 data.LocalSurgeons = _.filter(data.Surgeons, { LocationID: OpFlow.AuthorizedUser.LocationID });
 
                 $('#procedure-profile-list').html(compiledProcedureProfileList(data));
@@ -193,6 +194,7 @@ define([
                 data.Locations = _locations;
                 data.Surgeons = _surgeons;
                 data.CardCategories = _cardCategories;
+                data.Procedures = _procedures;
 
                 $('#summary-pnl').html(compiledSummary(data));
 
@@ -878,36 +880,38 @@ define([
         };
 
         var casePreferenceSpecialtyFilter = function () {
-            var localSpecialties = _.filter(_specialties, { LocationID: OpFlow.AuthorizedUser.LocationID });
             var localSurgeons = _.filter(_surgeons, { LocationID: OpFlow.AuthorizedUser.LocationID });
 
             var specialtyId = $('#case-preferences-specialty').val();
             if (specialtyId != '')
                 specialtyId = parseInt(specialtyId);
 
+            var specialtyProcedures = _.filter(_procedures, { SpecialtyID: specialtyId });
             var specialtySurgeons = _.filter(localSurgeons, { SpecialtyID: specialtyId });
 
             procedureProfile.getCardCategoriesBySpecialty(specialtyId, function (cardCategories) {
                 var data = {
-                    LocalSpecialties: localSpecialties,
+                    Specialties: _specialties,
+                    Procedures: specialtyProcedures,
                     LocalSurgeons: specialtySurgeons,
                     ProcedureProfile: _procedureProfile,
                     CardCategories: cardCategories
                 }
-                $('#dashboard-case-preferences-pnl').html(compiledCasePreferences(data));
+                $('#case-preferences-pnl').html(compiledCasePreferences(data));
                 $('#case-preferences-specialty').val(specialtyId);
 
-                $('#dashboard-case-preferences-pnl .select2').select2({width: '400px'});
+                $('#case-preferences-pnl .select2').select2({width: '400px'});
             });
         };
 
         var filterCasePreferencesOpp = function () {
+            var specialtyId = $('#case-preferences-specialty').val();
             var procedureId = $('#case-preferences-procedure').val();
             var cardCategoryId = $('#case-preferences-card-category').val();
             var surgeonId = $('#case-preferences-surgeon').val();
 
             $('#please-wait-modal').modal('show');
-            procedureProfile.filterCasePreferencesOpp([OpFlow.AuthorizedUser.LocationID], procedureId, cardCategoryId, surgeonId, function (data) {
+            procedureProfile.filterCasePreferencesOpp([OpFlow.AuthorizedUser.LocationID], specialtyId, procedureId, cardCategoryId, surgeonId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 $('#case-preferences-results-pnl').html(compiledCasePreferencesFilter(data));
