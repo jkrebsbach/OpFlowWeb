@@ -118,12 +118,18 @@
                             Procedure Profile: <span id="procedure-profile-name">No profile selected</span>
                         </h4>
                         <ul class="nav nav-tabs">
-                            <li class="active"><a data-toggle="tab" href="#tab-list">List</a></li>
+                            <li class="active"><a data-toggle="tab" href="#tab-preferences">Case Preferences</a></li>
+                            <li><a data-toggle="tab" href="#tab-list">List</a></li>
                             <li><a data-toggle="tab" href="#tab-dashboard" class="hidden-tab">Dashboard</a></li>
                             <li><a data-toggle="tab" href="#tab-profile" class="hidden-tab">Profile</a></li>
                         </ul>
                         <div class="tab-content">
-                            <div id="tab-list" class="tab-pane active">
+                            <div id="tab-preferences" class="tab-pane active">
+                                <div id="case-preferences-pnl">
+                                    Loading profiles
+                                </div>
+                            </div>
+                            <div id="tab-list" class="tab-pane">
                                 <div id="procedure-profile-list"></div>
                             </div>
                             <div id="tab-dashboard" class="tab-pane">
@@ -132,7 +138,6 @@
                                     <li><a data-toggle="tab" href="#root-chart">Bar Charts</a></li>
                                     <li><a data-toggle="tab" href="#root-alignment">Alignment</a></li>
                                     <li><a data-toggle="tab" href="#dashboard-comparison">Comparison</a></li>
-                                    <li><a data-toggle="tab" href="#dashboard-preferences">Case Preferences</a></li>
                                 </ul>
                                 <div class="tab-content">
                                     <div id="root-dashboard" class="tab-pane active">
@@ -172,11 +177,6 @@
                                     </div>
                                     <div id="dashboard-comparison" class="tab-pane">
                                         <div id="dashboard-comparison-pnl">
-                                            Loading profile
-                                        </div>
-                                    </div>
-                                    <div id="dashboard-preferences" class="tab-pane">
-                                        <div id="dashboard-case-preferences-pnl">
                                             Loading profile
                                         </div>
                                     </div>

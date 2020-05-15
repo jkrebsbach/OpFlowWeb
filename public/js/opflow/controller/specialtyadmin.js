@@ -49,7 +49,8 @@ define(['jquery',
                 // Persist the changes to the database.
                 var specialtyName = $editRow.find('.item-edit-specialtyName').val();
                 var specialtyDescription = $editRow.find('.item-edit-specialtyDescription').val();
-                specialty.editSpecialty(specialtyId, specialtyName, specialtyDescription, function (data) {
+                var masterSpecialtyId = $editRow.find('.item-edit-master').val();
+                specialty.editSpecialty(specialtyId, specialtyName, specialtyDescription, masterSpecialtyId, function (data) {
                     getListOfSpecialties();
                 });
             });
@@ -96,17 +97,27 @@ define(['jquery',
         };
 
         var getListOfSpecialties = function() {
-            specialty.get(
-                function(data) {
+            specialty.get(function (specialties) {
+                specialty.getMasterSpecialties(function (masterSpecialties) {
                     var compiledListTemplate = hbr.compile(listTemplate);
 
-                    // Insert the compiled app-header-template into the DOM.
-                    $('#search-list-target').html(compiledListTemplate(data));
+                    var context = {
+                        Specialties: specialties,
+                        MasterSpecialties: masterSpecialties
+                    };
 
-                    // load role & specialty dropdowns in grid
-                    //refreshPage();
-                }
-            );
+                    // Insert the compiled app-header-template into the DOM.
+                    $('#search-list-target').html(compiledListTemplate(context));
+
+
+                    $.each($('select'), function (i, specialtySelects) {
+                        var originalValue = $(specialtySelects).data('original-value');
+                        if (originalValue != null && originalValue != '') {
+                            $(specialtySelects).val(originalValue);
+                        }
+                    });
+                });
+            });
         };
 
         var getListOfProcedureGroups = function () {

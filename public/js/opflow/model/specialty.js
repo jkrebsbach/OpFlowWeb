@@ -38,6 +38,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getMasterSpecialties: function (successCallback) {
+            opflowXhr.get(
+                '/api/Specialty/Master',
+                {},
+                successCallback
+            );
+        },
+
         /**
          * Pass a list of users for the surgery to the success callback
          * @param id
@@ -97,8 +105,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 );
         },
 
-        editSpecialty: function (specialtyId, Name,
-            Description, successCallback) {
+        editSpecialty: function (specialtyId, Name, Description, masterSpecialtyId, successCallback) {
                 opflowXhr.put(
                     '/api/specialty?' +
                     $.param(
@@ -108,7 +115,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     ),
                     {
                         Name: Name,
-                        Description: Description
+                        Description: Description,
+                        MasterSpecialtyID: masterSpecialtyId
                     },
                     successCallback
                 );

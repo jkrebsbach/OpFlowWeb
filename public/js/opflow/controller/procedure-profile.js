@@ -61,6 +61,7 @@ define([
         var _trays;
         var _proposed;
         var _cards;
+        var _cardCategories;
         var _surgeons;
         var _locationFilter;
 
@@ -149,10 +150,10 @@ define([
             $('#root-venn').on('click', '.remove-venn-tray', removeVennTray);
             $('#root-venn').on('click', '#compare-venn-btn', compareVenn);
 
-            $('#dashboard-preferences').on('change', '#case-preferences-specialty', casePreferenceSpecialtyFilter);
-            $('#dashboard-preferences').on('click', '#filter-opp-btn', filterCasePreferencesOpp);
-            $('#dashboard-preferences').on('click', '.case-preferences-report-btn', executeCasePreferencesOpp);
-            $('#dashboard-preferences').on('click', '#case-preferences-email-btn', promptCasePreferencesEmail);
+            $('#tab-preferences').on('change', '#case-preferences-specialty', casePreferenceSpecialtyFilter);
+            $('#tab-preferences').on('click', '#filter-opp-btn', filterCasePreferencesOpp);
+            $('#tab-preferences').on('click', '.case-preferences-report-btn', executeCasePreferencesOpp);
+            $('#tab-preferences').on('click', '#case-preferences-email-btn', promptCasePreferencesEmail);
             $('#case-preferences-email-modal').on('click', '#send-email-btn', sendCasePreferencesEmail);
 
             $('#root-chart').on('click', '.chart-refresh-btn', runProcedureProfileChartReport);
@@ -163,7 +164,18 @@ define([
                 $('#dashboard-link-btn').show();
 
             procedureProfile.getProcedureProfiles(function (data) {
+                _specialties = data.Specialties;
+                _locations = data.Locations;
+                _surgeons = data.Surgeons;
+                _cardCategories = data.CardCategories;
+
+                data.LocalSpecialties = _.filter(data.Specialties, { LocationID: OpFlow.AuthorizedUser.LocationID });
+                data.LocalSurgeons = _.filter(data.Surgeons, { LocationID: OpFlow.AuthorizedUser.LocationID });
+
                 $('#procedure-profile-list').html(compiledProcedureProfileList(data));
+                $('#case-preferences-pnl').html(compiledCasePreferences(data));
+
+                $('#case-preferences-pnl .select2').select2({ width: '400px' });
             });
         };
 
@@ -173,26 +185,24 @@ define([
             // track persistent fields
             _locationFilter = $('#location-filter-select').val();
             procedureProfile.getProcedureProfile(procedureProfileId, _locationFilter, function (data) {
+                _trays = data.Trays;
+                _proposed = data.Proposed;
+                _cards = data.Cards;
+
+                data.Specialties = _specialties;
+                data.Locations = _locations;
+                data.Surgeons = _surgeons;
+                data.CardCategories = _cardCategories;
 
                 $('#summary-pnl').html(compiledSummary(data));
 
                 _procedureProfile = data.ProcedureProfile;
-                _specialties = data.Specialties;
-                _locations = data.Locations;
-                _trays = data.Trays;
-                _proposed = data.Proposed;
-                _cards = data.Cards;
-                _surgeons = data.Surgeons;
-
-                data.LocalSpecialties = _.filter(data.Specialties, { LocationID: OpFlow.AuthorizedUser.LocationID });
-                data.LocalSurgeons = _.filter(data.Surgeons, { LocationID: OpFlow.AuthorizedUser.LocationID });
 
                 $('#dashboard-pnl').html(compiledDashboard(data));
                 $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                 $('#compare-pnl').html(compiledCardComparison(data));
                 $('#venn-pnl').html(compiledVennDiagram(data));
                 $('#dashboard-comparison-pnl').html(compiledDashboardComparison(data));
-                $('#dashboard-case-preferences-pnl').html(compiledCasePreferences(data));
 
                 $('#tray-instruments-pnl').html(compiledTray(data));
                 $('#required-pnl').html(compiledRequired(data));

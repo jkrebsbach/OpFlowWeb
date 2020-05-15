@@ -20,7 +20,7 @@
         <div class="input-group">
             <select id="case-preferences-procedure" class="select2" multiple="multiple">
                 <option value=""></option>
-                {{#each ProcedureProfile.Procedures}}
+                {{#each Procedures}}
                 <option value="{{ProcedureID}}">{{CPTCode}} - {{ProcedureDescription}}</option>
                 {{/each}}
             </select>
