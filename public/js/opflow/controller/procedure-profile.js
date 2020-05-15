@@ -882,14 +882,18 @@ define([
         var casePreferenceSpecialtyFilter = function () {
             var localSurgeons = _.filter(_surgeons, { LocationID: OpFlow.AuthorizedUser.LocationID });
 
-            var specialtyId = $('#case-preferences-specialty').val();
-            if (specialtyId != '')
-                specialtyId = parseInt(specialtyId);
+            var specialtyProcedures = _procedures;
+            var specialtySurgeons = localSurgeons;
 
-            var specialtyProcedures = _.filter(_procedures, { SpecialtyID: specialtyId });
-            var specialtySurgeons = _.filter(localSurgeons, { SpecialtyID: specialtyId });
+            var masterSpecialtyId = $('#case-preferences-specialty').val();
+            if (masterSpecialtyId != '') {
+                masterSpecialtyId = parseInt(masterSpecialtyId);
 
-            procedureProfile.getCardCategoriesBySpecialty(specialtyId, function (cardCategories) {
+                specialtyProcedures = _.filter(_procedures, { SpecialtyID: masterSpecialtyId });
+                specialtySurgeons = _.filter(localSurgeons, { MasterSpecialtyID: masterSpecialtyId });
+            }             
+
+            procedureProfile.getCardCategoriesBySpecialty(masterSpecialtyId, function (cardCategories) {
                 var data = {
                     Specialties: _specialties,
                     Procedures: specialtyProcedures,
@@ -898,7 +902,7 @@ define([
                     CardCategories: cardCategories
                 }
                 $('#case-preferences-pnl').html(compiledCasePreferences(data));
-                $('#case-preferences-specialty').val(specialtyId);
+                $('#case-preferences-specialty').val(masterSpecialtyId);
 
                 $('#case-preferences-pnl .select2').select2({width: '400px'});
             });
