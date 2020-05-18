@@ -462,7 +462,6 @@ define([
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
-                    roomGroupId: roomGroupId,
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
                     minCost: minCost,
