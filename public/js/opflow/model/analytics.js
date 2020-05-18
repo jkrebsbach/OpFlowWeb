@@ -526,7 +526,8 @@ define([
                     fieldCase: fieldCase,
                     fieldInstrument: fieldInstrument,
                     fieldUsage: fieldUsage,
-                    fieldTray: fieldTray
+                    fieldTray: fieldTray,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -617,7 +618,8 @@ define([
                     Instruments: instruments,
                     ShowMax: showMax,
                     Label: label,
-                    Order: order
+                    Order: order,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
