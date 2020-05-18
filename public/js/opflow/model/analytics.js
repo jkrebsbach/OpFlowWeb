@@ -413,7 +413,8 @@ define([
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
                     order: order,
-                    group: group
+                    group: group,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -432,7 +433,8 @@ define([
                     cardCategoryId: cardCategoryId,
                     startDate: startDate,
                     endDate: endDate,
-                    group: group
+                    group: group,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -447,7 +449,8 @@ define([
                     roomGroupId: roomGroupId,
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
-                    group: group
+                    group: group,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -465,7 +468,8 @@ define([
                     minCost: minCost,
                     cardFilter: cardFilter,
                     surgeonFilter: surgeonFilter,
-                    group: group
+                    group: group,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -486,7 +490,8 @@ define([
                     reallocation: reallocation,
                     effect: effect,
                     procedureGroup: procedureGroup,
-                    group: group
+                    group: group,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -506,7 +511,8 @@ define([
                     overlap: overlap,
                     reallocation: reallocation,
                     group: group,
-                    exports: exports
+                    exports: exports,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -553,7 +559,8 @@ define([
                     fieldCase: fieldCase,
                     fieldInstrument: fieldInstrument,
                     fieldUsage: fieldUsage,
-                    fieldTray: fieldTray
+                    fieldTray: fieldTray,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -566,7 +573,8 @@ define([
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
-                    group: group
+                    group: group,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -584,7 +592,8 @@ define([
                     InstrumentID: instrumentId,
                     Cpt: cpt,
                     Order: order,
-                    Group: group
+                    Group: group,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -598,7 +607,8 @@ define([
                     SurgeonID: surgeonId,
                     CardID: cardId,
                     CardCategoryID: cardCategoryId,
-                    Order: order
+                    Order: order,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -638,7 +648,8 @@ define([
                     CardID: cardId,
                     Instruments: instruments,
                     Label: label,
-                    Order: order
+                    Order: order,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -660,7 +671,8 @@ define([
                     QuestionID: questionId,
                     AnswerID: answerId,
                     Order: order,
-                    Group: group
+                    Group: group,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -679,7 +691,8 @@ define([
                     MinCost: minCost,
                     MinOpen: minOpen,
                     MinHold: minHold,
-                    Group: groupBy
+                    Group: groupBy,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -705,7 +718,8 @@ define([
                     FieldWaste: fieldWaste,
                     FieldOver: fieldOver,
                     FieldUnder: fieldUnder,
-                    Group: groupBy
+                    Group: groupBy,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -730,7 +744,8 @@ define([
                     FieldWaste: fieldWaste,
                     FieldOver: fieldOver,
                     FieldUnder: fieldUnder,
-                    Group: groupBy
+                    Group: groupBy,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -747,7 +762,8 @@ define([
                     MinCost: minCost,
                     MinOpen: minOpen,
                     MinHold: minHold,
-                    Group: groupBy
+                    Group: groupBy,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -759,7 +775,8 @@ define([
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
-                    CardCategoryID: cardCatgoryId
+                    CardCategoryID: cardCatgoryId,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -772,7 +789,8 @@ define([
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
                     CardCategoryID: cardCatgoryId,
-                    ItemID: itemId
+                    ItemID: itemId,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -786,7 +804,8 @@ define([
                     SurgeonID: surgeonId,
                     CardID: cardId,
                     MinQty: minQty,
-                    Redundancy: redundancy
+                    Redundancy: redundancy,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -800,7 +819,8 @@ define([
                     ProposedTrayID: proposedTrayId,
                     TrayStatus: trayStatus,
                     TrayPhaseId: trayPhaseId,
-                    Group: group
+                    Group: group,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
