@@ -4,10 +4,11 @@
             <h1>Rep Territory</h1>
             <div class="group-category">
                 <div class="row">
-                    <div class="col col-sm-3 navigation-target">
+                    <div class="col col-sm-12 navigation-target">
                         <span style="color:white">
-                            ASC 1<br />
-                            ASC 2
+                            {{#each Locations}}
+                                {{LocationName}}<br />
+                            {{/each}}
                         </span>
                     </div>
                 </div>
@@ -18,25 +19,25 @@
             <div class="group-category">
                 <div class="row">
                     <div class="col col-sm-3 navigation-target">
-                        <a href="/cases.html">
+                        <a href="/new-surgery.html">
                             <div class="simple-icon icon-magnifier"></div>
                             <span style="color:white">Schedule<br />&nbsp;</span>
                         </a>
                     </div>
                     <div class="col col-sm-3 navigation-target">
-                        <a href="/cards.html">
+                        <a href="/useradmin.html">
                             <div class="simple-icon icon-user"></div>
                             <span style="color: white">Users<br />&nbsp;</span>
                         </a>
                     </div>
                     <div class="col col-sm-3 navigation-target">
-                        <a href="/new-surgery.html">
+                        <a href="/analytics.html">
                             <div class="simple-icon icon-handbag"></div>
                             <span style="color:white">Analytics</span>
                         </a>
                     </div>
                     <div class="col col-sm-3 navigation-target">
-                        <a href="/communicator.html">
+                        <a href="/analytics.html">
                             <div class="simple-icon icon-graph"></div>
                             <span style="color:white">Recipe</span>
                         </a>

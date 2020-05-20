@@ -40,25 +40,32 @@ define(['jquery',
                 return;
             }
 
-            // vendor has special view
-            if (OpFlow.AuthorizedUser.IsVendorRep) {
-                $('#link-pnl').html(compiledVendor());
-            } else if (OpFlow.AuthorizedUser.IsAdmin) {
-                $('#link-pnl').html(compiledAdmin());
-            } else {
-                $('#link-pnl').html(compiledDefault());
-            }
-
             $('body').on('click', '.download-implementation-btn', downloadImplementation);
             $('#dashboard-list').on('click', '.sort-arrow', sortTrayDashboard);
             $('#dashboard-list').on('click', '.edit-proposal-notes', editProposalNotes);
             $('#proposal-notes-modal').on('click', '#save-notes-btn', saveProposalNotes);
 
-            home.getDashboard(function (data) {
-                _proposals = data.Proposals;
+            // vendor has special view
+            if (OpFlow.AuthorizedUser.IsVendorRep) {
+                $('#please-wait-modal').modal('show');
+                home.getVendorPortal(function (data) {
+                    $('#please-wait-modal').modal('hide');
+                    $('#link-pnl').html(compiledVendor(data));
+                });
+            } else {
+                if (OpFlow.AuthorizedUser.IsAdmin) {
+                    $('#link-pnl').html(compiledAdmin());
+                } else {
+                    $('#link-pnl').html(compiledDefault());
+                }
 
-                $('#dashboard-list').html(compiledDashboardTemplate(data));
-            });
+                home.getDashboard(function (data) {
+                    _proposals = data.Proposals;
+
+                    $('#dashboard-list').html(compiledDashboardTemplate(data));
+                });
+            }
+            
         };
 
         var downloadImplementation = function (e) {

@@ -8,20 +8,27 @@ function home() {
 
 // Public API
     return {
-        getImplementationAttachment: function (attachmentId, successCallback) {
-            opflowXhr.getFile(
-                '/api/trayproposal/implementationAttachment?' + $.param({
-                    attachmentId: attachmentId
-                }),
+        getVendorPortal: function (successCallback) {
+            opflowXhr.get(
+                '/api/user/vendorPortal',
                 {
                 },
                 successCallback
             );
         },
-
         getDashboard: function (successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/homeDashboard',
+                {
+                },
+                successCallback
+            );
+        },
+        getImplementationAttachment: function (attachmentId, successCallback) {
+            opflowXhr.getFile(
+                '/api/trayproposal/implementationAttachment?' + $.param({
+                    attachmentId: attachmentId
+                }),
                 {
                 },
                 successCallback
