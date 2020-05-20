@@ -422,7 +422,7 @@ define([
 
         countSampleDispersionExport: function (countType, specialtyId, surgeonId, trayId, itemId,
             cardCategoryId, startDate, endDate, group, type, successCallback) {
-            opflowXhr.post(
+            opflowXhr.putFileRequest(
                 '/api/analytics/countSampleDispersion/' + type,
                 {
                     countType: countType,
