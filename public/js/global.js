@@ -194,7 +194,7 @@ requirejs(['jquery',
         currentUser.IsSales = (currentUser.RoleType == 'Sales' || currentUser.IsInternal);
         currentUser.IsCardUser = // Surgeon, PA, or Admin
             (currentUser.RoleID == 1 || currentUser.RoleID == 5 || currentUser.IsAdmin);
-        currentUser.IsVendorRep = (currentUser.RoleID == 10 || currentUser.IsInternal);
+        currentUser.IsVendorRep = (currentUser.Vendor == true || currentUser.IsInternal);
         
         // Setup navigation bar per user permissions
         var context =

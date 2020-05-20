@@ -41,10 +41,10 @@ define(['jquery',
             }
 
             // vendor has special view
-            if (OpFlow.AuthorizedUser.IsAdmin) {
-                $('#link-pnl').html(compiledAdmin());
-            } else if (OpFlow.AuthorizedUser.IsVendorRep) {
+            if (OpFlow.AuthorizedUser.IsVendorRep) {
                 $('#link-pnl').html(compiledVendor());
+            } else if (OpFlow.AuthorizedUser.IsAdmin) {
+                $('#link-pnl').html(compiledAdmin());
             } else {
                 $('#link-pnl').html(compiledDefault());
             }
