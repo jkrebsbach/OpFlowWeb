@@ -655,7 +655,7 @@ define([
         },
 
         vendorTrayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments,
-            caseProfileId, questionId, answerId, type, order, successCallback) {
+            caseProfileId, questionId, answerId, order, group, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/vendorTrayConcordanceReport/' + type,
                 {
