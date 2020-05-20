@@ -44,6 +44,7 @@ define(['jquery',
             $('#dashboard-list').on('click', '.sort-arrow', sortTrayDashboard);
             $('#dashboard-list').on('click', '.edit-proposal-notes', editProposalNotes);
             $('#proposal-notes-modal').on('click', '#save-notes-btn', saveProposalNotes);
+            $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
 
             // vendor has special view
             if (OpFlow.AuthorizedUser.IsVendorRep) {
@@ -66,6 +67,19 @@ define(['jquery',
                 });
             }
             
+        };
+
+        var vendorRedirect = function (e) {
+            e.preventDefault();
+
+            var url = $(this).data('href');
+            var locationId = $(this).closest('.location-links').data('location');
+            var locationName = $(this).closest('.location-links').data('name');
+
+            home.updateVendorLocation(locationId, function (data) {
+                alert(locationName);
+                window.location.href = url;
+            });
         };
 
         var downloadImplementation = function (e) {

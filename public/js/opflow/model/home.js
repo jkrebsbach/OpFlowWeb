@@ -43,12 +43,19 @@ function home() {
                 successCallback
             );
         },
-
         updateProposalNotes: function (trayProposalId, notes, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/proposalNotes/' + trayProposalId,
                 {
                     Notes: notes
+                },
+                successCallback
+            );
+        },
+        updateVendorLocation: function (locationId, successCallback) {
+            opflowXhr.put(
+                '/api/user/vendorLocation/' + locationId,
+                {
                 },
                 successCallback
             );
