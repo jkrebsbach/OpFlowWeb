@@ -202,7 +202,8 @@ define([
             );
         },
 
-        trayConcordanceReport: function(specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments, showMax, label, order, successCallback) {
+        trayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId,
+            instruments, showMax, label, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayConcordanceReport',
                 {
@@ -240,8 +241,8 @@ define([
             );
         },
 
-        vendorTrayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments,
-            caseProfileId, questionId, answerId, order, group, successCallback) {
+        vendorTrayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId,
+            instruments, caseProfileId, questionId, answerId, order, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/vendorTrayConcordanceReport',
                 {
@@ -614,7 +615,7 @@ define([
         },
 
         trayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId,
-                instruments, order, showMax, label, type, successCallback) {
+            instruments, showMax, label, order, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayConcordanceReport/' + type,
                 {
@@ -654,8 +655,8 @@ define([
             );
         },
 
-        vendorTrayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId, instruments,
-            caseProfileId, questionId, answerId, order, group, type, successCallback) {
+        vendorTrayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId,
+            instruments, caseProfileId, questionId, answerId, order, group, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/vendorTrayConcordanceReport/' + type,
                 {
