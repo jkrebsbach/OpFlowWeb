@@ -77,7 +77,9 @@ define(['jquery',
             var locationName = $(this).closest('.location-links').data('name');
 
             home.updateVendorLocation(locationId, function (data) {
-                alert(locationName);
+                OpFlow.AuthorizedUser.LocationName = locationName;
+                localStorage.current_user = JSON.stringify(OpFlow.AuthorizedUser);
+
                 window.location.href = url;
             });
         };

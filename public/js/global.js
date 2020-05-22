@@ -230,6 +230,5 @@ requirejs(['jquery',
         }
     };
 
-
     init();
 });
