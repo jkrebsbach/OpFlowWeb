@@ -33,7 +33,7 @@ requirejs.config({
         bootstrap: '../vendor/bootstrap/dist/js/bootstrap',
         slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'
     },
-    urlArgs: 'v=1.145',
+    urlArgs: 'v=1.146',
     shim: {
         bootstrap: { deps: ['jquery'] },
         venn: { deps: ['d3'] },
@@ -194,7 +194,7 @@ requirejs(['jquery',
         currentUser.IsSales = (currentUser.RoleType == 'Sales' || currentUser.IsInternal);
         currentUser.IsCardUser = // Surgeon, PA, or Admin
             (currentUser.RoleID == 1 || currentUser.RoleID == 5 || currentUser.IsAdmin);
-        currentUser.IsVendorRep = (currentUser.Vendor == true || currentUser.IsInternal);
+        currentUser.IsVendorRep = (currentUser.Vendor == true);
         
         // Setup navigation bar per user permissions
         var context =
