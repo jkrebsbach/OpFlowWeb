@@ -1,7 +1,10 @@
 <div class="services container-fluid">
     <div class="row">
-        <div class="col col-sm-4">
+        <div class="col col-sm-8">
             <h1>Locations</h1>
+        </div>
+        <div class="col col-sm-4">
+            <h1>Links</h1>
         </div>
     </div>
     <div class="row">
@@ -16,7 +19,7 @@
                                 <th>Address</th>
                                 <th>Cases Today</th>
                                 <th>Cases This Week</th>
-                                <th>Links</th>
+                                <th>Administer</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -62,78 +65,13 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
         <div class="col col-sm-4">
-            <h1>Clinical</h1>
             <div class="group-category">
                 <div class="row">
                     <div class="col col-sm-3 navigation-target">
-                        <a href="/cases.html">
-                            <div class="simple-icon icon-magnifier"></div>
-                            <span style="color:white">Cases<br />&nbsp;</span>
-                        </a>
-                    </div>
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="/cards.html">
-                            <div class="simple-icon icon-envelope"></div>
-                            <span style="color: white">Cards<br />&nbsp;</span>
-                        </a>
-                    </div>
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="/new-surgery.html">
-                            <div class="simple-icon icon-handbag"></div>
-                            <span style="color:white">New Surgery</span>
-                        </a>
-                    </div>
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="/communicator.html">
-                            <div class="simple-icon icon-organization"></div>
-                            <span style="color:white">Communicator</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col col-sm-4">
-            <h1>Optimization</h1>
-            <div class="group-category">
-                <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="/tray-rationalization.html?step=implementation">
-                            <div class="simple-icon icon-book-open"></div>
-                            <span style="color:white">Implementation<br />Dashboard</span>
-                        </a>
-                    </div>
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="/tray-rationalization.html">
+                        <a href="#" class="vendor-assign">
                             <div class="simple-icon icon-refresh"></div>
-                            <span style="color:white">Tray<br />Optimization</span>
-                        </a>
-                    </div>
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="/disposable-rationalization.html">
-                            <div class="simple-icon icon-refresh"></div>
-                            <span style="color:white">Supply<br />Optimization</span>
-                        </a>
-                    </div>
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="/procedure-profile.html">
-                            <div class="simple-icon icon-refresh"></div>
-                            <span style="color:white">Procedure<br />Profiles</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col col-sm-4">
-            <h1>Analytical</h1>
-            <div class="group-category">
-                <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="/analytics.html">
-                            <div class="simple-icon icon-graph"></div>
-                            <span style="color:white">Analytics<br />&nbsp;</span>
+                            <span style="color:white">Assign OPP<br /></span>
                         </a>
                     </div>
                 </div>
@@ -145,11 +83,10 @@
             <h1>Surgeons</h1>
             <div class="group-category">
                 <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <span style="color:white">
-                            Surgeon 1<br />
-                            Surgeon 2
-                        </span>
+                    <div class="col col-sm-12 navigation-target table-data">
+                        {{#each Surgeons}}
+                        {{Title}} {{LastName}}, {{FirstName}}<br />
+                        {{/each}}
                     </div>
                 </div>
             </div>
@@ -158,11 +95,9 @@
             <h1>Staff</h1>
             <div class="group-category">
                 <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <span style="color:white">
-                            Staff 1<br />
-                            Staff 2
-                        </span>
+                    <div class="col col-sm-12 navigation-target table-data">
+                        Staff 1<br />
+                        Staff 2
                     </div>
                 </div>
             </div>
@@ -171,11 +106,9 @@
             <h1>Procedures</h1>
             <div class="group-category">
                 <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <span style="color:white">
-                            Procedure 1<br />
-                            Procedure 2
-                        </span>
+                    <div class="col col-sm-12 navigation-target table-data">
+                        Procedure 1<br />
+                        Procedure 2
                     </div>
                 </div>
             </div>
@@ -184,11 +117,9 @@
             <h1>Instruments</h1>
             <div class="group-category">
                 <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <span style="color:white">
-                            Instrument 1<br />
-                            Instrument 2
-                        </span>
+                    <div class="col col-sm-12 navigation-target table-data">
+                        Instrument 1<br />
+                        Instrument 2
                     </div>
                 </div>
             </div>
@@ -197,11 +128,9 @@
             <h1>Trays</h1>
             <div class="group-category">
                 <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <span style="color:white">
-                            Tray 1<br />
-                            Tray 2
-                        </span>
+                    <div class="col col-sm-12 navigation-target table-data">
+                        Tray 1<br />
+                        Tray 2
                     </div>
                 </div>
             </div>
@@ -210,11 +139,9 @@
             <h1>Patient Metrics</h1>
             <div class="group-category">
                 <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <span style="color:white">
-                            Metric 1<br />
-                            Metric 2
-                        </span>
+                    <div class="col col-sm-12 navigation-target table-data">
+                        Metric 1<br />
+                        Metric 2
                     </div>
                 </div>
             </div>
@@ -223,11 +150,9 @@
             <h1>Implants</h1>
             <div class="group-category">
                 <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <span style="color:white">
-                            Implant 1<br />
-                            Implant 2
-                        </span>
+                    <div class="col col-sm-12 navigation-target table-data">
+                        Implant 1<br />
+                        Implant 2
                     </div>
                 </div>
             </div>
@@ -236,11 +161,9 @@
             <h1>Supplies</h1>
             <div class="group-category">
                 <div class="row">
-                    <div class="col col-sm-3 navigation-target">
-                        <span style="color:white">
-                            Supply 1<br />
-                            Supply 2
-                        </span>
+                    <div class="col col-sm-12 navigation-target table-data">
+                        Supply 1<br />
+                        Supply 2
                     </div>
                 </div>
             </div>

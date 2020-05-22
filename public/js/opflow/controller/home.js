@@ -4,25 +4,26 @@
 define(['jquery',
     'handlebars',
     'lodash',
+    'select2',
+    'opflow/controller/home-vendor',
     'opflow/model/home',
     'text!opflow/view/home/admin-link-template.html',
     'text!opflow/view/home/default-link-template.html',
-    'text!opflow/view/home/vendor-link-template.html',
     'text!opflow/view/home/tray-rationalization-dashboard.html'],
     function (
         $,
         hbr,
         lodash,
+        select2,
+        partialVendor,
         home,
         adminLinkTemplate,
         defaultLinkTemplate,
-        vendorLinkTemplate,
         dashboardTemplate
         ) {
 
         var compiledAdmin = hbr.compile(adminLinkTemplate);
         var compiledDefault = hbr.compile(defaultLinkTemplate);
-        var compiledVendor = hbr.compile(vendorLinkTemplate);
         var compiledDashboardTemplate = hbr.compile(dashboardTemplate);
 
         var _proposals = null;
@@ -44,15 +45,10 @@ define(['jquery',
             $('#dashboard-list').on('click', '.sort-arrow', sortTrayDashboard);
             $('#dashboard-list').on('click', '.edit-proposal-notes', editProposalNotes);
             $('#proposal-notes-modal').on('click', '#save-notes-btn', saveProposalNotes);
-            $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
 
             // vendor has special view
             if (OpFlow.AuthorizedUser.IsVendorRep) {
-                $('#please-wait-modal').modal('show');
-                home.getVendorPortal(function (data) {
-                    $('#please-wait-modal').modal('hide');
-                    $('#link-pnl').html(compiledVendor(data));
-                });
+                // vendor partial controller
             } else {
                 if (OpFlow.AuthorizedUser.IsAdmin) {
                     $('#link-pnl').html(compiledAdmin());
@@ -65,23 +61,7 @@ define(['jquery',
 
                     $('#dashboard-list').html(compiledDashboardTemplate(data));
                 });
-            }
-            
-        };
-
-        var vendorRedirect = function (e) {
-            e.preventDefault();
-
-            var url = $(this).data('href');
-            var locationId = $(this).closest('.location-links').data('location');
-            var locationName = $(this).closest('.location-links').data('name');
-
-            home.updateVendorLocation(locationId, function (data) {
-                OpFlow.AuthorizedUser.LocationName = locationName;
-                localStorage.current_user = JSON.stringify(OpFlow.AuthorizedUser);
-
-                window.location.href = url;
-            });
+            }            
         };
 
         var downloadImplementation = function (e) {

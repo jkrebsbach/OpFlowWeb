@@ -1,0 +1,50 @@
+<div class="modal" id="vendor-opp-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Assign Surgeon OPP</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-3">OPP</div>
+                    <div class="col-sm-3">
+                        <select id="select-opp-profile" class="select2">
+                            <option value=""></option>
+                            {{#each ProcedureProfiles}}
+                            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">Surgeon</div>
+                    <div class="col-sm-3">
+                        <select id="select-opp-surgeon" class="select2" multiple="multiple">
+                            {{#each Surgeons}}
+                            <option value="{{UserID}}">{{LastName}}, {{FirstName}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-sm-3">Additional Instruments</div>
+                    <div class="col-sm-3">
+                        <select id="select-opp-instrument" class="select2" multiple="multiple">
+                            {{#each Instruments}}
+                            <option value="{{ItemID}}">{{ItemDescription}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-surgeon-btn" type="button" class="btn btn-info">Assign</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

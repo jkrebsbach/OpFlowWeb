@@ -59,6 +59,16 @@ function home() {
                 },
                 successCallback
             );
+        },
+        assignSurgeonOpp: function (procedureProfileId, surgeonId, instrumentId, successCallback) {
+            opflowXhr.put(
+                '/api/user/surgeonProfile/' + procedureProfileId,
+                {
+                    SurgeonID: surgeonId,
+                    InstrumentID: instrumentId
+                },
+                successCallback
+            );
         }
     };
 });
