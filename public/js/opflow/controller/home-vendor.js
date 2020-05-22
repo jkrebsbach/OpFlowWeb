@@ -80,9 +80,9 @@ define(['jquery',
             }
 
             $('#vendor-opp-modal').modal('hide');
-            $('#please-wait-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
             home.assignSurgeonOpp(profileId, surgeonId, instrumentId, function (data) {
-                $('#please-wait-modal').modal('show');
+                $('#please-wait-modal').modal('hide');
             });
         };
 
