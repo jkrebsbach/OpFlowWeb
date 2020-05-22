@@ -1,57 +1,68 @@
 <div class="services container-fluid">
     <div class="row">
         <div class="col col-sm-4">
-            <h1>Rep Territory</h1>
-        </div>
-        <div class="col col-sm-4">
-            <h1>Links</h1>
+            <h1>Locations</h1>
         </div>
     </div>
-    {{#each Locations}}
     <div class="row">
-        <div class="col col-sm-4">
-            <div class="group-category">
-                <div class="row">
-                    <div class="col col-sm-12 navigation-target">
-                        <span style="color:white">
-                            {{LocationName}}<br />
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col col-sm-4">
-            <div class="group-category">
-                <div class="row location-links" data-location="{{LocationID}}" data-name="{{LocationName}}">
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="#" class="vendor-redirect" data-href="/new-surgery.html">
-                            <div class="simple-icon icon-magnifier"></div>
-                            <span style="color:white">Schedule<br />&nbsp;</span>
-                        </a>
-                    </div>
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="#" class="vendor-redirect" data-href="/useradmin.html">
-                            <div class="simple-icon icon-user"></div>
-                            <span style="color: white">Users<br />&nbsp;</span>
-                        </a>
-                    </div>
-                    <div class="col col-sm-3 navigation-target">
-                        <a data-href="/analytics.html">
-                            <div class="simple-icon icon-handbag"></div>
-                            <span style="color:white">Analytics</span>
-                        </a>
-                    </div>
-                    <div class="col col-sm-3 navigation-target">
-                        <a href="#" class="vendor-redirect" data-href="/analytics.html">
-                            <div class="simple-icon icon-graph"></div>
-                            <span style="color:white">Recipe</span>
-                        </a>
-                    </div>
+        <div class="col col-sm-8">
+            <div class="group-category" style="height:100%;">
+                <div class="row navigation-target">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>System</th>
+                                <th>Location</th>
+                                <th>Address</th>
+                                <th>Cases Today</th>
+                                <th>Cases This Week</th>
+                                <th>Links</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each Locations}}
+                            <tr>
+                                <td class="table-data">{{ProviderName}}</td>
+                                <td class="table-data">{{LocationName}}</td>
+                                <td class="table-data">{{Street}}, {{City}} {{State}} {{Zip}}</td>
+                                <td>{{CaseToday}}</td>
+                                <td>{{CaseWeek}}</td>
+                                <td class="">
+                                    <div class="row location-links" data-location="{{LocationID}}" data-name="{{LocationName}}">
+                                        <div class="col col-sm-3 navigation-target">
+                                            <a href="#" class="vendor-redirect" data-href="/new-surgery.html">
+                                                <div class="simple-icon icon-magnifier"></div>
+                                                <span style="color:white">Schedule<br />&nbsp;</span>
+                                            </a>
+                                        </div>
+                                        <div class="col col-sm-3 navigation-target">
+                                            <a href="#" class="vendor-redirect" data-href="/useradmin.html">
+                                                <div class="simple-icon icon-user"></div>
+                                                <span style="color: white">Users<br />&nbsp;</span>
+                                            </a>
+                                        </div>
+                                        <div class="col col-sm-3 navigation-target">
+                                            <a data-href="/analytics.html">
+                                                <div class="simple-icon icon-handbag"></div>
+                                                <span style="color:white">Analytics</span>
+                                            </a>
+                                        </div>
+                                        <div class="col col-sm-3 navigation-target">
+                                            <a href="#" class="vendor-redirect" data-href="/analytics.html">
+                                                <div class="simple-icon icon-graph"></div>
+                                                <span style="color:white">Recipe</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
-    {{/each}}
     <div class="row">
         <div class="col col-sm-4">
             <h1>Clinical</h1>

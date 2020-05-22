@@ -50,6 +50,7 @@ section .services li.header {
     border: 5px solid #AAA;
 }
 .navigation-target {
+    color: white;
     padding: 20px;
     padding-bottom: 0px;
 }
@@ -93,4 +94,7 @@ section .services a{
 }
 .dashboard-content {
     background-color: white;
+}
+.table-data {
+    text-align: left;
 }
