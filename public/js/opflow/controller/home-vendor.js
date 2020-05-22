@@ -19,7 +19,16 @@ define(['jquery',
         var compiledVendor = hbr.compile(vendorLinkTemplate);
         var compiledModalTemplate = hbr.compile(vendorModalTemplate);
 
+        var _providers = null;
+
         var init = function () {
+            $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
+            $('#link-pnl').on('click', '.vendor-assign', selectSurgeonOpp);
+            $('#modal-pnl').on('click', '#save-surgeon-btn', assignSurgeonOpp);
+
+            $('#link-pnl').on('click', '#add-location-btn', selectNewLocation);
+            $('#modal-pnl').on('click', '#create-location-btn', createVendorLocation);
+
             initPage();
         };
 
@@ -29,19 +38,18 @@ define(['jquery',
                 return;
             }
 
-            $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
-            $('#link-pnl').on('click', '.vendor-assign', selectSurgeonOpp);
-            $('#modal-pnl').on('click', '#save-surgeon-btn', assignSurgeonOpp);
-
             // vendor has special view
             if (OpFlow.AuthorizedUser.IsVendorRep) {
                 $('#please-wait-modal').modal('show');
                 home.getVendorPortal(function (data) {
+                    _providers = data.Providers;
+
                     $('#please-wait-modal').modal('hide');
                     $('#link-pnl').html(compiledVendor(data));
                     $('#modal-pnl').html(compiledModalTemplate(data));
 
                     $('.select2').select2({ width: '400px' });
+                    $('.select2-tag').select2({ width: '400px', tags: true });
                 });
             }
         };
@@ -58,6 +66,36 @@ define(['jquery',
                 localStorage.current_user = JSON.stringify(OpFlow.AuthorizedUser);
 
                 window.location.href = url;
+            });
+        };
+
+        var selectNewLocation = function (e) {
+            e.preventDefault();
+
+            $('#vendor-location-modal').modal('show');
+        };
+
+        var createVendorLocation = function (e) {
+            e.preventDefault();
+
+            var provider = $('#vendor-provider').val();
+            var location = $('#vendor-location').val();
+            var street = $('#vendor-location-street').val();
+            var city = $('#vendor-location-city').val();
+            var state = $('#vendor-location-state').val();
+            var zip = $('#vendor-location-zip').val();
+
+            if (provider == '' || location == '') {
+                alert('Please provide system and location name');
+                return;
+            }
+
+            $('#vendor-location-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            home.createVendorLocation(provider, location, street, city, state, zip, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                initPage();
             });
         };
 

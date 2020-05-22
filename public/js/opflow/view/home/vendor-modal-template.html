@@ -32,7 +32,68 @@
             </div>
             <div class="modal-footer">
                 <button id="save-surgeon-btn" type="button" class="btn btn-info">Assign</button>
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="vendor-location-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create New Location</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Select existing system or enter name of new system if applicable</p>
+                <div class="row">
+                    <div class="col-sm-3">System</div>
+                    <div class="col-sm-3">
+                        <select id="vendor-provider" class="select2-tag">
+                            <option value=""></option>
+                            {{#each Providers}}
+                            <option value="{{ProviderID}}">{{ProviderName}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">Location Name</div>
+                    <div class="col-sm-3">
+                        <input id="vendor-location" class="form-control" type="text" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">Street</div>
+                    <div class="col-sm-3">
+                        <input id="vendor-location-street" class="form-control" type="text" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">City</div>
+                    <div class="col-sm-3">
+                        <input id="vendor-location-city" class="form-control" type="text" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">State</div>
+                    <div class="col-sm-3">
+                        <input id="vendor-location-state" class="form-control" type="text" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3">Zip</div>
+                    <div class="col-sm-3">
+                        <input id="vendor-location-zip" class="form-control" type="text" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="create-location-btn" type="button" class="btn btn-info">Create</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
             </div>
         </div>
     </div>

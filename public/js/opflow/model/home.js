@@ -68,6 +68,20 @@ function home() {
                 },
                 successCallback
             );
+        },
+        createVendorLocation: function (provider, location, street, city, state, zip, successCallback) {
+            opflowXhr.post(
+                '/api/user/vendorLocation',
+                {
+                    Provider: provider,
+                    Location: location,
+                    Street: street,
+                    City: city,
+                    State: state,
+                    Zip: zip
+                },
+                successCallback
+            );
         }
     };
 });
