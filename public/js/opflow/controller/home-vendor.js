@@ -72,16 +72,18 @@ define(['jquery',
 
             var profileId = $('#select-opp-profile').val();
             var surgeonId = $('#select-opp-surgeon').val();
-            var instrumentId = $('#select-opp-instrument').val();
 
             if (profileId == '' || surgeonId == null || surgeonId.length == 0) {
                 alert('Please select profile and surgeon');
                 return;
             }
 
+            $('#select-opp-profile').val('').trigger('change');
+            $('#select-opp-surgeon').val(null).trigger('change');
+
             $('#vendor-opp-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            home.assignSurgeonOpp(profileId, surgeonId, instrumentId, function (data) {
+            home.assignSurgeonOpp(profileId, surgeonId, function (data) {
                 $('#please-wait-modal').modal('hide');
             });
         };

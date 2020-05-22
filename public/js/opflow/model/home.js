@@ -60,12 +60,11 @@ function home() {
                 successCallback
             );
         },
-        assignSurgeonOpp: function (procedureProfileId, surgeonId, instrumentId, successCallback) {
+        assignSurgeonOpp: function (procedureProfileId, surgeonId, successCallback) {
             opflowXhr.put(
                 '/api/user/surgeonProfile/' + procedureProfileId,
                 {
-                    SurgeonID: surgeonId,
-                    InstrumentID: instrumentId
+                    SurgeonID: surgeonId
                 },
                 successCallback
             );
