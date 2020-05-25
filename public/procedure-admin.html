@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  OPFLOW COMMON HEADER: DO NOT EDIT: THIS WILL BE REFACTORED INTO A PARTIAL VIEW                                 -->
+<!--  START                                                                                                          -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+<!--  -----------------------------------------------------------------------------------------------------------    -->
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Bootstrap Admin App + jQuery">
+    <meta name="keywords" content="app, responsive, jquery, bootstrap, dashboard, admin">
+    <title>Operative Flow Technologies</title>
+
+    <!-- =============== VENDOR STYLES ===============-->
+    <!-- FONT AWESOME-->
+    <link rel="stylesheet" href="../vendor/fontawesome/css/font-awesome.min.css">
+    <!-- SIMPLE LINE ICONS-->
+    <link rel="stylesheet" href="../vendor/simple-line-icons/css/simple-line-icons.css">
+    <!-- WHIRL (spinners)-->
+    <link rel="stylesheet" href="../vendor/whirl/dist/whirl.css">
+    <!-- =============== PAGE VENDOR STYLES ===============-->
+    <!-- WEATHER ICONS-->
+    <link rel="stylesheet" href="../vendor/weather-icons/css/weather-icons.min.css">
+    <!-- SELECT2-->
+    <link rel="stylesheet" href="vendor/select2/dist/css/select2.css">
+    <link rel="stylesheet" href="vendor/select2-bootstrap-theme/dist/select2-bootstrap.css">
+    <!-- =============== BOOTSTRAP STYLES ===============-->
+    <link rel="stylesheet" href="css/bootstrap.css" id="bscss">
+    <!-- =============== APP STYLES ===============-->
+    <link rel="stylesheet" href="css/app.css" id="maincss">
+
+    <!-- =============== OPFLOW STYLES ===============-->
+    <link rel="stylesheet" href="css/opflow.css">
+    <!-- DATEPICKER -->
+    <link rel="stylesheet" href="vendor/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css">
+
+    <!-- =============== VENDOR SCRIPTS ===============-->
+    <!-- JQUERY-->
+    <script src="../vendor/jquery/dist/jquery.js"></script>
+    <!-- MODERNIZR-->
+    <script src="../vendor/modernizr/modernizr.custom.js"></script>
+    <!-- STORAGE API-->
+    <script src="../vendor/jQuery-Storage-API/jquery.storageapi.js"></script>
+    <!-- SLIMSCROLL-->
+    <script src="../vendor/slimScroll/jquery.slimscroll.min.js"></script>
+    <!-- SELECT2 -->
+    <script src="vendor/select2/dist/js/select2.js"></script>
+
+    <!-- Require.js -->
+    <script src="/js/require.js"></script>
+    <script>
+        var OpFlow = OpFlow || {};
+        // Load global modules -- do not edit this line
+        // Functionality that is common to all pages in the app is managed from the global.js module.
+        require(['js/global.js'], function() {
+
+
+            // Load page-specific modules -- change this line to require the specific controller for this page.
+            // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
+            // Functionality specific to this page is handled in this module.
+            require(['opflow/controller/procedure-admin']);
+        });
+    </script>
+
+</head>
+
+<body class="admin-restricted-page">
+    <div class="wrapper">
+        <!-- top navbar-->
+        <header id="page-topnav" class="topnavbar-wrapper" data-page="Procedure Admin">
+        </header>
+
+
+        <!-- Main section-->
+        <section>
+            <!-- Page content-->
+            <div class="content-wrapper">
+                <div class="content-app-heading" id="content-app-heading">
+
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  OPFLOW                                -->
+                    <!--  This section MAY BE EDITED for page-specific functionality but it will ultimately be served                    -->
+                    <!--
+                    This section is loaded asynchronously with a page-specific Handlebars template.  See these files for an example:
+                    /public/js/opflow/controller/cards.js
+                    /public/js/opflow/view/cards/app-content-header.html    <= You should create your page-specific header under the
+                                                                                appropriate directory in /public/js/opflow/views following
+                                                                                the example for the header for the cards page.
+
+                    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+                    <!--  -----------------------------------------------------------------------------------------------------------    -->
+
+
+
+                </div>
+
+
+
+                <div class="row main-content-row">
+                    <div class="col col-12 col-lg-12">
+                        <div class="panel panel-default">
+                            <div class="panel-body" id="search-list-target">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="content-app-heading content-app-footer">
+                    <div class="row">
+                        <table class="action-buttons-table" style="width:85%">
+                            <tr>
+                                <td>
+                                    <button class="btn btn-info" id="new-procedure-button">New Procedure</button>
+                                </td>
+                                <td>
+                                    <button class="btn btn-success" id="savenew-button">Save</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- Page footer-->
+        <footer>
+
+
+            <span>&copy; 2020 Operative Flow Technologies</span>
+        </footer>
+    </div>
+
+
+    <!-- =============== APP SCRIPTS ===============-->
+    <script src="js/app.js"></script>
+
+
+</body>
+
+</html>

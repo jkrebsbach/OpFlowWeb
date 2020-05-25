@@ -84,6 +84,71 @@
         </div>
     </div>
     <div class="row">
+        <div class="col col-sm-12">
+            <h1>Location</h1>
+            <div class="group-category">
+                <div class="row">
+                    <div class="col col-sm-6">
+                        <div class="row">
+                            <div class="col col-sm-3 navigation-target">
+                                <a href="/useradmin.html">
+                                    <div class="simple-icon icon-user"></div>
+                                    <span style="color:white">Surgeon<br /></span>
+                                </a>
+                            </div>
+                            <div class="col col-sm-3 navigation-target">
+                                <a href="/useradmin.html">
+                                    <div class="simple-icon icon-user"></div>
+                                    <span style="color:white">Staff<br /></span>
+                                </a>
+                            </div>
+                            <div class="col col-sm-3 navigation-target">
+                                <a href="/procedure-admin.html">
+                                    <div class="simple-icon icon-refresh"></div>
+                                    <span style="color:white">Procedures<br /></span>
+                                </a>
+                            </div>
+                            <div class="col col-sm-3 navigation-target">
+                                <a href="/item-admin.html?type=instrument">
+                                    <div class="simple-icon icon-refresh"></div>
+                                    <span style="color:white">Instruments<br /></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-sm-6">
+                        <div class="row">
+                            <div class="col col-sm-3 navigation-target">
+                                <a href="/tray-admin.html">
+                                    <div class="simple-icon icon-refresh"></div>
+                                    <span style="color:white">Trays<br /></span>
+                                </a>
+                            </div>
+                            <div class="col col-sm-3 navigation-target">
+                                <a href="/patient-metrics.html">
+                                    <div class="simple-icon icon-refresh"></div>
+                                    <span style="color:white">Patient<br />Metrics</span>
+                                </a>
+                            </div>
+                            <div class="col col-sm-3 navigation-target">
+                                <a href="/item-admin.html?type=implants">
+                                    <div class="simple-icon icon-refresh"></div>
+                                    <span style="color:white">Implants<br /></span>
+                                </a>
+                            </div>
+                            <div class="col col-sm-3 navigation-target">
+                                <a href="/item-admin.html?type=supplies">
+                                    <div class="simple-icon icon-refresh"></div>
+                                    <span style="color:white">Supplies<br /></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
         <div class="col col-sm-2">
             <h1>Surgeons</h1>
             <div class="group-category">
@@ -92,17 +157,6 @@
                         {{#each Surgeons}}
                         {{Title}} {{LastName}}, {{FirstName}}<br />
                         {{/each}}
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col col-sm-1">
-            <h1>Staff</h1>
-            <div class="group-category">
-                <div class="row">
-                    <div class="col col-sm-12 navigation-target table-data">
-                        Staff 1<br />
-                        Staff 2
                     </div>
                 </div>
             </div>
@@ -119,7 +173,7 @@
             </div>
         </div>
         <div class="col col-sm-2">
-            <h1>Instruments</h1>
+            <h1>Instruments / Trays</h1>
             <div class="group-category">
                 <div class="row">
                     <div class="col col-sm-12 navigation-target table-data">
@@ -129,8 +183,8 @@
                 </div>
             </div>
         </div>
-        <div class="col col-sm-1">
-            <h1>Trays</h1>
+        <div class="col col-sm-2">
+            <h1>Vendor Trays</h1>
             <div class="group-category">
                 <div class="row">
                     <div class="col col-sm-12 navigation-target table-data">
@@ -151,18 +205,7 @@
                 </div>
             </div>
         </div>
-        <div class="col col-sm-1">
-            <h1>Implants</h1>
-            <div class="group-category">
-                <div class="row">
-                    <div class="col col-sm-12 navigation-target table-data">
-                        Implant 1<br />
-                        Implant 2
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col col-sm-1">
+        <div class="col col-sm-2">
             <h1>Supplies</h1>
             <div class="group-category">
                 <div class="row">
