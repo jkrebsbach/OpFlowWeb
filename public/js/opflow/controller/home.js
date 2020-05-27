@@ -55,13 +55,13 @@ define(['jquery',
                 } else {
                     $('#link-pnl').html(compiledDefault());
                 }
+            }
 
-                home.getDashboard(function (data) {
-                    _proposals = data.Proposals;
+            home.getDashboard(function (data) {
+                _proposals = data.Proposals;
 
-                    $('#dashboard-list').html(compiledDashboardTemplate(data));
-                });
-            }            
+                $('#dashboard-list').html(compiledDashboardTemplate(data));
+            });
         };
 
         var downloadImplementation = function (e) {
