@@ -6,18 +6,21 @@ define(['jquery',
     'lodash',
     'opflow/model/home',
     'text!opflow/view/home/vendor-link-template.html',
-    'text!opflow/view/home/vendor-modal-template.html'],
+    'text!opflow/view/home/vendor-modal-template.html',
+    'text!opflow/view/home/vendor-profile-template.html'],
     function (
         $,
         hbr,
         lodash,
         home,
         vendorLinkTemplate,
-        vendorModalTemplate
+        vendorModalTemplate,
+        vendorProfileTemplate
     ) {
 
         var compiledVendor = hbr.compile(vendorLinkTemplate);
         var compiledModalTemplate = hbr.compile(vendorModalTemplate);
+        var compiledProfileTemplate = hbr.compile(vendorProfileTemplate);
 
         var _providers = null;
 
@@ -47,6 +50,7 @@ define(['jquery',
                     $('#please-wait-modal').modal('hide');
                     $('#link-pnl').html(compiledVendor(data));
                     $('#modal-pnl').html(compiledModalTemplate(data));
+                    $('#vendor-profile-list').html(compiledProfileTemplate(data));
 
                     $('.select2').select2({ width: '400px' });
                     $('.select2-tag').select2({ width: '400px', tags: true });

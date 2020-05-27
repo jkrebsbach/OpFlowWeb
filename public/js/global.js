@@ -28,7 +28,7 @@ requirejs.config({
         d3: '../vendor/d3/d3.min',
         venn: '../vendor/venn/venn.min',
         lightbox: '../vendor/lightbox/js/lightbox.min',
-        text: 'vendor/text/text',
+        text: '../vendor/text/text',
         downloadjs: '../vendor/download.js/download',
         bootstrap: '../vendor/bootstrap/dist/js/bootstrap',
         slider: '../vendor/seiyria-bootstrap-slider/dist/bootstrap-slider.min'
