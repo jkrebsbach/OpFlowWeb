@@ -22,7 +22,6 @@
             <th>
                 Supplies Count
             </th>
-            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -31,32 +30,33 @@
             <td>{{ProcedureProfileName}}</td>
             <td>
                 {{#each Surgeons}}
-                {{Title}} {{LastName}}, {{FirstName}}<br />
+                <div>{{Title}} {{LastName}}, {{FirstName}}</div>
                 {{/each}}
             </td>
             <td>
                 {{#each Cards}}
-                {{CardDescription}}
-                <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Select surgery to provide counts">Counts</a>
-                <br />
+                <div>
+                    {{CardDescription}}
+                    <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Select surgery to provide counts">Counts</a>
+                    <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Schedule new surgery">Schedule</a>
+                    <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Export card info">Export</a>
+                    <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Edit this card">Edit</a>
+                </div>
                 {{/each}}
             </td>
             <td>{{PatientMetrics}}</td>
             <td>
                 {{#each Trays}}
-                {{TrayName}}<br />
+                <div>{{TrayName}}</div>
                 {{/each}}
             </td>
             <td>
                 {{#each ProposedTrays}}
-                {{TrayName}}<br />
+                <div>{{TrayName}}</div>
                 {{/each}}
             </td>
-            <td>{{SuppliesCount}}</td>
             <td>
-                <a href="#" class="icon edit-proposal-notes view-control" title="Edit">
-                    <em class="fa fa-edit"></em>
-                </a>
+                <a href="#" class="btn btn-info supply-count" data-id="{{ProcedureProfileID}}" title="Show supplies for this OPP">View</a>
             </td>
         </tr>
         {{/each}}
