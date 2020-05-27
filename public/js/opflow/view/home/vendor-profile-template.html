@@ -1,0 +1,50 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                OPP
+            </th>
+            <th>
+                Surgeons
+            </th>
+            <th>
+                Card
+            </th>
+            <th>
+                Patient Metrics
+            </th>
+            <th>
+                Internal Trays
+            </th>
+            <th>
+                Vendor Trays
+            </th>
+            <th>
+                Supplies Count
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Proposals}}
+        <tr class="read-row" data-proposal-id="{{TrayProposalID}}">
+            <td>{{Specialty}}</td>
+            <td>{{SourceTrayName}}</td>
+            <td>{{Counts}}</td>
+            <td>{{CountsWTD}}</td>
+            <td>{{CountsScheduled}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{DeploymentStatusName}}</td>
+            <td>{{Audits}}</td>
+            <td>{{AuditsWTD}}</td>
+            <td>{{AuditsScheduled}}</td>
+            <td>{{Instances}}</td>
+            <td>
+                <a href="#" class="icon edit-proposal-notes view-control" title="Edit">
+                    <em class="fa fa-edit"></em>
+                </a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
