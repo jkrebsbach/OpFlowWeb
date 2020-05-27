@@ -5,7 +5,8 @@
                 OPP
             </th>
             <th>
-                Surgeon - Card
+                <div class="col-sm-4">Surgeon</div>
+                <div class="col-sm-8">Card</div>
             </th>
             <th>
                 Patient Metrics
@@ -28,11 +29,16 @@
             <td>
                 {{#each Cards}}
                 <div>
-                    {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}} - {{CardDescription}}
-                    <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Select surgery to provide counts">Counts</a>
-                    <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Schedule new surgery">Schedule</a>
-                    <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Export card info">Export</a>
-                    <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Edit this card">Edit</a>
+                    <div class="col-sm-4">
+                        {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}
+                    </div>
+                    <div class="col-sm-8">
+                        {{CardDescription}}
+                        <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Select surgery to provide counts">Counts</a>
+                        <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Schedule new surgery">Schedule</a>
+                        <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Export card info">Export</a>
+                        <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Edit this card">Edit</a>
+                    </div>
                 </div>
                 {{/each}}
             </td>
