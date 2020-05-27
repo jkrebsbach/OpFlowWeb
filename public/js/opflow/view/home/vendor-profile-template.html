@@ -5,10 +5,7 @@
                 OPP
             </th>
             <th>
-                Surgeon
-            </th>
-            <th>
-                Card
+                Surgeon - Card
             </th>
             <th>
                 Patient Metrics
@@ -30,13 +27,8 @@
             <td>{{ProcedureProfileName}}</td>
             <td>
                 {{#each Cards}}
-                <div>{{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}</div>
-                {{/each}}
-            </td>
-            <td>
-                {{#each Cards}}
                 <div>
-                    {{CardDescription}}
+                    {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}} - {{CardDescription}}
                     <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Select surgery to provide counts">Counts</a>
                     <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Schedule new surgery">Schedule</a>
                     <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Export card info">Export</a>
