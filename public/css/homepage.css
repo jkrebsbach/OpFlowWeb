@@ -54,7 +54,13 @@ section .services li.header {
     padding: 20px;
     padding-bottom: 0px;
 }
+.location-links-small .simple-icon {
+    width: 30px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+}
 section .services li div,
+section .services .simple-icon,
 section .services .simple-icon {
     width: 60px;
     height: 60px;
