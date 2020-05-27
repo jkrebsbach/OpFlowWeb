@@ -36,7 +36,9 @@
             </td>
             <td>
                 {{#each Cards}}
-                {{CardDescription}}<br />
+                {{CardDescription}}
+                <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Select surgery to provide counts">Counts</a>
+                <br />
                 {{/each}}
             </td>
             <td>{{PatientMetrics}}</td>

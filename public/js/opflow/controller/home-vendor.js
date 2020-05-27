@@ -32,6 +32,8 @@ define(['jquery',
             $('#link-pnl').on('click', '#add-location-btn', selectNewLocation);
             $('#modal-pnl').on('click', '#create-location-btn', createVendorLocation);
 
+            $('#link-pnl').on('click', '.card-count', selectCountSurgery);
+
             initPage();
         };
 
@@ -56,6 +58,16 @@ define(['jquery',
                     $('.select2-tag').select2({ width: '400px', tags: true });
                 });
             }
+        };
+
+        var selectCountSurgery = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('id');
+            $('#vendor-surgery-modal').modal('show');
+            home.getSurgeries(cardId, function (data) {
+                $('#vendor-surgery-pnl').html(compiledVendorSurgeries(data));
+            });
         };
 
         var vendorRedirect = function (e) {
