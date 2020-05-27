@@ -19,6 +19,9 @@ section .services {
     text-decoration: none;
     margin: 0px 15px;
 }
+section .services td {
+    text-align: left;
+}
 section .services h1 {
 margin: 20px;
 color: #04050ea8;

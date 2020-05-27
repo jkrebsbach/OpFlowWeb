@@ -5,7 +5,7 @@
                 OPP
             </th>
             <th>
-                Surgeons
+                Surgeon
             </th>
             <th>
                 Card
@@ -29,8 +29,8 @@
         <tr class="read-row" data-proposal-id="{{ProcedureProfileID}}">
             <td>{{ProcedureProfileName}}</td>
             <td>
-                {{#each Surgeons}}
-                <div>{{Title}} {{LastName}}, {{FirstName}}</div>
+                {{#each Cards}}
+                <div>{{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}</div>
                 {{/each}}
             </td>
             <td>
