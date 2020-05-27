@@ -26,19 +26,31 @@
         </tr>
     </thead>
     <tbody>
-        {{#each Proposals}}
-        <tr class="read-row" data-proposal-id="{{TrayProposalID}}">
-            <td>{{Specialty}}</td>
-            <td>{{SourceTrayName}}</td>
-            <td>{{Counts}}</td>
-            <td>{{CountsWTD}}</td>
-            <td>{{CountsScheduled}}</td>
-            <td>{{TrayName}}</td>
-            <td>{{DeploymentStatusName}}</td>
-            <td>{{Audits}}</td>
-            <td>{{AuditsWTD}}</td>
-            <td>{{AuditsScheduled}}</td>
-            <td>{{Instances}}</td>
+        {{#each ProcedureProfiles}}
+        <tr class="read-row" data-proposal-id="{{ProcedureProfileID}}">
+            <td>{{ProcedureProfileName}}</td>
+            <td>
+                {{#each Surgeons}}
+                {{Title}} {{LastName}}, {{FirstName}}<br />
+                {{/each}}
+            </td>
+            <td>
+                {{#each Cards}}
+                {{CardDescription}}<br />
+                {{/each}}
+            </td>
+            <td>{{PatientMetrics}}</td>
+            <td>
+                {{#each Trays}}
+                {{TrayName}}<br />
+                {{/each}}
+            </td>
+            <td>
+                {{#each ProposedTrays}}
+                {{TrayName}}<br />
+                {{/each}}
+            </td>
+            <td>{{SuppliesCount}}</td>
             <td>
                 <a href="#" class="icon edit-proposal-notes view-control" title="Edit">
                     <em class="fa fa-edit"></em>
