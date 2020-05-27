@@ -22,8 +22,6 @@ define(['jquery',
         var compiledModalTemplate = hbr.compile(vendorModalTemplate);
         var compiledProfileTemplate = hbr.compile(vendorProfileTemplate);
 
-        var _providers = null;
-
         var init = function () {
             $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
             $('#link-pnl').on('click', '.vendor-assign', selectSurgeonOpp);
@@ -33,6 +31,8 @@ define(['jquery',
             $('#modal-pnl').on('click', '#create-location-btn', createVendorLocation);
 
             $('#link-pnl').on('click', '.card-count', selectCountSurgery);
+            $('#link-pnl').on('click', '.card-export', exportVendorCard);
+            $('#link-pnl').on('click', '.supply-count', viewSupplyCount);
 
             initPage();
         };
@@ -47,8 +47,6 @@ define(['jquery',
             if (OpFlow.AuthorizedUser.IsVendorRep) {
                 $('#please-wait-modal').modal('show');
                 home.getVendorPortal(function (data) {
-                    _providers = data.Providers;
-
                     $('#please-wait-modal').modal('hide');
                     $('#link-pnl').html(compiledVendor(data));
                     $('#modal-pnl').html(compiledModalTemplate(data));
@@ -70,15 +68,38 @@ define(['jquery',
             });
         };
 
+        var exportVendorCard = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('id');
+            $('#please-wait-modal').modal('show');
+            home.getVendorCard(cardId, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                var filename = 'CardExport.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
+            });
+        };
+
+        var viewSupplyCount = function (e) {
+            e.preventDefault();
+
+            var procedureProfileId = $(this).data('id');
+            $('#profile-supply-modal').modal('show');
+            home.getProfileSupply(procedureProfileId, function (data) {
+                $('#profile-supply-pnl').html(compiledVendorSurgeries(data));
+            });
+        };
+
         var vendorRedirect = function (e) {
             e.preventDefault();
 
             var url = $(this).data('href');
             var locationId = $(this).closest('.location-links').data('location');
-            var locationName = $(this).closest('.location-links').data('name');
-
+            
             home.updateVendorLocation(locationId, function (data) {
-                OpFlow.AuthorizedUser.LocationName = locationName;
+                OpFlow.AuthorizedUser.LocationName = data.LocationName;
                 localStorage.current_user = JSON.stringify(OpFlow.AuthorizedUser);
 
                 window.location.href = url;

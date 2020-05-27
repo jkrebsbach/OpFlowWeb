@@ -19,6 +19,9 @@ define(['jquery',
         var profiles = null;
         var proposals = null;
 
+        _surgeonId = null;
+        _cardId = null;
+
         /**
          * Initialize the page.
          * @return void
@@ -94,6 +97,9 @@ define(['jquery',
         };
 
         function initAPIcall() {
+            _cardId = window.getParameterByName('cardId');
+            _surgeonId = window.getParameterByName('surgeonId');
+
             surgery.getNewSurgerySetup(function (data) {
                 if (OpFlow.AuthorizedUser.PHILocation) {
                     $('.phi-row').show();
@@ -108,6 +114,14 @@ define(['jquery',
                 PopulateProcedureProfileDropDown(data.Profiles);
                 PopulateSecondarySurgeonDropDown(data.Surgeons);
                 PopulateTrayProposalDropDown(data.Proposals);
+
+                if (_surgeonId != null) {
+                    var surgeon = _.find(data.Surgeons, { UserID: parseInt(_surgeonId) });
+                    if (surgeon != null) {
+                        $('#Specialty').val(surgeon.SpecialtyID);
+                        specialtyChanged();
+                    }
+                }
             });
         }
 
@@ -170,6 +184,10 @@ define(['jquery',
                             text: item.OwnerLastName + ' - ' + item.CardDescription
                         }));
                     });
+
+                    if (_cardId != null) {
+                        $('#Card').val(_cardId);
+                    }
                 });
         }
 
@@ -265,6 +283,9 @@ define(['jquery',
             });
             if (OpFlow.AuthorizedUser.RoleID == 1) {
                 $('#surgeonName').val(OpFlow.AuthorizedUser.UserID);
+            }
+            if (_surgeonId != null) {
+                $('#surgeonName').val(_surgeonId);
             }
 
             CardFlowRoomAPIcall();

@@ -394,7 +394,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
 
         getNewSurgerySetup: function(successCallback) {
             opflowXhr.get('/api/surgery/newSurgerySetup',
-                {},
+                {
+                },
                 successCallback
             );
         },

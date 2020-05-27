@@ -53,8 +53,16 @@ function home() {
             );
         },
         updateVendorLocation: function (locationId, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/user/vendorLocation/' + locationId,
+                {
+                },
+                successCallback
+            );
+        },
+        getSurgeries: function (cardId, successCallback) {
+            opflowXhr.get(
+                '/api/user/vendorSurgeries/' + cardId,
                 {
                 },
                 successCallback

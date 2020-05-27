@@ -28,16 +28,16 @@
             <td>{{ProcedureProfileName}}</td>
             <td>
                 {{#each Cards}}
-                <div>
+                <div class="location-links" data-location="{{LocationID}}">
                     <div class="col-sm-4">
                         {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}
                     </div>
                     <div class="col-sm-8">
                         {{CardDescription}}
                         <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Select surgery to provide counts">Counts</a>
-                        <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Schedule new surgery">Schedule</a>
-                        <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Export card info">Export</a>
-                        <a href="#" class="btn btn-info card-count" data-id="{{CardID}}" title="Edit this card">Edit</a>
+                        <a href="#" data-href="/new-surgery.html?cardId={{CardID}}&surgeonId={{OwnerUserID}}" class="btn btn-info vendor-redirect" title="Schedule new surgery">Schedule</a>
+                        <a href="#" class="btn btn-info card-export" data-id="{{CardID}}" title="Export card info">Export</a>
+                        <a href="#" data-href="/card.html?cardId={{CardID}}" class="btn btn-info vendor-redirect" data-id="{{CardID}}" title="Edit this card">Edit</a>
                     </div>
                 </div>
                 {{/each}}
