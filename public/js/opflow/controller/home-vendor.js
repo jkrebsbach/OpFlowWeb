@@ -35,6 +35,7 @@ define(['jquery',
             $('#modal-pnl').on('click', '#create-location-btn', createVendorLocation);
 
             $('#modal-pnl').on('click', '#card-rename-btn', renameVendorCard);
+            $('#modal-pnl').on('click', '#card-replicate-btn', replicateVendorCard);
 
             $('#link-pnl').on('change', '.profile-filter', generateProfileList);
 
@@ -42,6 +43,7 @@ define(['jquery',
             $('#link-pnl').on('click', '.card-export', exportVendorCard);
             $('#link-pnl').on('click', '.supply-count', viewSupplyCount);
             $('#link-pnl').on('click', '.card-rename', showCardRename);
+            $('#link-pnl').on('click', '.card-replicate', showCardReplicate);
 
             initPage();
         };
@@ -87,8 +89,32 @@ define(['jquery',
 
             $('#card-rename-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-
             home.renameVendorCard(cardId, cardName, function (data) {
+                $('#please-wait-modal').modal('hide');
+                initPage();
+            });
+        };
+
+        var showCardReplicate = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('id');
+            var cardName = $(this).data('name');
+
+            $('#card-replicate-btn').data('id', cardId);
+            $('#card-replicate-text').val(cardName);
+            $('#card-replicate-modal').modal('show');
+        };
+
+        var replicateVendorCard = function (e) {
+            var cardId = $('#card-replicate-btn').data('id');
+            var cardName = $('#card-replicate-text').val();
+            var surgeonId = $('#card-replicate-surgeon').val();
+
+            $('#card-rename-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            home.replicateVendorCard(cardId, cardName, surgeonId, function (data) {
+                $('#please-wait-modal').modal('hide');
                 initPage();
             });
         };

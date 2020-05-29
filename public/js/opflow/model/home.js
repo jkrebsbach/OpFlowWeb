@@ -87,6 +87,17 @@ function home() {
                 successCallback
             );
         },
+        replicateVendorCard: function (cardId, cardName, surgeonId successCallback) {
+            opflowXhr.post(
+                '/api/user/replicateCard',
+                {
+                    CardID: cardId,
+                    CardName: cardName,
+                    SurgeonID: surgeonId
+                },
+                successCallback
+            );
+        },
         createVendorProvider: function (provider, successCallback) {
             opflowXhr.post(
                 '/api/user/vendorProvider',
