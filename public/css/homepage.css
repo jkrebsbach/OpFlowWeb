@@ -22,6 +22,9 @@ section .services {
 section .services td {
     text-align: left;
 }
+section .services td .navigation-target {
+    text-align: center;
+}
 section .services h1 {
 margin: 20px;
 color: #04050ea8;
@@ -103,7 +106,4 @@ section .services a{
 }
 .dashboard-content {
     background-color: white;
-}
-.table-data {
-    text-align: left;
 }
