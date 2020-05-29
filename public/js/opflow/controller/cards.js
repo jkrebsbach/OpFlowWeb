@@ -385,12 +385,14 @@ define([
     var loadItems = function (itemType) {
         var $newCardItemSelect = $('#new-card-item-id');
 
-        $newCardItemSelect.find('option').remove();
+        $newCardItemSelect.empty();
         $.each(availableItems[itemType],
             function () {
-                var $option = $('<option value="' + this.ItemID + '">' + this.ItemDescription + '</option>');
+                var $option = new Option(this.ItemDescription, this.ItemID, false, false);
                 $newCardItemSelect.append($option);
             });
+
+        $newCardItemSelect.trigger('change');
     };
 
     var updateNewCardBundles = function(specialtySelect) {
