@@ -22,6 +22,8 @@ define(['jquery',
         var compiledModalTemplate = hbr.compile(vendorModalTemplate);
         var compiledProfileTemplate = hbr.compile(vendorProfileTemplate);
 
+        var _profileData = null;
+
         var init = function () {
             $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
             $('#link-pnl').on('click', '.vendor-assign', selectSurgeonOpp);
@@ -33,6 +35,8 @@ define(['jquery',
             $('#modal-pnl').on('click', '#create-location-btn', createVendorLocation);
 
             $('#modal-pnl').on('click', '#card-rename-btn', renameVendorCard);
+
+            $('#link-pnl').on('change', '.profile-filter', generateProfileList);
 
             $('#link-pnl').on('click', '.card-count', selectCountSurgery);
             $('#link-pnl').on('click', '.card-export', exportVendorCard);
@@ -52,13 +56,16 @@ define(['jquery',
             if (OpFlow.AuthorizedUser.IsVendorRep) {
                 $('#please-wait-modal').modal('show');
                 home.getVendorPortal(function (data) {
+                    _profileData = data;
+
                     $('#please-wait-modal').modal('hide');
                     $('#link-pnl').html(compiledVendor(data));
                     $('#modal-pnl').html(compiledModalTemplate(data));
-                    $('#vendor-profile-list').html(compiledProfileTemplate(data));
 
                     $('.select2').select2({ width: '400px' });
                     $('.select2-tag').select2({ width: '400px', tags: true });
+
+                    generateProfileList();
                 });
             }
         };
@@ -84,6 +91,42 @@ define(['jquery',
             home.renameVendorCard(cardId, cardName, function (data) {
                 initPage();
             });
+        };
+
+        var generateProfileList = function (e) {
+            var profileId = $('#profile-profile-filter').val();
+            var surgeonId = $('#profile-surgeon-filter').val();
+
+            if (profileId == null) profileId = '';
+            if (surgeonId == null) surgeonId = '';
+            if (profileId != '') profileId = parseInt(profileId);
+            if (surgeonId != '') surgeonId = parseInt(surgeonId);
+
+            var filterProfiles = new Array();
+            $.each(_profileData.ProcedureProfiles, function (idx, profile) {
+                profile.FilteredCards = new Array();
+                $.each(profile.Cards, function (cardIdx, card) {
+                    if (surgeonId == '' || card.OwnerUserID == surgeonId) {
+                        profile.FilteredCards.push(card);
+                    }
+                });
+
+                // Don't include if no cards
+                if (profile.FilteredCards.length == 0)
+                    return;
+
+                if (profileId == '' || profile.ProcedureProfileID == profileId) {
+                    filterProfiles.push(profile);
+                }
+
+            });
+
+            var context = _profileData;
+            context.FilteredProcedureProfiles = filterProfiles;
+
+            $('#vendor-profile-list').html(compiledProfileTemplate(context));
+            $('#profile-profile-filter').val(profileId);
+            $('#profile-surgeon-filter').val(surgeonId);
         };
 
         var selectCountSurgery = function (e) {

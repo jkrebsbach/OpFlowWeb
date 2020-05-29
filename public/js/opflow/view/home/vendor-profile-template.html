@@ -2,11 +2,28 @@
     <thead>
         <tr>
             <th>
+                <select id="profile-profile-filter" class="form-control profile-filter">
+                    <option value="">Filter...</option>
+                    {{#each ProcedureProfiles}}
+                    <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+                    {{/each}}
+                </select>
                 OPP
             </th>
             <th>
-                <div class="col-sm-4">Surgeon</div>
-                <div class="col-sm-8">Card</div>
+                <div class="col-sm-4">
+                    <select id="profile-surgeon-filter" class="form-control profile-filter">
+                        <option value="">Filter...</option>
+                        {{#each Surgeons}}
+                        <option value="{{UserID}}">{{Title}}, {{LastName}} {{FirstName}}</option>
+                        {{/each}}
+                    </select>
+                    Surgeon
+                </div>
+                <div class="col-sm-8">
+                    <select class="form-control" style="visibility: hidden;"></select>
+                    Card
+                </div>
             </th>
             <th>
                 Patient Metrics
@@ -23,11 +40,11 @@
         </tr>
     </thead>
     <tbody>
-        {{#each ProcedureProfiles}}
+        {{#each FilteredProcedureProfiles}}
         <tr class="read-row" data-proposal-id="{{ProcedureProfileID}}">
             <td>{{ProcedureProfileName}}</td>
             <td>
-                {{#each Cards}}
+                {{#each FilteredCards}}
                 <div class="location-links" data-location="{{LocationID}}">
                     <div class="col-sm-4">
                         {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}
