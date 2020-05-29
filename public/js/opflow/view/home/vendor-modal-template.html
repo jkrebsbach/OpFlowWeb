@@ -78,6 +78,31 @@
     </div>
 </div>
 
+<div class="modal" id="vendor-provider-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create New System</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-3">System</div>
+                    <div class="col-sm-3">
+                        <input id="vendor-provider" type="text" class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="create-provider-btn" type="button" class="btn btn-info">Create</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal" id="vendor-location-modal" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -92,7 +117,7 @@
                 <div class="row">
                     <div class="col-sm-3">System</div>
                     <div class="col-sm-3">
-                        <select id="vendor-provider" class="select2-tag">
+                        <select id="vendor-provider-select" class="form-control">
                             <option value=""></option>
                             {{#each Providers}}
                             <option value="{{ProviderID}}">{{ProviderName}}</option>

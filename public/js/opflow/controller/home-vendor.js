@@ -27,6 +27,8 @@ define(['jquery',
             $('#link-pnl').on('click', '.vendor-assign', selectSurgeonOpp);
             $('#modal-pnl').on('click', '#save-surgeon-btn', assignSurgeonOpp);
 
+            $('#link-pnl').on('click', '#add-provider-btn', selectNewProvider);
+            $('#modal-pnl').on('click', '#create-provider-btn', createVendorProvider);
             $('#link-pnl').on('click', '#add-location-btn', selectNewLocation);
             $('#modal-pnl').on('click', '#create-location-btn', createVendorLocation);
 
@@ -106,6 +108,31 @@ define(['jquery',
             });
         };
 
+        var selectNewProvider = function (e) {
+            e.preventDefault();
+
+            $('#vendor-provider-modal').modal('show');
+        };
+
+        var createVendorProvider = function (e) {
+            e.preventDefault();
+
+            var provider = $('#vendor-provider').val();
+
+            if (provider == '' || location == '') {
+                alert('Please provide new system name');
+                return;
+            }
+
+            $('#vendor-provider-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            home.createVendorProvider(provider, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                initPage();
+            });
+        };
+
         var selectNewLocation = function (e) {
             e.preventDefault();
 
@@ -115,7 +142,7 @@ define(['jquery',
         var createVendorLocation = function (e) {
             e.preventDefault();
 
-            var provider = $('#vendor-provider').val();
+            var providerId = $('#vendor-provider-select').val();
             var location = $('#vendor-location').val();
             var street = $('#vendor-location-street').val();
             var city = $('#vendor-location-city').val();
@@ -123,13 +150,13 @@ define(['jquery',
             var zip = $('#vendor-location-zip').val();
 
             if (provider == '' || location == '') {
-                alert('Please provide system and location name');
+                alert('Please provide system and new location name');
                 return;
             }
 
             $('#vendor-location-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            home.createVendorLocation(provider, location, street, city, state, zip, function (data) {
+            home.createVendorLocation(providerId, location, street, city, state, zip, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 initPage();

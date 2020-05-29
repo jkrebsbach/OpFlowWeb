@@ -77,11 +77,20 @@ function home() {
                 successCallback
             );
         },
-        createVendorLocation: function (provider, location, street, city, state, zip, successCallback) {
+        createVendorProvider: function (provider, successCallback) {
+            opflowXhr.post(
+                '/api/user/vendorProvider',
+                {
+                    Provider: provider
+                },
+                successCallback
+            );
+        },
+        createVendorLocation: function (providerId, location, street, city, state, zip, successCallback) {
             opflowXhr.post(
                 '/api/user/vendorLocation',
                 {
-                    Provider: provider,
+                    ProviderID: providerId,
                     Location: location,
                     Street: street,
                     City: city,
