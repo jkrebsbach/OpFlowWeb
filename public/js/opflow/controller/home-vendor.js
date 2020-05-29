@@ -32,9 +32,12 @@ define(['jquery',
             $('#link-pnl').on('click', '#add-location-btn', selectNewLocation);
             $('#modal-pnl').on('click', '#create-location-btn', createVendorLocation);
 
+            $('#modal-pnl').on('click', '#card-rename-btn', renameVendorCard);
+
             $('#link-pnl').on('click', '.card-count', selectCountSurgery);
             $('#link-pnl').on('click', '.card-export', exportVendorCard);
             $('#link-pnl').on('click', '.supply-count', viewSupplyCount);
+            $('#link-pnl').on('click', '.card-rename', showCardRename);
 
             initPage();
         };
@@ -58,6 +61,29 @@ define(['jquery',
                     $('.select2-tag').select2({ width: '400px', tags: true });
                 });
             }
+        };
+
+        var showCardRename = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('id');
+            var cardName = $(this).data('name');
+
+            $('#card-rename-btn').data('id', cardId);
+            $('#card-rename-text').val(cardName);
+            $('#card-rename-modal').modal('show');
+        };
+
+        var renameVendorCard = function (e) {
+            var cardId = $('#card-rename-btn').data('id');
+            var cardName = $('#card-rename-text').val();
+
+            $('#card-rename-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
+            home.renameVendorCard(cardId, cardName, function (data) {
+                initPage();
+            });
         };
 
         var selectCountSurgery = function (e) {
