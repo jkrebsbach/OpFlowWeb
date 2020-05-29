@@ -1,0 +1,108 @@
+<div class="row">
+    <div class="col-lg-6">
+        <button class="btn btn-success" id="instrument-add" type="button" style="min-width: 100px;">
+            Add OPP
+        </button>
+        <table class="table table-hover mb-mails">
+            <thead>
+                <tr>
+                    <th>
+                        Profile Name
+                    </th>
+                </tr>
+            </thead>
+            <tbody id="listBody">
+                <!-- Here is the layout of what the table looks like -->
+                {{#each this.ProcedureProfiles}}
+                <tr class="read-row" data-item-id="{{this.InstrumentID}}">
+                    <td class="col col-1 col-lg-1">
+                        {{this.ItemDescription}}
+                    </td>
+                    <td class="col col-1 col-lg-1">
+                        {{this.InstrumentCost}}
+                    </td>
+                    <td class="col col-1 col-lg-1">
+                        {{this.Quantity}}
+                    </td>
+                    <td class="col col-1 col-lg-1">
+                        <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                        <a href="#" class="delete-user-button" data-user-id="{{this.InstrumentID}}"><em class="fa fa-trash-o"></em></a>
+                    </td>
+                </tr>
+                <tr class="edit-row hidden" data-item-id="{{this.InstrumentID}}">
+                    <td class="text-right">
+                        {{this.ItemDescription}}
+                    </td>
+                    <td class="text-right">
+                        {{this.InstrumentCost}}
+                    </td>
+                    <td class="text-right">
+                        <input type="text" class="form-control item-edit-quantity" value="{{this.Quantity}}">
+                    </td>
+                    <td>
+                        <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                        <a href="#" class="btn btn-xs btn-danger item-cancel">Cancel</a>
+                    </td>
+                </tr>
+                {{/each}}
+                <!--  -->
+            </tbody>
+        </table>
+    </div>
+    <div class="col-lg-6">
+        <button class="btn btn-success" id="instrument-add" type="button" style="min-width: 100px;">
+            Add Instrument
+        </button>
+        <table class="table table-hover mb-mails">
+            <thead>
+                <tr>
+                    <th>
+                        Instrument Name
+                    </th>
+                    <th>
+                        Instrument Cost
+                    </th>
+                    <th>
+                        Quantity
+                    </th>
+                </tr>
+            </thead>
+            <tbody id="listBody">
+                <!-- Here is the layout of what the table looks like -->
+                {{#each this.Instruments}}
+                <tr class="read-row" data-item-id="{{this.InstrumentID}}">
+                    <td class="col col-1 col-lg-6">
+                        {{this.ItemDescription}}
+                    </td>
+                    <td class="col col-1 col-lg-1">
+                        {{this.InstrumentCost}}
+                    </td>
+                    <td class="col col-1 col-lg-1">
+                        {{this.Quantity}}
+                    </td>
+                    <td class="col col-1 col-lg-1">
+                        <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                        <a href="#" class="delete-user-button" data-user-id="{{this.InstrumentID}}"><em class="fa fa-trash-o"></em></a>
+                    </td>
+                </tr>
+                <tr class="edit-row hidden" data-item-id="{{this.InstrumentID}}">
+                    <td class="text-right">
+                        {{this.ItemDescription}}
+                    </td>
+                    <td class="text-right">
+                        {{this.InstrumentCost}}
+                    </td>
+                    <td class="text-right">
+                        <input type="text" class="form-control item-edit-quantity" value="{{this.Quantity}}">
+                    </td>
+                    <td>
+                        <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                        <a href="#" class="btn btn-xs btn-danger item-cancel">Cancel</a>
+                    </td>
+                </tr>
+                {{/each}}
+                <!--  -->
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -60,7 +60,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-//            require(['opflow/controller/{{filename.js}}'])
+            require(['opflow/controller/tray-admin']);
         });
     </script>
 
@@ -101,7 +101,7 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
 
 
 <div class="row main-content-row">
-    <div class="col col-12 col-lg-12">
+    <div id="tray-content-pnl" class="col col-12 col-lg-12">
         <!-- Main content here -->
 
 
@@ -117,11 +117,8 @@ This section is loaded asynchronously with a page-specific Handlebars template. 
         <!--  -----------------------------------------------------------------------------------------------------------    -->
         <!--  -----------------------------------------------------------------------------------------------------------    -->
 
-        <h1>Coming Soon</h1>
-        <a href="/home.html" class="btn btn-primary">Home</a>
-        <a href="/cases.html" class="btn btn-primary">Cases</a>
-        <div class="height:40px;">&nbsp;</div>
-
+        <h1>Select Tray</h1>
+        
 
     </div>
 </div>
