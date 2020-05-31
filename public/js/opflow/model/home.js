@@ -87,7 +87,7 @@ function home() {
                 successCallback
             );
         },
-        replicateVendorCard: function (cardId, cardName, surgeonId successCallback) {
+        replicateVendorCard: function (cardId, cardName, surgeonId, successCallback) {
             opflowXhr.post(
                 '/api/user/replicateCard',
                 {
