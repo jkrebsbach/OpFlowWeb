@@ -249,7 +249,7 @@ define(['jquery',
             var state = $('#vendor-location-state').val();
             var zip = $('#vendor-location-zip').val();
 
-            if (provider == '' || location == '') {
+            if (providerId == '' || location == '') {
                 alert('Please provide system and new location name');
                 return;
             }
