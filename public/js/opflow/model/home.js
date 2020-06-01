@@ -87,13 +87,14 @@ function home() {
                 successCallback
             );
         },
-        replicateVendorCard: function (cardId, cardName, surgeonId, successCallback) {
+        replicateVendorCard: function (cardId, cardName, surgeonId, procedureProfileId, successCallback) {
             opflowXhr.post(
                 '/api/user/replicateCard',
                 {
                     CardID: cardId,
                     CardName: cardName,
-                    SurgeonID: surgeonId
+                    SurgeonID: surgeonId,
+                    ProcedureProfileID: procedureProfileId
                 },
                 successCallback
             );

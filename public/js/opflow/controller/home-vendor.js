@@ -100,20 +100,23 @@ define(['jquery',
 
             var cardId = $(this).data('id');
             var cardName = $(this).data('name');
+            var procedureProfileId = $(this).closest('.read-row').data('proposal-id');
 
             $('#card-replicate-btn').data('id', cardId);
+            $('#card-replicate-btn').data('proposal-id', procedureProfileId);
             $('#card-replicate-text').val(cardName);
             $('#card-replicate-modal').modal('show');
         };
 
         var replicateVendorCard = function (e) {
             var cardId = $('#card-replicate-btn').data('id');
+            var procedureProfileId = $('#card-replicate-btn').data('proposal-id');
             var cardName = $('#card-replicate-text').val();
             var surgeonId = $('#card-replicate-surgeon').val();
 
-            $('#card-rename-modal').modal('hide');
+            $('#card-replicate-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            home.replicateVendorCard(cardId, cardName, surgeonId, function (data) {
+            home.replicateVendorCard(cardId, cardName, surgeonId, procedureProfileId, function (data) {
                 $('#please-wait-modal').modal('hide');
                 initPage();
             });
