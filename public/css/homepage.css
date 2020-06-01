@@ -1,6 +1,6 @@
 @import url(https://fonts.googleapis.com/css?family=Raleway+Dots);
 @import url(https://fonts.googleapis.com/css?family=Advent+Pro:400,200,700);
-@import url(http://weloveiconfonts.com/api/?family=entypo);
+@import url(https://weloveiconfonts.com/api/?family=entypo);
 /* entypo */
 [class*="entypo-"]:before {
 font-family: 'entypo', sans-serif;
