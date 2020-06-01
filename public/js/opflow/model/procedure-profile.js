@@ -165,12 +165,23 @@ define([
                 );
             },
 
-            deleteProcedureProfileItem: function (procedureProfileId, itemType, itemId, successCallback) {
-                opflowXhr.delete(
-                    '/api/procedureProfile/procedureProfileItem?' + $.param({
+            addProcedureProfileTray: function (procedureProfileId, trayItemId, successCallback) {
+                opflowXhr.put(
+                    '/api/procedureProfile/procedureProfileTray?' + $.param({
                         ProcedureProfileID: procedureProfileId,
-                        ItemType: itemType,
-                        ItemID: itemId
+                        TrayItemId: trayItemId
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            deleteProcedureProfileTray: function (procedureProfileId, trayItemId, successCallback) {
+                opflowXhr.delete(
+                    '/api/procedureProfile/procedureProfileTray?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        TrayID: trayItemId
                     }),
                     {
                     },

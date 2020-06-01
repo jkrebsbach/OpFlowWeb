@@ -171,8 +171,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         addTrayInstrument: function (trayId, instrumentId, quantity, successCallback) {
             opflowXhr.put(
-                '/api/item/trayInstrument?' + $.param({
-                    trayId: trayId,
+                '/api/item/trayInstrument/' + trayId + '?' + $.param({
                     instrumentId: instrumentId,
                     quantity: quantity
                 }),
@@ -181,5 +180,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        deleteTrayInstrument: function (trayId, instrumentId, successCallback) {
+            opflowXhr.delete(
+                '/api/item/trayInstrument?' + $.param({
+                    trayId: trayId,
+                    instrumentId: instrumentId
+                }),
+                {
+                },
+                successCallback
+            );
+        }
     };
 });

@@ -27,6 +27,8 @@ define(['jquery',
 
             $('#tray-content-pnl').on('click', '#profile-add-btn', showAssociateOPP);
             $('#tray-content-pnl').on('click', '#instrument-add-btn', showAddInstrument);
+            $('#tray-content-pnl').on('click', '.delete-instrument-btn', deleteInstrument);
+            $('#tray-content-pnl').on('click', '.delete-profile-btn', deleteProfile);
 
             $('#tray-modal-pnl').on('click', '#create-tray-btn', createTray);
             $('#tray-modal-pnl').on('click', '#add-instrument-btn', addInstrument);
@@ -115,6 +117,36 @@ define(['jquery',
             item.addTrayInstrument(trayId, instrumentId, quantity, function (data) {
                 $('#please-wait-modal').modal('hide');
 
+                loadTraySummary();
+            });
+        };
+
+        var deleteProfile = function (e) {
+            e.preventDefault();
+            var proceed = confirm('Remove this profile from the tray?');
+
+            if (!proceed)
+                return;
+
+            var trayId = $('#tray').val();
+            var profileId = $(this).closest('.read-row').data('item-id');
+
+            procedureProfile.deleteProcedureProfileTray(profileId, trayId, function (data) {
+                loadTraySummary();
+            });
+        };
+
+        var deleteInstrument = function (e) {
+            e.preventDefault();
+            var proceed = confirm('Remove this instrument from the tray?');
+
+            if (!proceed)
+                return;
+
+            var trayId = $('#tray').val();
+            var instrumentId = $(this).closest('.read-row').data('item-id');
+
+            item.deleteTrayInstrument(trayId, instrumentId, function(data) {
                 loadTraySummary();
             });
         };

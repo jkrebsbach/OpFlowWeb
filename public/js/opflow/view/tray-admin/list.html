@@ -19,6 +19,15 @@
                     <td class="col col-1 col-lg-1">
                         {{this.ProcedureProfileName}}
                     </td>
+                    <td class="col col-1 col-lg-1">
+                        <a href="#" class="show-edit-profile-btn"><em class="fa fa-edit"></em></a>
+                        <a href="#" class="delete-profile-btn" data-user-id="{{this.InstrumentID}}"><em class="fa fa-trash-o"></em></a>
+                    </td>
+                </tr>
+                <tr class="edit-row hidden" data-item-id="{{this.ProcedureProfileID}}">
+                    <td class="text-right">
+                        {{this.ProcedureProfileName}}
+                    </td>
                     <td>
                         <a href="#" class="btn btn-xs btn-success item-save">Save</a>
                         <a href="#" class="btn btn-xs btn-danger item-cancel">Cancel</a>
@@ -62,8 +71,8 @@
                         {{this.Quantity}}
                     </td>
                     <td class="col col-1 col-lg-1">
-                        <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
-                        <a href="#" class="delete-user-button" data-user-id="{{this.InstrumentID}}"><em class="fa fa-trash-o"></em></a>
+                        <a href="#" class="show-edit-instrument-btn"><em class="fa fa-edit"></em></a>
+                        <a href="#" class="delete-instrument-btn" data-user-id="{{this.InstrumentID}}"><em class="fa fa-trash-o"></em></a>
                     </td>
                 </tr>
                 <tr class="edit-row hidden" data-item-id="{{this.InstrumentID}}">
