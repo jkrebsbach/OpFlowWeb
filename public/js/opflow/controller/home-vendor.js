@@ -194,7 +194,12 @@ define(['jquery',
 
             var url = $(this).data('href');
             var locationId = $(this).closest('.location-links').data('location');
-            
+
+            if (locationId == 0) {
+                alert('No location not configured for system - Please provide location for this system');
+                return;
+            }
+
             home.updateVendorLocation(locationId, function (data) {
                 OpFlow.AuthorizedUser.LocationName = data.LocationName;
                 localStorage.current_user = JSON.stringify(OpFlow.AuthorizedUser);

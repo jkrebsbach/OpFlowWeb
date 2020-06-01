@@ -33,48 +33,68 @@
                         </thead>
                         <tbody>
                             {{#each Locations}}
-                            <tr>
-                                <td class="table-data">{{ProviderName}}</td>
-                                <td class="table-data">{{LocationName}}</td>
-                                <td class="table-data">{{Street}}, {{City}} {{State}} {{Zip}}</td>
-                                <td>{{CaseToday}}</td>
-                                <td>{{CaseWeek}}</td>
+                            <tr class="location-links" data-location="{{LocationID}}">
+                                <td class="table-data">
+                                    <a href="#" class="vendor-redirect" data-href="/home.html">
+                                        {{ProviderName}}
+                                    </a>
+                                </td>
+                                <td class="table-data">
+                                    <a href="#" class="vendor-redirect" data-href="/home.html">
+                                        {{LocationName}}
+                                    </a>
+                                </td>
+                                <td class="table-data">
+                                    <a href="#" class="vendor-redirect" data-href="/home.html">
+                                        {{Street}}, {{City}} {{State}} {{Zip}}
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="#" class="vendor-redirect" data-href="/home.html">
+                                        {{CaseToday}}
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="#" class="vendor-redirect" data-href="/home.html">
+                                        {{CaseWeek}}
+                                    </a>
+                                </td>
                                 <td class="">
-                                    <div class="row location-links location-links-small" data-location="{{LocationID}}">
+                                    <div class="row location-links-small">
                                         <div class="col col-sm-2 navigation-target">
                                             <a href="#" class="vendor-redirect" data-href="/new-surgery.html">
                                                 <div class="simple-icon icon-magnifier"></div>
-                                                <span style="color:white">New Surgery</span>
+                                                New Surgery
                                             </a>
                                         </div>
                                         <div class="col col-sm-2 navigation-target">
                                             <a href="#" class="vendor-redirect" data-href="/cases.html">
                                                 <div class="simple-icon icon-magnifier"></div>
-                                                <span style="color:white">Cases</span>
+                                                Cases
                                             </a>
                                         </div>
                                         <div class="col col-sm-2 navigation-target">
                                             <a href="#" class="vendor-redirect" data-href="/useradmin.html">
                                                 <div class="simple-icon icon-user"></div>
-                                                <span style="color: white">Users</span>
+                                                Users
                                             </a>
                                         </div>
                                         <div class="col col-sm-2 navigation-target">
                                             <a href="#" class="vendor-assign">
                                                 <div class="simple-icon icon-refresh"></div>
-                                                <span style="color:white">Assign OPP<br /></span>
+                                                Assign OPP<br />
                                             </a>
                                         </div>
                                         <div class="col col-sm-2 navigation-target">
                                             <a href="#" class="vendor-redirect" data-href="/tray-admin.html">
                                                 <div class="simple-icon icon-refresh"></div>
-                                                <span style="color:white">Trays<br /></span>
+                                                Trays<br />
                                             </a>
                                         </div>
                                         <div class="col col-sm-2 navigation-target">
                                             <a href="#" class="vendor-redirect" data-href="/patient-metrics.html">
                                                 <div class="simple-icon icon-refresh"></div>
-                                                <span style="color:white">Patient<br />Metrics</span>
+                                                Patient<br />Metrics
                                             </a>
                                         </div>
                                     </div>

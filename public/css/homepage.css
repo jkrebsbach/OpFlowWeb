@@ -60,6 +60,9 @@ section .services li.header {
     padding: 20px;
     padding-bottom: 0px;
 }
+.navigation-target :visited {
+    color: white;
+}
 .location-links-small .simple-icon {
     width: 30px !important;
     height: 30px !important;
