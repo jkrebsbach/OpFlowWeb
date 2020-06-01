@@ -5,10 +5,13 @@ define(['jquery',
     'handlebars',
     'moment',
     'datepicker',
+    'select2',
     'opflow/model/item',
+    'opflow/model/procedure-profile',
+    'text!opflow/view/tray-admin/modal-template.html',
     'text!opflow/view/tray-admin/app-content-header.html',
     'text!opflow/view/tray-admin/list.html'],
-    function ($, hbr, moment, datepicker, item, template, listTemplate) {
+    function ($, hbr, moment, datepicker, select2, item, procedureProfile, modalTemplate, template, listTemplate) {
         /**
          * Initialize the page.
          * @return void
@@ -16,27 +19,103 @@ define(['jquery',
 
         var compiledHeader = hbr.compile(template);
         var compiledList = hbr.compile(listTemplate);
+        var compiledModal = hbr.compile(modalTemplate);
 
         var init = function () {
             $('#content-app-heading').on('change', '#tray', loadTraySummary);
+            $('#content-app-heading').on('click', '#tray-create-btn', showCreateTray);
+
+            $('#tray-content-pnl').on('click', '#profile-add-btn', showAssociateOPP);
+            $('#tray-content-pnl').on('click', '#instrument-add-btn', showAddInstrument);
+
+            $('#tray-modal-pnl').on('click', '#create-tray-btn', createTray);
+            $('#tray-modal-pnl').on('click', '#add-instrument-btn', addInstrument);
+            $('#tray-modal-pnl').on('click', '#add-profile-btn', associateOpp);
 
             refreshPage();
         };
 
         var refreshPage = function () {
-            item.find('Tray', null, null, function (data) {
+            item.getTrayAdmin(function (data) {
+                $('#tray-modal-pnl').html(compiledModal(data));
                 $('#content-app-heading').html(compiledHeader(data));
+
+                $('.select2').select2({width: '400px'});
             });            
         };
 
         var loadTraySummary = function () {
             var trayId = $('#tray').val();
 
-            item.getTrayItems(trayId, function (data) {
-                var context = {
-                    Instruments: data
-                };
-                $('#tray-content-pnl').html(compiledList(context));
+            item.getTrayAdminDetail(trayId, function (data) {
+                $('#tray-content-pnl').html(compiledList(data));
+            });
+        };
+
+        var showCreateTray = function () {
+            $('#create-tray-modal').modal('show');
+        };
+
+        var createTray = function () {
+            var trayName = $('#new-tray-name').val();
+            var productNbr = $('#new-product-nbr').val();
+
+            if (trayName == '') {
+                alert('Please provide tray name');
+                return;
+            }
+
+            item.createTray(trayName, productNbr, function (data) {
+                $('#create-tray-modal').modal('hide');
+
+                refreshPage();
+            });
+        };
+
+        var showAssociateOPP = function () {
+            $('#associate-profile-modal').modal('show');
+        };
+
+        var associateOpp = function () {
+            var trayId = $('#tray').val();
+            var profileId = $('#profile-select').val();
+
+            if (profileId == '') {
+                alert('Please select profile to associate');
+                return;
+            }
+
+            $('#associate-profile-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            procedureProfile.addProcedureProfileTray(profileId, trayId, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                loadTraySummary();
+            });
+        };
+
+        var showAddInstrument = function () {
+            $('#add-instrument-modal').modal('show');
+        };
+
+        var addInstrument = function () {
+            var trayId = $('#tray').val();
+            var instrumentId = $('#instrument-select').val();
+            var quantity = $('#instrument-quantity').val();
+
+            if (instrumentId == '') {
+                alert('Please provide instrument');
+                return;
+            }
+            if (quantity == '')
+                quantity = 1;
+
+            $('#add-instrument-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            item.addTrayInstrument(trayId, instrumentId, quantity, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                loadTraySummary();
             });
         };
 

@@ -1,0 +1,94 @@
+<!-- create tray modal -->
+<div class="modal" id="create-tray-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">New Tray</h5>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-3">Tray Name</div>
+                        <div class="col-sm-6">
+                            <input type="text" id="new-tray-name" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3">Product Nbr</div>
+                        <div class="col-sm-6">
+                            <input type="text" id="new-product-nbr" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="create-tray-btn" type="button" class="btn btn-info">Create</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- add instrument modal -->
+<div class="modal" id="add-instrument-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Instrument</h5>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-3">Instrument</div>
+                        <div class="col-sm-6">
+                            <select id="instrument-select" class="select2">
+                                <option value=""></option>
+                                {{#each Instruments}}
+                                <option value="{{ItemID}}">{{ItemDescription}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3">Quantity</div>
+                        <div class="col-sm-6">
+                            <input type="number" id="instrument-quantity" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="add-instrument-btn" type="button" class="btn btn-info">Add Instrument</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- associate OPP modal -->
+<div class="modal" id="associate-profile-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Associate OpFlow Procedure Profile</h5>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-3">OPP</div>
+                        <div class="col-sm-6">
+                            <select id="profile-select" class="form-control" >
+                                <option value=""></option>
+                                {{#each ProcedureProfiles}}
+                                <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="add-profile-btn" type="button" class="btn btn-info">Associate</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

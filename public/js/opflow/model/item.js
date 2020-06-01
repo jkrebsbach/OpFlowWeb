@@ -36,16 +36,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getTrayItems: function (trayId, successCallback) {
-            opflowXhr.get(
-                '/api/item/trayItems',
-                {
-                    trayId: trayId
-                },
-                successCallback
-            );
-        },
-
         getTrayExport: function (surgeryId, trayId, itemType, successCallback) {
             opflowXhr.getFile(
                 '/api/item/trayExport',
@@ -63,6 +53,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 '/api/item/collectionTrays',
                 {
                     itemId: itemId
+                },
+                successCallback
+            );
+        },
+
+        getTrayAdmin: function (successCallback) {
+            opflowXhr.get(
+                '/api/item/trayAdmin',
+                {
+                },
+                successCallback
+            );
+        },
+
+        getTrayAdminDetail: function (trayId, successCallback) {
+            opflowXhr.get(
+                '/api/item/trayAdmin/' + trayId,
+                {
                 },
                 successCallback
             );
@@ -140,6 +148,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        createTray: function (trayName, productNbr, successCallback) {
+            opflowXhr.put(
+                '/api/item/tray',
+                {
+                    TrayName: trayName,
+                    ProductNbr: productNbr
+                },
+                successCallback
+            );
+        },
+
         createTrayInstrument: function(trayId, instruments, successCallback) {
             opflowXhr.put(
                 '/api/item/trayInstrument?trayId=' + trayId,
@@ -148,6 +167,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
-        }
+        },
+
+        addTrayInstrument: function (trayId, instrumentId, quantity, successCallback) {
+            opflowXhr.put(
+                '/api/item/trayInstrument?' + $.param({
+                    trayId: trayId,
+                    instrumentId: instrumentId,
+                    quantity: quantity
+                }),
+                {
+                },
+                successCallback
+            );
+        },
     };
 });
