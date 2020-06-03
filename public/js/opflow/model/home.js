@@ -60,10 +60,11 @@ function home() {
                 successCallback
             );
         },
-        getSurgeries: function (cardId, successCallback) {
+        getSurgeries: function (cardId, locationId, successCallback) {
             opflowXhr.get(
                 '/api/user/vendorSurgeries/' + cardId,
                 {
+                    LocationID: locationId
                 },
                 successCallback
             );

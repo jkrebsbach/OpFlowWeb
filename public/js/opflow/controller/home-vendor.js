@@ -30,6 +30,8 @@ define(['jquery',
         var init = function () {
             $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
             $('#link-pnl').on('click', '.vendor-assign', selectSurgeonOpp);
+
+            $('#modal-pnl').on('click', '.vendor-redirect', vendorRedirect);
             $('#modal-pnl').on('click', '#save-surgeon-btn', assignSurgeonOpp);
 
             $('#link-pnl').on('click', '#add-provider-btn', selectNewProvider);
@@ -165,9 +167,11 @@ define(['jquery',
             e.preventDefault();
 
             var cardId = $(this).data('id');
+            var locationId = $(this).closest('.location-links').data('location');
             $('#vendor-surgery-modal').modal('show');
-            home.getSurgeries(cardId, function (data) {
+            home.getSurgeries(cardId, locationId, function (data) {
                 $('#vendor-surgery-pnl').html(compiledVendorSurgeries(data));
+                $('#vendor-surgery-modal .location-links').data('location', locationId);
             });
         };
 
