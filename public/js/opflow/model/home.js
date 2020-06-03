@@ -78,29 +78,40 @@ function home() {
                 successCallback
             );
         },
-        getVendorCardExport: function (cardId, successCallback) {
-            opflowXhr.getFile(
-                '/api/user/vendorCard/' + cardId,
+        getVendorSurgeons: function (locationId, successCallback) {
+            opflowXhr.get(
+                '/api/user/vendorSurgeons/' + locationId,
                 {
                 },
                 successCallback
             );
         },
-        renameVendorCard: function (cardId, cardName, successCallback) {
+        getVendorCardExport: function (cardId, locationId, successCallback) {
+            opflowXhr.getFile(
+                '/api/user/vendorCard/' + cardId,
+                {
+                    LocationID: locationId
+                },
+                successCallback
+            );
+        },
+        renameVendorCard: function (cardId, locationId, cardName, successCallback) {
             opflowXhr.post(
                 '/api/user/vendorCard',
                 {
                     CardID: cardId,
+                    LocationID: locationId,
                     CardName: cardName
                 },
                 successCallback
             );
         },
-        replicateVendorCard: function (cardId, cardName, surgeonId, procedureProfileId, successCallback) {
+        replicateVendorCard: function (cardId, locationId, cardName, surgeonId, procedureProfileId, successCallback) {
             opflowXhr.post(
                 '/api/user/replicateCard',
                 {
                     CardID: cardId,
+                    LocationID: locationId,
                     CardName: cardName,
                     SurgeonID: surgeonId,
                     ProcedureProfileID: procedureProfileId

@@ -82,19 +82,22 @@ define(['jquery',
 
             var cardId = $(this).data('id');
             var cardName = $(this).data('name');
+            var locationId = $(this).closest('.location-links').data('location');
 
             $('#card-rename-btn').data('id', cardId);
+            $('#card-rename-btn').data('location', locationId);
             $('#card-rename-text').val(cardName);
             $('#card-rename-modal').modal('show');
         };
 
         var renameVendorCard = function (e) {
             var cardId = $('#card-rename-btn').data('id');
+            var locationId = $('#card-rename-btn').data('location');
             var cardName = $('#card-rename-text').val();
 
             $('#card-rename-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            home.renameVendorCard(cardId, cardName, function (data) {
+            home.renameVendorCard(cardId, locationId, cardName, function (data) {
                 $('#please-wait-modal').modal('hide');
                 initPage();
             });
@@ -105,23 +108,40 @@ define(['jquery',
 
             var cardId = $(this).data('id');
             var cardName = $(this).data('name');
+            var locationId = $(this).closest('.location-links').data('location');
             var procedureProfileId = $(this).closest('.read-row').data('proposal-id');
 
             $('#card-replicate-btn').data('id', cardId);
             $('#card-replicate-btn').data('proposal-id', procedureProfileId);
             $('#card-replicate-text').val(cardName);
-            $('#card-replicate-modal').modal('show');
+
+            $('#please-wait-modal').modal('show');
+            home.getVendorSurgeons(locationId, function (surgeons) {
+                $('#please-wait-modal').modal('hide');
+                $('#card-replicate-modal').modal('show');
+
+                $('#card-replicate-button').data('location', locationId);
+
+                var $surgeon = $('#card-replicate-surgeon');
+                $surgeon.empty();
+
+                $.each(surgeons, function (idx, surgeon) {
+                    $surgeon.append(new Option(
+                        surgeon.Title + ' ' + surgeon.LastName + ', ' + surgeon.FirstName, surgeon.UserID, false, false));
+                });
+            });
         };
 
         var replicateVendorCard = function (e) {
             var cardId = $('#card-replicate-btn').data('id');
+            var locationId = $('#card-replicate-btn').data('location');
             var procedureProfileId = $('#card-replicate-btn').data('proposal-id');
             var cardName = $('#card-replicate-text').val();
             var surgeonId = $('#card-replicate-surgeon').val();
 
             $('#card-replicate-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            home.replicateVendorCard(cardId, cardName, surgeonId, procedureProfileId, function (data) {
+            home.replicateVendorCard(cardId, locationId, cardName, surgeonId, procedureProfileId, function (data) {
                 $('#please-wait-modal').modal('hide');
                 initPage();
             });
@@ -179,8 +199,9 @@ define(['jquery',
             e.preventDefault();
 
             var cardId = $(this).data('id');
+            var locationId = $(this).closest('.location-links').data('location');
             $('#please-wait-modal').modal('show');
-            home.getVendorCardExport(cardId, function (data) {
+            home.getVendorCardExport(cardId, locationId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 var filename = 'CardExport.csv';
