@@ -1,0 +1,20 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Room</th>
+            <th>Counts</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr>
+            <td>{{formatDate ScheduleTime 'M/D/YYYY'}}</td>
+            <td>{{RoomDescription}}</td>
+            <td>
+                <a href="/counts.html?SurgeryID={{SurgeryID}}" class="btn btn-info">Counts</a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

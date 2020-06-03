@@ -77,6 +77,14 @@ function home() {
                 successCallback
             );
         },
+        getVendorCardExport: function (cardId, successCallback) {
+            opflowXhr.getFile(
+                '/api/user/vendorCard/' + cardId,
+                {
+                },
+                successCallback
+            );
+        },
         renameVendorCard: function (cardId, cardName, successCallback) {
             opflowXhr.post(
                 '/api/user/vendorCard',

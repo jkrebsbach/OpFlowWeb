@@ -7,7 +7,8 @@ define(['jquery',
     'opflow/model/home',
     'text!opflow/view/home/vendor-link-template.html',
     'text!opflow/view/home/vendor-modal-template.html',
-    'text!opflow/view/home/vendor-profile-template.html'],
+    'text!opflow/view/home/vendor-profile-template.html',
+    'text!opflow/view/home/vendor-surgery-template.html'],
     function (
         $,
         hbr,
@@ -15,12 +16,14 @@ define(['jquery',
         home,
         vendorLinkTemplate,
         vendorModalTemplate,
-        vendorProfileTemplate
+        vendorProfileTemplate,
+        vendorSurgeryTemplate
     ) {
 
         var compiledVendor = hbr.compile(vendorLinkTemplate);
         var compiledModalTemplate = hbr.compile(vendorModalTemplate);
         var compiledProfileTemplate = hbr.compile(vendorProfileTemplate);
+        var compiledVendorSurgeries = hbr.compile(vendorSurgeryTemplate);
 
         var _profileData = null;
 
@@ -173,7 +176,7 @@ define(['jquery',
 
             var cardId = $(this).data('id');
             $('#please-wait-modal').modal('show');
-            home.getVendorCard(cardId, function (data) {
+            home.getVendorCardExport(cardId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 var filename = 'CardExport.csv';
