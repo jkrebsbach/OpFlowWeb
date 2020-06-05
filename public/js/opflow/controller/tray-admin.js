@@ -37,6 +37,8 @@ define(['jquery',
             $('#tray-modal-pnl').on('click', '#create-tray-btn', createTray);
             $('#tray-modal-pnl').on('click', '#add-instrument-btn', addInstrument);
             $('#tray-modal-pnl').on('click', '#add-profile-btn', associateOpp);
+            $('#tray-modal-pnl').on('click', '#new-instrument-btn', showNewInstrument);
+            $('#tray-modal-pnl').on('click', '#existing-instrument-btn', hideNewInstrument);
 
             refreshPage();
         };
@@ -48,6 +50,22 @@ define(['jquery',
 
                 $('.select2').select2({width: '400px'});
             });            
+        };
+
+        var showNewInstrument = function (e) {
+            e.preventDefault();
+
+            $('#new-instrument-row').removeClass('hidden');
+            $('#existing-instrument-row').addClass('hidden');
+            $('#add-instrument-btn').data('mode', 'new');
+        };
+
+        var hideNewInstrument = function (e) {
+            e.preventDefault();
+
+            $('#new-instrument-row').addClass('hidden');
+            $('#existing-instrument-row').removeClass('hidden');
+            $('#add-instrument-btn').data('mode', 'existing');
         };
 
         var showEditRow = function (e) {
@@ -76,6 +94,7 @@ define(['jquery',
             var trayId = $('#tray').val();
             var instrumentId = $editRow.data('id');
             var quantity = $editRow.find('.item-edit-quantity').val();
+
 
             item.addTrayInstrument(trayId, instrumentId, quantity, function (data) {
                 loadTraySummary();
@@ -138,23 +157,47 @@ define(['jquery',
 
         var addInstrument = function () {
             var trayId = $('#tray').val();
-            var instrumentId = $('#instrument-select').val();
             var quantity = $('#instrument-quantity').val();
 
-            if (instrumentId == '') {
-                alert('Please provide instrument');
-                return;
-            }
+            var mode = $(this).data('mode');
+
             if (quantity == '')
                 quantity = 1;
 
-            $('#add-instrument-modal').modal('hide');
-            $('#please-wait-modal').modal('show');
-            item.addTrayInstrument(trayId, instrumentId, quantity, function (data) {
-                $('#please-wait-modal').modal('hide');
+            if (mode == 'new') {
+                var newInstrument = $('#new-instrument-name').val();
+                if (newInstrument == '') {
+                    alert('Please provide new instrument name');
+                    return;
+                }
 
-                loadTraySummary();
-            });
+                var instrumentPost = [{
+                    InstrumentName: newInstrument,
+                    Quantity: quantity
+                }];
+
+                $('#add-instrument-modal').modal('hide');
+                $('#please-wait-modal').modal('show');
+                item.createTrayInstrument(trayId, instrumentPost, function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    loadTraySummary();
+                });
+            } else {
+                var instrumentId = $('#instrument-select').val();
+                if (instrumentId == '') {
+                    alert('Please provide instrument');
+                    return;
+                }
+
+                $('#add-instrument-modal').modal('hide');
+                $('#please-wait-modal').modal('show');
+                item.addTrayInstrument(trayId, instrumentId, quantity, function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    loadTraySummary();
+                });
+            }
         };
 
         var deleteProfile = function (e) {

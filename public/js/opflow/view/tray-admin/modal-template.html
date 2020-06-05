@@ -37,7 +37,7 @@
             </div>
             <div class="modal-body">
                 <div class="container">
-                    <div class="row">
+                    <div id="existing-instrument-row" class="row">
                         <div class="col-sm-3">Instrument</div>
                         <div class="col-sm-6">
                             <select id="instrument-select" class="select2">
@@ -46,6 +46,18 @@
                                 <option value="{{ItemID}}">{{ItemDescription}}</option>
                                 {{/each}}
                             </select>
+                        </div>
+                        <div class="col-sm-3">
+                            <button id="new-instrument-btn" type="button" class="btn btn-info">Create New Instrument</button>
+                        </div>
+                    </div>
+                    <div id="new-instrument-row" class="row hidden">
+                        <div class="col-sm-3">New Instrument</div>
+                        <div class="col-sm-6">
+                            <input type="text" id="new-instrument-name" class="form-control" />
+                        </div>
+                        <div class="col-sm-3">
+                            <button id="existing-instrument-btn" type="button" class="btn btn-info">Add Existing Instrument</button>
                         </div>
                     </div>
                     <div class="row">
