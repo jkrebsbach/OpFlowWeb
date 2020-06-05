@@ -15,22 +15,21 @@
             <tbody id="listBody">
                 <!-- Here is the layout of what the table looks like -->
                 {{#each this.ProcedureProfiles}}
-                <tr class="read-row" data-item-id="{{this.ProcedureProfileID}}">
+                <tr class="read-row">
                     <td class="col col-1 col-lg-1">
                         {{this.ProcedureProfileName}}
                     </td>
                     <td class="col col-1 col-lg-1">
                         <a href="#" class="show-edit-profile-btn"><em class="fa fa-edit"></em></a>
-                        <a href="#" class="delete-profile-btn" data-user-id="{{this.InstrumentID}}"><em class="fa fa-trash-o"></em></a>
+                        <a href="#" class="delete-profile-btn" data-id="{{this.InstrumentID}}"><em class="fa fa-trash-o"></em></a>
                     </td>
                 </tr>
-                <tr class="edit-row hidden" data-item-id="{{this.ProcedureProfileID}}">
+                <tr class="edit-row hidden" data-id="{{this.ProcedureProfileID}}">
                     <td class="text-right">
                         {{this.ProcedureProfileName}}
                     </td>
                     <td>
                         <a href="#" class="btn btn-xs btn-success item-save">Save</a>
-                        <a href="#" class="btn btn-xs btn-danger item-cancel">Cancel</a>
                     </td>
                 </tr>
                 {{/each}}
@@ -60,7 +59,7 @@
             <tbody id="listBody">
                 <!-- Here is the layout of what the table looks like -->
                 {{#each this.Instruments}}
-                <tr class="read-row" data-item-id="{{this.InstrumentID}}">
+                <tr class="read-row">
                     <td class="col col-1 col-lg-6">
                         {{this.ItemDescription}}
                     </td>
@@ -72,10 +71,10 @@
                     </td>
                     <td class="col col-1 col-lg-1">
                         <a href="#" class="show-edit-instrument-btn"><em class="fa fa-edit"></em></a>
-                        <a href="#" class="delete-instrument-btn" data-user-id="{{this.InstrumentID}}"><em class="fa fa-trash-o"></em></a>
+                        <a href="#" class="delete-instrument-btn" data-id="{{this.InstrumentID}}"><em class="fa fa-trash-o"></em></a>
                     </td>
                 </tr>
-                <tr class="edit-row hidden" data-item-id="{{this.InstrumentID}}">
+                <tr class="edit-row hidden" data-id="{{this.InstrumentID}}">
                     <td class="text-right">
                         {{this.ItemDescription}}
                     </td>

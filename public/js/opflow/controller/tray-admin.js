@@ -27,6 +27,10 @@ define(['jquery',
 
             $('#tray-content-pnl').on('click', '#profile-add-btn', showAssociateOPP);
             $('#tray-content-pnl').on('click', '#instrument-add-btn', showAddInstrument);
+            $('#tray-content-pnl').on('click', '.show-edit-profile-btn', showEditRow);
+            $('#tray-content-pnl').on('click', '.show-edit-instrument-btn', showEditRow);
+            $('#tray-content-pnl').on('click', '.item-save', saveEditProfile);
+            $('#tray-content-pnl').on('click', '.item-save', saveEditInstrument);
             $('#tray-content-pnl').on('click', '.delete-instrument-btn', deleteInstrument);
             $('#tray-content-pnl').on('click', '.delete-profile-btn', deleteProfile);
 
@@ -44,6 +48,38 @@ define(['jquery',
 
                 $('.select2').select2({width: '400px'});
             });            
+        };
+
+        var showEditRow = function (e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $readRow = $this.closest('tr');
+            var $editRow = $readRow.next();
+            
+            $readRow.addClass('hidden');
+            $editRow.removeClass('hidden');
+        };
+
+        var saveEditProfile = function (e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $editRow = $this.closest('tr');
+
+            var profileId = $editRow.data('id');
+        };
+
+        var saveEditInstrument = function (e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $editRow = $this.closest('tr');
+
+            var trayId = $('#tray').val();
+            var instrumentId = $editRow.data('id');
+            var quantity = $editRow.find('.item-edit-quantity').val();
+
+            item.addTrayInstrument(trayId, instrumentId, quantity, function (data) {
+                loadTraySummary();
+            });
         };
 
         var loadTraySummary = function () {
@@ -129,7 +165,7 @@ define(['jquery',
                 return;
 
             var trayId = $('#tray').val();
-            var profileId = $(this).closest('.read-row').data('item-id');
+            var profileId = $(this).data('id');
 
             procedureProfile.deleteProcedureProfileTray(profileId, trayId, function (data) {
                 loadTraySummary();
@@ -144,7 +180,7 @@ define(['jquery',
                 return;
 
             var trayId = $('#tray').val();
-            var instrumentId = $(this).closest('.read-row').data('item-id');
+            var instrumentId = $(this).data('id');
 
             item.deleteTrayInstrument(trayId, instrumentId, function(data) {
                 loadTraySummary();
