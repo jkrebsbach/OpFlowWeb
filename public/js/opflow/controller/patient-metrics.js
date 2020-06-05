@@ -17,7 +17,15 @@ define(['jquery',
         var compiledList = hbr.compile(listTemplate);
         
         var init = function () {
-            $('#tray-modal-pnl').on('click', '#add-profile-btn', loadTraySummary);
+            $('.content-app-heading').on('click', '#new-metric-btn', showCreateMetric);
+            $('#new-metric-modal').on('click', '#save-new-metric-btn', insertPatientMetric);
+
+            $('#metric-content-pnl').on('click', '.delete-question', deletePatientMetric);
+            $('#metric-content-pnl').on('click', '.edit-question', editPatientMetric);
+            $('#metric-content-pnl').on('click', '.add-answer', insertAnswer);
+
+            $('#metric-content-pnl').on('click', '.delete-answer', deleteAnswer);
+            $('#metric-content-pnl').on('click', '.edit-answer', editAnswer);
 
             refreshPage();
         };
@@ -30,11 +38,47 @@ define(['jquery',
             });
         };
 
-        var loadTraySummary = function () {
-            var trayId = $('#tray').val();
+        var deletePatientMetric = function (e) {
+            e.preventDefault();
 
-            item.getTrayAdminDetail(trayId, function (data) {
-                $('#tray-content-pnl').html(compiledList(data));
+            var proceed = confirm('Delete this question?');
+            if (!proceed)
+                return;
+        };
+
+        var editPatientMetric = function (e) {
+            e.preventDefault();
+        };
+
+        var insertAnswer = function (e) {
+            e.preventDefault();
+        };
+
+        var deleteAnswer = function (e) {
+            e.preventDefault();
+
+            var proceed = confirm('Delete this answer?');
+            if (!proceed)
+                return;
+        };
+
+        var editAnswer = function (e) {
+            e.preventDefault();
+        };
+
+        var showCreateMetric = function () {
+            $('#new-patient-metric-question').val('');
+            $('#new-metric-modal').modal('show');
+        };
+
+        var insertPatientMetric = function () {
+            var question = $('#new-patient-metric-question').val();
+
+            $('#new-metric-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            patientMetric.insertPatientMetric(question, function (data) {
+                $('#please-wait-modal').modal('hide');
+                refreshPage();
             });
         };
 

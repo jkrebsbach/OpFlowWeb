@@ -1,0 +1,47 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th colspan="2">Metric</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr class="read-row">
+            <td colspan="2">{{QuestionText}}</td>
+            <td>
+                <a href="#" class="delete-question" title="Delete Question"><em class="fa fa-trash"></em></a>
+                <a href="#" class="edit-question" title="Edit Question"><em class="fa fa-pencil"></em></a>
+                <a href="#" class="add-question" title="Add Answer"><em class="fa fa-plus"></em></a>
+            </td>
+        </tr>
+        <tr class="edit-row hidden">
+            <td colspan="2">
+                <input type="text" value="{{QuestionText}}" />
+            </td>
+            <td>
+                <button class="btn btn-info">Save</button>
+            </td>
+        </tr>
+        {{#each Answers}}
+        <tr class="read-row">
+            <td></td>
+            <td>{{AnswerText}}</td>
+            <td>
+                <a href="#" class="delete-answer" title="Delete Answer"><em class="fa fa-trash"></em></a>
+                <a href="#" class="edit-answer" title="Edit Answer"><em class="fa fa-pencil"></em></a>
+            </td>
+        </tr>
+        <tr class="edit-row hidden">
+            <td></td>
+            <td>
+                <input type="text" value="{{AnswerText}}" />
+            </td>
+            <td>
+                <button class="btn btn-info">Save</button>
+            </td>
+        </tr>
+        {{/each}}
+        {{/each}}
+    </tbody>
+</table>

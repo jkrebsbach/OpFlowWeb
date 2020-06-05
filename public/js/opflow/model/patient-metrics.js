@@ -9,10 +9,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
     // Public API
     return {
 
-        getMetrics: function (salesModel, successCallback) {
+        getMetrics: function (successCallback) {
             opflowXhr.get(
-                '/api/sales/pdf',
-                salesModel,
+                '/api/patientMetric',
+                {},
+                successCallback
+            );
+        },
+
+        insertPatientMetric: function (question, successCallback) {
+            opflowXhr.put(
+                '/api/patientMetric',
+                {
+                    TextPayload: question
+                },
                 successCallback
             );
         }
