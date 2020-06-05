@@ -1454,6 +1454,10 @@ define([
                 label,
                 order,
                 function (data) {
+                    var $report = $('#tray-concordance-report');
+                    var $summary = $('#tray-concordance-report-summary');
+                    var $legend = $('#tray-concordance-report-legend');
+
                     if (showMax)
                         $('#tray-concordance-report-summary').show();
                     else
@@ -1461,9 +1465,13 @@ define([
 
                     $('#please-wait-modal').modal('hide');
 
-                    var $report = $('#tray-concordance-report');
-                    var $summary = $('#tray-concordance-report-summary');
-                    var $legend = $('#tray-concordance-report-legend');
+                    if (data.Error) {
+                        $report.html('');
+                        $summary.html('');
+                        $legend.html('No parameters selected');
+                        return;
+                    }
+
                     $report.html(compiledHorizontalOutputTemplate(data.Images));
                     $summary.html(compiledTrayConcordanceReportSummary(data.Summary.TrayData));
                     $legend.html(compiledConcordanceReportLegend(data.Summary.Items));
