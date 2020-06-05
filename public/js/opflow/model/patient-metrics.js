@@ -18,11 +18,67 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         insertPatientMetric: function (question, successCallback) {
-            opflowXhr.put(
+            opflowXhr.post(
                 '/api/patientMetric',
                 {
                     TextPayload: question
                 },
+                successCallback
+            );
+        },
+
+        insertPatientMetricAnswer: function (metricId, question, successCallback) {
+            opflowXhr.post(
+                '/api/patientMetric/answer?' + $.param({
+                        PatientMetricID: metricId
+                }),
+                {
+                    TextPayload: question
+                },
+                successCallback
+            );
+        },
+
+        updatePatientMetric: function (metricId, question, successCallback) {
+            opflowXhr.put(
+                '/api/patientMetric?' + $.param({
+                    PatientMetricID: metricId
+                }),
+                {
+                    TextPayload: question
+                },
+                successCallback
+            );
+        },
+
+        updatePatientMetricAnswer: function (answerId, answer, successCallback) {
+            opflowXhr.put(
+                '/api/patientMetric/answer?' + $.param({
+                    PatientMetricAnswerID: answerId
+                }),
+                {
+                    TextPayload: answer
+                },
+                successCallback
+            );
+        },
+
+        deletePatientMetric: function (metricId, successCallback) {
+            opflowXhr.delete(
+                '/api/patientMetric?' + $.param({
+                    PatientMetricID: metricId
+                }),
+                {},
+                successCallback
+            );
+        },
+
+        deletePatientMetricAnswer: function (answerId, successCallback) {
+            opflowXhr.delete(
+                '/api/patientMetric/answer?' + $.param({
+                    PatientMetricAnswerID: answerId
+                }),
+                {},
                 successCallback
             );
         }

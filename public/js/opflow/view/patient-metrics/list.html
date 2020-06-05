@@ -7,38 +7,38 @@
     </thead>
     <tbody>
         {{#each this}}
-        <tr class="read-row">
+        <tr class="read-row" data-id="{{PatientMetricID}}">
             <td colspan="2">{{QuestionText}}</td>
             <td>
-                <a href="#" class="delete-question" title="Delete Question"><em class="fa fa-trash"></em></a>
                 <a href="#" class="edit-question" title="Edit Question"><em class="fa fa-pencil"></em></a>
-                <a href="#" class="add-question" title="Add Answer"><em class="fa fa-plus"></em></a>
+                <a href="#" class="add-answer" title="Add Answer"><em class="fa fa-plus"></em></a>
+                <a href="#" class="delete-question" title="Delete Question"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
-        <tr class="edit-row hidden">
+        <tr class="edit-row hidden" data-id="{{PatientMetricID}}">
             <td colspan="2">
-                <input type="text" value="{{QuestionText}}" />
+                <input type="text" class="question-text form-control" value="{{QuestionText}}" />
             </td>
             <td>
-                <button class="btn btn-info">Save</button>
+                <button class="save-question btn btn-info">Save</button>
             </td>
         </tr>
         {{#each Answers}}
-        <tr class="read-row">
+        <tr class="read-row" data-id="{{PatientMetricAnswerID}}">
             <td></td>
             <td>{{AnswerText}}</td>
             <td>
-                <a href="#" class="delete-answer" title="Delete Answer"><em class="fa fa-trash"></em></a>
                 <a href="#" class="edit-answer" title="Edit Answer"><em class="fa fa-pencil"></em></a>
+                <a href="#" class="delete-answer" title="Delete Answer"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
-        <tr class="edit-row hidden">
+        <tr class="edit-row hidden" data-id="{{PatientMetricAnswerID}}">
             <td></td>
             <td>
-                <input type="text" value="{{AnswerText}}" />
+                <input type="text" class="answer-text form-control" value="{{AnswerText}}" />
             </td>
             <td>
-                <button class="btn btn-info">Save</button>
+                <button class="save-answer btn btn-info">Save</button>
             </td>
         </tr>
         {{/each}}
