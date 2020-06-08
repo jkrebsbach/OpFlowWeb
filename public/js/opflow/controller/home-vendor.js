@@ -5,7 +5,9 @@ define(['jquery',
     'handlebars',
     'lodash',
     'moment',
+    'opflow/model/cards',
     'opflow/model/home',
+    'opflow/model/item',
     'text!opflow/view/home/vendor-link-template.html',
     'text!opflow/view/home/vendor-modal-template.html',
     'text!opflow/view/home/vendor-profile-template.html',
@@ -15,7 +17,9 @@ define(['jquery',
         hbr,
         lodash,
         moment,
+        cards,
         home,
+        item,
         vendorLinkTemplate,
         vendorModalTemplate,
         vendorProfileTemplate,
@@ -44,6 +48,8 @@ define(['jquery',
             $('#modal-pnl').on('click', '#card-rename-btn', renameVendorCard);
             $('#modal-pnl').on('click', '#card-replicate-btn', replicateVendorCard);
 
+            $('#modal-pnl').on('click', '#vendor-tray-btn', addCardTray);
+
             $('#link-pnl').on('change', '.profile-filter', generateProfileList);
 
             $('#link-pnl').on('click', '.card-count', selectCountSurgery);
@@ -51,6 +57,7 @@ define(['jquery',
             $('#link-pnl').on('click', '.supply-count', viewSupplyCount);
             $('#link-pnl').on('click', '.card-rename', showCardRename);
             $('#link-pnl').on('click', '.card-replicate', showCardReplicate);
+            $('#link-pnl').on('click', '.add-card-tray', showAddCardTray);
 
             initPage();
         };
@@ -133,6 +140,45 @@ define(['jquery',
                 });
             });
         };
+
+        var showAddCardTray = function (e) {
+            e.preventDefault();
+
+            var type = $(this).data('type');
+            var cardId = $(this).data('id');
+
+            $('#vendor-tray-btn').data('id', cardId);
+
+            var $select = $('#card-tray-select');
+            $select.empty();
+
+            $('#please-wait-modal').modal('show');
+            item.find('TRAY', null, null, function (data) {
+                $('#please-wait-modal').modal('hide');
+                $('#vendor-tray-modal').modal('show');
+
+                $.each(data, function () {
+                    if ((type == 'V' && this.VendorID != null) ||
+                        (type == 'I' && this.VendorID == null))
+                        $select.append(new Option(this.ItemDescription, this.ItemID));
+                });
+            });
+        };
+
+        var addCardTray = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('id');
+            var trayId = $('#card-tray-select').val();
+
+            $('#vendor-tray-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            cards.addCardItem(cardId, trayId, 1, null, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                initPage();
+            });
+        }
 
         var replicateVendorCard = function (e) {
             var cardId = $('#card-replicate-btn').data('id');
