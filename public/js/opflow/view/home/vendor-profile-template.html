@@ -48,7 +48,7 @@
                 {{#ifvalue @index value=0}}
                 <div class="row location-links" data-location="{{LocationID}}">
                 {{else}}
-                <div class="row location-links" data-location="{{LocationID}}" style="border-top: 1px solid #eee">
+                <div class="row location-links" data-location="{{LocationID}}" style="border-top: 1px solid #eee; padding-top: 8px;">
                 {{/ifvalue}}
                     <div class="col-sm-3">
                         {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}
@@ -87,19 +87,37 @@
                         </a>
                     </div>
                     <div class="col-sm-3">
-                        {{#each Trays}}
-                        {{#if VendorID}}
-                        {{else}}
-                        <div>{{TrayName}}</div>
-                        {{/if}}
-                        {{/each}}
+                        <div class="pull-left">
+                            {{#each Trays}}
+                            {{#if VendorID}}
+                            {{else}}
+                            <div>{{TrayName}}</div>
+                            {{/if}}
+                            {{/each}}
+                        </div>
+                        <div class="pull-right">
+                            <a href="#" class="add-tray-internal" data-id="{{CardID}}" title="Add Internal Tray">
+                                <small>
+                                    <em class="fa fa-plus text-primary mr"></em>
+                                </small>
+                            </a>
+                        </div>
                     </div>
                     <div class="col-sm-3">
-                        {{#each Trays}}
-                        {{#if VendorID}}
-                        <div>{{TrayName}}</div>
-                        {{/if}}
-                        {{/each}}
+                        <div class="pull-left">
+                            {{#each Trays}}
+                            {{#if VendorID}}
+                            <div>{{TrayName}}</div>
+                            {{/if}}
+                            {{/each}}
+                        </div>
+                        <div class="pull-right">
+                            <a href="#" class="add-tray-vendor" data-id="{{CardID}}" title="Add Vendor Tray">
+                                <small>
+                                    <em class="fa fa-plus text-primary mr"></em>
+                                </small>
+                            </a>
+                        </div>
                     </div>
                 </div>
                 {{/each}}
