@@ -11,7 +11,7 @@
                 OPP
             </th>
             <th>
-                <div class="col-sm-4">
+                <div class="col-sm-3">
                     <select id="profile-surgeon-filter" class="form-control profile-filter">
                         <option value="">Filter...</option>
                         {{#each Surgeons}}
@@ -20,19 +20,19 @@
                     </select>
                     Surgeon
                 </div>
-                <div class="col-sm-8">
+                <div class="col-sm-3">
                     <select class="form-control" style="visibility: hidden;"></select>
                     Card
+                </div>
+                <div class="col-sm-3">
+                    Internal Trays
+                </div>
+                <div class="col-sm-3">
+                    Vendor Trays
                 </div>
             </th>
             <th>
                 Patient Metrics
-            </th>
-            <th>
-                Internal Trays
-            </th>
-            <th>
-                Vendor Trays
             </th>
             <th>
                 Supplies Count
@@ -45,11 +45,11 @@
             <td>{{ProcedureProfileName}}</td>
             <td>
                 {{#each FilteredCards}}
-                <div class="location-links" data-location="{{LocationID}}">
-                    <div class="col-sm-4">
+                <div class="row location-links" data-location="{{LocationID}}">
+                    <div class="col-sm-3">
                         {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-sm-3">
                         {{CardDescription}}
                         <a href="#" class="card-count" data-id="{{CardID}}" title="Select surgery to provide counts">
                             <small>
@@ -82,20 +82,25 @@
                             </small>
                         </a>
                     </div>
+                    <div class="col-sm-3">
+                        {{#each Trays}}
+                        {{#if VendorID}}
+                        {{else}}
+                        <div>{{TrayName}}</div>
+                        {{/if}}
+                        {{/each}}
+                    </div>
+                    <div class="col-sm-3">
+                        {{#each Trays}}
+                        {{#if VendorID}}
+                        <div>{{TrayName}}</div>
+                        {{/if}}
+                        {{/each}}
+                    </div>
                 </div>
                 {{/each}}
             </td>
             <td>{{PatientMetrics}}</td>
-            <td>
-                {{#each Trays}}
-                <div>{{TrayName}}</div>
-                {{/each}}
-            </td>
-            <td>
-                {{#each ProposedTrays}}
-                <div>{{TrayName}}</div>
-                {{/each}}
-            </td>
             <td>
                 <a href="#" class="btn btn-info supply-count" data-id="{{ProcedureProfileID}}" title="Show supplies for this OPP">View</a>
             </td>
