@@ -129,7 +129,7 @@ define(['jquery',
         var loadTraySummary = function () {
             var trayId = $('#tray').val();
 
-            if (trayId == '') {
+            if (trayId == null || trayId == '') {
                 $('#tray-content-pnl').html('Select Tray');
                 return;
             }
