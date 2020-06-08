@@ -191,6 +191,17 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 },
                 successCallback
             );
+        },
+
+        updateItem: function (itemId, vendorId, successCallback) {
+            opflowXhr.post(
+                '/api/item/item/' + itemId + '?' + $.param({
+                    VendorID: vendorId
+                }),
+                {
+                },
+                successCallback
+            );
         }
     };
 });

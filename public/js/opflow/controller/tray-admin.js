@@ -6,12 +6,13 @@ define(['jquery',
     'moment',
     'datepicker',
     'select2',
+    'lodash',
     'opflow/model/item',
     'opflow/model/procedure-profile',
     'text!opflow/view/tray-admin/modal-template.html',
     'text!opflow/view/tray-admin/app-content-header.html',
     'text!opflow/view/tray-admin/list.html'],
-    function ($, hbr, moment, datepicker, select2, item, procedureProfile, modalTemplate, template, listTemplate) {
+    function ($, hbr, moment, datepicker, select2, lodash, item, procedureProfile, modalTemplate, template, listTemplate) {
         /**
          * Initialize the page.
          * @return void
@@ -20,6 +21,8 @@ define(['jquery',
         var compiledHeader = hbr.compile(template);
         var compiledList = hbr.compile(listTemplate);
         var compiledModal = hbr.compile(modalTemplate);
+
+        var _trays = null;
 
         var init = function () {
             $('#content-app-heading').on('change', '#tray', loadTraySummary);
@@ -34,6 +37,8 @@ define(['jquery',
             $('#tray-content-pnl').on('click', '.delete-instrument-btn', deleteInstrument);
             $('#tray-content-pnl').on('click', '.delete-profile-btn', deleteProfile);
 
+            $('#tray-content-pnl').on('click', '#update-tray-btn', updateTray);
+
             $('#tray-modal-pnl').on('click', '#create-tray-btn', createTray);
             $('#tray-modal-pnl').on('click', '#add-instrument-btn', addInstrument);
             $('#tray-modal-pnl').on('click', '#add-profile-btn', associateOpp);
@@ -44,11 +49,22 @@ define(['jquery',
         };
 
         var refreshPage = function () {
+            var trayId = $('#tray').val();
+
             item.getTrayAdmin(function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                _trays = data.Trays;
+
                 $('#tray-modal-pnl').html(compiledModal(data));
                 $('#content-app-heading').html(compiledHeader(data));
 
-                $('.select2').select2({width: '400px'});
+                $('.select2').select2({ width: '400px' });
+
+                if (trayId != null) {
+                    $('#tray').val(trayId);
+                    loadTraySummary();
+                }
             });            
         };
 
@@ -104,7 +120,14 @@ define(['jquery',
         var loadTraySummary = function () {
             var trayId = $('#tray').val();
 
+            if (trayId == '') {
+                $('#tray-content-pnl').html('Select Tray');
+                return;
+            }
+
             item.getTrayAdminDetail(trayId, function (data) {
+                data.Tray = _.find(_trays, { ItemID: parseInt(trayId) });
+
                 $('#tray-content-pnl').html(compiledList(data));
             });
         };
@@ -214,6 +237,20 @@ define(['jquery',
                 loadTraySummary();
             });
         };
+
+        var updateTray = function (e) {
+            e.preventDefault();
+
+            var trayId = $('#tray').val();
+            var vendorTray = $('#vendor-tray').is(':checked');
+
+            var vendor = (vendorTray ? OpFlow.AuthorizedUser.ProviderID : null);
+
+            $('#please-wait-modal').modal('show');
+            item.updateItem(trayId, vendor, function (data) {
+                refreshPage();
+            });
+        }
 
         var deleteInstrument = function (e) {
             e.preventDefault();
