@@ -122,7 +122,19 @@
                 </div>
                 {{/each}}
             </td>
-            <td>{{PatientMetrics}}</td>
+            <td>
+
+                <div class="pull-left">
+                    {{PatientMetrics}}
+                </div>
+                <div class="pull-right">
+                    <a href="#" class="add-patient-metric" data-type="V" data-id="{{CardID}}" title="Add Patient Metric">
+                        <small>
+                            <em class="fa fa-plus text-primary mr"></em>
+                        </small>
+                    </a>
+                </div>
+            </td>
             <td>
                 <a href="#" class="btn btn-info supply-count" data-id="{{ProcedureProfileID}}" title="Show supplies for this OPP">View</a>
             </td>

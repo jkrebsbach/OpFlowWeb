@@ -8,6 +8,7 @@ define(['jquery',
     'opflow/model/cards',
     'opflow/model/home',
     'opflow/model/item',
+    'opflow/model/patient-metrics',
     'text!opflow/view/home/vendor-link-template.html',
     'text!opflow/view/home/vendor-modal-template.html',
     'text!opflow/view/home/vendor-profile-template.html',
@@ -20,6 +21,7 @@ define(['jquery',
         cards,
         home,
         item,
+        patientMetric,
         vendorLinkTemplate,
         vendorModalTemplate,
         vendorProfileTemplate,
@@ -49,6 +51,7 @@ define(['jquery',
             $('#modal-pnl').on('click', '#card-replicate-btn', replicateVendorCard);
 
             $('#modal-pnl').on('click', '#vendor-tray-btn', addCardTray);
+            $('#modal-pnl').on('change', '#patient-metric-select', loadPatientMetricAnswers);
 
             $('#link-pnl').on('change', '.profile-filter', generateProfileList);
 
@@ -58,6 +61,7 @@ define(['jquery',
             $('#link-pnl').on('click', '.card-rename', showCardRename);
             $('#link-pnl').on('click', '.card-replicate', showCardReplicate);
             $('#link-pnl').on('click', '.add-card-tray', showAddCardTray);
+            $('#link-pnl').on('click', '.add-patient-metric', showAddPatientMetric);
 
             initPage();
         };
@@ -163,6 +167,31 @@ define(['jquery',
                         $select.append(new Option(this.ItemDescription, this.ItemID));
                 });
             });
+        };
+
+        var showAddPatientMetric = function (e) {
+            e.preventDefault();
+
+            var $select = $('#patient-metric-select');
+            $select.empty();
+
+            $select.append(new Option('Choose metric...', ''));
+
+            $('#please-modal').modal('show');
+            patientMetric.getMetrics(function (data) {
+                $('#please-modal').modal('hide');
+                $('#vendor-patient-metric-modal').modal('show');
+
+                $.each(data, function () {
+                    $select.append(new Option(this.QuestionText, this.PatientMetricID));
+                });
+            });
+        };
+
+        var loadPatientMetricAnswers = function (e) {
+            e.preventDefault();
+
+            alert('Loading answers...');
         };
 
         var addCardTray = function (e) {
