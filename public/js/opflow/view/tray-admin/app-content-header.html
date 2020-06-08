@@ -1,24 +1,26 @@
-<div class="row">
-    <div class="col col-6 col-lg-6">
-        <table class="content-app-heading-table">
-            <tbody>
-                <tr>
-                    <td class="col-sm-2 content-app-heading-table-label" style="text-align: right;">Tray</td>
-                    <td class="col-sm-6">
-                        <select id="tray" class="tray-select form-control" >
-                            <option value="">Select Tray...</option>
-                            {{#each Trays}}
-                            <option value="{{ItemID}}">{{ItemDescription}}</option>
-                            {{/each}}
-                        </select>
-                    </td>
-                    <td class="col-sm-2">
-                        <button class="btn btn-default btn-success" id="tray-create-btn" type="button" style="min-width: 100px;">
-                            New Tray
-                        </button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+<div class="row content-app-heading-table">
+    <div class="col-sm-2 content-app-heading-table-label" style="text-align: right;">Tray</div>
+    <div class="col-sm-4">
+        <select id="tray" class="tray-select form-control">
+            <option value="">Select Tray...</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-2">
+        <button class="btn btn-default btn-success" id="tray-create-btn" type="button" style="min-width: 100px;">
+            New Tray
+        </button>
+    </div>
+    <div class="col-sm-2 content-app-heading-table-label" style="text-align: right;">
+        Filter
+    </div>
+    <div class="col-sm-2">
+        <select id="tray-filter" class="form-control">
+            <option value="">All Trays</option>
+            <option value="V">Vendor Trays</option>
+            <option value="I">Internal Trays</option>
+        </select>
     </div>
 </div>

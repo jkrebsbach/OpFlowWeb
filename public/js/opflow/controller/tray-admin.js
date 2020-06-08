@@ -26,6 +26,7 @@ define(['jquery',
 
         var init = function () {
             $('#content-app-heading').on('change', '#tray', loadTraySummary);
+            $('#content-app-heading').on('change', '#tray-filter', refreshPage);
             $('#content-app-heading').on('click', '#tray-create-btn', showCreateTray);
 
             $('#tray-content-pnl').on('click', '#profile-add-btn', showAssociateOPP);
@@ -50,11 +51,17 @@ define(['jquery',
 
         var refreshPage = function () {
             var trayId = $('#tray').val();
+            var trayFilter = $('#tray-filter').val();
 
             item.getTrayAdmin(function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 _trays = data.Trays;
+                if (trayFilter == 'I') {
+                    data.Trays = _.filter(data.Trays, { VendorID: null });
+                } else if (trayFilter == 'V') {
+                    data.Trays = _.filter(data.Trays, { VendorID: OpFlow.AuthorizedUser.ProviderID.toString() });
+                }
 
                 $('#tray-modal-pnl').html(compiledModal(data));
                 $('#content-app-heading').html(compiledHeader(data));
@@ -65,6 +72,8 @@ define(['jquery',
                     $('#tray').val(trayId);
                     loadTraySummary();
                 }
+
+                $('#tray-filter').val(trayFilter);
             });            
         };
 
