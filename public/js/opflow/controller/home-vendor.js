@@ -4,6 +4,7 @@
 define(['jquery',
     'handlebars',
     'lodash',
+    'moment',
     'opflow/model/home',
     'text!opflow/view/home/vendor-link-template.html',
     'text!opflow/view/home/vendor-modal-template.html',
@@ -13,6 +14,7 @@ define(['jquery',
         $,
         hbr,
         lodash,
+        moment,
         home,
         vendorLinkTemplate,
         vendorModalTemplate,
@@ -229,6 +231,22 @@ define(['jquery',
             if (locationId == 0) {
                 alert('No location not configured for system - Please provide location for this system');
                 return;
+            }
+
+            var dateParam = $(this).data('date');
+            if (dateParam == 'today') {
+                var today = moment().format('MM-DD-YYYY');
+                url += 'startDate=' + today + '&endDate=' + today + '&'
+            }
+            if (dateParam == 'week') {
+                var startDate = moment().startOf('week').format('MM-DD-YYYY');
+                var endDate = moment().endOf('week').format('MM-DD-YYYY');
+                url += 'startDate=' + startDate + '&endDate=' + endDate + '&'
+            }
+            if (dateParam == 'nextWeek') {
+                var startDate = moment().startOf('week').add(7, 'd').format('MM-DD-YYYY');
+                var endDate = moment().endOf('week').add(7, 'd').format('MM-DD-YYYY');
+                url += 'startDate=' + startDate + '&endDate=' + endDate + '&'
             }
 
             home.updateVendorLocation(locationId, function (data) {

@@ -211,6 +211,16 @@ define(['jquery',
                     $('.vendor-restricted').hide();
                 }
 
+                var startDate = window.getParameterByName('startDate');
+                var endDate = window.getParameterByName('endDate');
+                if (startDate != null && endDate != null) {
+                    $('.search-start').val(startDate);
+                    $('.search-end').val(endDate);
+
+                    $('a[href="#search-tab"]').tab('show');
+                    executeCaseSearch();
+                }
+
                 $('.datepicker').datetimepicker({
                     format: 'MM/DD/YYYY'
                 });
