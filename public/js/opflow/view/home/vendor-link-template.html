@@ -13,22 +13,28 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th>
+                                <th colspan="3" class="borderless"></th>
+                                <th colspan="3" style="text-align: center;">Cases</th>
+                                <th class="borderless"></th>
+                            </tr>
+                            <tr>
+                                <th class="border-no-top">
                                     System
                                     <a id="add-provider-btn" title="Add New System" href="#">
                                         [<em class="fa fa-plus"></em> New]
                                     </a>
                                 </th>
-                                <th>
+                                <th class="border-no-top">
                                     Location
                                     <a id="add-location-btn" title="Add New Location" href="#">
                                         [<em class="fa fa-plus"></em> New]
                                     </a>
                                 </th>
-                                <th>Address</th>
-                                <th>Cases Today</th>
-                                <th>Cases This Week</th>
-                                <th>Administer</th>
+                                <th class="border-no-top">Address</th>
+                                <th class="border-no-top">Today</th>
+                                <th>This Week</th>
+                                <th>Next Week</th>
+                                <th class="border-no-top">Administer</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -50,13 +56,18 @@
                                     </a>
                                 </td>
                                 <td>
-                                    <a href="#" class="vendor-redirect" data-href="/home.html">
+                                    <a href="#" class="vendor-redirect" data-href="/cases.html" data-date="today">
                                         {{CaseToday}}
                                     </a>
                                 </td>
                                 <td>
-                                    <a href="#" class="vendor-redirect" data-href="/home.html">
+                                    <a href="#" class="vendor-redirect" data-href="/cases.html" data-date="week">
                                         {{CaseWeek}}
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="#" class="vendor-redirect" data-href="/cases.html" data-date="next week">
+                                        {{CaseNextWeek}}
                                     </a>
                                 </td>
                                 <td class="">
