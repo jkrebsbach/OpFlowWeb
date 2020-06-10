@@ -5,6 +5,7 @@ define(['jquery',
     'handlebars',
     'lodash',
     'moment',
+    'opflow/model/analytics',
     'opflow/model/cards',
     'opflow/model/home',
     'opflow/model/item',
@@ -13,12 +14,15 @@ define(['jquery',
     'text!opflow/view/home/vendor-modal-template.html',
     'text!opflow/view/home/vendor-profile-template.html',
     'text!opflow/view/home/vendor-surgery-template.html',
-    'text!opflow/view/home/metric-answer-template.html'],
+    'text!opflow/view/home/metric-answer-template.html',
+    'text!opflow/view/analytics/report-output-template.html',
+    'text!opflow/view/analytics/horizontal-output-template.html'],
     function (
         $,
         hbr,
         lodash,
         moment,
+        analytics,
         cards,
         home,
         item,
@@ -27,7 +31,9 @@ define(['jquery',
         vendorModalTemplate,
         vendorProfileTemplate,
         vendorSurgeryTemplate,
-        metricAnswerTemplate
+        metricAnswerTemplate,
+        reportOutputTemplate,
+        horizontalOutputTemplate
     ) {
 
         var compiledVendor = hbr.compile(vendorLinkTemplate);
@@ -35,6 +41,9 @@ define(['jquery',
         var compiledProfileTemplate = hbr.compile(vendorProfileTemplate);
         var compiledVendorSurgeries = hbr.compile(vendorSurgeryTemplate);
         var compiledMetricAnswer = hbr.compile(metricAnswerTemplate);
+
+        var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
+        var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
 
         var _profileData = null;
         var _metrics = null;
@@ -65,6 +74,8 @@ define(['jquery',
             $('#link-pnl').on('click', '.supply-count', viewSupplyCount);
             $('#link-pnl').on('click', '.card-rename', showCardRename);
             $('#link-pnl').on('click', '.card-replicate', showCardReplicate);
+            $('#link-pnl').on('click', '.card-concordance', showCardConcordanceReport);
+            $('#link-pnl').on('click', '.card-rationalization', showCardRationalizationReport);
             $('#link-pnl').on('click', '.add-card-tray', showAddCardTray);
             $('#link-pnl').on('click', '.add-patient-metric', showAddPatientMetric);
 
@@ -147,6 +158,44 @@ define(['jquery',
                     $surgeon.append(new Option(
                         surgeon.Title + ' ' + surgeon.LastName + ', ' + surgeon.FirstName, surgeon.UserID, false, false));
                 });
+            });
+        };
+
+        var showCardConcordanceReport = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('id');
+
+            $('#vendor-report-modal').modal('show');
+            $('#vendor-report-pnl').html('Loading report...');
+            var instruments = 'U'; // used
+            var showMax = true;
+            var label = 'DESC'; // item descriptions
+            var orderBy = 'instrument_name';
+
+            analytics.trayConcordanceReport(null, null, null, null, null, [cardId],
+                instruments, showMax, label, orderBy, function (data) {
+                    $('#vendor-report-pnl').html(compiledHorizontalOutputTemplate(data.Images));
+            });
+        };
+
+        var showCardRationalizationReport = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('id');
+
+            var minSize = null;
+            var order = 'count';
+            var fieldCase = true;
+            var fieldInstrument = true;
+            var fieldUsage = true;
+            var fieldTray = true;
+
+            $('#vendor-report-modal').modal('show');
+            $('#vendor-report-pnl').html('Loading report...');
+            analytics.trayRationalization(null, null, null, null, [cardId], minSize,
+                order, fieldCase, fieldInstrument, fieldUsage, fieldTray,  function (data) {
+                $('#vendor-report-pnl').html(compiledReportOutputTemplate(data));
             });
         };
 

@@ -944,6 +944,7 @@ define([
         var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
         var trayId = $trayRationalization.find('.rationalization-tray').val();
         var cardCategoryId = $trayRationalization.find('.rationalization-card-category').val();
+        var cardId = null;
         var minSize = $trayRationalization.find('.rationalization-min-size').val();
         var order = $trayRationalization.find('.rationalization-order').val();
 
@@ -959,6 +960,7 @@ define([
                 surgeonId,
                 trayId,
                 cardCategoryId,
+                cardId,
                 minSize,
                 order,
                 fieldCase,
@@ -976,6 +978,7 @@ define([
                 surgeonId,
                 trayId,
                 cardCategoryId,
+                cardId,
                 minSize,
                 type,
                 order,
