@@ -27,7 +27,7 @@ section .services td .navigation-target {
 }
 section .services h1 {
 margin: 20px;
-color: #04050ea8;
+color: white;
 font-size: 2.0em;
 font-family: 'Raleway Dots', sans-serif;
 text-transform: uppercase;
@@ -48,12 +48,8 @@ section .services li.header {
     border: 5px solid #AAA;
 }
 .navigation-target {
-    color: white;
     padding: 20px;
     padding-bottom: 0px;
-}
-.navigation-target :visited {
-    color: white;
 }
 .location-links-small .simple-icon {
     width: 30px !important;
