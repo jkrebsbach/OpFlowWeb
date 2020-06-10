@@ -240,7 +240,7 @@ define(['jquery',
 
             $('#vendor-patient-metric-modal').modal('hide');
             patientMetric.updateProfilePatientMetric(procedureProfileId, patientMetricId, answers, function (data) {
-                alert('saved');
+                initPage();
             });
         };
 

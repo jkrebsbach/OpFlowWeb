@@ -34,14 +34,6 @@ text-transform: uppercase;
 text-align: center;
 text-decoration: none;
 }
-section .services li {
-width: 160px;
-height: 140px;
-display: inline-block;
-margin: 20px 60px;
-list-style: none;
-text-decoration: none;
-}
 section .services li.header {
     height: 20px;
     color: #FFF;

@@ -125,7 +125,14 @@
             <td>
 
                 <div class="pull-left">
-                    {{PatientMetrics}}
+                    {{#each PatientMetrics}}
+                    {{QuestionText}}
+                    <ul>
+                        {{#each Answers}}
+                        <li>{{AnswerText}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/each}}
                 </div>
                 <div class="pull-right">
                     <a href="#" class="add-patient-metric" data-type="V" data-id="{{ProcedureProfileID}}" title="Add Patient Metric">
