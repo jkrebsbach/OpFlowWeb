@@ -12,7 +12,8 @@ define(['jquery',
     'text!opflow/view/home/vendor-link-template.html',
     'text!opflow/view/home/vendor-modal-template.html',
     'text!opflow/view/home/vendor-profile-template.html',
-    'text!opflow/view/home/vendor-surgery-template.html'],
+    'text!opflow/view/home/vendor-surgery-template.html',
+    'text!opflow/view/home/metric-answer-template.html'],
     function (
         $,
         hbr,
@@ -25,15 +26,18 @@ define(['jquery',
         vendorLinkTemplate,
         vendorModalTemplate,
         vendorProfileTemplate,
-        vendorSurgeryTemplate
+        vendorSurgeryTemplate,
+        metricAnswerTemplate
     ) {
 
         var compiledVendor = hbr.compile(vendorLinkTemplate);
         var compiledModalTemplate = hbr.compile(vendorModalTemplate);
         var compiledProfileTemplate = hbr.compile(vendorProfileTemplate);
         var compiledVendorSurgeries = hbr.compile(vendorSurgeryTemplate);
+        var compiledMetricAnswer = hbr.compile(metricAnswerTemplate);
 
         var _profileData = null;
+        var _metrics = null;
 
         var init = function () {
             $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
@@ -52,6 +56,7 @@ define(['jquery',
 
             $('#modal-pnl').on('click', '#vendor-tray-btn', addCardTray);
             $('#modal-pnl').on('change', '#patient-metric-select', loadPatientMetricAnswers);
+            $('#modal-pnl').on('click', '#vendor-metric-btn', saveProfilePatientMetric);
 
             $('#link-pnl').on('change', '.profile-filter', generateProfileList);
 
@@ -122,10 +127,10 @@ define(['jquery',
             var cardId = $(this).data('id');
             var cardName = $(this).data('name');
             var locationId = $(this).closest('.location-links').data('location');
-            var procedureProfileId = $(this).closest('.read-row').data('proposal-id');
+            var procedureProfileId = $(this).closest('.read-row').data('profile-id');
 
             $('#card-replicate-btn').data('id', cardId);
-            $('#card-replicate-btn').data('proposal-id', procedureProfileId);
+            $('#card-replicate-btn').data('profile-id', procedureProfileId);
             $('#card-replicate-text').val(cardName);
 
             $('#please-wait-modal').modal('show');
@@ -172,6 +177,11 @@ define(['jquery',
         var showAddPatientMetric = function (e) {
             e.preventDefault();
 
+            var profileId = $(this).data('id');
+            $('#vendor-metric-btn').data('id', profileId);
+
+            $('#patient-metric-pnl').html('Select metric');
+
             var $select = $('#patient-metric-select');
             $select.empty();
 
@@ -182,6 +192,8 @@ define(['jquery',
                 $('#please-modal').modal('hide');
                 $('#vendor-patient-metric-modal').modal('show');
 
+                _metrics = data;
+
                 $.each(data, function () {
                     $select.append(new Option(this.QuestionText, this.PatientMetricID));
                 });
@@ -191,7 +203,45 @@ define(['jquery',
         var loadPatientMetricAnswers = function (e) {
             e.preventDefault();
 
-            alert('Loading answers...');
+            var patientMetricId = $('#patient-metric-select').val();
+
+            if (patientMetricId == '') {
+                $('#patient-metric-pnl').html('Select metric');
+                return;
+            }
+
+            var metric = _.find(_metrics, { PatientMetricID: parseInt(patientMetricId) });
+            $('#patient-metric-pnl').html(compiledMetricAnswer(metric));
+        };
+
+        var saveProfilePatientMetric = function (e) {
+            e.preventDefault();
+
+            var procedureProfileId = $(this).data('id');
+            var patientMetricId = $('#patient-metric-select').val();
+
+            if (patientMetricId == '') {
+                alert('No metric selected');
+                return;
+            }
+
+            var answers = new Array();
+            $.each($('#patient-metric-pnl .metric-answer'), function (idx, dom) {
+                var $answer = $(dom).find('input');
+                if ($answer.is(':checked')) {
+                    answers.push($answer.data('id'));
+                }
+            });
+
+            if (answers.length == '') {
+                alert('No answers provided for metric');
+                return;
+            }
+
+            $('#vendor-patient-metric-modal').modal('hide');
+            patientMetric.updateProfilePatientMetric(procedureProfileId, patientMetricId, answers, function (data) {
+                alert('saved');
+            });
         };
 
         var addCardTray = function (e) {
@@ -212,7 +262,7 @@ define(['jquery',
         var replicateVendorCard = function (e) {
             var cardId = $('#card-replicate-btn').data('id');
             var locationId = $('#card-replicate-btn').data('location');
-            var procedureProfileId = $('#card-replicate-btn').data('proposal-id');
+            var procedureProfileId = $('#card-replicate-btn').data('profile-id');
             var cardName = $('#card-replicate-text').val();
             var surgeonId = $('#card-replicate-surgeon').val();
 

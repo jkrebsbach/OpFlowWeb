@@ -41,7 +41,7 @@
     </thead>
     <tbody>
         {{#each FilteredProcedureProfiles}}
-        <tr class="read-row" data-proposal-id="{{ProcedureProfileID}}">
+        <tr class="read-row" data-profile-id="{{ProcedureProfileID}}">
             <td>{{ProcedureProfileName}}</td>
             <td>
                 {{#each FilteredCards}}
@@ -128,7 +128,7 @@
                     {{PatientMetrics}}
                 </div>
                 <div class="pull-right">
-                    <a href="#" class="add-patient-metric" data-type="V" data-id="{{CardID}}" title="Add Patient Metric">
+                    <a href="#" class="add-patient-metric" data-type="V" data-id="{{ProcedureProfileID}}" title="Add Patient Metric">
                         <small>
                             <em class="fa fa-plus text-primary mr"></em>
                         </small>
