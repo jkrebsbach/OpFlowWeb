@@ -1,0 +1,22 @@
+<p>Select valid answers for this metric</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Answer</th>
+            <th>Include</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Answers}}
+        <tr class="metric-answer">
+            <td>{{AnswerText}}</td>
+            <td>
+                <label class="switch switch-sm">
+                    <input class="surgery-select" type="checkbox" checked="checked" data-id="{{PatientMetricAnswerID}}">
+                    <span></span>
+                </label>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
