@@ -42,7 +42,7 @@
     <tbody>
         {{#each FilteredProcedureProfiles}}
         <tr class="read-row" data-profile-id="{{ProcedureProfileID}}">
-            <td>{{ProcedureProfileName}}</td>
+            <td>{{ProcedureProfileName}} ({{ProcedureProfileCounts}})</td>
             <td>
                 {{#each FilteredCards}}
                 {{#ifvalue @index value=0}}
@@ -54,7 +54,7 @@
                         {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}
                     </div>
                     <div class="col-sm-3">
-                        {{CardDescription}}
+                        {{CardDescription}} ({{ProfileCount}})
                         <a href="#" class="card-count" data-id="{{CardID}}" title="Select surgery to provide counts">
                             <small>
                                 <em class="fa fa-signal text-primary mr"></em>
