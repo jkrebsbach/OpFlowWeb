@@ -8,11 +8,13 @@
     </thead>
     <tbody>
         {{#each Items}}
+        {{#ifvalue ItemType value='S'}}
         <tr>
             <td>{{Category}}</td>
             <td>{{ItemDescription}}</td>
             <td>{{Quantity}}</td>
         </tr>
+        {{/ifvalue}}
         {{/each}}
     </tbody>
 </table>
