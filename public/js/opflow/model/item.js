@@ -137,10 +137,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        addToCard: function(cardId, itemId, openQty, holdQty, successCallback) {
+        addToCard: function(cardId, itemId, itemName, openQty, holdQty, successCallback) {
             opflowXhr.put(
-                '/api/card/cardItem?cardId=' + cardId + '&itemId=' + itemId,
+                '/api/card/cardItem?cardId=' + cardId,
                 {
+                    ItemID: itemId,
+                    ItemName: itemName,
                     OpenQty: openQty,
                     HoldQty: holdQty
                 },

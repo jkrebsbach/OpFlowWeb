@@ -296,15 +296,41 @@ define([
         $('#add-item-btn').on('click',
             function(e) {
                 e.preventDefault();
+
+                var itemId = $('#new-card-item-id').val();
+                var itemName = $('#new-card-item-name').val();
+
+                if ($(this).data('mode') == 'new')
+                    itemId = null;
+                else
+                    itemName = null;
+
                 item.addToCard(
                     cardId,
-                    $('#new-card-item-id').val(),
+                    itemId,
+                    itemName,
                     $('#new-card-item-open-qty').val(),
                     $('#new-card-item-hold-qty').val(),
                     function(data) {
                         window.location.reload();
                     }
                 );
+            });
+
+        $('#add-item-modal').on('click', '.card-item-toggle-btn',
+            function (e) {
+                e.preventDefault();
+
+                var type = $(this).data('type');
+                if (type == 'new') {
+                    $('#add-item-modal .existing-row').addClass('hidden');
+                    $('#add-item-modal .new-row').removeClass('hidden');
+                    $('#add-item-btn').data('mode', type);
+                } else {
+                    $('#add-item-modal .existing-row').removeClass('hidden');
+                    $('#add-item-modal .new-row').addClass('hidden');
+                    $('#add-item-btn').data('mode', type);
+                }
             });
 
         $('#content-app-heading').on('click',
