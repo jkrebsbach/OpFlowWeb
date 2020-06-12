@@ -51,6 +51,7 @@ define(['jquery',
         var init = function () {
             $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
             $('#link-pnl').on('click', '.vendor-assign', selectSurgeonOpp);
+            $('#link-pnl').on('change', '.active-location', locationUpdate);
 
             $('#modal-pnl').on('click', '.vendor-redirect', vendorRedirect);
             $('#modal-pnl').on('click', '#save-surgeon-btn', assignSurgeonOpp);
@@ -428,6 +429,30 @@ define(['jquery',
                 localStorage.current_user = JSON.stringify(OpFlow.AuthorizedUser);
 
                 window.location.href = url;
+            });
+        };
+
+        var locationUpdate = function (e) {
+            e.preventDefault();
+
+            // prevent unchecking
+            if (!this.checked) {
+                this.checked = true;
+                return;
+            }
+            
+            var locationId = $(this).closest('.location-links').data('location');
+
+            if (locationId == 0) {
+                alert('No location not configured for system - Please provide location for this system');
+                return;
+            }
+
+            home.updateVendorLocation(locationId, function (data) {
+                OpFlow.AuthorizedUser.LocationName = data.LocationName;
+                localStorage.current_user = JSON.stringify(OpFlow.AuthorizedUser);
+
+                window.location.reload();
             });
         };
 

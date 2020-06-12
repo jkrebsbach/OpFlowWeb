@@ -13,11 +13,14 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th colspan="3" class="borderless"></th>
+                                <th colspan="4" class="borderless"></th>
                                 <th colspan="3" style="text-align: center;">Cases</th>
                                 <th class="borderless"></th>
                             </tr>
                             <tr>
+                                <th class="border-no-top">
+                                    Active
+                                </th>
                                 <th class="border-no-top">
                                     System
                                     <a id="add-provider-btn" title="Add New System" href="#">
@@ -40,6 +43,12 @@
                         <tbody>
                             {{#each Locations}}
                             <tr class="location-links" data-location="{{LocationID}}">
+                                <td class="table-data">
+                                    <label class="switch switch-sm">
+                                        <input class="active-location" type="checkbox" {{#if ActiveLocation}}checked="checked"{{/if}}>
+                                        <span></span>
+                                    </label>
+                                </td>
                                 <td class="table-data">
                                     {{ProviderName}}
                                 </td>
