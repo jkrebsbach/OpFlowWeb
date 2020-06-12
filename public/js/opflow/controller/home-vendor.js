@@ -14,6 +14,7 @@ define(['jquery',
     'text!opflow/view/home/vendor-modal-template.html',
     'text!opflow/view/home/vendor-profile-template.html',
     'text!opflow/view/home/vendor-surgery-template.html',
+    'text!opflow/view/home/profile-supply-template.html',
     'text!opflow/view/home/metric-answer-template.html',
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html'],
@@ -31,6 +32,7 @@ define(['jquery',
         vendorModalTemplate,
         vendorProfileTemplate,
         vendorSurgeryTemplate,
+        profileSupplyTemplate,
         metricAnswerTemplate,
         reportOutputTemplate,
         horizontalOutputTemplate
@@ -40,6 +42,7 @@ define(['jquery',
         var compiledModalTemplate = hbr.compile(vendorModalTemplate);
         var compiledProfileTemplate = hbr.compile(vendorProfileTemplate);
         var compiledVendorSurgeries = hbr.compile(vendorSurgeryTemplate);
+        var compiledProfileSupplies = hbr.compile(profileSupplyTemplate);
         var compiledMetricAnswer = hbr.compile(metricAnswerTemplate);
 
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
@@ -392,8 +395,8 @@ define(['jquery',
 
             var procedureProfileId = $(this).data('id');
             $('#profile-supply-modal').modal('show');
-            home.getProfileSupply(procedureProfileId, function (data) {
-                $('#profile-supply-pnl').html(compiledVendorSurgeries(data));
+            home.getProfileVendorSupply(procedureProfileId, function (data) {
+                $('#profile-supply-pnl').html(compiledProfileSupplies(data));
             });
         };
 

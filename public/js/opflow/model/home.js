@@ -43,6 +43,14 @@ function home() {
                 successCallback
             );
         },
+        getProfileVendorSupply: function (procedureProfileId, successCallback) {
+            opflowXhr.get(
+                '/api/procedureProfile/vendorSupply/' + procedureProfileId,
+                {
+                },
+                successCallback
+            );
+        },
         updateProposalNotes: function (trayProposalId, notes, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/proposalNotes/' + trayProposalId,
