@@ -48,8 +48,7 @@ section .services li.header {
     border: 5px solid #AAA;
 }
 .navigation-target {
-    padding: 20px;
-    padding-bottom: 0px;
+    padding: 0px 20px;
 }
 .location-links-small .simple-icon {
     width: 30px !important;
