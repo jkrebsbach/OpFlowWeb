@@ -52,6 +52,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        deleteProfilePatientMetric: function (procedureProfileId, metricId, successCallback) {
+            opflowXhr.delete(
+                '/api/patientMetric/profile?' + $.param({
+                    ProcedureProfileID: procedureProfileId,
+                    PatientMetricID: metricId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         updatePatientMetric: function (metricId, question, successCallback) {
             opflowXhr.put(
                 '/api/patientMetric?' + $.param({

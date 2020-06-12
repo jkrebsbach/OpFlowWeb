@@ -82,6 +82,7 @@ define(['jquery',
             $('#link-pnl').on('click', '.card-rationalization', showCardRationalizationReport);
             $('#link-pnl').on('click', '.add-card-tray', showAddCardTray);
             $('#link-pnl').on('click', '.add-patient-metric', showAddPatientMetric);
+            $('#link-pnl').on('click', '.delete-patient-metric', deletePatientMetric);
 
             initPage();
         };
@@ -250,6 +251,21 @@ define(['jquery',
                 $.each(data, function () {
                     $select.append(new Option(this.QuestionText, this.PatientMetricID));
                 });
+            });
+        };
+
+        var deletePatientMetric = function (e) {
+            e.preventDefault();
+
+            var proceed = confirm('Remove this metric?');
+            if (!proceed)
+                return;
+
+            var procedureProfileId = $(this).data('id');
+            var patientMetricId = $(this).data('metric');
+
+            patientMetric.deleteProfilePatientMetric(procedureProfileId, patientMetricId, function (data) {
+                initPage();
             });
         };
 

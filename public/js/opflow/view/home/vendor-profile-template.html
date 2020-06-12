@@ -139,6 +139,11 @@
                 <div class="pull-left">
                     {{#each PatientMetrics}}
                     {{QuestionText}}
+                    <a href="#" class="delete-patient-metric" data-id="{{ProcedureProfileID}}" data-metric="{{PatientMetricID}}" title="Remove Patient Metric">
+                        <small>
+                            <em class="fa fa-trash text-primary mr"></em>
+                        </small>
+                    </a>
                     <ul>
                         {{#each Answers}}
                         <li>{{AnswerText}}</li>
@@ -147,7 +152,7 @@
                     {{/each}}
                 </div>
                 <div class="pull-right">
-                    <a href="#" class="add-patient-metric" data-type="V" data-id="{{ProcedureProfileID}}" title="Add Patient Metric">
+                    <a href="#" class="add-patient-metric" data-id="{{ProcedureProfileID}}" title="Add Patient Metric">
                         <small>
                             <em class="fa fa-plus text-primary mr"></em>
                         </small>
