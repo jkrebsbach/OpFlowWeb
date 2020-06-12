@@ -393,6 +393,8 @@ define(['jquery',
         var viewSupplyCount = function (e) {
             e.preventDefault();
 
+            $('#profile-supply-pnl').html('Loading supplies...');
+
             var procedureProfileId = $(this).data('id');
             $('#profile-supply-modal').modal('show');
             home.getProfileVendorSupply(procedureProfileId, function (data) {
