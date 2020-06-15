@@ -45,9 +45,10 @@ define(['jquery',
             $('#dashboard-list').on('click', '.sort-arrow', sortTrayDashboard);
             $('#dashboard-list').on('click', '.edit-proposal-notes', editProposalNotes);
             $('#proposal-notes-modal').on('click', '#save-notes-btn', saveProposalNotes);
+            $('#link-pnl').on('click', '.view-toggle', toggleDefaultView);
 
             // vendor has special view
-            if (OpFlow.AuthorizedUser.IsVendorRep) {
+            if (OpFlow.AuthorizedUser.UserSettings == 'S') {
                 // vendor partial controller
             } else {
                 if (OpFlow.AuthorizedUser.IsAdmin) {
@@ -95,6 +96,17 @@ define(['jquery',
 
             home.updateProposalNotes(trayProposalId, notes, function (data) {
                 // no action needed
+            });
+        };
+
+        var toggleDefaultView = function () {
+            var mode = $(this).data('type');
+
+            home.updateUserSettings(mode, function (data) {
+                OpFlow.AuthorizedUser.UserSettings = mode;
+                localStorage.current_user = JSON.stringify(OpFlow.AuthorizedUser);
+
+                window.location.reload();
             });
         };
 

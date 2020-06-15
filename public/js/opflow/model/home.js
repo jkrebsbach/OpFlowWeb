@@ -68,6 +68,15 @@ function home() {
                 successCallback
             );
         },
+        updateUserSettings: function (userSettings, successCallback) {
+            opflowXhr.post(
+                '/api/user/userSettings',
+                {
+                    UserSettings: userSettings
+                },
+                successCallback
+            );
+        },
         getSurgeries: function (cardId, locationId, successCallback) {
             opflowXhr.get(
                 '/api/user/vendorSurgeries/' + cardId,

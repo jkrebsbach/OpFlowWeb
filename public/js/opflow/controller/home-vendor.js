@@ -96,7 +96,7 @@ define(['jquery',
             }
 
             // vendor has special view
-            if (OpFlow.AuthorizedUser.IsVendorRep) {
+            if (OpFlow.AuthorizedUser.UserSettings == 'S') {
                 $('#please-wait-modal').modal('show');
                 home.getVendorPortal(function (data) {
                     _profileData = data;
