@@ -80,6 +80,8 @@ define(['jquery',
             $('#link-pnl').on('click', '.card-replicate', showCardReplicate);
             $('#link-pnl').on('click', '.card-concordance', showCardConcordanceReport);
             $('#link-pnl').on('click', '.card-rationalization', showCardRationalizationReport);
+            $('#link-pnl').on('click', '.profile-concordance', showProfileConcordanceReport);
+            $('#link-pnl').on('click', '.profile-rationalization', showProfileRationalizationReport);
             $('#link-pnl').on('click', '.add-card-tray', showAddCardTray);
             $('#link-pnl').on('click', '.add-patient-metric', showAddPatientMetric);
             $('#link-pnl').on('click', '.delete-patient-metric', deletePatientMetric);
@@ -202,6 +204,52 @@ define(['jquery',
                 order, fieldCase, fieldInstrument, fieldUsage, fieldTray,  function (data) {
                 $('#vendor-report-pnl').html(compiledReportOutputTemplate(data));
             });
+        };
+
+        var showProfileConcordanceReport = function (e) {
+            e.preventDefault();
+
+            var procedureProfileId = parseInt($(this).closest('.read-row').data('profile-id'));
+            var profile = _.find(_profileData.ProcedureProfiles, { ProcedureProfileID: procedureProfileId });
+            var cards = $.map(profile.Cards, function (card, idx) {
+                return card.CardID;
+            });
+
+            $('#vendor-report-modal').modal('show');
+            $('#vendor-report-pnl').html('Loading report...');
+            var instruments = 'U'; // used
+            var showMax = true;
+            var label = 'DESC'; // item descriptions
+            var orderBy = 'instrument_name';
+
+            analytics.trayConcordanceReport(null, null, null, null, null, cards,
+                instruments, showMax, label, orderBy, function (data) {
+                    $('#vendor-report-pnl').html(compiledHorizontalOutputTemplate(data.Images));
+                });
+        };
+
+        var showProfileRationalizationReport = function (e) {
+            e.preventDefault();
+
+            var procedureProfileId = parseInt($(this).closest('.read-row').data('profile-id'));
+            var profile = _.find(_profileData.ProcedureProfiles, { ProcedureProfileID: procedureProfileId });
+            var cards = $.map(profile.Cards, function (card, idx) {
+                return card.CardID;
+            });
+
+            var minSize = null;
+            var order = 'count';
+            var fieldCase = true;
+            var fieldInstrument = true;
+            var fieldUsage = true;
+            var fieldTray = true;
+
+            $('#vendor-report-modal').modal('show');
+            $('#vendor-report-pnl').html('Loading report...');
+            analytics.trayRationalization(null, null, null, null, cards, minSize,
+                order, fieldCase, fieldInstrument, fieldUsage, fieldTray, function (data) {
+                    $('#vendor-report-pnl').html(compiledReportOutputTemplate(data));
+                });
         };
 
         var showAddCardTray = function (e) {

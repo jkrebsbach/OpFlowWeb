@@ -44,7 +44,19 @@
     <tbody>
         {{#each FilteredProcedureProfiles}}
         <tr class="read-row" data-profile-id="{{ProcedureProfileID}}">
-            <td>{{ProcedureProfileName}} ({{ProcedureProfileCounts}})</td>
+            <td>
+                {{ProcedureProfileName}} ({{ProcedureProfileCounts}})
+                <a href="#" class="profile-concordance" data-id="{{ProcedureProfileID}}" title="Concordance report">
+                    <small>
+                        <em class="fa fa-dashboard text-primary mr"></em>
+                    </small>
+                </a>
+                <a href="#" class="profile-rationalization" data-id="{{ProcedureProfileID}}" title="Rationalization report">
+                    <small>
+                        <em class="fa fa-history text-primary mr"></em>
+                    </small>
+                </a>
+            </td>
             <td>
                 {{#each FilteredCards}}
                 {{#ifvalue @index value=0}}
