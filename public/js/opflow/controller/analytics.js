@@ -1926,7 +1926,7 @@ define([
                 function (data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var filename = 'Supply Open.pdf';
+                    var filename = 'Supply Usage Variance.pdf';
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
                 });
@@ -2026,7 +2026,7 @@ define([
                         $report.html(compiledReportOutputTemplate(data.Images));
                     });
             } else {
-                analytics.supplySavings(specialtyId,
+                analytics.supplySavingsExport(specialtyId,
                     cardCatgoryId,
                     surgeonId,
                     itemId,

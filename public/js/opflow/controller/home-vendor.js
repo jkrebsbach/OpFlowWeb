@@ -261,8 +261,8 @@ define(['jquery',
             if (!proceed)
                 return;
 
-            var procedureProfileId = $(this).data('id');
-            var patientMetricId = $(this).data('metric');
+            var procedureProfileId = $(this).closest('.read-row').data('profile-id');
+            var patientMetricId = $(this).data('id');
 
             patientMetric.deleteProfilePatientMetric(procedureProfileId, patientMetricId, function (data) {
                 initPage();
