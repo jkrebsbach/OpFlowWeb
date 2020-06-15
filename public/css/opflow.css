@@ -743,3 +743,8 @@ tr.highlight-tray  td {
         width: 6.25%;
     }
 }
+.table-borderless td,
+.table-borderless th {
+    border-top: 0px !important;
+    border: 0;
+}
