@@ -55,6 +55,7 @@ define(['jquery',
             $('#link-pnl').on('click', '.vendor-redirect', vendorRedirect);
             $('#link-pnl').on('click', '.vendor-assign', selectSurgeonOpp);
             $('#link-pnl').on('change', '.active-location', locationUpdate);
+            $('#link-pnl').on('change', '.hide-toggle', toggleHidden);
 
             $('#modal-pnl').on('click', '.vendor-redirect', vendorRedirect);
             $('#modal-pnl').on('click', '#save-surgeon-btn', assignSurgeonOpp);
@@ -499,6 +500,18 @@ define(['jquery',
 
                 window.location.href = url;
             });
+        };
+
+        var toggleHidden = function (e) {
+            var checked = $(this).is(':checked');
+            if (checked) {
+                $('.location-content').hide();
+                $('.location-label').css('visibility',' hidden');
+            }
+            else {
+                $('.location-content').show();
+                $('.location-label').css('visibility', ' visible');
+            }
         };
 
         var locationUpdate = function (e) {
