@@ -56,6 +56,11 @@
                         <em class="fa fa-history text-primary mr"></em>
                     </small>
                 </a>
+                <a href="#" class="profile-variance" data-id="{{CardID}}" title="Card variance report">
+                    <small>
+                        <em class="fa fa-crosshairs text-primary mr"></em>
+                    </small>
+                </a>
             </td>
             <td>
                 {{#each FilteredCards}}
@@ -99,14 +104,19 @@
                                 <em class="fa fa-copy text-primary mr"></em>
                             </small>
                         </a>
-                        <a href="#" class="card-concordance" data-id="{{CardID}}" title="Concordance report" data-name="{{CardDescription}}">
+                        <a href="#" class="card-concordance" data-id="{{CardID}}" title="Concordance report">
                             <small>
                                 <em class="fa fa-dashboard text-primary mr"></em>
                             </small>
                         </a>
-                        <a href="#" class="card-rationalization" data-id="{{CardID}}" title="Rationalization report" data-name="{{CardDescription}}">
+                        <a href="#" class="card-rationalization" data-id="{{CardID}}" title="Rationalization report">
                             <small>
                                 <em class="fa fa-history text-primary mr"></em>
+                            </small>
+                        </a>
+                        <a href="#" class="card-variance" data-id="{{CardID}}" title="Card variance report">
+                            <small>
+                                <em class="fa fa-crosshairs text-primary mr"></em>
                             </small>
                         </a>
                     </div>
