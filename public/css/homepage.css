@@ -40,6 +40,7 @@ section .services li.header {
 }
 .group-category {
     height: 130px;
+    padding-top: 15px;
     border: 5px solid #AAA;
 }
 .dashboard-category {
