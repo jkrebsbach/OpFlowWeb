@@ -11,7 +11,7 @@
         <div class="col col-sm-4 dashboard-text" style="padding-top: 15px;">
             Hide Locations
             <label class="switch switch-sm">
-                <input class="hide-toggle" type="checkbox">
+                <input class="hide-toggle" data-target="L" type="checkbox">
                 <span></span>
             </label>
         </div>
@@ -153,14 +153,23 @@
 
 <div class="services container-fluid">
     <div class="row">
-        <div class="col col-sm-12">
+        <div class="col col-sm-4">
+        </div>
+        <div class="col col-sm-4 procedure-label">
             <h1>OPP - OpFlow Procedure Profiles</h1>
-            <div class="dashboard-category dashboard-content">
-                <div class="row">
-                    <div id="vendor-profile-list" class="col col-sm-12">
-                        Loading Dashboard content...
-                    </div>
-                </div>
+        </div>
+        <div class="col col-sm-4 dashboard-text" style="padding-top: 15px;">
+            Hide OPP
+            <label class="switch switch-sm">
+                <input class="hide-toggle" data-target="O" type="checkbox">
+                <span></span>
+            </label>
+        </div>
+    </div>
+    <div class="procedure-content dashboard-category dashboard-content">
+        <div class="row">
+            <div id="vendor-profile-list" class="col col-sm-12">
+                Loading Dashboard content...
             </div>
         </div>
     </div>

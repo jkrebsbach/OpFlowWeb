@@ -503,14 +503,19 @@ define(['jquery',
         };
 
         var toggleHidden = function (e) {
-            var checked = $(this).is(':checked');
+            var $checkbox = $(this);
+            var checked = $checkbox.is(':checked');
+            var target = $checkbox.data('target');
+            var $label = (target == 'L' ? $('.location-label') : $('.procedure-label'));
+            var $content = (target == 'L' ? $('.location-content') : $('.procedure-content'));
+
             if (checked) {
-                $('.location-content').hide();
-                $('.location-label').css('visibility',' hidden');
+                $content.hide();
+                $label.css('visibility',' hidden');
             }
             else {
-                $('.location-content').show();
-                $('.location-label').css('visibility', ' visible');
+                $content.show();
+                $label.css('visibility', ' visible');
             }
         };
 
