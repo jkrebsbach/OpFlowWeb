@@ -77,6 +77,15 @@ function home() {
                 successCallback
             );
         },
+        cardVariance: function (cardId, successCallback) {
+            opflowXhr.post(
+                '/api/user/cardVariance',
+                {
+                    CardID: cardId
+                },
+                successCallback
+            );
+        },
         getSurgeries: function (cardId, locationId, successCallback) {
             opflowXhr.get(
                 '/api/user/vendorSurgeries/' + cardId,

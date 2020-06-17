@@ -16,6 +16,7 @@ define(['jquery',
     'text!opflow/view/home/vendor-surgery-template.html',
     'text!opflow/view/home/profile-supply-template.html',
     'text!opflow/view/home/metric-answer-template.html',
+    'text!opflow/view/home/card-variance-template.html',
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html'],
     function (
@@ -34,6 +35,7 @@ define(['jquery',
         vendorSurgeryTemplate,
         profileSupplyTemplate,
         metricAnswerTemplate,
+        cardVarianceTemplate,
         reportOutputTemplate,
         horizontalOutputTemplate
     ) {
@@ -44,6 +46,7 @@ define(['jquery',
         var compiledVendorSurgeries = hbr.compile(vendorSurgeryTemplate);
         var compiledProfileSupplies = hbr.compile(profileSupplyTemplate);
         var compiledMetricAnswer = hbr.compile(metricAnswerTemplate);
+        var compiledCardVarianceTemplate = hbr.compile(cardVarianceTemplate);
 
         var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
         var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
@@ -82,7 +85,6 @@ define(['jquery',
             $('#link-pnl').on('click', '.card-replicate', showCardReplicate);
             $('#link-pnl').on('click', '.card-concordance', showCardConcordanceReport);
             $('#link-pnl').on('click', '.card-rationalization', showCardRationalizationReport);
-            $('#link-pnl').on('click', '.card-variance', showCardVarianceReport);
             $('#link-pnl').on('click', '.profile-concordance', showProfileConcordanceReport);
             $('#link-pnl').on('click', '.profile-rationalization', showProfileRationalizationReport);
             $('#link-pnl').on('click', '.profile-variance', showProfileVarianceReport);
@@ -221,26 +223,6 @@ define(['jquery',
             });
         };
 
-        var showCardVarianceReport = function (e) {
-            e.preventDefault();
-
-            var cardId = $(this).data('id');
-
-            var minSize = null;
-            var order = 'count';
-            var fieldCase = true;
-            var fieldInstrument = true;
-            var fieldUsage = true;
-            var fieldTray = true;
-
-            $('#vendor-report-modal').modal('show');
-            $('#vendor-report-pnl').html('Loading report...');
-            analytics.cardVariance(null, null, null, null, [cardId], minSize,
-                order, fieldCase, fieldInstrument, fieldUsage, fieldTray, function (data) {
-                    $('#vendor-report-pnl').html(compiledReportOutputTemplate(data));
-                });
-        };
-
         var showProfileConcordanceReport = function (e) {
             e.preventDefault();
 
@@ -296,18 +278,10 @@ define(['jquery',
                 return card.CardID;
             });
 
-            var minSize = null;
-            var order = 'count';
-            var fieldCase = true;
-            var fieldInstrument = true;
-            var fieldUsage = true;
-            var fieldTray = true;
-
             $('#vendor-report-modal').modal('show');
             $('#vendor-report-pnl').html('Loading report...');
-            analytics.cardVariance(null, null, null, null, cards, minSize,
-                order, fieldCase, fieldInstrument, fieldUsage, fieldTray, function (data) {
-                    $('#vendor-report-pnl').html(compiledReportOutputTemplate(data));
+            home.cardVariance(cards, function (data) {
+                    $('#vendor-report-pnl').html(compiledCardVarianceTemplate(data));
                 });
         };
 
