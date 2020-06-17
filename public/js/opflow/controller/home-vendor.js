@@ -72,6 +72,7 @@ define(['jquery',
             $('#modal-pnl').on('change', '#patient-metric-select', loadPatientMetricAnswers);
             $('#modal-pnl').on('click', '#vendor-metric-btn', saveProfilePatientMetric);
 
+            $('#link-pnl').on('change', '.location-filter', initPage);
             $('#link-pnl').on('change', '.profile-filter', generateProfileList);
 
             $('#link-pnl').on('click', '.card-count', selectCountSurgery);
@@ -96,11 +97,20 @@ define(['jquery',
                 return;
             }
 
+            var providerId = $('#location-provider-filter').val();
+
             // vendor has special view
             if (OpFlow.AuthorizedUser.UserSettings == 'S') {
                 $('#please-wait-modal').modal('show');
                 home.getVendorPortal(function (data) {
                     _profileData = data;
+
+                    if (providerId == null || providerId == '') {
+                        data.FilteredLocations = data.Locations;
+                    } else {
+                        providerId = parseInt(providerId);
+                        data.FilteredLocations = _.filter(data.Locations, { ProviderID: providerId });
+                    }
 
                     $('#please-wait-modal').modal('hide');
                     $('#link-pnl').html(compiledVendor(data));
@@ -110,6 +120,8 @@ define(['jquery',
                     $('.select2-tag').select2({ width: '400px', tags: true });
 
                     generateProfileList();
+
+                    $('#location-provider-filter').val(providerId);
                 });
             }
         };
