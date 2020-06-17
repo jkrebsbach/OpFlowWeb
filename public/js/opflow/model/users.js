@@ -129,6 +129,25 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        locationAssignment: function (successCallback) {
+            opflowXhr.get(
+                '/api/user/locationAssignment',
+                {
+                },
+                successCallback
+            );
+        },
+
+        updateLocationAssignment: function (locationId, successCallback) {
+            opflowXhr.post(
+                '/api/user/locationAssignment',
+                {
+                    LocationID: locationId
+                },
+                successCallback
+            );
+        },
+
         /**
          * Deletes a User
          * @param id - optional - filter with portion of username string

@@ -1,0 +1,56 @@
+<div class="row">
+    <div class="col-sm-2">
+        <div class="pull-right">
+            System
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <select id="filter-provider" class="form-control">
+            <option value="">Filter...</option>
+            {{#each Providers}}
+            <option value="{{ProviderID}}">{{ProviderName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>
+                System
+            </th>
+            <th>
+                Location
+            </th>
+            <th>
+                Address
+            </th>
+            <th>
+                Assigned
+            </th>
+        </tr>
+    </thead>
+    <tbody id="listBody">
+        <!-- Here is the layout of what the table looks like -->
+        {{#each Locations}}
+        <tr class="location-row read-row" data-item-id="{{this.LocationID}}" data-provider-id="{{this.ProviderID}}">
+            <td class="col col-1 col-lg-1">
+                {{this.ProviderName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{this.LocationName}}
+            </td>
+            <td class="col col-1 col-lg-1">
+                {{Street}}, {{City}} {{State}} {{Zip}}
+            </td>
+            <td class="col col-2 col-lg-1">
+                <label class="switch switch-sm">
+                    <input class="location-toggle" type="checkbox" {{#if SelectedLocation}}checked="checked"{{/if}}>
+                    <span></span>
+                </label>
+            </td>
+        </tr>
+        {{/each}}
+        <!--  -->
+    </tbody>
+</table>
