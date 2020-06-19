@@ -25,15 +25,14 @@ define(['jquery',
 
         var refreshPage = function () {
             $('#please-wait-modal').modal('show');
-            users.locationAssignment(function (data) {
+            users.locationAssignment(OpFlow.AuthorizedUser.UserID, function (data) {
                 $('#please-wait-modal').modal('hide');
 
-                    var compiledListTemplate = hbr.compile(listTemplate);
+                var compiledListTemplate = hbr.compile(listTemplate);
 
-                    // Insert the compiled app-header-template into the DOM.
-                    $('#search-list-target').html(compiledListTemplate(data));
-                }
-            );
+                // Insert the compiled app-header-template into the DOM.
+                $('#search-list-target').html(compiledListTemplate(data));
+            });
         };
 
         var filterProvider = function () {
@@ -67,7 +66,7 @@ define(['jquery',
             }
 
             $('#please-wait-modal').modal('show');
-            users.updateLocationAssignment(locations, function (data) {
+            users.updateLocationAssignment(OpFlow.AuthorizedUser.UserID, locations, function (data) {
                 refreshPage();
             });
         };

@@ -129,19 +129,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        locationAssignment: function (successCallback) {
+        locationAssignment: function (userId, successCallback) {
             opflowXhr.get(
                 '/api/user/locationAssignment',
                 {
+                    UserID: userId
                 },
                 successCallback
             );
         },
 
-        updateLocationAssignment: function (locationId, successCallback) {
+        updateLocationAssignment: function (userId, locationId, successCallback) {
             opflowXhr.post(
                 '/api/user/locationAssignment',
                 {
+                    UserID: userId,
                     LocationID: locationId
                 },
                 successCallback

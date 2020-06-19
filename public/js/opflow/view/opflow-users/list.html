@@ -28,40 +28,41 @@
             <th>
                 Password
             </th>
+            <th></th>
         </tr>
     </thead>
     <tbody id="listBody">
         <!-- Here is the layout of what the table looks like -->
         {{#each this}}
         <tr class="read-row" data-item-id="{{this.UserID}}">
-            <td class="col col-1 col-lg-1">
+            <td>
                 {{this.FirstName}}
             </td>
-            <td class="col col-1 col-lg-1">
+            <td>
                 {{this.LastName}}
             </td>
-            <td class="col col-1 col-lg-1">
+            <td>
                 {{this.Title}}
             </td>
-            <td class="col col-1 col-lg-1">
+            <td>
                 {{this.Email}}
             </td>
-            <td class="col col-1 col-lg-1">
+            <td>
                 {{this.CellPhone}}
             </td>
-            <td class="col col-1 col-lg-1">
+            <td>
                 {{this.RoleName}}
             </td>
-            <td class="col col-1 col-lg-1">
+            <td>
                 {{this.Vendor}}
             </td>
-            <td class="col col-1 col-lg-1">
+            <td>
                 {{this.Specialty}}
             </td>
-            <td class="col col-2 col-lg-1">
+            <td>
                 <button data-user-id="{{this.UserID}}" class="btn btn-warning reset-password-button" type="button">Change Password</button>
             </td>
-            <td class="col col-1 col-lg-1">
+            <td>
                 <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
                 <a href="#" class="delete-user-button" data-user-id="{{this.UserID}}"><em class="fa fa-trash-o"></em></a>
             </td>

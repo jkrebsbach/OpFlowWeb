@@ -8,8 +8,9 @@ define(['jquery',
         'opflow/model/users',
         'opflow/model/specialty',  
         'text!opflow/view/useradmin/app-content-header.html', 
-        'text!opflow/view/useradmin/list.html' ], 
-    function($, hbr, moment, datepicker, users, specialty, template, listTemplate) {
+    'text!opflow/view/useradmin/list.html',
+    'text!opflow/view/location-assignment/list.html' ], 
+    function($, hbr, moment, datepicker, users, specialty, template, listTemplate, userLocationTemplate) {
 
     
 
@@ -20,6 +21,9 @@ define(['jquery',
 
         var specialties = null;
         var resetPasswordId = null;
+        var locationUserId = null;
+
+        var compiledUserLocationTemplate = hbr.compile(userLocationTemplate);
 
         var init = function() {
 
@@ -55,6 +59,12 @@ define(['jquery',
                     changePassword(resetPasswordId);
                 });
 
+            $('#user-location-modal').on("click",
+                '#user-location-button',
+                function () {
+                    updateUserLocation(locationUserId);
+                });
+
             $('#search-list-target').on("click",
                 'i.delete-user-button',
                 function() {
@@ -67,8 +77,15 @@ define(['jquery',
             $('#search-list-target').on("click",
                 'button.reset-password-button',
                 function() {
-                    resetPasswordId = $(this).data('user-id'); //Have to store this as global for now...
+                    resetPasswordId = $(this).data('user-id'); 
                     showResetPasswordModal();
+                });
+
+            $('#search-list-target').on("click",
+                'button.user-location-button',
+                function () {
+                    locationUserId = $(this).data('user-id'); 
+                    showUserLocationModal();
                 });
 
             // Asynchronously load and compile the content-app-header template for this page.
@@ -218,7 +235,15 @@ define(['jquery',
             $('#confirm-password').val('');
 
             $('#reset-password-modal').modal('show');
+        };
 
+        var showUserLocationModal = function () {
+            $('#user-location-pnl').html('Loading...');
+            $('#user-location-modal').modal('show');
+
+            users.locationAssignment(locationUserId, function (data) {
+                $('#user-location-pnl').html(compiledUserLocationTemplate(data));
+            });
         };
 
         var searchUsersByOption = function () { //Toss in all parameters and only grab the necessary ones
@@ -320,6 +345,27 @@ define(['jquery',
                     // refresh user table as appropriate
                     searchUsersByOption();
                 });
+        };
+
+        var updateUserLocation = function (userId) {
+            var locations = new Array();
+            $.each($('.location-row'), function (idx, dom) {
+                var $row = $(dom);
+                if ($row.find('.location-toggle').is(':checked')) {
+                    locations.push($row.data('item-id'));
+                }
+            });
+
+            if (locations.length == 0) {
+                alert('No locations selected');
+                return;
+            }
+
+            $('#user-location-modal').modal('hide');
+            users.updateLocationAssignment(userId, locations, function (data) {
+                // refresh user table as appropriate
+                searchUsersByOption();
+            });
         };
 
     // Initialize the page.
