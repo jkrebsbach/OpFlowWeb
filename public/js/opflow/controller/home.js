@@ -50,6 +50,7 @@ define(['jquery',
             // vendor has special view
             if (OpFlow.AuthorizedUser.UserSettings == 'S') {
                 // vendor partial controller
+                $('.rationalization-view').hide();
             } else {
                 if (OpFlow.AuthorizedUser.IsAdmin) {
                     $('#link-pnl').html(compiledAdmin());
