@@ -200,12 +200,8 @@
         </tr>
     </thead>
     <tbody>
-        {{#each Cards}}
-        {{#if UncountedCard}}
-        <tr class="uncounted-card">
-            {{else}}
+        {{#each Detail.Cards}}
         <tr>
-            {{/if}}
             <td>{{SpecialtyName}}</td>
             <td>{{CardDescription}}</td>
             <td>{{SurgeonName}}</td>
