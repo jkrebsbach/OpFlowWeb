@@ -341,8 +341,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         getTraySummary: function(trayProposalId, successCallback) {
             opflowXhr.getFile(
-                '/api/trayproposal/traySummary/' + trayProposalId,
+                '/api/analytics/traySummary/' + trayProposalId,
                 {
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
@@ -373,10 +374,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         
         getTraySummaryAnalytics: function(trayProposalId, specialtyId, trayId, successCallback) {
             opflowXhr.putFileRequest(
-                '/api/trayproposal/trayAnalyticSummary/' + trayProposalId,
+                '/api/analytics/trayAnalyticSummary/' + trayProposalId,
                 {
                     SpecialtyId: specialtyId,
-                    TrayId: trayId
+                    TrayId: trayId,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
             );
