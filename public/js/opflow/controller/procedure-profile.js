@@ -56,6 +56,8 @@ define([
         var compiledHorizontalReportTemplate = hbr.compile(horizontalReportTemplate);
 
         var _procedureProfile;
+        var _profiles;
+        var _providers;
         var _procedures;
         var _specialties;
         var _locations;
@@ -82,6 +84,7 @@ define([
             $('#procedure-profile-list').on('click', '.procedure-edit-btn', loadProcedureProfile);
             $('#procedure-profile-list').on('click', '.show-edit-item', showProfileListEdit);
             $('#procedure-profile-list').on('click', '.item-save', saveProfileListEdit);
+            $('#procedure-profile-list').on('change', '.profile-filter', filterProfileList);
 
             $('#summary-pnl').on('click', '#summary-save-profile-btn', saveProcedureProfile);
             $('#summary-pnl').on('click', '#refresh-profile-btn', refreshPage);
@@ -171,6 +174,8 @@ define([
 
         var loadProfiles = function () {
             procedureProfile.getProcedureProfiles(function (data) {
+                _profiles = data.Profiles;
+                _providers = data.Providers;
                 _specialties = data.Specialties;
                 _locations = data.Locations;
                 _surgeons = data.Surgeons;
@@ -331,6 +336,37 @@ define([
             procedureProfile.updateProcedureProfile(procedureProfileId, name, category, ownerId, function (data) {
                 loadProfiles();
             });
+        };
+
+        var filterProfileList = function (e) {
+            var specialtyId = $('#profile-specialty-filter').val();
+            if (specialtyId != '') specialtyId = parseInt(specialtyId);
+
+            var filterProfiles = new Array();
+            $.each(_profiles, function (idx, profile) {
+                profile.FilteredSpecialties = new Array();
+                $.each(profile.Specialties, function (specialtyIdx, specialty) {
+                    if (specialtyId == '' || specialty.SpecialtyID == specialtyId) {
+                        profile.FilteredSpecialties.push(specialty);
+                    }
+                });
+
+                // Don't include if no specialties
+                if (profile.FilteredSpecialties.length == 0)
+                    return;
+
+                filterProfiles.push(profile);
+            });
+
+            var context = {
+                Profiles: filterProfiles,
+                Specialties: _specialties,
+                Providers: _providers
+            }
+
+            $('#procedure-profile-list').html(compiledProcedureProfileList(context));
+
+            $('#profile-specialty-filter').val(specialtyId);
         };
 
         var saveProcedureProfile = function () {

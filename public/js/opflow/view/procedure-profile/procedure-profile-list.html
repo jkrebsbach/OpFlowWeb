@@ -2,13 +2,39 @@
 <table class="table">
     <thead>
         <tr>
-            <th>Procedure Name</th>
-            <th>Category</th>
-            <th>Owner</th>
-            <th>Service Line(s)</th>
-            <th>Procedure Group</th>
-            <th>CPT Code(s)</th>
-            <th>Edit</th>
+            <th>
+                <select class="form-control" style="visibility: hidden;"></select>
+                Procedure Name
+            </th>
+            <th>
+                <select class="form-control" style="visibility: hidden;"></select>
+                Category
+            </th>
+            <th>
+                <select class="form-control" style="visibility: hidden;"></select>
+                Owner
+            </th>
+            <th>
+                <select id="profile-specialty-filter" class="form-control profile-filter">
+                    <option value="">Filter...</option>
+                    {{#each Specialties}}
+                    <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+                    {{/each}}
+                </select>
+                Service Line(s)
+            </th>
+            <th>
+                <select class="form-control" style="visibility: hidden;"></select>
+                Procedure Group
+            </th>
+            <th>
+                <select class="form-control" style="visibility: hidden;"></select>
+                CPT Code(s)
+            </th>
+            <th>
+                <select class="form-control" style="visibility: hidden;"></select>
+                Edit
+            </th>
             <th></th>
         </tr>
     </thead>
