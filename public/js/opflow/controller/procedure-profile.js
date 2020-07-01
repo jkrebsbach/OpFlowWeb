@@ -330,10 +330,10 @@ define([
             var $row = $(this).closest('tr');
             var procedureProfileId = $row.data('id');
             var name = $row.find('.profile-name-edit').val();
-            var category = $row.find('.profile-category-edit').val();
+            var categoryId = $row.find('.profile-category-edit').val();
             var ownerId = $row.find('.profile-owner-edit').val();
 
-            procedureProfile.updateProcedureProfile(procedureProfileId, name, category, ownerId, function (data) {
+            procedureProfile.updateProcedureProfile(procedureProfileId, name, categoryId, ownerId, function (data) {
                 loadProfiles();
             });
         };

@@ -436,6 +436,7 @@ define(['jquery',
             if (ownerId == null) ownerId = '';
             if (profileId != '') profileId = parseInt(profileId);
             if (surgeonId != '') surgeonId = parseInt(surgeonId);
+            if (categoryId != '') categoryId = parseInt(categoryId);
             if (ownerId != '') ownerId = parseInt(ownerId);
 
             var filterProfiles = new Array();
@@ -451,7 +452,7 @@ define(['jquery',
                 if (profile.FilteredCards.length == 0)
                     return;
 
-                if (categoryId != '' && profile.ProcedureCategory != categoryId) {
+                if (categoryId != '' && profile.ProcedureCategoryID != categoryId) {
                     return;
                 }
                 if (ownerId != '' && profile.OwnerID != ownerId) {

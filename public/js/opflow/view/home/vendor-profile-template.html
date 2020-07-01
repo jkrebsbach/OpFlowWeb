@@ -23,11 +23,9 @@
                 <div class="col-sm-3">
                     <select id="profile-category-filter" class="form-control profile-filter">
                         <option value="">Filter Category...</option>
-                        <option value="A">ASC</option>
-                        <option value="H">Hospital</option>
-                        <option value="O">OpFlow</option>
-                        <option value="P">Partner</option>
-                        <option value="V">Vendor</option>
+                        {{#each ProcedureProfileCategories}}
+                        <option value="{{ProcedureProfileCategoryID}}">{{CategoryName}}</option>
+                        {{/each}}
                     </select>
                     Card
                 </div>

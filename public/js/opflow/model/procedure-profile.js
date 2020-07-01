@@ -202,14 +202,14 @@ define([
                 );
             },
 
-            updateProcedureProfile: function (procedureProfileId, name, category, ownerId, successCallback) {
+            updateProcedureProfile: function (procedureProfileId, name, categoryId, ownerId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileUpdate?' + $.param({
                         ProcedureProfileID: procedureProfileId
                     }),
                     {
                         Name: name,
-                        Category: category,
+                        CategoryID: categoryId,
                         OwnerID: ownerId
                     },
                     successCallback
