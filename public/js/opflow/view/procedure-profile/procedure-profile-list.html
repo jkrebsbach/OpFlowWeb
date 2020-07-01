@@ -3,16 +3,25 @@
     <thead>
         <tr>
             <th>Procedure Name</th>
+            <th>Category</th>
+            <th>Owner</th>
             <th>Service Line(s)</th>
             <th>Procedure Group</th>
             <th>CPT Code(s)</th>
             <th>Edit</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
         {{#each Profiles}}
-        <tr data-id="{{ProcedureProfileID}}">
+        <tr data-id="{{ProcedureProfileID}}" class="read-row">
             <td>{{ProcedureProfileName}}</td>
+            <td>
+                {{ProcedureCategoryName}}
+            </td>
+            <td>
+                {{OwnerName}}
+            </td>
             <td>
                 {{#each Specialties}}
                 {{SpecialtyName}}<br />
@@ -30,6 +39,43 @@
             </td>
             <td>
                 <button class="btn btn-info procedure-edit-btn" data-id="{{ProcedureProfileID}}">Edit Profile</button>
+            </td>
+            <td>
+                <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+            </td>
+        </tr>
+        <tr data-id="{{ProcedureProfileID}}" class="edit-row hidden">
+            <td>
+                <input type="text" value="{{ProcedureProfileName}}" class="form-control profile-name-edit" />
+            </td>
+            <td>
+                <select class="form-control profile-category-edit initializable" data-original-value="{{ProcedureCategory}}">
+                    <option value="">Unassigned</option>
+                    <option value="A">ASC</option>
+                    <option value="H">Hospital</option>
+                    <option value="O">OpFlow</option>
+                    <option value="P">Partner</option>
+                    <option value="V">Vendor</option>
+                </select>
+            </td>
+            <td>
+                <select class="form-control profile-owner-edit initializable" data-original-value="{{OwnerID}}">
+                    <option value="">Unassigned</option>
+                    {{#each ../Providers}}
+                    <option value="{{ProviderID}}">{{ProviderName}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+            <td>
+                <a href="#" class="btn btn-xs btn-success item-save">Save</a>
             </td>
         </tr>
         {{/each}}

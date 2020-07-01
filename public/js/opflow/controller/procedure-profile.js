@@ -80,6 +80,8 @@ define([
         var init = function () {
             $('#procedure-profile-list').on('click', '.procedure-create-btn', createProcedureProfile);
             $('#procedure-profile-list').on('click', '.procedure-edit-btn', loadProcedureProfile);
+            $('#procedure-profile-list').on('click', '.show-edit-item', showProfileListEdit);
+            $('#procedure-profile-list').on('click', '.item-save', saveProfileListEdit);
 
             $('#summary-pnl').on('click', '#summary-save-profile-btn', saveProcedureProfile);
             $('#summary-pnl').on('click', '#refresh-profile-btn', refreshPage);
@@ -164,6 +166,10 @@ define([
             if (procedureProfileId != null)
                 $('#dashboard-link-btn').show();
 
+            loadProfiles();
+        };
+
+        var loadProfiles = function () {
             procedureProfile.getProcedureProfiles(function (data) {
                 _specialties = data.Specialties;
                 _locations = data.Locations;
@@ -177,7 +183,14 @@ define([
                 $('#case-preferences-pnl').html(compiledCasePreferences(data));
 
                 $('#case-preferences-pnl .select2').select2({ width: '400px' });
+
+                $.each($('#procedure-profile-list select.initializable'),
+                    function (index, select) {
+                        var $select = $(select);
+                        $select.val($select.data('original-value').toString().split(','));
+                    });
             });
+
         };
 
         var refreshPage = function () {
@@ -294,6 +307,30 @@ define([
             $('.hidden-tab').show();
             $('[href="#tab-dashboard"]').tab('show');
             $('[href="#root-dashboard"]').tab('show');
+        };
+
+        var showProfileListEdit = function (e) {
+            e.preventDefault();
+
+            var $row = $(this).closest('tr');
+            var $editRow = $row.next();
+
+            $row.addClass('hidden');
+            $editRow.removeClass('hidden');
+        };
+
+        var saveProfileListEdit = function (e) {
+            e.preventDefault();
+
+            var $row = $(this).closest('tr');
+            var procedureProfileId = $row.data('id');
+            var name = $row.find('.profile-name-edit').val();
+            var category = $row.find('.profile-category-edit').val();
+            var ownerId = $row.find('.profile-owner-edit').val();
+
+            procedureProfile.updateProcedureProfile(procedureProfileId, name, category, ownerId, function (data) {
+                loadProfiles();
+            });
         };
 
         var saveProcedureProfile = function () {

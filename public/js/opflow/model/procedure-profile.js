@@ -202,6 +202,20 @@ define([
                 );
             },
 
+            updateProcedureProfile: function (procedureProfileId, name, category, ownerId, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileUpdate?' + $.param({
+                        ProcedureProfileID: procedureProfileId
+                    }),
+                    {
+                        Name: name,
+                        Category: category,
+                        OwnerID: ownerId
+                    },
+                    successCallback
+                );
+            },
+
             updateProcedureProfileDashboard: function (procedureProfileId, locationFilter, cards, trays, proposals, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfileDashboard?' + $.param({
