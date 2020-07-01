@@ -1,0 +1,30 @@
+<button class="btn btn-info category-create-btn">Create New Category</button>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <select class="form-control" style="visibility: hidden;"></select>
+                Category
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr data-id="{{ProcedureProfileCategoryID}}" class="read-row">
+            <td>{{CategoryName}}</td>
+            <td>
+                <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+            </td>
+        </tr>
+        <tr data-id="{{ProcedureProfileCategoryID}}" class="edit-row hidden">
+            <td>
+                <input type="text" value="{{CategoryName}}" class="form-control category-name-edit" />
+            </td>
+            <td>
+                <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

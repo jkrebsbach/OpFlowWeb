@@ -49,6 +49,15 @@ define([
                 );
             },
 
+            getProcedureProfileCategories: function (successCallback) {
+                opflowXhr.get(
+                    '/api/procedureProfile/category',
+                    {
+                    },
+                    successCallback
+                );
+            },
+
             getCardCategoriesBySpecialty: function (specialtyId, successCallback) {
                 opflowXhr.get(
                     '/api/procedureProfile/cardCategories',
@@ -262,6 +271,18 @@ define([
                     }),
                     {
                         Items: items
+                    },
+                    successCallback
+                );
+            },
+
+            updateProcedureProfileCategory: function (categoryId, categoryName, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/category?' + $.param({
+                        CategoryID: categoryId,
+                        CategoryName: categoryName
+                    }),
+                    {
                     },
                     successCallback
                 );
