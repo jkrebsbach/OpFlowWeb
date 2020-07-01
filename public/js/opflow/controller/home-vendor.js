@@ -427,11 +427,16 @@ define(['jquery',
         var generateProfileList = function (e) {
             var profileId = $('#profile-profile-filter').val();
             var surgeonId = $('#profile-surgeon-filter').val();
+            var categoryId = $('#profile-category-filter').val();
+            var ownerId = $('#profile-owner-filter').val();
 
             if (profileId == null) profileId = '';
             if (surgeonId == null) surgeonId = '';
+            if (categoryId == null) categoryId = '';
+            if (ownerId == null) ownerId = '';
             if (profileId != '') profileId = parseInt(profileId);
             if (surgeonId != '') surgeonId = parseInt(surgeonId);
+            if (ownerId != '') ownerId = parseInt(ownerId);
 
             var filterProfiles = new Array();
             $.each(_profileData.ProcedureProfiles, function (idx, profile) {
@@ -446,6 +451,13 @@ define(['jquery',
                 if (profile.FilteredCards.length == 0)
                     return;
 
+                if (categoryId != '' && profile.ProcedureCategory != categoryId) {
+                    return;
+                }
+                if (ownerId != '' && profile.OwnerID != ownerId) {
+                    return;
+                }
+
                 if (profileId == '' || profile.ProcedureProfileID == profileId) {
                     filterProfiles.push(profile);
                 }
@@ -458,6 +470,8 @@ define(['jquery',
             $('#vendor-profile-list').html(compiledProfileTemplate(context));
             $('#profile-profile-filter').val(profileId);
             $('#profile-surgeon-filter').val(surgeonId);
+            $('#profile-category-filter').val(categoryId);
+            $('#profile-owner-filter').val(ownerId);
         };
 
         var selectCountSurgery = function (e) {

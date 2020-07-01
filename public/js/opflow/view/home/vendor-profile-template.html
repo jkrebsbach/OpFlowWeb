@@ -3,7 +3,7 @@
         <tr>
             <th>
                 <select id="profile-profile-filter" class="form-control profile-filter">
-                    <option value="">Filter...</option>
+                    <option value="">Filter OPP...</option>
                     {{#each ProcedureProfiles}}
                     <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
                     {{/each}}
@@ -13,7 +13,7 @@
             <th>
                 <div class="col-sm-2">
                     <select id="profile-surgeon-filter" class="form-control profile-filter">
-                        <option value="">Filter...</option>
+                        <option value="">Filter Surgeon...</option>
                         {{#each Surgeons}}
                         <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
                         {{/each}}
@@ -21,11 +21,23 @@
                     Surgeon
                 </div>
                 <div class="col-sm-3">
-                    <select class="form-control" style="visibility: hidden;"></select>
+                    <select id="profile-category-filter" class="form-control profile-filter">
+                        <option value="">Filter Category...</option>
+                        <option value="A">ASC</option>
+                        <option value="H">Hospital</option>
+                        <option value="O">OpFlow</option>
+                        <option value="P">Partner</option>
+                        <option value="V">Vendor</option>
+                    </select>
                     Card
                 </div>
                 <div class="col-sm-3">
-                    <select class="form-control" style="visibility: hidden;"></select>
+                    <select id="profile-owner-filter" class="form-control profile-filter">
+                        <option value="">Filter Owner...</option>
+                        {{#each Owners}}
+                        <option value="{{ProviderID}}">{{ProviderName}}</option>
+                        {{/each}}
+                    </select>
                     Internal Trays
                 </div>
                 <div class="col-sm-3">
@@ -45,22 +57,26 @@
         {{#each FilteredProcedureProfiles}}
         <tr class="read-row" data-profile-id="{{ProcedureProfileID}}">
             <td>
-                {{ProcedureProfileName}} ({{ProcedureProfileCounts}})
-                <a href="#" class="profile-concordance" data-id="{{ProcedureProfileID}}" title="Concordance report">
-                    <small>
-                        <em class="fa fa-dashboard text-primary mr"></em>
-                    </small>
-                </a>
-                <a href="#" class="profile-rationalization" data-id="{{ProcedureProfileID}}" title="Rationalization report">
-                    <small>
-                        <em class="fa fa-history text-primary mr"></em>
-                    </small>
-                </a>
-                <a href="#" class="profile-variance" data-id="{{CardID}}" title="Card variance report">
-                    <small>
-                        <em class="fa fa-crosshairs text-primary mr"></em>
-                    </small>
-                </a>
+                <div>
+                    {{ProcedureProfileName}} ({{ProcedureProfileCounts}})
+                    <a href="#" class="profile-concordance" data-id="{{ProcedureProfileID}}" title="Concordance report">
+                        <small>
+                            <em class="fa fa-dashboard text-primary mr"></em>
+                        </small>
+                    </a>
+                    <a href="#" class="profile-rationalization" data-id="{{ProcedureProfileID}}" title="Rationalization report">
+                        <small>
+                            <em class="fa fa-history text-primary mr"></em>
+                        </small>
+                    </a>
+                    <a href="#" class="profile-variance" data-id="{{CardID}}" title="Card variance report">
+                        <small>
+                            <em class="fa fa-crosshairs text-primary mr"></em>
+                        </small>
+                    </a>
+                </div>
+                <div>Category - {{ProcedureCategoryName}}</div>
+                <div>Owner - {{OwnerName}}</div>
             </td>
             <td>
                 {{#each FilteredCards}}
