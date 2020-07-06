@@ -5,7 +5,10 @@
                 Specialty
             </th>
             <th>
-                Alias
+                Alias (Optional)
+            </th>
+            <th>
+                Active
             </th>
             <th></th>
         </tr>
@@ -13,41 +16,29 @@
     <tbody id="listBody">
     <!-- Here is the layout of what the table looks like -->
         {{#each Specialties}}
-        <tr class="read-row">
-            <td class="col col-1 col-lg-1">
-                {{this.MasterSpecialty}}
-            </td>
-            <td class="col col-1 col-lg-1">
+        <tr class="specialty-row" data-item-id="{{this.SpecialtyID}}" data-alias-id="{{this.SpecialtyAliasID}}">
+            <td>
                 {{this.SpecialtyName}}
             </td>
-            <td class="col col-1 col-lg-1">
-                <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
-            </td>
-        </tr>
-        <tr class="edit-row hidden" data-item-id="{{this.SpecialtyID}}">
-            <td class="text-right">
-                <select class="form-control item-edit-master" data-original-value="{{MasterSpecialtyID}}">
-                    <option value=""></option>
-                    {{#each ../MasterSpecialties}}
-                    <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
-                    {{/each}}
-                </select>
-            </td>
-            <td class="text-right">
-                <input type="text" class="form-control item-edit-specialtyName" value="{{this.SpecialtyName}}">
+            <td>
+                <input type="text" class="form-control item-edit-specialtyName" value="{{this.SpecialtyAlias}}">
             </td>
             <td>
-                <a href="#" class="btn btn-xs btn-success item-save">Save</a>
-                <a href="#" class="btn btn-xs btn-danger item-cancel">Cancel</a>
+                <label class="switch switch-sm">
+                    <input class="specialty-assigned" type="checkbox" {{#if IsAssigned}}checked="checked"{{/if}}>
+                    <span></span>
+                </label>
+            </td>
+            <td>
                 <a href="#" class="btn btn-xs btn-info add-procedure-group">Add Procedure Group</a>
             </td>
         </tr>
             {{#each CardCategories}}
-            <tr data-specialty-id="{{SpecialtyID}}" data-group-id="{{CardCategoryID}}">
+            <tr data-specialty-id="{{SpecialtyAliasID}}" data-group-id="{{CardCategoryID}}">
                 <td></td>
-                <td>Procedure Group:</td>
-                <td colspan="2">{{CategoryName}}</td>
-                <td class="col col-1 col-lg-1">
+                <td>Procedure Group: {{CategoryName}}</td>
+                <td></td>
+                <td>
                     <a href="#" class="remove-procedure-group"><em class="fa fa-trash"></em></a>
                 </td>
             </tr>

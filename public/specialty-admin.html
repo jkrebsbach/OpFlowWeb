@@ -144,7 +144,7 @@
                         <table class="action-buttons-table" style="width:85%">
                             <tr>
                                 <td>
-                                    <button class="btn btn-info" id="new-specialty-button">Add Specialty</button>
+                                    <button class="btn btn-info" id="save-specialty-button">Save Changes</button>
                                 </td>
                             </tr>
                         </table>
@@ -163,44 +163,6 @@
         </footer>
     </div>
 
-    <div class="modal" id="add-specialty-modal" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Add Specialty</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="new-specialty-properties">
-                        <div class="row">
-                            <div class="col col-3 col-lg-3">
-                                Specialty
-                            </div>
-                            <div class="col col-9 col-lg-9">
-                                <select class="form-control" id="new-specialty-select" >
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col col-3 col-lg-3">
-                                Alias
-                            </div>
-                            <div class="col col-9 col-lg-9">
-                                <input class="form-control" id="new-specialty-name" type="text" autocomplete="off">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                    <button type="button" id="save-specialty-button" class="btn btn-success">Create</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div class="modal" id="add-procedure-group-modal" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -217,7 +179,7 @@
                                 Procedure Group
                             </div>
                             <div class="col col-9 col-lg-9">
-                                <select class="form-control" id="new-procedure-group" >
+                                <select class="form-control" id="new-procedure-group">
                                 </select>
                             </div>
                         </div>
@@ -226,6 +188,29 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
                     <button type="button" id="save-procedure-group-button" class="btn btn-success">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- please wait modal -->
+    <div class="modal" id="please-wait-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Please Wait...</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="count-header">
+                        Talking with database...
+                    </div>
+                    <div class="container">
+                        <div class="row">
+                            Please wait.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
                 </div>
             </div>
         </div>
