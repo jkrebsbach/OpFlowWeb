@@ -47,10 +47,9 @@ define(['jquery',
                 $readRow.removeClass('hidden');
 
                 // Persist the changes to the database.
-                var specialtyName = $editRow.find('.item-edit-specialtyName').val();
-                var specialtyDescription = $editRow.find('.item-edit-specialtyDescription').val();
                 var masterSpecialtyId = $editRow.find('.item-edit-master').val();
-                specialty.editSpecialty(specialtyId, specialtyName, specialtyDescription, masterSpecialtyId, function (data) {
+                var specialtyName = $editRow.find('.item-edit-specialtyName').val();
+                specialty.editSpecialty(specialtyId, masterSpecialtyId, specialtyName, function (data) {
                     getListOfSpecialties();
                 });
             });
@@ -109,6 +108,12 @@ define(['jquery',
                     // Insert the compiled app-header-template into the DOM.
                     $('#search-list-target').html(compiledListTemplate(context));
 
+                    var $createSpecialty = $('#new-specialty-select');
+                    $createSpecialty.empty();
+                    $.each(masterSpecialties, function (idx, specialty) {
+                        var specialty = new Option(specialty.SpecialtyName, specialty.SpecialtyID, false, false);
+                        $createSpecialty.append(specialty);
+                    });
 
                     $.each($('select'), function (i, specialtySelects) {
                         var originalValue = $(specialtySelects).data('original-value');
@@ -165,10 +170,10 @@ define(['jquery',
         };
 
         var saveNewSpecialty = function () {
+            var masterSpecialtyId = $('#new-specialty-select').val();
             var specialtyName = $('#new-specialty-name').val();
-            var specialtyDescription = $('#new-specialty-description').val();
-
-            specialty.createSpecialty(specialtyName, specialtyDescription, function (data) {
+            
+            specialty.createSpecialty(masterSpecialtyId, specialtyName, function (data) {
                 $('#add-specialty-modal').modal('hide');
 
                 // refresh user table as appropriate
