@@ -7,11 +7,21 @@
                 Procedure Name
             </th>
             <th>
-                <select class="form-control" style="visibility: hidden;"></select>
+                <select id="profile-category-filter" class="form-control profile-filter">
+                    <option value="">Filter...</option>
+                    {{#each ProcedureProfileCategories}}
+                    <option value="{{ProcedureProfileCategoryID}}">{{CategoryName}}</option>
+                    {{/each}}
+                </select>
                 Category
             </th>
             <th>
-                <select class="form-control" style="visibility: hidden;"></select>
+                <select id="profile-owner-filter" class="form-control profile-filter">
+                    <option value="">Filter...</option>
+                    {{#each Providers}}
+                    <option value="{{ProviderID}}">{{ProviderName}}</option>
+                    {{/each}}
+                </select>
                 Owner
             </th>
             <th>

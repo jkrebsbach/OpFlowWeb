@@ -56,6 +56,7 @@ define([
         var compiledHorizontalReportTemplate = hbr.compile(horizontalReportTemplate);
 
         var _procedureProfile;
+        var _profileCategories;
         var _profiles;
         var _providers;
         var _procedures;
@@ -175,6 +176,7 @@ define([
         var loadProfiles = function () {
             procedureProfile.getProcedureProfiles(function (data) {
                 _profiles = data.Profiles;
+                _profileCategories = data.ProcedureProfileCategories;
                 _providers = data.Providers;
                 _specialties = data.Specialties;
                 _locations = data.Locations;
@@ -339,7 +341,11 @@ define([
         };
 
         var filterProfileList = function (e) {
+            var categoryId = $('#profile-category-filter').val();
+            var ownerId = $('#profile-owner-filter').val();
             var specialtyId = $('#profile-specialty-filter').val();
+            if (categoryId != '') categoryId = parseInt(categoryId);
+            if (ownerId != '') ownerId = parseInt(ownerId);
             if (specialtyId != '') specialtyId = parseInt(specialtyId);
 
             var filterProfiles = new Array();
@@ -355,18 +361,34 @@ define([
                 if (profile.FilteredSpecialties.length == 0)
                     return;
 
+                if (categoryId != '' && profile.ProcedureCategoryID != categoryId) {
+                    return;
+                }
+                if (ownerId != '' && profile.OwnerID != ownerId) {
+                    return;
+                }
+
                 filterProfiles.push(profile);
             });
 
             var context = {
                 Profiles: filterProfiles,
+                ProcedureProfileCategories: _profileCategories,
                 Specialties: _specialties,
                 Providers: _providers
             }
 
             $('#procedure-profile-list').html(compiledProcedureProfileList(context));
 
+            $('#profile-category-filter').val(categoryId);
+            $('#profile-owner-filter').val(ownerId);
             $('#profile-specialty-filter').val(specialtyId);
+
+            $.each($('#procedure-profile-list select.initializable'),
+                function (index, select) {
+                    var $select = $(select);
+                    $select.val($select.data('original-value').toString().split(','));
+                });
         };
 
         var saveProcedureProfile = function () {
