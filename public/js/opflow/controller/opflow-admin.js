@@ -21,6 +21,12 @@ define([
 
         $('.admin-div').on('click', '.show-edit-item', toggleEditMode);
         $('.admin-div').on('click', '.item-save', saveLocationEdit);
+        $('.admin-div').on('click', '.specialty-save', saveMasterSpecialtyEdit);
+
+        $('.admin-div').on('click', '#specialty-create-btn', showCreateMasterSpecialty);
+        $('.admin-div').on('click', '.delete-specialty', deleteMasterSpecialty);
+
+        $('#add-specialty-modal').on('click', '#new-specialty-btn', createMasterSpecialty);
 
         $('.main-content-row').on('click', '#location-create-btn', createLocation);
         
@@ -31,32 +37,32 @@ define([
     /**
      * Set up initial page properties
      */
-    var refreshPage = function() {
-        internal.getSetup(function(data) {
-            _providers = data;
+    var refreshPage = function () {
+        $('#please-wait-modal').modal('show');
+        internal.getSetup(function(context) {
+            _providers = context.Providers;
 
-            var provider = _.find(data, { ProviderID: OpFlow.AuthorizedUser.ProviderID });
-            var context = {
-                Providers: data,
-                Locations: provider.Locations
-            };
+            var provider = _.find(context.Providers, { ProviderID: OpFlow.AuthorizedUser.ProviderID });
+            context.Locations = provider.Locations;
 
             $('.admin-div').html(compiledHeaderTemplate(context));
             $('.select2').select2({ tags: true });
 
-            $('.admin-div').find('.edit-cell').hide();
-
             $('#assign-provider').val(OpFlow.AuthorizedUser.ProviderID);
             $('#assign-location').val(OpFlow.AuthorizedUser.LocationID);
+
+            $('#please-wait-modal').modal('hide');
         });
-        };
+    };
 
         var toggleEditMode = function (e) {
             e.preventDefault();
 
-            var $row = $(this).closest('tr');
-            $row.find('.read-cell').hide();
-            $row.find('.edit-cell').show();
+            var $readRow = $(this).closest('tr');
+            var $editRow = $readRow.next();
+
+            $readRow.addClass('hidden');
+            $editRow.removeClass('hidden');
         };
 
         var saveLocationEdit = function (e) {
@@ -120,6 +126,59 @@ define([
 
         internal.addLocation(provider, location, function(data) {
             window.location.reload(true);
+        });
+    };
+
+    var saveMasterSpecialtyEdit = function (e) {
+        e.preventDefault();
+
+        var $row = $(this).closest('tr');
+        var specialtyId = $row.data('id');
+        var specialtyName = $row.find('.specialty-name-edit').val();
+
+        $('#please-wait-modal').modal('show');
+        internal.updateMasterSpecialty(specialtyId, specialtyName, function (data) {
+            refreshPage();
+        });
+    };
+
+        var showCreateMasterSpecialty = function (e) {
+            e.preventDefault();
+
+            $('#new-specialty-name').val('');
+
+            $('#add-specialty-modal').modal('show');
+        };
+        var createMasterSpecialty = function (e) {
+            e.preventDefault();
+
+            var specialtyName = $('#new-specialty-name').val();
+
+            if (specialtyName == '') {
+                alert('Provide name for new specialty');
+                return;
+            }
+
+            $('#please-wait-modal').modal('show');
+            internal.createMasterSpecialty(specialtyName, function (data) {
+                refreshPage();
+            });
+
+            $('#add-specialty-modal').modal('hide');
+        };
+    var deleteMasterSpecialty = function (e) {
+        e.preventDefault();
+
+        var proceed = confirm('Delete this master specialty option?');
+        if (!proceed)
+            return;
+
+        var $row = $(this).closest('tr');
+        var specialtyId = $row.data('id');
+
+        $('#please-wait-modal').modal('show');
+        internal.deleteMasterSpecialty(specialtyId, function (data) {
+            refreshPage();
         });
     };
     

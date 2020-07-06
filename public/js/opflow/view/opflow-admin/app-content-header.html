@@ -69,55 +69,111 @@
         <tbody>
             {{#each Providers}}
             {{#each Locations}}
-            <tr>
+            <tr class="read-row">
                 <td>{{../ProviderName}}</td>
                 <td>{{LocationName}}</td>
                 <td style="border-left: 1px solid">
-                    <p class="read-cell">{{TrayHigh}}</p>
-                    <input type="number" class="edit-cell narrow-input tray-high" value="{{TrayHigh}}" />
+                    {{TrayHigh}}
                 </td>
                 <td>
-                    <p class="read-cell">{{TrayMed}}</p>
-                    <input type="number" class="edit-cell narrow-input tray-med" value="{{TrayMed}}" />
+                    {{TrayMed}}
                 </td>
                 <td>
-                    <p class="read-cell">{{TrayLow}}</p>
-                    <input type="number" class="edit-cell narrow-input tray-low" value="{{TrayLow}}" />
+                    {{TrayLow}}
                 </td>
                 <td style="border-left: 1px solid">
-                    <p class="read-cell">{{SurgeonHigh}}</p>
-                    <input type="number" class="edit-cell narrow-input surgeon-high" value="{{SurgeonHigh}}" />
+                    {{SurgeonHigh}}
                 </td>
                 <td>
-                    <p class="read-cell">{{SurgeonMed}}</p>
-                    <input type="number" class="edit-cell narrow-input surgeon-med" value="{{SurgeonMed}}" />
+                    {{SurgeonMed}}
                 </td>
                 <td>
-                    <p class="read-cell">{{SurgeonLow}}</p>
-                    <input type="number" class="edit-cell narrow-input surgeon-low" value="{{SurgeonLow}}" />
+                    {{SurgeonLow}}
                 </td>
                 <td style="border-left: 1px solid">
-                    <p class="read-cell">{{AuditHigh}}</p>
-                    <input type="number" class="edit-cell narrow-input audit-high" value="{{AuditHigh}}" />
+                    {{AuditHigh}}
                 </td>
                 <td>
-                    <p class="read-cell">{{AuditMed}}</p>
-                    <input type="number" class="edit-cell narrow-input audit-med" value="{{AuditMed}}" />
+                    {{AuditMed}}
                 </td>
                 <td>
-                    <p class="read-cell">{{AuditLow}}</p>
-                    <input type="number" class="edit-cell narrow-input audit-low" value="{{AuditLow}}" />
+                    {{AuditLow}}
                 </td>
                 <td style="border-left: 1px solid">
-                    <p class="read-cell">{{DailyTarget}}</p>
-                    <input type="number" class="edit-cell narrow-input daily-target" value="{{DailyTarget}}" />
+                    {{DailyTarget}}
                 </td>
                 <td>
                     <a href="#" class="show-edit-item read-cell"><em class="fa fa-edit"></em></a>
-                    <a href="#" class="btn btn-xs btn-success item-save edit-cell" data-id="{{LocationID}}">Save</a>
+                </td>
+            </tr>
+            <tr class="edit-row hidden">
+                <td>{{../ProviderName}}</td>
+                <td>{{LocationName}}</td>
+                <td style="border-left: 1px solid">
+                    <input type="number" class="narrow-input tray-high" value="{{TrayHigh}}" />
+                </td>
+                <td>
+                    <input type="number" class="narrow-input tray-med" value="{{TrayMed}}" />
+                </td>
+                <td>
+                    <input type="number" class="narrow-input tray-low" value="{{TrayLow}}" />
+                </td>
+                <td style="border-left: 1px solid">
+                    <input type="number" class="narrow-input surgeon-high" value="{{SurgeonHigh}}" />
+                </td>
+                <td>
+                    <input type="number" class="narrow-input surgeon-med" value="{{SurgeonMed}}" />
+                </td>
+                <td>
+                    <input type="number" class="narrow-input surgeon-low" value="{{SurgeonLow}}" />
+                </td>
+                <td style="border-left: 1px solid">
+                    <input type="number" class="narrow-input audit-high" value="{{AuditHigh}}" />
+                </td>
+                <td>
+                    <input type="number" class="narrow-input audit-med" value="{{AuditMed}}" />
+                </td>
+                <td>
+                    <input type="number" class="narrow-input audit-low" value="{{AuditLow}}" />
+                </td>
+                <td style="border-left: 1px solid">
+                    <input type="number" class="narrow-input daily-target" value="{{DailyTarget}}" />
+                </td>
+                <td>
+                    <a href="#" class="btn btn-xs btn-success item-save" data-id="{{LocationID}}">Save</a>
                 </td>
             </tr>
             {{/each}}
+            {{/each}}
+        </tbody>
+    </table>
+    <hr />
+    <h5 class="row">Administer OpFlow Specialty Master List:</h5>
+    <button id="specialty-create-btn" class="btn btn-success">Create New Specialty</button>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Specialty</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each MasterSpecialties}}
+            <tr class="read-row">
+                <td>{{SpecialtyName}}</td>
+                <td>
+                    <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+                </td>
+            </tr>
+            <tr data-id="{{SpecialtyID}}" class="edit-row hidden">
+                <td>
+                    <input type="text" value="{{SpecialtyName}}" class="form-control specialty-name-edit" />
+                </td>
+                <td>
+                    <a href="#" class="btn btn-xs btn-success specialty-save">Save</a>
+                    <a href="#" class="delete-specialty" title="Delete this specialty"><em class="fa fa-trash"></em></a>
+                </td>
+            </tr>
             {{/each}}
         </tbody>
     </table>

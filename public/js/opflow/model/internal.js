@@ -88,6 +88,35 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        updateMasterSpecialty: function (specialtyId, specialtyName, successCallback) {
+            opflowXhr.put(
+                '/api/internal/specialty/' + specialtyId,
+                {
+                    SpecialtyName: specialtyName
+                },
+                successCallback
+            );
+        },
+
+        createMasterSpecialty: function (specialtyName, successCallback) {
+            opflowXhr.post(
+                '/api/internal/specialty',
+                {
+                    SpecialtyName: specialtyName
+                },
+                successCallback
+            );
+        },
+
+        deleteMasterSpecialty: function (specialtyId, successCallback) {
+            opflowXhr.delete(
+                '/api/internal/specialty/' + specialtyId,
+                {
+                },
+                successCallback
+            );
+        },
         
         getRoles: function (successCallback) {
             opflowXhr.get(
