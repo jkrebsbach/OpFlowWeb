@@ -48,8 +48,7 @@
             <div class="row">
                 <div class="col-sm-3">Tray</div>
                 <div class="col-sm-3">
-                    <select class="select2 tray-filter">
-                        <option value="">Filter...</option>
+                    <select class="select2 item-filter" multiple="multiple">
                         {{#each Trays}}
                     <option value="{{ItemID}}">{{ItemDescription}}</option>
                         {{/each}}
@@ -129,8 +128,7 @@
             <div class="row">
                 <div class="col-sm-3">Supply</div>
                 <div class="col-sm-3">
-                    <select class="select2 item-filter">
-                        <option value="">Filter...</option>
+                    <select class="select2 item-filter" multiple="multiple">
                         {{#each Supplies}}
                         <option value="{{ItemID}}">{{ItemDescription}}</option>
                         {{/each}}
@@ -187,6 +185,16 @@
                     </select>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-sm-3">Tray</div>
+                <div class="col-sm-3">
+                    <select class="select2 item-filter" multiple="multiple">
+                        {{#each Trays}}
+                        <option value="{{ItemID}}">{{ItemDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+            </div>
             <button class="btn btn-info data-export-btn" data-type="TRAY">Export Trays</button>
         </div>
         <div id="cards" class="tab-pane fade in">
@@ -204,6 +212,17 @@
                 <div class="col-sm-3">
                     <select class="form-control user-filter">
                         <option value="">Filter...</option>
+                    </select>
+                </div>
+            </div>            
+            <div class="row">
+                <div class="col-sm-3">Location</div>
+                <div class="col-sm-3">
+                    <select class="form-control location-filter">
+                        <option value="">Filter...</option>
+                        {{#each Locations}}
+                        <option value="{{LocationID}}">{{LocationName}}</option>
+                        {{/each}}
                     </select>
                 </div>
             </div>

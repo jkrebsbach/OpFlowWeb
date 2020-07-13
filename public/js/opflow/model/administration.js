@@ -106,7 +106,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         getDataExport: function (startDate, endDate, specialtyId, userId,
             itemId, locationId, countType, exportType, successCallback) {
-            opflowXhr.getFile(
+            opflowXhr.putFileRequest(
                 '/api/administration/export/' + exportType,
                 {
                     StartDate: startDate,
