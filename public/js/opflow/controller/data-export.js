@@ -21,10 +21,6 @@ define(['jquery',
 
         $(".main-content-row").on("click", '.data-export-btn', exportData);
         $(".main-content-row").on("change", '.specialty-filter', specialtyChanged);
-        
-        $('.datepicker').datetimepicker({
-            format: 'MM/DD/YYYY'
-        });
 
         refreshPage();
     };
@@ -43,6 +39,10 @@ define(['jquery',
                     refreshSurgeon($specialty.val(), $surgeon);
 
                     $('.select2').select2({ width: '400px' });
+
+                    $('.datepicker').datetimepicker({
+                        format: 'MM/DD/YYYY'
+                    });
                 });
             });
     };
