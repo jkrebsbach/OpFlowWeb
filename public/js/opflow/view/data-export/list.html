@@ -34,7 +34,7 @@
                     <select class="form-control specialty-filter">
                         <option value="">Filter...</option>
                         {{#each Specialties}}
-                            <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
+                        <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
                         {{/each}}
                     </select>
                 </div>
@@ -50,7 +50,7 @@
                 <div class="col-sm-3">
                     <select class="select2 item-filter" multiple="multiple">
                         {{#each Trays}}
-                    <option value="{{ItemID}}">{{ItemDescription}}</option>
+                        <option value="{{ItemID}}">{{ItemDescription}}</option>
                         {{/each}}
                     </select>
                 </div>
@@ -86,6 +86,134 @@
                     <button class="btn btn-info data-export-btn" data-type="COUNT-DATA">Count Data</button>
                 </div>
             </div>
+            <p>Count Data Exported Columns:</p>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Include</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SurgeryID</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked" data-type="surgery_id">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>SurgeryDate</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>RoomID</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Specialty</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>ProcedureGroup</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>CPT Codes</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>SurgeonID</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>TrayName</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>TrayID</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>InstrumentName</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>TrayQuantity</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>TrayOpened</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>QuantityUsed</td>
+                        <td>
+                            <label class="switch switch-sm">
+                                <input class="count-include" type="checkbox" checked="checked">
+                                <span></span>
+                            </label>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
         <div id="usage" class="tab-pane fade in">
             <div class="row">
