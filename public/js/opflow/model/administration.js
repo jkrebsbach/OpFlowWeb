@@ -84,14 +84,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        cleanupPatients: function (successCallback) {
-            opflowXhr.put(
-                '/api/administration/cleanupPatients',
-                {},
-                successCallback
-            );
-        },
-
         putFile: function (importTypeId, filePayload, successCallback) {
             opflowXhr.putFile(
                 '/api/administration/importFile?' + $.param(
@@ -101,6 +93,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 filePayload,
                 successCallback
             );
-        }
+        },
+
+        getDataExport: function (startDate, endDate, specialtyId, exportType, successCallback) {
+            opflowXhr.getFile(
+                '/api/administration/export/' + exportType,
+                {
+                    StartDate: startDate,
+                    EndDate: endDate,
+                    SpecialtyID: specialtyId
+                },
+                successCallback
+            );
+        },
     };
 });
