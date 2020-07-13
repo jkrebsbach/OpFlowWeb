@@ -1,0 +1,213 @@
+
+<div class="col col-12 col-lg-12">
+    <ul class="nav nav-tabs">
+        <li class="active"><a data-toggle="tab" href="#counts">Counts</a></li>
+        <li><a data-toggle="tab" href="#usage">Supply Usage</a></li>
+        <li><a data-toggle="tab" href="#trays">Tray Definitions</a></li>
+        <li><a data-toggle="tab" href="#cards">Card Definitions</a></li>
+    </ul>
+    <div class="tab-content">
+        <div id="counts" class="tab-pane fade in active">
+            <div class="row">
+                <div class="col-sm-3">Start Date</div>
+                <div class="col-sm-3">
+                    <div class="input-group date datepicker" style="width: 150px;">
+                        <input class="start-date form-control" type="text">
+                        <span class="input-group-addon" title="Calendar view">
+                            <span class="fa fa-calendar text-muted"></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-3">End Date</div>
+                <div class="col-sm-3">
+                    <div class="input-group date datepicker" style="width: 150px;">
+                        <input class="end-date form-control" type="text">
+                        <span class="input-group-addon" title="Calendar view">
+                            <span class="fa fa-calendar text-muted"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">Specialty</div>
+                <div class="col-sm-3">
+                    <select class="form-control specialty-filter">
+                        <option value="">Filter...</option>
+                        {{#each Specialties}}
+                            <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-sm-3">User</div>
+                <div class="col-sm-3">
+                    <select class="form-control user-filter">
+                        <option value="">Filter...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">Tray</div>
+                <div class="col-sm-3">
+                    <select class="select2 tray-filter">
+                        <option value="">Filter...</option>
+                        {{#each Trays}}
+                    <option value="{{ItemID}}">{{ItemDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-sm-3">Location</div>
+                <div class="col-sm-3">
+                    <select class="form-control location-filter">
+                        <option value="">Filter...</option>
+                        {{#each Locations}}
+                        <option value="{{LocationID}}">{{LocationName}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">Count Type</div>
+                <div class="col-sm-3">
+                    <select class="form-control count-type-filter">
+                        <option value="">Filter...</option>
+                        <option value="I">Instrument Usage Only</option>
+                        <option value="C">Consolidation Only</option>
+                        <option value="S">Supply Usage</option>
+                        <option value="SC">Supply and Consolidation</option>
+                        <option value="A">All</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <button class="btn btn-info data-export-btn" data-type="COUNT-SUMMARY">Count Summary</button>
+                </div>
+                <div class="col-sm-3"></div>
+                <div class="col-sm-3">
+                    <button class="btn btn-info data-export-btn" data-type="COUNT-DATA">Count Data</button>
+                </div>
+            </div>
+        </div>
+        <div id="usage" class="tab-pane fade in">
+            <div class="row">
+                <div class="col-sm-3">Start Date</div>
+                <div class="col-sm-3">
+                    <div class="input-group date datepicker" style="width: 150px;">
+                        <input class="start-date form-control" type="text">
+                        <span class="input-group-addon" title="Calendar view">
+                            <span class="fa fa-calendar text-muted"></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-3">End Date</div>
+                <div class="col-sm-3">
+                    <div class="input-group date datepicker" style="width: 150px;">
+                        <input class="end-date form-control" type="text">
+                        <span class="input-group-addon" title="Calendar view">
+                            <span class="fa fa-calendar text-muted"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">Specialty</div>
+                <div class="col-sm-3">
+                    <select class="form-control specialty-filter">
+                        <option value="">Filter...</option>
+                        {{#each Specialties}}
+                        <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-sm-3">User</div>
+                <div class="col-sm-3">
+                    <select class="form-control user-filter">
+                        <option value="">Filter...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">Supply</div>
+                <div class="col-sm-3">
+                    <select class="select2 item-filter">
+                        <option value="">Filter...</option>
+                        {{#each Supplies}}
+                        <option value="{{ItemID}}">{{ItemDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-sm-3">Location</div>
+                <div class="col-sm-3">
+                    <select class="form-control location-filter">
+                        <option value="">Filter...</option>
+                        {{#each Locations}}
+                            <option value="{{LocationID}}">{{LocationName}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">Count Type</div>
+                <div class="col-sm-3">
+                    <select class="form-control count-type-filter">
+                        <option value="">Filter...</option>
+                        <option value="I">Instrument Usage Only</option>
+                        <option value="C">Consolidation Only</option>
+                        <option value="S">Supply Usage</option>
+                        <option value="SC">Supply and Consolidation</option>
+                        <option value="A">All</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <button class="btn btn-info data-export-btn" data-type="USAGE-SUMMARY">Usage Summary</button>
+                </div>
+                <div class="col-sm-3"></div>
+                <div class="col-sm-3">
+                    <button class="btn btn-info data-export-btn" data-type="USAGE-DATA">Usage Data</button>
+                </div>
+            </div>
+        </div>
+        <div id="trays" class="tab-pane fade in">
+            <div class="row">
+                <div class="col-sm-3">Specialty</div>
+                <div class="col-sm-3">
+                    <select class="form-control specialty-filter">
+                        <option value="">Filter...</option>
+                        {{#each Specialties}}
+                        <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-sm-3">User</div>
+                <div class="col-sm-3">
+                    <select class="form-control user-filter">
+                        <option value="">Filter...</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-info data-export-btn" data-type="TRAY">Export Trays</button>
+        </div>
+        <div id="cards" class="tab-pane fade in">
+            <div class="row">
+                <div class="col-sm-3">Specialty</div>
+                <div class="col-sm-3">
+                    <select class="form-control specialty-filter">
+                        <option value="">Filter...</option>
+                        {{#each Specialties}}
+                        <option value="{{SpecialtyID}}">{{SpecialtyDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-sm-3">User</div>
+                <div class="col-sm-3">
+                    <select class="form-control user-filter">
+                        <option value="">Filter...</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-info data-export-btn" data-type="CARD">Export Cards</button>
+        </div>
+    </div>
+</div>

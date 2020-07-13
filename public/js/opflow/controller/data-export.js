@@ -2,19 +2,25 @@
  * /useradmin.html page.
  */
 define(['jquery', 
-        'handlebars', 
+    'handlebars',
+    'select2',
         'moment',
     'datepicker',
     'downloadjs',
     'opflow/model/administration',
     'opflow/model/specialty',
         'text!opflow/view/data-export/list.html' ], 
-    function ($, hbr, moment, datepicker, downloadjs, administration, specialty,
+    function ($, hbr, select2, moment, datepicker, downloadjs, administration, specialty,
         listTemplate) {
+
+        var compiledListTemplate = hbr.compile(listTemplate);
+
+        var _users = null;
 
     var init = function () {
 
         $(".main-content-row").on("click", '.data-export-btn', exportData);
+        $(".main-content-row").on("change", '.specialty-filter', specialtyChanged);
         
         $('.datepicker').datetimepicker({
             format: 'MM/DD/YYYY'
@@ -23,29 +29,23 @@ define(['jquery',
         refreshPage();
     };
 
-    var refreshPage = function() {
-        getSpecialtyList();
-    };
+        var refreshPage = function () {
+            administration.getExportData(function (data) {
+                _users = data.Users;
 
-    function getSpecialtyList() {
-        specialty.get(
-            function (data) {
-                var $specialty = $('.specialty-filter');
+                $('.main-content-row').html(compiledListTemplate(data));
 
-                $specialty.empty();
-                $specialty.append($('<option>', {
-                    value: '',
-                    text: 'Filter...'
-                }));
-                $.each(data, function (i, item) {
-                    $specialty.append($('<option>', {
-                        value: item.SpecialtyID,
-                        text: item.SpecialtyDescription
-                    }));
+                $.each($('.specialty-filter'), function (idx, dom) {
+                    var $specialty = $(dom);
+                    var $tabPane = $specialty.closest('.tab-pane');
+                    var $surgeon = $tabPane.find('.user-filter');
+
+                    refreshSurgeon($specialty.val(), $surgeon);
+
+                    $('.select2').select2({ width: '400px' });
                 });
-            }
-        );
-    }
+            });
+    };
 
         var exportData = function (e) {
             var $container = $(this).closest('.tab-pane');
@@ -54,14 +54,47 @@ define(['jquery',
             var startDate = $container.find('.start-date').val();
             var endDate = $container.find('.end-date').val();
             var specialtyId = $container.find('.specialty-filter').val();
+            var userId = $container.find('.user-filter').val();
+            var itemId = $container.find('.item-filter').val();
+            var locationId = $container.find('.location-filter').val();
+            var countType = $container.find('.count-type-filter').val();
 
             $('#please-wait-modal').modal('show');
-            administration.getDataExport(startDate, endDate, specialtyId, exportType, function (data) {
+            administration.getDataExport(startDate, endDate, specialtyId, userId,
+                    itemId, locationId, countType, exportType, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 var filename = exportType + '_EXPORT.csv';
                 var contentType = 'data: application/csv';
                 download(data, filename, contentType);
+            });
+        };
+
+        var specialtyChanged = function (e) {
+            var $specialty = $(this);
+            var $tabPane = $specialty.closest('.tab-pane');
+            var $surgeon = $tabPane.find('.user-filter');
+
+            refreshSurgeon($specialty.val(), $surgeon);
+        };
+
+        var refreshSurgeon = function (specialtyId, $surgeon) {
+            $surgeon.empty();
+            $surgeon.append($('<option>', {
+                value: '',
+                text: 'Filter...'
+            }));
+
+            if (specialtyId != '') specialtyId = parseInt(specialtyId);
+
+            $.each(_users, function (i, user) {
+                if (specialtyId != '' && user.SpecialtyID != specialtyId)
+                    return;
+
+                $surgeon.append($('<option>', {
+                    value: user.UserID,
+                    text: user.Title + ' ' + user.LastName + ', ' + user.FirstName
+                }));
             });
         };
        
