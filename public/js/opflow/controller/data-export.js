@@ -57,11 +57,12 @@ define(['jquery',
             var userId = $container.find('.user-filter').val();
             var itemId = $container.find('.item-filter').val();
             var locationId = $container.find('.location-filter').val();
+            var cardCategoryId = $container.find('.card-category-filter').val();
             var countType = $container.find('.count-type-filter').val();
 
             $('#please-wait-modal').modal('show');
             administration.getDataExport(startDate, endDate, specialtyId, userId,
-                    itemId, locationId, countType, exportType, function (data) {
+                    itemId, locationId, cardCategoryId, countType, exportType, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 var filename = exportType + '_EXPORT.csv';

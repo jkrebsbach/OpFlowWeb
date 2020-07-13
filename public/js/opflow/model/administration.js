@@ -105,7 +105,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         getDataExport: function (startDate, endDate, specialtyId, userId,
-            itemId, locationId, countType, exportType, successCallback) {
+            itemId, locationId, cardCategoryId, countType, exportType, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/administration/export/' + exportType,
                 {
@@ -115,6 +115,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     UserID: userId,
                     ItemID: itemId,
                     LocationID: locationId,
+                    CardCategoryID: cardCategoryId,
                     CountType: countType
                 },
                 successCallback
