@@ -189,30 +189,42 @@ define(['jquery',
             });
         };
 
+        var loadReportParamModal = function (procedureProfileId) {
+
+            $('#vendor-report-parameter-modal').modal('show');
+            $('#vendor-param-pnl').html('Loading...');
+
+            procedureProfileMetric.getMetrics('PAT', function (data) {
+                _metrics = metricHierarchy(data);
+
+                $('#vendor-param-pnl').html(compiledReportParamTemplate(_metrics));
+            });
+        };
+
         var showCardConcordanceReportParameters = function (e) {
             e.preventDefault();
 
+            var procedureProfileId = parseInt($(this).closest('.read-row').data('profile-id'));
             var cardId = $(this).data('id');
             var $btn = $('#run-report-btn');
 
             $btn.data('mode', 'Concordance');
             $btn.data('id', cardId);
 
-            $('#vendor-report-parameter-modal').modal('show');
-            $('#vendor-param-pnl').html(compiledReportParamTemplate({}));
+            loadReportParamModal(procedureProfileId);
         };
 
         var showCardRationalizationReportParameters = function (e) {
             e.preventDefault();
 
+            var procedureProfileId = parseInt($(this).closest('.read-row').data('profile-id'));
             var cardId = $(this).data('id');
             var $btn = $('#run-report-btn');
 
             $btn.data('mode', 'Rationalization');
             $btn.data('id', cardId);
 
-            $('#vendor-report-parameter-modal').modal('show');
-            $('#vendor-param-pnl').html(compiledReportParamTemplate({}));
+            loadReportParamModal(procedureProfileId);
         };
 
         var showReportData = function (e) {
@@ -269,8 +281,7 @@ define(['jquery',
             $btn.data('mode', 'ProfileConcordance');
             $btn.data('id', procedureProfileId);
 
-            $('#vendor-report-parameter-modal').modal('show');
-            $('#vendor-param-pnl').html(compiledReportParamTemplate({}));
+            loadReportParamModal(procedureProfileId);
         };
 
 
@@ -283,8 +294,7 @@ define(['jquery',
             $btn.data('mode', 'ProfileRationalization');
             $btn.data('id', procedureProfileId);
 
-            $('#vendor-report-parameter-modal').modal('show');
-            $('#vendor-param-pnl').html(compiledReportParamTemplate({}));
+            loadReportParamModal(procedureProfileId);
         };
 
         var showProfileConcordanceReport = function (procedureProfileId) {
