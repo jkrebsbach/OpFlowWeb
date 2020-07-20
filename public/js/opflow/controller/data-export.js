@@ -31,18 +31,30 @@ define(['jquery',
 
                 $('.main-content-row').html(compiledListTemplate(data));
 
+                $('.select2').select2({ width: '400px' });
+
+                $('.main-content-row').find('.supply-select2').select2({
+                    width: '400px',
+                    ajax: {
+                        delay: 250,
+                        url: OpFlow.ApiBaseUrl + '/api/item/suppliesPaged',
+                        headers: {
+                            'Authorization': 'Bearer ' + localStorage.access_token,
+                            'Content-Type': 'application/json'
+                        }
+                    }
+                });
+
+                $('.datepicker').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
+
                 $.each($('.specialty-filter'), function (idx, dom) {
                     var $specialty = $(dom);
                     var $tabPane = $specialty.closest('.tab-pane');
                     var $surgeon = $tabPane.find('.user-filter');
 
                     refreshSurgeon($specialty.val(), $surgeon);
-
-                    $('.select2').select2({ width: '400px' });
-
-                    $('.datepicker').datetimepicker({
-                        format: 'MM/DD/YYYY'
-                    });
                 });
             });
     };
