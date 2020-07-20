@@ -19,7 +19,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        insertPatientMetric: function (metricType, question, successCallback) {
+        insertProfileMetric: function (metricType, question, successCallback) {
             opflowXhr.post(
                 '/api/procedureProfileMetric',
                 {
@@ -30,10 +30,10 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        insertPatientMetricAnswer: function (metricId, question, successCallback) {
+        insertProfileMetricAnswer: function (metricId, question, successCallback) {
             opflowXhr.post(
                 '/api/procedureProfileMetric/answer?' + $.param({
-                        PatientMetricID: metricId
+                        MetricID: metricId
                 }),
                 {
                     TextPayload: question
@@ -42,11 +42,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateProfilePatientMetric: function (procedureProfileId, metricId, answers, successCallback) {
+        updateProfileMetricXref: function (procedureProfileId, metricId, answers, successCallback) {
             opflowXhr.put(
                 '/api/procedureProfileMetric/profile?' + $.param({
                     ProcedureProfileID: procedureProfileId,
-                    PatientMetricID: metricId
+                    MetricID: metricId
                 }),
                 {
                     Answers: answers
@@ -55,11 +55,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        deleteProfilePatientMetric: function (procedureProfileId, metricId, successCallback) {
+        deleteProfileMetric: function (procedureProfileId, metricId, successCallback) {
             opflowXhr.delete(
                 '/api/procedureProfileMetric/profile?' + $.param({
                     ProcedureProfileID: procedureProfileId,
-                    PatientMetricID: metricId
+                    MetricID: metricId
                 }),
                 {
                 },
@@ -67,22 +67,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updatePatientMetric: function (metricId, question, successCallback) {
+        updateProfileMetric: function (metricId, question, parentMetricId, parentMetricAnswerId, successCallback) {
             opflowXhr.put(
                 '/api/procedureProfileMetric?' + $.param({
-                    PatientMetricID: metricId
+                    MetricID: metricId
                 }),
                 {
+                    ParentMetricID: parentMetricId,
+                    ParentMetricAnswerID: parentMetricAnswerId,
                     TextPayload: question
                 },
                 successCallback
             );
         },
 
-        updatePatientMetricAnswer: function (answerId, answer, successCallback) {
+        updateProfileMetricAnswer: function (answerId, answer, successCallback) {
             opflowXhr.put(
                 '/api/procedureProfileMetric/answer?' + $.param({
-                    PatientMetricAnswerID: answerId
+                    MetricAnswerID: answerId
                 }),
                 {
                     TextPayload: answer
@@ -91,20 +93,20 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        deletePatientMetric: function (metricId, successCallback) {
+        deleteProfileMetric: function (metricId, successCallback) {
             opflowXhr.delete(
                 '/api/procedureProfileMetric?' + $.param({
-                    PatientMetricID: metricId
+                    MetricID: metricId
                 }),
                 {},
                 successCallback
             );
         },
 
-        deletePatientMetricAnswer: function (answerId, successCallback) {
+        deleteProfileMetricAnswer: function (answerId, successCallback) {
             opflowXhr.delete(
                 '/api/procedureProfileMetric/answer?' + $.param({
-                    PatientMetricAnswerID: answerId
+                    MetricAnswerID: answerId
                 }),
                 {},
                 successCallback

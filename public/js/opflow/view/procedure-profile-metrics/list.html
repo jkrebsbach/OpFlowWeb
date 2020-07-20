@@ -1,38 +1,55 @@
 <table class="table">
     <thead>
         <tr>
-            <th colspan="2">Metric</th>
+            <th>Metric</th>
+            <th>Parent Metric</th>
+            <th>Parent Answer</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
         {{#each this}}
-        <tr class="read-row" data-id="{{PatientMetricID}}">
-            <td colspan="2">{{QuestionText}}</td>
+        <tr class="read-row">
+            <td>{{QuestionText}}</td>
+            <td>{{ParentMetric}}</td>
+            <td>{{ParentMetricAnswer}}</td>
             <td>
                 <a href="#" class="edit-question" title="Edit Question"><em class="fa fa-pencil"></em></a>
                 <a href="#" class="add-answer" title="Add Answer"><em class="fa fa-plus"></em></a>
                 <a href="#" class="delete-question" title="Delete Question"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
-        <tr class="edit-row hidden" data-id="{{PatientMetricID}}">
-            <td colspan="2">
+        <tr class="metric-edit-row edit-row hidden" data-id="{{ProcedureProfileMetricID}}">
+            <td>
                 <input type="text" class="question-text form-control" value="{{QuestionText}}" />
+            </td>
+            <td>
+                <select class="parent-metric form-control initializable" data-original-value="{{ParentMetricID}}">
+                    <option value="">N/A</option>
+                    {{#each ../this}}
+                        <option value="{{ProcedureProfileMetricID}}">{{QuestionText}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <select class="parent-metric-answer form-control" data-original-value="{{ParentMetricAnswerID}}">
+                    <option value="">N/A</option>
+                </select>
             </td>
             <td>
                 <button class="save-question btn btn-info">Save</button>
             </td>
         </tr>
         {{#each Answers}}
-        <tr class="read-row" data-id="{{PatientMetricAnswerID}}">
+        <tr class="read-row bg-gray-lighter">
             <td></td>
-            <td>{{AnswerText}}</td>
+            <td colspan="2">{{AnswerText}}</td>
             <td>
                 <a href="#" class="edit-answer" title="Edit Answer"><em class="fa fa-pencil"></em></a>
                 <a href="#" class="delete-answer" title="Delete Answer"><em class="fa fa-trash"></em></a>
             </td>
         </tr>
-        <tr class="edit-row hidden" data-id="{{PatientMetricAnswerID}}">
+        <tr class="edit-row hidden bg-gray-lighter" data-id="{{ProcedureProfileMetricAnswerID}}">
             <td></td>
             <td>
                 <input type="text" class="answer-text form-control" value="{{AnswerText}}" />
