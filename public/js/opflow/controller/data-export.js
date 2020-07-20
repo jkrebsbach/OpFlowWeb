@@ -72,9 +72,17 @@ define(['jquery',
             var cardCategoryId = $container.find('.card-category-filter').val();
             var countType = $container.find('.count-type-filter').val();
 
+            var includeColumns = new Array();
+            $.each($container.find('.count-include'), function (idx, dom) {
+                var $chk = $(dom);
+                if ($chk.is(':checked')) {
+                    includeColumns.push($chk.data('type'));
+                }
+            });
+
             $('#please-wait-modal').modal('show');
             administration.getDataExport(startDate, endDate, specialtyId, userId,
-                    itemId, locationId, cardCategoryId, countType, exportType, function (data) {
+                itemId, locationId, cardCategoryId, countType, includeColumns, exportType, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 var filename = exportType + '_EXPORT.csv';
