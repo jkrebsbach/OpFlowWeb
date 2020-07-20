@@ -6,9 +6,9 @@ define(['jquery',
     'moment',
     'datepicker',
     'select2',
-    'opflow/model/patient-metrics',
+    'opflow/model/procedure-profile-metrics',
     'text!opflow/view/patient-metrics/list.html'],
-    function ($, hbr, moment, datepicker, select2, patientMetric, listTemplate) {
+    function ($, hbr, moment, datepicker, select2, procedureProfileMetric, listTemplate) {
         /**
          * Initialize the page.
          * @return void
@@ -35,7 +35,7 @@ define(['jquery',
         };
 
         var refreshPage = function () {
-            patientMetric.getMetrics(function (data) {
+            procedureProfileMetric.getMetrics(function (data) {
                 $('#metric-content-pnl').html(compiledList(data));
 
                 $('.select2').select2({ width: '400px' });
@@ -51,7 +51,7 @@ define(['jquery',
 
             var metricId = $(this).closest('tr').data('id');
             $('#please-wait-modal').modal('show');
-            patientMetric.deletePatientMetric(metricId, function (data) {
+            procedureProfileMetric.deletePatientMetric(metricId, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
@@ -86,7 +86,7 @@ define(['jquery',
 
             var answerId = $(this).closest('tr').data('id');
             $('#please-wait-modal').modal('show');
-            patientMetric.deletePatientMetricAnswer(answerId, function (data) {
+            procedureProfileMetric.deletePatientMetricAnswer(answerId, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
@@ -97,7 +97,7 @@ define(['jquery',
             var question = $(this).closest('tr').find('.question-text').val();
 
             $('#please-wait-modal').modal('show');
-            patientMetric.updatePatientMetric(metricId, question, function (data) {
+            procedureProfileMetric.updatePatientMetric(metricId, question, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
@@ -108,7 +108,7 @@ define(['jquery',
             var answer = $(this).closest('tr').find('.answer-text').val();
 
             $('#please-wait-modal').modal('show');
-            patientMetric.updatePatientMetricAnswer(answerId, answer, function (data) {
+            procedureProfileMetric.updatePatientMetricAnswer(answerId, answer, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
@@ -124,7 +124,7 @@ define(['jquery',
 
             $('#new-metric-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            patientMetric.insertPatientMetric(question, function (data) {
+            procedureProfileMetric.insertPatientMetric(question, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
@@ -136,7 +136,7 @@ define(['jquery',
 
             $('#new-answer-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            patientMetric.insertPatientMetricAnswer(metricId, answer, function (data) {
+            procedureProfileMetric.insertPatientMetricAnswer(metricId, answer, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });

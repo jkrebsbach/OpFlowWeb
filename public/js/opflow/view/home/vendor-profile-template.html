@@ -47,6 +47,9 @@
                 Patient Metrics
             </th>
             <th>
+                Procedure Metrics
+            </th>
+            <th>
                 Supplies Count
             </th>
         </tr>
@@ -80,90 +83,90 @@
                 {{#each FilteredCards}}
                 {{#ifvalue @index value=0}}
                 <div class="row location-links" data-location="{{LocationID}}">
-                {{else}}
-                <div class="row location-links" data-location="{{LocationID}}" style="border-top: 1px solid #eee; padding-top: 8px;">
-                {{/ifvalue}}
-                    <div class="col-sm-2">
-                        {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}
-                    </div>
-                    <div class="col-sm-3">
-                        {{CardDescription}} ({{ProfileCount}})
-                        <a href="#" class="card-count" data-id="{{CardID}}" title="Select surgery to provide counts">
-                            <small>
-                                <em class="fa fa-signal text-primary mr"></em>
-                            </small>
-                        </a>
-                        <a href="#" data-href="/new-surgery.html?cardId={{CardID}}&surgeonId={{OwnerUserID}}" class="vendor-redirect" title="Schedule new surgery">
-                            <small>
-                                <em class="fa fa-search text-primary mr"></em>
-                            </small>
-                        </a>
-                        <a href="#" class="card-export" data-id="{{CardID}}" title="Export card info">
-                            <small>
-                                <em class="fa fa-download text-primary mr"></em>
-                            </small>
-                        </a>
-                        <a href="#" data-href="/card.html?cardId={{CardID}}" class="vendor-redirect" data-id="{{CardID}}" title="Edit this card">
-                            <small>
-                                <em class="fa fa-edit text-primary mr"></em>
-                            </small>
-                        </a>
-                        <a href="#" class="card-rename" data-id="{{CardID}}" title="Change card name" data-name="{{CardDescription}}">
-                            <small>
-                                <em class="fa fa-comment text-primary mr"></em>
-                            </small>
-                        </a>
-                        <a href="#" class="card-replicate" data-id="{{CardID}}" title="Replicate this card for another surgeon" data-name="{{CardDescription}}">
-                            <small>
-                                <em class="fa fa-copy text-primary mr"></em>
-                            </small>
-                        </a>
-                        <a href="#" class="card-concordance" data-id="{{CardID}}" title="Concordance report">
-                            <small>
-                                <em class="fa fa-dashboard text-primary mr"></em>
-                            </small>
-                        </a>
-                        <a href="#" class="card-rationalization" data-id="{{CardID}}" title="Rationalization report">
-                            <small>
-                                <em class="fa fa-history text-primary mr"></em>
-                            </small>
-                        </a>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="pull-left">
-                            {{#each Trays}}
-                            {{#if VendorID}}
-                            {{else}}
-                            <div>{{TrayName}}</div>
-                            {{/if}}
-                            {{/each}}
+                    {{else}}
+                    <div class="row location-links" data-location="{{LocationID}}" style="border-top: 1px solid #eee; padding-top: 8px;">
+                        {{/ifvalue}}
+                        <div class="col-sm-2">
+                            {{OwnerTitle}} {{OwnerLastName}}, {{OwnerFirstName}}
                         </div>
-                        <div class="pull-right">
-                            <a href="#" class="add-card-tray" data-type="I" data-id="{{CardID}}" title="Add Internal Tray">
+                        <div class="col-sm-3">
+                            {{CardDescription}} ({{ProfileCount}})
+                            <a href="#" class="card-count" data-id="{{CardID}}" title="Select surgery to provide counts">
                                 <small>
-                                    <em class="fa fa-plus text-primary mr"></em>
+                                    <em class="fa fa-signal text-primary mr"></em>
+                                </small>
+                            </a>
+                            <a href="#" data-href="/new-surgery.html?cardId={{CardID}}&surgeonId={{OwnerUserID}}" class="vendor-redirect" title="Schedule new surgery">
+                                <small>
+                                    <em class="fa fa-search text-primary mr"></em>
+                                </small>
+                            </a>
+                            <a href="#" class="card-export" data-id="{{CardID}}" title="Export card info">
+                                <small>
+                                    <em class="fa fa-download text-primary mr"></em>
+                                </small>
+                            </a>
+                            <a href="#" data-href="/card.html?cardId={{CardID}}" class="vendor-redirect" data-id="{{CardID}}" title="Edit this card">
+                                <small>
+                                    <em class="fa fa-edit text-primary mr"></em>
+                                </small>
+                            </a>
+                            <a href="#" class="card-rename" data-id="{{CardID}}" title="Change card name" data-name="{{CardDescription}}">
+                                <small>
+                                    <em class="fa fa-comment text-primary mr"></em>
+                                </small>
+                            </a>
+                            <a href="#" class="card-replicate" data-id="{{CardID}}" title="Replicate this card for another surgeon" data-name="{{CardDescription}}">
+                                <small>
+                                    <em class="fa fa-copy text-primary mr"></em>
+                                </small>
+                            </a>
+                            <a href="#" class="card-concordance" data-id="{{CardID}}" title="Concordance report">
+                                <small>
+                                    <em class="fa fa-dashboard text-primary mr"></em>
+                                </small>
+                            </a>
+                            <a href="#" class="card-rationalization" data-id="{{CardID}}" title="Rationalization report">
+                                <small>
+                                    <em class="fa fa-history text-primary mr"></em>
                                 </small>
                             </a>
                         </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="pull-left">
-                            {{#each Trays}}
-                            {{#if VendorID}}
-                            <div>{{TrayName}}</div>
-                            {{/if}}
-                            {{/each}}
+                        <div class="col-sm-3">
+                            <div class="pull-left">
+                                {{#each Trays}}
+                                {{#if VendorID}}
+                                {{else}}
+                                <div>{{TrayName}}</div>
+                                {{/if}}
+                                {{/each}}
+                            </div>
+                            <div class="pull-right">
+                                <a href="#" class="add-card-tray" data-type="I" data-id="{{CardID}}" title="Add Internal Tray">
+                                    <small>
+                                        <em class="fa fa-plus text-primary mr"></em>
+                                    </small>
+                                </a>
+                            </div>
                         </div>
-                        <div class="pull-right">
-                            <a href="#" class="add-card-tray" data-type="V" data-id="{{CardID}}" title="Add Vendor Tray">
-                                <small>
-                                    <em class="fa fa-plus text-primary mr"></em>
-                                </small>
-                            </a>
+                        <div class="col-sm-3">
+                            <div class="pull-left">
+                                {{#each Trays}}
+                                {{#if VendorID}}
+                                <div>{{TrayName}}</div>
+                                {{/if}}
+                                {{/each}}
+                            </div>
+                            <div class="pull-right">
+                                <a href="#" class="add-card-tray" data-type="V" data-id="{{CardID}}" title="Add Vendor Tray">
+                                    <small>
+                                        <em class="fa fa-plus text-primary mr"></em>
+                                    </small>
+                                </a>
+                            </div>
                         </div>
                     </div>
-                </div>
-                {{/each}}
+                    {{/each}}
             </td>
             <td>
 
@@ -184,6 +187,31 @@
                 </div>
                 <div class="pull-right">
                     <a href="#" class="add-patient-metric" data-id="{{ProcedureProfileID}}" title="Add Patient Metric">
+                        <small>
+                            <em class="fa fa-plus text-primary mr"></em>
+                        </small>
+                    </a>
+                </div>
+            </td>
+            <td>
+
+                <div class="pull-left">
+                    {{#each ProcedureMetrics}}
+                    {{QuestionText}}
+                    <a href="#" class="delete-patient-metric" data-id="{{ProcedureMetricID}}" title="Remove Procedure Metric">
+                        <small>
+                            <em class="fa fa-trash text-primary mr"></em>
+                        </small>
+                    </a>
+                    <ul>
+                        {{#each Answers}}
+                        <li>{{AnswerText}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/each}}
+                </div>
+                <div class="pull-right">
+                    <a href="#" class="add-patient-metric" data-id="{{ProcedureProfileID}}" title="Add Procedure Metric">
                         <small>
                             <em class="fa fa-plus text-primary mr"></em>
                         </small>

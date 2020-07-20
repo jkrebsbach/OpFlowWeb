@@ -11,7 +11,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         getMetrics: function (successCallback) {
             opflowXhr.get(
-                '/api/patientMetric',
+                '/api/procedureProfileMetric',
                 {},
                 successCallback
             );
@@ -19,7 +19,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         insertPatientMetric: function (question, successCallback) {
             opflowXhr.post(
-                '/api/patientMetric',
+                '/api/procedureProfileMetric',
                 {
                     TextPayload: question
                 },
@@ -29,7 +29,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         insertPatientMetricAnswer: function (metricId, question, successCallback) {
             opflowXhr.post(
-                '/api/patientMetric/answer?' + $.param({
+                '/api/procedureProfileMetric/answer?' + $.param({
                         PatientMetricID: metricId
                 }),
                 {
@@ -41,7 +41,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         updateProfilePatientMetric: function (procedureProfileId, metricId, answers, successCallback) {
             opflowXhr.put(
-                '/api/patientMetric/profile?' + $.param({
+                '/api/procedureProfileMetric/profile?' + $.param({
                     ProcedureProfileID: procedureProfileId,
                     PatientMetricID: metricId
                 }),
@@ -54,7 +54,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         deleteProfilePatientMetric: function (procedureProfileId, metricId, successCallback) {
             opflowXhr.delete(
-                '/api/patientMetric/profile?' + $.param({
+                '/api/procedureProfileMetric/profile?' + $.param({
                     ProcedureProfileID: procedureProfileId,
                     PatientMetricID: metricId
                 }),
@@ -66,7 +66,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         updatePatientMetric: function (metricId, question, successCallback) {
             opflowXhr.put(
-                '/api/patientMetric?' + $.param({
+                '/api/procedureProfileMetric?' + $.param({
                     PatientMetricID: metricId
                 }),
                 {
@@ -78,7 +78,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         updatePatientMetricAnswer: function (answerId, answer, successCallback) {
             opflowXhr.put(
-                '/api/patientMetric/answer?' + $.param({
+                '/api/procedureProfileMetric/answer?' + $.param({
                     PatientMetricAnswerID: answerId
                 }),
                 {
@@ -90,7 +90,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         deletePatientMetric: function (metricId, successCallback) {
             opflowXhr.delete(
-                '/api/patientMetric?' + $.param({
+                '/api/procedureProfileMetric?' + $.param({
                     PatientMetricID: metricId
                 }),
                 {},
@@ -100,7 +100,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         deletePatientMetricAnswer: function (answerId, successCallback) {
             opflowXhr.delete(
-                '/api/patientMetric/answer?' + $.param({
+                '/api/procedureProfileMetric/answer?' + $.param({
                     PatientMetricAnswerID: answerId
                 }),
                 {},
