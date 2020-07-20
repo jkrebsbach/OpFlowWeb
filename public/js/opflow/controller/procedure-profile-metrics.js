@@ -14,9 +14,14 @@ define(['jquery',
          * @return void
          */
 
+        var _metricType;
         var compiledList = hbr.compile(listTemplate);
         
         var init = function () {
+            _metricType = window.getParameterByName('type');
+            if (_metricType == null)
+                metricType = 'PAT';
+
             $('.content-app-heading').on('click', '#new-metric-btn', showCreateMetric);
             $('#new-metric-modal').on('click', '#save-new-metric-btn', insertPatientMetric);
             $('#new-answer-modal').on('click', '#save-new-answer-btn', insertPatientAnswer);
@@ -31,11 +36,16 @@ define(['jquery',
             $('#metric-content-pnl').on('click', '.save-question', editQuestion);
             $('#metric-content-pnl').on('click', '.save-answer', editAnswer);
 
+            if (_metricType == 'PROC')
+                $('#new-metric-btn').text('New Procedure Metric');
+            else
+                $('#new-metric-btn').text('New Patient Metric');
+
             refreshPage();
         };
 
         var refreshPage = function () {
-            procedureProfileMetric.getMetrics(function (data) {
+            procedureProfileMetric.getMetrics(_metricType, function (data) {
                 $('#metric-content-pnl').html(compiledList(data));
 
                 $('.select2').select2({ width: '400px' });
@@ -124,7 +134,7 @@ define(['jquery',
 
             $('#new-metric-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            procedureProfileMetric.insertPatientMetric(question, function (data) {
+            procedureProfileMetric.insertPatientMetric(metricType, question, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });

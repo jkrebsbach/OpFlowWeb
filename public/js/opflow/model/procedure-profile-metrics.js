@@ -9,18 +9,21 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
     // Public API
     return {
 
-        getMetrics: function (successCallback) {
+        getMetrics: function (metricType, successCallback) {
             opflowXhr.get(
                 '/api/procedureProfileMetric',
-                {},
+                {
+                    MetricType: metricType
+                },
                 successCallback
             );
         },
 
-        insertPatientMetric: function (question, successCallback) {
+        insertPatientMetric: function (metricType, question, successCallback) {
             opflowXhr.post(
                 '/api/procedureProfileMetric',
                 {
+                    MetricType: metricType,
                     TextPayload: question
                 },
                 successCallback
