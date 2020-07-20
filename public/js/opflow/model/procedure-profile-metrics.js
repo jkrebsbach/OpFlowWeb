@@ -55,7 +55,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        deleteProfileMetric: function (procedureProfileId, metricId, successCallback) {
+        deleteProfileMetricXref: function (procedureProfileId, metricId, successCallback) {
             opflowXhr.delete(
                 '/api/procedureProfileMetric/profile?' + $.param({
                     ProcedureProfileID: procedureProfileId,

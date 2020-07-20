@@ -14,6 +14,7 @@ define(['jquery',
     'text!opflow/view/home/vendor-modal-template.html',
     'text!opflow/view/home/vendor-profile-template.html',
     'text!opflow/view/home/vendor-surgery-template.html',
+    'text!opflow/view/home/report-param-template.html',
     'text!opflow/view/home/profile-supply-template.html',
     'text!opflow/view/home/metric-answer-template.html',
     'text!opflow/view/home/card-variance-template.html',
@@ -28,11 +29,12 @@ define(['jquery',
         cards,
         home,
         item,
-        patientMetric,
+        procedureProfileMetric,
         vendorLinkTemplate,
         vendorModalTemplate,
         vendorProfileTemplate,
         vendorSurgeryTemplate,
+        reportParamTemplate,
         profileSupplyTemplate,
         metricAnswerTemplate,
         cardVarianceTemplate,
@@ -44,6 +46,7 @@ define(['jquery',
         var compiledModalTemplate = hbr.compile(vendorModalTemplate);
         var compiledProfileTemplate = hbr.compile(vendorProfileTemplate);
         var compiledVendorSurgeries = hbr.compile(vendorSurgeryTemplate);
+        var compiledReportParamTemplate = hbr.compile(reportParamTemplate);
         var compiledProfileSupplies = hbr.compile(profileSupplyTemplate);
         var compiledMetricAnswer = hbr.compile(metricAnswerTemplate);
         var compiledCardVarianceTemplate = hbr.compile(cardVarianceTemplate);
@@ -74,6 +77,7 @@ define(['jquery',
             $('#modal-pnl').on('click', '#vendor-tray-btn', addCardTray);
             $('#modal-pnl').on('change', '#patient-metric-select', loadPatientMetricAnswers);
             $('#modal-pnl').on('click', '#vendor-metric-btn', saveProfilePatientMetric);
+            $('#modal-pnl').on('click', '#run-report-btn', showReportData);
 
             $('#link-pnl').on('change', '.location-filter', initPage);
             $('#link-pnl').on('change', '.profile-filter', generateProfileList);
@@ -83,14 +87,14 @@ define(['jquery',
             $('#link-pnl').on('click', '.supply-count', viewSupplyCount);
             $('#link-pnl').on('click', '.card-rename', showCardRename);
             $('#link-pnl').on('click', '.card-replicate', showCardReplicate);
-            $('#link-pnl').on('click', '.card-concordance', showCardConcordanceReport);
-            $('#link-pnl').on('click', '.card-rationalization', showCardRationalizationReport);
-            $('#link-pnl').on('click', '.profile-concordance', showProfileConcordanceReport);
-            $('#link-pnl').on('click', '.profile-rationalization', showProfileRationalizationReport);
+            $('#link-pnl').on('click', '.card-concordance', showCardConcordanceReportParameters);
+            $('#link-pnl').on('click', '.card-rationalization', showCardRationalizationReportParameters);
+            $('#link-pnl').on('click', '.profile-concordance', showProfileConcordanceReportParameters);
+            $('#link-pnl').on('click', '.profile-rationalization', showProfileRationalizationReportParameters);
             $('#link-pnl').on('click', '.profile-variance', showProfileVarianceReport);
             $('#link-pnl').on('click', '.add-card-tray', showAddCardTray);
-            $('#link-pnl').on('click', '.add-patient-metric', showAddPatientMetric);
-            $('#link-pnl').on('click', '.delete-patient-metric', deletePatientMetric);
+            $('#link-pnl').on('click', '.add-metric', showAddMetric);
+            $('#link-pnl').on('click', '.delete-metric', deleteMetric);
 
             initPage();
         };
@@ -185,11 +189,48 @@ define(['jquery',
             });
         };
 
-        var showCardConcordanceReport = function (e) {
+        var showCardConcordanceReportParameters = function (e) {
             e.preventDefault();
 
             var cardId = $(this).data('id');
+            var $btn = $('#run-report-btn');
 
+            $btn.data('mode', 'Concordance');
+            $btn.data('id', cardId);
+
+            $('#vendor-report-parameter-modal').modal('show');
+            $('#vendor-param-pnl').html(compiledReportParamTemplate({}));
+        };
+
+        var showCardRationalizationReportParameters = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('id');
+            var $btn = $('#run-report-btn');
+
+            $btn.data('mode', 'Rationalization');
+            $btn.data('id', cardId);
+
+            $('#vendor-report-parameter-modal').modal('show');
+            $('#vendor-param-pnl').html(compiledReportParamTemplate({}));
+        };
+
+        var showReportData = function (e) {
+            e.preventDefault();
+
+            $('#vendor-report-parameter-modal').modal('hide');
+
+            var mode = $(this).data('mode');
+            var reportId = $(this).data('id');
+
+            if (mode == 'Concordance') showCardConcordanceReport(reportId);
+            if (mode == 'Rationalization') showCardRationalizationReport(reportId);
+
+            if (mode == 'ProfileConcordance') showProfileConcordanceReport(reportId);
+            if (mode == 'ProfileRationalization') showProfileRationalizationReport(reportId);
+        };
+
+        var showCardConcordanceReport = function (cardId) {
             $('#vendor-report-modal').modal('show');
             $('#vendor-report-pnl').html('Loading report...');
             var instruments = 'U'; // used
@@ -203,11 +244,7 @@ define(['jquery',
             });
         };
 
-        var showCardRationalizationReport = function (e) {
-            e.preventDefault();
-
-            var cardId = $(this).data('id');
-
+        var showCardRationalizationReport = function (cardId) {
             var minSize = null;
             var order = 'count';
             var fieldCase = true;
@@ -223,10 +260,34 @@ define(['jquery',
             });
         };
 
-        var showProfileConcordanceReport = function (e) {
+        var showProfileConcordanceReportParameters = function (e) {
             e.preventDefault();
 
             var procedureProfileId = parseInt($(this).closest('.read-row').data('profile-id'));
+            var $btn = $('#run-report-btn');
+
+            $btn.data('mode', 'ProfileConcordance');
+            $btn.data('id', procedureProfileId);
+
+            $('#vendor-report-parameter-modal').modal('show');
+            $('#vendor-param-pnl').html(compiledReportParamTemplate({}));
+        };
+
+
+        var showProfileRationalizationReportParameters = function (e) {
+            e.preventDefault();
+
+            var procedureProfileId = parseInt($(this).closest('.read-row').data('profile-id'));
+            var $btn = $('#run-report-btn');
+
+            $btn.data('mode', 'ProfileRationalization');
+            $btn.data('id', procedureProfileId);
+
+            $('#vendor-report-parameter-modal').modal('show');
+            $('#vendor-param-pnl').html(compiledReportParamTemplate({}));
+        };
+
+        var showProfileConcordanceReport = function (procedureProfileId) {
             var profile = _.find(_profileData.ProcedureProfiles, { ProcedureProfileID: procedureProfileId });
             var cards = $.map(profile.Cards, function (card, idx) {
                 return card.CardID;
@@ -246,9 +307,6 @@ define(['jquery',
         };
 
         var showProfileRationalizationReport = function (e) {
-            e.preventDefault();
-
-            var procedureProfileId = parseInt($(this).closest('.read-row').data('profile-id'));
             var profile = _.find(_profileData.ProcedureProfiles, { ProcedureProfileID: procedureProfileId });
             var cards = $.map(profile.Cards, function (card, idx) {
                 return card.CardID;
@@ -309,10 +367,11 @@ define(['jquery',
             });
         };
 
-        var showAddPatientMetric = function (e) {
+        var showAddMetric = function (e) {
             e.preventDefault();
 
             var profileId = $(this).data('id');
+            var metricType = $(this).data('type');
             $('#vendor-metric-btn').data('id', profileId);
 
             $('#patient-metric-pnl').html('Select metric');
@@ -323,19 +382,19 @@ define(['jquery',
             $select.append(new Option('Choose metric...', ''));
 
             $('#please-modal').modal('show');
-            patientMetric.getMetrics(function (data) {
+            procedureProfileMetric.getMetrics(metricType, function (data) {
                 $('#please-modal').modal('hide');
                 $('#vendor-patient-metric-modal').modal('show');
 
                 _metrics = data;
 
                 $.each(data, function () {
-                    $select.append(new Option(this.QuestionText, this.PatientMetricID));
+                    $select.append(new Option(this.QuestionText, this.ProcedureProfileMetricID));
                 });
             });
         };
 
-        var deletePatientMetric = function (e) {
+        var deleteMetric = function (e) {
             e.preventDefault();
 
             var proceed = confirm('Remove this metric?');
@@ -343,9 +402,9 @@ define(['jquery',
                 return;
 
             var procedureProfileId = $(this).closest('.read-row').data('profile-id');
-            var patientMetricId = $(this).data('id');
+            var metricId = $(this).data('id');
 
-            patientMetric.deleteProfilePatientMetric(procedureProfileId, patientMetricId, function (data) {
+            procedureProfileMetric.deleteProfileMetricXref(procedureProfileId, metricId, function (data) {
                 initPage();
             });
         };
@@ -353,14 +412,14 @@ define(['jquery',
         var loadPatientMetricAnswers = function (e) {
             e.preventDefault();
 
-            var patientMetricId = $('#patient-metric-select').val();
+            var metricId = $('#patient-metric-select').val();
 
-            if (patientMetricId == '') {
+            if (metricId == '') {
                 $('#patient-metric-pnl').html('Select metric');
                 return;
             }
 
-            var metric = _.find(_metrics, { PatientMetricID: parseInt(patientMetricId) });
+            var metric = _.find(_metrics, { ProcedureProfileMetricID: parseInt(metricId) });
             $('#patient-metric-pnl').html(compiledMetricAnswer(metric));
         };
 
@@ -368,9 +427,9 @@ define(['jquery',
             e.preventDefault();
 
             var procedureProfileId = $(this).data('id');
-            var patientMetricId = $('#patient-metric-select').val();
+            var metricId = $('#patient-metric-select').val();
 
-            if (patientMetricId == '') {
+            if (metricId == '') {
                 alert('No metric selected');
                 return;
             }
@@ -389,7 +448,7 @@ define(['jquery',
             }
 
             $('#vendor-patient-metric-modal').modal('hide');
-            patientMetric.updateProfilePatientMetric(procedureProfileId, patientMetricId, answers, function (data) {
+            procedureProfileMetric.updateProfileMetricXref(procedureProfileId, metricId, answers, function (data) {
                 initPage();
             });
         };
