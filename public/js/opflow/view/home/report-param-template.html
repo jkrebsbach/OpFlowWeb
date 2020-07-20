@@ -1,1 +1,27 @@
-template data goes here
+<table class="table">
+    <thead>
+        <tr>
+            <th>Level</th>
+            <th>Question</th>
+            <th>Answer</th>
+            <th>Include</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Questions}}
+        <tr>
+            <td>{{Level}}</td>
+            <td>{{QuestionText}}</td>
+            <td colspan="2"></td>
+        </tr>
+        {{#each Answers}}
+        <tr>
+            <td></td>
+            <td></td>
+            <td>{{AnswerText}}</td>
+            <td>CHK</td>
+        </tr>
+        {{/each}}
+        {{/each}}
+    </tbody>
+</table>

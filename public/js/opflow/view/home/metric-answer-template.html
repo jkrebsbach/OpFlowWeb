@@ -17,6 +17,22 @@
                 </label>
             </td>
         </tr>
+            {{#each ChildQuestions}}
+            <tr>
+                <td colspan="2" class="bg-gray-lighter">{{QuestionText}}</td>
+            </tr>
+                {{#each Answers}}
+                <tr>
+                    <td>{{AnswerText}}</td>
+                    <td>
+                        <label class="switch switch-sm">
+                            <input class="surgery-select" type="checkbox" checked="checked" data-id="{{ProcedureProfileMetricAnswerID}}">
+                            <span></span>
+                        </label>
+                    </td>
+                </tr>
+                {{/each}}
+            {{/each}}
         {{/each}}
     </tbody>
 </table>

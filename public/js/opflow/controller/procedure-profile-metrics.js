@@ -39,7 +39,7 @@ define(['jquery',
             $('#metric-content-pnl').on('click', '.save-question', editQuestion);
             $('#metric-content-pnl').on('click', '.save-answer', editAnswer);
 
-            $('#metric-content-pnl').on('change', '.parent-metric', loadParentAnswers);
+            $('#metric-content-pnl').on('change', '.parent-metric', parentMetricChanged);
 
             if (_metricType == 'PROC')
                 $('#new-metric-btn').text('New Procedure Metric');

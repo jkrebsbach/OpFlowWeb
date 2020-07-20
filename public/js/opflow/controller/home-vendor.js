@@ -386,13 +386,42 @@ define(['jquery',
                 $('#please-modal').modal('hide');
                 $('#vendor-patient-metric-modal').modal('show');
 
-                _metrics = data;
+                _metrics = metricHierarchy(data);
 
-                $.each(data, function () {
-                    $select.append(new Option(this.QuestionText, this.ProcedureProfileMetricID));
+                $.each(_metrics, function (idx, metric) {
+                    $select.append(new Option(metric.QuestionText, metric.ProcedureProfileMetricID));
                 });
             });
         };
+
+        var metricHierarchy = function (metrics) {
+            $.each(metrics, function (idx, metric) {
+                if (metric.ParentMetricID == null) {
+                    return;
+                }
+
+                var parentMetric = _.find(metrics, { ProcedureProfileMetricID: metric.ParentMetricID });
+                if (parentMetric == null) {
+                    return;
+                }
+
+                var parentAnswer = _.find(parentMetric.Answers, { ProcedureProfileMetricAnswerID: metric.ParentMetricAnswerID });
+                if (parentAnswer.ChildQuestions == null) {
+                    parentAnswer.ChildQuestions = new Array();
+                }
+
+                parentAnswer.ChildQuestions.push(metric);
+            });
+
+            var result = new Array();
+            $.each(metrics, function (idx, metric) {
+                if (metric.ParentMetricID == null) {
+                    result.push(metric);
+                }
+            });
+
+            return result;
+        }
 
         var deleteMetric = function (e) {
             e.preventDefault();
