@@ -34,12 +34,11 @@ define(['jquery',
             $('#metric-content-pnl').on('click', '.add-answer', insertAnswer);
 
             $('#metric-content-pnl').on('click', '.delete-answer', deleteAnswer);
+            $('#metric-content-pnl').on('click', '.add-child-question', insertChildQuestion);
             $('#metric-content-pnl').on('click', '.edit-answer', showEditRow);
 
             $('#metric-content-pnl').on('click', '.save-question', editQuestion);
             $('#metric-content-pnl').on('click', '.save-answer', editAnswer);
-
-            $('#metric-content-pnl').on('change', '.parent-metric', parentMetricChanged);
 
             if (_metricType == 'PROC')
                 $('#new-metric-btn').text('New Procedure Metric');
@@ -51,47 +50,54 @@ define(['jquery',
 
         var refreshPage = function () {
             procedureProfileMetric.getMetrics(_metricType, function (data) {
-                $('#metric-content-pnl').html(compiledList(data));
+                _metrics = metricHierarchy(data);
 
-                _metrics = data;
+                $('#metric-content-pnl').html(compiledList(_metrics));
 
-                $.each($('.metric-edit-row'), function (idx, dom) {
-                    var $metric = $(dom);
-                    var $parent = $metric.find('.parent-metric');
+                loadAnswerDetails(_metrics);
+            });
+        };
 
-                    var parentMetricId = $parent.data('original-value');
-                    if (parentMetricId != '') {
-                        $parent.val(parentMetricId);
-                        loadParentAnswers($parent);
-                    }
+        var loadAnswerDetails = function (questions) {
+            $.each(questions, function (idx, question) {
+                $.each(question.Answers, function (ansIdx, ans) {
+                    if (ans.ChildQuestions == null || ans.ChildQuestions.length == 0) return;
+
+                    var $pnl = $('.sub-question-pnl[data-id="' + ans.ProcedureProfileMetricAnswerID + '"]');
+                    $pnl.html(compiledList(ans.ChildQuestions));
+
+                    loadAnswerDetails(ans.ChildQuestions);
                 });
             });
         };
 
-        var parentMetricChanged = function (e) {
-            var $parent = $(this);
-            loadParentAnswers($parent);
-        };
+        var metricHierarchy = function (metrics) {
+            $.each(metrics, function (idx, metric) {
+                if (metric.ParentMetricID == null) {
+                    return;
+                }
 
-        var loadParentAnswers = function ($parent) {
-            var $metric = $parent.closest('.edit-row');
-            var $parentAnswer = $metric.find('.parent-metric-answer');
+                var parentMetric = _.find(metrics, { ProcedureProfileMetricID: metric.ParentMetricID });
+                if (parentMetric == null) {
+                    return;
+                }
 
-            var metricId = $parent.val();
-            if (metricId != '') metricId = parseInt(metricId);
+                var parentAnswer = _.find(parentMetric.Answers, { ProcedureProfileMetricAnswerID: metric.ParentMetricAnswerID });
+                if (parentAnswer.ChildQuestions == null) {
+                    parentAnswer.ChildQuestions = new Array();
+                }
 
-            var metric = _.find(_metrics, { ProcedureProfileMetricID: metricId });
-            $parentAnswer.empty();
-            $parentAnswer.append(new Option('N/A', ''));
+                parentAnswer.ChildQuestions.push(metric);
+            });
 
-            if (metric != null) {
-                $.each(metric.Answers, function (idx, ans) {
-                    $parentAnswer.append(new Option(ans.AnswerText, ans.ProcedureProfileMetricAnswerID));
-                });
-            }
+            var result = new Array();
+            $.each(metrics, function (idx, metric) {
+                if (metric.ParentMetricID == null) {
+                    result.push(metric);
+                }
+            });
 
-            if ($parentAnswer.data('original-value') != null)
-                $parentAnswer.val($parentAnswer.data('original-value'));
+            return result;
         };
 
         var deleteProfileMetric = function (e) {
@@ -101,7 +107,7 @@ define(['jquery',
             if (!proceed)
                 return;
 
-            var metricId = $(this).closest('tr').data('id');
+            var metricId = $(this).closest('.read-row').data('id');
             $('#please-wait-modal').modal('show');
             procedureProfileMetric.deleteProfileMetric(metricId, function (data) {
                 $('#please-wait-modal').modal('hide');
@@ -112,7 +118,7 @@ define(['jquery',
         var showEditRow = function (e) {
             e.preventDefault();
 
-            var $readRow = $(this).closest('tr');
+            var $readRow = $(this).closest('.read-row');
             var $editRow = $readRow.next();
 
             $readRow.addClass('hidden');
@@ -122,7 +128,7 @@ define(['jquery',
         var insertAnswer = function (e) {
             e.preventDefault();
 
-            var metricId = $(this).closest('tr').data('id');
+            var metricId = $(this).closest('.read-row').data('id');
             $('#save-new-answer-btn').data('metric', metricId);
 
             $('#new-patient-metric-answer').val('');
@@ -136,7 +142,7 @@ define(['jquery',
             if (!proceed)
                 return;
 
-            var answerId = $(this).closest('tr').data('id');
+            var answerId = $(this).closest('.read-row').data('id');
             $('#please-wait-modal').modal('show');
             procedureProfileMetric.deleteProfileMetricAnswer(answerId, function (data) {
                 $('#please-wait-modal').modal('hide');
@@ -159,8 +165,8 @@ define(['jquery',
         };
 
         var editAnswer = function () {
-            var answerId = $(this).closest('tr').data('id');
-            var answer = $(this).closest('tr').find('.answer-text').val();
+            var answerId = $(this).closest('.edit-row').data('id');
+            var answer = $(this).closest('.edit-row').find('.answer-text').val();
 
             $('#please-wait-modal').modal('show');
             procedureProfileMetric.updateProfileMetricAnswer(answerId, answer, function (data) {
@@ -170,19 +176,37 @@ define(['jquery',
         };
 
         var showCreateMetric = function () {
+            $('#save-new-metric-btn').data('answer-id', '');
+
             $('#new-patient-metric-question').val('');
             $('#new-metric-modal').modal('show');
         };
 
         var insertProfileMetric = function () {
             var question = $('#new-patient-metric-question').val();
+            if (question == '') {
+                alert('Provide question');
+                return;
+            }
+
+            var parentAnswerId = $('#save-new-metric-btn').data('answer-id');
 
             $('#new-metric-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            procedureProfileMetric.insertProfileMetric(_metricType, question, function (data) {
+            procedureProfileMetric.insertProfileMetric(_metricType, question, parentAnswerId, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
+        };
+
+        var insertChildQuestion = function (e) {
+            e.preventDefault();
+
+            var answerId = $(this).closest('.read-row').data('id');
+
+            $('#save-new-metric-btn').data('answer-id', answerId);
+            $('#new-patient-metric-question').val('');
+            $('#new-metric-modal').modal('show');
         };
 
         var insertProfileAnswer = function () {
