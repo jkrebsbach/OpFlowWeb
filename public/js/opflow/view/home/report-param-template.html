@@ -19,7 +19,12 @@
             <td></td>
             <td></td>
             <td>{{AnswerText}}</td>
-            <td>CHK</td>
+            <td>
+                <label class="switch switch-sm">
+                    <input type="checkbox" checked="checked" class="param-answer-filter" data-id="{{ProcedureProfileMetricAnswerID}}">
+                    <span></span>
+                </label>
+            </td>
         </tr>
         {{/each}}
         {{/each}}

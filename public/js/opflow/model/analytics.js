@@ -112,7 +112,7 @@ define([
         },
 
         trayRationalization: function (specialtyId, surgeonId, trayId, cardCategoryId, cardId, minSize, order,
-            fieldCase, fieldInstrument, fieldUsage, fieldTray, successCallback) {
+            fieldCase, fieldInstrument, fieldUsage, fieldTray, answers, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayRationalization',
                 {
@@ -126,7 +126,8 @@ define([
                     fieldCase: fieldCase,
                     fieldInstrument: fieldInstrument,
                     fieldUsage: fieldUsage,
-                    fieldTray: fieldTray
+                    fieldTray: fieldTray,
+                    answers: answers
                 },
                 successCallback
             );
@@ -204,7 +205,7 @@ define([
         },
 
         trayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId,
-            instruments, showMax, label, order, successCallback) {
+            instruments, showMax, label, order, answers, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayConcordanceReport',
                 {
@@ -217,7 +218,8 @@ define([
                     Instruments: instruments,
                     ShowMax: showMax,
                     Label: label,
-                    Order: order
+                    Order: order,
+                    Answers: answers
                 },
                 successCallback
             );
