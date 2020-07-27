@@ -96,11 +96,15 @@ define([
             $('#root-procedure').on('click', '#add-procedure-btn', showAddProcedureModal);
 
             $('#dashboard-pnl').on('click', '#save-profile-btn', saveProfileDashboard);
+            $('#dashboard-pnl').on('click', '#tray-request-btn', showTrayRequestModal);
             $('#dashboard-pnl').on('click', '.add-card', addCard);
             $('#dashboard-pnl').on('click', '.add-tray', addTray);
             $('#dashboard-pnl').on('click', '.remove-card', removeCard);
             $('#dashboard-pnl').on('click', '.remove-tray', removeTray);
             $('#dashboard-pnl').on('change', '.tray-type', refreshTrayList);
+            $('#tray-request-modal').on('click', '.email-add', addTrayRequestEmail);
+            $('#tray-request-modal').on('click', '.email-delete', removeTrayRequestEmail);
+            $('#tray-request-modal').on('click', '#send-tray-request-btn', sendTrayRequestEmail);
 
             $('#dashboard-comparison-pnl').on('change', '#comparison-specialty', populateSurgeonDropDown);
             $('#dashboard-comparison-pnl').on('click', '#dashboard-comparison-btn', runDashboardComparison);
@@ -680,6 +684,56 @@ define([
                 }
                 $procedureCode.append(option);
             });
+        };
+
+        var showTrayRequestModal = function (e) {
+            $('#additional-email').html('');
+
+            $('#tray-request-modal').modal('show');
+        };
+
+        var sendTrayRequestEmail = function (e) {
+            var success = true;
+            var emails = $.map($('#tray-request-modal .tray-request-email'), function (dom) {
+                var email = $(dom).val();
+                if (email == '') return null;
+                if (checkEmail(email)) return email;
+                success = false;
+
+                return null;
+            });
+
+            if (!success) {
+                alert('Email is invalid');
+                return;
+            }
+            if (emails.length == 0) {
+                alert('No emails provided');
+                return;
+            }
+
+            $('#tray-request-modal').modal('hide');
+            procedureProfile.trayRequestEmail(procedureProfileId, emails, function (data) {
+                alert('Emails sent');
+            });
+        };
+
+        var checkEmail = function (email) {
+            var re =
+                /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        };
+
+        var addTrayRequestEmail = function (e) {
+            e.preventDefault();
+
+            var $template = $('#additional-email-row .row').clone().appendTo('#additional-email');
+        };
+
+        var removeTrayRequestEmail = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.row').remove();
         };
 
         var showAddItemModal = function (e) {

@@ -308,6 +308,16 @@ define([
                 );
             },
 
+            trayRequestEmail: function (procedureProfileId, emails, successCallback) {
+                opflowXhr.put(
+                    '/api/procedureProfile/trayRequest/' + procedureProfileId,
+                    {
+                        Emails: emails
+                    },
+                    successCallback
+                );
+            },
+
             exportProcedureProfileItem: function (procedureProfileId, successCallback) {
                 opflowXhr.getFile(
                     '/api/procedureProfile/csvItem/' + procedureProfileId,
