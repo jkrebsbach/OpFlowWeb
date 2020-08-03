@@ -755,7 +755,8 @@ define([
         };
 
         var updateAnswerQuestions = function ($question, answerId) {
-            var $child = $question.next();
+            var metricId = $question.data('id');
+            var $child = $('#surgery-metric-pnl').find('.child-panel[data-id="' + metricId + '"]');
 
             $child.empty();
 
