@@ -87,7 +87,7 @@ define([
                     $select.val($select.data('original-value'));
 
                     var answerId = $select.val();
-                    var $question = $select.closest('.row');
+                    var $question = $select.closest('.surgery-metric');
                     updateAnswerQuestions($question, answerId);
                 });
 
@@ -99,7 +99,7 @@ define([
 
         $('#surgery-metric-pnl').on('change', '.question-answer', function (e) {
             var answerId = $(this).val();
-            var $question = $(this).closest('.row');
+            var $question = $(this).closest('.surgery-metric');
             updateAnswerQuestions($question, answerId);
         });;
 
@@ -762,7 +762,7 @@ define([
 
             if (answerId == '') return;
 
-            var $answer = $('.row[data-parent-id="' + answerId + '"]').clone();
+            var $answer = $('.surgery-metric[data-parent-id="' + answerId + '"]').clone();
             $answer.removeClass('hidden').appendTo($child);
         }
 
