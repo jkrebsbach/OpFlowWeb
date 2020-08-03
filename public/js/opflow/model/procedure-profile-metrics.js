@@ -19,11 +19,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        insertProfileMetric: function (metricType, question, parentMetricAnswerId, successCallback) {
+        insertProfileMetric: function (metricType, questionType, question, parentMetricAnswerId, successCallback) {
             opflowXhr.post(
                 '/api/procedureProfileMetric',
                 {
                     MetricType: metricType,
+                    QuestionType: questionType,
                     TextPayload: question,
                     ParentMetricAnswerID: parentMetricAnswerId,
                 },
@@ -68,12 +69,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateProfileMetric: function (metricId, question, successCallback) {
+        updateProfileMetric: function (metricId, questionType, question, successCallback) {
             opflowXhr.put(
                 '/api/procedureProfileMetric?' + $.param({
                     MetricID: metricId
                 }),
                 {
+                    QuestionType: questionType,
                     TextPayload: question
                 },
                 successCallback

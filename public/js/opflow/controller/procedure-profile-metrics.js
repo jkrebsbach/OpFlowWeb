@@ -39,6 +39,7 @@ define(['jquery',
 
             $('#metric-content-pnl').on('click', '.save-question', editQuestion);
             $('#metric-content-pnl').on('click', '.save-answer', editAnswer);
+            $('#metric-content-pnl').on('click', '.cancel-edit', hideEditRow);
 
             if (_metricType == 'PROC')
                 $('#new-metric-btn').text('New Procedure Metric');
@@ -55,6 +56,14 @@ define(['jquery',
                 $('#metric-content-pnl').html(compiledList(_metrics));
 
                 loadAnswerDetails(_metrics);
+
+
+                $.each($('#metric-content-pnl .initializable'), function (i, typeSelect) {
+                    var originalValue = $(typeSelect).data('original-value');
+                    if (originalValue != null && originalValue != '') {
+                        $(typeSelect).val(originalValue);
+                    }
+                });
             });
         };
 
@@ -125,6 +134,16 @@ define(['jquery',
             $editRow.removeClass('hidden');
         };
 
+        var hideEditRow = function (e) {
+            e.preventDefault();
+
+            var $editRow = $(this).closest('.edit-row');
+            var $readRow = $editRow.prev();
+
+            $editRow.addClass('hidden');
+            $readRow.removeClass('hidden');
+        };
+
         var insertAnswer = function (e) {
             e.preventDefault();
 
@@ -153,12 +172,11 @@ define(['jquery',
         var editQuestion = function () {
             var $metric = $(this).closest('.edit-row');
             var metricId = $metric.data('id');
+            var questionType = $metric.find('.question-type').val();
             var question = $metric.find('.question-text').val();
-            var parentMetricId = $metric.find('.parent-metric').val();
-            var parentAnswerId = $metric.find('.parent-metric-answer').val();
 
             $('#please-wait-modal').modal('show');
-            procedureProfileMetric.updateProfileMetric(metricId, question, parentMetricId, parentAnswerId, function (data) {
+            procedureProfileMetric.updateProfileMetric(metricId, questionType, question, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
@@ -183,7 +201,9 @@ define(['jquery',
         };
 
         var insertProfileMetric = function () {
+            var questionType = $('#new-question-type').val();
             var question = $('#new-patient-metric-question').val();
+
             if (question == '') {
                 alert('Provide question');
                 return;
@@ -193,7 +213,7 @@ define(['jquery',
 
             $('#new-metric-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            procedureProfileMetric.insertProfileMetric(_metricType, question, parentAnswerId, function (data) {
+            procedureProfileMetric.insertProfileMetric(_metricType, questionType, question, parentAnswerId, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });

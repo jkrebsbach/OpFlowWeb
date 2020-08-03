@@ -1,30 +1,40 @@
 <div class="row">
-    <div class="col-sm-4">
+    <div class="col-sm-3">
         <h4>Metric</h4>
     </div>
-    <div class="col-sm-4">
+    <div class="col-sm-3">
+        <h4>Type</h4>
+    </div>
+    <div class="col-sm-3">
         <h4>Answer</h4>
     </div>
-    <div class="col-sm-4"></div>
+    <div class="col-sm-3"></div>
 </div>
 {{#each this}}
 <div class="row read-row" data-id="{{ProcedureProfileMetricID}}">
-    <div class="col-sm-4">{{QuestionText}}</div>
-    <div class="col-sm-4"></div>
-    <div class="col-sm-4">
+    <div class="col-sm-3">{{QuestionText}}</div>
+    <div class="col-sm-3">{{QuestionTypeDescription}}</div>
+    <div class="col-sm-3">
         <a href="#" class="edit-question" title="Edit Question"><em class="fa fa-pencil"></em></a>
         <a href="#" class="add-answer" title="Add Answer"><em class="fa fa-plus"></em></a>
         <a href="#" class="delete-question" title="Delete Question"><em class="fa fa-trash"></em></a>
     </div>
 </div>
 <div class="row metric-edit-row edit-row hidden" data-id="{{ProcedureProfileMetricID}}">
-    <div class="col-sm-4">
+    <div class="col-sm-3">
         <input type="text" class="question-text form-control" value="{{QuestionText}}" />
     </div>
-    <div class="col-sm-4">
+    <div class="col-sm-3">
+        <select class="form-control question-type initializable" data-original-value="{{QuestionType}}">
+            <option value="SEL">Multiple Choice</option>
+            <option value="TXT">Text</option>
+        </select>
     </div>
-    <div class="col-sm-4">
+    <div class="col-sm-3">
+    </div>
+    <div class="col-sm-3">
         <button class="save-question btn btn-info">Save</button>
+        <button class="cancel-edit btn btn-info">Cancel</button>
     </div>
 </div>
 {{#each Answers}}
@@ -44,6 +54,7 @@
     </div>
     <div class="col-sm-4">
         <button class="save-answer btn btn-info">Save</button>
+        <button class="cancel-edit btn btn-info">Cancel</button>
     </div>
 </div>
 <div class="row">
