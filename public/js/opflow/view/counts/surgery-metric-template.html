@@ -6,7 +6,7 @@
             <textarea class="form-control question-answer">{{SurgeryAnswer}}</textarea>
             {{/ifvalue}}
             {{#ifvalue QuestionType value='SEL'}}
-            <select class="form-control question-answer" data-initial-value="{{SurgeryAnswer}}">
+            <select class="form-control question-answer initializable" data-original-value="{{SurgeryAnswer}}">
                 <option value=""></option>
                 {{#each SurgeryAnswers}}
                 <option value="{{ProcedureProfileMetricAnswerID}}">{{AnswerText}}</option>
@@ -14,7 +14,7 @@
             </select>
             {{/ifvalue}}
             {{#ifvalue QuestionType value='MANY'}}
-            <select multiple="multiple" class="select2 question-answer" data-initial-value="{{SurgeryAnswer}}">
+            <select multiple="multiple" class="select2 question-answer">
                 <option value=""></option>
                 {{#each SurgeryAnswers}}
                 <option value="{{ProcedureProfileMetricAnswerID}}" {{#if Selected}}selected="selected"{{/if}}>{{AnswerText}}</option>

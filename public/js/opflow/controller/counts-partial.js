@@ -82,9 +82,13 @@ define([
 
                 $('#surgery-metric-pnl').html(compiledSurgeryMetricTemplate(data));
 
-                $.each($('#surgery-metric-pnl select.form-control'), function (idx, dom) {
+                $.each($('#surgery-metric-pnl select.initializable'), function (idx, dom) {
                     var $select = $(dom);
                     $select.val($select.data('original-value'));
+
+                    var answerId = $select.val();
+                    var $question = $select.closest('.row');
+                    updateAnswerQuestions($question, answerId);
                 });
 
                 $('#surgery-metric-pnl .select2').select2({ width: '300px' });
@@ -93,7 +97,11 @@ define([
             });
         });
 
-        $('#surgery-metric-pnl').on('change', '.question-answer', updateAnswerQuestions);
+        $('#surgery-metric-pnl').on('change', '.question-answer', function (e) {
+            var answerId = $(this).val();
+            var $question = $(this).closest('.row');
+            updateAnswerQuestions($question, answerId);
+        });;
 
         $('#surgery-type-modal').on('click', '.update-use-count-btn', function (e) {
             updateSurgeryItemUseCounts();
@@ -746,9 +754,7 @@ define([
             $row.remove();
         };
 
-        var updateAnswerQuestions = function (e) {
-            var answerId = $(this).val();
-            var $question = $(this).closest('.row');
+        var updateAnswerQuestions = function ($question, answerId) {
             var $child = $question.next();
 
             $child.empty();
