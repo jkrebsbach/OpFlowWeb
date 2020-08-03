@@ -3,9 +3,7 @@
         <div class="col-sm-6">{{QuestionText}}</div>
         <div class="col-sm-6">
             {{#ifvalue QuestionType value='TXT'}}
-            <textarea class="form-control question-answer">
-                {{SurgeryAnswer}}
-            </textarea>
+            <textarea class="form-control question-answer">{{SurgeryAnswer}}</textarea>
             {{/ifvalue}}
             {{#ifvalue QuestionType value='SEL'}}
             <select class="form-control question-answer" data-initial-value="{{SurgeryAnswer}}">
