@@ -1,6 +1,11 @@
 {{#each Metrics}}
     <div class="row {{#if ParentMetricAnswerID}}hidden{{/if}}" data-id="{{ProcedureProfileMetricID}}" data-parent-id="{{ParentMetricAnswerID}}">
-        <div class="col-sm-6">{{QuestionText}}</div>
+        <div class="col-sm-6">
+        {{#if ParentMetricAnswer}}
+            {{ParentMetricAnswer}} -
+        {{/if}}
+            {{QuestionText}}
+        </div>
         <div class="col-sm-6">
             {{#ifvalue QuestionType value='TXT'}}
             <textarea class="form-control question-answer">{{SurgeryAnswer}}</textarea>
