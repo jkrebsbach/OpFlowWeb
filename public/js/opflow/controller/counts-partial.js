@@ -753,6 +753,8 @@ define([
 
             $child.empty();
 
+            if (answerId == '') return;
+
             var $answer = $('.row[data-parent-id="' + answerId + '"]').clone();
             $answer.removeClass('hidden').appendTo($child);
         }
