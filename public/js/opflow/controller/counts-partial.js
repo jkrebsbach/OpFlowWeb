@@ -763,7 +763,9 @@ define([
             if (answerId == '') return;
 
             var $answer = $('.surgery-metric[data-parent-id="' + answerId + '"]').clone();
+
             $answer.removeClass('hidden').appendTo($child);
+            $('#surgery-metric-pnl .select2').select2({ width: '300px' });
         }
 
         var updateSurgeryItemUseCounts = function () {
