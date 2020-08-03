@@ -22,6 +22,7 @@ define([
     'text!opflow/view/counts/usage-slider-template.html',
     'text!opflow/view/counts/case-counts-assign-profile.html',
     'text!opflow/view/counts/counts-select-approval.html',
+    'text!opflow/view/counts/surgery-metric-template.html',
     'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
     'text!opflow/view/tray-rationalization/tray-approval-template.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, cards, itemRationalization, surgery, trayRationalization,
@@ -34,10 +35,11 @@ define([
     trayRationalizationTemplate,
     consolidationTemplate,
     usageSliderTemplate,
-        traySchedulingAssignProfile,
-        countApprovalTemplate,
-        auditSearchModal,
-        approvalTemplate) {
+    traySchedulingAssignProfile,
+    countApprovalTemplate,
+    surgeryMetricTemplate,
+    auditSearchModal,
+    approvalTemplate) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -61,6 +63,7 @@ define([
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledCountApprovalTemplate = hbr.compile(countApprovalTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
+        var compiledSurgeryMetricTemplate = hbr.compile(surgeryMetricTemplate);
 
         var reloadCountsModal = null;
 
@@ -72,8 +75,26 @@ define([
         $('body').append(countsModals);
         
         $('#counts-pnl').on('click', '.update-use-count-btn', function (e) {
-            $('#surgery-type-modal').modal('show');
+            $('#please-wait-modal').modal('show');
+
+            surgery.getMetrics(surgeryId, function (data) {
+                $('#please-wait-modal').modal('hide');
+
+                $('#surgery-metric-pnl').html(compiledSurgeryMetricTemplate(data));
+
+                $.each($('#surgery-metric-pnl select.form-control'), function (idx, dom) {
+                    var $select = $(dom);
+                    $select.val($select.data('original-value'));
+                });
+
+                $('#surgery-metric-pnl .select2').select2({ width: '300px' });
+
+                $('#surgery-type-modal').modal('show');
+            });
         });
+
+        $('#surgery-metric-pnl').on('change', '.question-answer', updateAnswerQuestions);
+
         $('#surgery-type-modal').on('click', '.update-use-count-btn', function (e) {
             updateSurgeryItemUseCounts();
         });
@@ -725,6 +746,17 @@ define([
             $row.remove();
         };
 
+        var updateAnswerQuestions = function (e) {
+            var answerId = $(this).val();
+            var $question = $(this).closest('.row');
+            var $child = $question.next();
+
+            $child.empty();
+
+            var $answer = $('.row[data-parent-id="' + answerId + '"]').clone();
+            $answer.removeClass('hidden').appendTo($child);
+        }
+
         var updateSurgeryItemUseCounts = function () {
             var surgeryType = $('#surgery-count-type').val();
             if (surgeryType == '') {
@@ -825,10 +857,12 @@ define([
             if (updatedSutures == null)
                 return false;
 
+            var metricAnswers = parseMetricAnswers();
+
             $('#select-counts-modal').modal('hide');
             $('#please-wait-modal').modal('show');
             surgery.updateItemUsedQuantity(surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, deletedSutures,
-                updatedAnswers, surgeryCpts, surgery.CountComments, surgeryType, function (data) {
+                updatedAnswers, surgeryCpts, surgery.CountComments, surgeryType, metricAnswers, function (data) {
                 window.location.reload();
             });
         };
@@ -869,6 +903,22 @@ define([
             if (!proceed) return null;
             return result;
         };
+
+        var parseMetricAnswers = function () {
+            var result = new Array();
+
+            $.each($('#surgery-metric-pnl .row'), function (idx, dom) {
+                var $dom = $(dom);
+                if ($dom.hasClass('hidden')) return;
+
+                result.push({
+                    ProcedureProfileMetricID: $dom.data('id'),
+                    AnswerText: $dom.find('.question-answer').val()
+                });
+            });
+
+            return result;
+        }
 
         var addSurgerySuture = function (e) {
             e.preventDefault();

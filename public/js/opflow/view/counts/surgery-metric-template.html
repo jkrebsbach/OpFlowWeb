@@ -1,0 +1,29 @@
+{{#each Metrics}}
+    <div class="row {{#if ParentMetricAnswerID}}hidden{{/if}}" data-id="{{ProcedureProfileMetricID}}" data-parent-id="{{ParentMetricAnswerID}}">
+        <div class="col-sm-6">{{QuestionText}}</div>
+        <div class="col-sm-6">
+            {{#ifvalue QuestionType value='TXT'}}
+            <textarea class="form-control question-answer">
+                {{SurgeryAnswer}}
+            </textarea>
+            {{/ifvalue}}
+            {{#ifvalue QuestionType value='SEL'}}
+            <select class="form-control question-answer" data-initial-value="{{SurgeryAnswer}}">
+                <option value=""></option>
+                {{#each SurgeryAnswers}}
+                <option value="{{ProcedureProfileMetricAnswerID}}">{{AnswerText}}</option>
+                {{/each}}
+            </select>
+            {{/ifvalue}}
+            {{#ifvalue QuestionType value='MULTI'}}
+            <select multiple="multiple" class="select2 question-answer" data-initial-value="{{SurgeryAnswer}}">
+                <option value=""></option>
+                {{#each SurgeryAnswers}}
+                <option value="{{ProcedureProfileMetricAnswerID}}" {{#if Selected}}selected="selected"{{/if}}>{{AnswerText}}</option>
+                {{/each}}
+            </select>
+            {{/ifvalue}}
+        </div>
+    </div>
+    <div class="child-panel"></div>
+{{/each}}

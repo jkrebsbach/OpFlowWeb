@@ -9,8 +9,9 @@ define(['jquery',
     'downloadjs',
     'opflow/model/administration',
     'opflow/model/specialty',
+    'opflow/model/cards',
         'text!opflow/view/data-export/list.html' ], 
-    function ($, hbr, select2, moment, datepicker, downloadjs, administration, specialty,
+    function ($, hbr, select2, moment, datepicker, downloadjs, administration, specialty, cards,
         listTemplate) {
 
         var compiledListTemplate = hbr.compile(listTemplate);
@@ -21,6 +22,7 @@ define(['jquery',
 
         $(".main-content-row").on("click", '.data-export-btn', exportData);
         $(".main-content-row").on("change", '.specialty-filter', specialtyChanged);
+        $(".main-content-row").on("change", '.user-filter', surgeonChanged);
 
         refreshPage();
     };
@@ -56,6 +58,14 @@ define(['jquery',
 
                     refreshSurgeon($specialty.val(), $surgeon);
                 });
+
+                $.each($('.surgeon-filter'), function (idx, dom) {
+                    var $surgeon = $(dom);
+                    var $tabPane = $surgeon.closest('.tab-pane');
+                    var $card = $tabPane.find('.card-filter');
+
+                    refreshCard($surgeon.val(), $card);
+                });
             });
     };
 
@@ -67,6 +77,7 @@ define(['jquery',
             var endDate = $container.find('.end-date').val();
             var specialtyId = $container.find('.specialty-filter').val();
             var userId = $container.find('.user-filter').val();
+            var cardId = $container.find('.card-filter').val();
             var itemId = $container.find('.item-filter').val();
             var locationId = $container.find('.location-filter').val();
             var cardCategoryId = $container.find('.card-category-filter').val();
@@ -81,7 +92,7 @@ define(['jquery',
             });
 
             $('#please-wait-modal').modal('show');
-            administration.getDataExport(startDate, endDate, specialtyId, userId,
+            administration.getDataExport(startDate, endDate, specialtyId, userId, cardId,
                 itemId, locationId, cardCategoryId, countType, includeColumns, exportType, function (data) {
                 $('#please-wait-modal').modal('hide');
 
@@ -116,6 +127,33 @@ define(['jquery',
                     value: user.UserID,
                     text: user.Title + ' ' + user.LastName + ', ' + user.FirstName
                 }));
+            });
+        };
+
+        var surgeonChanged = function (e) {
+            var $surgeon = $(this);
+            var $tabPane = $surgeon.closest('.tab-pane');
+            var $card = $tabPane.find('.card-filter');
+
+            refreshCard($surgeon.val(), $card);
+        };
+
+        var refreshCard = function (surgeonId, $card) {
+            $card.empty();
+            $card.append($('<option>', {
+                value: '',
+                text: 'Filter...'
+            }));
+
+            if (surgeonId == '') return;
+
+            cards.search(null, surgeonId, null, function (cards) {
+                $.each(cards, function (i, card) {
+                    $card.append($('<option>', {
+                        value: card.CardID,
+                        text: card.CardDescription
+                    }));
+                });
             });
         };
        

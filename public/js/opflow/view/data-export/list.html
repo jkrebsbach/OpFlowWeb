@@ -38,7 +38,7 @@
                         {{/each}}
                     </select>
                 </div>
-                <div class="col-sm-3">User</div>
+                <div class="col-sm-3">Surgeon</div>
                 <div class="col-sm-3">
                     <select class="form-control user-filter">
                         <option value="">Filter...</option>
@@ -46,12 +46,9 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-sm-3">Tray</div>
+                <div class="col-sm-3">Card</div>
                 <div class="col-sm-3">
-                    <select class="select2 item-filter" multiple="multiple">
-                        {{#each Trays}}
-                        <option value="{{ItemID}}">{{ItemDescription}}</option>
-                        {{/each}}
+                    <select class="select2 card-filter" multiple="multiple">
                     </select>
                 </div>
                 <div class="col-sm-3">Location</div>
@@ -65,6 +62,14 @@
                 </div>
             </div>
             <div class="row">
+                <div class="col-sm-3">Tray</div>
+                <div class="col-sm-3">
+                    <select class="select2 item-filter" multiple="multiple">
+                        {{#each Trays}}
+                        <option value="{{ItemID}}">{{ItemDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
                 <div class="col-sm-3">Count Type</div>
                 <div class="col-sm-3">
                     <select class="form-control count-type-filter">
@@ -282,7 +287,7 @@
                         {{/each}}
                     </select>
                 </div>
-                <div class="col-sm-3">User</div>
+                <div class="col-sm-3">Surgeon</div>
                 <div class="col-sm-3">
                     <select class="form-control user-filter">
                         <option value="">Filter...</option>
@@ -290,9 +295,9 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-sm-3">Supply</div>
+                <div class="col-sm-3">Card</div>
                 <div class="col-sm-3">
-                    <select class="supply-select2 item-filter" multiple="multiple">
+                    <select class="supply-select2 card-filter" multiple="multiple">
                     </select>
                 </div>
                 <div class="col-sm-3">Location</div>
@@ -306,6 +311,11 @@
                 </div>
             </div>
             <div class="row">
+                <div class="col-sm-3">Supply</div>
+                <div class="col-sm-3">
+                    <select class="supply-select2 item-filter" multiple="multiple">
+                    </select>
+                </div>
                 <div class="col-sm-3">Procedure Group</div>
                 <div class="col-sm-3">
                     <select class="form-control card-category-filter">
@@ -333,7 +343,7 @@
                         {{/each}}
                     </select>
                 </div>
-                <div class="col-sm-3">User</div>
+                <div class="col-sm-3">Surgeon</div>
                 <div class="col-sm-3">
                     <select class="form-control user-filter">
                         <option value="">Filter...</option>
@@ -341,6 +351,11 @@
                 </div>
             </div>
             <div class="row">
+                <div class="col-sm-3">Card</div>
+                <div class="col-sm-3">
+                    <select class="supply-select2 card-filter" multiple="multiple">
+                    </select>
+                </div>
                 <div class="col-sm-3">Tray</div>
                 <div class="col-sm-3">
                     <select class="select2 item-filter" multiple="multiple">
@@ -363,7 +378,7 @@
                         {{/each}}
                     </select>
                 </div>
-                <div class="col-sm-3">User</div>
+                <div class="col-sm-3">Surgeon</div>
                 <div class="col-sm-3">
                     <select class="form-control user-filter">
                         <option value="">Filter...</option>
@@ -371,6 +386,11 @@
                 </div>
             </div>            
             <div class="row">
+                <div class="col-sm-3">Card</div>
+                <div class="col-sm-3">
+                    <select class="supply-select2 card-filter" multiple="multiple">
+                    </select>
+                </div>
                 <div class="col-sm-3">Location</div>
                 <div class="col-sm-3">
                     <select class="form-control location-filter">

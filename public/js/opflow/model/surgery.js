@@ -393,6 +393,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        getMetrics: function (surgeryId, successCallback) {
+            opflowXhr.get('/api/surgery/metrics',
+                {
+                    surgeryId: surgeryId
+                },
+                successCallback
+            );
+        },
+
         getNewSurgerySetup: function(successCallback) {
             opflowXhr.get('/api/surgery/newSurgerySetup',
                 {
@@ -636,7 +645,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
         },
 
         updateItemUsedQuantity: function (surgeryId, updatedItemCounts, updatedInstrumentCounts, updatedProposedCounts, updatedSutures, deletedSutures,
-            updatedAnswers, surgeryCpts, countComments, surgeryType, successCallback) {
+            updatedAnswers, surgeryCpts, countComments, surgeryType, metricAnswers, successCallback) {
             opflowXhr.post(
                 '/api/surgery/updateCountsUsages?' + $.param(
                     {
@@ -651,7 +660,8 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     Answers: updatedAnswers,
                     SurgeryCpts: surgeryCpts,
                     CountComments: countComments,
-                    SurgeryType: surgeryType
+                    SurgeryType: surgeryType,
+                    MetricAnswers: metricAnswers
                 },
                 successCallback
             );
