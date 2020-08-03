@@ -13,7 +13,7 @@
                 {{/each}}
             </select>
             {{/ifvalue}}
-            {{#ifvalue QuestionType value='MULTI'}}
+            {{#ifvalue QuestionType value='MANY'}}
             <select multiple="multiple" class="select2 question-answer" data-initial-value="{{SurgeryAnswer}}">
                 <option value=""></option>
                 {{#each SurgeryAnswers}}
