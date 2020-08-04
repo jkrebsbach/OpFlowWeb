@@ -919,10 +919,11 @@ define([
 
             $.each($('#surgery-metric-pnl .surgery-metrics .surgery-metric'), function (idx, dom) {
                 var $dom = $(dom);
+                var answerText = $dom.find('.question-answer').val().toString();
                 
                 result.push({
                     ProcedureProfileMetricID: $dom.data('id'),
-                    AnswerText: $dom.find('.question-answer').val()
+                    AnswerText: answerText
                 });
             });
 
