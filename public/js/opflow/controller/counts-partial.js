@@ -83,7 +83,7 @@ define([
                 $('#surgery-type-modal').modal('show');
 
                 $('#surgery-metric-pnl').html(compiledSurgeryMetricTemplate(data));
-                $('#surgery-metric-pnl .surgery-metric .select2').select2({ width: '300px' });
+                $('#surgery-metric-pnl .surgery-metrics .select2').select2({ width: '300px' });
 
                 $.each($('#surgery-metric-pnl select.initializable'), function (idx, dom) {
                     var $select = $(dom);
