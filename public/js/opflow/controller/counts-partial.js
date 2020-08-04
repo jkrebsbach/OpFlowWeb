@@ -83,14 +83,7 @@ define([
                 $('#surgery-type-modal').modal('show');
 
                 $('#surgery-metric-pnl').html(compiledSurgeryMetricTemplate(data));
-                $('#surgery-metric-pnl .select2').select2({ width: '300px' });
-
-                $.each($('#surgery-metric-pnl .surgery-metric'), function (idx, dom) {
-                    var $metric = $(dom);
-                    var parentMetricAnswerID = $metric.data('parent-id');
-
-                    if (parentMetricAnswerID != '') $metric.addClass('hidden');
-                });
+                $('#surgery-metric-pnl .surgery-metric .select2').select2({ width: '300px' });
 
                 $.each($('#surgery-metric-pnl select.initializable'), function (idx, dom) {
                     var $select = $(dom);
@@ -768,9 +761,10 @@ define([
 
             if (answerId == '') return;
 
-            var $answer = $('.surgery-metric[data-parent-id="' + answerId + '"]').clone();
+            var $answer = $('.child-metrics .surgery-metric[data-parent-id="' + answerId + '"]').clone();
 
-            $answer.removeClass('hidden').appendTo($child);
+            $answer.appendTo($child);
+            $child.find('.select2').select2({ width: '300px' });
         }
 
         var updateSurgeryItemUseCounts = function () {
