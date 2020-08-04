@@ -917,10 +917,9 @@ define([
         var parseMetricAnswers = function () {
             var result = new Array();
 
-            $.each($('#surgery-metric-pnl .row'), function (idx, dom) {
+            $.each($('#surgery-metric-pnl .surgery-metrics .surgery-metric'), function (idx, dom) {
                 var $dom = $(dom);
-                if ($dom.hasClass('hidden')) return;
-
+                
                 result.push({
                     ProcedureProfileMetricID: $dom.data('id'),
                     AnswerText: $dom.find('.question-answer').val()
