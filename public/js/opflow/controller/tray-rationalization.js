@@ -227,6 +227,7 @@ define(['jquery',
         $('#venn').on('change', '.venn-tray-log', loadVenn);
         $('#venn').on('click', '.add-venn-tray-btn', addVennTray);
         $('#venn').on('click', '.remove-venn-tray-btn', removeVennTray);
+        $('#venn').on('click', '#tray-venn-export', exportVennTray);
 
         $('#tray-comparison-header').on('click', '.detail-add-compare-btn', addComparisonLine);
         $('#tray-comparison-header').on('click', '.detail-remove-compare-btn', removeComparisonLine);
@@ -2210,28 +2211,34 @@ define(['jquery',
             });
         };
 
-        var loadVenn = function() {
+        var exportVennTray = function (e) {
             var proposedTrayId = $('.configure-tray-select').val();
-            var vennTrays = new Array();
-
             if (proposedTrayId == '' || proposedTrayId == null)
                 return;
 
-            $.each($('.venn-tray-row'), function (idx, dom) {
-                var $row = $(dom);
-                var trayId = $row.find('.venn-tray-choice').val();
-                var trayLogId = $row.find('.venn-tray-log').val();
+            var vennTrays = selectedVennTrays();
 
-                if (trayId != '') {
-                    vennTrays.push({
-                        TrayType: $row.find('.venn-tray-type').val(),
-                        TrayLogID: trayLogId,
-                        TrayID: trayId
-                    });
-                }
+            if (vennTrays.length == 0) {
+                return;
+            }
+
+            trayRationalization.exportTrayRationalizationOverlap(proposedTrayId, vennTrays, function (data) {
+                var proposedName = $('.configure-tray-select option:selected').text().trim();
+                var filename = proposedName + ' Venn Diagram.csv';
+                var contentType = 'data: application/csv';
+                download(data, filename, contentType);
             });
-            
+
+        };
+
+        var loadVenn = function() {
+            var proposedTrayId = $('.configure-tray-select').val();
+            if (proposedTrayId == '' || proposedTrayId == null)
+                return;
+
             $('#venn-canvas').find('.venn-data,.venn-header').remove();
+
+            var vennTrays = selectedVennTrays();
 
             if (vennTrays.length == 0) {
                 $('#venn-summary').html('Please select a card or tray for analysis');
@@ -2245,6 +2252,24 @@ define(['jquery',
                 vennProposedString(1250, data.Trays, 'venn-data venn-tray');
                 vennProposedString(800, data.Shared, 'venn-data venn-shared');
             });
+        };
+
+        var selectedVennTrays = function () {
+            var vennTrays = new Array();
+            $.each($('.venn-tray-row'), function (idx, dom) {
+                var $row = $(dom);
+                var trayId = $row.find('.venn-tray-choice').val();
+                var trayLogId = $row.find('.venn-tray-log').val();
+
+                if (trayId != '') {
+                    vennTrays.push({
+                        TrayType: $row.find('.venn-tray-type').val(),
+                        TrayLogID: trayLogId,
+                        TrayID: trayId
+                    });
+                }
+            });
+            return vennTrays;
         };
 
         var vennProposedString = function(x, trays, className) {

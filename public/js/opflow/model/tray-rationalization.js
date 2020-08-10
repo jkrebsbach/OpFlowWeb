@@ -532,6 +532,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        exportTrayRationalizationOverlap: function (trayProposalId, trays, successCallback) {
+            opflowXhr.post(
+                '/api/trayproposal/trayRationalizationOverlap/csv?' + $.param({
+                    trayProposalId: trayProposalId
+                }),
+                {
+                    Trays: trays
+                },
+                successCallback
+            );
+        },
         
         addCaseAudit: function (trayProposalId, surgeries, target, successCallback) {
             opflowXhr.post(
