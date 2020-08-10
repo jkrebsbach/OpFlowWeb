@@ -20,7 +20,7 @@
                 </select>
                 {{/ifvalue}}
                 {{#ifvalue QuestionType value='MANY'}}
-                <select multiple="multiple" class="select2 question-answer">
+                <select multiple="multiple" class="select2 question-answer initializable">
                     <option value=""></option>
                     {{#each SurgeryAnswers}}
                     <option value="{{ProcedureProfileMetricAnswerID}}" {{#if Selected}} selected="selected" {{/if}}>{{AnswerText}}</option>
@@ -55,7 +55,7 @@
                 </select>
                 {{/ifvalue}}
                 {{#ifvalue QuestionType value='MANY'}}
-                <select multiple="multiple" class="select2 question-answer">
+                <select multiple="multiple" class="select2 question-answer initializable">
                     <option value=""></option>
                     {{#each SurgeryAnswers}}
                     <option value="{{ProcedureProfileMetricAnswerID}}" {{#if Selected}} selected="selected" {{/if}}>{{AnswerText}}</option>
