@@ -299,6 +299,7 @@ define([
 
                 var itemId = $('#new-card-item-id').val();
                 var itemName = $('#new-card-item-name').val();
+                var itemType = $('#new-card-item-type').val();
 
                 if ($(this).data('mode') == 'new')
                     itemId = null;
@@ -309,6 +310,7 @@ define([
                     cardId,
                     itemId,
                     itemName,
+                    itemType,
                     $('#new-card-item-open-qty').val(),
                     $('#new-card-item-hold-qty').val(),
                     function(data) {
@@ -392,6 +394,8 @@ define([
         var $newCardItemSelect = $('#new-card-item-id');
 
         $addItemModal.modal('show');
+
+        $('#new-card-item-type').val(itemType);
 
         $newCardItemSelect.find('option').remove();
 
