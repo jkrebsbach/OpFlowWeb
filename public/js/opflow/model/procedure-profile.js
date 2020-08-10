@@ -88,6 +88,16 @@ define([
                 );
             },
 
+            getSurgeonPreferences: function (procedureProfileId, successCallback) {
+                opflowXhr.get(
+                    '/api/procedureProfile/surgeonPreferences',
+                    {
+                        procedureProfileId: procedureProfileId
+                    },
+                    successCallback
+                );
+            },
+
             saveProcedureProfile: function (procedureProfileId, profileName, locationFilter, cardCategories, specialtyId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/procedureProfile?' + $.param({
