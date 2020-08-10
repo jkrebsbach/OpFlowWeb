@@ -92,6 +92,12 @@ define(['jquery',
                 }
 
                 var parentAnswer = _.find(parentMetric.Answers, { ProcedureProfileMetricAnswerID: metric.ParentMetricAnswerID });
+
+                var parentAnswer = _.find(parentMetric.Answers, { ProcedureProfileMetricAnswerID: metric.ParentMetricAnswerID });
+                if (parentAnswer == null) {
+                    return;
+                }
+
                 if (parentAnswer.ChildQuestions == null) {
                     parentAnswer.ChildQuestions = new Array();
                 }
