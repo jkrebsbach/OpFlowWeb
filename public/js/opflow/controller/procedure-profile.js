@@ -121,6 +121,7 @@ define([
             $('#add-comparable-instrument-modal').on('click', '.save-comparable-btn', saveAddComparableInstrument);
             $('#add-comparable-instrument-modal').on('click', '.create-new-comparable-btn', showCreateComparable);
             $('#add-tray-modal').on('click', '#save-tray-btn', importTray);
+            $('#add-tray-group-modal').on('click', '#save-tray-group-btn', importTrayGroup);
             $('#import-tray-modal').on('click', '#import-tray-btn', importTrayCsv);
 
             $('#root-procedure').on('click', '.delete-procedure', deleteProcedure);
@@ -135,6 +136,7 @@ define([
             $('#root-required').on('click', '.sort-arrow', sortRequired);
 
             $('#root-tray').on('click', '.add-tray-btn', showImportTrayModal);
+            $('#root-tray').on('click', '.add-tray-group-btn', showImportTrayGroupModal);
             $('#root-tray').on('click', '.import-tray-btn', showImportFileModal);
             $('#root-tray').on('click', '.import-sample-btn', downloadImportSample);
             $('#root-tray').on('click', '.delete-item', deleteTrayItem);
@@ -801,6 +803,23 @@ define([
             });
         };
 
+        var showImportTrayGroupModal = function (e) {
+            e.preventDefault();
+
+            $('#add-tray-group-modal').modal('show');
+
+            var $tray = $('#add-tray-group-select');
+            $tray.empty();
+
+            item.find('tray-group', null, null, function (data) {
+                var option = '';
+                for (var i = 0; i < data.length; i++) {
+                    option += '<option value="' + data[i].ItemID + '">' + data[i].ItemDescription + '</option>';
+                }
+                $tray.append(option);
+            });
+        };
+
         var showImportFileModal = function (e) {
             e.preventDefault();
 
@@ -1318,6 +1337,16 @@ define([
             $('#add-tray-modal').modal('hide');
             
             procedureProfile.addProcedureProfileTray(procedureProfileId, trayItemId, function (data) {
+                refreshPage();
+            });
+        };
+
+        var importTrayGroup = function () {
+            var trayGroupId = $('#add-tray-group-select').val();
+
+            $('#add-tray-group-modal').modal('hide');
+
+            procedureProfile.addProcedureProfileTrayGroup(procedureProfileId, trayGroupId, function (data) {
                 refreshPage();
             });
         };

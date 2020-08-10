@@ -174,11 +174,11 @@ define([
                 );
             },
 
-            addProcedureProfileTray: function (procedureProfileId, trayItemId, successCallback) {
+            addProcedureProfileTrayGroup: function (procedureProfileId, trayGroupId, successCallback) {
                 opflowXhr.put(
-                    '/api/procedureProfile/procedureProfileTray?' + $.param({
+                    '/api/procedureProfile/procedureProfileTrayGroup?' + $.param({
                         ProcedureProfileID: procedureProfileId,
-                        TrayItemId: trayItemId
+                        TrayGroupID: trayGroupId
                     }),
                     {
                     },
