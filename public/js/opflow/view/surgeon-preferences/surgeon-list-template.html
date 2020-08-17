@@ -18,6 +18,7 @@
                 <tr>
                     <th>Tray Name</th>
                     <th>Instrument Name</th>
+                    <th>Quantity</th>
                     <th>Avg Usage</th>
                     <th>Peer Usage</th>
                     <th>Baseline Usage</th>
@@ -25,21 +26,22 @@
             </thead>
             <tbody>
                 {{#each SurgeonPreferences.VendorTrays}}
-                <tr>
+                <tr style="font-weight: bold;">
                     <td>{{TrayName}}</td>
-                    <td>(# tray opens per # cases)</td>
+                    <td colspan="2">(# tray opens per # cases)</td>
                     <td>({{PersonalOpen}} of {{PersonalCases}})</td>
                     <td>({{PeerOpen}} of {{PeerCases}})</td>
                     <td>({{BaselineOpen}} of {{BaselineCases}})</td>
                 </tr>
                 {{#each Instruments}}
-                <tr>
-                    <td></td>
-                    <td>{{ItemName}}</td>
-                    <td>{{formatNumber AvgUsage 2}}</td>
-                    <td>{{formatNumber PeerUsage 2}}</td>
-                    <td>{{formatNumber BaselineUsage 2}}</td>
-                </tr>
+            <tr>
+                <td></td>
+                <td>{{ItemName}}</td>
+                <td>{{ItemQty}}</td>
+                <td>{{formatNumber AvgUsage 2}}</td>
+                <td>{{formatNumber PeerUsage 2}}</td>
+                <td>{{formatNumber BaselineUsage 2}}</td>
+            </tr>
                 {{/each}}
                 {{/each}}
             </tbody>
@@ -50,6 +52,7 @@
             <thead>
                 <tr>
                     <th>Supply Name</th>
+                    <th>Quantity</th>
                     <th>Avg Usage</th>
                     <th>Peer Usage</th>
                     <th>Baseline Usage</th>
@@ -59,6 +62,7 @@
                 {{#each SurgeonPreferences.Supplies}}
                 <tr>
                     <td>{{ItemName}}</td>
+                    <td>{{ItemQty}}</td>
                     <td>{{formatNumber AvgUsage 2}}</td>
                     <td>{{formatNumber PeerUsage 2}}</td>
                     <td>{{formatNumber BaselineUsage 2}}</td>
@@ -73,6 +77,7 @@
                 <tr>
                     <th>Tray Name</th>
                     <th>Instrument Name</th>
+                    <th>Quantity</th>
                     <th>Avg Usage</th>
                     <th>Peer Usage</th>
                     <th>Baseline Usage</th>
@@ -80,9 +85,9 @@
             </thead>
             <tbody>
                 {{#each SurgeonPreferences.InternalTrays}}
-                <tr>
+                <tr style="font-weight: bold;">
                     <td>{{TrayName}}</td>
-                    <td>(# tray opens per # cases)</td>
+                    <td colspan="2">(# tray opens per # cases)</td>
                     <td>({{PersonalOpen}} of {{PersonalCases}})</td>
                     <td>({{PeerOpen}} of {{PeerCases}})</td>
                     <td>({{BaselineOpen}} of {{BaselineCases}})</td>
@@ -91,6 +96,7 @@
                 <tr>
                     <td></td>
                     <td>{{ItemName}}</td>
+                    <td>{{ItemQty}}</td>
                     <td>{{formatNumber AvgUsage 2}}</td>
                     <td>{{formatNumber PeerUsage 2}}</td>
                     <td>{{formatNumber BaselineUsage 2}}</td>
