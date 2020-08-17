@@ -19,11 +19,20 @@ Trays
         {{#each SurgeonPreferences.VendorTrays}}
         <tr>
             <td>{{TrayName}}</td>
+            <td>(# tray opens per # cases)</td>
+            <td>({{PersonalOpen}} of {{PersonalCases}})</td>
+            <td>({{PeerOpen}} of {{PeerCases}})</td>
+            <td>({{BaselineOpen}} of {{BaselineCases}})</td>
+        </tr>
+        {{#each Instruments}}
+        <tr>
+            <td></td>
             <td>{{ItemName}}</td>
             <td>{{formatNumber AvgUsage 2}}</td>
             <td>{{formatNumber PeerUsage 2}}</td>
             <td>{{formatNumber BaselineUsage 2}}</td>
         </tr>
+        {{/each}}
         {{/each}}
     </tbody>
 </table>
@@ -65,11 +74,20 @@ Internal Trays
         {{#each SurgeonPreferences.InternalTrays}}
         <tr>
             <td>{{TrayName}}</td>
+            <td>(# tray opens per # cases)</td>
+            <td>({{PersonalOpen}} of {{PersonalCases}})</td>
+            <td>({{PeerOpen}} of {{PeerCases}})</td>
+            <td>({{BaselineOpen}} of {{BaselineCases}})</td>
+        </tr>
+        {{#each Instruments}}
+        <tr>
+            <td></td>
             <td>{{ItemName}}</td>
             <td>{{formatNumber AvgUsage 2}}</td>
             <td>{{formatNumber PeerUsage 2}}</td>
             <td>{{formatNumber BaselineUsage 2}}</td>
         </tr>
+        {{/each}}
         {{/each}}
     </tbody>
 </table>
