@@ -23,6 +23,7 @@ define([
     'text!opflow/view/counts/case-counts-assign-profile.html',
     'text!opflow/view/counts/counts-select-approval.html',
     'text!opflow/view/counts/surgery-metric-template.html',
+    'text!opflow/view/surgeon-preferences/surgeon-list-template.html',
     'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
     'text!opflow/view/tray-rationalization/tray-approval-template.html'
 ], function ($, hbr, slider, trayRationalizationPartial, item, cards, itemRationalization, surgery, trayRationalization,
@@ -37,7 +38,8 @@ define([
     usageSliderTemplate,
     traySchedulingAssignProfile,
     countApprovalTemplate,
-    surgeryMetricTemplate,
+        surgeryMetricTemplate,
+    preferenceSummaryTemplate,
     auditSearchModal,
     approvalTemplate) {
 
@@ -63,6 +65,7 @@ define([
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledCountApprovalTemplate = hbr.compile(countApprovalTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
+        var compiledSurgeonPreference = hbr.compile(preferenceSummaryTemplate);
         var compiledSurgeryMetricTemplate = hbr.compile(surgeryMetricTemplate);
 
         var reloadCountsModal = null;
@@ -248,8 +251,12 @@ define([
             surgery.getTrayAudits(surgeryId,
                 function (data) {
 
-                    $('#case-profile').html(compiledTrayQuestionsTemplate(data));
+                    // TODO - what was this all about?  can we get rid of it?
+                    //$('#case-profile').html(compiledTrayQuestionsTemplate(data));
+                    //$('#case-profile .select2').select2({ width: '300px' });
+                    $('#case-profile').html(compiledSurgeonPreference(data));
                     $('#case-profile .select2').select2({ width: '300px' });
+
                     $('#count-audit').html(compiledTrayAuditTemplate(data));
                     $('#count-audit .select2').select2({ width: '300px' });
 

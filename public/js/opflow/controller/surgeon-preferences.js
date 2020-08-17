@@ -17,7 +17,6 @@ define([
     surgeonListTemplate
 ) {
 
-        var _oppId = null;
         var _cardId = null;
 
         var compiledSummary = hbr.compile(preferenceSummaryTemplate);
@@ -28,14 +27,13 @@ define([
          * @return void
          */
         var init = function () {
-            _oppId = window.getParameterByName('oppId');
             _cardId = window.getParameterByName('cardId');
         
             refreshPage();
         };
 
         var refreshPage = function () {
-            procedureProfile.getSurgeonPreferences(_oppId, _cardId, function (data) {
+            procedureProfile.getSurgeonPreferences(_cardId, function (data) {
                 $('#preference-summary-pnl').html(compiledSummary(data));
                 
                 $('#preferences-pnl').html(compiledSurgeonList(data));
