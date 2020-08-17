@@ -6,18 +6,21 @@ define([
     'handlebars',
     'select2',
     'opflow/model/procedure-profile',
+    'text!opflow/view/surgeon-preferences/preference-summary-template.html',
     'text!opflow/view/surgeon-preferences/surgeon-list-template.html'
 ], function (
     $,
     hbr,
     select2,
-    procedureProfile,
+        procedureProfile,
+    preferenceSummaryTemplate,
     surgeonListTemplate
 ) {
 
         var _oppId = null;
         var _cardId = null;
 
+        var compiledSummary = hbr.compile(preferenceSummaryTemplate);
         var compiledSurgeonList = hbr.compile(surgeonListTemplate);
 
         /**
@@ -33,8 +36,8 @@ define([
 
         var refreshPage = function () {
             procedureProfile.getSurgeonPreferences(_oppId, _cardId, function (data) {
-                $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
-
+                $('#preference-summary-pnl').html(compiledSummary(data));
+                
                 $('#preferences-pnl').html(compiledSurgeonList(data));
                 $('#peer-pnl').html(compiledSurgeonList(data));
                 $('#baseline-pnl').html(compiledSurgeonList(data));
