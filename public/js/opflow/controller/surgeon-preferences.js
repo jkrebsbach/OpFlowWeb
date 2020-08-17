@@ -37,8 +37,6 @@ define([
                 $('#preference-summary-pnl').html(compiledSummary(data));
                 
                 $('#preferences-pnl').html(compiledSurgeonList(data));
-                $('#peer-pnl').html(compiledSurgeonList(data));
-                $('#baseline-pnl').html(compiledSurgeonList(data));
                 $('#variants-pnl').html(compiledSurgeonList(data));
             });
         };
