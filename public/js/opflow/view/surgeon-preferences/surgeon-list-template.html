@@ -20,9 +20,9 @@ Trays
         <tr>
             <td>{{TrayName}}</td>
             <td>{{ItemName}}</td>
-            <td>{{AvgUsage}}</td>
-            <td>{{PeerUsage}}</td>
-            <td>{{BaselineUsage}}</td>
+            <td>{{formatNumber AvgUsage 2}}</td>
+            <td>{{formatNumber PeerUsage 2}}</td>
+            <td>{{formatNumber BaselineUsage 2}}</td>
         </tr>
         {{/each}}
     </tbody>
@@ -42,9 +42,9 @@ Supplies
         {{#each SurgeonPreferences.Supplies}}
         <tr>
             <td>{{ItemName}}</td>
-            <td>{{AvgUsage}}</td>
-            <td>{{PeerUsage}}</td>
-            <td>{{BaselineUsage}}</td>
+            <td>{{formatNumber AvgUsage 2}}</td>
+            <td>{{formatNumber PeerUsage 2}}</td>
+            <td>{{formatNumber BaselineUsage 2}}</td>
         </tr>
         {{/each}}
     </tbody>
@@ -66,9 +66,9 @@ Internal Trays
         <tr>
             <td>{{TrayName}}</td>
             <td>{{ItemName}}</td>
-            <td>{{AvgUsage}}</td>
-            <td>{{PeerUsage}}</td>
-            <td>{{BaselineUsage}}</td>
+            <td>{{formatNumber AvgUsage 2}}</td>
+            <td>{{formatNumber PeerUsage 2}}</td>
+            <td>{{formatNumber BaselineUsage 2}}</td>
         </tr>
         {{/each}}
     </tbody>
