@@ -88,11 +88,12 @@ define([
                 );
             },
 
-            getSurgeonPreferences: function (procedureProfileId, successCallback) {
+            getSurgeonPreferences: function (procedureProfileId, cardId, successCallback) {
                 opflowXhr.get(
                     '/api/procedureProfile/surgeonPreferences',
                     {
-                        procedureProfileId: procedureProfileId
+                        procedureProfileId: procedureProfileId,
+                        cardId: cardId
                     },
                     successCallback
                 );

@@ -80,11 +80,6 @@
                             <em class="fa fa-envelope text-primary mr"></em>
                         </small>
                     </a>
-                    <a href="/surgeon-preferences.html?opp={{ProcedureProfileID}}" title="Surgeon Preferences">
-                        <small>
-                            <em class="fa fa-cog text-primary mr"></em>
-                        </small>
-                    </a>
                 </div>
                 <div>Category - {{ProcedureCategoryName}}</div>
                 <div>Owner - {{OwnerName}}</div>
@@ -139,6 +134,11 @@
                             <a href="#" class="card-rationalization" data-id="{{CardID}}" title="Rationalization report">
                                 <small>
                                     <em class="fa fa-history text-primary mr"></em>
+                                </small>
+                            </a>
+                            <a href="#" class="vendor-redirect" data-href="/surgeon-preferences.html?oppId={{ProcedureProfileID}}&cardId={{CardID}}" title="Surgeon Preferences">
+                                <small>
+                                    <em class="fa fa-cog text-primary mr"></em>
                                 </small>
                             </a>
                         </div>

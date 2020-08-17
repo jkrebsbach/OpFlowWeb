@@ -1,4 +1,93 @@
-surgeons
-{{#each this}}
-    Surgeon
+Tray Groups
+{{#each ProcedureProfile.TrayGroups}}
+{{this}}
+<br />
 {{/each}}
+<hr />
+Trays
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tray Name</th>
+            <th>Instrument Name</th>
+            <th>Avg Usage</th>
+            <th>Peer Usage</th>
+            <th>Baseline Usage</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each SurgeonPreferences.VendorTrays}}
+        <tr>
+            <td>{{TrayName}}</td>
+            <td></td>
+            <td>{{AvgUsage}}</td>
+            <td>{{PeerUsage}}</td>
+            <td>{{BaselineUsage}}</td>
+        </tr>
+        {{#each Instruments}}
+        <tr>
+            <td></td>
+            <td>{{InstrumentName}}</td>
+            <td>{{AvgUsage}}</td>
+            <td>{{PeerUsage}}</td>
+            <td>{{BaselineUsage}}</td>
+        </tr>
+        {{/each}}
+        {{/each}}
+    </tbody>
+</table>
+<hr />
+Supplies
+<table class="table">
+    <thead>
+        <tr>
+            <th>Supply Name</th>
+            <th>Avg Usage</th>
+            <th>Peer Usage</th>
+            <th>Baseline Usage</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each SurgeonPreferences.Supplies}}
+        <tr>
+            <td>{{ItemName}}</td>
+            <td>{{AvgUsage}}</td>
+            <td>{{PeerUsage}}</td>
+            <td>{{BaselineUsage}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<hr />
+Internal Trays
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tray Name</th>
+            <th>Instrument Name</th>
+            <th>Avg Usage</th>
+            <th>Peer Usage</th>
+            <th>Baseline Usage</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each SurgeonPreferences.InternalTrays}}
+        <tr>
+            <td>{{TrayName}}</td>
+            <td></td>
+            <td>{{AvgUsage}}</td>
+            <td>{{PeerUsage}}</td>
+            <td>{{BaselineUsage}}</td>
+        </tr>
+        {{#each Instruments}}
+        <tr>
+            <td></td>
+            <td>{{InstrumentName}}</td>
+            <td>{{AvgUsage}}</td>
+            <td>{{PeerUsage}}</td>
+            <td>{{BaselineUsage}}</td>
+        </tr>
+        {{/each}}
+        {{/each}}
+    </tbody>
+</table>

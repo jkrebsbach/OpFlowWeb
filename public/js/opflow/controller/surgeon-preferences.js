@@ -16,32 +16,35 @@ define([
 ) {
 
         var _oppId = null;
+        var _cardId = null;
 
         var compiledSurgeonList = hbr.compile(surgeonListTemplate);
 
-    /**
-     * Initialize the page.
-     * @return void
-     */
-    var init = function () {
-
-        _oppId = window.getParameterByName('opp');
+        /**
+         * Initialize the page.
+         * @return void
+         */
+        var init = function () {
+            _oppId = window.getParameterByName('oppId');
+            _cardId = window.getParameterByName('cardId');
         
-        refreshPage();
-    };
+            refreshPage();
+        };
 
-    var refreshPage = function () {
-        procedureProfile.getSurgeonPreferences(_oppId, function (data) {
-            $('#preferences-pnl').html(compiledSurgeonList(data));
-            $('#peer-pnl').html(compiledSurgeonList(data));
-            $('#baseline-pnl').html(compiledSurgeonList(data));
-            $('#variants-pnl').html(compiledSurgeonList(data));
-        });
-    };
+        var refreshPage = function () {
+            procedureProfile.getSurgeonPreferences(_oppId, _cardId, function (data) {
+                $('#procedure-profile-name').html(data.ProcedureProfile.ProcedureProfileName);
 
-    // Initialize the page.
-    init();
+                $('#preferences-pnl').html(compiledSurgeonList(data));
+                $('#peer-pnl').html(compiledSurgeonList(data));
+                $('#baseline-pnl').html(compiledSurgeonList(data));
+                $('#variants-pnl').html(compiledSurgeonList(data));
+            });
+        };
 
-    // Public API
-    return {};
+        // Initialize the page.
+        init();
+
+        // Public API
+        return {};
 });
