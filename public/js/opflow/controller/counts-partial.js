@@ -164,6 +164,11 @@ define([
         $('#tray-schedule-btn').on('click', trayAuditSelect);
         $('#surgeon-card-modal').on('click', '#save-card-btn', saveSurgeryCard);
 
+
+        $('#case-profile').on('click', '.add-pref-filter-btn', addProfileMetricFilter);
+        $('#case-profile').on('click', '.remove-pref-filter-btn', removeProfileMetricFilter);
+        $('#case-profile').on('change', '.surgeon-preference-filter', updateSurgeonPreferenceData);
+
         $('#consolidation').on('click', '.edit-btn', function (e) {
             e.preventDefault();
             var $tray = $(this).closest('tr');
@@ -506,6 +511,22 @@ define([
                 else
                     $itemRow.hide();
             });
+        };
+
+        var addProfileMetricFilter = function (e) {
+            e.preventDefault();
+
+            $('#surgeon-preference-filter-template-pnl').children().clone().appendTo('#surgeon-preference-filter-pnl');
+        };
+
+        var removeProfileMetricFilter = function (e) {
+            e.preventDefault();
+
+            $(this).closest('.surgeon-preference-filter').remove();
+        };
+
+        var updateSurgeonPreferenceData = function (e) {
+            alert('update filters');
         };
 
         var validateAudit = function (instrumentId, trayId, quantity) {

@@ -1,8 +1,32 @@
 <div id="surg-pref-question-filter">
-    Procedure Metrics:
+    Metric Filters:
     <a class="nav-link add-pref-filter-btn" href="#" title="Add Question Filter">
         <em class="fa fa-plus"></em>
     </a>
+</div>
+<div id="surgeon-preference-filter-pnl">
+</div>
+
+<div id="surgeon-preference-filter-template-pnl" class="hidden">
+    <div class="row surgeon-preference-filter">
+        <div class="col-sm-3">
+            <select class="preference-metric-filter form-control">
+                {{#each ProcedureProfileMetrics}}
+                <option value="{{MetricID}}">{{Text}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <select class="preference-answer-filter form-control">
+                <option value=""></option>
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <a class="nav-link remove-pref-filter-btn" href="#" title="Remove Question Filter">
+                <em class="fa fa-trash"></em>
+            </a>
+        </div>
+    </div>
 </div>
 
 <ul class="nav nav-tabs">
@@ -34,14 +58,14 @@
                     <td>({{BaselineOpen}} of {{BaselineCases}})</td>
                 </tr>
                 {{#each Instruments}}
-            <tr>
-                <td></td>
-                <td>{{ItemName}}</td>
-                <td>{{ItemQty}}</td>
-                <td>{{formatNumber AvgUsage 2}}</td>
-                <td>{{formatNumber PeerUsage 2}}</td>
-                <td>{{formatNumber BaselineUsage 2}}</td>
-            </tr>
+                <tr>
+                    <td></td>
+                    <td>{{ItemName}}</td>
+                    <td>{{ItemQty}}</td>
+                    <td>{{formatNumber AvgUsage 2}}</td>
+                    <td>{{formatNumber PeerUsage 2}}</td>
+                    <td>{{formatNumber BaselineUsage 2}}</td>
+                </tr>
                 {{/each}}
                 {{/each}}
             </tbody>
