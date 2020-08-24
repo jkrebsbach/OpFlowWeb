@@ -2,6 +2,7 @@
     <li class="active"><a data-toggle="tab" href="#tab-surg-pref-vendor">Trays</a></li>
     <li><a data-toggle="tab" href="#tab-surg-pref-supply">Supplies</a></li>
     <li><a data-toggle="tab" href="#tab-surg-pref-internal">Internal Trays</a></li>
+    <li><a data-toggle="tab" href="#tab-surg-pref-variants">Variants</a></li>
 </ul>
 
 <div class="tab-content">
@@ -98,5 +99,65 @@
                 {{/each}}
             </tbody>
         </table>
+    </div>
+    <div id="tab-surg-pref-variants">
+        {{#each Variants}}
+        <div class="variant-summary">
+            Hide This Variant:
+            <label class="switch switch-sm">
+                <input class="hide-variant-switch" type="checkbox">
+                <span></span>
+            </label>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Question</th>
+                        <th>Answer</th>
+                    </tr>
+                </thead>
+                {{#each Questions}}
+                <tbody>
+                    <tr>
+                        <td>{{QuestionText}}</td>
+                        <td>{{AnswerText}}</td>
+                    </tr>
+                </tbody>
+                {{/each}}
+            </table>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Tray Name</th>
+                        <th>Instrument Name</th>
+                        <th>Quantity</th>
+                        <th>Avg Usage</th>
+                        <th>Peer Usage</th>
+                        <th>Baseline Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each InternalTrays}}
+                    <tr style="font-weight: bold;">
+                        <td>{{TrayName}}</td>
+                        <td colspan="2">(# tray opens per # cases)</td>
+                        <td>({{PersonalOpen}} of {{PersonalCases}})</td>
+                        <td>({{PeerOpen}} of {{PeerCases}})</td>
+                        <td>({{BaselineOpen}} of {{BaselineCases}})</td>
+                    </tr>
+                    {{#each Instruments}}
+                    <tr>
+                        <td></td>
+                        <td>{{ItemName}}</td>
+                        <td>{{ItemQty}}</td>
+                        <td>{{formatNumber AvgUsage 2}}</td>
+                        <td>{{formatNumber PeerUsage 2}}</td>
+                        <td>{{formatNumber BaselineUsage 2}}</td>
+                    </tr>
+                    {{/each}}
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{/each}}
     </div>
 </div>
