@@ -7,14 +7,16 @@ define([
     'select2',
     'lodash',
     'opflow/model/procedure-profile',
+    'text!opflow/view/surgeon-preferences/surgeon-preferences-panel.html',
     'text!opflow/view/surgeon-preferences/surgeon-list-template.html'
 ], function (
-    $,
-    hbr,
-    select2,
-    lodash,
-    procedureProfile,
-    preferenceSummaryTemplate
+        $,
+        hbr,
+        select2,
+        lodash,
+        procedureProfile,
+        preferencePanelTemplate,
+        preferenceSummaryTemplate
 ) {
 
         var _cardId = null;
@@ -22,6 +24,7 @@ define([
 
         var _metrics = null;
 
+        var compiledPanel = hbr.compile(preferencePanelTemplate);
         var compiledSummary = hbr.compile(preferenceSummaryTemplate);
 
         /**
@@ -40,14 +43,27 @@ define([
 
             $('#case-profile').on('change', '.preference-metric-filter', metricQuestionChanged);
 
-            refreshPage(null);
+            loadPage();
+        };
+
+        var loadPage = function () {
+            if (_cardId == null) return;
+
+            procedureProfile.postSurgeonPreferences(_cardId, null, function (data) {
+                $('#case-profile').html(compiledPanel(data));
+                $('#surgeon-preference-data-pnl').html(compiledSummary(data));
+
+                _metrics = data.ProcedureProfileMetrics;
+            });
         };
 
         var refreshPage = function (answers) {
             if (_cardId == null) return;
 
+            $('#please-wait-modal').modal('show');
             procedureProfile.postSurgeonPreferences(_cardId, answers, function (data) {
-                $('#case-profile').html(compiledSummary(data));
+                $('#please-wait-modal').modal('hide');
+                $('#surgeon-preference-data-pnl').html(compiledSummary(data));
 
                 _metrics = data.ProcedureProfileMetrics;
             });
@@ -68,6 +84,7 @@ define([
             e.preventDefault();
 
             $(this).closest('.surgeon-preference-filter').remove();
+            updateSurgeonPreferenceData();
         };
 
         var metricQuestionChanged = function (e) {

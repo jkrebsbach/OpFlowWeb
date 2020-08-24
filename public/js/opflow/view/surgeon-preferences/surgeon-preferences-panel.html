@@ -1,0 +1,34 @@
+<div id="surg-pref-question-filter">
+    Metric Filters:
+    <a class="nav-link add-pref-filter-btn" href="#" title="Add Question Filter">
+        <em class="fa fa-plus"></em>
+    </a>
+</div>
+<div id="surgeon-preference-filter-pnl">
+</div>
+
+<div id="surgeon-preference-filter-template-pnl" class="hidden">
+    <div class="row surgeon-preference-filter">
+        <div class="col-sm-3">
+            <select class="preference-metric-filter form-control">
+                {{#each ProcedureProfileMetrics}}
+                <option value="{{ProcedureProfileMetricID}}">{{QuestionText}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <select class="preference-answer-filter form-control">
+                <option value=""></option>
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <a class="nav-link remove-pref-filter-btn" href="#" title="Remove Question Filter">
+                <em class="fa fa-trash"></em>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="surgeon-preference-data-pnl">
+
+</div>
