@@ -5,6 +5,7 @@ define([
     'jquery',
     'handlebars',
     'slider',
+    'opflow/controller/surgeon-preferences-partial',
     'opflow/controller/tray-rationalization-partial',
     'opflow/model/item',
     'opflow/model/cards',
@@ -23,10 +24,11 @@ define([
     'text!opflow/view/counts/case-counts-assign-profile.html',
     'text!opflow/view/counts/counts-select-approval.html',
     'text!opflow/view/counts/surgery-metric-template.html',
-    'text!opflow/view/surgeon-preferences/surgeon-list-template.html',
     'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
     'text!opflow/view/tray-rationalization/tray-approval-template.html'
-], function ($, hbr, slider, trayRationalizationPartial, item, cards, itemRationalization, surgery, trayRationalization,
+], function ($, hbr, slider,
+        surgeonPreferencesPartial, trayRationalizationPartial,
+        item, cards, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
     trayQuestionsTemplate,
@@ -39,7 +41,6 @@ define([
     traySchedulingAssignProfile,
     countApprovalTemplate,
         surgeryMetricTemplate,
-    preferenceSummaryTemplate,
     auditSearchModal,
     approvalTemplate) {
 
@@ -65,7 +66,6 @@ define([
         var compiledAuditSearch = hbr.compile(auditSearchModal);
         var compiledCountApprovalTemplate = hbr.compile(countApprovalTemplate);
         var compiledApprovalTemplate = hbr.compile(approvalTemplate);
-        var compiledSurgeonPreference = hbr.compile(preferenceSummaryTemplate);
         var compiledSurgeryMetricTemplate = hbr.compile(surgeryMetricTemplate);
 
         var reloadCountsModal = null;
@@ -158,16 +158,9 @@ define([
 
         $('#case-profile-modal').on('click', '#save-schedule-btn', assignCaseProfile);
 
-        $('#surgeon-preference-modal').on('click', '#save-preference-btn', saveSurgeonPreference);
-
         $('#card-btn').on('click', surgeryCardEdit);
         $('#tray-schedule-btn').on('click', trayAuditSelect);
         $('#surgeon-card-modal').on('click', '#save-card-btn', saveSurgeryCard);
-
-
-        $('#case-profile').on('click', '.add-pref-filter-btn', addProfileMetricFilter);
-        $('#case-profile').on('click', '.remove-pref-filter-btn', removeProfileMetricFilter);
-        $('#case-profile').on('change', '.surgeon-preference-filter', updateSurgeonPreferenceData);
 
         $('#consolidation').on('click', '.edit-btn', function (e) {
             e.preventDefault();
@@ -201,7 +194,6 @@ define([
         $selectCounts.on('click', '.export-configuration-btn', exportTrayProposal);
         $selectCounts.on('click', '.audit-complete-btn', completeTrayAudit);
         $selectCounts.on('click', '#select-profile-btn', scheduleCaseProfile);
-        $selectCounts.on('click', '#apply-preference-btn', selectSurgeonPreference);
         $selectCounts.on('click', '.remove-item-btn', removeItemCountNeeded);
         $selectCounts.on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
         $selectCounts.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
@@ -259,9 +251,7 @@ define([
                     // TODO - what was this all about?  can we get rid of it?
                     //$('#case-profile').html(compiledTrayQuestionsTemplate(data));
                     //$('#case-profile .select2').select2({ width: '300px' });
-                    $('#case-profile').html(compiledSurgeonPreference(data));
-                    $('#case-profile .select2').select2({ width: '300px' });
-
+                    
                     $('#count-audit').html(compiledTrayAuditTemplate(data));
                     $('#count-audit .select2').select2({ width: '300px' });
 
@@ -511,22 +501,6 @@ define([
                 else
                     $itemRow.hide();
             });
-        };
-
-        var addProfileMetricFilter = function (e) {
-            e.preventDefault();
-
-            $('#surgeon-preference-filter-template-pnl').children().clone().appendTo('#surgeon-preference-filter-pnl');
-        };
-
-        var removeProfileMetricFilter = function (e) {
-            e.preventDefault();
-
-            $(this).closest('.surgeon-preference-filter').remove();
-        };
-
-        var updateSurgeonPreferenceData = function (e) {
-            alert('update filters');
         };
 
         var validateAudit = function (instrumentId, trayId, quantity) {
@@ -1106,33 +1080,6 @@ define([
                 $('#case-profiles-pnl').html(compiledTraySchedulingAssignProfile(context));
             });
         };
-        var selectSurgeonPreference = function (e) {
-            e.preventDefault();
-
-            $('#surgeon-preference-modal').modal('show');
-            surgery.getSurgeryPreferences(surgeryId, function (data) {
-                var $preference = $('#surgeon-preference');
-
-                $preference.empty();
-                $.each(data.SurgeonPreferences, function (index, surgeonPreference) {
-                    $preference.append($('<option></option>').val(surgeonPreference.SurgeonPreferenceID)
-                        .html(surgeonPreference.PreferenceName));
-                    });
-            });
-        };
-        var saveSurgeonPreference = function (e) {
-            e.preventDefault();
-
-            var preferenceId = $('#surgeon-preference').val();
-            if (preferenceId == null || preferenceId == '') {
-                alert('Select surgeon preference');
-                return;
-            }
-
-            surgery.saveSurgeonPreference(surgeryId, preferenceId, function (data) {
-                window.location.reload();
-            });
-        };
         var surgeryCardEdit = function (e) {
             e.preventDefault();
             var $modal = $('#surgeon-card-modal');
@@ -1283,6 +1230,8 @@ define([
             surgery.getCardItemCounts(surgeryId,
                 function (data) {
                     surgery.map(data.Surgery);
+
+                    surgeonPreferencesPartial.init(surgery.CardID);
 
                     // reset sliders
                     slidersObjects = {};

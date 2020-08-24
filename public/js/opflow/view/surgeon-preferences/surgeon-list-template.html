@@ -12,7 +12,7 @@
         <div class="col-sm-3">
             <select class="preference-metric-filter form-control">
                 {{#each ProcedureProfileMetrics}}
-                <option value="{{MetricID}}">{{Text}}</option>
+                <option value="{{ProcedureProfileMetricID}}">{{QuestionText}}</option>
                 {{/each}}
             </select>
         </div>
@@ -75,7 +75,7 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Supply Name</th>
+                    <th>Supply Name (Cases)</th>
                     <th>Quantity</th>
                     <th>Avg Usage</th>
                     <th>Peer Usage</th>
@@ -87,9 +87,9 @@
                 <tr>
                     <td>{{ItemName}}</td>
                     <td>{{ItemQty}}</td>
-                    <td>{{formatNumber AvgUsage 2}}</td>
-                    <td>{{formatNumber PeerUsage 2}}</td>
-                    <td>{{formatNumber BaselineUsage 2}}</td>
+                    <td>{{formatNumber AvgUsage 2}} ({{PersonalCases}})</td>
+                    <td>{{formatNumber PeerUsage 2}} ({{PeerCases}})</td>
+                    <td>{{formatNumber BaselineUsage 2}} ({{BaselineCases}})</td>
                 </tr>
                 {{/each}}
             </tbody>

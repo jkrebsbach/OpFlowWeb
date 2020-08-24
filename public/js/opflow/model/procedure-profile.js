@@ -88,11 +88,13 @@ define([
                 );
             },
 
-            getSurgeonPreferences: function (cardId, successCallback) {
-                opflowXhr.get(
-                    '/api/procedureProfile/surgeonPreferences',
-                    {
+            postSurgeonPreferences: function (cardId, answers, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/surgeonPreferences?' + $.param({
                         cardId: cardId
+                    }),
+                    {
+                        answers: answers
                     },
                     successCallback
                 );
