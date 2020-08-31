@@ -23,10 +23,10 @@
                         Cost
                     </div>
                     <div class="col col-1 col-lg-1">
-                        Flow
+                        Tray Count
                     </div>
                     <div class="col col-1 col-lg-1">
-                        Metrics
+                        Peel Pack Count
                     </div>
                     <div class="col col-1 col-lg-2">
                         Sources
@@ -56,10 +56,10 @@
                             ${{this.Cost}}
                         </div>
                         <div class="col col-1 col-lg-1">
-                            <em class="fa fa-check text-success"></em>
+                            {{this.TrayCount}}
                         </div>
                         <div class="col col-1 col-lg-1">
-                            <em class="fa fa-check text-success"></em>
+                            {{this.PeelPackCount}}
                         </div>
                         <div class="col col-1 col-lg-2">
                             {{#each this.Sources}}
