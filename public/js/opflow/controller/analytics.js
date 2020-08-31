@@ -21,6 +21,7 @@ define([
     'text!opflow/view/analytics/tray-consolidation-template.html',
     'text!opflow/view/analytics/tray-consolidation-list.html',
     'text!opflow/view/analytics/tray-rationalization-template.html',
+    'text!opflow/view/analytics/tray-reduction-summary-template.html',
     'text!opflow/view/analytics/vendor-tray-rationalization-template.html',
     'text!opflow/view/analytics/tray-scope-template.html',
     'text!opflow/view/analytics/supply-cost-template.html',
@@ -63,7 +64,8 @@ define([
         countDistributionSummary,
     trayConsolidationTemplate,
     trayConsolidationList,
-    trayRationalizationTemplate,
+        trayRationalizationTemplate,
+        trayReductionSummaryTemplate,
     vendorTrayRationalizationTemplate,
     trayScopeTemplate,
     supplyCostTemplate,
@@ -98,7 +100,8 @@ define([
     var compiledTrayConsolidation = hbr.compile(trayConsolidationTemplate);
     var compiledTrayConsolidationList = hbr.compile(trayConsolidationList);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
-    var compiledVendorTrayRationalization = hbr.compile(vendorTrayRationalizationTemplate);
+        var compiledVendorTrayRationalization = hbr.compile(vendorTrayRationalizationTemplate);
+        var compiledTrayReductionSummary = hbr.compile(trayReductionSummaryTemplate);
     var compiledTrayScope = hbr.compile(trayScopeTemplate);
     var compiledSupplyCost = hbr.compile(supplyCostTemplate);
     var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
@@ -142,11 +145,12 @@ define([
                     { ReportID: 11, Name: "Count Summary", Description: "Use to determine how many counts have been performed for OPP and rationalization" },
                     { ReportID: 12, Name: "Tray Consolidation", Description: "Use to create consolidation plan" },
                     { ReportID: 13, Name: "Tray Rationalization", Description: "Use to see which trays need to be rationalized" },
-                    { ReportID: 14, Name: "Tray Scope Report", Description: "Use in consolidation to see which cards certain trays are on and rationalization to see the spread of counts across cards" },
-                    { ReportID: 15, Name: "Instrument Usage", Description: "Use to see usage over multiple cases" },
-                    { ReportID: 16, Name: "Tray Concordance Report", Description: "Use to compare instrument usages in trays across surgeons" },
-                    { ReportID: 17, Name: "Card Instrument Redundancy", Description: "Use to decide if instruments can be taken off trays commonly used together" },
-                    { ReportID: 18, Name: "Excess Inventory for Finalized Trays", Description: "Used to show total proposed instruments to remove from trays" }
+                    { ReportID: 14, Name: "Tray Reduction Summary", Description: "Use to show potential tray reduction and finished count studies of those trays" },
+                    { ReportID: 15, Name: "Tray Scope Report", Description: "Use in consolidation to see which cards certain trays are on and rationalization to see the spread of counts across cards" },
+                    { ReportID: 16, Name: "Instrument Usage", Description: "Use to see usage over multiple cases" },
+                    { ReportID: 17, Name: "Tray Concordance Report", Description: "Use to compare instrument usages in trays across surgeons" },
+                    { ReportID: 18, Name: "Card Instrument Redundancy", Description: "Use to decide if instruments can be taken off trays commonly used together" },
+                    { ReportID: 19, Name: "Excess Inventory for Finalized Trays", Description: "Used to show total proposed instruments to remove from trays" }
                 ]
             },
             {
@@ -196,6 +200,7 @@ define([
             renderSupplyCount(data);
             renderCountDistribution(data);
             renderTrayConsolidation(data);
+            renderTrayReductionSummary(data);
             renderTrayRationalization(data);
             renderVendorTrayRationalization(data);
             renderTrayScope(data);
@@ -716,16 +721,6 @@ define([
             }
         };
 
-        var renderTrayConsolidation = function (data) {
-            var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
-            $report.html(compiledTrayConsolidation(data.Parameters));
-            $report.find('.select2').select2({ width: '400px' });
-
-            $report.on('click', '.run-report', renderTrayConsolidationData);
-            $report.on('click', '.group-collapse', collapseConsolidationRows);
-            $report.on('click', '.download-consolidation', downloadConsolidation);
-        };
-
         var collapseConsolidationRows = function (e) {
             e.preventDefault();
 
@@ -781,6 +776,16 @@ define([
             } else {
                 $icon.addClass('fa-chevron-up').removeClass('fa-chevron-down');
             }
+        };
+
+        var renderTrayConsolidation = function (data) {
+            var $report = $('#report-content').find('.embedded-report[data-report="Tray Consolidation"]');
+            $report.html(compiledTrayConsolidation(data.Parameters));
+            $report.find('.select2').select2({ width: '400px' });
+
+            $report.on('click', '.run-report', renderTrayConsolidationData);
+            $report.on('click', '.group-collapse', collapseConsolidationRows);
+            $report.on('click', '.download-consolidation', downloadConsolidation);
         };
 
         var renderTrayConsolidationData = function () {
@@ -919,6 +924,42 @@ define([
                     var contentType = 'data: application/csv';
                     download(data, filename, contentType);
                 });
+        };
+
+        var renderTrayReductionSummary = function (data) {
+            var $report = $('#report-content').find('.embedded-report[data-report="Tray Reduction Summary"]');
+            $report.html(compiledTrayReductionSummary(data.Parameters));
+            $report.find('.select2').select2({ width: '400px' });
+
+            $report.on('click', '.run-report', renderTrayReductionSummaryData);
+        };
+
+        var renderTrayReductionSummaryData = function () {
+            var $target = $(this);
+            var $report = $('#report-content').find('.embedded-report[data-report="Tray Reduction Summary"]');
+            var specialtyId = $report.find('.rationalization-specialty').val();
+            
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.trayReductionSummary(specialtyId,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#tray-reduction-summary');
+                        $report.html(compiledReportOutputTemplate( data ));
+                    });
+            } else {
+                analytics.trayReductionSummaryExport(specialtyId,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Tray Reduction Summary.' + type;
+                        var contentType = 'data: application/' + type;
+                        download(data, filename, contentType);
+                    });
+            }
         };
 
     var renderTrayRationalization = function(data) {

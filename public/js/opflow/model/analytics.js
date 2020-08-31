@@ -111,6 +111,17 @@ define([
             );
         },
 
+        trayReductionSummary: function (specialtyId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/trayReductionSummary',
+                {
+                    specialtyId: specialtyId,
+                    
+                },
+                successCallback
+            );
+        },
+
         trayRationalization: function (specialtyId, surgeonId, trayId, cardCategoryId, cardId, minSize, order,
             fieldCase, fieldInstrument, fieldUsage, fieldTray, answers, successCallback) {
             opflowXhr.post(
@@ -494,6 +505,17 @@ define([
                     procedureGroup: procedureGroup,
                     group: group,
                     Timezone: - 1 * (new Date().getTimezoneOffset())
+                },
+                successCallback
+            );
+        },
+
+        trayReductionSummaryExport: function (specialtyId, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/trayReductionSummary/' + type,
+                {
+                    specialtyId: specialtyId,
+
                 },
                 successCallback
             );
