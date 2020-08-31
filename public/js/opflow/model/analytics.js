@@ -515,6 +515,7 @@ define([
                 '/api/analytics/trayReductionSummary/' + type,
                 {
                     specialtyId: specialtyId,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
 
                 },
                 successCallback
