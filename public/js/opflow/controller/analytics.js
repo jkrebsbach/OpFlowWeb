@@ -984,6 +984,7 @@ define([
         var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
         var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
         var trayId = $trayRationalization.find('.rationalization-tray').val();
+        var trayType = $trayRationalization.find('.rationalization-tray-type').val();
         var cardCategoryId = $trayRationalization.find('.rationalization-card-category').val();
         var cardId = null;
         var minSize = $trayRationalization.find('.rationalization-min-size').val();
@@ -1000,6 +1001,7 @@ define([
             analytics.trayRationalization(specialtyId,
                 surgeonId,
                 trayId,
+                trayType,
                 cardCategoryId,
                 cardId,
                 minSize,
@@ -1019,6 +1021,7 @@ define([
             analytics.trayRationalizationExport(specialtyId,
                 surgeonId,
                 trayId,
+                trayType,
                 cardCategoryId,
                 cardId,
                 minSize,
@@ -1395,6 +1398,7 @@ define([
         var surgeonId = $vendorConcordanceReport.find('.rationalization-surgeon').val();
         var procedureId = $vendorConcordanceReport.find('.rationalization-procedure').val();
         var trayId = $vendorConcordanceReport.find('.rationalization-tray').val();
+        var trayType = $vendorConcordanceReport.find('.rationalization-tray-type').val();
         var cardCategoryId = $vendorConcordanceReport.find('.rationalization-card-category').val();
         var cardId = $vendorConcordanceReport.find('.rationalization-card').val();
         var instruments = $vendorConcordanceReport.find('.rationalization-instrument').val();
@@ -1411,6 +1415,7 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
+                trayType,
                 cardCategoryId,
                 cardId,
                 instruments,
@@ -1432,6 +1437,7 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
+                trayType,
                 cardCategoryId,
                 cardId,
                 instruments,

@@ -122,7 +122,7 @@ define([
             );
         },
 
-        trayRationalization: function (specialtyId, surgeonId, trayId, cardCategoryId, cardId, minSize, order,
+        trayRationalization: function (specialtyId, surgeonId, trayId, trayType, cardCategoryId, cardId, minSize, order,
             fieldCase, fieldInstrument, fieldUsage, fieldTray, answers, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayRationalization',
@@ -130,6 +130,7 @@ define([
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
+                    trayType: trayType,
                     cardCategoryId: cardCategoryId,
                     cardId: cardId,
                     minSize: minSize,
@@ -215,7 +216,7 @@ define([
             );
         },
 
-        trayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId,
+        trayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, trayType, cardCategoryId, cardId,
             instruments, showMax, label, order, answers, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayConcordanceReport',
@@ -224,6 +225,7 @@ define([
                     SurgeonID: surgeonId,
                     ProcedureID: procedureId,
                     TrayID: trayId,
+                    trayType: trayType,
                     CardCategoryID: cardCategoryId,
                     CardID: cardId,
                     Instruments: instruments,
@@ -543,7 +545,7 @@ define([
             );
         },
 
-        trayRationalizationExport: function (specialtyId, surgeonId, trayId, cardCategoryId, cardId, minSize, type, order,
+        trayRationalizationExport: function (specialtyId, surgeonId, trayId, trayType, cardCategoryId, cardId, minSize, type, order,
             fieldCase,  fieldInstrument, fieldUsage, fieldTray, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayRationalization/' + type,
@@ -551,6 +553,7 @@ define([
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
+                    trayType: trayType,
                     cardCategoryId: cardCategoryId,
                     cardId: cardId,
                     minSize: minSize,
@@ -640,7 +643,7 @@ define([
             );
         },
 
-        trayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, cardCategoryId, cardId,
+        trayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId, trayType, cardCategoryId, cardId,
             instruments, showMax, label, order, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayConcordanceReport/' + type,
@@ -649,6 +652,7 @@ define([
                     SurgeonID: surgeonId,
                     ProcedureID: procedureId,
                     TrayID: trayId,
+                    trayType: trayType,
                     CardCategoryID: cardCategoryId,
                     CardID: cardId,
                     Instruments: instruments,
