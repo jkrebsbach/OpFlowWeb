@@ -494,6 +494,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        addTemporaryTray: function (surgeryId, trayName, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/addTemporaryTray?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        trayName: trayName
+                    }),
+                {
+                },
+                successCallback
+            );
+        },
+
         addProposedTray: function (surgeryId, trayProposalId, successCallback)
         {
             opflowXhr.post(

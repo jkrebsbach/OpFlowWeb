@@ -601,7 +601,11 @@ define([
                 options = collections;
             }
 
+            var $newTrayName = $('#new-tray-name');
+            var $newTraySelectPnl = $('#new-tray-select-pnl');
             var $newTraySelect = $('select.new-tray-select');
+            $newTrayName.addClass('hidden');
+            $newTraySelectPnl.removeClass('hidden');
             $newTraySelect.empty();
 
             $.each(options,
@@ -622,6 +626,11 @@ define([
                     $newTraySelect.append($('<option></option>').val('G:' + trayGroup.TrayGroupID)
                         .html('GROUP - ' + trayGroup.GroupName));
                 });
+            }
+
+            if (category == 'temporary') {
+                $newTrayName.removeClass('hidden');
+                $newTraySelectPnl.addClass('hidden');
             }
 
             $('select.new-tray-select').select2({ width: '300px' });
@@ -1181,7 +1190,19 @@ define([
         };
 
         var addNewTraySurgeryUse = function ($button) {
+            var trayType = $('.new-tray-category').val();
             var itemId = $('.new-tray-select').val();
+
+            if (trayType == 'temporary') {
+                var trayName = $('#new-tray-name').val();
+
+                surgery.addTemporaryTray(surgeryId, trayName, function () {
+                    $('#new-tray-modal').modal('hide');
+
+                    reloadCounts();
+                });
+                return;
+            }
 
             if (itemId.indexOf('P:') >= 0) {
                 var trayProposalId = itemId.replace('P:', '');
