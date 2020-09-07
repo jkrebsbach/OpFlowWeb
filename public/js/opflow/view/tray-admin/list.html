@@ -1,10 +1,22 @@
 <div class="row">
-    <div class="col-sm-3">Vendor Tray</div>
+    <div class="col-sm-3 align-right">Vendor Tray</div>
     <div class="col-sm-3">
         <label class="switch switch-sm">
             <input id="vendor-tray" {{#if Tray.VendorID}}checked="checked"{{/if}} type="checkbox">
             <span></span>
         </label>
+    </div>
+    <div class="col-sm-3">
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3 align-right">Tray Type</div>
+    <div class="col-sm-3">
+        <select id="tray-type" class="form-control initializable" data-original-value="{{Tray.TrayTypeID}}">
+            <option value=""></option>
+            <option value="1">Instruments</option>
+            <option value="2">Implants</option>
+        </select>
     </div>
     <div class="col-sm-3">
     </div>

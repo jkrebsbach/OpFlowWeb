@@ -196,10 +196,11 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateItem: function (itemId, vendorId, successCallback) {
+        updateTray: function (itemId, vendorId, trayTypeId, successCallback) {
             opflowXhr.post(
-                '/api/item/item/' + itemId + '?' + $.param({
-                    VendorID: vendorId
+                '/api/item/tray/' + itemId + '?' + $.param({
+                    VendorID: vendorId,
+                    trayTypeId: trayTypeId
                 }),
                 {
                 },
