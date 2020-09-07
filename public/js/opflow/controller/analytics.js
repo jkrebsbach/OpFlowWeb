@@ -1504,7 +1504,6 @@ define([
                 showMax,
                 label,
                 order,
-                null, // answers
                 function (data) {
                     var $report = $('#tray-concordance-report');
                     var $summary = $('#tray-concordance-report-summary');
