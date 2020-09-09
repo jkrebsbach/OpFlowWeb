@@ -9,11 +9,13 @@ define([
     'select2',
     'opflow/model/procedure-profile',
     'opflow/model/item',
+    'opflow/model/flows',
     'text!opflow/view/procedure-profile/procedure-profile-list.html',
     'text!opflow/view/procedure-profile/profile-summary.html',
     'text!opflow/view/procedure-profile/procedure-template.html',
     'text!opflow/view/procedure-profile/required-template.html',
     'text!opflow/view/procedure-profile/profile-tray.html',
+    'text!opflow/view/procedure-profile/profile-flow.html',
     'text!opflow/view/procedure-profile/card-comparison.html',
     'text!opflow/view/procedure-profile/card-comparison-list.html',
     'text!opflow/view/procedure-profile/venn-diagram.html',
@@ -28,9 +30,9 @@ define([
     'text!opflow/view/procedure-profile/case-preferences-report.html',
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html'
-], function ($, hbr, downloadjs, lodash, select2, procedureProfile, item, 
+], function ($, hbr, downloadjs, lodash, select2, procedureProfile, item, flows,
         procedureListTemplate, profileSummaryTemplate, procedureTemplate, requiredTemplate,
-        trayTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
+        trayTemplate, flowTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
         dashboardTemplate, alignmentSummary, alignmentParameters, dashboardComparison, dashboardComparisonResult,
         casePreferences, casePreferencesFilter, casePreferencesReport,
         reportTemplate, horizontalReportTemplate) {
@@ -40,6 +42,7 @@ define([
         var compiledProcedure = hbr.compile(procedureTemplate);
         var compiledRequired = hbr.compile(requiredTemplate);
         var compiledTray = hbr.compile(trayTemplate);
+        var compiledFlow = hbr.compile(flowTemplate);
         var compiledCardComparison = hbr.compile(cardComparison);
         var compiledCardComparisonList = hbr.compile(cardComparisonList);
         var compiledVennDiagram = hbr.compile(vennDiagram);
@@ -148,6 +151,11 @@ define([
             $('#root-tray').on('click', '.comparable-item-add', showAddComparableModal);
             $('#root-tray').on('click', '.sort-arrow', sortTray);
 
+            $('#root-step').on('click', '#add-flow-step-btn', showAddStepModal);
+            $('#root-step').on('click', '#save-flow-step-btn', saveFlowStepChanges);
+            $('#root-step').on('click', '.delete-step-btn', deleteFlowStep);
+            $('#add-flow-step-modal').on('click', '#add-step-btn', saveAddFlowStep);
+
             $('#root-compare').on('click', '#compare-card-btn', compareCard);
             $('#root-compare').on('click', '#associate-card-btn', associateCard);
             $('#root-compare').on('click', '.add-compare-card', addCompareCard);
@@ -229,6 +237,7 @@ define([
                 $('#dashboard-pnl').html(compiledDashboard(data));
                 $('#procedure-pnl').html(compiledProcedure(data.ProcedureProfile));
                 $('#compare-pnl').html(compiledCardComparison(data));
+                $('#step-pnl').html(compiledFlow(data));
                 $('#venn-pnl').html(compiledVennDiagram(data));
                 $('#dashboard-comparison-pnl').html(compiledDashboardComparison(data));
 
@@ -864,6 +873,62 @@ define([
             traySortDir = $target.data('sort-dir');
 
             refreshPage();
+        };
+
+        var showAddStepModal = function (e) {
+            $('#add-flow-step-modal').modal('show');
+
+            var $select = $('#new-step-select');
+            $select.empty();
+
+            flows.getSteps(function (data) {
+                $.each(data, function () {
+                    var html = '<option value="' + this.StepID + '">' + this.StepName + '</option>';
+                    $select.append(html);
+                });
+            });
+        };
+
+        var saveFlowStepChanges = function (e) {
+            var steps = new Array();
+
+            $.each($('tr.flow-step'), function (idx, dom) {
+                var $dom = $(dom);
+
+                steps.push({
+                    StepID: $dom.data('id'),
+                    Sequence: $dom.find('.step-sequence').val(),
+                    Duration: $dom.find('.step-duration').val()
+                });
+            });
+
+            procedureProfile.updateProcedureProfileFlowSteps(procedureProfileId, steps, function (data) {
+                refreshPage();
+            });
+        };
+
+        var saveAddFlowStep = function (e) {
+            var $modal = $('#add-flow-step-modal');
+            var stepId = $modal.find('#new-step-select').val();
+            var duration = $modal.find('#new-step-duration').val();
+
+            $modal.modal('hide');
+            procedureProfile.addProcedureProfileFlowStep(procedureProfileId, stepId, duration, function (data) {
+                refreshPage();
+            });
+        };
+
+        var deleteFlowStep = function (e) {
+            e.preventDefault();
+
+            var proceed = confirm('Delete this step?');
+            if (!proceed) return;
+
+            var stepId = $(this).closest('tr').data('id');
+
+            procedureProfile.deleteProcedureProfileFlowStep(procedureProfileId, stepId, function (data) {
+                refreshPage();
+            });
         };
 
         var loadItems = function (itemType, $item) {

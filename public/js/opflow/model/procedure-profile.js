@@ -150,6 +150,43 @@ define([
                 );
             },
 
+            addProcedureProfileFlowStep: function (procedureProfileId, stepId, duration, successCallback) {
+                opflowXhr.put(
+                    '/api/procedureProfile/procedureProfileStep?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        stepId: stepId,
+                        duration: duration
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            deleteProcedureProfileFlowStep: function (procedureProfileId, stepId, successCallback) {
+                opflowXhr.delete(
+                    '/api/procedureProfile/procedureProfileStep?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        stepId: stepId
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
+            updateProcedureProfileFlowSteps: function (procedureProfileId, steps, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileStep?' + $.param({
+                        ProcedureProfileID: procedureProfileId
+                    }),
+                    {
+                        steps: steps
+                    },
+                    successCallback
+                );
+            },
+
             addProcedureProfileCpt: function (procedureProfileId, cptCode, successCallback) {
                 opflowXhr.put(
                     '/api/procedureProfile/procedureProfileCpt?' + $.param({

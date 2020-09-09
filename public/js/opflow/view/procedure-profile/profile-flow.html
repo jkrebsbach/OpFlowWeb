@@ -1,0 +1,36 @@
+<button id="add-flow-step-btn" class="btn btn-info">Add Flow Step</button>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Sequence
+            </th>
+            <th>
+                Step Name
+            </th>
+            <th>
+                Duration
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="profile-tray-tbl">
+        {{#each ProcedureProfile.Steps}}
+        <tr class="flow-step" data-id="{{StepID}}">
+            <td>
+                <input type="number" class="form-control step-sequence" value="{{Sequence}}" />
+            </td>
+            <td>
+                {{StepName}}
+            </td>
+            <td>
+                <input type="number" class="form-control step-duration" value="{{Duration}}" />
+            </td>
+            <td>
+                <a href="#" class="delete-step-btn" title="Remove this step"><em class="fa fa-trash"></em></a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<button id="save-flow-step-btn" class="btn btn-info">Save Flow Changes</button>

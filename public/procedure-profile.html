@@ -188,6 +188,7 @@
                                     <li><a data-toggle="tab" href="#root-procedure">CPT Codes(s)</a></li>
                                     <li><a data-toggle="tab" href="#root-tray">Tray</a></li>
                                     <li><a data-toggle="tab" href="#root-required">Supplies</a></li>
+                                    <li><a data-toggle="tab" href="#root-step">Flow Steps</a></li>
                                     <li><a data-toggle="tab" href="#root-compare">Supply Comparison</a></li>
                                     <li><a data-toggle="tab" href="#root-venn">Venn Diagram</a></li>
                                 </ul>
@@ -202,14 +203,19 @@
                                             Save procedure profile before editing procedures
                                         </div>
                                     </div>
+                                    <div id="root-tray" class="tab-pane">
+                                        <div id="tray-instruments-pnl">
+                                            Loading profile
+                                        </div>
+                                    </div>
                                     <div id="root-required" class="tab-pane">
                                         <div id="required-pnl">
                                             Save procedure profile before editing items
                                         </div>
                                     </div>
-                                    <div id="root-tray" class="tab-pane">
-                                        <div id="tray-instruments-pnl">
-                                            Loading profile
+                                    <div id="root-step" class="tab-pane">
+                                        <div id="step-pnl">
+                                            Save procedure profile before editing items
                                         </div>
                                     </div>
                                     <div id="root-compare" class="tab-pane">
@@ -685,6 +691,52 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
                     <button id="send-email-btn" type="button" class="btn btn-success">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="add-flow-step-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <div class="row">
+                            <div class="col col-10 col-lg-10 p-lg">
+                                <h5 class="modal-title">Add Flow Step</h5>
+                            </div>
+                            <div class="col col-2 col-lg-2 p-lg">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-xs-3">
+                                Step
+                            </div>
+                            <div class="col-xs-6">
+                                <select id="new-step-select" class="form-control">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-3">
+                                Duration
+                            </div>
+                            <div class="col-xs-6">
+                                <input type="number" id="new-step-duration" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button id="add-step-btn" type="button" class="btn btn-success">Add Step</button>
                 </div>
             </div>
         </div>
