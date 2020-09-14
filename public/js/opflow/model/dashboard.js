@@ -26,19 +26,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         /**
-         * Pass a list of surgery delay reasons to the success callback
-         * @param successCallback
-         */
-        findSurgeryDelayReasons: function (successCallback) {
-            opflowXhr.get(
-                '/api/surgery/delayReasons',
-                {
-                },
-                successCallback
-            );
-        },
-
-        /**
          * Finish the surgery
          */
         updateHeaderCounts: function (surgeryId, sharpCount, needleCount, lapCount, specimenCount, successCallback) {

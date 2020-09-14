@@ -7,6 +7,7 @@ define([
     'slider',
     'opflow/controller/surgeon-preferences-partial',
     'opflow/controller/tray-rationalization-partial',
+    'opflow/controller/communicator-partial',
     'opflow/model/item',
     'opflow/model/cards',
     'opflow/model/item-rationalization',
@@ -27,7 +28,7 @@ define([
     'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
     'text!opflow/view/tray-rationalization/tray-approval-template.html'
 ], function ($, hbr, slider,
-        surgeonPreferencesPartial, trayRationalizationPartial,
+        surgeonPreferencesPartial, trayRationalizationPartial, communicatorPartial,
         item, cards, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
@@ -48,6 +49,7 @@ define([
 
         var trays = null;
         var trayGroups = null;
+        var flowSteps = null;
 
         var tabOpen = false;
         var activeCountTab = null;
@@ -147,10 +149,16 @@ define([
             addNewTraySurgeryUse($(this));
         });
 
-        // Event handler to update totals when custom usage changes
         $('#new-tray-modal').on('change', 'select.new-tray-category', function (e) {
             updateNewTrayOptions();
         });
+
+        $('#content-app-heading').on('click', '#next-flow-step-link', nextFlowStep);
+        $('#content-app-heading').on('click', '#delay-toggle-button', toggleDelay);
+
+        $('#delay-resume-modal').on('click', '.resume-surgery-delay-button', resumeDelay);
+        $('#delay-resume-modal').on('click', '.delay-append-button', showCustomDelayModal);
+        $('#delay-resume-modal').on('click', '.delay-hide-button', hideCustomDelayModal);
 
         $('#approval').on('change', '#count-approval-select', function (e) {
             loadTrayRationalizationApproval($(this).val());
@@ -1252,6 +1260,7 @@ define([
                 function (data) {
                     surgery.map(data.Surgery);
 
+                    flowSteps = data.FlowSteps;
                     surgeonPreferencesPartial.init(surgery.CardID);
 
                     // reset sliders
@@ -1261,6 +1270,7 @@ define([
                     $('#surgeon-name').html(data.Surgery.SurgeonLastName + ', ' + data.Surgery.SurgeonFirstName);
                     $('#card-name').html(data.Surgery.CardDescription);
                     $('#card-btn').data('id', data.Surgery.UserID);
+                    loadStepToDashboard();
 
                     setupTab($('#supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
                     setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
@@ -1347,6 +1357,129 @@ define([
                     $('#sutures .select2').select2({ width: '100%' }).on('select2:select', sutureChanged);
                     initSliders();
                 });
+        };
+
+        var nextFlowStep = function () {
+            var curTime = moment().format('YYYY-MM-DDTHH:mm:ss');
+
+            if (surgery.StepID == null) {
+                surgery.ActualStartDateTime = curTime;
+
+                communicatorPartial.advanceSurgery(surgeryId,
+                    curTime,
+                    true,
+                    function (data) {
+                        // No action - catch it from web socket
+                    });
+                return;
+            }
+
+            communicatorPartial.advanceSurgery(surgeryId,
+                curTime,
+                false,
+                function (data) {
+                    // No action - catch it from web socket
+                });
+        };
+
+        /*
+         * Toggle status of surgery delay
+         */
+        var toggleDelay = function () {
+            if (surgery.DelayStartDateTime == null) {
+                // start surgery delay
+                var startTime = moment().format('YYYY-MM-DDTHH:mm:ss');
+                surgery.DelayStartDateTime = startTime;
+
+                communicatorPartial.toggleDelay(surgeryId,
+                    startTime,
+                    null,
+                    null,
+                    null,
+                    function (data) {
+                        // delay started
+                    });
+            } else {
+                // prompt user to end surgery delay
+                $('#delay-resume-modal').modal('show');
+
+                surgery.getSurgeryDelayReasons(function (reasons) {
+                    var $delayReasonSelect = $('select.delay-reason-select');
+                    $delayReasonSelect.empty();
+
+                    $.each(reasons,
+                        function (index, reason) {
+                            $delayReasonSelect.append($('<option></option>').val(reason.ReasonID)
+                                .html(reason.ReasonDescription));
+                        });
+                });
+            }
+        };
+
+        /*
+         * Resume surgery from surgery delay given delay reason
+         */
+        var resumeDelay = function () {
+            var delayReason = $('.delay-reason-select').val();
+            surgery.DelayStartDateTime = null;
+
+            var endTime = moment().format('YYYY-MM-DDTHH:mm:ss');
+
+            communicatorPartial.toggleDelay(surgeryId,
+                null,
+                endTime,
+                delayReason,
+                null,
+                function (data) {
+                    $('#delay-resume-modal').modal('hide');
+                });
+        };
+
+        var showCustomDelayModal = function () {
+            $('.custom-delay-reason-pnl').removeClass('hidden');
+            $('.choose-delay-reason-pnl').addClass('hidden');
+        };
+
+        var hideCustomDelayModal = function () {
+            $('.custom-delay-reason-pnl').addClass('hidden');
+            $('.choose-delay-reason-pnl').removeClass('hidden');
+        };
+
+        var loadStepToDashboard = function () {
+            if (surgery.SurgeryStatus == 'C') {
+                $('#next-flow-step-link').text('CLOSED')
+                    .attr('disabled', 'disabled')
+                    .attr('title', 'Surgery is closed');
+            } else if (surgery.StepID == null) {
+                $('#next-flow-step-link').text('START')
+                    .attr('title', 'Begin setup for procedure');
+            } else if (surgery.StepID == _.last(flowSteps).StepID) {
+                $('#next-flow-step-link').text('FINISH')
+                    .attr('title', 'Conclusion of surgery');
+            } else {
+                $('#next-flow-step-link').text('NEXT')
+                    .attr('title', 'Progress to next step');
+            }
+
+            $('#current-step').html(surgery.CurrentStep);
+            var showStep = surgery.StepID;
+
+            loadStepDetails(showStep);
+        };
+
+        var showCustomDelayModal = function () {
+            $('.custom-delay-reason-pnl').removeClass('hidden');
+            $('.choose-delay-reason-pnl').addClass('hidden');
+        };
+
+        var loadStepDetails = function (stepId) {
+            $('#flowStepButtons .btn').removeClass('btn-info');
+
+            if (stepId != null) {
+                var $button = $('#flowStepButtons [data-step-id="' + stepId + '"]');
+                if (!$button.hasClass('btn-success'))
+                    $button.addClass('btn-info');
+            }
         };
 
         var tabElement = function (id, title, customClass) {

@@ -788,7 +788,7 @@ define([
                 // prompt user to end surgery delay
                 $('#delay-resume-modal').modal('show');
 
-                dashboard.findSurgeryDelayReasons(function (reasons) {
+                surgery.getSurgeryDelayReasons(function (reasons) {
                     var delayReasonSelect = $('select.delay-reason-select');
                     delayReasonSelect.empty();
 
@@ -821,8 +821,8 @@ define([
         };
 
         var showCustomDelayModal = function () {
-            $('.custom-delay-reason').val('');
-            $('#custom-delay-reason-modal').modal('show');
+            $('.custom-delay-reason-pnl').removeClass('hidden');
+            $('.choose-delay-reason-pnl').addClass('hidden');
         };
 
         /*

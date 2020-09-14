@@ -18,6 +18,56 @@
     </div>
 </div>
 
+<!-- Delay Resume Modal -->
+<div class="modal" id="delay-resume-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Resume Delay</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="count-header col col-12 col-lg-12">
+                        <div style="float:right">
+                            <button class="btn btn-success resume-surgery-delay-button" type="button">RESUME</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="choose-delay-reason-pnl count-body row">
+                    <div class="col col-3 col-lg-3">
+                        Delay Reason
+                    </div>
+                    <div class="col col-5 col-lg-5">
+                        <select class="form-control delay-reason-select"></select>
+                    </div>
+                    <div class="col col-3 col-lg-3">
+                        <span class="icon delay-append-button">
+                            <em class="icon-plus"></em>
+                        </span>
+                    </div>
+                </div>
+                <div class="custom-delay-reason-pnl count-body row hidden">
+                    <div class="col col-3 col-lg-3">
+                        Custom Delay Reason
+                    </div>
+                    <div class="col col-5 col-lg-5">
+                        <input type="text" class="form-control custom-delay-reason" />
+                    </div>
+                    <div class="col col-3 col-lg-3">
+                        <button class="btn btn-default delay-hide-button">Show Reason List</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Assign case profile to case -->
 <div class="modal" id="case-profile-modal" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">

@@ -106,20 +106,24 @@
                     <div class="row">
                         <div class="col-sm-3">
                             <a href="/cases.html" class='btn btn-info' role='button' title="Review scheduled cases">CASE SCHEDULE</a>
+                            <a href="/dashboard.html" class='btn btn-primary' role='button' title="View dashboard for selected surgery">DASHBOARD</a>
                         </div>
-                        <div class="col-sm-3">
-                            <p>Surgeon: <span id="surgeon-name"></span></p>
+                        <div class="col-sm-6">
+                            <p>Surgeon: <label id="surgeon-name"></label></p>
                             <p>
-                                Card: <span id="card-name"></span>
+                                Card: <label id="card-name"></label>
+                                <button id="card-btn" type="button" class='btn btn-success' role='button' title="Change card if discrepancy between OpFlow and OR board">CHANGE CARD</button>
                             </p>
                         </div>
                         <div class="col-sm-3">
-                            <button id="card-btn" type="button" class='btn btn-success' role='button' title="Change card if discrepancy between OpFlow and OR board">CHANGE CARD</button>
-                        </div>
-                        <div class="col-sm-3">
-                            <div style="float:right">
-                                <a href="/dashboard.html" class='btn btn-primary' role='button' title="View dashboard for selected surgery">DASHBOARD</a>
-                            </div>
+                            Current Step: <label id="current-step"></label>
+                            <button id="next-flow-step-link" class="btn btn-success" style="width:100px;" type="button" title="Progress to next step">
+                                NEXT
+                            </button>
+                            <button id="delay-toggle-button" class="btn" title="Delay procedure countdown indicating reason">
+                                <span class="text-danger">Delay </span>
+                                <em id="delay-countdown-icon" class="icon-control-pause"></em>
+                            </button>
                         </div>
                     </div>
                 </div>
