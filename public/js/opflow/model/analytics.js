@@ -217,7 +217,7 @@ define([
         },
 
         trayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId, trayType, cardCategoryId, cardId,
-            instruments, showMax, label, order, answers, successCallback) {
+            instruments, showMax, label, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayConcordanceReport',
                 {
@@ -231,8 +231,7 @@ define([
                     Instruments: instruments,
                     ShowMax: showMax,
                     Label: label,
-                    Order: order,
-                    Answers: answers
+                    Order: order
                 },
                 successCallback
             );
