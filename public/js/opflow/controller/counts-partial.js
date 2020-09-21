@@ -10,6 +10,7 @@ define([
     'opflow/controller/communicator-partial',
     'opflow/model/item',
     'opflow/model/cards',
+    'opflow/model/flows',
     'opflow/model/item-rationalization',
     'opflow/model/surgery',
     'opflow/model/tray-rationalization',
@@ -19,6 +20,7 @@ define([
     'text!opflow/view/counts/use-counts.html',
     'text!opflow/view/counts/suture-counts.html',
     'text!opflow/view/counts/tray-audit-overview.html',
+    'text!opflow/view/counts/flow-step-template.html',
     'text!opflow/view/tray-rationalization/tray-configuration-item-list.html',
     'text!opflow/view/counts/consolidation-template.html',
     'text!opflow/view/counts/usage-slider-template.html',
@@ -29,13 +31,14 @@ define([
     'text!opflow/view/tray-rationalization/tray-approval-template.html'
 ], function ($, hbr, slider,
         surgeonPreferencesPartial, trayRationalizationPartial, communicatorPartial,
-        item, cards, itemRationalization, surgery, trayRationalization,
+        item, cards, flows, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
     trayQuestionsTemplate,
     cardItemUseCountTemplate,
     sutureUseCountTemplate,
     trayAuditTemplate,
+    flowStepTemplate,
     trayRationalizationTemplate,
     consolidationTemplate,
     usageSliderTemplate,
@@ -60,6 +63,7 @@ define([
         var compiledSutureCountsTemplate = hbr.compile(sutureUseCountTemplate);
         var compiledTrayQuestionsTemplate = hbr.compile(trayQuestionsTemplate);
         var compiledTrayAuditTemplate = hbr.compile(trayAuditTemplate);
+        var compiledFlowStepTemplate = hbr.compile(flowStepTemplate);
         var compiledTrayRationalizationTemplate = hbr.compile(trayRationalizationTemplate);
         var compiledNewItemModalTemplate = hbr.compile(newItemModalTemplate);
         var compiledConsolidationTemplate = hbr.compile(consolidationTemplate);
@@ -76,6 +80,9 @@ define([
         tabOpen = true;
 
         reloadCountsModal = _reloadCountsModal;
+
+        communicatorPartial.init(surgeryId, null, null);
+        communicatorPartial.setupSurgeryChangedMethod(surgeryChanged);
 
         $('body').append(countsModals);
         
@@ -1270,7 +1277,7 @@ define([
                     $('#surgeon-name').html(data.Surgery.SurgeonLastName + ', ' + data.Surgery.SurgeonFirstName);
                     $('#card-name').html(data.Surgery.CardDescription);
                     $('#card-btn').data('id', data.Surgery.UserID);
-                    loadStepToDashboard();
+                    initializeFlowSteps();
 
                     setupTab($('#supplies'), { ItemType: 'SUPPLY', Items: data.Supplies, HideTrayOpened: true });
                     setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
@@ -1398,6 +1405,7 @@ define([
                     null,
                     function (data) {
                         // delay started
+                        updateStepTimings();
                     });
             } else {
                 // prompt user to end surgery delay
@@ -1432,7 +1440,21 @@ define([
                 null,
                 function (data) {
                     $('#delay-resume-modal').modal('hide');
+                    updateStepTimings();
                 });
+        };
+
+        var updateStepTimings = function () {
+            var delayCountdownIcon = $('#delay-countdown-icon');
+
+            if (surgery.DelayStartDateTime == null) {
+                delayCountdownIcon.removeClass('icon-control-play')
+                    .addClass('icon-control-pause');
+
+            } else {
+                delayCountdownIcon.removeClass('icon-control-pause')
+                    .addClass('icon-control-play');
+            }
         };
 
         var showCustomDelayModal = function () {
@@ -1445,7 +1467,67 @@ define([
             $('.choose-delay-reason-pnl').removeClass('hidden');
         };
 
-        var loadStepToDashboard = function () {
+        var surgeryChanged = function (propertyName, surgeryId) {
+            if (propertyName == 'FLOW') {
+                initializeFlowSteps();
+            }
+        };
+
+        // can be called via websockets
+        var initializeFlowSteps = function () {
+            flows.getSurgeryTimings(surgery.FlowID, surgeryId, function (data) {
+                flowSteps = data;
+                var finished = false;
+
+                var sortedSteps = _.orderBy(flowSteps, ['StepSequence']);
+                var nextStep = null;
+
+                $.each(sortedSteps,
+                    function (index, flowStep) {
+                        flowStep.ButtonCss = stepStatusClass(flowStep.StepStatus);
+
+                        if (flowStep.StepStatus == 'C') {
+                            finished = true;
+                        }
+                        if (flowStep.StepStatus == 'O') {
+                            finished = false;
+                            surgery.StepID = flowStep.StepID;
+                            surgery.CurrentStep = flowStep.StepName;
+                            curStep = flowStep;
+                            var remainingSteps = _.filter(sortedSteps, function (o) { return o.StepSequence >= curStep.StepSequence; });
+                            nextStep = _.find(sortedSteps, function (o) { return o.StepSequence > curStep.StepSequence; });
+
+                            remainingTime = _.sumBy(remainingSteps, 'StepDuration');
+                        }
+                    });
+
+                if (finished) {
+                    surgery.SurgeryStatus = 'C';
+                }
+
+                var context = {
+                    Header: surgery,
+                    FlowSteps: flowSteps
+                };
+
+                $('#content-flow-steps').html(compiledFlowStepTemplate(context));
+
+                loadStepToDashboard(nextStep);
+            });
+        };
+
+        var stepStatusClass = function (statusName) {
+            switch (statusName) {
+                case 'O':
+                    return 'btn-success';
+                case 'U':
+                    return 'btn-danger';
+                default:
+                    return 'btn-default';
+            }
+        };
+
+        var loadStepToDashboard = function (nextStep) {
             if (surgery.SurgeryStatus == 'C') {
                 $('#next-flow-step-link').text('CLOSED')
                     .attr('disabled', 'disabled')
@@ -1457,7 +1539,10 @@ define([
                 $('#next-flow-step-link').text('FINISH')
                     .attr('title', 'Conclusion of surgery');
             } else {
-                $('#next-flow-step-link').text('NEXT')
+                var nextStepName = 'TEXT';
+                if (nextStep != null)
+                    nextStepName = nextStep.StepName;
+                $('#next-flow-step-link').text(nextStepName)
                     .attr('title', 'Progress to next step');
             }
 
@@ -1465,6 +1550,7 @@ define([
             var showStep = surgery.StepID;
 
             loadStepDetails(showStep);
+            updateStepTimings();
         };
 
         var showCustomDelayModal = function () {
