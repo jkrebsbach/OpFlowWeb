@@ -1546,7 +1546,12 @@ define([
                     .attr('title', 'Progress to next step');
             }
 
+            if (surgery.ActualStartDateTime) {
+                var startTime = moment(surgery.ActualStartTime);
+                $('#surgery-start').html('Start Time: ' + startTime.format('HH:mm'));
+            }
             $('#current-step').html(surgery.CurrentStep);
+            $('#surgery-duration').html(surgery.TotalMinutes);
             var showStep = surgery.StepID;
 
             loadStepDetails(showStep);
