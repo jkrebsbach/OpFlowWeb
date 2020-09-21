@@ -135,7 +135,15 @@ requirejs(['jquery',
                     return '';
 
                 var currentDate = moment(datetime);
+                return currentDate.format(format);
+            });
 
+        hbr.registerHelper('formatTime',
+            function (datetime, format) {
+                if (datetime == null)
+                    return '';
+
+                var currentDate = moment(datetime, 'HH:mm:ss');
                 return currentDate.format(format);
             });
 

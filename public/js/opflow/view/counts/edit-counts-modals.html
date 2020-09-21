@@ -68,6 +68,42 @@
     </div>
 </div>
 
+<!-- Edit Surgery Step Timing Modal -->
+<div class="modal" id="step-edit-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Step Timing</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col col-3 col-lg-3">
+                        Start Time
+                    </div>
+                    <div class="col col-5 col-lg-5">
+                        <label id="lbl-step-start-time"></label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col col-3 col-lg-3">
+                        End Time
+                    </div>
+                    <div class="col col-5 col-lg-5">
+                        <input type="text" id="txt-step-end-time" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button id="step-edit-btn" type="button" class="btn btn-info">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Assign case profile to case -->
 <div class="modal" id="case-profile-modal" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">

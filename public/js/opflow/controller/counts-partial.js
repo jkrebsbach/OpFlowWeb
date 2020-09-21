@@ -166,6 +166,8 @@ define([
         $('#delay-resume-modal').on('click', '.resume-surgery-delay-button', resumeDelay);
         $('#delay-resume-modal').on('click', '.delay-append-button', showCustomDelayModal);
         $('#delay-resume-modal').on('click', '.delay-hide-button', hideCustomDelayModal);
+        $('#content-flow-steps').on('click', '.flow-step', showFlowStepEdit);
+        $('#step-edit-modal').on('click', '#step-edit-btn', updateFlowStepEnd);
 
         $('#approval').on('change', '#count-approval-select', function (e) {
             loadTrayRationalizationApproval($(this).val());
@@ -1466,6 +1468,49 @@ define([
             $('.custom-delay-reason-pnl').addClass('hidden');
             $('.choose-delay-reason-pnl').removeClass('hidden');
         };
+
+        var showFlowStepEdit = function () {
+            var stepId = $(this).data('step-id');
+
+            flows.getSurgeryTimings(surgery.FlowID, surgeryId, function (data) {
+                var step = _.find(data, function (o) { return o.StepID == stepId; });
+                if (step == null) return;
+
+                if (step.StartTime == null || step.EndTime == null) {
+                    alert('Cannot edit step that has not finished');
+                    return;
+                }
+
+                $('#step-edit-modal').modal('show');
+
+                var startTime = moment(step.StartTime, 'HH:mm:ss');
+                var endTime = moment(step.EndTime, 'HH:mm:ss');
+
+                $('#lbl-step-start-time').html(startTime.format('HH:mm'));
+                $('#txt-step-end-time').val(endTime.format('HH:mm'));
+
+                $('#step-edit-btn').data('step-id', stepId);
+                $('#step-edit-btn').data('start', startTime.format('HH:mm'));
+            });
+        };
+
+        var updateFlowStepEnd = function () {
+            var stepId = $(this).data('step-id');
+            var strStartTime = $(this).data('start');
+            var strEndTime = $('#txt-step-end-time').val();
+
+            var startTime = moment(strStartTime, 'HH:mm');
+            var endTime = moment(strEndTime, 'HH:mm');
+
+            if (endTime < startTime) {
+                alert('Error: End time is before start');
+                return;
+            }
+
+            surgery.updateFlowStepEnd(surgeryId, stepId, endTime, function (data) {
+                $('#step-edit-modal').modal('hide');
+            });
+        }
 
         var surgeryChanged = function (propertyName, surgeryId) {
             if (propertyName == 'FLOW') {
