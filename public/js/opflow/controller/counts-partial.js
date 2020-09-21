@@ -1480,6 +1480,7 @@ define([
                 var finished = false;
 
                 var sortedSteps = _.orderBy(flowSteps, ['StepSequence']);
+                var curStep = null;
                 var nextStep = null;
 
                 $.each(sortedSteps,
@@ -1511,6 +1512,20 @@ define([
                 };
 
                 $('#content-flow-steps').html(compiledFlowStepTemplate(context));
+
+                if (surgery.ActualStartDateTime) {
+                    var startTime = moment(surgery.ActualStartTime);
+                    $('#surgery-start').html(startTime.format('HH:mm'));
+                } else {
+                    var startTime = moment(surgery.StartTime);
+                    $('#surgery-start').html(startTime.format('HH:mm') + ' (Est)');
+                }
+
+                $('#current-step').html(surgery.CurrentStep);
+                $('#surgery-duration').html(surgery.TotalMinutes);
+
+                if (curStep != null)
+                    $('#current-step').html(surgery.CurrentStep + ' (' + curStep.StepDuration + ' mins)');
 
                 loadStepToDashboard(nextStep);
             });
@@ -1545,13 +1560,7 @@ define([
                 $('#next-flow-step-link').text(nextStepName)
                     .attr('title', 'Progress to next step');
             }
-
-            if (surgery.ActualStartDateTime) {
-                var startTime = moment(surgery.ActualStartTime);
-                $('#surgery-start').html('Start Time: ' + startTime.format('HH:mm'));
-            }
-            $('#current-step').html(surgery.CurrentStep);
-            $('#surgery-duration').html(surgery.TotalMinutes);
+            
             var showStep = surgery.StepID;
 
             loadStepDetails(showStep);
