@@ -72,14 +72,16 @@ define([
 
         var searchCards = function () {
             var surgeonId = $('#card-search-user-id').val();
-            if (surgeonId == null) return;
+            var cardName = $('#txt-card-name-search').val();
+            if ((surgeonId == null || surgeonId == '')
+                && cardName == '') return;
 
             $('#card-list-target').html('Please wait - Searching cards...');
 
         cards.search(
             null,
-            $('#card-search-user-id').val(),
-            $('#txt-card-name-search').val(),
+            surgeonId,
+            cardName,
             function(data) {
 
                 // Reload the list of cards.
