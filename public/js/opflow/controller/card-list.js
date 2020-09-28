@@ -70,7 +70,12 @@ define([
         });
     };
 
-    var searchCards = function() {
+        var searchCards = function () {
+            var surgeonId = $('#card-search-user-id').val();
+            if (surgeonId == null) return;
+
+            $('#card-list-target').html('Please wait - Searching cards...');
+
         cards.search(
             null,
             $('#card-search-user-id').val(),
