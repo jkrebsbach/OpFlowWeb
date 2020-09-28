@@ -30,7 +30,7 @@ define([
 
             // Default user search to authenticated user when applicable
             $('#card-search-user-id').val(OpFlow.AuthorizedUser.UserID);
-            refreshBundleList($('#card-search-user-id'));
+            searchCards($('#card-search-user-id'));
 
             $('.select2').select2({});
         });
@@ -40,7 +40,11 @@ define([
         });
 
         $('#content-app-heading, #select-card-modal').on('change', '#card-search-user-id', function(e) {
-            refreshBundleList($(this));
+            searchCards($(this));
+        });
+
+        $('#content-app-heading, #select-card-modal').on('click', '#btn-card-name-search', function (e) {
+            searchCards($(this));
         });
 
         $('#content-app-heading, #select-card-modal').on('change', '#card-search-bundle-id', function (e) {
@@ -66,30 +70,11 @@ define([
         });
     };
 
-    var refreshBundleList = function(surgeonSelect, executeSearch) {
-        var specialtyId = surgeonSelect.find('option:selected').data('specialty-id');
-        var bundleSelect = $('#card-search-bundle-id');
-
-        if (specialtyId == null)
-            return;
-
-        bundles.findBySpecialtyId(specialtyId, function(bundles) {
-            bundleSelect.empty();
-            bundleSelect.append('<option>Select One</option >');
-
-            $.each(bundles, function () {
-                bundleSelect.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
-            });
-
-            searchCards();
-        });
-    };
-
     var searchCards = function() {
         cards.search(
             null,
             $('#card-search-user-id').val(),
-            $('#card-search-bundle-id').val(),
+            $('#txt-card-name-search').val(),
             function(data) {
 
                 // Reload the list of cards.
@@ -118,26 +103,14 @@ define([
         showSurgerySelectCard: function (surgeonId, bundleId) {
             userSelect = true;
 
-            var surgeonSelect = $('#card-search-user-id');
-            var bundleSelect = $('#card-search-bundle-id');
-            surgeonSelect.val(surgeonId);
-            var specialtyId = surgeonSelect.find('option:selected').data('specialty-id');
+            var $surgeonSelect = $('#card-search-user-id');
+            $surgeonSelect.val(surgeonId);
+            var specialtyId = $surgeonSelect.find('option:selected').data('specialty-id');
             
             if (specialtyId == null)
                 return;
 
-            bundles.findBySpecialtyId(specialtyId, function (bundles) {
-                bundleSelect.empty();
-                bundleSelect.append('<option>Select One</option >');
-
-                $.each(bundles, function () {
-                    bundleSelect.append('<option value="' + this.BundleID + '">' + this.BundleDescription + '</option>');
-                });
-
-                bundleSelect.val(bundleId);
-
-                searchCards();
-            });
+            searchCards();
         }
     }
 });
