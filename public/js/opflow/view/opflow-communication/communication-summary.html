@@ -1,0 +1,76 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Location
+                <a href="#" class="sort-arrow" data-sort-by="LocationName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="LocationName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Sent Date
+                <a href="#" class="sort-arrow" data-sort-by="InsertTimestamp" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="InsertTimestamp" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Phase
+                <a href="#" class="sort-arrow" data-sort-by="Phase" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Phase" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Method
+                <a href="#" class="sort-arrow" data-sort-by="CommunicationMethod" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="CommunicationMethod" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Activity
+                <a href="#" class="sort-arrow" data-sort-by="Message" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Message" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Tray(s)
+                <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="TrayName" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Audience
+                <a href="#" class="sort-arrow" data-sort-by="Sender" data-sort-dir="asc"><em class="fa fa-arrow-up"></em></a>
+                <a href="#" class="sort-arrow" data-sort-by="Sender" data-sort-dir="desc"><em class="fa fa-arrow-down"></em></a>
+            </th>
+            <th>
+                Comments
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Communication}}
+        <tr>
+            <td>{{LocationName}}</td>
+            <td>{{formatDate InsertTimestamp 'M/D/YYYY'}}</td>
+            <td>{{Phase}}</td>
+            <td>{{CommunicationMethod}}</td>
+            <td>{{Activity}}</td>
+            <td>{{TrayName}}</td>
+            <td>{{Audience}}</td>
+            <td>
+                <div class="role-view">
+                    {{Comments}}
+                </div>
+                <div class="role-edit" style="display: none;">
+                    <textarea class="comments">{{Comments}}</textarea>
+                </div>
+            </td>
+            <td>
+                <div class="role-view">
+                    <a class="nav-link edit-communication-btn" href="#" title="Edit Tray Communication">
+                        <em class="fa fa-edit"></em>
+                    </a>
+                </div>
+                <div class="role-edit" style="display: none;">
+                    <a href="#" class="btn btn-xs btn-success save-communication-btn" data-id="{{HistoryID}}">Save</a>
+                </div>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

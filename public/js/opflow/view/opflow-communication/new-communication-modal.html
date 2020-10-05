@@ -1,0 +1,60 @@
+<div class="row config-new-tray">
+    <div class="col-xs-3">
+        Phase
+    </div>
+    <div class="col-xs-9">
+        <select class="form-control history-phase">
+            <option value="">Please choose...</option>
+            {{#each Phases}}
+            <option value="{{TrayProposalPhaseID}}">{{TrayProposalPhaseDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Activity
+    </div>
+    <div class="col-xs-9">
+        <textarea class="form-control history-activity" />
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Tray
+    </div>
+    <div class="col-xs-9">
+        <select class="select2 history-tray">
+            <option value="">Please choose...</option>
+            {{#each Proposals}}
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Audience
+    </div>
+    <div class="col-xs-9">
+        <select class="select2 history-audience">
+            <option value="">Please choose...</option>
+            {{#each Users}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Method
+    </div>
+    <div class="col-xs-9">
+        <select class="form-control history-method">
+            <option value="">Please choose...</option>
+            {{#each CommunicationMethods}}
+            <option value="{{CommunicationMethodID}}">{{Description}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>

@@ -76,6 +76,58 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 successCallback
             );
         },
+
+        getCommunicationSummary: function (locationId, successCallback) {
+            opflowXhr.get(
+                '/api/internal/communicationScreen',
+                {
+                    locationId: locationId
+                },
+                successCallback
+            );
+        },
+
+        getCommunicationHistory: function (locationId,
+            phaseId, trayProposalIds, specialtyIds, userIds, successCallback) {
+            opflowXhr.post(
+                '/api/internal/communication',
+                {
+                    locationId: locationId,
+                    phaseId: phaseId,
+                    trayProposalIds: trayProposalIds,
+                    specialtyIds: specialtyIds,
+                    userIds: userIds
+                },
+                successCallback
+            );
+        },
+
+        updateCommunicationHistory: function (location, phase, activity, tray, audience, method, successCallback) {
+            opflowXhr.post(
+                '/api/internal/communicationHistory',
+                {
+                    location: location,
+                    phase: phase,
+                    activity: activity,
+                    tray: tray,
+                    audience: audience,
+                    method: method
+                },
+                successCallback
+            );
+        },
+
+        updateCommunicationComments: function (historyId, comments, successCallback) {
+            opflowXhr.post(
+                '/api/internal/communicationComments?' + $.param({
+                    historyId: historyId
+                }),
+                {
+                    comments: comments
+                },
+                successCallback
+            );
+        },
         
         searchUsersByOption: function (nameSearchText, roleId, specialtyId, successCallback) {
             opflowXhr.get(

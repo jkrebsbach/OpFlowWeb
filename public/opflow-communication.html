@@ -63,7 +63,7 @@
             // Load page-specific modules -- change this line to require the specific controller for this page.
             // The Javascript controller should be placed in /public/opflow/controller/{page_name}.js
             // Functionality specific to this page is handled in this module.
-            require(['opflow/controller/communication-admin']);
+            require(['opflow/controller/opflow-communication']);
         });
     </script>
 </head>
@@ -71,7 +71,7 @@
 <body class="opflow-restricted-page">
     <div class="wrapper">
         <!-- top navbar-->
-        <header id="page-topnav" class="topnavbar-wrapper" data-page="Communication Admin"></header>
+        <header id="page-topnav" class="topnavbar-wrapper" data-page="OpFlow Communication"></header>
 
 
         <!-- Main section-->
@@ -95,7 +95,7 @@
                 <div class="row main-content-row">
                     <div class="col col-12 col-lg-12">
                         <div class="panel panel-default">
-                            <div class="panel-body" id="search-list-target">
+                            <div class="panel-body" id="communication-history">
                             </div>
                         </div>
                     </div>
@@ -103,16 +103,6 @@
 
                 <div class="content-app-heading content-app-footer">
                     <div class="row">
-                        <table class="action-buttons-table" style="width:85%">
-                            <tr>
-                                <td>
-                                    <button class="btn btn-info" id="new-communication-button">New Communication</button>
-                                </td>
-                                <td>
-                                    <button class="btn btn-success" id="savenew-button">Save</button>
-                                </td>
-                            </tr>
-                        </table>
                     </div>
                 </div>
 
@@ -149,6 +139,47 @@
             </div>
         </div>
     </div>
+    
+    <div class="modal" id="communication-history-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <div class="row">
+                        <div class="col col-10 col-lg-10 p-lg">
+                            <h5 class="modal-title">New Communication Record</h5>
+                        </div>
+                        <div class="col col-2 col-lg-2 p-lg">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row config-new-tray">
+                        <div class="col-xs-3">
+                            Location
+                        </div>
+                        <div class="col-xs-9">
+                            <select id="new-communication-location" class="form-control history-location">
+                                <option value="">Please choose...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="new-communication-pnl">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success save-history-btn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
 
     <!-- =============== APP SCRIPTS ===============-->
     <script src="js/app.js"></script>

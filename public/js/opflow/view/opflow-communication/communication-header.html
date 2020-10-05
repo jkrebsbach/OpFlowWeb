@@ -1,0 +1,54 @@
+<input type="button" id="new-communication-btn" value="New Communication" class="btn btn-info" />
+
+<div class="row">
+    <div class="col-sm-3">
+        Location
+        <select class="summary-location form-control history-location">
+            <option value="">All</option>
+            {{#each Providers}}
+                {{#each Locations}}
+                <option value="{{LocationID}}">{{LocationName}}</option>
+                {{/each}}
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
+        Phase
+        <select class="summary-filter form-control history-phase">
+            <option value="">All</option>
+            {{#each Phases}}
+            <option value="{{TrayProposalPhaseID}}">{{TrayProposalPhaseDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-3">
+        <div>Specialty</div>
+        <select class="summary-filter select2 history-specialty" multiple="multiple">
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <div>Tray</div>
+        <select class="summary-filter select2 history-tray" multiple="multiple">
+            {{#each Proposals}}
+            <option value="{{TrayProposalID}}">{{TrayName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
+        Sender
+        <select class="summary-filter select2 history-sender" multiple="multiple">
+            {{#each Users}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+
+<div id="communication-history-pnl">
+    Loading Communication...
+</div>
