@@ -1,7 +1,7 @@
 <input type="button" id="new-communication-btn" value="New Communication" class="btn btn-info" />
 
 <div class="row">
-    <div class="col-sm-4">
+    <div class="col-sm-3">
         Phase
         <select class="summary-filter form-control history-phase">
             <option value="">All</option>
@@ -10,7 +10,15 @@
             {{/each}}
         </select>
     </div>
-    <div class="col-sm-4">
+    <div class="col-sm-3">
+        <div>Specialty</div>
+        <select class="summary-filter select2 history-specialty" multiple="multiple">
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-3">
         <div>Tray</div>
         <select class="summary-filter select2 history-tray" multiple="multiple">
             {{#each Proposals}}
@@ -18,10 +26,9 @@
             {{/each}}
         </select>
     </div>
-    <div class="col-sm-4">
+    <div class="col-sm-3">
         Sender
-        <select class="summary-filter form-control history-sender">
-            <option value="">All</option>
+        <select class="summary-filter select2 history-sender" multiple="multiple">
             {{#each Users}}
             <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
             {{/each}}

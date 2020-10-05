@@ -43,7 +43,7 @@
                             Tray
                         </div>
                         <div class="col-xs-9">
-                            <select class="form-control history-tray">
+                            <select class="select2 history-tray">
                                 <option value="">Please choose...</option>
                                 {{#each Proposals}}
                                 <option value="{{TrayProposalID}}">{{TrayName}}</option>
@@ -56,10 +56,23 @@
                             Audience
                         </div>
                         <div class="col-xs-9">
-                            <select class="form-control history-audience">
+                            <select class="select2 history-audience">
                                 <option value="">Please choose...</option>
                                 {{#each Users}}
                                 <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-3">
+                            Method
+                        </div>
+                        <div class="col-xs-9">
+                            <select class="form-control history-method">
+                                <option value="">Please choose...</option>
+                                {{#each CommunicationMethods}}
+                                <option value="{{CommunicationMethodID}}">{{Description}}</option>
                                 {{/each}}
                             </select>
                         </div>

@@ -1912,9 +1912,10 @@ define(['jquery',
             var $communication = $('#communication-history');
             var phaseId = $communication.find('.history-phase').val();
             var trayVals = $communication.find('.history-tray').val();
-            var senderId = $communication.find('.history-sender').val();
+            var specialtyIds = $communication.find('.history-specialty').val();
+            var senderIds = $communication.find('.history-sender').val();
 
-            trayRationalization.getCommunicationSummary(trayVals, phaseId, senderId, function (data) {
+            trayRationalization.getCommunicationSummary(phaseId, trayVals, specialtyIds, senderIds, function (data) {
                 if (historySortField != null) {
                     data.Communication = _.orderBy(data.Communication, [historySortField], [historySortDir]);
                 }
@@ -1939,6 +1940,7 @@ define(['jquery',
             e.preventDefault();
 
             $('#communication-history-modal').modal('show');
+            $('#communication-history-modal').find('.select2').select2({ width: '400px' });
         };
 
         var saveCommunicationHistory = function (e) {
@@ -1949,6 +1951,7 @@ define(['jquery',
             var activity = $modal.find('.history-activity').val();
             var tray = $modal.find('.history-tray').val();
             var audience = $modal.find('.history-audience').val();
+            var method = $modal.find('.history-method').val();
 
             if (phase == '') {
                 alert('Provide phase');
@@ -1968,11 +1971,12 @@ define(['jquery',
             }
 
             $('#communication-history-modal').modal('hide');
-            trayRationalization.updateCommunicationHistory(phase, activity, tray, audience, function (data) {
+            trayRationalization.updateCommunicationHistory(phase, activity, tray, audience, method, function (data) {
                 $modal.find('.history-phase').val('');
                 $modal.find('.history-activity').val('');
                 $modal.find('.history-tray').val('');
                 $modal.find('.history-audience').val('');
+                $modal.find('.history-method').val('');
 
                 loadCommunicationSummary();
             });

@@ -777,26 +777,28 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        getCommunicationSummary: function (trayProposalIds, phaseId, userId, successCallback) {
+        getCommunicationSummary: function (phaseId, trayProposalIds, specialtyIds, userIds, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/communication',
                 {
-                    trayProposalIds: trayProposalIds,
                     phaseId: phaseId,
-                    userId: userId
+                    trayProposalIds: trayProposalIds,
+                    specialtyIds: specialtyIds,
+                    userIds: userIds
                 },
                 successCallback
             );
         },
 
-        updateCommunicationHistory: function (phase, activity, tray, audience, successCallback) {
+        updateCommunicationHistory: function (phase, activity, tray, audience, method, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/communicationHistory',
                 {
                     phase: phase,
                     activity: activity,
                     tray: tray,
-                    audience: audience
+                    audience: audience,
+                    method: method
                 },
                 successCallback
             );
