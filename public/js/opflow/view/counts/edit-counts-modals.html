@@ -9,7 +9,29 @@
                 </button>
             </div>
             <div class="modal-body">
-
+                <div class="count-header">
+                    <div style="float:right">
+                        <button class="btn btn-success add-new-tray-button" type="button">ADD</button>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col col-5 col-lg-5">Instrument</div>
+                        <div class="col col-5 col-lg-5">Tray</div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-5 col-lg-5">
+                            <select class="new-tray-instrument select2">
+                            </select>
+                        </div>
+                        <div id="instrument-search-tray" class="col col-5 col-lg-5">
+                            <select class="form-control instrument-search-tray"></select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-12 col-lg-12"></div>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -206,6 +228,54 @@
     </div>
 </div>
 
+<!-- New Tray - search instruments for new tray -->
+<div class="modal" id="tray-instrument-search-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Search Instruments</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="count-header">
+                    <div style="float:right">
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col col-5 col-lg-5">Instrument</div>
+                        <div class="col col-5 col-lg-5">Tray</div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-5 col-lg-5">
+                            <select class="new-tray-instrument select2"></select>
+                        </div>
+                        <div id="instrument-search-tray" class="col col-5 col-lg-5">
+                            <select class="form-control instrument-search-tray"></select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-12 col-lg-12">
+                            Import whole tray
+                            <label class="switch switch-sm instrument-search-target">
+                                <input type="checkbox">
+                                <span></span>
+                            </label>
+                            Add to mud box
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success add-new-tray-btn" type="button">ADD</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal" id="audit-protocol-modal" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -229,6 +299,7 @@
                 </div>
             </div>
             <div class="modal-footer">
+                <button id="save-instrument-search-btn" type="button" class="btn btn-info">Apply</button>
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
             </div>
         </div>

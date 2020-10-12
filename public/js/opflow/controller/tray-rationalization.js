@@ -1095,6 +1095,7 @@ define(['jquery',
 
                 updates.push({
                     SourceTrayID: $dom.data('id'),
+                    SourceInstanceCount: $dom.find('.source-instance').val(),
                     ProposedInstanceCount: $dom.find('.proposed-instance').val(),
                     ProcessingTimes: $dom.find('.proposed-processing-times').val()
                 });

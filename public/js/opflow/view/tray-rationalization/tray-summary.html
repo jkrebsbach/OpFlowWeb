@@ -30,7 +30,9 @@
                 {{#each SourceTrays}}
                 <tr class="proposed-tray-summary-row" data-id="{{TrayItemID}}">
                     <td>{{TrayName}}</td>
-                    <td>{{InstanceCount}}</td>
+                    <td>
+                        <input type="number" class="form-control source-instance" value="{{InstanceCount}}" />
+                    </td>
                     <td>
                         <input type="number" class="form-control proposed-instance" value="{{ProposedInstanceCount}}" />
                     </td>

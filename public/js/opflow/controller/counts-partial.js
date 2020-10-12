@@ -216,13 +216,12 @@ define([
         $selectCounts.on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
         $selectCounts.on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
 
-        $selectCounts.on('click', '.new-tray-button', function (e) {
-            showNewItemSurgeryTrayModel($(this));
-        });
+        $selectCounts.on('click', '.new-tray-button', showNewItemSurgeryTrayModel);
+        $selectCounts.on('click', '.new-instrument-button', showNewItemSurgeryInstrumentModel);
+        $selectCounts.on('click', '.new-tray-group-button', showNewItemSurgeryTrayModel);
 
-        $selectCounts.on('click', '.new-tray-group-button', function (e) {
-            showNewItemSurgeryTrayModel($(this));
-        });
+        $('#tray-instrument-search-modal').on('change', '.new-tray-instrument', loadInstrumentTrayList);
+        $('#tray-instrument-search-modal').on('click', '.add-new-tray-btn', addNewTrayInstrumentSearch);
 
         $selectCounts.on('click', '.select-all', function (e) {
             toggleSelectAll($(this));
@@ -587,7 +586,7 @@ define([
             });
         };
 
-        var showNewItemSurgeryTrayModel = function ($button) {
+        var showNewItemSurgeryTrayModel = function (e) {
             $('#new-tray-modal').modal('show');
 
             if (trays == null) {
@@ -605,6 +604,67 @@ define([
                 updateNewTrayOptions();
             }
         };
+
+        var showNewItemSurgeryInstrumentModel = function (e) {
+            var $modal = $('#tray-instrument-search-modal');
+            $modal.modal('show');
+
+            $modal.find('.new-tray-instrument').select2({
+                width: '400px',
+                ajax: {
+                    delay: 250,
+                    url: OpFlow.ApiBaseUrl + '/api/item/instrumentsPaged',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.access_token,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            });
+        };
+
+        var loadInstrumentTrayList = function (e) {
+            var $modal = $('#tray-instrument-search-modal');
+            var $traySearch = $('.instrument-search-tray');
+            var instrumentId = $modal.find('.new-tray-instrument').val();
+
+            $traySearch.empty();
+
+            item.getInstrumentTrays(instrumentId, function (data) {
+                $.each(data, function (idx, tray) {
+                    var trayData = new Option(tray.ItemDescription, tray.ItemID, false, false);
+                    $traySearch.append(trayData);
+                });
+            });
+        }
+
+        var addNewTrayInstrumentSearch = function (e) {
+            var $modal = $('#tray-instrument-search-modal');
+            var instrumentId = $modal.find('.new-tray-instrument').val();
+            var trayId = $modal.find('.instrument-search-tray').val();
+            var importTray = $modal.find('.instrument-search-target').val();
+
+            if (instrumentId == '' || trayId == '') {
+                alert('Select instrument and tray');
+            }
+
+            if (importTray) {
+                surgery.addSurgeryMudBox(surgeryId, instrumentId, trayId, function (data) {
+                    $modal.modal('hide');
+                    reloadCounts();
+                });
+            } else {
+                var items = [{
+                    TrayID: null,
+                    ItemID: trayId,
+                    Quantity: null
+                }];
+
+                surgery.addSurgeryItem(surgeryId, items, function () {
+                    $modal.modal('hide');
+                    reloadCounts();
+                });
+            }
+        }
 
         var updateNewTrayOptions = function () {
             var options;

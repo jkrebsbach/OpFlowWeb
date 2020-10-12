@@ -36,6 +36,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getInstrumentTrays: function (instrumentId, successCallback) {
+            opflowXhr.get(
+                '/api/item/instrumentTrays',
+                {
+                    instrumentId: instrumentId
+                },
+                successCallback
+            );
+        },
+
         getTrayExport: function (surgeryId, trayId, itemType, successCallback) {
             opflowXhr.getFile(
                 '/api/item/trayExport',
