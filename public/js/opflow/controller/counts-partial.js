@@ -609,7 +609,10 @@ define([
             var $modal = $('#tray-instrument-search-modal');
             $modal.modal('show');
 
-            $modal.find('.new-tray-instrument').select2({
+            $modal.find('.instrument-search-tray').val('');
+            $modal.find('.new-tray-instrument')
+                .val('')
+                .select2({
                 width: '400px',
                 ajax: {
                     delay: 250,
@@ -641,7 +644,7 @@ define([
             var $modal = $('#tray-instrument-search-modal');
             var instrumentId = $modal.find('.new-tray-instrument').val();
             var trayId = $modal.find('.instrument-search-tray').val();
-            var importTray = $modal.find('.instrument-search-target').val();
+            var importTray = $modal.find('.instrument-search-target').is(':checked');
 
             if (instrumentId == '' || trayId == '') {
                 alert('Select instrument and tray');
