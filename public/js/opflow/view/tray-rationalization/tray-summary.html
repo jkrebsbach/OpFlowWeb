@@ -11,10 +11,13 @@
         <div style="height: 35px;">{{ProposedTray.StatusName}}</div>
     </div>
     <div class="col-xs-8">
-        <table class="table">
+        <table id="proposed-tray-summary-tbl" class="table">
             <thead>
                 <tr>
                     <th>Source Tray</th>
+                    <th># Instances</th>
+                    <th>Proposed instances</th>
+                    <th># Processing Times</th>
                     <th>Counts Complete</th>
                     <th>Counts Scheduled</th>
                     <th>Audits Complete</th>
@@ -24,9 +27,16 @@
                 </tr>
             </thead>
             <tbody>
-            {{#each SourceTrays}}
-                <tr>
+                {{#each SourceTrays}}
+                <tr class="proposed-tray-summary-row" data-id="{{TrayItemID}}">
                     <td>{{TrayName}}</td>
+                    <td>{{InstanceCount}}</td>
+                    <td>
+                        <input type="number" class="form-control proposed-instance" value="{{ProposedInstanceCount}}" />
+                    </td>
+                    <td>
+                        <input type="number" class="form-control proposed-processing-times" value="{{ProcessingTimes}}" />
+                    </td>
                     <td>{{CountsComplete}}</td>
                     <td>{{CountsScheduled}}</td>
                     <td>{{AuditsComplete}}</td>
@@ -34,9 +44,10 @@
                     <td>{{InstrumentCount}}</td>
                     <td>{{CountChange}} ({{formatNumber PcntChange 2}} %)</td>
                 </tr>
-            {{/each}}
+                {{/each}}
             </tbody>
         </table>
+        <button id="tray-instance-update-btn" class="btn btn-info float-right">Update</button>
     </div>
 </div>
 <div class="clearfix"></div>

@@ -189,6 +189,7 @@ define(['jquery',
 
         $('#tray-config-content').on('click', '.new-tray-btn', trayRationalizationPartial.createProposal);
         $('#tray-config-content').on('click', '#tray-scheduling-btn', showSchedulingModal);
+        $('#tray-config-content').on('click', '#tray-instance-update-btn', updateProposedInstances);
         $('#tray-scheduling-modal').on('click', '#filter-schedule-btn', filterSchedulingModal);
         $('#tray-scheduling-modal').on('click', '.schedule-select-tray-btn', scheduleSelectTray);
         $('#tray-scheduling-modal').on('click', '#schedule-cancel-tray-btn', scheduleCancelSelectTray);
@@ -1081,6 +1082,27 @@ define(['jquery',
             var $dates = $('#scheduling-modal-pnl').html(compiledTraySchedulingModal(context)).find('.datepicker');
             $dates.datetimepicker({
                 format: 'MM/DD/YYYY'
+            });
+        };
+        var updateProposedInstances = function (e) {
+            e.preventDefault();
+
+            var trayProposalId = $('.configure-tray-select').val();
+            var $traySummary = $('#proposed-tray-summary-tbl');
+            var updates = new Array();
+            $.each($traySummary.find('.proposed-tray-summary-row'), function (idx, dom) {
+                var $dom = $(dom);
+
+                updates.push({
+                    SourceTrayID: $dom.data('id'),
+                    ProposedInstanceCount: $dom.find('.proposed-instance').val(),
+                    ProcessingTimes: $dom.find('.proposed-processing-times').val()
+                });
+            });
+
+            $('#please-wait-modal').modal('show');
+            trayRationalization.updateProposedTrayInstances(trayProposalId, updates, function (data) {
+                refreshPage(trayProposalId);
             });
         };
         var addImplementationCommunication = function (e) {
