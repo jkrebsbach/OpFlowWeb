@@ -69,12 +69,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateProfileMetric: function (metricId, questionType, question, successCallback) {
+        updateProfileMetric: function (metricId, questionOwner, questionType, question, successCallback) {
             opflowXhr.put(
                 '/api/procedureProfileMetric?' + $.param({
                     MetricID: metricId
                 }),
                 {
+                    QuestionOwner: questionOwner,
                     QuestionType: questionType,
                     TextPayload: question
                 },

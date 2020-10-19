@@ -2,19 +2,23 @@
     <div class="col-sm-3">
         <h4>Metric</h4>
     </div>
-    <div class="col-sm-3">
+    <div class="col-sm-2">
+        <h4>Owner</h4>
+    </div>
+    <div class="col-sm-2">
         <h4>Type</h4>
     </div>
-    <div class="col-sm-3">
+    <div class="col-sm-2">
         <h4>Answer</h4>
     </div>
-    <div class="col-sm-3"></div>
+    <div class="col-sm-2"></div>
 </div>
 {{#each this}}
 <div class="row read-row" data-id="{{ProcedureProfileMetricID}}">
     <div class="col-sm-3">{{QuestionText}}</div>
-    <div class="col-sm-3">{{QuestionTypeDescription}}</div>
-    <div class="col-sm-3">
+    <div class="col-sm-2">{{QuestionOwnerDescription}}</div>
+    <div class="col-sm-2">{{QuestionTypeDescription}}</div>
+    <div class="col-sm-2">
         <a href="#" class="edit-question" title="Edit Question"><em class="fa fa-pencil"></em></a>
         <a href="#" class="add-answer" title="Add Answer"><em class="fa fa-plus"></em></a>
         <a href="#" class="delete-question" title="Delete Question"><em class="fa fa-trash"></em></a>
@@ -24,16 +28,23 @@
     <div class="col-sm-3">
         <input type="text" class="question-text form-control" value="{{QuestionText}}" />
     </div>
-    <div class="col-sm-3">
+    <div class="col-sm-2">
+        <select class="form-control question-owner initializable" data-original-value="{{QuestionOwner}}">
+            <option value="OPF">OpFlow Rep</option>
+            <option value="VEN">Vendor Rep</option>
+            <option value="SUR">Surgeon</option>
+            <option value="CIR">Circulator</option>
+            <option value="SCR">Scrub</option>
+        </select>
+    </div>
+    <div class="col-sm-2">
         <select class="form-control question-type initializable" data-original-value="{{QuestionType}}">
             <option value="SEL">Multiple Choice</option>
             <option value="TXT">Text</option>
             <option value="MANY">Choose Many</option>
         </select>
     </div>
-    <div class="col-sm-3">
-    </div>
-    <div class="col-sm-3">
+    <div class="col-sm-2">
         <button class="save-question btn btn-info">Save</button>
         <button class="cancel-edit btn btn-info">Cancel</button>
     </div>

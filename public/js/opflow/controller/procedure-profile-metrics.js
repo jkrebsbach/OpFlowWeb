@@ -178,11 +178,12 @@ define(['jquery',
         var editQuestion = function () {
             var $metric = $(this).closest('.edit-row');
             var metricId = $metric.data('id');
+            var questionOwner = $metric.find('.question-owner').val();
             var questionType = $metric.find('.question-type').val();
             var question = $metric.find('.question-text').val();
 
             $('#please-wait-modal').modal('show');
-            procedureProfileMetric.updateProfileMetric(metricId, questionType, question, function (data) {
+            procedureProfileMetric.updateProfileMetric(metricId, questionOwner, questionType, question, function (data) {
                 $('#please-wait-modal').modal('hide');
                 refreshPage();
             });
