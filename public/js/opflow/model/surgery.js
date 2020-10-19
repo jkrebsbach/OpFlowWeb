@@ -3,7 +3,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
     // Private members
     function surgery() {
         return {
-            Patient: null,
+            Patient: null, 
             SurgeryID: null,
             CaseID: null,
             PatientID: null,
