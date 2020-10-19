@@ -43,6 +43,8 @@ define(['jquery',
 
             if (_metricType == 'PROC')
                 $('#new-metric-btn').text('New Procedure Metric');
+            else if (_metricType == 'VND')
+                $('#new-metric-btn').text('New Vendor Metric');
             else
                 $('#new-metric-btn').text('New Patient Metric');
 
