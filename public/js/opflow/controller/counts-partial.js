@@ -1016,7 +1016,8 @@ define([
 
             $.each($('#surgery-metric-pnl .surgery-metrics .surgery-metric'), function (idx, dom) {
                 var $dom = $(dom);
-                var answerText = $dom.find('.question-answer').val().toString();
+                var answer = $dom.find('.question-answer').val();
+                var answerText = (answer == null ? '' : answer.toString());
                 
                 result.push({
                     ProcedureProfileMetricID: $dom.data('id'),

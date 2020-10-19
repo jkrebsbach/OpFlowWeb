@@ -44,7 +44,8 @@ define([
     'text!opflow/view/analytics/card-redundancy-template.html',
     'text!opflow/view/analytics/excess-inventory-template.html',
     'text!opflow/view/analytics/report-template.html',
-    'text!opflow/view/analytics/vendor-tray-concordance-template.html'
+    'text!opflow/view/analytics/vendor-tray-concordance-template.html',
+    'text!opflow/view/analytics/opp-summary-template.html'
 ], function(
     $,
     hbr,
@@ -88,7 +89,8 @@ define([
     cardRedundancyTemplate,
     excessInventoryTemplate,
     reportTemplate,
-    vendorTrayConcordanceTemplate
+    vendorTrayConcordanceTemplate,
+    oppSummaryTemplate
 ) {
     
         var compiledCountSummary = hbr.compile(countSummaryTemplate);
@@ -123,7 +125,8 @@ define([
         var compiledSupplySavingsSummary = hbr.compile(supplySavingsSummary);
     var compiledCardRedundancyTemplate = hbr.compile(cardRedundancyTemplate);
     var compiledExcessInventoryTemplate = hbr.compile(excessInventoryTemplate);
-    var compiledVendorTrayConcordanceTemplate = hbr.compile(vendorTrayConcordanceTemplate);
+        var compiledVendorTrayConcordanceTemplate = hbr.compile(vendorTrayConcordanceTemplate);
+        var compiledOPPSummaryTemplate = hbr.compile(oppSummaryTemplate);
     
     var surgeons;
     var specialties;
@@ -157,7 +160,8 @@ define([
                 "Category": "Vendor",
                 "Reports": [
                     { ReportID: 21, Name: "Vendor Tray Rationalization", Description: "Used by vendors to see which trays need to be rationalized" },
-                    { ReportID: 22, Name: "Vendor Tray Concordance Report", Description: "Used by vendors to compare instrument usages in trays across surgeons" }
+                    { ReportID: 22, Name: "Vendor Tray Concordance Report", Description: "Used by vendors to compare instrument usages in trays across surgeons" },
+                    { ReportID: 23, Name: "OPP Summary Report", Description: "Summarize OPP data" }
                 ]
             },
             {
@@ -209,6 +213,7 @@ define([
             renderTrayConcordanceReport(data);
             renderSupplyConcordanceReport(data);
             renderVendorConcordanceReport(data);
+            renderOPPSummaryReport(data);
             renderServiceLineReview(data);
             renderSupplyOpen(data);
             renderSupplyWaste(data);
@@ -1455,7 +1460,95 @@ define([
                     download(data, filename, contentType);
                 });
         }
-    };
+        };
+
+        var renderOPPSummaryReport = function (data) {
+            var $oppSummaryReport = $('#report-content').find('.embedded-report[data-report="OPP Summary Report"]');
+            $oppSummaryReport.html(compiledOPPSummaryTemplate(data.Parameters));
+            $oppSummaryReport.find('.select2').select2({ width: '400px' })
+                .on('change', refreshOPPSummaryReportData);
+
+            $oppSummaryReport.on('click', '.run-report', renderOPPSummaryReportData);
+        };
+
+        var refreshOPPSummaryReportData = function () {
+            var $oppSummaryReport = $('#report-content').find('.embedded-report[data-report="OPP Summary Report"]');
+            var specialtyId = $oppSummaryReport.find('.rationalization-specialty').val();
+            var surgeonId = $oppSummaryReport.find('.rationalization-surgeon').val();
+            var caseProfileId = $oppSummaryReport.find('.rationalization-profile').val();
+            var questionId = $oppSummaryReport.find('.rationalization-question').val();
+            var trayId = $oppSummaryReport.find('.rationalization-tray').val();
+            var categoryId = $oppSummaryReport.find('.rationalization-card-category').val();
+
+            refreshSurgeon(specialtyId, $oppSummaryReport.find('.rationalization-surgeon'));
+            refreshQuestions(caseProfileId, $oppSummaryReport.find('.rationalization-question'));
+            refreshAnswers(caseProfileId, questionId, $oppSummaryReport.find('.rationalization-answer'));
+            refreshUsedCard(surgeonId, trayId, categoryId, $oppSummaryReport.find('.rationalization-card'));
+        };
+
+        var renderOPPSummaryReportData = function () {
+            var $target = $(this);
+            var $oppSummaryReport = $('#report-content').find('.embedded-report[data-report="OPP Summary Report"]');
+            var specialtyId = $oppSummaryReport.find('.rationalization-specialty').val();
+            var surgeonId = $oppSummaryReport.find('.rationalization-surgeon').val();
+            var procedureId = $oppSummaryReport.find('.rationalization-procedure').val();
+            var trayId = $oppSummaryReport.find('.rationalization-tray').val();
+            var trayType = $oppSummaryReport.find('.rationalization-tray-type').val();
+            var cardCategoryId = $oppSummaryReport.find('.rationalization-card-category').val();
+            var cardId = $oppSummaryReport.find('.rationalization-card').val();
+            var instruments = $oppSummaryReport.find('.rationalization-instrument').val();
+            var caseProfileId = $oppSummaryReport.find('.rationalization-profile').val();
+            var questionId = $oppSummaryReport.find('.rationalization-question').val();
+            var answerId = $oppSummaryReport.find('.rationalization-answer').val();
+            var order = $oppSummaryReport.find('.rationalization-order').val();
+            var group = $oppSummaryReport.find('.rationalization-group').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.oppSummaryReport(specialtyId,
+                    surgeonId,
+                    procedureId,
+                    trayId,
+                    trayType,
+                    cardCategoryId,
+                    cardId,
+                    instruments,
+                    caseProfileId,
+                    questionId,
+                    answerId,
+                    order,
+                    group,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#opp-summary-report');
+                        $report.html(compiledHorizontalOutputTemplate(data.Images));
+                    });
+            } else {
+                analytics.oppSummaryReportExport(specialtyId,
+                    surgeonId,
+                    procedureId,
+                    trayId,
+                    trayType,
+                    cardCategoryId,
+                    cardId,
+                    instruments,
+                    caseProfileId,
+                    questionId,
+                    answerId,
+                    order,
+                    group,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'OPP Summary Report.' + type;
+                        var contentType = 'data: application/' + type;
+                        download(data, filename, contentType);
+                    });
+            }
+        };
 
     var renderTrayConcordanceReport = function (data) {
         var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance Report"]');
