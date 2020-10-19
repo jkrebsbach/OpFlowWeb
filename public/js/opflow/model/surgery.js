@@ -8,6 +8,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             CaseID: null,
             PatientID: null,
             CardID: null,
+            VendorID: null,
             FlowID: null,
             RoomID: null,
             RoomSetupID: null,
@@ -55,6 +56,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             this.CaseID = source.CaseID;
             this.PatientID = source.PatientID;
             this.CardID = source.CardID;
+            this.VendorID = source.VendorID;
             this.FlowID = source.FlowID;
             this.RoomID = source.RoomID;
             this.RoomSetupID = source.RoomSetupID;
@@ -123,11 +125,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Pass a list of users for the surgery to the success callback
-         * @param surgeryId
-         * @param successCallback
-         */
         getUsers: function (surgeryId, successCallback) {
             opflowXhr.get(
                 '/api/surgery/users',
@@ -137,10 +134,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 successCallback
             );
         },
-        /**
-         * Returns entities needed for various header entities.
-         * @return array
-         */
+
+        getVendors: function (successCallback) {
+            opflowXhr.get(
+                '/api/surgery/vendors',
+                {
+                },
+                successCallback
+            );
+        },
+
         getScheduleHeader: function (successCallback) {
 
             opflowXhr.get(
@@ -151,11 +154,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Pass a list of other daily surgeries to the success callback
-         * @param surgeryId
-         * @param successCallback
-         */
         getRoomSummary: function (surgeryId, successCallback) {
             opflowXhr.get(
                 '/api/surgery/roomSummary',
@@ -720,7 +718,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        updateSurgeryProperties: function (surgeryId, roomId, surgeryDateTime, notificationUser, successCallback) {
+        updateSurgeryProperties: function (surgeryId, roomId, surgeryDateTime, vendorId, notificationUser, successCallback) {
             opflowXhr.post(
                 '/api/surgery/editProperties?' + $.param(
                     {
@@ -729,6 +727,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                 {
                     RoomID: roomId,
                     ScheduleDateTime: surgeryDateTime,
+                    VendorID: vendorId,
                     NotificationUser: notificationUser
                 },
                 successCallback

@@ -251,6 +251,22 @@ define([
             $('select.select-room').val(surgery.RoomID);
         });
 
+        surgery.getVendors(function (data) {
+            if (data == null) {
+                $('#surgery-edit-vendor').hide();
+            } else {
+                $('select.select-vendor').empty();
+                $.each(data, function (i, vendor) {
+                    $('select.select-vendor').append($('<option>', {
+                        value: vendor.VendorID,
+                        text: vendor.VendorDescription
+                    }));
+                });
+
+                $('select.select-vendor').val(surgery.VendorID);
+            }
+        });
+
         var scheduleDate = moment(surgery.ScheduleDateTime).format('MM/DD/YYYY');
         $('input.surgery-schedule-date').val(scheduleDate);
 
@@ -290,11 +306,12 @@ define([
         var roomId = $('select.select-room').val();
         var startTime = $('select.surgery-start-time').val();
         var scheduleDate = $('input.surgery-schedule-date').val();
+        var vendorId = $('select.select-vendor').val();
         var notificationUser = $('select.surgery-edit-broadcast').val();
 
         var surgeryDateTime = scheduleDate + ' ' + startTime;
 
-        surgery.updateSurgeryProperties(surgery.SurgeryID, roomId, surgeryDateTime, notificationUser, function(data) {
+        surgery.updateSurgeryProperties(surgery.SurgeryID, roomId, surgeryDateTime, vendorId, notificationUser, function(data) {
             window.location.reload();
         });
     };

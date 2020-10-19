@@ -1,71 +1,76 @@
 <div class="surgery-metrics">
-    {{#each Metrics}}
-    {{#if ParentMetricAnswerID}}
-    {{else}}
-    <div class="surgery-metric" data-id="{{ProcedureProfileMetricID}}" data-parent-id="">
-        <div class="row">
-            <div class="col-sm-5">
-                {{QuestionText}}
+    {{#each Categories}}
+    <div class="surgery-metric-category">
+        <b>{{CategoryName}} Metrics</b>
+        {{#each Metrics}}
+        {{#if ParentMetricAnswerID}}
+        {{else}}
+        <div class="surgery-metric" data-id="{{ProcedureProfileMetricID}}" data-parent-id="">
+            <div class="row">
+                <div class="col-sm-5">
+                    {{QuestionText}}
+                </div>
+                <div class="col-sm-6">
+                    {{#ifvalue QuestionType value='TXT'}}
+                    <textarea class="form-control question-answer">{{SurgeryAnswer}}</textarea>
+                    {{/ifvalue}}
+                    {{#ifvalue QuestionType value='SEL'}}
+                    <select class="form-control question-answer initializable" data-original-value="{{SurgeryAnswer}}">
+                        <option value=""></option>
+                        {{#each SurgeryAnswers}}
+                        <option value="{{ProcedureProfileMetricAnswerID}}">{{AnswerText}}</option>
+                        {{/each}}
+                    </select>
+                    {{/ifvalue}}
+                    {{#ifvalue QuestionType value='MANY'}}
+                    <select multiple="multiple" class="select2 question-answer initializable">
+                        <option value=""></option>
+                        {{#each SurgeryAnswers}}
+                        <option value="{{ProcedureProfileMetricAnswerID}}" {{#if Selected}} selected="selected" {{/if}}>{{AnswerText}}</option>
+                        {{/each}}
+                    </select>
+                    {{/ifvalue}}
+                </div>
             </div>
-            <div class="col-sm-6">
-                {{#ifvalue QuestionType value='TXT'}}
-                <textarea class="form-control question-answer">{{SurgeryAnswer}}</textarea>
-                {{/ifvalue}}
-                {{#ifvalue QuestionType value='SEL'}}
-                <select class="form-control question-answer initializable" data-original-value="{{SurgeryAnswer}}">
-                    <option value=""></option>
-                    {{#each SurgeryAnswers}}
-                    <option value="{{ProcedureProfileMetricAnswerID}}">{{AnswerText}}</option>
-                    {{/each}}
-                </select>
-                {{/ifvalue}}
-                {{#ifvalue QuestionType value='MANY'}}
-                <select multiple="multiple" class="select2 question-answer initializable">
-                    <option value=""></option>
-                    {{#each SurgeryAnswers}}
-                    <option value="{{ProcedureProfileMetricAnswerID}}" {{#if Selected}} selected="selected" {{/if}}>{{AnswerText}}</option>
-                    {{/each}}
-                </select>
-                {{/ifvalue}}
-            </div>
+            <div class="child-panel" data-id="{{ProcedureProfileMetricID}}"></div>
         </div>
-        <div class="child-panel" data-id="{{ProcedureProfileMetricID}}"></div>
+        {{/if}}
+        {{/each}}
     </div>
-    {{/if}}
-    {{/each}}
-</div>
-<div class="child-metrics hidden">
-    {{#each Metrics}}
-    {{#if ParentMetricAnswerID}}
-    <div class="surgery-metric" data-id="{{ProcedureProfileMetricID}}" data-parent-id="{{ParentMetricAnswerID}}">
-        <div class="row">
-            <div class="col-sm-5">
-                {{ParentMetricAnswer}} - {{QuestionText}}
+    <div class="child-metrics hidden">
+        {{#each Metrics}}
+        {{#if ParentMetricAnswerID}}
+        <div class="surgery-metric" data-id="{{ProcedureProfileMetricID}}" data-parent-id="{{ParentMetricAnswerID}}">
+            <div class="row">
+                <div class="col-sm-5">
+                    {{ParentMetricAnswer}} - {{QuestionText}}
+                </div>
+                <div class="col-sm-6">
+                    {{#ifvalue QuestionType value='TXT'}}
+                    <textarea class="form-control question-answer">{{SurgeryAnswer}}</textarea>
+                    {{/ifvalue}}
+                    {{#ifvalue QuestionType value='SEL'}}
+                    <select class="form-control question-answer initializable" data-original-value="{{SurgeryAnswer}}">
+                        <option value=""></option>
+                        {{#each SurgeryAnswers}}
+                        <option value="{{ProcedureProfileMetricAnswerID}}">{{AnswerText}}</option>
+                        {{/each}}
+                    </select>
+                    {{/ifvalue}}
+                    {{#ifvalue QuestionType value='MANY'}}
+                    <select multiple="multiple" class="select2 question-answer initializable">
+                        <option value=""></option>
+                        {{#each SurgeryAnswers}}
+                        <option value="{{ProcedureProfileMetricAnswerID}}" {{#if Selected}} selected="selected" {{/if}}>{{AnswerText}}</option>
+                        {{/each}}
+                    </select>
+                    {{/ifvalue}}
+                </div>
             </div>
-            <div class="col-sm-6">
-                {{#ifvalue QuestionType value='TXT'}}
-                <textarea class="form-control question-answer">{{SurgeryAnswer}}</textarea>
-                {{/ifvalue}}
-                {{#ifvalue QuestionType value='SEL'}}
-                <select class="form-control question-answer initializable" data-original-value="{{SurgeryAnswer}}">
-                    <option value=""></option>
-                    {{#each SurgeryAnswers}}
-                    <option value="{{ProcedureProfileMetricAnswerID}}">{{AnswerText}}</option>
-                    {{/each}}
-                </select>
-                {{/ifvalue}}
-                {{#ifvalue QuestionType value='MANY'}}
-                <select multiple="multiple" class="select2 question-answer initializable">
-                    <option value=""></option>
-                    {{#each SurgeryAnswers}}
-                    <option value="{{ProcedureProfileMetricAnswerID}}" {{#if Selected}} selected="selected" {{/if}}>{{AnswerText}}</option>
-                    {{/each}}
-                </select>
-                {{/ifvalue}}
-            </div>
+            <div class="child-panel" data-id="{{ProcedureProfileMetricID}}"></div>
         </div>
-        <div class="child-panel" data-id="{{ProcedureProfileMetricID}}"></div>
+        {{/if}}
+        {{/each}}
     </div>
-    {{/if}}
     {{/each}}
 </div>
