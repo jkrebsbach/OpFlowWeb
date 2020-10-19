@@ -97,7 +97,7 @@ define([
                 $('#surgery-metric-pnl').html(compiledSurgeryMetricTemplate(data));
                 $('#surgery-metric-pnl .surgery-metrics .select2').select2({ width: '300px' });
 
-                $.each($('#surgery-metric-pnl select.initializable'), function (idx, dom) {
+                $.each($('.surgery-metric-category select.initializable'), function (idx, dom) {
                     var $select = $(dom);
                     if (!$select.hasClass('select2')) {
                         $select.val($select.data('original-value'));
@@ -865,10 +865,10 @@ define([
             var $selects = $child.find('select');
             $.each($selects, function (idx, select) {
                 var $select = $(select);
-                if (!$select.hasClass('select2')) {
-                    $select.val($select.data('original-value'));
-                } else {
+                if ($select.hasClass('select2child')) {
                     $select.select2({ width: '300px' });
+                } else {
+                    $select.val($select.data('original-value'));
                 }
             });            
         }

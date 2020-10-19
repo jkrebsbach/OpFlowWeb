@@ -58,7 +58,7 @@
                     </select>
                     {{/ifvalue}}
                     {{#ifvalue QuestionType value='MANY'}}
-                    <select multiple="multiple" class="select2 question-answer initializable">
+                    <select multiple="multiple" class="select2child question-answer initializable">
                         <option value=""></option>
                         {{#each SurgeryAnswers}}
                         <option value="{{ProcedureProfileMetricAnswerID}}" {{#if Selected}} selected="selected" {{/if}}>{{AnswerText}}</option>
