@@ -171,6 +171,16 @@ define([
             );
         },
 
+        oppSummaryReport: function (procedureProfileId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/oppSummary',
+                {
+                    ProcedureProfileId: procedureProfileId,
+                },
+                successCallback
+            );
+        },
+
         trayScope: function(specialtyId, surgeonId, trayId, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayScope',
@@ -587,6 +597,17 @@ define([
                     fieldInstrument: fieldInstrument,
                     fieldUsage: fieldUsage,
                     fieldTray: fieldTray,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
+                },
+                successCallback
+            );
+        },
+
+        oppSummaryReportExport: function (procedureProfileId, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/oppSummary/' + type,
+                {
+                    ProcedureProfileId: procedureProfileId,
                     Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback

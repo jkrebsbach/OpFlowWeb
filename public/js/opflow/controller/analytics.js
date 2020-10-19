@@ -1489,36 +1489,17 @@ define([
         var renderOPPSummaryReportData = function () {
             var $target = $(this);
             var $oppSummaryReport = $('#report-content').find('.embedded-report[data-report="OPP Summary Report"]');
-            var specialtyId = $oppSummaryReport.find('.rationalization-specialty').val();
-            var surgeonId = $oppSummaryReport.find('.rationalization-surgeon').val();
-            var procedureId = $oppSummaryReport.find('.rationalization-procedure').val();
-            var trayId = $oppSummaryReport.find('.rationalization-tray').val();
-            var trayType = $oppSummaryReport.find('.rationalization-tray-type').val();
-            var cardCategoryId = $oppSummaryReport.find('.rationalization-card-category').val();
-            var cardId = $oppSummaryReport.find('.rationalization-card').val();
-            var instruments = $oppSummaryReport.find('.rationalization-instrument').val();
-            var caseProfileId = $oppSummaryReport.find('.rationalization-profile').val();
-            var questionId = $oppSummaryReport.find('.rationalization-question').val();
-            var answerId = $oppSummaryReport.find('.rationalization-answer').val();
-            var order = $oppSummaryReport.find('.rationalization-order').val();
-            var group = $oppSummaryReport.find('.rationalization-group').val();
+            var procedureProfileId = $oppSummaryReport.find('.rationalization-profile').val();
+
+            if (procedureProfileId == '') {
+                alert('Please select profile to study');
+                return;
+            }
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
             if (type == 'PNG') {
-                analytics.oppSummaryReport(specialtyId,
-                    surgeonId,
-                    procedureId,
-                    trayId,
-                    trayType,
-                    cardCategoryId,
-                    cardId,
-                    instruments,
-                    caseProfileId,
-                    questionId,
-                    answerId,
-                    order,
-                    group,
+                analytics.oppSummaryReport(procedureProfileId,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -1526,19 +1507,7 @@ define([
                         $report.html(compiledHorizontalOutputTemplate(data.Images));
                     });
             } else {
-                analytics.oppSummaryReportExport(specialtyId,
-                    surgeonId,
-                    procedureId,
-                    trayId,
-                    trayType,
-                    cardCategoryId,
-                    cardId,
-                    instruments,
-                    caseProfileId,
-                    questionId,
-                    answerId,
-                    order,
-                    group,
+                analytics.oppSummaryReportExport(procedureProfileId,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');

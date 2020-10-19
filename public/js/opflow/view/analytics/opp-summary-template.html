@@ -1,1 +1,18 @@
-OPP SUMMARY DATA
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Procedure Profile
+        <select class="rationalization-profile form-control">
+            <option value="">Choose...</option>
+            {{#each ProcedureProfiles}}
+                <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-6 col-lg-6"></div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
+        <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
+    </div>
+</div>
+<div id="opp-summary-report-summary"></div>
+<div class="opp-summary-pnl"></div>
