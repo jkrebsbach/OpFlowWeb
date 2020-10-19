@@ -861,7 +861,16 @@ define([
                 var $answer = $('.child-metrics .surgery-metric[data-parent-id="' + answerId + '"]').clone();
                 $answer.appendTo($child);
             });
-            $child.find('.select2').select2({ width: '300px' });
+
+            var $selects = $child.find('select');
+            $.each($selects, function (idx, select) {
+                var $select = $(select);
+                if (!$select.hasClass('select2')) {
+                    $select.val($select.data('original-value'));
+                } else {
+                    $select.select2({ width: '300px' });
+                }
+            });            
         }
 
         var updateSurgeryItemUseCounts = function () {
