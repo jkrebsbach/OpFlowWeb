@@ -1,0 +1,85 @@
+
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Procedure Profile
+        <select class="rationalization-profile form-control">
+            <option value="">Choose...</option>
+            {{#each Profiles}}
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Service Line
+        <select class="rationalization-specialty form-control">
+            <option value="">Choose...</option>
+            {{#each Specialties}}
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        CPT
+        <select class="rationalization-cpt select2" multiple="multiple">
+            {{#each CPTs}}
+            <option value="{{CptCode}}">{{CptCode}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Vendor Metrics
+        <select class="rationalization-profile form-control">
+            <option value="">Choose...</option>
+            {{#each ProcedureProfiles}}
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        System Name
+        <select class="rationalization-profile form-control">
+            <option value="">Choose...</option>
+            {{#each Locations}}
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Surgeon
+        <select class="rationalization-surgeon form-control">
+            <option value="">Choose...</option>
+            {{#each Surgeons}}
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-6 col-lg-6"></div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
+        <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
+    </div>
+</div>
+<div id="opp-summary-report-summary">
+    <ul class="nav nav-tabs">
+        <li class="active"><a data-toggle="tab" href="#summary-internal">Internal Trays</a></li>
+        <li><a data-toggle="tab" href="#summary-vendor">Vendor Trays</a></li>
+        <li><a data-toggle="tab" href="#summary-disposable">Disposables</a></li>
+    </ul>
+    <div class="tab-content">
+        <div id="root-dashboard" class="tab-pane active">
+            Internal Trays
+        </div>
+        <div id="summary-vendor" class="tab-pane">
+            Vendor Trays
+        </div>
+        <div id="summary-disposable" class="tab-pane">
+            Disposables
+        </div>
+        <div id="dashboard-comparison" class="tab-pane">
+        </div>
+    </div>
+    <div class="opp-summary-pnl"></div>
+
+</div>

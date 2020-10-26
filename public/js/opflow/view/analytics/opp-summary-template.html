@@ -4,15 +4,49 @@
         <select class="rationalization-profile form-control">
             <option value="">Choose...</option>
             {{#each ProcedureProfiles}}
-                <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
             {{/each}}
         </select>
     </div>
-    <div class="col col-6 col-lg-6"></div>
     <div class="col col-2 col-lg-2">
-        <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
+        Service Line
+        <select class="rationalization-specialty form-control">
+            <option value="">Choose...</option>
+            {{#each Specialties}}
+            <option value="{{MasterSpecialtyID}}">{{MasterSpecialty}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        CPT
+        <select class="rationalization-cpt select2" multiple="multiple">
+            {{#each Procedures}}
+            <option value="{{ProcedureID}}">{{CPTCode}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Surgeon
+        <select class="rationalization-surgeon form-control">
+            <option value="">Choose...</option>
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Vendor Metrics
+        <select class="rationalization-metric form-control">
+            <option value="">Choose...</option>
+            {{#each Metrics}}
+            <option value="{{ProcedureProfileMetricID}}">{{QuestionText}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success run-report" data-type="CSV">Download CSV</button>
         <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
     </div>
 </div>
-<div id="opp-summary-report-summary"></div>
 <div class="opp-summary-pnl"></div>
+<div id="opp-summary-report-summary"></div>

@@ -12,6 +12,7 @@ define([
     'opflow/model/flows',
     'text!opflow/view/procedure-profile/procedure-profile-list.html',
     'text!opflow/view/procedure-profile/profile-summary.html',
+    'text!opflow/view/procedure-profile/profile-summary-overview.html',
     'text!opflow/view/procedure-profile/procedure-template.html',
     'text!opflow/view/procedure-profile/required-template.html',
     'text!opflow/view/procedure-profile/profile-tray.html',
@@ -31,7 +32,7 @@ define([
     'text!opflow/view/analytics/report-output-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html'
 ], function ($, hbr, downloadjs, lodash, select2, procedureProfile, item, flows,
-        procedureListTemplate, profileSummaryTemplate, procedureTemplate, requiredTemplate,
+        procedureListTemplate, profileSummaryTemplate, summaryOverviewTemplate, procedureTemplate, requiredTemplate,
         trayTemplate, flowTemplate, cardComparison, cardComparisonList, vennDiagram, vennDiagramDetail,
         dashboardTemplate, alignmentSummary, alignmentParameters, dashboardComparison, dashboardComparisonResult,
         casePreferences, casePreferencesFilter, casePreferencesReport,
@@ -39,6 +40,7 @@ define([
 
         var compiledProcedureProfileList = hbr.compile(procedureListTemplate);
         var compiledSummary = hbr.compile(profileSummaryTemplate);
+        var compiledSummaryOverview = hbr.compile(summaryOverviewTemplate);
         var compiledProcedure = hbr.compile(procedureTemplate);
         var compiledRequired = hbr.compile(requiredTemplate);
         var compiledTray = hbr.compile(trayTemplate);
@@ -202,8 +204,10 @@ define([
 
                 $('#procedure-profile-list').html(compiledProcedureProfileList(data));
                 $('#case-preferences-pnl').html(compiledCasePreferences(data));
+                $('#summary-overview-pnl').html(compiledSummaryOverview(data));
 
                 $('#case-preferences-pnl .select2').select2({ width: '400px' });
+                $('#summary-overview-pnl .select2').select2({ width: '400px' });
 
                 $.each($('#procedure-profile-list select.initializable'),
                     function (index, select) {

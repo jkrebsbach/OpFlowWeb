@@ -45,7 +45,8 @@ define([
     'text!opflow/view/analytics/excess-inventory-template.html',
     'text!opflow/view/analytics/report-template.html',
     'text!opflow/view/analytics/vendor-tray-concordance-template.html',
-    'text!opflow/view/analytics/opp-summary-template.html'
+    'text!opflow/view/analytics/opp-summary-template.html',
+    'text!opflow/view/analytics/opp-summary-output.html'
 ], function(
     $,
     hbr,
@@ -90,7 +91,8 @@ define([
     excessInventoryTemplate,
     reportTemplate,
     vendorTrayConcordanceTemplate,
-    oppSummaryTemplate
+        oppSummaryTemplate,
+        oppSummaryOutput
 ) {
     
         var compiledCountSummary = hbr.compile(countSummaryTemplate);
@@ -127,6 +129,7 @@ define([
     var compiledExcessInventoryTemplate = hbr.compile(excessInventoryTemplate);
         var compiledVendorTrayConcordanceTemplate = hbr.compile(vendorTrayConcordanceTemplate);
         var compiledOPPSummaryTemplate = hbr.compile(oppSummaryTemplate);
+        var compiledOPPSummaryOutput = hbr.compile(oppSummaryOutput);
     
     var surgeons;
     var specialties;
@@ -1474,22 +1477,19 @@ define([
         var refreshOPPSummaryReportData = function () {
             var $oppSummaryReport = $('#report-content').find('.embedded-report[data-report="OPP Summary Report"]');
             var specialtyId = $oppSummaryReport.find('.rationalization-specialty').val();
-            var surgeonId = $oppSummaryReport.find('.rationalization-surgeon').val();
-            var caseProfileId = $oppSummaryReport.find('.rationalization-profile').val();
-            var questionId = $oppSummaryReport.find('.rationalization-question').val();
-            var trayId = $oppSummaryReport.find('.rationalization-tray').val();
-            var categoryId = $oppSummaryReport.find('.rationalization-card-category').val();
-
+            
             refreshSurgeon(specialtyId, $oppSummaryReport.find('.rationalization-surgeon'));
-            refreshQuestions(caseProfileId, $oppSummaryReport.find('.rationalization-question'));
-            refreshAnswers(caseProfileId, questionId, $oppSummaryReport.find('.rationalization-answer'));
-            refreshUsedCard(surgeonId, trayId, categoryId, $oppSummaryReport.find('.rationalization-card'));
         };
 
         var renderOPPSummaryReportData = function () {
             var $target = $(this);
             var $oppSummaryReport = $('#report-content').find('.embedded-report[data-report="OPP Summary Report"]');
+            var $oppSummaryOutput = $('#report-content').find('.embedded-report[data-report="OPP Summary Report"]');
             var procedureProfileId = $oppSummaryReport.find('.rationalization-profile').val();
+            var specialtyId = $oppSummaryReport.find('.rationalization-specialty').val();
+            var procedureId = $oppSummaryReport.find('.rationalization-cpt').val();
+            var surgeonId = $oppSummaryReport.find('.rationalization-surgeon').val();
+            var metricId = $oppSummaryReport.find('.rationalization-metric').val();
 
             if (procedureProfileId == '') {
                 alert('Please select profile to study');
@@ -1500,14 +1500,24 @@ define([
             $('#please-wait-modal').modal('show');
             if (type == 'PNG') {
                 analytics.oppSummaryReport(procedureProfileId,
+                    specialtyId,
+                    procedureId,
+                    surgeonId,
+                    metricId,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
-                        var $report = $('#opp-summary-report');
-                        $report.html(compiledHorizontalOutputTemplate(data.Images));
+                        var $summary = $('.opp-summary-pnl');
+                        var $report = $('#opp-summary-report-summary');
+                        $summary.html(compiledOPPSummaryOutput(data));
+                        //$report.html(compiledHorizontalOutputTemplate(data.Images));
                     });
             } else {
                 analytics.oppSummaryReportExport(procedureProfileId,
+                    specialtyId,
+                    procedureId,
+                    surgeonId,
+                    metricId,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');

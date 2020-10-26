@@ -1,0 +1,121 @@
+<hr />
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        # of Systems providing counts: {{Summary.TotalSystems}}
+    </div>
+    <div class="col col-2 col-lg-2">
+        # of total counts: {{Summary.SurgeryCounts}}
+    </div>
+    <div class="col col-2 col-lg-2">
+        # of total audits: {{Summary.SurgeryAudits}}
+    </div>
+</div>
+<div class="opp-summary-pnl"></div>
+<div id="opp-summary-report-summary"></div>
+
+<div id="opp-summary-report-summary">
+    <ul class="nav nav-tabs">
+        <li class="active"><a data-toggle="tab" href="#summary-internal">Internal Trays</a></li>
+        <li><a data-toggle="tab" href="#summary-vendor">Vendor Trays</a></li>
+        <li><a data-toggle="tab" href="#summary-disposable">Disposables</a></li>
+    </ul>
+    <div class="tab-content">
+        <div id="summary-internal" class="tab-pane active">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <td>Tray</td>
+                        <td>Instrument</td>
+                        <td>Opp Qty</td>
+                        <td>Opp Avg</td>
+                        <td>Location Qty</td>
+                        <td>Location Avg</td>
+                        <td>Surgeon Qty</td>
+                        <td>Surgeon Avg</td>
+                        <td>Reduction</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each Summary.InternalTrays}}
+                    <tr>
+                        <td>{{ContainerName}}</td>
+                        <td>{{ItemName}}</td>
+                        <td>{{OPPQty}}</td>
+                        <td>{{OppUsage}}</td>
+                        <td>{{LocationQty}}</td>
+                        <td>{{LocationUsage}}</td>
+                        <td>{{LocationQty}}</td>
+                        <td>{{SurgeonUsage}}</td>
+                        <td>{{Reduction}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        <div id="summary-vendor" class="tab-pane">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <td>Tray</td>
+                        <td>Instrument</td>
+                        <td>Opp Qty</td>
+                        <td>Opp Avg</td>
+                        <td>Location Qty</td>
+                        <td>Location Avg</td>
+                        <td>Surgeon Qty</td>
+                        <td>Surgeon Avg</td>
+                        <td>Reduction</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each Summary.InternalTrays}}
+                    <tr>
+                        <td>{{ContainerName}}</td>
+                        <td>{{ItemName}}</td>
+                        <td>{{OPPQty}}</td>
+                        <td>{{OppUsage}}</td>
+                        <td>{{LocationQty}}</td>
+                        <td>{{LocationUsage}}</td>
+                        <td>{{LocationQty}}</td>
+                        <td>{{SurgeonUsage}}</td>
+                        <td>{{Reduction}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        <div id="summary-disposable" class="tab-pane">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <td>Card</td>
+                        <td>Instrument</td>
+                        <td>Opp Qty</td>
+                        <td>Opp Avg</td>
+                        <td>Location Qty</td>
+                        <td>Location Avg</td>
+                        <td>Surgeon Qty</td>
+                        <td>Surgeon Avg</td>
+                        <td>Reduction</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each Summary.Items}}
+                    <tr>
+                        <td>{{ContainerName}}</td>
+                        <td>{{ItemName}}</td>
+                        <td>{{OPPQty}}</td>
+                        <td>{{OppUsage}}</td>
+                        <td>{{LocationQty}}</td>
+                        <td>{{LocationUsage}}</td>
+                        <td>{{LocationQty}}</td>
+                        <td>{{SurgeonUsage}}</td>
+                        <td>{{Reduction}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

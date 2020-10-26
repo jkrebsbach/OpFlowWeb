@@ -171,11 +171,16 @@ define([
             );
         },
 
-        oppSummaryReport: function (procedureProfileId, successCallback) {
+        oppSummaryReport: function (procedureProfileId,
+            specialtyId, procedureId, surgeonId, metricId, successCallback) {
             opflowXhr.post(
                 '/api/analytics/oppSummary',
                 {
                     ProcedureProfileId: procedureProfileId,
+                    SpecialtyID: specialtyId,
+                    ProcedureID: procedureId,
+                    SurgeonID: surgeonId,
+                    MetricID: metricId
                 },
                 successCallback
             );
@@ -603,11 +608,16 @@ define([
             );
         },
 
-        oppSummaryReportExport: function (procedureProfileId, type, successCallback) {
+        oppSummaryReportExport: function (procedureProfileId,
+            specialtyId, procedureId, surgeonId, metricId, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/oppSummary/' + type,
                 {
                     ProcedureProfileId: procedureProfileId,
+                    SpecialtyID: specialtyId,
+                    ProcedureID: procedureId,
+                    SurgeonID: surgeonId,
+                    MetricID: metricId,
                     Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
