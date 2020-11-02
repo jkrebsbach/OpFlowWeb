@@ -10,6 +10,33 @@
         # of total audits: {{Summary.SurgeryAudits}}
     </div>
 </div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>System</th>
+            <th>Trays Opened</th>
+            <th>Instruments Used</th>
+            <th>Case Duration</th>
+            <th>Turnover</th>
+            <th>Procedure Duration</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Summary.SystemSummaries}}
+        <tr>
+            <td>{{System}}</td>
+            <td>{{TraysOpened}}</td>
+            <td>{{InstrumentsUsed}}</td>
+            <td>{{CaseDuration}}</td>
+            <td>{{Turnover}}</td>
+            <td>{{ProcedureDuration}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<hr />
+
 <div class="opp-summary-pnl"></div>
 <div id="opp-summary-report-summary"></div>
 
