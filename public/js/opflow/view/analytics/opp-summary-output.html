@@ -18,21 +18,22 @@
         <li class="active"><a data-toggle="tab" href="#summary-internal">Internal Trays</a></li>
         <li><a data-toggle="tab" href="#summary-vendor">Vendor Trays</a></li>
         <li><a data-toggle="tab" href="#summary-disposable">Disposables</a></li>
+        <li><a data-toggle="tab" href="#summary-timing">Case Duration</a></li>
     </ul>
     <div class="tab-content">
         <div id="summary-internal" class="tab-pane active">
             <table class="table">
                 <thead>
                     <tr>
-                        <td>Tray</td>
-                        <td>Instrument</td>
-                        <td>Opp Qty</td>
-                        <td>Opp Avg</td>
-                        <td>Location Qty</td>
-                        <td>Location Avg</td>
-                        <td>Surgeon Qty</td>
-                        <td>Surgeon Avg</td>
-                        <td>Reduction</td>
+                        <th>Tray</th>
+                        <th>Instrument</th>
+                        <th>Opp Qty</th>
+                        <th>Opp Avg</th>
+                        <th>Location Qty</th>
+                        <th>Location Avg</th>
+                        <th>Surgeon Qty</th>
+                        <th>Surgeon Avg</th>
+                        <th>Reduction</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -56,15 +57,15 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <td>Tray</td>
-                        <td>Instrument</td>
-                        <td>Opp Qty</td>
-                        <td>Opp Avg</td>
-                        <td>Location Qty</td>
-                        <td>Location Avg</td>
-                        <td>Surgeon Qty</td>
-                        <td>Surgeon Avg</td>
-                        <td>Reduction</td>
+                        <th>Tray</th>
+                        <th>Instrument</th>
+                        <th>Opp Qty</th>
+                        <th>Opp Avg</th>
+                        <th>Location Qty</th>
+                        <th>Location Avg</th>
+                        <th>Surgeon Qty</th>
+                        <th>Surgeon Avg</th>
+                        <th>Reduction</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -88,15 +89,15 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <td>Card</td>
-                        <td>Instrument</td>
-                        <td>Opp Qty</td>
-                        <td>Opp Avg</td>
-                        <td>Location Qty</td>
-                        <td>Location Avg</td>
-                        <td>Surgeon Qty</td>
-                        <td>Surgeon Avg</td>
-                        <td>Reduction</td>
+                        <th>Card</th>
+                        <th>Instrument</th>
+                        <th>Opp Qty</th>
+                        <th>Opp Avg</th>
+                        <th>Location Qty</th>
+                        <th>Location Avg</th>
+                        <th>Surgeon Qty</th>
+                        <th>Surgeon Avg</th>
+                        <th>Reduction</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -114,6 +115,30 @@
                     </tr>
                     {{/each}}
                 </tbody>
+            </table>
+        </div>
+        <div id="summary-timing" class="tab-pane">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each Summary.Timings}}
+                    <tr>
+                        <td>{{FlowDescription}}</td>
+                        <td>{{TotalMinutes}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>Total</th>
+                        <th>{{Summary.AvgDuration}}</th>
+                    </tr>
+                </tfoot>
             </table>
         </div>
     </div>
