@@ -4,11 +4,20 @@
             {{#if HideTrayOpened}}
             Surgery Supplies
             {{else}}
-            Tray Opened
-            <label class="switch switch-sm" title="Has tray been opened">
-                <input type="checkbox" class="tray-opened-flag" />
-                <span></span>
-            </label>
+            <div>
+                Tray Opened
+                <label class="switch switch-sm" title="Has tray been opened">
+                    <input type="checkbox" class="tray-opened-flag" />
+                    <span></span>
+                </label>
+            </div>
+            <div>
+                Off-site Non Sterile Tray
+                <label class="switch switch-sm" title="Is tray from off-site non sterile location">
+                    <input type="checkbox" class="tray-offsite-flag" />
+                    <span></span>
+                </label>
+            </div>
             {{/if}}
         </div>
     </div>
