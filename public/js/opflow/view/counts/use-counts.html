@@ -90,6 +90,9 @@
                 {{#if this.CollectionItemID}}
                 - {{this.TrayName}}
                 {{/if}}
+                {{#if this.ProductNbr}}
+                - {{this.ProductNbr}}
+                {{/if}}
             </td>
             {{#ifvalue ../ItemType value='SUPPLY'}}
             <td>
