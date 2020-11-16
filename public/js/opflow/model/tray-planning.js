@@ -31,7 +31,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     instrumentCategoryId: instrumentCategoryId,
                     trayId: trayId,
                     instrumentId: instrumentId,
-                    cardCategoryId
+                    cardCategoryId: cardCategoryId
                 },
                 successCallback
             );

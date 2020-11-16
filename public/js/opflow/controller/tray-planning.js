@@ -80,10 +80,16 @@ define(['jquery',
             var context = data;
             context.Specialties = specialties;
             context.SourceTrays = trays;
-            context.InstrumentCategories = _.filter(instrumentCategories, {SpecialtyID: data.SpecialtyID});
             context.CardCategories = cardCategories;
             context.Instruments = instruments;
-            
+            context.InstrumentCategories = instrumentCategories;
+
+            if (data.SpecialtyID == null)
+                context.InstrumentCategories = distinctInstrumentCategories(instrumentCategories);
+            else
+                context.InstrumentCategories = _.filter(instrumentCategories, { SpecialtyID: data.SpecialtyID });
+
+
             $('#tray-planning-pnl').html(compiledTrayPlanning(context));
 
             $('#select-tray-plan').val(trayPlanId);
@@ -122,6 +128,17 @@ define(['jquery',
             if (data.ExcessTrays != null)
                 initExcessTrays(data.ExcessTrays);
         });
+    };
+
+    var distinctInstrumentCategories = function (categories) {
+        var result = new Array();
+        $.each(instrumentCategories, function (idx, cat) {
+            var category = _.find(result, { CategoryID: cat.CategoryID });
+            if (category == null)
+                result.push(cat);
+        });
+
+        return result;
     };
 
     var initExcessTrays = function (excessTrays) {

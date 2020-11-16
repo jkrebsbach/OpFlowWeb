@@ -52,7 +52,7 @@
         Source Tray
     </div>
     <div class="col-xs-6">
-        <select id="filter-tray-plan-tray" class="form-control plan-filter select2">
+        <select id="filter-tray-plan-tray" class="plan-filter select2" multiple="multiple">
             <option value="">Select...</option>
             {{#each SourceTrays}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
@@ -68,7 +68,7 @@
         Instrument Name
     </div>
     <div class="col-xs-6">
-        <select id="filter-tray-plan-instrument" class="form-control plan-filter select2">
+        <select id="filter-tray-plan-instrument" class="plan-filter select2" multiple="multiple">
             <option value="">Select...</option>
             {{#each Instruments}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
@@ -81,8 +81,7 @@
         Procedure Group
     </div>
     <div class="col-xs-6">
-        <select id="filter-tray-plan-card" class="form-control plan-filter">
-            <option value="">Select...</option>
+        <select id="filter-tray-plan-card" class="select2 plan-filter" multiple="multiple">
             {{#each CardCategories}}
             <option value="{{CardCategoryID}}">{{CategoryName}}</option>
             {{/each}}
@@ -157,5 +156,3 @@
         <div id="excess-tray-pnl"></div>
     </div>
 </div>
-<br />
-<button class="btn btn-success btn-plan-save">Save Plan</button>
