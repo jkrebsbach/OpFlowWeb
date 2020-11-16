@@ -83,9 +83,11 @@ define(['jquery',
 
             var $message = $(this).closest('tr');
             var historyId = $(this).data('id');
+            var locationId = $(this).data('location-id');
+            var sentDate = $message.find('.sent-date').val();
             var comments = $message.find('.comments').val();
 
-            internal.updateCommunicationComments(historyId, comments, function (data) {
+            internal.updateCommunicationComments(locationId, historyId, sentDate, comments, function (data) {
                 loadCommunicationSummary();
             });
         };
@@ -132,6 +134,10 @@ define(['jquery',
                 }
 
                 $('#communication-history-pnl').html(compiledCommunicationSummary(data));
+
+                $('#communication-history-pnl').find('.datepicker').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
             });            
         };
 

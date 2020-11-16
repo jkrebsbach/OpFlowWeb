@@ -117,12 +117,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateCommunicationComments: function (historyId, comments, successCallback) {
+        updateCommunicationComments: function (locationId, historyId, sentDate, comments, successCallback) {
             opflowXhr.post(
                 '/api/internal/communicationComments?' + $.param({
+                    locationId: locationId,
                     historyId: historyId
                 }),
                 {
+                    sentDate: sentDate,
                     comments: comments
                 },
                 successCallback

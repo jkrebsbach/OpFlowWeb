@@ -46,7 +46,19 @@
         {{#each Communication}}
         <tr>
             <td>{{LocationName}}</td>
-            <td>{{formatDate InsertTimestamp 'M/D/YYYY'}}</td>
+            <td>
+                <div class="role-view">
+                    {{formatDate InsertTimestamp 'M/D/YYYY'}}
+                </div>
+                <div class="role-edit" style="display: none;">
+                    <div class="input-group date datepicker" style="width: 150px;">
+                        <input class="sent-date form-control" type="text" value="{{formatDate InsertTimestamp 'M/D/YYYY'}}">
+                        <span class="input-group-addon" title="Calendar view">
+                            <span class="fa fa-calendar text-muted"></span>
+                        </span>
+                    </div>
+                </div>
+            </td>
             <td>{{Phase}}</td>
             <td>{{CommunicationMethod}}</td>
             <td>{{Activity}}</td>
@@ -67,7 +79,8 @@
                     </a>
                 </div>
                 <div class="role-edit" style="display: none;">
-                    <a href="#" class="btn btn-xs btn-success save-communication-btn" data-id="{{HistoryID}}">Save</a>
+                    <a href="#" class="btn btn-xs btn-success save-communication-btn" data-id="{{HistoryID}}"
+                        data-location-id="{{LocationID}}">Save</a>
                 </div>
             </td>
         </tr>
