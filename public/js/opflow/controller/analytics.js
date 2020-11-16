@@ -992,7 +992,8 @@ define([
         var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
         var surgeonId = $trayRationalization.find('.rationalization-surgeon').val();
         var trayId = $trayRationalization.find('.rationalization-tray').val();
-        var trayType = $trayRationalization.find('.rationalization-tray-type').val();
+        var trayTypeId = $trayRationalization.find('.rationalization-tray-type').val();
+        var vendorTray = $trayRationalization.find('.rationalization-vendor-tray').val();
         var cardCategoryId = $trayRationalization.find('.rationalization-card-category').val();
         var cardId = null;
         var minSize = $trayRationalization.find('.rationalization-min-size').val();
@@ -1009,7 +1010,8 @@ define([
             analytics.trayRationalization(specialtyId,
                 surgeonId,
                 trayId,
-                trayType,
+                trayTypeId,
+                vendorTray,
                 cardCategoryId,
                 cardId,
                 minSize,
@@ -1029,7 +1031,8 @@ define([
             analytics.trayRationalizationExport(specialtyId,
                 surgeonId,
                 trayId,
-                trayType,
+                trayTypeId,
+                vendorTray,
                 cardCategoryId,
                 cardId,
                 minSize,
@@ -1406,7 +1409,8 @@ define([
         var surgeonId = $vendorConcordanceReport.find('.rationalization-surgeon').val();
         var procedureId = $vendorConcordanceReport.find('.rationalization-procedure').val();
         var trayId = $vendorConcordanceReport.find('.rationalization-tray').val();
-        var trayType = $vendorConcordanceReport.find('.rationalization-tray-type').val();
+        var trayTypeId = $vendorConcordanceReport.find('.rationalization-tray-type').val();
+        var vendorTray = $vendorConcordanceReport.find('.rationalization-vendor-tray').val();
         var cardCategoryId = $vendorConcordanceReport.find('.rationalization-card-category').val();
         var cardId = $vendorConcordanceReport.find('.rationalization-card').val();
         var instruments = $vendorConcordanceReport.find('.rationalization-instrument').val();
@@ -1423,7 +1427,8 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
-                trayType,
+                trayTypeId,
+                vendorTray,
                 cardCategoryId,
                 cardId,
                 instruments,
@@ -1445,7 +1450,8 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
-                trayType,
+                trayTypeId,
+                vendorTray,
                 cardCategoryId,
                 cardId,
                 instruments,
@@ -1556,6 +1562,8 @@ define([
         var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
         var procedureId = $concordanceReport.find('.rationalization-procedure').val();
         var trayId = $concordanceReport.find('.rationalization-tray').val();
+        var trayTypeId = $concordanceReport.find('.rationalization-tray-type').val();
+        var vendorTray = $concordanceReport.find('.rationalization-tray-type').val();
         var cardCategoryId = $concordanceReport.find('.rationalization-card-category').val();
         var cardId = $concordanceReport.find('.rationalization-card').val();
         var instruments = $concordanceReport.find('.rationalization-instrument').val();
@@ -1570,6 +1578,8 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
+                trayTypeId,
+                vendorTray,
                 cardCategoryId,
                 cardId,
                 instruments,
@@ -1604,6 +1614,8 @@ define([
                 surgeonId,
                 procedureId,
                 trayId,
+                trayTypeId,
+                vendorTray,
                 cardCategoryId,
                 cardId,
                 instruments,

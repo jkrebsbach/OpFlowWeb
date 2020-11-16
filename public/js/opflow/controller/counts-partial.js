@@ -205,6 +205,7 @@ define([
             exportItemCsv($(this));
         });
 
+        $selectCounts.on('click', '.remove-tray-btn', removeSurgeryTray);
         $selectCounts.on('click', '.add-suture-btn', addSurgerySuture);
         $selectCounts.on('click', '.delete-suture-btn', deleteSurgerySuture);
         $selectCounts.on('click', '.save-configuration-btn', saveTrayProposal);
@@ -1029,7 +1030,7 @@ define([
                 var $dom = $(dom);
                 var answer = $dom.find('.question-answer').val();
                 var answerText = (answer == null ? '' : answer.toString());
-                
+
                 result.push({
                     ProcedureProfileMetricID: $dom.data('id'),
                     AnswerText: answerText
@@ -1037,7 +1038,18 @@ define([
             });
 
             return result;
-        }
+        };
+
+        var removeSurgeryTray = function (e) {
+            var proceed = confirm('Remove this custom tray from the surgery?');
+            if (!proceed) return;
+
+            var trayId = $(this).closest('.tray-data').data('tray-id');
+
+            surgery.removeSurgeryTray(surgeryId, trayId, function (data) {
+                reloadCounts();
+            });
+        };
 
         var addSurgerySuture = function (e) {
             e.preventDefault();
@@ -1387,7 +1399,7 @@ define([
                         $(tabContent(tray.TrayID, 'tray')).prependTo('#tray-tab-content');
 
                         setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.TrayID + '"]'),
-                            { ItemType: 'PROPOSED', Items: tray.TrayItems, TrayOpened: tray.TrayOpened, OffsiteTray: tray.OffsiteTray });
+                            { ItemType: 'PROPOSED', Items: tray.TrayItems, TrayOpened: tray.TrayOpened, OffsiteTray: tray.OffsiteTray, SetupAdded: tray.SetupAdded });
                     });
 
                     $.each(data.Trays, function (trayIndex, tray) {
@@ -1398,7 +1410,7 @@ define([
                         $(tabContent(tray.TrayID, 'tray')).prependTo('#tray-tab-content');
 
                         setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.TrayID + '"]'),
-                            { ItemType: 'INSTRUMENT', Items: tray.TrayItems, TrayOpened: tray.TrayOpened, OffsiteTray: tray.OffsiteTray });
+                            { ItemType: 'INSTRUMENT', Items: tray.TrayItems, TrayOpened: tray.TrayOpened, OffsiteTray: tray.OffsiteTray, SetupAdded: tray.SetupAdded });
                     });
 
                     $.each(data.CptCodes, function (cptIndex, cptCode) {

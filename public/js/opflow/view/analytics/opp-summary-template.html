@@ -18,6 +18,15 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
+        Tray Type
+        <select class="rationalization-tray-type form-control">
+            <option value="">Choose...</option>
+            {{#each TrayTypes}}
+            <option value="{{TrayTypeID}}">{{Description}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
         CPT
         <select class="rationalization-cpt select2" multiple="multiple">
             {{#each Procedures}}
@@ -43,7 +52,10 @@
             {{/each}}
         </select>
     </div>
-    <div class="col col-2 col-lg-2">
+</div>
+
+<div class="row">
+    <div class="col col-4 col-lg-4">
         <button class="btn btn-success run-report" data-type="CSV">Download CSV</button>
         <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
     </div>

@@ -491,6 +491,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        removeSurgeryTray: function (surgeryId, itemId, successCallback) {
+            opflowXhr.delete(
+                '/api/surgery/customSurgeryItem?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        itemId: itemId
+                    }),
+                {
+                },
+                successCallback
+            );
+        },
+
         addSurgeryItem: function (surgeryId, items, successCallback)
         {
             opflowXhr.post(
@@ -573,12 +586,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Remove user from a specific surgery
-         * @param surgeryId
-         * @param userId
-         * @param successCallback
-         */
         removeUser: function (surgeryId, userId, successCallback) {
             opflowXhr.delete(
                 '/api/surgery/user?' + $.param(
@@ -593,12 +600,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Update team assignments in bulk
-         * @param surgeryList
-         * @param userEdits
-         * @param successCallback
-         */
         updateTeamAssignments: function (surgeryList, userEdits, successCallback) {
             opflowXhr.post(
                 '/api/surgery/updateTeams',
@@ -610,12 +611,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Add new procedure to a specific surgery
-         * @param surgeryId
-         * @param cptCode
-         * @param successCallback
-         */
         addSurgeryProcedure: function (surgeryId, procedureId, successCallback) {
             opflowXhr.post(
                 '/api/surgery/surgeryProcedure?' + $.param(

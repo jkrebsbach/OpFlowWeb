@@ -161,12 +161,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        createTray: function (trayName, productNbr, successCallback) {
+        createTray: function (trayName, productNbr, trayTypeId, successCallback) {
             opflowXhr.put(
                 '/api/item/tray',
                 {
                     TrayName: trayName,
-                    ProductNbr: productNbr
+                    ProductNbr: productNbr,
+                    TrayTypeId: trayTypeId
                 },
                 successCallback
             );
@@ -206,11 +207,12 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateTray: function (itemId, vendorId, trayTypeId, successCallback) {
+        updateTray: function (itemId, vendorId, productNbr, trayTypeId, successCallback) {
             opflowXhr.post(
                 '/api/item/tray/' + itemId + '?' + $.param({
                     VendorID: vendorId,
-                    trayTypeId: trayTypeId
+                    ProductNbr: productNbr,
+                    TrayTypeId: trayTypeId
                 }),
                 {
                 },

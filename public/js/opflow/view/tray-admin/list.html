@@ -10,12 +10,19 @@
     </div>
 </div>
 <div class="row">
+    <div class="col-sm-3 align-right">Product Nbr</div>
+    <div class="col-sm-3">
+        <input id="product-nbr" value="{{Tray.ProductNbr}}" class="form-control" />
+    </div>
+</div>
+<div class="row">
     <div class="col-sm-3 align-right">Tray Type</div>
     <div class="col-sm-3">
         <select id="tray-type" class="form-control initializable" data-original-value="{{Tray.TrayTypeID}}">
             <option value=""></option>
-            <option value="1">Instruments</option>
-            <option value="2">Implants</option>
+            {{#each TrayTypes}}
+            <option value="{{TrayTypeID}}">{{Description}}</option>
+            {{/each}}
         </select>
     </div>
     <div class="col-sm-3">

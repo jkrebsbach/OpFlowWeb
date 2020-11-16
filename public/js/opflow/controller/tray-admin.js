@@ -23,6 +23,7 @@ define(['jquery',
         var compiledModal = hbr.compile(modalTemplate);
 
         var _trays = null;
+        var _trayTypes = null;
 
         var init = function () {
             $('#content-app-heading').on('change', '#tray', loadTraySummary);
@@ -57,6 +58,8 @@ define(['jquery',
                 $('#please-wait-modal').modal('hide');
 
                 _trays = data.Trays;
+                _trayTypes = data.TrayTypes;
+
                 if (trayFilter == 'I') {
                     data.Trays = _.filter(data.Trays, { VendorID: null });
                 } else if (trayFilter == 'V') {
@@ -136,6 +139,7 @@ define(['jquery',
 
             item.getTrayAdminDetail(trayId, function (data) {
                 data.Tray = _.find(_trays, { ItemID: parseInt(trayId) });
+                data.TrayTypes = _trayTypes;
 
                 $('#tray-content-pnl').html(compiledList(data));
 
@@ -154,13 +158,14 @@ define(['jquery',
         var createTray = function () {
             var trayName = $('#new-tray-name').val();
             var productNbr = $('#new-product-nbr').val();
+            var trayTypeId = $('#new-tray-type').val();
 
             if (trayName == '') {
                 alert('Please provide tray name');
                 return;
             }
 
-            item.createTray(trayName, productNbr, function (data) {
+            item.createTray(trayName, productNbr, trayTypeId, function (data) {
                 $('#create-tray-modal').modal('hide');
 
                 refreshPage();
@@ -258,12 +263,13 @@ define(['jquery',
 
             var trayId = $('#tray').val();
             var vendorTray = $('#vendor-tray').is(':checked');
+            var productNbr = $('#product-nbr').val();
             var trayTypeId = $('#tray-type').val();
 
             var vendor = (vendorTray ? OpFlow.AuthorizedUser.ProviderID : null);
 
             $('#please-wait-modal').modal('show');
-            item.updateTray(trayId, vendor, trayTypeId, function (data) {
+            item.updateTray(trayId, vendor, productNbr, trayTypeId, function (data) {
                 refreshPage();
             });
         }

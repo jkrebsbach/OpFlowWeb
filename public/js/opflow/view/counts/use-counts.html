@@ -21,15 +21,18 @@
             {{/if}}
         </div>
     </div>
-    <div class="col-xs-2">
+    <div class="col-xs-4">
+        {{#if SetupAdded}}
+        <button class="btn btn-success remove-tray-btn" type="button" data-item-type="{{ItemType}}">REMOVE TRAY</button>
+        {{/if}}
         {{#ifvalue ItemType value='COLLECTION'}}
         <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}">SEARCH ITEMS</button>
         {{else}}
-            {{#ifvalue ItemType value='INSTRUMENT'}}
-            <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}" title="Add instrument not found in tray">ADD NEW INSTRUMENT</button>
-            {{else}}
-            <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}">ADD NEW ITEM</button>
-            {{/ifvalue}}
+        {{#ifvalue ItemType value='INSTRUMENT'}}
+        <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}" title="Add instrument not found in tray">ADD NEW INSTRUMENT</button>
+        {{else}}
+        <button class="btn btn-success new-item-btn" type="button" data-item-type="{{ItemType}}">ADD NEW ITEM</button>
+        {{/ifvalue}}
         {{/ifvalue}}
     </div>
     <div class="col-xs-6">

@@ -19,6 +19,17 @@
                             <input type="text" id="new-product-nbr" class="form-control" />
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-sm-3">Tray Type</div>
+                        <div class="col-sm-6">
+                            <select id="new-tray-type" class="form-control">
+                                <option value=""></option>
+                                {{#each TrayTypes}}
+                                <option value="{{TrayTypeID}}">{{Description}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
