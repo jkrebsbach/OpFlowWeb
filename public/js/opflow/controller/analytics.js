@@ -135,6 +135,7 @@ define([
     var specialties;
     var procedureGroups;
     var proposedTrays;
+    var procedureProfiles;
     var caseProfiles;
 
         var reportCategories = [
@@ -201,6 +202,7 @@ define([
             procedureGroups = data.Parameters.CardCategories;
             proposedTrays = data.Parameters.ProposedTrays;
             caseProfiles = data.Parameters.CaseProfiles;
+            procedureProfiles = data.Parameters.ProcedureProfiles;
 
             renderCountSummary(data);
             renderCountSampleDispersion(data);
@@ -292,6 +294,39 @@ define([
 
         $answerSelect.val('');
         $answerSelect.trigger('change');
+    };
+
+    var refreshProcedureProfile = function(specialtyId, $profileSelect) {
+        var specialty = $profileSelect.data('specialty-id');
+        
+        if ($(specialtyId).not(specialty).length === 0 && $(specialty).not(specialtyId).length === 0)
+            return;
+        
+        $profileSelect.data('specialty-id', specialtyId);
+        
+        $profileSelect.empty();
+        
+        $.each(procedureProfiles, function (idx, procedureProfile) {
+            var specialtyMatch = false;
+            if (specialtyId == null)
+                specialtyMatch = true;
+            else {
+
+                $.each(procedureProfile.Specialties, function (sIdx, profileSpecialty) {
+                    if (specialtyId.includes(profileSpecialty.SpecialtyID.toString())) {
+                        specialtyMatch = true;
+                    }
+                });
+            }
+
+            if (specialtyMatch) {
+                var profileData = new Option(procedureProfile.ProcedureProfileName, procedureProfile.ProcedureProfileID, false, false);
+                $profileSelect.append(profileData);
+            }
+        });
+        
+        $profileSelect.val('');
+        $profileSelect.trigger('change');
     };
 
     var refreshSurgeon = function(specialtyId, $surgeonSelect) {
@@ -1483,7 +1518,8 @@ define([
         var refreshOPPSummaryReportData = function () {
             var $oppSummaryReport = $('#report-content').find('.embedded-report[data-report="OPP Summary Report"]');
             var specialtyId = $oppSummaryReport.find('.rationalization-specialty').val();
-            
+
+            refreshProcedureProfile(specialtyId, $oppSummaryReport.find('.rationalization-profile'));
             refreshSurgeon(specialtyId, $oppSummaryReport.find('.rationalization-surgeon'));
         };
 
@@ -1497,7 +1533,7 @@ define([
             var surgeonId = $oppSummaryReport.find('.rationalization-surgeon').val();
             var metricId = $oppSummaryReport.find('.rationalization-metric').val();
 
-            if (procedureProfileId == '') {
+            if (procedureProfileId == null) {
                 alert('Please select profile to study');
                 return;
             }

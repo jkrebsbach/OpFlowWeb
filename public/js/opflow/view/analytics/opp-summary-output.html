@@ -1,13 +1,15 @@
+{{#each Summary}}
 <hr />
+{{this.ProcedureProfileName}} Summary
 <div class="row">
     <div class="col col-2 col-lg-2">
-        # of Systems providing counts: {{Summary.TotalSystems}}
+        # of Systems providing counts: {{this.TotalSystems}}
     </div>
     <div class="col col-2 col-lg-2">
-        # of total counts: {{Summary.SurgeryCounts}}
+        # of total counts: {{this.SurgeryCounts}}
     </div>
     <div class="col col-2 col-lg-2">
-        # of total audits: {{Summary.SurgeryAudits}}
+        # of total audits: {{this.SurgeryAudits}}
     </div>
 </div>
 
@@ -23,7 +25,7 @@
         </tr>
     </thead>
     <tbody>
-        {{#each Summary.SystemSummaries}}
+        {{#each this.SystemSummaries}}
         <tr>
             <td>{{System}}</td>
             <td>{{TraysOpened}}</td>
@@ -64,7 +66,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {{#each Summary.InternalTrays}}
+                    {{#each this.InternalTrays}}
                     <tr>
                         <td>{{ContainerName}}</td>
                         <td>{{ItemName}}</td>
@@ -96,7 +98,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {{#each Summary.VendorTrays}}
+                    {{#each this.VendorTrays}}
                     <tr>
                         <td>{{ContainerName}}</td>
                         <td>{{ItemName}}</td>
@@ -128,7 +130,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {{#each Summary.Items}}
+                    {{#each this.Items}}
                     <tr>
                         <td>{{ContainerName}}</td>
                         <td>{{ItemName}}</td>
@@ -153,7 +155,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {{#each Summary.Timings}}
+                    {{#each this.Timings}}
                     <tr>
                         <td>{{FlowDescription}}</td>
                         <td>{{AvgMinutes}}</td>
@@ -171,3 +173,4 @@
     </div>
 
 </div>
+{{/each}}

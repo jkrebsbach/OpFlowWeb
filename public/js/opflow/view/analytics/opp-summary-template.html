@@ -1,16 +1,7 @@
 <div class="row">
     <div class="col col-2 col-lg-2">
-        Procedure Profile
-        <select class="rationalization-profile form-control">
-            <option value="">Choose...</option>
-            {{#each ProcedureProfiles}}
-            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col col-2 col-lg-2">
         Service Line
-        <select class="rationalization-specialty form-control">
+        <select class="rationalization-specialty select2" multiple="multiple">
             <option value="">Choose...</option>
             {{#each Specialties}}
             <option value="{{MasterSpecialtyID}}">{{MasterSpecialty}}</option>
@@ -18,8 +9,17 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
+        Procedure Profile
+        <select class="rationalization-profile select2" multiple="multiple">
+            <option value="">Choose...</option>
+            {{#each ProcedureProfiles}}
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
         Tray Type
-        <select class="rationalization-tray-type form-control">
+        <select class="rationalization-tray-type form-control" multiple="multiple">
             <option value="">Choose...</option>
             {{#each TrayTypes}}
             <option value="{{TrayTypeID}}">{{Description}}</option>
@@ -36,7 +36,7 @@
     </div>
     <div class="col col-2 col-lg-2">
         Surgeon
-        <select class="rationalization-surgeon form-control">
+        <select class="rationalization-surgeon form-control" multiple="multiple">
             <option value="">Choose...</option>
             {{#each Surgeons}}
             <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
@@ -45,7 +45,7 @@
     </div>
     <div class="col col-2 col-lg-2">
         Vendor Metrics
-        <select class="rationalization-metric form-control">
+        <select class="rationalization-metric form-control" multiple="multiple">
             <option value="">Choose...</option>
             {{#each Metrics}}
             <option value="{{ProcedureProfileMetricID}}">{{QuestionText}}</option>
