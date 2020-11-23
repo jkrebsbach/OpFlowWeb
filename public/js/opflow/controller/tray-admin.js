@@ -264,12 +264,13 @@ define(['jquery',
             var trayId = $('#tray').val();
             var vendorTray = $('#vendor-tray').is(':checked');
             var productNbr = $('#product-nbr').val();
+            var trayInstances = $('#tray-instances').val();
             var trayTypeId = $('#tray-type').val();
 
             var vendor = (vendorTray ? OpFlow.AuthorizedUser.ProviderID : null);
 
             $('#please-wait-modal').modal('show');
-            item.updateTray(trayId, vendor, productNbr, trayTypeId, function (data) {
+            item.updateTray(trayId, vendor, trayInstances, productNbr, trayTypeId, function (data) {
                 refreshPage();
             });
         }
