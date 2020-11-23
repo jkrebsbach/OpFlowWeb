@@ -102,7 +102,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateCommunicationHistory: function (location, phase, activity, tray, audience, method, successCallback) {
+        insertCommunicationHistory: function (location, phase, activity, tray, sentDate, audience, method, successCallback) {
             opflowXhr.post(
                 '/api/internal/communicationHistory',
                 {
@@ -110,6 +110,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     phase: phase,
                     activity: activity,
                     tray: tray,
+                    sentDate: sentDate,
                     audience: audience,
                     method: method
                 },

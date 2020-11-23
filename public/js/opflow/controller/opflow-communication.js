@@ -68,6 +68,12 @@ define(['jquery',
             internal.getCommunicationSummary(locationId, function (data) {
                 $('#new-communication-pnl').html(compiledCommunicationModal(data));
                 $('#new-communication-pnl .select2').select2({ width: '400px' });
+
+                $('#new-communication-pnl').find('.datepicker').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
+
+                $('.history-sent').val(moment().format('M/D/YYYY'));
             });
         };
         var editCommunicationHistory = function (e) {
@@ -101,6 +107,10 @@ define(['jquery',
 
                 $('#communication-history').html(compiledCommunicationHeader(data));
                 $('#communication-history .select2').select2({ width: '400px' });
+
+                $('#communication-history').find('.datepicker').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
 
                 $communication.find('.history-location').val(locationId);
 
@@ -156,6 +166,7 @@ define(['jquery',
             var phase = $modal.find('.history-phase').val();
             var activity = $modal.find('.history-activity').val();
             var tray = $modal.find('.history-tray').val();
+            var sentDate = $modal.find('.history-sent').val();
             var audience = $modal.find('.history-audience').val();
             var method = $modal.find('.history-method').val();
 
@@ -181,7 +192,7 @@ define(['jquery',
             }
 
             $('#communication-history-modal').modal('hide');
-            internal.updateCommunicationHistory(location, phase, activity, tray, audience, method, function (data) {
+            internal.insertCommunicationHistory(location, phase, activity, tray, sentDate, audience, method, function (data) {
                 $modal.find('.history-phase').val('');
                 $modal.find('.history-activity').val('');
                 $modal.find('.history-tray').val('');

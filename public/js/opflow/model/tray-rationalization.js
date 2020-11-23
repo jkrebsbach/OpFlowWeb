@@ -790,13 +790,14 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        updateCommunicationHistory: function (phase, activity, tray, audience, method, successCallback) {
+        updateCommunicationHistory: function (phase, activity, tray, sentDate, audience, method, successCallback) {
             opflowXhr.post(
                 '/api/trayproposal/communicationHistory',
                 {
                     phase: phase,
                     activity: activity,
                     tray: tray,
+                    sentDate: sentDate,
                     audience: audience,
                     method: method
                 },

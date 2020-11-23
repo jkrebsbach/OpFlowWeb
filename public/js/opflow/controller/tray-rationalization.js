@@ -433,6 +433,7 @@ define(['jquery',
             $('#implementation-modal-pnl').html(compiledImplementationModal(data));
             $('#comparable-instrument-modal').html(compiledComparableInstrumentModal(data));
 
+            $('.history-sent').val(moment().format('M/D/YYYY'));
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
             $('#audit-summary-end-date').val(moment().add(3, 'M').format('M/D/YYYY'));
 
@@ -1973,6 +1974,7 @@ define(['jquery',
             var phase = $modal.find('.history-phase').val();
             var activity = $modal.find('.history-activity').val();
             var tray = $modal.find('.history-tray').val();
+            var sentDate = $modal.find('.history-sent').val();
             var audience = $modal.find('.history-audience').val();
             var method = $modal.find('.history-method').val();
 
@@ -1994,7 +1996,7 @@ define(['jquery',
             }
 
             $('#communication-history-modal').modal('hide');
-            trayRationalization.updateCommunicationHistory(phase, activity, tray, audience, method, function (data) {
+            trayRationalization.updateCommunicationHistory(phase, activity, tray, sentDate, audience, method, function (data) {
                 $modal.find('.history-phase').val('');
                 $modal.find('.history-activity').val('');
                 $modal.find('.history-tray').val('');
