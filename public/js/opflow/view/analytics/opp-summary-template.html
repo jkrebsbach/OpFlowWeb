@@ -19,7 +19,7 @@
     </div>
     <div class="col col-2 col-lg-2">
         Tray Type
-        <select class="rationalization-tray-type form-control" multiple="multiple">
+        <select class="rationalization-tray-type select2" multiple="multiple">
             <option value="">Choose...</option>
             {{#each TrayTypes}}
             <option value="{{TrayTypeID}}">{{Description}}</option>
@@ -36,7 +36,7 @@
     </div>
     <div class="col col-2 col-lg-2">
         Surgeon
-        <select class="rationalization-surgeon form-control" multiple="multiple">
+        <select class="rationalization-surgeon select2" multiple="multiple">
             <option value="">Choose...</option>
             {{#each Surgeons}}
             <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
@@ -45,7 +45,7 @@
     </div>
     <div class="col col-2 col-lg-2">
         Vendor Metrics
-        <select class="rationalization-metric form-control" multiple="multiple">
+        <select class="rationalization-metric select2" multiple="multiple">
             <option value="">Choose...</option>
             {{#each Metrics}}
             <option value="{{ProcedureProfileMetricID}}">{{QuestionText}}</option>
