@@ -1,0 +1,74 @@
+<!-- add specialty modal -->
+<div class="modal" id="add-specialty-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Specialty</h5>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row">
+                        <select class="specialty-select form-control">
+                            {{#each Specialties}}
+                            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="save-specialty-btn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- add card modal -->
+<div class="modal" id="add-card-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Card</h5>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row">
+                        <select class="card-select select2">
+                            {{#each Cards}}
+                            <option value="{{CardID}}">{{CardDescription}} - {{OwnerLastName}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="save-card-btn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- add category modal -->
+<div class="modal" id="add-category-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Category</h5>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row">
+                        <select class="category-select form-control">
+                            {{#each CardCategories}}
+                            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="save-category-btn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>

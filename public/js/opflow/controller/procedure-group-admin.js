@@ -8,24 +8,35 @@ define(['jquery',
     'datepicker',
     'select2',
     'opflow/model/cards',
+    'opflow/model/specialty',
+    'opflow/model/item-rationalization',
     'text!opflow/view/procedure-group-admin/app-content-header.html',
+    'text!opflow/view/procedure-group-admin/modal-template.html',
     'text!opflow/view/procedure-group-admin/list.html'],
-    function ($, hbr, moment, lodash, datepicker, select2, cards, headerTemplate, listTemplate) {
+    function ($, hbr, moment, lodash, datepicker, select2, cards, specialty, itemRationalization,
+        headerTemplate, modalTemplate, listTemplate) {
 
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
+        var compiledModalTemplate = hbr.compile(modalTemplate);
         var compiledListTemplate = hbr.compile(listTemplate);
 
-        var cardCategories = null;
-        /**
-         * Initialize the page.
-         * @return void
-         */
         var init = function () {
 
-            $('#filter-content').on('click', '#filter-btn', showProcedureGroup);
+            $('#filter-content').on('click', '#filter-btn', filterProcedureGroup);
+
+            $('#search-list-target').on('click', '.add-specialty-btn', showAddSpecialty);
+            $('#search-list-target').on('click', '.add-card-btn', showAddCard);
+            $('#search-list-target').on('click', '.add-category-btn', showAddCategory);
+
+            $('#procedure-group-modal-pnl').on('click', '#save-specialty-btn', confirmAddSpecialty);
+            $('#procedure-group-modal-pnl').on('click', '#save-card-btn', confirmAddCard);
+            $('#procedure-group-modal-pnl').on('click', '#save-category-btn', confirmAddCategory);
+
+            $('#search-list-target').on('click', '.remove-specialty-btn', removeSpecialty);
+            $('#search-list-target').on('click', '.remove-card-btn', removeCard);
 
             refreshPage();
-        }
+        };
 
         var refreshPage = function () {
             $('#please-wait-modal').modal('show');
@@ -36,18 +47,15 @@ define(['jquery',
                 cardCategories = data.CardCategories;
 
                 $('#filter-content').html(compiledHeaderTemplate(data));
+                $('#procedure-group-modal-pnl').html(compiledModalTemplate(data));
                 $('#search-list-target').html(compiledListTemplate(data.CardCategories));
 
 
                 $('#filter-content .select2').select2({ width: '400px' });
             });
-        }
+        };
 
-        /**
-         * Allow administrators to edit a step.
-         * @param e
-         */
-        var showProcedureGroup = function (e) {
+        var filterProcedureGroup = function (e) {
             e.preventDefault();
 
             var cardCategoryId = $('#procedure-group').val();
@@ -60,6 +68,103 @@ define(['jquery',
                 $('#please-wait-modal').modal('hide');
 
                 $('#search-list-target').html(compiledListTemplate(data));
+            });
+        };
+
+        var showAddSpecialty = function (e) {
+            e.preventDefault();
+
+            var cardCategoryId = $(this).data('card-category');            
+            $('#save-specialty-btn').data('card-category', cardCategoryId);
+
+            $('#add-specialty-modal').modal('show');
+        };
+
+        var showAddCard = function (e) {
+            e.preventDefault();
+
+            var cardCategoryId = $(this).data('card-category');
+            $('#save-card-btn').data('card-category', cardCategoryId);
+
+            $('#add-card-modal').modal('show');
+
+            $('#add-card-modal .select2').select2({ width: '400px' });
+        };
+
+        var showAddCategory = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('card');
+            $('#save-category-btn').data('card', cardId);
+
+            $('#add-category-modal').modal('show');
+        };
+
+        var confirmAddSpecialty = function (e) {
+            e.preventDefault();
+
+            var cardCategoryId = $(this).data('card-category');
+            var specialtyId = $('.specialty-select').val();
+
+            $('#add-specialty-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            specialty.addProcedureGroup(specialtyId, cardCategoryId, function (data) {
+                filterProcedureGroup(e);
+            });
+        };
+
+        var confirmAddCard = function (e) {
+            e.preventDefault();
+
+            var cardCategoryId = $(this).data('card-category');
+            var cardId = $('.card-select').val();
+
+            $('#add-card-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            itemRationalization.insertCardCategoryXRef(cardCategoryId, cardId, function (data) {
+                filterProcedureGroup(e);
+            });
+        };
+
+        var confirmAddCategory = function (e) {
+            e.preventDefault();
+
+            var cardId = $(this).data('card');
+            var cardCategoryId = $('.category-select').val();
+
+            $('#add-category-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            itemRationalization.insertCardCategoryXRef(cardCategoryId, cardId, function (data) {
+                filterProcedureGroup(e);
+            });
+        };
+
+        var removeSpecialty = function (e) {
+            e.preventDefault();
+
+            var specialtyId = $(this).data('specialty');
+            var cardCategoryId = $(this).data('card-category');
+
+            var proceed = confirm('Remove this specialty from procedure group?');
+            if (!proceed) return;
+
+            $('#please-wait-modal').modal('show');
+            specialty.removeProcedureGroup(specialtyId, cardCategoryId, function (data) {
+                filterProcedureGroup(e);
+            });
+        };
+
+        var removeCard = function (e) {
+            e.preventDefault();
+
+            var cardCategoryXrefId = $(this).data('id');
+            
+            var proceed = confirm('Remove this card from procedure group?');
+            if (!proceed) return;
+
+            $('#please-wait-modal').modal('show');
+            itemRationalization.deleteCardCategoryXRef(cardCategoryXrefId, function (data) {
+                filterProcedureGroup(e);
             });
         };
 

@@ -87,6 +87,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        insertCardCategoryXRef: function (cardCategoryId, cardId, successCallback) {
+            opflowXhr.post(
+                '/api/itemRationalization/cardCategories?' + $.param({
+                    CardCategoryID: cardCategoryId,
+                    CardID: cardId
+                }),
+                {
+                },
+                successCallback
+            );
+        },
+
         deleteCardCategoryXRef: function(cardCategoryXRefId, successCallback) {
             opflowXhr.delete(
                 '/api/itemRationalization/cardCategories/' + cardCategoryXRefId,
