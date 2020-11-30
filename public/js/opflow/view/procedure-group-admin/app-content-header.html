@@ -1,0 +1,37 @@
+﻿<div class="row">
+    <div class="col-sm-2" style="text-align: right;">
+        Procedure Group
+        <select id="procedure-group" class="select2" multiple="multiple">
+            {{#each CardCategories}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-2" style="text-align: right;">
+        Service Line
+        <select id="specialty" class="select2" multiple="multiple">
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-2" style="text-align: right;">
+        Card
+        <select id="card" class="select2" multiple="multiple">
+            {{#each Cards}}
+            <option value="{{CardID}}">{{CardDescription}} - {{OwnerLastName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-2" style="text-align: right;">
+        Surgeon
+        <select id="surgeon" class="select2" multiple="multiple">
+            {{#each Surgeons}}
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-2" style="text-align: right;">
+        <button id="filter-btn" class="btn btn-success">Filter</button>
+    </div>
+</div>

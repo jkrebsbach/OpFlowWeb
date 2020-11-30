@@ -138,6 +138,28 @@ define([
             );
         },
 
+        getCardCategoryDetails: function (successCallback) {
+            opflowXhr.get(
+                '/api/card/cardCategoryDetails',
+                {
+                },
+                successCallback
+            );
+        },
+
+        filterCardCategoryDetails: function (cardCategoryId, specialtyId, cardId, surgeonId, successCallback) {
+            opflowXhr.post(
+                '/api/card/cardCategoryDetails',
+                {
+                    CardCategoryID: cardCategoryId,
+                    SpecialtyID: specialtyId,
+                    CardID: cardId,
+                    SurgeonID: surgeonId,
+                },
+                successCallback
+            );
+        },
+
         getEditFeedback: function (specialtyId, userId, cardId, beginDate, endDate,
             successCallback) {
             opflowXhr.get(

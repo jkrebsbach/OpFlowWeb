@@ -1,0 +1,48 @@
+﻿<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Procedure Group
+            </th>
+            <th>
+                Specialty
+            </th>
+            <th>
+                Card
+            </th>
+            <th>
+                Surgeon
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr>
+            <td colspan="2">
+                {{CategoryName}}
+            </td>
+            <td colspan="2"></td>
+        </tr>
+            {{#each this.Specialties}}
+            <tr>
+                <td></td>
+                <td>
+                    {{SpecialtyName}}
+                </td>
+                <td colspan="2"></td>
+            </tr>
+            {{/each}}
+            {{#each this.Cards}}
+            <tr class="read-row">
+                <td colspan="2"></td>
+                <td>
+                    {{this.CardDescription}}
+                </td>
+                <td>
+                    {{this.SurgeonName}}
+                </td>
+            </tr>
+            {{/each}}
+        {{/each}}
+    </tbody>
+</table>
