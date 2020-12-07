@@ -163,6 +163,17 @@ define([
                 );
             },
 
+            deleteProcedureProfile: function (procedureProfileId, successCallback) {
+                opflowXhr.delete(
+                    '/api/procedureProfile/procedureProfile?' + $.param({
+                        ProcedureProfileID: procedureProfileId
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
             deleteProcedureProfileFlowStep: function (procedureProfileId, stepId, successCallback) {
                 opflowXhr.delete(
                     '/api/procedureProfile/procedureProfileStep?' + $.param({

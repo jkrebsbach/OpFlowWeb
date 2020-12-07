@@ -129,6 +129,15 @@ define([
             );
         },
 
+        addCardCategory: function (cardCategoryName, successCallback) {
+            opflowXhr.post(
+                '/api/card/cardCategory?cardCategoryName=' + cardCategoryName,
+                {
+                },
+                successCallback
+            );
+        },
+
         getCategories: function(successCallback) {
             opflowXhr.get(
                 '/api/card/cardCategories',

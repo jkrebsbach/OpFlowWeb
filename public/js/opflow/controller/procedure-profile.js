@@ -89,6 +89,7 @@ define([
             $('#procedure-profile-list').on('click', '.procedure-create-btn', createProcedureProfile);
             $('#procedure-profile-list').on('click', '.procedure-edit-btn', loadProcedureProfile);
             $('#procedure-profile-list').on('click', '.show-edit-item', showProfileListEdit);
+            $('#procedure-profile-list').on('click', '.delete-procedure-profile', deleteProcedureProfile);
             $('#procedure-profile-list').on('click', '.item-save', saveProfileListEdit);
             $('#procedure-profile-list').on('change', '.profile-filter', filterProfileList);
 
@@ -333,6 +334,20 @@ define([
             $('.hidden-tab').show();
             $('[href="#tab-dashboard"]').tab('show');
             $('[href="#root-dashboard"]').tab('show');
+        };
+
+        var deleteProcedureProfile = function (e) {
+            e.preventDefault();
+
+            var $row = $(this).closest('tr');
+            var procedureProfileId = $row.data('id');
+
+            var proceed = confirm('Inactivate this procedure profile?');
+            if (!proceed) return;
+
+            procedureProfile.deleteProcedureProfile(procedureProfileId, function (data) {
+                loadProfiles();
+            });
         };
 
         var showProfileListEdit = function (e) {
