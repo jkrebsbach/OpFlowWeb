@@ -15,6 +15,7 @@ define([
     'text!opflow/view/analytics/count-summary-template.html',
     'text!opflow/view/analytics/count-sample-dispersion.html',
     'text!opflow/view/analytics/count-sample-dispersion-summary.html',
+    'text!opflow/view/analytics/procedure-mix-template.html',
     'text!opflow/view/analytics/supply-count-template.html',
     'text!opflow/view/analytics/count-distribution-template.html',
     'text!opflow/view/analytics/count-distribution-summary.html',
@@ -61,6 +62,7 @@ define([
         countSummaryTemplate,
         countSampleDispersion,
         countSampleDispersionSummary,
+        procedureMixTemplate,
         supplyCountTemplate,
         countDistributionTemplate,
         countDistributionSummary,
@@ -98,6 +100,7 @@ define([
         var compiledCountSummary = hbr.compile(countSummaryTemplate);
         var compiledCountSampleDispersion = hbr.compile(countSampleDispersion);
         var compiledCountSampleDispersionSummary = hbr.compile(countSampleDispersionSummary);
+        var compiledProcedureMix = hbr.compile(procedureMixTemplate);
     var compiledSupplyCount = hbr.compile(supplyCountTemplate);
     var compiledCountDistribution = hbr.compile(countDistributionTemplate);
     var compiledCountDistributionSummary = hbr.compile(countDistributionSummary);
@@ -143,7 +146,8 @@ define([
                 "Category": "Sampling",
                 "Reports": [
                     { ReportID: 1, Name: "Count Distribution", Description: "Use to determine which surgeons/cards have low counts" },
-                    { ReportID: 2, Name: "Count Sample Dispersion", Description: "Use to see when/which surgeons/cards have been collected" }
+                    { ReportID: 2, Name: "Count Sample Dispersion", Description: "Use to see when/which surgeons/cards have been collected" },
+                    { ReportID: 3, Name: "Procedure Mix", Description: "Use to view cards used by procedure group" }
                 ]
             },
             {
@@ -206,6 +210,7 @@ define([
 
             renderCountSummary(data);
             renderCountSampleDispersion(data);
+            renderProcedureMix(data);
             renderSupplyCount(data);
             renderCountDistribution(data);
             renderTrayConsolidation(data);
@@ -609,6 +614,65 @@ define([
                     startDate,
                     endDate,
                     group,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Count Sample Dispersion.' + type;
+                        var contentType = 'data: application/' + type;
+                        download(data, filename, contentType);
+                    });
+            }
+        };
+
+        var renderProcedureMix = function (data) {
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Procedure Mix"]');
+            $countSummary.html(compiledProcedureMix(data.Parameters));
+            $countSummary.find('.select2').select2({ width: '400px' })
+                .on('change', refreshProcedureMixData);
+
+            $countSummary.on('click', '.run-report', renderProcedureMixData);
+        };
+
+        var refreshProcedureMixData = function () {
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Procedure Mix"]');
+            var specialtyId = $countSummary.find('.rationalization-specialty').val();
+            var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+
+            refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
+            refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
+            refreshProcedureGroup(specialtyId, $countSummary.find('.rationalization-card-category'));
+        };
+
+        var renderProcedureMixData = function () {
+            var $target = $(this);
+            var $countSummary = $('#report-content').find('.embedded-report[data-report="Procedure Mix"]');
+            var specialtyId = $countSummary.find('.rationalization-specialty').val();
+            var surgeonId = $countSummary.find('.rationalization-surgeon').val();
+            var trayId = $countSummary.find('.rationalization-tray').val();
+            var itemId = $countSummary.find('.rationalization-item').val();
+            var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.procedureMix(specialtyId,
+                    surgeonId,
+                    trayId,
+                    itemId,
+                    cardCategoryId,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $countSummary.find('.procedure-mix-pnl');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.procedureMixExport(specialtyId,
+                    surgeonId,
+                    trayId,
+                    itemId,
+                    cardCategoryId,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
