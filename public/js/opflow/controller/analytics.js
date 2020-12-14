@@ -43,6 +43,7 @@ define([
     'text!opflow/view/analytics/supply-savings-template.html',
     'text!opflow/view/analytics/supply-savings-summary.html',
     'text!opflow/view/analytics/card-redundancy-template.html',
+    'text!opflow/view/analytics/procedure-redundancy-template.html',
     'text!opflow/view/analytics/excess-inventory-template.html',
     'text!opflow/view/analytics/report-template.html',
     'text!opflow/view/analytics/vendor-tray-concordance-template.html',
@@ -89,7 +90,8 @@ define([
         supplyUsageVarianceTemplate,
     supplySavingsTemplate,
         supplySavingsSummary,
-    cardRedundancyTemplate,
+        cardRedundancyTemplate,
+        procedureRedundancyTemplate,
     excessInventoryTemplate,
     reportTemplate,
     vendorTrayConcordanceTemplate,
@@ -97,18 +99,18 @@ define([
         oppSummaryOutput
 ) {
     
-        var compiledCountSummary = hbr.compile(countSummaryTemplate);
-        var compiledCountSampleDispersion = hbr.compile(countSampleDispersion);
-        var compiledCountSampleDispersionSummary = hbr.compile(countSampleDispersionSummary);
-        var compiledProcedureMix = hbr.compile(procedureMixTemplate);
+    var compiledCountSummary = hbr.compile(countSummaryTemplate);
+    var compiledCountSampleDispersion = hbr.compile(countSampleDispersion);
+    var compiledCountSampleDispersionSummary = hbr.compile(countSampleDispersionSummary);
+    var compiledProcedureMix = hbr.compile(procedureMixTemplate);
     var compiledSupplyCount = hbr.compile(supplyCountTemplate);
     var compiledCountDistribution = hbr.compile(countDistributionTemplate);
     var compiledCountDistributionSummary = hbr.compile(countDistributionSummary);
     var compiledTrayConsolidation = hbr.compile(trayConsolidationTemplate);
     var compiledTrayConsolidationList = hbr.compile(trayConsolidationList);
     var compiledTrayRationalization = hbr.compile(trayRationalizationTemplate);
-        var compiledVendorTrayRationalization = hbr.compile(vendorTrayRationalizationTemplate);
-        var compiledTrayReductionSummary = hbr.compile(trayReductionSummaryTemplate);
+    var compiledVendorTrayRationalization = hbr.compile(vendorTrayRationalizationTemplate);
+    var compiledTrayReductionSummary = hbr.compile(trayReductionSummaryTemplate);
     var compiledTrayScope = hbr.compile(trayScopeTemplate);
     var compiledSupplyCost = hbr.compile(supplyCostTemplate);
     var compiledInstrumentUsage = hbr.compile(instrumentUsageTemplate);
@@ -116,8 +118,8 @@ define([
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
     var compiledTrayConcordanceReport = hbr.compile(trayConcordanceReportTemplate);
-        var compiledTrayConcordanceReportSummary = hbr.compile(trayConcordanceReportSummary);
-        var compiledConcordanceReportLegend = hbr.compile(concordanceReportLegend);
+    var compiledTrayConcordanceReportSummary = hbr.compile(trayConcordanceReportSummary);
+    var compiledConcordanceReportLegend = hbr.compile(concordanceReportLegend);
     var compiledSupplyConcordanceReport = hbr.compile(supplyConcordanceReportTemplate);
     var compiledSupplyConcordanceReportSummary = hbr.compile(supplyConcordanceReportSummary);
     var compiledReportTemplate = hbr.compile(reportTemplate);
@@ -125,14 +127,15 @@ define([
     var compiledServiceLineReviewSummary = hbr.compile(serviceLineReviewSummary);
     var compiledSupplyWasteTemplate = hbr.compile(supplyWasteTemplate);
     var compiledSupplyOpenTemplate = hbr.compile(supplyOpenTemplate);
-        var compiledSupplyUsageVarianceTemplate = hbr.compile(supplyUsageVarianceTemplate);
-        var compiledSupplySavingsTemplate = hbr.compile(supplySavingsTemplate);
-        var compiledSupplySavingsSummary = hbr.compile(supplySavingsSummary);
+    var compiledSupplyUsageVarianceTemplate = hbr.compile(supplyUsageVarianceTemplate);
+    var compiledSupplySavingsTemplate = hbr.compile(supplySavingsTemplate);
+    var compiledSupplySavingsSummary = hbr.compile(supplySavingsSummary);
     var compiledCardRedundancyTemplate = hbr.compile(cardRedundancyTemplate);
+    var compiledProcedureRedundancyTemplate = hbr.compile(procedureRedundancyTemplate);
     var compiledExcessInventoryTemplate = hbr.compile(excessInventoryTemplate);
-        var compiledVendorTrayConcordanceTemplate = hbr.compile(vendorTrayConcordanceTemplate);
-        var compiledOPPSummaryTemplate = hbr.compile(oppSummaryTemplate);
-        var compiledOPPSummaryOutput = hbr.compile(oppSummaryOutput);
+    var compiledVendorTrayConcordanceTemplate = hbr.compile(vendorTrayConcordanceTemplate);
+    var compiledOPPSummaryTemplate = hbr.compile(oppSummaryTemplate);
+    var compiledOPPSummaryOutput = hbr.compile(oppSummaryOutput);
     
     var surgeons;
     var specialties;
@@ -160,8 +163,9 @@ define([
                     { ReportID: 15, Name: "Tray Scope Report", Description: "Use in consolidation to see which cards certain trays are on and rationalization to see the spread of counts across cards" },
                     { ReportID: 16, Name: "Instrument Usage", Description: "Use to see usage over multiple cases" },
                     { ReportID: 17, Name: "Tray Concordance Report", Description: "Use to compare instrument usages in trays across surgeons" },
-                    { ReportID: 18, Name: "Card Instrument Redundancy", Description: "Use to decide if instruments can be taken off trays commonly used together" },
-                    { ReportID: 19, Name: "Excess Inventory for Finalized Trays", Description: "Used to show total proposed instruments to remove from trays" }
+                    { ReportID: 18, Name: "Card Instrument Redundancy", Description: "Use to decide if instruments can be taken off trays commonly used together among cards" },
+                    { ReportID: 19, Name: "Procedure Instrument Redundancy", Description: "Use to decide if instruments can be taken off trays commonly used together among procedures" },
+                    { ReportID: 110, Name: "Excess Inventory for Finalized Trays", Description: "Used to show total proposed instruments to remove from trays" }
                 ]
             },
             {
@@ -231,6 +235,7 @@ define([
             renderSupplyUsageVariance(data);
             renderSupplySavings(data);
             renderCardRedundancy(data);
+            renderProcedureRedundancy(data);
             renderExcessInventory(data);
 
             $('.datepicker').datetimepicker({
@@ -2342,7 +2347,69 @@ define([
                     download(data, filename, contentType);
                 });
         }
-    };
+        };
+
+        var renderProcedureRedundancy = function (data) {
+            var $procedureRedundancy = $('#report-content').find('.embedded-report[data-report="Procedure Instrument Redundancy"]');
+            $procedureRedundancy.html(compiledProcedureRedundancyTemplate(data.Parameters));
+            $procedureRedundancy.find('.select2').select2({ width: '400px' })
+                .on('change', refreshProcedureRedundancyData);
+
+            $procedureRedundancy.on('click', '.run-report', renderProcedureRedundancyData);
+        };
+
+        var refreshProcedureRedundancyData = function () {
+            var $procedureRedundancy = $('#report-content').find('.embedded-report[data-report="Procedure Instrument Redundancy"]');
+            var specialtyId = $procedureRedundancy.find('.rationalization-specialty').val();
+            var surgeonId = $procedureRedundancy.find('.rationalization-surgeon').val();
+
+            refreshSurgeon(specialtyId, $procedureRedundancy.find('.rationalization-surgeon'));
+            refreshCard(surgeonId, $procedureRedundancy.find('.rationalization-card'));
+            refreshProcedureGroup(specialtyId, $procedureRedundancy.find('.rationalization-card-category'));
+        };
+
+        var renderProcedureRedundancyData = function () {
+            var $target = $(this);
+            var $procedureRedundancy = $('#report-content').find('.embedded-report[data-report="Procedure Instrument Redundancy"]');
+            var specialtyId = $procedureRedundancy.find('.rationalization-specialty').val();
+            var surgeonId = $procedureRedundancy.find('.rationalization-surgeon').val();
+            var procedureId = $procedureRedundancy.find('.rationalization-profile').val();
+            var cardId = $procedureRedundancy.find('.rationalization-card').val();
+            var minQty = $procedureRedundancy.find('.rationalization-minimum').val();
+            var redundancy = $procedureRedundancy.find('.rationalization-redundancy').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                analytics.procedureRedundancy(specialtyId,
+                    surgeonId,
+                    procedureId,
+                    cardId,
+                    minQty,
+                    redundancy,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var $report = $('#procedure-redundancy');
+                        $report.html(compiledReportOutputTemplate(data));
+                    });
+            } else {
+                analytics.procedureRedundancyExport(specialtyId,
+                    surgeonId,
+                    procedureId,
+                    cardId,
+                    minQty,
+                    redundancy,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Procedure Redundancy.pdf';
+                        var contentType = 'data: application/pdf';
+                        download(data, filename, contentType);
+                    });
+            }
+        };
 
     var renderExcessInventory = function(data) {
         var $excessInventory = $('#report-content').find('.embedded-report[data-report="Excess Inventory for Finalized Trays"]');

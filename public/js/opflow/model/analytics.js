@@ -445,6 +445,21 @@ define([
             );
         },
 
+        procedureRedundancy: function (specialtyId, surgeonId, procedureId, cardId, minQty, redundancy, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/procedureRedundancy',
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    ProcedureID: procedureId,
+                    CardID: cardId,
+                    MinQty: minQty,
+                    Redundancy: redundancy
+                },
+                successCallback
+            );
+        },
+
         excessInventory: function(specialtyId, proposedTrayId, trayStatus, trayPhaseId, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/excessInventory',
@@ -913,6 +928,22 @@ define([
                 {
                     SpecialtyID: specialtyId,
                     SurgeonID: surgeonId,
+                    CardID: cardId,
+                    MinQty: minQty,
+                    Redundancy: redundancy,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
+                },
+                successCallback
+            );
+        },
+
+        procedureRedundancyExport: function (specialtyId, surgeonId, procedureId, cardId, minQty, redundancy, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/procedureRedundancy/' + type,
+                {
+                    SpecialtyID: specialtyId,
+                    SurgeonID: surgeonId,
+                    ProcedureID: procedureId,
                     CardID: cardId,
                     MinQty: minQty,
                     Redundancy: redundancy,
