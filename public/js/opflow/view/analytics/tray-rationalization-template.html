@@ -80,6 +80,19 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
+        Metrics
+        <select class="rationalization-metric select2" multiple="multiple">
+            <option value="">Choose...</option>
+            {{#each Metrics}}
+            <option value="{{ProcedureProfileMetricID}}:">{{QuestionText}} - All Answers</option>
+
+            {{#each Answers}}
+            <option value="{{ProcedureProfileMetricID}}:{{ProcedureProfileMetricAnswerID}}">{{../QuestionText}} - {{AnswerText}}</option>
+            {{/each}}
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
         Order By
         <select class="rationalization-order select2">
             <option value="count">Case Count</option>

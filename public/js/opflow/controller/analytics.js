@@ -1095,6 +1095,7 @@ define([
         var vendorTray = $trayRationalization.find('.rationalization-vendor-tray').val();
         var cardCategoryId = $trayRationalization.find('.rationalization-card-category').val();
         var cardId = null;
+        var metricId = $trayRationalization.find('.rationalization-metric').val();
         var minSize = $trayRationalization.find('.rationalization-min-size').val();
         var order = $trayRationalization.find('.rationalization-order').val();
 
@@ -1113,6 +1114,7 @@ define([
                 vendorTray,
                 cardCategoryId,
                 cardId,
+                metricId,
                 minSize,
                 order,
                 fieldCase,
@@ -1184,6 +1186,7 @@ define([
             var caseProfileId = $trayRationalization.find('.rationalization-profile').val();
             var questionId = $trayRationalization.find('.rationalization-question').val();
             var answerId = $trayRationalization.find('.rationalization-answer').val();
+            var metricId = $trayRationalization.find('.rationalization-metric').val();
             var order = $trayRationalization.find('.rationalization-order').val();
 
             var fieldCase = $trayRationalization.find('.field-case').is(':checked');
@@ -1204,6 +1207,7 @@ define([
                     caseProfileId,
                     questionId,
                     answerId,
+                    metricId,
                     order,
                     fieldCase,
                     fieldInstrument,
@@ -1226,6 +1230,7 @@ define([
                     caseProfileId,
                     questionId,
                     answerId,
+                    metricId,
                     type,
                     order,
                     fieldCase,
@@ -1512,6 +1517,7 @@ define([
         var vendorTray = $vendorConcordanceReport.find('.rationalization-vendor-tray').val();
         var cardCategoryId = $vendorConcordanceReport.find('.rationalization-card-category').val();
         var cardId = $vendorConcordanceReport.find('.rationalization-card').val();
+        var metricId = $vendorConcordanceReport.find('.rationalization-metric').val();
         var instruments = $vendorConcordanceReport.find('.rationalization-instrument').val();
         var caseProfileId = $vendorConcordanceReport.find('.rationalization-profile').val();
         var questionId = $vendorConcordanceReport.find('.rationalization-question').val();
@@ -1530,6 +1536,7 @@ define([
                 vendorTray,
                 cardCategoryId,
                 cardId,
+                metricId,
                 instruments,
                 caseProfileId,
                 questionId,
@@ -1553,6 +1560,7 @@ define([
                 vendorTray,
                 cardCategoryId,
                 cardId,
+                metricId,
                 instruments,
                 caseProfileId,
                 questionId,
@@ -1666,6 +1674,7 @@ define([
         var vendorTray = $concordanceReport.find('.rationalization-tray-type').val();
         var cardCategoryId = $concordanceReport.find('.rationalization-card-category').val();
         var cardId = $concordanceReport.find('.rationalization-card').val();
+        var metricId = $concordanceReport.find('.rationalization-metric').val();
         var instruments = $concordanceReport.find('.rationalization-instrument').val();
         var label = $concordanceReport.find('.rationalization-label').val();
         var showMax = $concordanceReport.find('.rationalization-max').is(':checked');
@@ -1682,6 +1691,7 @@ define([
                 vendorTray,
                 cardCategoryId,
                 cardId,
+                metricId,
                 instruments,
                 showMax,
                 label,
@@ -1718,6 +1728,7 @@ define([
                 vendorTray,
                 cardCategoryId,
                 cardId,
+                metricId,
                 instruments,
                 showMax,
                 label,
