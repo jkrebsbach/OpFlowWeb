@@ -73,6 +73,21 @@ define([
             );
         },
 
+        trayProcedureMix: function (specialtyId, surgeonId,
+            trayId, itemId, cardCategoryId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/trayProcedureMix',
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    trayId: trayId,
+                    itemId: itemId,
+                    cardCategoryId: cardCategoryId,
+                },
+                successCallback
+            );
+        },
+
         supplyCount: function (specialtyId, surgeonId, cardId, cardCategoryId, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/supplyCount',
@@ -515,6 +530,22 @@ define([
             cardCategoryId, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/procedureMix/' + type,
+                {
+                    specialtyId: specialtyId,
+                    surgeonId: surgeonId,
+                    trayId: trayId,
+                    itemId: itemId,
+                    cardCategoryId: cardCategoryId,
+                    Timezone: - 1 * (new Date().getTimezoneOffset())
+                },
+                successCallback
+            );
+        },
+
+        trayProcedureMixExport: function (specialtyId, surgeonId, trayId, itemId,
+            cardCategoryId, type, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/trayProcedureMix/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
