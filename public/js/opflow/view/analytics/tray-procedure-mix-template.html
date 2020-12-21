@@ -36,6 +36,19 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
+        Metrics
+        <select class="rationalization-metric select2" multiple="multiple">
+            <option value="">Choose...</option>
+            {{#each Metrics}}
+            <option value="{{ProcedureProfileMetricID}}:">{{QuestionText}} - All Answers</option>
+
+            {{#each Answers}}
+            <option value="{{ProcedureProfileMetricID}}:{{ProcedureProfileMetricAnswerID}}">{{../QuestionText}} - {{AnswerText}}</option>
+            {{/each}}
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
         <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
         <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
     </div>

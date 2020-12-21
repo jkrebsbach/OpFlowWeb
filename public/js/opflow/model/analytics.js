@@ -74,7 +74,7 @@ define([
         },
 
         trayProcedureMix: function (specialtyId, surgeonId,
-            trayId, cardCategoryId, minTray, trayTypeId, vendorTray, successCallback) {
+            trayId, cardCategoryId, metricId, minTray, trayTypeId, vendorTray, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayProcedureMix',
                 {
@@ -82,6 +82,7 @@ define([
                     surgeonId: surgeonId,
                     trayId: trayId,
                     cardCategoryId: cardCategoryId,
+                    metricId: metricId,
                     minTray: minTray,
                     trayTypeId: trayTypeId,
                     vendorTray: vendorTray
@@ -545,7 +546,7 @@ define([
         },
 
         trayProcedureMixExport: function (specialtyId, surgeonId, trayId, 
-            cardCategoryId, minTray, trayTypeId, vendorTray,
+            cardCategoryId, metricId, minTray, trayTypeId, vendorTray,
             type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayProcedureMix/' + type,
@@ -554,6 +555,7 @@ define([
                     surgeonId: surgeonId,
                     trayId: trayId,
                     cardCategoryId: cardCategoryId,
+                    metricId: metricId,
                     minTray: minTray,
                     trayTypeId: trayTypeId,
                     vendorTray: vendorTray,

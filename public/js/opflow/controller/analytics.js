@@ -720,6 +720,7 @@ define([
             var surgeonId = $countSummary.find('.rationalization-surgeon').val();
             var trayId = $countSummary.find('.rationalization-tray').val();
             var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
+            var metricId = $countSummary.find('.rationalization-metric').val();
             var minTray = $countSummary.find('.rationalization-tray-size').val();
             var trayTypeId = $countSummary.find('.rationalization-tray-type').val();
             var vendorTray = $countSummary.find('.rationalization-vendor-tray').val();
@@ -731,6 +732,7 @@ define([
                     surgeonId,
                     trayId,
                     cardCategoryId,
+                    metricId,
                     minTray,
                     trayTypeId,
                     vendorTray,
@@ -745,6 +747,7 @@ define([
                     surgeonId,
                     trayId,
                     cardCategoryId,
+                    metricId,
                     minTray,
                     trayTypeId,
                     vendorTray,
