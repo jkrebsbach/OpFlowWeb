@@ -27,15 +27,6 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
-        Item
-        <select class="rationalization-item select2" multiple="multiple">
-            <option value="">All</option>
-            {{#each Items}}
-            <option value="{{ItemID}}">{{ItemDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-    <div class="col col-2 col-lg-2">
         Procedure Group
         <select class="rationalization-card-category select2" multiple="multiple">
             <option value="">All</option>
@@ -47,6 +38,30 @@
     <div class="col col-2 col-lg-2">
         <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
         <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Min Tray Size
+        <input class="rationalization-tray-size form-control" type="number" />
+    </div>
+    <div class="col col-2 col-lg-2">
+        Tray Type
+        <select class="rationalization-tray-type select2">
+            <option value="">All</option>
+            {{#each TrayTypes}}
+            <option value="{{TrayTypeID}}">{{Description}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Vendor Tray
+        <select class="rationalization-vendor-tray form-control">
+            <option value=""></option>
+            <option value="v">Vendor</option>
+            <option value="i">Internal</option>
+            <option value="">All</option>
+        </select>
     </div>
 </div>
 <div class="tray-procedure-mix-pnl"></div>

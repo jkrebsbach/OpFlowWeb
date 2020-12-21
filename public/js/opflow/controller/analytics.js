@@ -719,8 +719,10 @@ define([
             var specialtyId = $countSummary.find('.rationalization-specialty').val();
             var surgeonId = $countSummary.find('.rationalization-surgeon').val();
             var trayId = $countSummary.find('.rationalization-tray').val();
-            var itemId = $countSummary.find('.rationalization-item').val();
             var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
+            var minTray = $countSummary.find('.rationalization-tray-size').val();
+            var trayTypeId = $countSummary.find('.rationalization-tray-type').val();
+            var vendorTray = $countSummary.find('.rationalization-vendor-tray').val();
 
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
@@ -728,8 +730,10 @@ define([
                 analytics.trayProcedureMix(specialtyId,
                     surgeonId,
                     trayId,
-                    itemId,
                     cardCategoryId,
+                    minTray,
+                    trayTypeId,
+                    vendorTray,
                     function (data) {
                         $('#please-wait-modal').modal('hide');
 
@@ -740,8 +744,10 @@ define([
                 analytics.trayProcedureMixExport(specialtyId,
                     surgeonId,
                     trayId,
-                    itemId,
                     cardCategoryId,
+                    minTray,
+                    trayTypeId,
+                    vendorTray,
                     type,
                     function (data) {
                         $('#please-wait-modal').modal('hide');

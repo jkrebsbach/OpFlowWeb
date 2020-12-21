@@ -74,15 +74,17 @@ define([
         },
 
         trayProcedureMix: function (specialtyId, surgeonId,
-            trayId, itemId, cardCategoryId, successCallback) {
+            trayId, cardCategoryId, minTray, trayTypeId, vendorTray, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayProcedureMix',
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
-                    itemId: itemId,
                     cardCategoryId: cardCategoryId,
+                    minTray: minTray,
+                    trayTypeId: trayTypeId,
+                    vendorTray: vendorTray
                 },
                 successCallback
             );
@@ -542,16 +544,19 @@ define([
             );
         },
 
-        trayProcedureMixExport: function (specialtyId, surgeonId, trayId, itemId,
-            cardCategoryId, type, successCallback) {
+        trayProcedureMixExport: function (specialtyId, surgeonId, trayId, 
+            cardCategoryId, minTray, trayTypeId, vendorTray,
+            type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayProcedureMix/' + type,
                 {
                     specialtyId: specialtyId,
                     surgeonId: surgeonId,
                     trayId: trayId,
-                    itemId: itemId,
                     cardCategoryId: cardCategoryId,
+                    minTray: minTray,
+                    trayTypeId: trayTypeId,
+                    vendorTray: vendorTray,
                     Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback
