@@ -54,7 +54,23 @@ define(['jquery',
 
 
                 $('#filter-content .select2').select2({ width: '400px' });
+                setupCardPicker($('#filter-content .card-select'));
             });
+        };
+
+        var setupCardPicker = function ($select) {
+            $select.val('')
+                .select2({
+                    width: '400px',
+                    ajax: {
+                        delay: 250,
+                        url: OpFlow.ApiBaseUrl + '/api/card/cardsPaged',
+                        headers: {
+                            'Authorization': 'Bearer ' + localStorage.access_token,
+                            'Content-Type': 'application/json'
+                        }
+                    }
+                });
         };
 
         var createProcedureGroup = function (e) {
@@ -98,7 +114,7 @@ define(['jquery',
 
             $('#add-card-modal').modal('show');
 
-            $('#add-card-modal .select2').select2({ width: '400px' });
+            setupCardPicker($('#add-card-modal .card-select'));
         };
 
         var showAddCategory = function (e) {
