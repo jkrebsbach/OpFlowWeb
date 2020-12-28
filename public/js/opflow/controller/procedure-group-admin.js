@@ -130,7 +130,7 @@ define(['jquery',
             e.preventDefault();
 
             var cardCategoryId = $(this).data('card-category');
-            var specialtyId = $('.specialty-select').val();
+            var specialtyId = $('#add-specialty-modal .specialty-select').val();
 
             $('#add-specialty-modal').modal('hide');
             $('#please-wait-modal').modal('show');
@@ -143,7 +143,7 @@ define(['jquery',
             e.preventDefault();
 
             var cardCategoryId = $(this).data('card-category');
-            var cardId = $('.card-select').val();
+            var cardId = $('#add-card-modal .card-select').val();
 
             $('#add-card-modal').modal('hide');
             $('#please-wait-modal').modal('show');
