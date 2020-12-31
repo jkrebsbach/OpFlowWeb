@@ -1222,6 +1222,7 @@ define([
                 fieldUsage,
                 fieldTray,
                 null, // answers
+                type,
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
