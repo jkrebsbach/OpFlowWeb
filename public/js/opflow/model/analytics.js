@@ -655,7 +655,7 @@ define([
 
         trayRationalizationExport: function (specialtyId, surgeonId, trayId, trayTypeId, vendorTray,
             cardCategoryId, cardId, metricId, minSize, type, order,
-            fieldCase,  fieldInstrument, fieldUsage, fieldTray, successCallback) {
+            fieldCase,  fieldInstrument, fieldUsage, fieldTray, answers, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayRationalization/' + type,
                 {
@@ -673,6 +673,7 @@ define([
                     fieldInstrument: fieldInstrument,
                     fieldUsage: fieldUsage,
                     fieldTray: fieldTray,
+                    answers: answers,
                     Timezone: - 1 * (new Date().getTimezoneOffset())
                 },
                 successCallback

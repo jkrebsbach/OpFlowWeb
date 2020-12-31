@@ -1214,13 +1214,14 @@ define([
                 vendorTray,
                 cardCategoryId,
                 cardId,
+                metricId,
                 minSize,
-                type,
                 order,
                 fieldCase,
                 fieldInstrument,
                 fieldUsage,
                 fieldTray,
+                null, // answers
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
