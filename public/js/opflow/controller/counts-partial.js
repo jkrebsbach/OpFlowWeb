@@ -900,6 +900,7 @@ define([
                 var itemType = $currentType.data('type');
                 var trayId = $currentType.data('tray-id');
                 var offsiteTray = $currentType.find('.tray-offsite-flag').is(':checked');
+                var missingTray = $currentType.find('.tray-missing-flag').is(':checked');
 
                 $.each($currentType.find('tr.item-usage-count'),
                     function (index, itemCountRowElement) {
@@ -913,6 +914,7 @@ define([
                             ItemID: $itemCountRow.data('item-id'),
                             TrayID: trayId,
                             OffsiteTray: offsiteTray,
+                            MissingTray: missingTray,
                             UsageType: $itemCountRow.find('.item-usage-type').val(),
                             RoleID: $itemCountRow.find('.item-requestor').val(),
                             Setup: $itemCountRow.find('input.qty-setup').val(),
@@ -1399,7 +1401,10 @@ define([
                         $(tabContent(tray.TrayID, 'tray')).prependTo('#tray-tab-content');
 
                         setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.TrayID + '"]'),
-                            { ItemType: 'PROPOSED', Items: tray.TrayItems, TrayOpened: tray.TrayOpened, OffsiteTray: tray.OffsiteTray, SetupAdded: tray.SetupAdded });
+                            {
+                                ItemType: 'PROPOSED', Items: tray.TrayItems, TrayOpened: tray.TrayOpened,
+                                OffsiteTray: tray.OffsiteTray, MissingTray: tray.MissingTray, SetupAdded: tray.SetupAdded
+                            });
                     });
 
                     $.each(data.Trays, function (trayIndex, tray) {
@@ -1410,7 +1415,10 @@ define([
                         $(tabContent(tray.TrayID, 'tray')).prependTo('#tray-tab-content');
 
                         setupTab($('#tray-tab-content .tab-pane[data-tray-id="' + tray.TrayID + '"]'),
-                            { ItemType: 'INSTRUMENT', Items: tray.TrayItems, TrayOpened: tray.TrayOpened, OffsiteTray: tray.OffsiteTray, SetupAdded: tray.SetupAdded });
+                            {
+                                ItemType: 'INSTRUMENT', Items: tray.TrayItems, TrayOpened: tray.TrayOpened,
+                                OffsiteTray: tray.OffsiteTray, MissingTray: tray.MissingTray, SetupAdded: tray.SetupAdded
+                            });
                     });
 
                     $.each(data.CptCodes, function (cptIndex, cptCode) {
@@ -1773,6 +1781,8 @@ define([
                 $currentTab.find('.tray-opened-flag').prop('checked', true);
             if (context.OffsiteTray)
                 $currentTab.find('.tray-offsite-flag').prop('checked', true);
+            if (context.MissingTray)
+                $currentTab.find('.tray-missing-flag').prop('checked', true);
         };
 
     // Public API
