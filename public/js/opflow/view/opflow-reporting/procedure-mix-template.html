@@ -1,0 +1,53 @@
+
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Specialty
+        <select class="rationalization-specialty select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Location
+        <select class="rationalization-location select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Locations}}
+        <option value="{{LocationID}}">{{LocationName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Tray
+        <select class="rationalization-tray select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Item
+        <select class="rationalization-item select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Items}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Procedure Group
+        <select class="rationalization-card-category select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each CardCategories}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
+        <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
+    </div>
+</div>
+<div class="procedure-mix-pnl"></div>
