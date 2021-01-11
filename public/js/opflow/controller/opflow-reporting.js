@@ -13,8 +13,11 @@ define([
     'opflow/model/opflow-reporting',
     'opflow/model/cards',
     'text!opflow/view/opflow-reporting/procedure-mix-template.html',
+    'text!opflow/view/opflow-reporting/tray-concordance-report-template.html',
+    'text!opflow/view/opflow-reporting/tray-concordance-report-summary.html',
     'text!opflow/view/analytics/report-output-template.html',
-    'text!opflow/view/analytics/report-template.html'
+    'text!opflow/view/analytics/report-template.html',
+    'text!opflow/view/analytics/horizontal-output-template.html'
 ], function (
     $,
     hbr,
@@ -27,15 +30,22 @@ define([
     opflowReporting,
     cards,
     procedureMixTemplate,
+    trayConcordanceReportTemplate,
+    trayConcordanceReportSummary,
     reportOutputTemplate,
-    reportTemplate
+    reportTemplate,
+    horizontalOutputTemplate
 ) {
 
     var compiledProcedureMix = hbr.compile(procedureMixTemplate);
+    var compiledTrayConcordanceReport = hbr.compile(trayConcordanceReportTemplate);
+    var compiledTrayConcordanceReportSummary = hbr.compile(trayConcordanceReportSummary);
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
+    var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
     var compiledReportTemplate = hbr.compile(reportTemplate);
     
     var surgeons;
+    var metrics;
     var specialties;
     var procedureGroups;
     var proposedTrays;
@@ -46,7 +56,8 @@ define([
         {
             "Category": "Sampling",
             "Reports": [
-                { ReportID: 1, Name: "Procedure Mix", Description: "Use to view trays used by procedure groups" }
+                { ReportID: 1, Name: "Procedure Mix", Description: "Use to view trays used by procedure groups" },
+                { ReportID: 2, Name: "Tray Concordance", Description: "Use to compare instrument usages in trays across locations" },
             ]
         }        
     ];
@@ -65,6 +76,7 @@ define([
         $('#please-wait-modal').modal('show');
         opflowReporting.getReports(function (data) {
             surgeons = data.Parameters.Surgeons;
+            metrics = data.Parameters.Metrics;
             specialties = data.Parameters.Specialties;
             procedureGroups = data.Parameters.CardCategories;
             proposedTrays = data.Parameters.ProposedTrays;
@@ -72,6 +84,7 @@ define([
             procedureProfiles = data.Parameters.ProcedureProfiles;
 
             renderProcedureMix(data);
+            renderTrayConcordanceReport(data);
 
             $('.datepicker').datetimepicker({
                 format: 'MM/DD/YYYY'
@@ -310,6 +323,34 @@ define([
 
         $traySelect.val('');
         $traySelect.trigger('change');
+        };
+
+    var refreshMetrics = function (cardCategoryId, $metricSelect) {
+        var cardCategory = $metricSelect.data('category-id');
+
+        if ($(cardCategoryId).not(cardCategory).length === 0 && $(cardCategory).not(cardCategoryId).length === 0)
+            return;
+
+        $metricSelect.data('category-id', cardCategoryId);
+
+        $metricSelect.empty();
+
+        $.each(metrics, function (idx, metric) {
+            if (cardCategoryId != null && !metric.CardCategories.some(r => cardCategoryId.indexOf(r.CardCategoryID.toString()) >= 0)) {
+                return true;
+            }
+
+            var metricData = new Option(metric.QuestionText + ' - All Answers', metric.ProcedureProfileMetricID, false, false);
+            $metricSelect.append(metricData);
+
+            $.each(metric.Answers, function (idx, answer) {
+                metricData = new Option(metric.QuestionText + ' - ' + answer.AnswerText, answer.ProcedureProfileMetricID, false, false);
+                $metricSelect.append(metricData);
+            });
+        });
+
+        $metricSelect.val('');
+        $metricSelect.trigger('change');
     };
 
     var selectSurgeons = function (event) {
@@ -356,6 +397,7 @@ define([
         var trayId = $procedureMix.find('.rationalization-tray').val();
         var itemId = $procedureMix.find('.rationalization-item').val();
         var cardCategoryId = $procedureMix.find('.rationalization-card-category').val();
+        var locationId = $procedureMix.find('.rationalization-location').val();
 
         var type = $target.data('type');
         $('#please-wait-modal').modal('show');
@@ -365,6 +407,7 @@ define([
                 trayId,
                 itemId,
                 cardCategoryId,
+                locationId,
                 function (data) {
                     $('#please-wait-modal').modal('hide');
 
@@ -377,6 +420,7 @@ define([
                 trayId,
                 itemId,
                 cardCategoryId,
+                locationId,
                 type,
                 function (data) {
                     $('#please-wait-modal').modal('hide');
@@ -386,7 +430,113 @@ define([
                     download(data, filename, contentType);
                 });
         }
-    };
+        };
+
+        var renderTrayConcordanceReport = function (data) {
+            var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance"]');
+            $concordanceReport.html(compiledTrayConcordanceReport(data.Parameters));
+            $concordanceReport.find('.select2').select2({ width: '400px' })
+                .on('change', refreshTrayConcordanceReportData);
+
+            $concordanceReport.on('click', '.run-report', renderTrayConcordanceReportData);
+        };
+
+        var refreshTrayConcordanceReportData = function () {
+            var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance"]');
+            var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
+            var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
+            var trayId = $concordanceReport.find('.rationalization-tray').val();
+            var categoryId = $concordanceReport.find('.rationalization-card-category').val();
+            var procedureId = $concordanceReport.find('.rationalization-procedure').val();
+
+            refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
+            refreshMetrics(categoryId, $concordanceReport.find('.rationalization-metric'));
+            refreshUsedCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
+        };
+
+        var renderTrayConcordanceReportData = function () {
+            var $target = $(this);
+            var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Tray Concordance"]');
+            var specialtyId = $concordanceReport.find('.rationalization-specialty').val();
+            var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
+            var procedureId = $concordanceReport.find('.rationalization-procedure').val();
+            var trayId = $concordanceReport.find('.rationalization-tray').val();
+            var trayTypeId = $concordanceReport.find('.rationalization-tray-type').val();
+            var vendorTray = $concordanceReport.find('.rationalization-tray-type').val();
+            var cardCategoryId = $concordanceReport.find('.rationalization-card-category').val();
+            var cardId = $concordanceReport.find('.rationalization-card').val();
+            var metricId = $concordanceReport.find('.rationalization-metric').val();
+            var instruments = $concordanceReport.find('.rationalization-instrument').val();
+            var label = $concordanceReport.find('.rationalization-label').val();
+            var showMax = $concordanceReport.find('.rationalization-max').is(':checked');
+            var order = $concordanceReport.find('.rationalization-order').val();
+            var locationId = $concordanceReport.find('.rationalization-location').val();
+
+            var type = $target.data('type');
+            $('#please-wait-modal').modal('show');
+            if (type == 'PNG') {
+                opflowReporting.trayConcordance(specialtyId,
+                    surgeonId,
+                    procedureId,
+                    trayId,
+                    trayTypeId,
+                    vendorTray,
+                    cardCategoryId,
+                    cardId,
+                    metricId,
+                    instruments,
+                    showMax,
+                    label,
+                    order,
+                    locationId,
+                    function (data) {
+                        var $report = $('#tray-concordance-report');
+                        var $summary = $('#tray-concordance-report-summary');
+                        var $legend = $('#tray-concordance-report-legend');
+
+                        if (showMax)
+                            $('#tray-concordance-report-summary').show();
+                        else
+                            $('#tray-concordance-report-summary').hide();
+
+                        $('#please-wait-modal').modal('hide');
+
+                        if (data.Error) {
+                            $report.html('');
+                            $summary.html('');
+                            $legend.html('No parameters selected');
+                            return;
+                        }
+
+                        $report.html(compiledHorizontalOutputTemplate(data.Images));
+                        $summary.html(compiledTrayConcordanceReportSummary(data.Summary.TrayData));
+                        $legend.html(compiledConcordanceReportLegend(data.Summary.Items));
+                    });
+            } else {
+                opflowReporting.trayConcordanceExport(specialtyId,
+                    surgeonId,
+                    procedureId,
+                    trayId,
+                    trayTypeId,
+                    vendorTray,
+                    cardCategoryId,
+                    cardId,
+                    metricId,
+                    instruments,
+                    showMax,
+                    label,
+                    order,
+                    locationId,
+                    type,
+                    function (data) {
+                        $('#please-wait-modal').modal('hide');
+
+                        var filename = 'Tray Concordance Report.' + type;
+                        var contentType = 'data: application/' + type;
+                        download(data, filename, contentType);
+                    });
+            }
+        };
 
     init();
 

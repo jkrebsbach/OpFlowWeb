@@ -1858,7 +1858,7 @@ define([
                     download(data, filename, contentType);
                 });
         }
-        };
+    };
 
     var renderSupplyConcordanceReport = function (data) {
             var $concordanceReport = $('#report-content').find('.embedded-report[data-report="Supply Concordance Report"]');

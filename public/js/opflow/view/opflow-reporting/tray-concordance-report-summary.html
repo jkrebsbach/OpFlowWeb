@@ -1,0 +1,20 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tray</th>
+            <th>Pulled</th>
+            <th>Opened</th>
+            <th>Avg Usage</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr>
+            <td>{{TrayName}}</td>
+            <td>{{TrayPulledPcnt}}% ({{TrayPulled}}/{{TrayCases}})</td>
+            <td>{{TrayOpenedPcnt}}% ({{TrayOpened}}/{{TrayCases}})</td>
+            <td>{{UsageSummary}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

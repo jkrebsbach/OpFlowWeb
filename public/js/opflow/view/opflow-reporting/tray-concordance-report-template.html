@@ -1,0 +1,121 @@
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Specialty
+        <select class="rationalization-specialty select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Specialties}}
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Location
+        <select class="rationalization-location select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Locations}}
+            <option value="{{LocationID}}">{{LocationName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Vendor Tray
+        <select class="rationalization-vendor-tray form-control">
+            <option value=""></option>
+            <option value="v">Vendor</option>
+            <option value="i">Internal</option>
+            <option value="">All</option>
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Tray
+        <select class="rationalization-tray select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Tray Type
+        <select class="rationalization-tray-type select2">
+            <option value="">All</option>
+            {{#each TrayTypes}}
+            <option value="{{TrayTypeID}}">{{Description}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Instruments
+        <select class="rationalization-instrument form-control">
+            <option value="U">Used Instruments</option>
+            <option value="A">All Instruments</option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Procedure Group
+        <select class="rationalization-card-category select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each CardCategories}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Procedure
+        <select class="rationalization-procedure select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Procedures}}
+            <option value="{{ProcedureID}}">{{ProcedureDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Item Labels
+        <select class="rationalization-label form-control">
+            <option value="DESC" selected="selected">Description</option>
+            <option value="ID">Item ID</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col col-2 col-lg-2">
+        Show Tray/Max Qty<br />
+        <label class="switch switch-sm">
+            <input class="rationalization-max" type="checkbox" checked="checked">
+            <span></span>
+        </label>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Metrics
+        <select class="rationalization-metric select2" multiple="multiple">
+            <option value="">Choose...</option>
+            {{#each Metrics}}
+            <option value="{{ProcedureProfileMetricID}}:">{{QuestionText}} - All Answers</option>
+
+            {{#each Answers}}
+            <option value="{{ProcedureProfileMetricID}}:{{ProcedureProfileMetricAnswerID}}">{{../QuestionText}} - {{AnswerText}}</option>
+            {{/each}}
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Order By
+        <select class="rationalization-order form-control">
+            <option value="instrument_avg">Avg Instruments</option>
+            <option value="instrument_name">Instrument Name</option>
+        </select>
+    </div>
+    <div class="col col-4 col-lg-4">
+    </div>
+    <div class="col col-4 col-lg-4">
+        <button class="btn btn-success run-report" data-type="PDF">Download PDF</button>
+        <button class="btn btn-success run-report" data-type="CSV">Export CSV</button>
+        <button class="btn btn-success run-report" data-type="PNG">Run Report</button>
+    </div>
+</div>
+<div id="tray-concordance-report-summary"></div>
+<div id="tray-concordance-report" style="overflow: auto;"></div>
+<div id="tray-concordance-report-legend"></div>
