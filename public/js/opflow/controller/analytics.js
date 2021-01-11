@@ -380,7 +380,7 @@ define([
         $metricSelect.empty();
 
         $.each(metrics, function (idx, metric) {
-            if (cardCategoryId != null && !metric.CardCategories.some(r => cardCategoryId.indexOf(r.CardCategoryID) >= 0)) {
+            if (cardCategoryId != null && !metric.CardCategories.some(r => cardCategoryId.indexOf(r.CardCategoryID.toString()) >= 0)) {
                 return true;
             }
 
