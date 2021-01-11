@@ -407,11 +407,10 @@ define([
                 );
             },
 
-            filterCasePreferencesOpp: function (locationFilter, specialtyId, procedureId, cardCategoryId, surgeonId, successCallback) {
+            filterCasePreferencesOpp: function (specialtyId, procedureId, cardCategoryId, surgeonId, successCallback) {
                 opflowXhr.post(
                     '/api/procedureProfile/filterCasePreferencesOpp',
                     {
-                        locationFilter: locationFilter,
                         specialtyId: specialtyId,
                         procedureId: procedureId,
                         cardCategoryId: cardCategoryId,

@@ -60,7 +60,7 @@ define([
     chartjs,
     select2,
     analytics,
-    cards,
+        cards,
         countSummaryTemplate,
         countSampleDispersion,
         countSampleDispersionSummary,
@@ -142,6 +142,7 @@ define([
     
     var surgeons;
     var specialties;
+    var metrics;
     var procedureGroups;
     var proposedTrays;
     var procedureProfiles;
@@ -211,6 +212,7 @@ define([
         analytics.getReports(function (data) {
             surgeons = data.Parameters.Surgeons;
             specialties = data.Parameters.Specialties;
+            metrics = data.Parameters.Metrics;
             procedureGroups = data.Parameters.CardCategories;
             proposedTrays = data.Parameters.ProposedTrays;
             caseProfiles = data.Parameters.CaseProfiles;
@@ -365,6 +367,34 @@ define([
         
         $surgeonSelect.val('');
         $surgeonSelect.trigger('change');
+    };
+
+    var refreshMetrics = function(cardCategoryId, $metricSelect) {
+        var cardCategory = $metricSelect.data('category-id');
+        
+        if ($(cardCategoryId).not(cardCategory).length === 0 && $(cardCategory).not(cardCategoryId).length === 0)
+            return;
+        
+        $metricSelect.data('category-id', cardCategoryId);
+
+        $metricSelect.empty();
+
+        $.each(metrics, function (idx, metric) {
+            if (cardCategoryId != null && !metric.CardCategories.some(r => cardCategoryId.indexOf(r.CardCategoryID) >= 0)) {
+                return true;
+            }
+
+            var metricData = new Option(metric.QuestionText + ' - All Answers', metric.ProcedureProfileMetricID, false, false);
+            $metricSelect.append(metricData);
+
+            $.each(metric.Answers, function (idx, answer) {
+                metricData = new Option(metric.QuestionText + ' - ' + answer.AnswerText, answer.ProcedureProfileMetricID, false, false);
+                $metricSelect.append(metricData);
+            });
+        });
+        
+        $metricSelect.val('');
+        $metricSelect.trigger('change');
     };
 
     var refreshCard = function(surgeonId, $cardSelect) {
@@ -1738,8 +1768,10 @@ define([
         var surgeonId = $concordanceReport.find('.rationalization-surgeon').val();
         var trayId = $concordanceReport.find('.rationalization-tray').val();
         var categoryId = $concordanceReport.find('.rationalization-card-category').val();
+        var procedureId = $concordanceReport.find('.rationalization-procedure').val();
 
         refreshSurgeon(specialtyId, $concordanceReport.find('.rationalization-surgeon'));
+        refreshMetrics(categoryId, $concordanceReport.find('.rationalization-metric'));
         refreshUsedCard(surgeonId, trayId, categoryId, $concordanceReport.find('.rationalization-card'));
     };
 

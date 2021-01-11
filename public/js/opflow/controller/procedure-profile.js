@@ -1167,7 +1167,7 @@ define([
             var surgeonId = $('#case-preferences-surgeon').val();
 
             $('#please-wait-modal').modal('show');
-            procedureProfile.filterCasePreferencesOpp([OpFlow.AuthorizedUser.LocationID], specialtyId, procedureId, cardCategoryId, surgeonId, function (data) {
+            procedureProfile.filterCasePreferencesOpp(specialtyId, procedureId, cardCategoryId, surgeonId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 $('#case-preferences-results-pnl').html(compiledCasePreferencesFilter(data));
