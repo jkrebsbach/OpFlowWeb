@@ -16,6 +16,7 @@ define([
     'text!opflow/view/opflow-reporting/tray-concordance-report-template.html',
     'text!opflow/view/opflow-reporting/tray-concordance-report-summary.html',
     'text!opflow/view/analytics/report-output-template.html',
+    'text!opflow/view/analytics/concordance-report-legend.html',
     'text!opflow/view/analytics/report-template.html',
     'text!opflow/view/analytics/horizontal-output-template.html'
 ], function (
@@ -33,6 +34,7 @@ define([
     trayConcordanceReportTemplate,
     trayConcordanceReportSummary,
     reportOutputTemplate,
+    concordanceReportLegend,
     reportTemplate,
     horizontalOutputTemplate
 ) {
@@ -42,6 +44,7 @@ define([
     var compiledTrayConcordanceReportSummary = hbr.compile(trayConcordanceReportSummary);
     var compiledReportOutputTemplate = hbr.compile(reportOutputTemplate);
     var compiledHorizontalOutputTemplate = hbr.compile(horizontalOutputTemplate);
+    var compiledConcordanceReportLegend = hbr.compile(concordanceReportLegend);
     var compiledReportTemplate = hbr.compile(reportTemplate);
     
     var surgeons;
