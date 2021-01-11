@@ -741,6 +741,7 @@ define([
             refreshSurgeon(specialtyId, $countSummary.find('.rationalization-surgeon'));
             refreshCard(surgeonId, $countSummary.find('.rationalization-card'));
             refreshProcedureGroup(specialtyId, $countSummary.find('.rationalization-card-category'));
+            refreshMetrics(categoryId, $countSummary.find('.rationalization-metric'));
         };
 
         var renderTrayProcedureMixData = function () {
@@ -1191,6 +1192,7 @@ define([
         var specialtyId = $trayRationalization.find('.rationalization-specialty').val();
         
         refreshSurgeon(specialtyId, $trayRationalization.find('.rationalization-surgeon'));
+        refreshMetrics(categoryId, $trayRationalization.find('.rationalization-metric'));
     };
 
     var renderTrayRationalizationData = function () {
@@ -1281,6 +1283,7 @@ define([
             refreshSurgeon(specialtyId, $vendorTrayRationalization.find('.rationalization-surgeon'));
             refreshQuestions(caseProfileId, $vendorTrayRationalization.find('.rationalization-question'));
             refreshAnswers(caseProfileId, questionId, $vendorTrayRationalization.find('.rationalization-answer'));
+            refreshMetrics(categoryId, $vendorTrayRationalization.find('.rationalization-metric'));
         };
 
         var renderVendorTrayRationalizationData = function () {
@@ -1614,6 +1617,7 @@ define([
         refreshQuestions(caseProfileId, $vendorConcordanceReport.find('.rationalization-question'));
         refreshAnswers(caseProfileId, questionId, $vendorConcordanceReport.find('.rationalization-answer'));
         refreshUsedCard(surgeonId, trayId, categoryId, $vendorConcordanceReport.find('.rationalization-card'));
+        refreshMetrics(categoryId, $vendorConcordanceReport.find('.rationalization-metric'));
     };
 
     var renderVendorConcordanceReportData = function () {
