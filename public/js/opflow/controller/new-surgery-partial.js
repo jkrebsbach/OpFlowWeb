@@ -79,21 +79,50 @@ define(['jquery',
 
             // Three Buttons on the bottom of the New Surgery Page
             $('#savedone-button').click(function () {
-                saveSurgery(function (data) {
-                    var surgeryId = data;
-                    window.location.href = "/counts.html?surgeryId=" + surgeryId; //Go to new surgery page for done button
-
-                });
+                validateSurgery(saveDone);
             });
             $('#savenew-button').click(function () {
-                saveSurgery(function (data) {
-                    window.location.reload(true);
-                });
-
+                validateSurgery(saveNew);
             });
             $('#discard-button').click(function () {
                 window.history.back();
             });
+        };
+
+        function validateSurgery(callback) {
+            var surgeon = $('#surgeonName').val();
+            var caseNum = $('#caseNbr').val();
+
+            if (caseNum == '') {
+                alert('Case number is required');
+                return;
+            }
+
+            if (surgeon == null || surgeon == '') {
+                alert('Surgeon is required');
+                return;
+            }
+
+            surgery.checkSurgeries(caseNum,
+                function (surgeries) {
+                    if (surgeries.length > 0) {
+                        var proceed = confirm(`Surgery with case number ${caseNum} already exists.  Overwrite?`);
+                        if (!proceed) return;
+                    }
+
+                    saveSurgery(function (data) {
+                        callback(data);
+                    });
+                });
+        }
+
+        function saveDone(data) {
+            var surgeryId = data;
+            window.location.href = "/counts.html?surgeryId=" + surgeryId; //Go to new surgery page for done button
+        };
+
+        function saveNew(data) {
+            window.location.reload(true);
         };
 
         function initAPIcall() {

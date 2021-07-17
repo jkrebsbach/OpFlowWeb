@@ -150,16 +150,9 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        /**
-         * Deletes a User
-         * @param id - optional - filter with portion of username string
-         */
-        deleteUser: function (id, successCallback) {
+        deleteUser: function (userId, successCallback) {
             opflowXhr.delete(
-                '/api/user?' + $.param(
-                    {
-                        userId: userId
-                    }),
+                '/api/user/' + userId,
                 {},
                 successCallback
             );

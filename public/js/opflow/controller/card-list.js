@@ -6,10 +6,10 @@ define([
     'handlebars',
     'select2',
     'opflow/model/cards',
-    'opflow/model/bundles',
+    'opflow/model/item',
     'text!opflow/view/card-list/app-content-header.html',
     'text!opflow/view/card-list/list.html'
-], function ($, hbr, select2, cards, bundles, headerTeamplate, listTemplate) {
+], function ($, hbr, select2, cards, item, headerTeamplate, listTemplate) {
 
     /**
      * Initialize the page.
@@ -32,8 +32,28 @@ define([
             $('#card-search-user-id').val(OpFlow.AuthorizedUser.UserID);
             searchCards($('#card-search-user-id'));
 
+            populateTrayFilter();
+
             $('.select2').select2({});
         });
+
+        var populateTrayFilter = function () {
+            item.find('tray', null, null, function (trays) {
+                var $traySelect = $('#tray-filter');
+
+                $traySelect.empty();
+                $traySelect.append("<option value=''></option>");
+                $.each(trays, function (i, tray) {
+                    $traySelect.append($('<option>',
+                        {
+                            value: tray.ItemID,
+                            text: tray.ItemDescription
+                        }));
+                });
+
+                $traySelect.select2({});
+            });
+        };
 
         $('#card-list-target').on('click', '.select-card-row', function() {
             window.location.pathName = '/card.html?cardId=' + $(this).data('card-id');
@@ -43,15 +63,11 @@ define([
             searchCards($(this));
         });
 
-        $('#content-app-heading, #select-card-modal').on('click', '#btn-card-name-search', function (e) {
-            searchCards($(this));
-        });
-
-        $('#content-app-heading, #select-card-modal').on('change', '#card-search-bundle-id', function (e) {
-            searchCards($(this));
-        });
-
         $('#content-app-heading, #select-card-modal').on('change', 'input[type=checkbox]', function (e) {
+            searchCards($(this));
+        });
+
+        $('#content-app-heading, #select-card-modal').on('click', '#btn-card-search', function (e) {
             searchCards($(this));
         });
 
@@ -73,8 +89,9 @@ define([
         var searchCards = function () {
             var surgeonId = $('#card-search-user-id').val();
             var cardName = $('#txt-card-name-search').val();
+            var trayId = $('#tray-filter').val();
             if ((surgeonId == null || surgeonId == '')
-                && cardName == '') return;
+                && cardName == '' && trayId == '') return;
 
             $('#card-list-target').html('Please wait - Searching cards...');
 
@@ -82,6 +99,7 @@ define([
             null,
             surgeonId,
             cardName,
+            trayId,
             function(data) {
 
                 // Reload the list of cards.

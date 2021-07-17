@@ -325,6 +325,15 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        checkSurgeries: function (caseNbr, successCallback) {
+            opflowXhr.get(
+                '/api/surgery/caseNbr/' + caseNbr,
+                {
+                },
+                successCallback
+            );
+        },
+
         /**
          * Saves the provided surgery object.  If id is provided, updates; otherwise creates new.
          * @param cardObject
@@ -341,7 +350,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
          */
         delete: function(id, successCallback) {
             opflowXhr.delete(
-                '/api/surgery?id=' + id,
+                '/api/surgery/' + id,
                 {},
                 successCallback
             );

@@ -65,9 +65,9 @@ define(['jquery',
                     updateUserLocation(locationUserId);
                 });
 
-            $('#search-list-target').on("click",
-                'i.delete-user-button',
-                function() {
+            $('#search-list-target').on('click','.delete-user-button',
+                function (e) {
+                    e.preventDefault();
                     deleteUser($(this));
                 });
 
