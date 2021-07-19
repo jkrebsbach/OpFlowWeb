@@ -270,7 +270,7 @@ define(['jquery',
             var $select = $modal.find('#surgeon-card');
             $select.empty();
 
-            cards.search(null, surgeonId, null, function (data) {
+            cards.search(null, surgeonId, null, null, function (data) {
                 $.each(data, function (i, card) {
                     $select.append($('<option>', {
                         value: card.CardID,
