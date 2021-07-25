@@ -294,6 +294,8 @@ define([
                             var $select = $(select);
                             $select.val($select.data('original-value'));
                         });
+
+                    setupAudit();
                 });
         });
 
@@ -519,6 +521,33 @@ define([
                     $itemRow.hide();
             });
         };
+
+    var setupAudit = function () {
+        var $countTabs = $('#counts-tab div.tab-pane');
+
+        for (var index = 0; index < $countTabs.length; index++) {
+            var $countTab = $($countTabs[index]);
+
+            var itemRows = $countTab.find('tr.usage-count');
+
+            $.each(itemRows, function (index, itemRowElement) {
+                var $itemRow = $(itemRowElement);
+                var $qtyUsage = $itemRow.find('input.qty-usage');
+
+                var itemUsage = $qtyUsage.val();
+                var itemAdded = $itemRow.find('.custom-item-added').val();
+
+                itemUsage = itemUsage === '' ? 0 : parseInt(itemUsage);
+                itemAdded = itemAdded === '' ? 0 : parseInt(itemAdded);
+
+                if (itemUsage < 0) itemUsage = 0;
+
+                var itemTotal = itemUsage + itemAdded;
+
+                validateAudit($itemRow.data('item-id'), $itemRow.data('tray-id'), itemTotal);
+            });
+        }
+    };
 
         var validateAudit = function (instrumentId, trayId, quantity) {
             if (trayId == null)
@@ -1461,6 +1490,7 @@ define([
 
                     $('#sutures .select2').select2({ width: '100%' }).on('select2:select', sutureChanged);
                     initSliders();
+                    setupAudit();
                 });
         };
 
