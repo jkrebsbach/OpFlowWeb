@@ -550,7 +550,7 @@ define([
     };
 
         var validateAudit = function (instrumentId, trayId, quantity) {
-            if (trayId == null)
+            if (trayId == null || trayId == '')
                 return;
 
             var $instrument = $(`.instrument-row[data-instrument-id=${instrumentId}][data-source-tray-id=${trayId}]`);
