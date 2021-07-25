@@ -524,19 +524,20 @@ define([
             if (trayId == null)
                 return;
 
-            var $instrument = $('.instrument-row[data-instrument-id=' + instrumentId + ']');
-            if ($instrument.length == 0)
-                return;
+            var $instrument = $(`.instrument-row[data-instrument-id=${instrumentId}][data-source-tray-id=${trayId}]`);
+            
+            for (var index = 0; index < $instrument.length; index++) {
+                var $currInstrument = $($instrument[index]);
+                var proposedQty = $currInstrument.find('.config-quantity').val();
+                proposedQty = proposedQty == '' ? 0 : parseInt(proposedQty);
 
-            var proposedQty = $instrument.find('.config-quantity').val();
-            proposedQty = proposedQty == '' ? 0 : parseInt(proposedQty);
-
-            if (quantity > proposedQty) {
-                $instrument.addClass('highlight-tray');
-                $instrument.prop('title', 'Usage ' + quantity + ' exceeds proposed tray quantity ' + proposedQty);
-            } else {
-                $instrument.removeClass('highlight-tray');
-                $instrument.prop('title', '');
+                if (quantity > proposedQty) {
+                    $currInstrument.addClass('highlight-tray');
+                    $currInstrument.prop('title', 'Usage ' + quantity + ' exceeds proposed tray quantity ' + proposedQty);
+                } else {
+                    $currInstrument.removeClass('highlight-tray');
+                    $currInstrument.prop('title', '');
+                }
             }
         };
 

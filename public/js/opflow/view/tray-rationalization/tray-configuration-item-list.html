@@ -33,7 +33,7 @@
         </thead>
         <tbody class="tray-configuration-instruments">
             {{#each Instruments}}
-            <tr data-instrument-id="{{InstrumentID}}"
+            <tr data-instrument-id="{{InstrumentID}}" data-source-tray-id="{{TrayItemID}}"
                 {{#if HistoryType}}
                 class="history-row item-history-{{HistoryType}}"
                 {{else}}
