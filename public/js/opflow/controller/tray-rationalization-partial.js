@@ -325,7 +325,7 @@ define([
                 }
             ];
 
-            trayRationalization.addProposedTrayItems(_proposedTrayId, null, instruments, function(proposedTrayId) {
+            trayRationalization.addProposedTrayItems(_proposedTrayId, null, null, null, instruments, function(proposedTrayId) {
                 $('#custom-instrument-modal').modal('hide');
                 _refreshPage(proposedTrayId);
             });

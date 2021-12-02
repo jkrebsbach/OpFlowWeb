@@ -2157,7 +2157,7 @@ define(['jquery',
                         }];
 
             
-            trayRationalization.addProposedTrayItems(proposedTrayId, proposedTrayName, instruments, function(proposedTrayId) {
+            trayRationalization.addProposedTrayItems(proposedTrayId, proposedTrayName, null, null, instruments, function(proposedTrayId) {
                 $modal.modal('hide');
                 refreshPage(proposedTrayId);
             });
