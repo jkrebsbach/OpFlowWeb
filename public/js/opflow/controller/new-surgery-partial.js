@@ -202,7 +202,7 @@ define(['jquery',
 
             $('#Card').removeAttr('disabled');
             $('#please-wait-modal').modal('show');
-            card.search(specialtyId, userId, null,
+            card.search(specialtyId, userId, null, null,
                 function (cards) {
                     $('#please-wait-modal').modal('hide');
 

@@ -86,7 +86,7 @@ define(['jquery',
                 return;
             }
             
-            card.search(surgeonId, null, function(cards) {
+            card.search(null, surgeonId, null, null, function(cards) {
                 $cardSelect.append('<option value="">Select...</option>');
                 
                 $.each(cards, function() {
