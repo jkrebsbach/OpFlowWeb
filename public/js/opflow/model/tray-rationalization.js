@@ -455,7 +455,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
-        searchCases: function (trayProposalId, surgeonUserId, specialtyId, trayId, cardId, beginDate, endDate, target, successCallback) {
+        searchCases: function (trayProposalId, surgeonUserId, specialtyId, trayId, cardId, roomGroupId, beginDate, endDate, target, successCallback) {
             opflowXhr.get(
                 '/api/trayproposal/searchCases',
                 {
@@ -464,6 +464,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     specialtyId: specialtyId,
                     trayId: trayId,
                     cardId: cardId,
+                    roomGroupId: roomGroupId,
                     beginDate: beginDate,
                     endDate: endDate,
                     target: target

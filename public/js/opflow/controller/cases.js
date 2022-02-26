@@ -17,7 +17,8 @@ define(['jquery',
         'opflow/model/specialty',
         'text!opflow/view/cases/schedule-table-template.html',
         'text!opflow/view/schedule/room-table-template.html',
-        'text!opflow/view/cases/search-table-template.html',
+    'text!opflow/view/cases/search-table-template.html',
+    'text!opflow/view/cases/edit-surgery-template.html',
         'text!opflow/view/cases/surgery-list.html',
         'text!opflow/view/tray-rationalization/tray-audit-search-modal.html'],
     function (
@@ -38,6 +39,7 @@ define(['jquery',
         scheduleTableTemplate,
         roomTableTemplate, 
         searchCriteriaTemplate,
+        editSurgeryTemplate,
         surgeryTemplate,
         auditSearchModal) {
 
@@ -106,6 +108,7 @@ define(['jquery',
                 selectDate($(this));
             });
 
+            $scheduleTab.on('change', '.surgery-show-deleted', executeScheduleSearch);
             $scheduleTab.on('change', '.filter-type', executeScheduleSearch);
             $scheduleTab.on('change', '.search-count-status', executeScheduleSearch);
 
@@ -138,6 +141,13 @@ define(['jquery',
                 showEditEstCompTime($(this));
             });
 
+            $scheduleTab.on('click', '.edit-time-button', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                showEditSurgeryDetails($(this));
+            });
+
             $scheduleTab.on('click', '.delete-surgery-button', function (e) {
                 e.preventDefault();
                 deleteSurgery($(this));
@@ -168,6 +178,7 @@ define(['jquery',
 
             $('#change-card-modal').on('click', '#save-card-btn', updateCard);
             $('#est-comp-time-modal').on('click', '#save-est-comp-time-btn', updateEstCompTime);
+            $('#surgery-edit-modal').on('click', '#save-surgery-data-btn', updateSurgeryData);
 
             initPage();
         };
@@ -193,6 +204,7 @@ define(['jquery',
                 var compiledScheduleTable = hbr.compile(scheduleTableTemplate);
                 var compiledRoomsTable = hbr.compile(roomTableTemplate);
                 var compiledSearchCriteria = hbr.compile(searchCriteriaTemplate);
+                var compiledEditSurgery = hbr.compile(editSurgeryTemplate);
                 
                 teamAssignmentController.loadUsers(data.Users);
 
@@ -201,6 +213,7 @@ define(['jquery',
                 $('#schedule-tab').html(compiledScheduleTable(data));
                 $('#rooms-tab').html(compiledRoomsTable(data));
                 $('#search-tab').html(compiledSearchCriteria(data));
+                $('#surgery-edit-modal').html(compiledEditSurgery(data));
                 
                 //Using showDate, we check the day of the week, and populate the calendar on initilization
                 loadDates($('.search-criteria'));
@@ -301,6 +314,20 @@ define(['jquery',
                 refreshAuditsModal();
             });
         };
+        var updateSurgeryData = function (e) {
+            var $modal = $('#surgery-edit-modal');
+            var scheduleDate = $modal.find('.schedule-date').val();
+            var scheduleTime = $('#schedule-hour').val() + ':' + $('#schedule-minute').val();
+            var roomId = $('#schedule-room').val();
+            var surgeryId = $('#save-surgery-data-btn').data('surgery-id');
+
+            var surgeryDateTime = scheduleDate + ' ' + scheduleTime;
+
+            surgery.updateSurgeryProperties(surgeryId, roomId, surgeryDateTime, null, null, function (data) {
+                $modal.modal('hide');
+                refreshAuditsModal();
+            });
+        };
         var openSurgery = function(surgeryRow) {
             var surgeryId = surgeryRow.closest('tr').data('surgery-id');
 
@@ -366,6 +393,19 @@ define(['jquery',
             $('#save-est-comp-time-btn').data('surgery-id', surgeryId);
             $('#est-comp-time-modal').modal('show');
         };
+
+        var showEditSurgeryDetails = function ($button) {
+            var surgeryId = $button.data('surgery-id');
+
+            var $modal = $('#surgery-edit-modal');
+            $modal.find('.schedule-date').val($button.data('date'));
+            $modal.find('#schedule-hour').val($button.data('hour'));
+            $modal.find('#schedule-minute').val($button.data('minute'));
+            $modal.find('#schedule-room').val($button.data('room'));
+
+            $('#save-surgery-data-btn').data('surgery-id', surgeryId);
+            $modal.modal('show');
+        }
 
         var selectDate = function (button) {
 
@@ -507,6 +547,7 @@ define(['jquery',
             var surgeonId = $searchTab.find('.search-surgeon').val();
             var procedureId = $searchTab.find('.search-procedure').val();
             var countStatus = $searchTab.find('.search-count-status').val();
+            var showDeleted = $searchTab.find('.surgery-show-deleted').is(':checked');
 
             var startDate = $searchTab.find('.search-start').val();
             var endDate = $searchTab.find('.search-end').val();
@@ -530,6 +571,7 @@ define(['jquery',
                 roomId,
                 procedureId,
                 countStatus,
+                showDeleted,
                 startDate,
                 endDate,
                 function (data) {
@@ -546,10 +588,11 @@ define(['jquery',
             var dateParm = showDate.getFullYear() + '-' + (showDate.getMonth() + 1) + '-' + showDate.getDate() + ' 00:00:00';
             var $resultsTable = $('#schedule-table');
 
+            var showDeleted = $('#schedule-tab').find('.surgery-show-deleted').is(':checked');
             var countStatus = $('#schedule-tab').find('.search-count-status').val();
             
             $resultsTable.html('searching...');
-            surgery.getCases(dateParm, countStatus, function (data) {
+            surgery.getCases(dateParm, showDeleted, countStatus, function (data) {
                 cachedData = data;
                 populateSchedule(data, $resultsTable);
             });
@@ -582,6 +625,8 @@ define(['jquery',
                             schedule.showAudit = 'background-color:pink;';
                         else if (schedule.CountSurgery)
                             schedule.showCount = 'background-color:lightgreen;';
+                        else if (schedule.SurgeryStatus == 'X')
+                            schedule.showDeleted = 'background-color:orange;';
                     }
                 });
             });

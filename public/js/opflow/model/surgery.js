@@ -254,7 +254,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        searchCases: function (specialtyId, surgeonUserId, roomGroupId, roomId, procedureId, countStatus,
+        searchCases: function (specialtyId, surgeonUserId, roomGroupId, roomId, procedureId, countStatus, showDeleted,
             begDate, endDate, successCallback) {
             opflowXhr.post(
                 '/api/surgery/searchCases',
@@ -265,6 +265,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
                     roomId: roomId,
                     procedureId: procedureId,
                     countStatus: countStatus,
+                    showDeleted: showDeleted,
                     begDate: begDate,
                     endDate: endDate
                 },
@@ -287,12 +288,13 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        getCases: function (scheduleDate, countStatus, successCallback) {
+        getCases: function (scheduleDate, showDeleted, countStatus, successCallback) {
             opflowXhr.post(
                 '/api/surgery/searchCases',
                 {
                     begDate: scheduleDate,
                     endDate: scheduleDate,
+                    showDeleted: showDeleted,
                     countStatus: countStatus,
                     successCallback: successCallback
                 },
@@ -437,12 +439,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Assign a card to this surgery.
-         * @param surgeryId
-         * @param cardId
-         * @param successCallback
-         */
         assignCard: function(surgeryId, cardId, successCallback)
         {
             opflowXhr.post(
@@ -457,12 +453,6 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
-        /**
-         * Assign a flow to this surgery.
-         * @param surgeryId
-         * @param flowId
-         * @param successCallback
-         */
         assignFlow: function(surgeryId, flowId, successCallback)
         {
             opflowXhr.post(

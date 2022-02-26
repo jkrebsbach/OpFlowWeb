@@ -55,13 +55,15 @@
             {{/if}}
             {{#if IsVendorRep}}
             <li><a class="dropdown-item" href="/tray-rationalization.html">Tray Optimization</a></li>
-            <li><a class="dropdown-item" href="/tray-rationalization.html?step=implementation">Implementation Dashboard</a></li>
+            {{else if IsAdmin}}
+            <li><a class="dropdown-item" href="/tray-rationalization.html">Tray Optimization</a></li>
             {{/if}}
             <li><a class="dropdown-item" href="/location-assignment.html">Location Assignment</a></li>
             {{#if IsAdmin}}
             <li class="dropdown-submenu">
                 <a class="dropdown-item dropdown-toggle" href="#">Administration <em class="fa fa-caret-right"></em></a>
                 <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/useradmin.html">User Admin</a></li>
                     <li><a class="dropdown-item" href="/bundle-admin.html">Bundle Admin</a></li>
                     <li><a class="dropdown-item" href="/case-overview.html">Case Overview</a></li>
                     <li><a class="dropdown-item" href="/card-edit-review.html">Card Change Requests</a></li>
@@ -74,10 +76,6 @@
                     <li><a class="dropdown-item" href="/specialty-admin.html">Specialty Admin</a></li>
                     <li><a class="dropdown-item" href="/smart-phrase-admin.html">Smart Phrase Admin</a></li>
                     <li><a class="dropdown-item" href="/tray-admin.html">Tray Admin</a></li>
-                    <li><a class="dropdown-item" href="/tray-rationalization.html">Tray Optimization</a></li>
-                    <li><a class="dropdown-item" href="/tray-rationalization.html?step=implementation">Implementation Dashboard</a></li>
-                    <li><a class="dropdown-item" href="/disposable-rationalization.html">Supply Optimization</a></li>
-                    <li><a class="dropdown-item" href="/useradmin.html">User Admin</a></li>
                     <li><a class="dropdown-item" href="/vendor-tray-history.html">Vendor Tray History</a></li>
                 </ul>
             </li>

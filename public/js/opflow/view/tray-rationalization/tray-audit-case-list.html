@@ -39,8 +39,10 @@
             <td>
                 {{#if AuditID}}
                 AUDITING
+                {{else if CountID}}
+                COUNTING
                 {{else}}
-                <input type="checkbox" class="select-case-chk" data-surgery-id="{{SurgeryID}}"/>
+                <input type="checkbox" class="select-case-chk" data-surgery-id="{{SurgeryID}}" />
                 {{/if}}
             </td>
         </tr>

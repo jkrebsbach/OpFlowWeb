@@ -1,6 +1,6 @@
 {{#each this}}
     {{#each Schedule}}
-    <tr class="surgery-event" data-surgery-id="{{SurgeryID}}" style="{{showPatient}}{{showAudit}}{{showCount}}">
+    <tr class="surgery-event" data-surgery-id="{{SurgeryID}}" style="{{showDeleted}}{{showAudit}}{{showCount}}">
         <td class="col-md-2 surgery-link" style="cursor: pointer;">
             <p title="S-{{SurgeonCounts}}|A-{{AuditCounts}}">
                 {{PriorityStatus}}
@@ -10,19 +10,26 @@
                 {{CountName}} - {{ProposalStatus}}
             </p>
             {{/each}}
+            {{#ifvalue SurgeryStatus value='X'}}
+            DELETED
+            {{/ifvalue}}
         </td>
         <td class="col-md-1-5 surgery-link" style="cursor: pointer;">
             {{formatDate ScheduleTime 'M/D/YYYY HH:mm'}}
+            <a href="#" class="edit-time-button" data-surgery-id="{{SurgeryID}}"
+               data-hour="{{formatDate ScheduleTime 'HH'}}" data-minute="{{formatDate ScheduleTime 'mm'}}"
+               data-date="{{formatDate ScheduleTime 'M/D/YYYY'}}" data-room="{{RoomID}}"
+               title="Edit surgery"><em class="fa fa-edit"></em></a>
             <p>
                 <b>
                     {{#if AuditSurgery}}
-                        AUDIT
-                        {{#if SurgeryCountType}}COMPLETED{{/if}}
+                    AUDIT
+                    {{#if SurgeryCountType}}COMPLETED{{/if}}
                     {{else if CountSurgery}}
-                        COUNT
-                        {{#if SurgeryCountType}}COMPLETED{{/if}}
+                    COUNT
+                    {{#if SurgeryCountType}}COMPLETED{{/if}}
                     {{else}}
-                        {{#if SurgeryCountType}}COUNT COMPLETED{{/if}}
+                    {{#if SurgeryCountType}}COUNT COMPLETED{{/if}}
                     {{/if}}
                 </b>
             </p>

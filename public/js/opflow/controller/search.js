@@ -229,6 +229,7 @@ define(['jquery',
                 null,
                 null,
                 null,
+                null,
                 function(data){
                     PopulateListFromAPI(data);
                 }
@@ -239,7 +240,11 @@ define(['jquery',
             surgery.searchCases(
                 null,
                 null,
+                null,
                 roomId,
+                null,
+                null,
+                null,
                 startDate,
                 endDate,
                 function(data){
@@ -251,6 +256,10 @@ define(['jquery',
             surgery.searchCases(
                 null,
                 surgeonUser,
+                null,
+                null,
+                null,
+                null,
                 null,
                 startDate,
                 endDate,

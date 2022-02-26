@@ -1,0 +1,86 @@
+﻿<div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Edit Surgery Data</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="container">
+                <div class="row">
+                    <div class="col-4">
+                        <label>Date</label>
+                        <div>
+                            <div class="input-group date datepicker">
+                                <input class="schedule-date form-control" type="text">
+                                <div class="input-group-addon" title="Calendar view">
+                                    <i class="fa fa-calendar" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <label>Time</label>
+                        <div>
+                            <select class="form-control" id="schedule-hour" style="width: 75px; display: inline-block;">
+                                <option>00</option>
+                                <option>01</option>
+                                <option>02</option>
+                                <option>03</option>
+                                <option>04</option>
+                                <option>05</option>
+                                <option>06</option>
+                                <option selected="selected">07</option>
+                                <option>08</option>
+                                <option>09</option>
+                                <option>10</option>
+                                <option>11</option>
+                                <option>12</option>
+                                <option>13</option>
+                                <option>14</option>
+                                <option>15</option>
+                                <option>16</option>
+                                <option>17</option>
+                                <option>18</option>
+                                <option>19</option>
+                                <option>20</option>
+                                <option>21</option>
+                                <option>22</option>
+                                <option>23</option>
+                            </select>
+                            <select class="form-control" id="schedule-minute" style="width: 75px; display: inline-block;">
+                                <option selected="selected">00</option>
+                                <option>05</option>
+                                <option>10</option>
+                                <option>15</option>
+                                <option>20</option>
+                                <option>25</option>
+                                <option>30</option>
+                                <option>35</option>
+                                <option>40</option>
+                                <option>45</option>
+                                <option>50</option>
+                                <option>55</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <label>Room</label>
+                        <div>
+                            <select class="form-control" id="schedule-room" style="width: 150px; display: inline-block;">
+                                {{#each Rooms}}
+                                    <option value="{{RoomID}}">{{RoomDescription}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="save-surgery-data-btn" type="button" class="btn btn-info">Apply</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>

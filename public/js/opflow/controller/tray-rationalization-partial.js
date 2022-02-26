@@ -154,6 +154,7 @@ define([
             var specialtyId = $('.audit-case-specialty').val();
             var trayId = $('.audit-case-tray').val();
             var cardId = $('.audit-case-card').val();
+            var roomGroupId = $('.audit-case-room-group').val();
             var beginDate = $('.audit-case-begin-date').val();
             var endDate = $('.audit-case-end-date').val();
             var target = $(this).data('target');
@@ -165,6 +166,7 @@ define([
                 specialtyId,
                 trayId,
                 cardId,
+                roomGroupId,
                 beginDate,
                 endDate,
                 target,
@@ -509,7 +511,7 @@ define([
 
                 var proposedTrayId = $('.configure-tray-select').val();
 
-                $('.audit-case-search-btn').data('target', 'A');
+                $('.audit-case-search-btn').data('target', 'C');
                 $('.add-selected-cases-btn').data('target', 'C');
                 $('.add-selected-cases-btn').data('tray', proposedTrayId);
                 $('#tray-audit-modal').modal('show');

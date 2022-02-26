@@ -87,10 +87,15 @@
             </div>
             <div class="row">
                 <div class="col-xs-2">
-                    
+                    Room Group
                 </div>
                 <div class="col-xs-4">
-                    
+                    <select type="number" class="form-control audit-case-room-group select2">
+                        <option value=""></option>
+                        {{#each RoomGroups}}
+                            <option value="{{RoomGroupID}}">{{RoomGroupDescription}}</option>
+                        {{/each}}
+                    </select>
                 </div>
                 <div class="col-xs-2">
 
