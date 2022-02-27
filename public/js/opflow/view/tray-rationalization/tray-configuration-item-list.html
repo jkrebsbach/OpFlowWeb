@@ -17,8 +17,7 @@
                 <th>Instrument Name</th>
                 <th>Source Tray</th>
                 <th>Avg Qty Used</th>
-                <th>Case Usage Pcnt</th>
-                <th>Edited</th>
+                <th>Comments</th>
                 <th>Source Qty</th>
                 <th>Quantity</th>
                 <th>Reason Code</th>
@@ -27,7 +26,8 @@
                 <th>Type</th>
                 <th>Description</th>
                 <th>Size</th>
-                <th>Comments</th>
+                <th>Case Usage Pcnt</th>
+                <th>Edited</th>
                 <th></th>
             </tr>
         </thead>
@@ -48,8 +48,14 @@
                 <td>{{InstrumentName}}</td>
                 <td>{{TrayName}}</td>
                 <td>{{formatNumber AvgUsed 2}}</td>
-                <td>{{formatNumber CaseUsagePcnt 2}}% ({{UsedCases}} / {{TrayCases}})</td>
-                <td>{{formatDate UpdTimestamp 'MM/DD/YYYY HH:mm'}}</td>
+                <td>
+                    {{#if HistoryType}}
+                    {{Comments}}
+                    {{else}}
+                    <textarea type="text" class="config-comments"
+                              title="Describe reasons for adding or updating items and qty.  Be as descriptive as possible.  Do not enter doctor's names. For every audit and change occurs on an item occurs please list who requested the change by role (surgeon/surgical tech) and the reason for the change. After each audit end the comment with a semi colon ; so we know it is complete.">{{Comments}}</textarea>
+                    {{/if}}
+                </td>
                 <td>{{SourceQty}}</td>
                 <td>
                     {{#if HistoryType}}
@@ -125,14 +131,8 @@
                     <input type="text" class="form-control config-size narrow-input" value="{{Size}}" />
                     {{/if}}
                 </td>
-                <td>
-                    {{#if HistoryType}}
-                    {{Comments}}
-                    {{else}}
-                    <textarea type="text" class="config-comments"
-                              title="Describe reasons for adding or updating items and qty.  Be as descriptive as possible.  Do not enter doctor's names. For every audit and change occurs on an item occurs please list who requested the change by role (surgeon/surgical tech) and the reason for the change. After each audit end the comment with a semi colon ; so we know it is complete.">{{Comments}}</textarea>
-                    {{/if}}
-                </td>
+                <td>{{formatNumber CaseUsagePcnt 2}}% ({{UsedCases}} / {{TrayCases}})</td>
+                <td>{{formatDate UpdTimestamp 'MM/DD/YYYY HH:mm'}}</td>
                 <td>
                     {{#if HistoryType}}
                     {{else}}

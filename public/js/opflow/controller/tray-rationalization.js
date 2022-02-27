@@ -198,6 +198,7 @@ define(['jquery',
         $('#tray-scheduling-modal').on('click', '#assign-profile-btn', assignScheduleCase);
         $('#tray-scheduling-history-modal').on('click', '#search-history-btn', searchScheduleHistory);
         $('#tray-configuration-header').on('change', '.configure-tray-select', setupConfiguration);
+        $('#tray-configuration-header').on('change', '.configure-tray-specialty-filter', filterTrayProposals);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
         $('#tray-configuration-header').on('click', '.export-configuration-btn', exportTrayConfiguration);
@@ -680,15 +681,42 @@ define(['jquery',
             });
         };
 
-        var loadConfigHeader = function() {
-            var filter = $('.configure-tray-filter').val();
-            if (filter == '')
-                filter = null;
+        var filterTrayProposals = function () {
+            var vendorId = $('.configure-tray-filter').val();
+            var specialtyId = $('.configure-tray-specialty-filter').val();
+            if (vendorId == '')
+                vendorId = null;
             else
-                filter = parseInt(filter);
+                vendorId = parseInt(vendorId);
+
+            var filteredProposals = _.filter(proposals, { VendorID: vendorId });
+            if (specialtyId != '') {
+                specialtyId = parseInt(specialtyId);
+                filteredProposals = _.filter(filteredProposals, { SpecialtyID: specialtyId });
+            }
+
+            var $tray = $('.configure-tray-select');
+            $tray.empty();
+
+            var option = '';
+            $.each(filteredProposals, function (idx, value) {
+                option += '<option value="' + value.TrayProposalID + '">' +
+                    value.TrayName + (value.Vendor ? ' - Vendor' : '') +
+                '</option>';
+            });
+            $tray.append(option);
+        };
+
+        var loadConfigHeader = function() {
+            var vendorId = $('.configure-tray-filter').val();
+            if (vendorId == '')
+                vendorId = null;
+            else
+                vendorId = parseInt(vendorId);
 
             var context = {
-                Proposals: _.filter(proposals, { VendorID: filter })
+                Specialties: specialties,
+                Proposals: _.filter(proposals, { VendorID: vendorId })
             };
             $('#tray-configuration-header').html(compiledConfigHdr(context));
         };
