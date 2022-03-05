@@ -18,6 +18,15 @@
                 <option value="LOW">Low</option>
             </select>
         </div>
+        <div>
+            Room Group
+            <select id="room-group-filter" class="form-control filter-type">
+                <option value=""></option>
+                {{#each RoomGroups}}
+                <option value="{{RoomGroupID}}">{{RoomGroupDescription}}</option>
+                {{/each}}
+            </select>
+        </div>
     </div>
     <div class="col col-9 col-lg-9 schedule-header">
         <span class="month-label" style="text-align: center; display: block;"></span>

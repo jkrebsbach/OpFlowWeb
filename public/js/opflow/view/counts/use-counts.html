@@ -43,10 +43,20 @@
         {{/ifvalue}}
     </div>
     <div class="col-xs-6">
-        Filter:
-        <input type="text" class=" filter-text form-control" style="display: inline; width: 200px;" />
-        <button class="btn btn-success apply-filter-btn" type="button" title="Filter instruments based on keyword">FILTER</button>
-        <button class="btn btn-success clear-filter-btn" type="button">CLEAR</button>
+        <div>
+            Filter:
+            <input type="text" class=" filter-text form-control" style="display: inline; width: 200px;" />
+            <button class="btn btn-success apply-filter-btn" type="button" title="Filter instruments based on keyword">FILTER</button>
+            <button class="btn btn-success clear-filter-btn" type="button">CLEAR</button>
+        </div>
+        <div>
+            Order By:
+            <select class="form-control instrument-order" style="display: inline; width: 200px;">
+                <option value="A">Alphabetical</option>
+                <option value="T">Type</option>
+                <option value="S">Sequence</option>
+            </select>
+        </div>
     </div>
     
     {{#ifvalue ItemType value='COLLECTION'}}
@@ -103,7 +113,8 @@
     </thead>
     <tbody>
         {{#each this.Items}}
-        <tr data-item-id="{{this.ItemID}}" data-tray-id="{{this.TrayID}}" class="item-usage-count usage-count">
+        <tr data-item-id="{{this.ItemID}}" data-tray-id="{{this.TrayID}}" data-quantity="{{this.Quantity}}"
+            class="item-usage-count usage-count">
             <td class="col col-3 col-lg-3 item-description">
                 {{this.ItemDescription}}
                 {{#if this.CollectionItemID}}

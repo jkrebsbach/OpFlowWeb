@@ -232,6 +232,10 @@ define([
             applyItemFilter($(this));
         });
 
+        $selectCounts.on('change', '.instrument-order', function (e) {
+            applyItemFilter($(this));
+        });
+
         $selectCounts.on('click', '.clear-filter-btn', function (e) {
             clearItemFilter($(this));
         });
@@ -352,7 +356,7 @@ define([
                     var setupQuantity = $setup.data('slider-max');
                     var itemSetupAdded = $setupAdded.val();
                     var itemUsage = $qtyUsage.val();
-                    var itemQuantity = $qtyUsage.data('slider-max');
+                    var itemQuantity = $itemRow.data('quantity');
                     var itemAdded = $itemRow.find('.custom-item-added').val();
 
                     itemSetup = itemSetup === '' ? 0 : parseInt(itemSetup);

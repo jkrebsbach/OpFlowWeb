@@ -607,6 +607,7 @@ define(['jquery',
             $.each(scheduleData, function (idx, group) {
                 group.Schedule = _.orderBy(group.Schedule, [caseSortField], [caseSortDir]);
                 group.Schedule = applyTargetFilters(group.Schedule);
+                group.Schedule = applyRoomGroupFilters(group.Schedule);
 
                 $.each(group.Schedule, function (i, schedule) {
                     var surgeryUser = _.find(schedule.SurgeryUsers, { UserID: OpFlow.AuthorizedUser.UserID });
@@ -647,6 +648,19 @@ define(['jquery',
                     (surgery.PriorityStatus == priority
                         || surgery.SurgeonStatus == priority
                         || surgery.AuditStatus == priority))
+                    result.push(surgery);
+            });
+
+            return result;
+        }
+
+        var applyRoomGroupFilters = function (scheduleData) {
+            var roomGroupId = $('#room-group-filter').val();
+
+            var result = new Array();
+            $.each(scheduleData, function (idx, surgery) {
+                if (roomGroupId == '' ||
+                    (surgery.RoomGroupID == roomGroupId))
                     result.push(surgery);
             });
 
