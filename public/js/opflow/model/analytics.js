@@ -23,7 +23,7 @@ define([
             );
         },
 
-        countSummary: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, order, group, successCallback) {
+        countSummary: function (specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, trayId, order, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/countSummary',
                 {
@@ -32,6 +32,7 @@ define([
                     roomGroupId: roomGroupId,
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
+                    trayId: trayId,
                     order: order,
                     group: group
                 },
@@ -270,7 +271,7 @@ define([
 
         trayConcordanceReport: function (specialtyId, surgeonId, procedureId, trayId,
             trayTypeId, vendorTray, cardCategoryId, cardId, metricId,
-            instruments, showMax, label, order, successCallback) {
+            instruments, roomGroupId, showMax, label, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/trayConcordanceReport',
                 {
@@ -284,6 +285,7 @@ define([
                     CardID: cardId,
                     MetricID: metricId,
                     Instruments: instruments,
+                    RoomGroupID: roomGroupId,
                     ShowMax: showMax,
                     Label: label,
                     Order: order
@@ -493,7 +495,7 @@ define([
             );
         },
 
-        countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, order, group, type, successCallback) {
+        countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, trayId, order, group, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/countSummary/' + type,
                 {
@@ -502,6 +504,7 @@ define([
                     roomGroupId: roomGroupId,
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
+                    trayId: trayId,
                     order: order,
                     group: group,
                     Timezone: - 1 * (new Date().getTimezoneOffset())
@@ -775,7 +778,7 @@ define([
 
         trayConcordanceReportExport: function (specialtyId, surgeonId, procedureId, trayId,
             trayTypeId, vendorTray, cardCategoryId, cardId, metricId,
-            instruments, showMax, label, order, type, successCallback) {
+            instruments, roomGroupId, showMax, label, order, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/trayConcordanceReport/' + type,
                 {
@@ -789,6 +792,7 @@ define([
                     CardID: cardId,
                     MetricID: metricId,
                     Instruments: instruments,
+                    RoomGroupID: roomGroupId,
                     ShowMax: showMax,
                     Label: label,
                     Order: order,

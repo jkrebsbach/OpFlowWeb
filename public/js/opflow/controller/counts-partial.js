@@ -233,7 +233,7 @@ define([
         });
 
         $selectCounts.on('change', '.instrument-order', function (e) {
-            applyItemFilter($(this));
+            sortItemTable($(this));
         });
 
         $selectCounts.on('click', '.clear-filter-btn', function (e) {
@@ -497,6 +497,23 @@ define([
             var $panel = $filterButton.closest('.tab-pane');
             var filterText = $panel.find('.filter-text').val();
             applyFilter(filterText, $panel);
+        };
+
+        var sortItemTable = function ($sortSelect) {
+            var $panel = $sortSelect.closest('.tab-pane');
+            var $tbody = $panel.find('table tbody');
+
+            var sortPath = $sortSelect.val();
+
+            $tbody.find('tr').sort(function (a, b) {
+                if (sortPath == 'A') {
+                    return $('td:first', a).text().localeCompare($('td:first', b).text());
+                } else if (sortPath == 'T') {
+                    return $(a).data('category').localeCompare($(b).data('category'));
+                } else if (sortPath == 'S') {
+                    return $(a).data('sequence') - $(b).data('sequence');
+                }
+            }).appendTo($tbody);
         };
 
         var clearItemFilter = function ($filterButton) {

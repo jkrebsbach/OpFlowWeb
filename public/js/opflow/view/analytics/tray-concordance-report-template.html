@@ -76,6 +76,15 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
+        Room Group
+        <select class="rationalization-room-group select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each RoomGroups}}
+            <option value="{{RoomGroupID}}">{{RoomGroupDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
         Item Labels
         <select class="rationalization-label form-control">
             <option value="DESC" selected="selected">Description</option>

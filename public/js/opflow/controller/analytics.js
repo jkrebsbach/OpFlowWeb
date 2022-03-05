@@ -556,6 +556,7 @@ define([
         var roomGroupId = $countSummary.find('.rationalization-room-group').val();
         var cardId = $countSummary.find('.rationalization-card').val();
         var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
+        var trayId = $countSummary.find('.rationalization-tray').val();
         var order = $countSummary.find('.rationalization-order').val();
         var group = $countSummary.find('.rationalization-group').val();
 
@@ -567,6 +568,7 @@ define([
                 roomGroupId,
                 cardId,
                 cardCategoryId,
+                trayId,
                 order,
                 group,
                 function(data) {
@@ -581,6 +583,7 @@ define([
                 roomGroupId,
                 cardId,
                 cardCategoryId,
+                trayId,
                 order,
                 group,
                 type,
@@ -1792,6 +1795,7 @@ define([
         var cardId = $concordanceReport.find('.rationalization-card').val();
         var metricId = $concordanceReport.find('.rationalization-metric').val();
         var instruments = $concordanceReport.find('.rationalization-instrument').val();
+        var roomGroupId = $concordanceReport.find('.rationalization-room-group').val();
         var label = $concordanceReport.find('.rationalization-label').val();
         var showMax = $concordanceReport.find('.rationalization-max').is(':checked');
         var order = $concordanceReport.find('.rationalization-order').val();
@@ -1809,6 +1813,7 @@ define([
                 cardId,
                 metricId,
                 instruments,
+                roomGroupId,
                 showMax,
                 label,
                 order,
@@ -1846,6 +1851,7 @@ define([
                 cardId,
                 metricId,
                 instruments,
+                roomGroups,
                 showMax,
                 label,
                 order,

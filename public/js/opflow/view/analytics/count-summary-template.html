@@ -18,11 +18,21 @@
         </select>
     </div>
     <div class="col col-2 col-lg-2">
-        Order By
-        <select class="rationalization-order select2">
-            <option value="count">Tray Count High/Low</option>
-            <option value="specialty">Specialty</option>
-            <option value="card">Card</option>
+        Procedure Group
+        <select class="rationalization-card-category select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each CardCategories}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col col-2 col-lg-2">
+        Tray
+        <select class="rationalization-tray select2" multiple="multiple">
+            <option value="">All</option>
+            {{#each Trays}}
+            <option value="{{ItemID}}">{{ItemDescription}}</option>
+            {{/each}}
         </select>
     </div>
 </div>
@@ -32,12 +42,11 @@
         <select class="rationalization-card select2" multiple="multiple"></select>
     </div>
     <div class="col col-2 col-lg-2">
-        Procedure Group
-        <select class="rationalization-card-category select2" multiple="multiple">
-            <option value="">All</option>
-            {{#each CardCategories}}
-            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
-            {{/each}}
+        Order By
+        <select class="rationalization-order select2">
+            <option value="count">Tray Count High/Low</option>
+            <option value="specialty">Specialty</option>
+            <option value="card">Card</option>
         </select>
     </div>
     <div class="col col-2 col-lg-2">
