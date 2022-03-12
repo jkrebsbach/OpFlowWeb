@@ -36,6 +36,7 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/comparable-instrument-modal.html',
+        'text!opflow/view/tray-rationalization/export-csv-modal-template.html',
         'text!opflow/view/tray-implementation/implementation-grid.html',
         'text!opflow/view/tray-implementation/consolidation-plan.html',
         'text!opflow/view/tray-implementation/tray-communication.html',
@@ -74,7 +75,7 @@ define(['jquery',
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, countDashboardTemplate, approvalTemplate, auditSearchModal, 
-        auditSummaryHeader, auditSummaryListTemplate, comparableInstrumentModal,
+        auditSummaryHeader, auditSummaryListTemplate, comparableInstrumentModal, exportCsvModal,
         trayImplementationGrid, consolidationPlan, implementationCommunication, implementationOrganization,
         implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
         trayChangeTemplate,
@@ -110,6 +111,7 @@ define(['jquery',
         var compiledAuditSummaryHdr = hbr.compile(auditSummaryHeader);
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
         var compiledComparableInstrumentModal = hbr.compile(comparableInstrumentModal);
+        var compiledExportCsvModal = hbr.compile(exportCsvModal);
 
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
         var compiledConsolidationPlan = hbr.compile(consolidationPlan);
@@ -201,7 +203,7 @@ define(['jquery',
         $('#tray-configuration-header').on('change', '.configure-tray-specialty-filter', filterTrayProposals);
         $('#tray-configuration-header').on('click', '#delete-proposal-btn', deleteTrayProposal);
         $('#tray-configuration-header').on('click', '#edit-proposed-tray-btn', editTrayProposal);
-        $('#tray-configuration-header').on('click', '.export-configuration-btn', exportTrayConfiguration);
+        $('#tray-configuration-header').on('click', '.export-configuration-btn', showExportTrayConfiguration);
         $('#tray-configuration-header').on('click', '#tray-status-history-btn', showTrayStatusHistory);
         $('#cards').on('click', '.sort-arrow', sortCards);
         $('#cards').on('click', '.refresh-config-btn', sortCards);
@@ -209,7 +211,7 @@ define(['jquery',
         $('#tray-configuration-list').on('click', '#manage-tray-btn', trayRationalizationPartial.manageProposals);
         $('#tray-configuration-list').on('click', '#instrument-tray-btn', trayRationalizationPartial.customInstrument);
         $('#tray-configuration-list').on('click', '.save-configuration-btn', saveTrayConfigurationInstruments);
-        $('#tray-configuration-list').on('click', '.export-configuration-btn', exportTrayConfiguration);
+        $('#tray-configuration-list').on('click', '.export-configuration-btn', showExportTrayConfiguration);
         $('#tray-configuration-list').on('click', '.save-tray-card-btn', saveTrayCardConfiguration);
         $('#tray-configuration-list').on('click', '.export-configuration-card-btn', exportCardConfiguration);
         $('#tray-configuration-list').on('change', '.config-overlap-pcnt', setupConfiguration);
@@ -311,7 +313,8 @@ define(['jquery',
         $('#implementation-modal-pnl').on('click', '.save-history-btn', saveCommunicationHistory);
         $('#consolidation-plan').on('click', '#consolidation-plan-btn', saveConsolidationPlan);
         $('#tray-count').on('click', '.add-case-btn', showSearchCountCaseDashboard);
-        
+
+        $('#export-csv-modal').on('click', '.export-configuration-btn', exportTrayConfiguration);
         $('#comparable-instrument-modal').on('click', '.comparable-instrument-btn', addComparableInstrument);
         $('#tray-communication-modal').on('click', '#tray-communication-btn', sendScheduleMessage);
         $('#tray-photo-modal').on('click', '.rotate-image-btn', rotateTrayPhoto);
@@ -433,6 +436,7 @@ define(['jquery',
             $('#communication-history').html(compiledCommunicationHeader(data));
             $('#implementation-modal-pnl').html(compiledImplementationModal(data));
             $('#comparable-instrument-modal').html(compiledComparableInstrumentModal(data));
+            $('#export-csv-modal').html(compiledExportCsvModal(data));
 
             $('.history-sent').val(moment().format('M/D/YYYY'));
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
@@ -470,8 +474,8 @@ define(['jquery',
                 .on('change', loadAuditSummary);
 
             $('#communication-history .select2').select2({ width: '400px' });
-
             $('#schedule-rule-pnl .select2').select2({ width: '400px' });
+            $('#export-csv-modal .select2').select2({ width: '400px' });
             $('a[href="#imp-0"]').tab('show');
 
             setupConfiguration();
@@ -1721,8 +1725,16 @@ define(['jquery',
             });
         };
 
+        var showExportTrayConfiguration = function () {
+            $('#export-csv-modal').modal('show');
+
+            var trayProposalId = $('.configure-tray-select').val();
+            $('#export-csv-modal .export-configuration-select').val(trayProposalId);
+            $('#export-csv-modal .export-configuration-select').trigger('change');
+        };
+
         var exportTrayConfiguration = function() {
-            var proposedTrayId = $('.configure-tray-select').val();
+            var proposedTrayId = $('#export-csv-modal .export-configuration-select').val();
             
             if (proposedTrayId == null || proposedTrayId == '')
                 return;
@@ -1731,19 +1743,22 @@ define(['jquery',
             trayRationalization.getProposedTrayExport(proposedTrayId, type, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
 
+                $('#export-csv-modal').modal('hide');
+
+                var contentType = 'data: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
                 switch (type) {
                     case 'surgical':
-                        filename = proposedName + ' Proposed Tray Configuration - SURGICAL TECH.csv';
+                        filename = proposedName + ' Proposed Tray Configuration - SURGICAL TECH.xlsx';
                         break;
                     case 'export':
+                        contentType = 'data: application/csv';
                         filename = proposedName + ' Proposed Tray Configuration.csv';
                         break;
                     default:
-                        filename = proposedName + ' Proposed Tray Configuration - SPECIALIST.csv';
+                        filename = proposedName + ' Proposed Tray Configuration - SPECIALIST.xlsx';
                         break;
                 }
 
-                var contentType = 'data: application/csv';
                 download(data, filename, contentType);
             });
         };

@@ -1194,7 +1194,7 @@ define([
             var $traySummary = $(this).closest('.tray-audit-summary');
             var proposedTrayId = $traySummary.data('tray-id');
             var proposedName = $traySummary.data('tray-name');
-            trayRationalization.getProposedTrayExport(proposedTrayId, type, function (data) {
+            trayRationalization.getProposedTrayExport([proposedTrayId], type, function (data) {
                 var filename = (type == 'surgical' ? proposedName + ' Proposed Tray Configuration - SURGICAL TECH.csv'
                     : proposedName + ' Proposed Tray Configuration - SPECIALIST.csv');
                 var contentType = 'data: application/csv';
