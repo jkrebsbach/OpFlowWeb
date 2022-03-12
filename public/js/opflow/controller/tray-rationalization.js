@@ -1740,10 +1740,13 @@ define(['jquery',
                 return;
 
             var type = $(this).data('type');
+            $('#export-csv-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+
             trayRationalization.getProposedTrayExport(proposedTrayId, type, function(data) {
                 var proposedName = $('.configure-tray-select option:selected').text().trim();
 
-                $('#export-csv-modal').modal('hide');
+                $('#please-wait-modal').modal('hide');
 
                 var contentType = 'data: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
                 switch (type) {
