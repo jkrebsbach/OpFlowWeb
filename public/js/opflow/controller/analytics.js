@@ -409,7 +409,7 @@ define([
             var data = [{ id: '', text: 'Select surgeon' }];
             $cardSelect.select2({ 'data': data });
         } else {
-            cards.search(null, surgeonId, null, function(data) {
+            cards.search(null, surgeonId, null, null, function(data) {
                 var options = _.map(data, function(el) {
                     return { id: el.CardID, text: el.CardDescription };
                 });
