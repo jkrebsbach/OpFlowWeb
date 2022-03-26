@@ -1837,7 +1837,7 @@ define([
                     }
 
                     $report.html(compiledHorizontalOutputTemplate(data.Images));
-                    $summary.html(compiledTrayConcordanceReportSummary(data.Summary.TrayData));
+                    $summary.html(compiledTrayConcordanceReportSummary(data.Summary));
                     $legend.html(compiledConcordanceReportLegend(data.Summary.Items));
                 });
         } else {

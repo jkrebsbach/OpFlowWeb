@@ -8,12 +8,37 @@
         </tr>
     </thead>
     <tbody>
-        {{#each this}}
+        {{#each TrayData}}
         <tr>
             <td>{{TrayName}}</td>
             <td>{{TrayPulledPcnt}}% ({{TrayPulled}}/{{TrayCases}})</td>
             <td>{{TrayOpenedPcnt}}% ({{TrayOpened}}/{{TrayCases}})</td>
             <td>{{UsageSummary}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<hr />
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tray Set</th>
+            <th>% Frequency (Cases)</th>
+            <th>Total Qty</th>
+            <th>% Usage</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each DistributionData}}
+        <tr>
+            <td>
+                {{#each TrayNames}}
+                <div>{{this}}</div>
+                {{/each}}
+            </td>
+            <td>{{formatNumber Frequency 2}}% ({{CaseCount}})</td>
+            <td>{{TrayQty}}</td>
+            <td>{{formatNumber TrayUsagePcnt 2}}% ({{formatNumber TrayUsage 2}})</td>
         </tr>
         {{/each}}
     </tbody>
