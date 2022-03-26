@@ -36,7 +36,8 @@ define(['jquery',
         'text!opflow/view/tray-rationalization/tray-audit-summary-header.html',
         'text!opflow/view/tray-rationalization/tray-audit-summary-list.html',
         'text!opflow/view/tray-rationalization/comparable-instrument-modal.html',
-        'text!opflow/view/tray-rationalization/export-csv-modal-template.html',
+    'text!opflow/view/tray-rationalization/export-csv-modal-template.html',
+    'text!opflow/view/tray-rationalization/report-modal-template.html',
         'text!opflow/view/tray-implementation/implementation-grid.html',
         'text!opflow/view/tray-implementation/consolidation-plan.html',
         'text!opflow/view/tray-implementation/tray-communication.html',
@@ -75,7 +76,7 @@ define(['jquery',
         comparisonHeadertemplate, comparisonListTemplate, comparisonLineTemplate, 
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, countDashboardTemplate, approvalTemplate, auditSearchModal, 
-        auditSummaryHeader, auditSummaryListTemplate, comparableInstrumentModal, exportCsvModal,
+        auditSummaryHeader, auditSummaryListTemplate, comparableInstrumentModal, exportCsvModal, reportModal,
         trayImplementationGrid, consolidationPlan, implementationCommunication, implementationOrganization,
         implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
         trayChangeTemplate,
@@ -112,6 +113,7 @@ define(['jquery',
         var compiledAuditSummaryList = hbr.compile(auditSummaryListTemplate);
         var compiledComparableInstrumentModal = hbr.compile(comparableInstrumentModal);
         var compiledExportCsvModal = hbr.compile(exportCsvModal);
+        var compiledReportModal = hbr.compile(reportModal);
 
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
         var compiledConsolidationPlan = hbr.compile(consolidationPlan);
@@ -218,6 +220,7 @@ define(['jquery',
         $('#tray-configuration-list').on('click', '.configuration-all-chk', toggleConfigurationCard);
         $('#tray-configuration-list').on('click', '.item-delete', trayRationalizationPartial.deleteProposedTrayInstrument);
         $('#tray-configuration-list').on('click', '.comparable-item-add', trayRationalizationPartial.addComparableInstrument);
+        $('#tray-configuration-list').on('click', '.usage-frequency', usageFrequency);
         
         $('#tray-configuration-list #tray-approval').on('change', '.approval-filter-select', toggleApprovalFilter);
 
@@ -437,6 +440,7 @@ define(['jquery',
             $('#implementation-modal-pnl').html(compiledImplementationModal(data));
             $('#comparable-instrument-modal').html(compiledComparableInstrumentModal(data));
             $('#export-csv-modal').html(compiledExportCsvModal(data));
+            $('#report-modal').html(compiledReportModal(data));
 
             $('.history-sent').val(moment().format('M/D/YYYY'));
             $('#audit-summary-start-date').val(moment().format('M/D/YYYY'));
@@ -723,6 +727,22 @@ define(['jquery',
                 Proposals: _.filter(proposals, { VendorID: vendorId })
             };
             $('#tray-configuration-header').html(compiledConfigHdr(context));
+        };
+
+        var usageFrequency = function (e) {
+            e.preventDefault();
+
+            var trayId = $(this).closest('tr').data('source-tray-id');
+            var instrumentId = $(this).closest('tr').data('instrument-id');
+
+            $('#please-wait-modal').modal('show');
+            analytics.instrumentUsageDistribution([trayId], [instrumentId], function (data) {
+                var $reportModal = $('#report-modal');
+                $reportModal.html(compiledReportModal(data));
+
+                $('#please-wait-modal').modal('hide');
+                $reportModal.modal('show');
+            });
         };
 
         var setupConfiguration = function() {

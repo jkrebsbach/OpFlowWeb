@@ -65,7 +65,10 @@
                     {{/if}}
                 </td>
                 <td>{{formatNumber AvgUsed 2}}</td>
-                <td>{{MaxUsed}}</td>
+                <td>
+                    {{MaxUsed}}
+                    <a href="#" class="usage-frequency" title="View tray usage distribution"><em class="fa fa-question-circle"></em></a>
+                </td>
                 <td>
                     {{#if HistoryType}}
                     {{Reason}}

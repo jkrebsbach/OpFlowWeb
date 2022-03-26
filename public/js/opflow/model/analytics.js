@@ -255,6 +255,19 @@ define([
             );
         },
 
+        instrumentUsageDistribution: function (trayId, instrumentId, successCallback) {
+            opflowXhr.post(
+                '/api/analytics/instrumentUsageDistribution',
+                {
+                    TrayID: trayId,
+                    InstrumentID: instrumentId,
+                    Order: 'instrument',
+                    Group: 't'
+                },
+                successCallback
+            );
+        },
+
         disposableUsage: function (specialtyId, surgeonId, cardId, cardCategoryId, order, successCallback) {
             opflowXhr.post(
                 '/api/analytics/disposableUsage',
@@ -756,6 +769,19 @@ define([
                     Order: order,
                     Group: group,
                     Timezone: - 1 * (new Date().getTimezoneOffset())
+                },
+                successCallback
+            );
+        },
+
+        instrumentUsageDistributionExport: function (trayId, instrumentId, successCallback) {
+            opflowXhr.putFileRequest(
+                '/api/analytics/instrumentUsageDistribution/' + type,
+                {
+                    TrayID: trayId,
+                    InstrumentID: instrumentId,
+                    Order: 'instrument',
+                    Group: 't'
                 },
                 successCallback
             );
