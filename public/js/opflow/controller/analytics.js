@@ -1851,7 +1851,7 @@ define([
                 cardId,
                 metricId,
                 instruments,
-                roomGroups,
+                roomGroupId,
                 showMax,
                 label,
                 order,
