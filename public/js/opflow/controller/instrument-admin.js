@@ -151,6 +151,10 @@ define(['jquery',
 
                     // load role & specialty dropdowns in grid
                     refreshPage();
+
+                    $('#description').val(description);
+                    $('#type').val(typeId);
+                    $('#category').val(categoryId);
                 }
             );
         };
