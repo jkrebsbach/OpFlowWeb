@@ -36,6 +36,19 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getInstrumentsPaged: function (description, typeId, categoryId, pageId, successCallback) {
+            opflowXhr.get(
+                '/api/item/instrumentDetailsPaged',
+                {
+                    description: description,
+                    typeId: typeId,
+                    categoryId: categoryId,
+                    pageId: pageId
+                },
+                successCallback
+            );
+        },
+
         getInstrumentTrays: function (instrumentId, successCallback) {
             opflowXhr.get(
                 '/api/item/instrumentTrays',
@@ -91,6 +104,24 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                 '/api/item/trayQuestions',
                 {
                     itemId: itemId
+                },
+                successCallback
+            );
+        },
+
+        getInstrumentTypes: function (successCallback) {
+            opflowXhr.get(
+                '/api/item/instrumentType',
+                {
+                },
+                successCallback
+            );
+        },
+
+        getInstrumentCategories: function (successCallback) {
+            opflowXhr.get(
+                '/api/item/instrumentCategory',
+                {
                 },
                 successCallback
             );
@@ -216,6 +247,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     TrayTypeId: trayTypeId
                 }),
                 {
+                },
+                successCallback
+            );
+        },
+
+        updateInstrument: function (instrumentId, description, typeId, categoryId, successCallback) {
+            opflowXhr.put(
+                '/api/item/instrument/' + instrumentId,
+                {
+                    Description: description,
+                    TypeID: typeId,
+                    CategoryID: categoryId
                 },
                 successCallback
             );

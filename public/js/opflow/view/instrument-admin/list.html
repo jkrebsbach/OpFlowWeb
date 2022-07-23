@@ -1,0 +1,61 @@
+<table class="table table-hover mb-mails">
+    <thead>
+        <tr>
+            <th>
+                Description
+            </th>
+            <th>
+                Type
+            </th>
+            <th>
+                Category
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="listBody">
+        <!-- Here is the layout of what the table looks like -->
+        {{#each Instruments}}
+        <tr class="read-row" data-item-id="{{this.ItemID}}">
+            <td>
+                {{this.ItemDescription}}
+            </td>
+            <td>
+                {{this.ItemType}}
+            </td>
+            <td>
+                {{this.Category}}
+            </td>
+            <td>
+                <a href="#" class="show-edit-item"><em class="fa fa-edit"></em></a>
+            </td>
+        </tr>
+        <tr class="edit-row hidden" data-item-id="{{this.ItemID}}">
+            <td class="text-right">
+                <input type="text" class="form-control item-edit-description" value="{{this.ItemDescription}}">
+            </td>
+            <td class="text-right">
+                <select class="form-control type-select item-edit-type" data-original-value="{{this.TypeID}}">
+                    <option></option>
+                    {{#each ../Types}}
+                    <option value={{TypeID}}>{{TypeDescription}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td class="text-right">
+                <select class="form-control category-select item-edit-category" data-original-value="{{this.CategoryID}}">
+                    <option></option>
+                    {{#each ../Categories}}
+                        <option value={{CategoryID}}>{{CategoryDescription}}</option>
+                    {{/each}}
+                </select>
+            </td>
+            <td>
+                <a href="#" class="btn btn-xs btn-success item-save">Save</a>
+                <a href="#" class="btn btn-xs btn-danger item-cancel">Cancel</a>
+            </td>
+        </tr>
+        {{/each}}
+        <!--  -->
+    </tbody>
+</table>

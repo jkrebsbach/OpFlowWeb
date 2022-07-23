@@ -1,5 +1,5 @@
 /**
- * /useradmin.html page.
+ * /room-admin.html page.
  */
 define(['jquery', 
         'handlebars', 
@@ -7,8 +7,8 @@ define(['jquery',
         'datepicker',
         'opflow/model/users',
         'opflow/model/room',  
-        'text!opflow/view/roomadmin/app-content-header.html', 
-        'text!opflow/view/roomadmin/list.html' ], 
+        'text!opflow/view/room-admin/app-content-header.html', 
+        'text!opflow/view/room-admin/list.html' ], 
     function($, hbr, moment, datepicker, users, room, template, listTemplate) {
 
     
