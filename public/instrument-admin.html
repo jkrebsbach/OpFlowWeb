@@ -38,6 +38,8 @@
     <!-- =============== VENDOR SCRIPTS ===============-->
     <!-- JQUERY-->
     <script src="../vendor/jquery/dist/jquery.js"></script>
+    <!-- DOWNLOAD-->
+    <script src="../vendor/download.js/download.js"></script>
     <!-- MODERNIZR-->
     <script src="../vendor/modernizr/modernizr.custom.js"></script>
     <!-- STORAGE API-->
@@ -51,7 +53,7 @@
         var OpFlow = OpFlow || {};
         // Load global modules -- do not edit this line
         // Functionality that is common to all pages in the app is managed from the global.js module.
-        require(['/js/global.js'], function() {
+        require(['/js/global.js'], function () {
 
 
             // Load page-specific modules -- change this line to require the specific controller for this page.
@@ -105,7 +107,7 @@
                         <!--  OPFLOW                                 -->
                         <!--  Everything inside this <div> MAY BE EDITED DIRECTLY IN PLACE.     -->
                         <!--  Whether to use an asynchronously-loaded Handlebars.js template (as we do in the header) or to use direct html here
-     <!-- (as we do for example on the card.html page) is  -->
+                        <!-- (as we do for example on the card.html page) is  -->
                         <!--  at your discretion.  -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
                         <!--  -----------------------------------------------------------------------------------------------------------    -->
@@ -156,6 +158,29 @@
 
             <span>&copy; 2021 Operative Flow Technologies</span>
         </footer>
+    </div>
+
+    <!-- please wait modal -->
+    <div class="modal" id="please-wait-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Please Wait...</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="count-header">
+                        Talking with database...
+                    </div>
+                    <div class="container">
+                        <div class="row">
+                            Please wait.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- =============== APP SCRIPTS ===============-->

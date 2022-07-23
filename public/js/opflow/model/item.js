@@ -36,6 +36,18 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        getInstrumentExport: function (description, typeId, categoryId, successCallback) {
+            opflowXhr.getFile(
+                '/api/item/instrumentExport',
+                {
+                    description: description,
+                    typeId: typeId,
+                    categoryId: categoryId
+                },
+                successCallback
+            );
+        },
+
         getInstrumentsPaged: function (description, typeId, categoryId, pageId, successCallback) {
             opflowXhr.get(
                 '/api/item/instrumentDetailsPaged',

@@ -29,6 +29,10 @@ define(['jquery',
                 $("#category").val(null);
             });
 
+            $("#content-app-heading").on("click", '#exportButton', function () {
+                exportInstruments();
+            });
+
             $('.action-buttons-table').on("click", '#new-instrument-button', function () {
                 showNewRoomModal();
             });
@@ -131,14 +135,37 @@ define(['jquery',
 
         }
 
+        var exportInstruments = function () {
+            var description = $('#description').val();
+            var typeId = $('#type').val();
+            var categoryId = $('#category').val();
+
+            $('#please-wait-modal').modal('show');
+
+            item.getInstrumentExport(
+                description,
+                typeId, categoryId, function (data) {
+                    $('#please-wait-modal').modal('hide');
+
+                    var filename = 'InstrumentExport.csv';
+                    var contentType = 'data: application/csv';
+                    download(data, filename, contentType);
+                }
+            );
+        }
+
         var searchInstruments = function () { //Toss in all parameters and only grab the necessary ones
             var description = $('#description').val();
             var typeId = $('#type').val();
             var categoryId = $('#category').val();
 
+            $('#please-wait-modal').modal('show');
+
             item.getInstrumentsPaged(
                 description,
                 typeId, categoryId, 1, function (data) {
+                    $('#please-wait-modal').modal('hide');
+
                     var context = {
                         Instruments: data.results,
                         Categories: categories,
