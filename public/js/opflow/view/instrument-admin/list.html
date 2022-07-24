@@ -35,7 +35,7 @@
                 <input type="text" class="form-control item-edit-description" value="{{this.ItemDescription}}">
             </td>
             <td class="text-right">
-                <select class="form-control type-select item-edit-type" data-original-value="{{this.TypeID}}">
+                <select class="type-select item-edit-type select2" data-original-value="{{this.TypeID}}">
                     <option></option>
                     {{#each ../Types}}
                     <option value={{TypeID}}>{{TypeDescription}}</option>
@@ -43,7 +43,7 @@
                 </select>
             </td>
             <td class="text-right">
-                <select class="form-control category-select item-edit-category" data-original-value="{{this.CategoryID}}">
+                <select class="category-select item-edit-category select2" data-original-value="{{this.CategoryID}}">
                     <option></option>
                     {{#each ../Categories}}
                         <option value={{CategoryID}}>{{CategoryDescription}}</option>

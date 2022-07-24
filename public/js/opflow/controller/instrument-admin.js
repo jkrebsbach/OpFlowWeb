@@ -3,12 +3,13 @@
  */
 define(['jquery',
     'handlebars',
+    'select2',
     'moment',
     'datepicker',
     'opflow/model/item',
     'text!opflow/view/instrument-admin/app-content-header.html',
     'text!opflow/view/instrument-admin/list.html'],
-    function ($, hbr, moment, datepicker, item, template, listTemplate) {
+    function ($, hbr, select2, moment, datepicker, item, template, listTemplate) {
 
 
         var types = null;
@@ -52,6 +53,7 @@ define(['jquery',
             var compiledHeader = hbr.compile(template);
             var context = { opflow: OpFlow };
             $('#content-app-heading').html(compiledHeader(context));
+            $('#content-app-heading').find('.select2').select2({ width: '400px' });
 
             refreshPage();
         }
@@ -175,6 +177,7 @@ define(['jquery',
 
                     // Insert the compiled app-header-template into the DOM.
                     $('#search-list-target').html(compiledListTemplate(context));
+                    $('#search-list-target').find('.select2').select2({ width: '400px' });
 
                     // load role & specialty dropdowns in grid
                     refreshPage();
