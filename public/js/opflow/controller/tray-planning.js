@@ -1,5 +1,5 @@
 /**
- * /tray-rationalization.html page.
+ * /tray-rationalization.html page - planning tab
  */
 define(['jquery', 
         'handlebars', 
@@ -84,11 +84,9 @@ define(['jquery',
             context.Instruments = instruments;
             context.InstrumentCategories = instrumentCategories;
 
-            if (data.SpecialtyID == null)
-                context.InstrumentCategories = distinctInstrumentCategories(instrumentCategories);
-            else
-                context.InstrumentCategories = _.filter(instrumentCategories, { SpecialtyID: data.SpecialtyID });
-
+            // old logic was filtering categories by specialty
+            context.InstrumentCategories = distinctInstrumentCategories(instrumentCategories);
+            
 
             $('#tray-planning-pnl').html(compiledTrayPlanning(context));
 
