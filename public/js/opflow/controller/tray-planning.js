@@ -36,19 +36,16 @@ define(['jquery',
         var specialties;
         var trays;
         var instrumentCategories;
+        var instrumentTypes;
         var cardCategories;
         var instruments;
         var _initialized = false;
         
-    var init = function(specialtyParam, trayParam, instrumentCategoryParam, cardCategoryParam, instrumentParam) {
+    var init = function(specialtyParam, trayParam, instrumentCategoryParam, instrumentTypeParam, cardCategoryParam, instrumentParam) {
         if (_initialized) // prevent firing twice
             return;
 
-        $('#tray-planning-pnl').on('change', '#select-tray-plan', function(e) {
-            $('#tray-plan-specialty').val('');
-            selectTrayPlan();
-        });
-        $('#tray-planning-pnl').on('change', '#tray-plan-specialty', selectTrayPlan);
+        $('#tray-planning-pnl').on('change', '#select-tray-plan', selectTrayPlan);
         $('#tray-planning-pnl').on('click', '.btn-plan-save', saveTrayPlan);
         
         $('#tray-planning-pnl').on('click', '#btn-plan-filter-apply', applyPlanFilter);
@@ -62,6 +59,7 @@ define(['jquery',
         specialties = specialtyParam;
         trays = trayParam;
         instrumentCategories = instrumentCategoryParam;
+        instrumentTypes = instrumentTypeParam;
         cardCategories = cardCategoryParam;
         instruments = instrumentParam;
         
@@ -83,6 +81,7 @@ define(['jquery',
             context.CardCategories = cardCategories;
             context.Instruments = instruments;
             context.InstrumentCategories = instrumentCategories;
+            context.InstrumentTypes = instrumentTypes;
 
             // old logic was filtering categories by specialty
             context.InstrumentCategories = distinctInstrumentCategories(instrumentCategories);
@@ -163,12 +162,13 @@ define(['jquery',
         var trayPlanId = $('#select-tray-plan').val();
         var specialtyId = $('#tray-plan-specialty').val();
         var instrumentCategoryId = $('#filter-tray-plan-instrument-category').val();
+        var instrumentTypeId = $('#filter-tray-plan-instrument-type').val();
         var trayId = $('#filter-tray-plan-tray').val();
         var instrumentId = $('#filter-tray-plan-instrument').val();
         var cardCategoryId = $('#filter-tray-plan-card').val();
         
         $('#please-wait-modal').modal('show');
-        trayPlanning.filterTrayPlanning(trayPlanId, specialtyId, instrumentCategoryId, trayId, instrumentId, cardCategoryId, function(data) {
+        trayPlanning.filterTrayPlanning(trayPlanId, specialtyId, instrumentCategoryId, instrumentTypeId, trayId, instrumentId, cardCategoryId, function(data) {
             $('#please-wait-modal').modal('hide');
             $('#usage-pnl').html(compiledUsage(data));
         });

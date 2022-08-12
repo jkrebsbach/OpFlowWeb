@@ -414,7 +414,7 @@ define(['jquery',
             data.VendorTrays = vendorTrays;
 
             trayRationalizationPartial.init(specialties, trays, surgeons, questions, refreshPage);
-            trayPlanning.init(specialties, trays, categories, data.CardCategories, data.Instruments);
+            trayPlanning.init(specialties, trays, categories, types, data.CardCategories, data.Instruments);
             loadConfigHeader();
 
             $('#dashboard-header').html(compiledDashboardHeader(data)).find('.select2').select2({ width: '400px' });

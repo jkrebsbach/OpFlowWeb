@@ -21,7 +21,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
         },
 
         filterTrayPlanning: function (trayPlanId, specialtyId, 
-            instrumentCategoryId, trayId, instrumentId, cardCategoryId,
+            instrumentCategoryId, instrumentTypeId, trayId, instrumentId, cardCategoryId,
             successCallback) {
             opflowXhr.post(
                 '/api/trayplan/filter',
@@ -29,6 +29,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
                     trayPlanId: trayPlanId,
                     specialtyId: specialtyId,
                     instrumentCategoryId: instrumentCategoryId,
+                    instrumentTypeId: instrumentTypeId,
                     trayId: trayId,
                     instrumentId: instrumentId,
                     cardCategoryId: cardCategoryId

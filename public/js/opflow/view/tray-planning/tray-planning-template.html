@@ -17,34 +17,36 @@
         {{/if}}
     </div>
 </div>
+<hr />
 <div class="row">
     <div class="col-xs-3">
         Specialty
     </div>
     <div class="col-xs-6">
-        <select id="tray-plan-specialty" class="form-control">
+        <select id="tray-plan-specialty" class="plan-filter select2" multiple="multiple">
             <option value="">Select...</option>
             {{#each Specialties}}
-            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
-            {{/each}}
-        </select>
-    </div>
-</div>
-<hr />
-<div class="row">
-    <div class="col-xs-3">
-        Instrument Category
-    </div>
-    <div class="col-xs-6">
-        <select id="filter-tray-plan-instrument-category" class="form-control plan-filter">
-            <option value="">Select...</option>
-            {{#each InstrumentCategories}}
-            <option value="{{CategoryID}}">{{CategoryDescription}}</option>
+            <option value="{{MasterSpecialtyID}}">{{SpecialtyName}}</option>
             {{/each}}
         </select>
     </div>
     <div class="col-xs-3">
         <button id="btn-plan-filter-apply" class="btn btn-success">Apply Filter</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Procedure Group
+    </div>
+    <div class="col-xs-6">
+        <select id="filter-tray-plan-card" class="select2 plan-filter" multiple="multiple">
+            {{#each CardCategories}}
+            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-xs-3">
+        <button id="btn-plan-filter-clear" class="btn btn-success">Clear Filter</button>
     </div>
 </div>
 <div class="row">
@@ -59,8 +61,31 @@
             {{/each}}
         </select>
     </div>
+</div>
+<div class="row">
     <div class="col-xs-3">
-        <button id="btn-plan-filter-clear" class="btn btn-success">Clear Filter</button>
+        Instrument Type
+    </div>
+    <div class="col-xs-6">
+        <select id="filter-tray-plan-instrument-type" class="plan-filter select2" multiple="multiple">
+            <option value="">Select...</option>
+            {{#each InstrumentTypes}}
+            <option value="{{TypeID}}">{{TypeDescription}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
+        Instrument Category
+    </div>
+    <div class="col-xs-6">
+        <select id="filter-tray-plan-instrument-category" class="plan-filter select2" multiple="multiple">
+            <option value="">Select...</option>
+            {{#each InstrumentCategories}}
+            <option value="{{CategoryID}}">{{CategoryDescription}}</option>
+            {{/each}}
+        </select>
     </div>
 </div>
 <div class="row">
@@ -72,18 +97,6 @@
             <option value="">Select...</option>
             {{#each Instruments}}
             <option value="{{ItemID}}">{{ItemDescription}}</option>
-            {{/each}}
-        </select>
-    </div>
-</div>
-<div class="row">
-    <div class="col-xs-3">
-        Procedure Group
-    </div>
-    <div class="col-xs-6">
-        <select id="filter-tray-plan-card" class="select2 plan-filter" multiple="multiple">
-            {{#each CardCategories}}
-            <option value="{{CardCategoryID}}">{{CategoryName}}</option>
             {{/each}}
         </select>
     </div>
