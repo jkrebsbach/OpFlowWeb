@@ -51,6 +51,18 @@
 </div>
 <div class="row">
     <div class="col-xs-3">
+        Procedure Code
+    </div>
+    <div class="col-xs-6">
+        <select id="filter-tray-plan-cpt" class="select2 plan-filter" multiple="multiple">
+            {{#each CptCodes}}
+            <option value="{{CPTCode}}">{{CPTCode}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
         Source Tray
     </div>
     <div class="col-xs-6">

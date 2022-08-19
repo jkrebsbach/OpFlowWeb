@@ -39,9 +39,10 @@ define(['jquery',
         var instrumentTypes;
         var cardCategories;
         var instruments;
+        var cptCodes;
         var _initialized = false;
         
-    var init = function(specialtyParam, trayParam, instrumentCategoryParam, instrumentTypeParam, cardCategoryParam, instrumentParam) {
+    var init = function(specialtyParam, trayParam, instrumentCategoryParam, instrumentTypeParam, cardCategoryParam, instrumentParam, cptCodeParam) {
         if (_initialized) // prevent firing twice
             return;
 
@@ -62,6 +63,7 @@ define(['jquery',
         instrumentTypes = instrumentTypeParam;
         cardCategories = cardCategoryParam;
         instruments = instrumentParam;
+        cptCodes = cptCodeParam;
         
         $('#new-tray-plan-modal').on('click', '#new-tray-plan-btn', createTrayPlan);
 
@@ -82,6 +84,7 @@ define(['jquery',
             context.Instruments = instruments;
             context.InstrumentCategories = instrumentCategories;
             context.InstrumentTypes = instrumentTypes;
+            context.CptCodes = cptCodes;
 
             // old logic was filtering categories by specialty
             context.InstrumentCategories = distinctInstrumentCategories(instrumentCategories);
