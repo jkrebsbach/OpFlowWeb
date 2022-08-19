@@ -766,7 +766,7 @@ define(['jquery',
                 data.Quantity = _.sumBy(activeInstruments, 'Quantity');
                 data.SourceQty = _.sumBy(activeInstruments, 'SourceQty');
 
-                data.Categories = _.filter(categories, category => category.SpecialtyID == data.ProposedTray.SpecialtyMasterID);
+                data.Categories = categories;
                 data.Eponyms = eponyms;
                 data.Types = types;
 

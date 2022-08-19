@@ -4,8 +4,9 @@
             <th>Instrument</th>
             <th>Tray</th>
             <th>Quantity</th>
+            <th>Avg Qty Used</th>
+            <th>Max Used</th>
             <th>Case Usage</th>
-            <th>Avg When Used</th>
             <th>
                 <label class="switch switch-sm">
                     <input data-type="main" type="checkbox" class="chk-usage-all">
@@ -39,52 +40,64 @@
     <tbody>
         {{#each Usage}}
         <tr>
-            <td colspan="9">Type - {{TypeName}}</td>
-        </tr>
-        {{#each Categories}}
-        <tr>
-            <td colspan="9">Category - {{CategoryName}}</td>
-        </tr>
-        {{#each Instruments}}
-        <tr>
-            <td colspan="2">{{Type}} - {{Category}} - {{InstrumentName}}</td>
-            <td>{{AvgQuantity}}</td>
-            <td>{{AvgUsed}}</td>
-            <td>{{AvgUsedReduced}} ({{UsedCases}} / {{CaseCount}})</td>
+            <td colspan="2">Type - {{InstrumentType}}</td>
+            <td>{{formatNumber AvgQuantity 2}}</td>
+            <td>{{formatNumber AvgUsed 2}}</td>
+            <td>{{MaxUsed}}</td>
+            <td>{{formatNumber CaseUsagePercent 2}}% ({{UsedCases}} / {{CaseCount}})</td>
             <td colspan="4"></td>
         </tr>
+        {{#each Categories}}
+    <tr>
+        <td colspan="2">Category - {{InstrumentCategory}}</td>
+        <td>{{formatNumber AvgQuantity 2}}</td>
+        <td>{{formatNumber AvgUsed 2}}</td>
+        <td>{{MaxUsed}}</td>
+        <td>{{formatNumber CaseUsagePercent 2}}% ({{UsedCases}} / {{CaseCount}})</td>
+        <td colspan="4"></td>
+    </tr>
+        {{#each Instruments}}
+    <tr>
+        <td colspan="2">{{InstrumentName}}</td>
+        <td>{{formatNumber AvgQuantity 2}}</td>
+        <td>{{formatNumber AvgUsed 2}}</td>
+        <td>{{MaxUsed}}</td>
+        <td>{{formatNumber CaseUsagePercent 2}}% ({{UsedCases}} / {{CaseCount}})</td>
+        <td colspan="4"></td>
+    </tr>
         {{#each Details}}
-        <tr class="usage-row" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayItemID}}">
-            <td></td>
-            <td>{{TrayName}}</td>
-            <td>{{TrayQuantity}}</td>
-            <td>{{AvgUsed}}</td>
-            <td>{{AvgUsedReduced}} ({{UsedCases}} / {{CaseCount}})</td>
-            <td>
-                <label class="switch switch-sm">
-                    <input data-type="main" type="checkbox" class="chk-usage" {{#if Main}} checked="checked" {{/if}}>
-                    <span></span>
-                </label>
-            </td>
-            <td>
-                <label class="switch switch-sm">
-                    <input data-type="add" type="checkbox" class="chk-usage" {{#if AddOn}} checked="checked" {{/if}}>
-                    <span></span>
-                </label>
-            </td>
-            <td>
-                <label class="switch switch-sm">
-                    <input data-type="single" type="checkbox" class="chk-usage" {{#if Single}} checked="checked" {{/if}}>
-                    <span></span>
-                </label>
-            </td>
-            <td>
-                <label class="switch switch-sm">
-                    <input data-type="peel" type="checkbox" class="chk-usage" {{#if Peel}} checked="checked" {{/if}}>
-                    <span></span>
-                </label>
-            </td>
-        </tr>
+    <tr class="usage-row" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayItemID}}">
+        <td></td>
+        <td>{{InstrumentName}} - {{TrayName}}</td>
+        <td>{{TrayQuantity}}</td>
+        <td>{{formatNumber AvgUsed 2}}</td>
+        <td>{{MaxUsed}}</td>
+        <td>{{formatNumber CaseUsagePercent 2}}% ({{UsedCases}} / {{CaseCount}})</td>
+        <td>
+            <label class="switch switch-sm">
+                <input data-type="main" type="checkbox" class="chk-usage" {{#if Main}} checked="checked" {{/if}}>
+                <span></span>
+            </label>
+        </td>
+        <td>
+            <label class="switch switch-sm">
+                <input data-type="add" type="checkbox" class="chk-usage" {{#if AddOn}} checked="checked" {{/if}}>
+                <span></span>
+            </label>
+        </td>
+        <td>
+            <label class="switch switch-sm">
+                <input data-type="single" type="checkbox" class="chk-usage" {{#if Single}} checked="checked" {{/if}}>
+                <span></span>
+            </label>
+        </td>
+        <td>
+            <label class="switch switch-sm">
+                <input data-type="peel" type="checkbox" class="chk-usage" {{#if Peel}} checked="checked" {{/if}}>
+                <span></span>
+            </label>
+        </td>
+    </tr>
         {{/each}}
         {{/each}}
         {{/each}}
