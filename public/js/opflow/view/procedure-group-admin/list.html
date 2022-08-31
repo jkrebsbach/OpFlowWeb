@@ -32,7 +32,12 @@
                 <button class="btn btn-success add-card-btn" data-card-category="{{CardCategoryID}}">Add Card</button>
             </td>
             {{/ifvalue}}
-            <td colspan="2"></td>
+            <td colspan="2">
+                <button class="btn btn-danger remove-group-btn" data-name="{{CategoryName}}"
+                        data-card-category="{{CardCategoryID}}">
+                    Remove Proc Group
+                </button>
+            </td>
         </tr>
             {{#each this.Specialties}}
     <tr>

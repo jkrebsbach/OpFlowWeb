@@ -89,7 +89,7 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
 
         insertCardCategoryXRef: function (cardCategoryId, cardId, successCallback) {
             opflowXhr.post(
-                '/api/itemRationalization/cardCategories?' + $.param({
+                '/api/itemRationalization/cardCategoryXref?' + $.param({
                     CardCategoryID: cardCategoryId
                 }),
                 {

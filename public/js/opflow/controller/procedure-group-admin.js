@@ -34,6 +34,7 @@ define(['jquery',
             $('#procedure-group-modal-pnl').on('click', '#save-category-btn', confirmAddCategory);
             $('#procedure-group-modal-pnl').on('click', '#add-category-btn', confirmAddCategory);
 
+            $('#search-list-target').on('click', '.remove-group-btn', removeCardCategory);
             $('#search-list-target').on('click', '.remove-specialty-btn', removeSpecialty);
             $('#search-list-target').on('click', '.remove-card-btn', removeCard);
 
@@ -174,6 +175,21 @@ define(['jquery',
             $('#please-wait-modal').modal('show');
             cards.addCardCategory(cardCategoryName, function (data) {
                 refreshPage();
+            });
+        };
+
+        var removeCardCategory = function (e) {
+            e.preventDefault();
+
+            var cardCategoryId = $(this).data('card-category');
+            var name = $(this).data('name');
+
+            var proceed = confirm(`Remove procedure group ${name} from the system?`);
+            if (!proceed) return;
+
+            $('#please-wait-modal').modal('show');
+            cards.removeCardCategory(cardCategoryId, function (data) {
+                filterProcedureGroup(e);
             });
         };
 

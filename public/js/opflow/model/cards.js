@@ -139,6 +139,20 @@ define([
             );
         },
 
+        removeCardCategory: function (cardCategoryId, successCallback) {
+            opflowXhr.delete(
+                '/api/card/cardCategory?' +
+                $.param(
+                    {
+                        cardCategoryId: cardCategoryId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
         getCategories: function(successCallback) {
             opflowXhr.get(
                 '/api/card/cardCategories',
