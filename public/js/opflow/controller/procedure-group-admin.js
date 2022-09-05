@@ -12,12 +12,14 @@ define(['jquery',
     'opflow/model/item-rationalization',
     'text!opflow/view/procedure-group-admin/app-content-header.html',
     'text!opflow/view/procedure-group-admin/modal-template.html',
+    'text!opflow/view/procedure-group-admin/card-search-list.html',
     'text!opflow/view/procedure-group-admin/list.html'],
     function ($, hbr, moment, lodash, datepicker, select2, cards, specialty, itemRationalization,
-        headerTemplate, modalTemplate, listTemplate) {
+        headerTemplate, modalTemplate, cardSearchListTemplate, listTemplate) {
 
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
         var compiledModalTemplate = hbr.compile(modalTemplate);
+        var compiledCardSearchListTemplate = hbr.compile(cardSearchListTemplate);
         var compiledListTemplate = hbr.compile(listTemplate);
 
         var init = function () {
@@ -31,6 +33,8 @@ define(['jquery',
 
             $('#procedure-group-modal-pnl').on('click', '#save-specialty-btn', confirmAddSpecialty);
             $('#procedure-group-modal-pnl').on('click', '#save-card-btn', confirmAddCard);
+            $('#procedure-group-modal-pnl').on('click', '#filter-card-btn', filterCardList);
+            $('#procedure-group-modal-pnl').on('click', '.card-filter-all-chk', toggleCardListCheckAll);
             $('#procedure-group-modal-pnl').on('click', '#save-category-btn', confirmAddCategory);
             $('#procedure-group-modal-pnl').on('click', '#add-category-btn', confirmAddCategory);
 
@@ -101,7 +105,7 @@ define(['jquery',
         var showAddSpecialty = function (e) {
             e.preventDefault();
 
-            var cardCategoryId = $(this).data('card-category');            
+            var cardCategoryId = $(this).data('card-category');
             $('#save-specialty-btn').data('card-category', cardCategoryId);
 
             $('#add-specialty-modal').modal('show');
@@ -114,6 +118,7 @@ define(['jquery',
             $('#save-card-btn').data('card-category', cardCategoryId);
 
             $('#add-card-modal').modal('show');
+            $('#filter-card-pnl').html('');
 
             setupCardPicker($('#add-card-modal .card-select'));
         };
@@ -146,12 +151,46 @@ define(['jquery',
             var cardCategoryId = $(this).data('card-category');
             var cardId = $('#add-card-modal .card-select').val();
 
+            if (cardId == null) cardId = [];
+
+            var tblCards = $('.card-filter-chk').filter(':checked');
+            var $tblCardIds = tblCards.map(idx => {
+                return $(tblCards[idx]).data('id')
+            });
+
+            cardId = cardId.concat($tblCardIds.toArray());
+
+            if (cardId.length == 0) {
+                alert('No cards selected');
+                return;
+            }
+
             $('#add-card-modal').modal('hide');
             $('#please-wait-modal').modal('show');
             itemRationalization.insertCardCategoryXRef(cardCategoryId, cardId, function (data) {
                 filterProcedureGroup(e);
             });
         };
+
+        var filterCardList = function (e) {
+            e.preventDefault();
+
+            var searchText = $('#card-filter').val();
+            if (searchText == '') return;
+
+            $('#filter-card-btn').hide();
+            cards.search(null, null, searchText, null, function (data) {
+                $('#filter-card-btn').show();
+
+                $('#filter-card-pnl').html(compiledCardSearchListTemplate(data));
+            });
+        };
+
+        var toggleCardListCheckAll = function (e) {
+            var $chk = $(e.target);
+
+            $('.card-filter-chk').prop('checked', $chk.is(':checked'));
+        }
 
         var confirmAddCategory = function (e) {
             e.preventDefault();

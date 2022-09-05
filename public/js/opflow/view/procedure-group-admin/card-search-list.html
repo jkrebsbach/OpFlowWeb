@@ -1,0 +1,33 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <input class="card-filter-all-chk" type="checkbox">
+            </th>
+            <th>
+                Card
+            </th>
+            <th>
+                Surgeon
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each this}}
+        <tr class="read-row">
+            <td>
+                <input class="card-filter-chk" type="checkbox" data-id="{{this.CardID}}">
+            </td>
+            <td>
+                {{this.CardDescription}}
+            </td>
+            <td>
+                {{this.OwnerTitle}}
+                {{this.OwnerLastName}}
+                {{this.OwnerFirstName}}
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
