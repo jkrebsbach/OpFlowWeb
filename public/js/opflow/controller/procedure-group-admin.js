@@ -105,7 +105,13 @@ define(['jquery',
         var showAddSpecialty = function (e) {
             e.preventDefault();
 
-            var cardCategoryId = $(this).data('card-category');
+            $tr = $(this).closest('tr');
+
+            var cardCategoryId = $tr.data('card-category');
+            var name = $tr.data('name');
+
+            $('#add-specialty-modal').find('.modal-title').html(`Add Specialty to Procedure Group ${name}`);
+
             $('#save-specialty-btn').data('card-category', cardCategoryId);
 
             $('#add-specialty-modal').modal('show');
@@ -114,8 +120,13 @@ define(['jquery',
         var showAddCard = function (e) {
             e.preventDefault();
 
-            var cardCategoryId = $(this).data('card-category');
+            $tr = $(this).closest('tr');
+
+            var cardCategoryId = $tr.data('card-category');
+            var name = $tr.data('name');
             $('#save-card-btn').data('card-category', cardCategoryId);
+
+            $('#add-card-modal').find('.modal-title').html(`Add Card to Procedure Group ${name}`);
 
             $('#add-card-modal').modal('show');
             $('#filter-card-pnl').html('');
@@ -220,8 +231,10 @@ define(['jquery',
         var removeCardCategory = function (e) {
             e.preventDefault();
 
-            var cardCategoryId = $(this).data('card-category');
-            var name = $(this).data('name');
+            $tr = $(this).closest('tr');
+
+            var cardCategoryId = $tr.data('card-category');
+            var name = $tr.data('name');
 
             var proceed = confirm(`Remove procedure group ${name} from the system?`);
             if (!proceed) return;

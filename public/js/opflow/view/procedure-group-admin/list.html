@@ -18,7 +18,7 @@
     </thead>
     <tbody>
         {{#each this}}
-        <tr>
+        <tr data-name="{{CategoryName}}" data-card-category="{{CardCategoryID}}">
             <td>
                 {{CategoryName}}
             </td>
@@ -26,15 +26,14 @@
             <td colspan="2"></td>
             {{else}}
             <td>
-                <button class="btn btn-success add-specialty-btn" data-card-category="{{CardCategoryID}}">Add Specialty</button>
+                <button class="btn btn-success add-specialty-btn">Add Specialty</button>
             </td>
             <td>
-                <button class="btn btn-success add-card-btn" data-card-category="{{CardCategoryID}}">Add Card</button>
+                <button class="btn btn-success add-card-btn">Add Card</button>
             </td>
             {{/ifvalue}}
             <td colspan="2">
-                <button class="btn btn-danger remove-group-btn" data-name="{{CategoryName}}"
-                        data-card-category="{{CardCategoryID}}">
+                <button class="btn btn-danger remove-group-btn">
                     Remove Proc Group
                 </button>
             </td>
