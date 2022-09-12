@@ -69,7 +69,7 @@ define(['jquery',
                     width: '400px',
                     ajax: {
                         delay: 250,
-                        url: OpFlow.ApiBaseUrl + '/api/card/cardsPaged',
+                        url: OpFlow.ApiBaseUrl + '/api/card/cardsPaged?additionalData=PG',
                         headers: {
                             'Authorization': 'Bearer ' + localStorage.access_token,
                             'Content-Type': 'application/json'
@@ -190,7 +190,7 @@ define(['jquery',
             if (searchText == '') return;
 
             $('#filter-card-btn').hide();
-            cards.search(null, null, searchText, null, function (data) {
+            cards.search(null, null, searchText, null, 'PG', function (data) {
                 $('#filter-card-btn').show();
 
                 $('#filter-card-pnl').html(compiledCardSearchListTemplate(data));

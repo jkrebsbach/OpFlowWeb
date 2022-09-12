@@ -1255,7 +1255,7 @@ define([
             $('#please-wait-modal').modal('show');
 
             $card.empty();
-            cards.search(null, surgeonId, null, null, function (data) {
+            cards.search(null, surgeonId, null, null, null, function (data) {
                 $.each(data, function (index, card) {
                     $card.append($('<option></option>').val(card.CardID)
                         .html(card.CardDescription));

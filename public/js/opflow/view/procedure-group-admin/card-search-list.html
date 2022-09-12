@@ -21,6 +21,9 @@
             </td>
             <td>
                 {{this.CardDescription}}
+                {{#if this.AdditionalData}}
+                <b>Mapped - {{this.AdditionalData}}</b>
+                {{/if}}
             </td>
             <td>
                 {{this.OwnerTitle}}

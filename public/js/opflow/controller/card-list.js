@@ -100,6 +100,7 @@ define([
             surgeonId,
             cardName,
             trayId,
+            null,
             function(data) {
 
                 // Reload the list of cards.

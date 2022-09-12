@@ -111,7 +111,7 @@ define([
                 });
 
                 // Load cards for the specified user from the API
-                cards.search(null,userId, null, null, function(cardsForSurgeon) {
+                cards.search(null,userId, null, null, null, function(cardsForSurgeon) {
                     $.each(cardsForSurgeon, function() {
                         var $option = $('<option value="' + this.CardID + '">' + this.CardDescription + '</option>');
                         $cardsSelector.append($option);

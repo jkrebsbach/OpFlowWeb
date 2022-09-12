@@ -59,14 +59,15 @@ define([
          * @param userId
          * @param successCallback
          */
-        search: function (specialtyId, userId, cardName, trayItemId, successCallback) {
+        search: function (specialtyId, userId, cardName, trayItemId, additionalData, successCallback) {
             opflowXhr.get(
                 '/api/card/list',
                 {
                     specialtyId: specialtyId,
                     userId: userId,
                     cardName: cardName,
-                    trayItemId: trayItemId
+                    trayItemId: trayItemId,
+                    additionalData: additionalData
                 },
                 successCallback
             );
