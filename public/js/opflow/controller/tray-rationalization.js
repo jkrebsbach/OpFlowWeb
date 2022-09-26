@@ -399,6 +399,7 @@ define(['jquery',
             specialties = data.Specialties;
             categories = data.Categories;
             cardCategories = data.CardCategories;
+            procedureProfiles = data.ProcedureProfiles;
             trayGroups = data.TrayGroups;
             eponyms = data.Eponyms;
             types = data.Types;
@@ -414,7 +415,8 @@ define(['jquery',
             data.VendorTrays = vendorTrays;
 
             trayRationalizationPartial.init(specialties, trays, surgeons, questions, refreshPage);
-            trayPlanning.init(specialties, trays, categories, types, data.CardCategories, data.Instruments, data.CptCodes);
+            trayPlanning.init(specialties, cardCategories, procedureProfiles, data.CptCodes,
+                trays, categories, types, data.Instruments);
             loadConfigHeader();
 
             $('#dashboard-header').html(compiledDashboardHeader(data)).find('.select2').select2({ width: '400px' });

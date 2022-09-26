@@ -51,6 +51,18 @@
 </div>
 <div class="row">
     <div class="col-xs-3">
+        OPP
+    </div>
+    <div class="col-xs-6">
+        <select id="filter-tray-plan-opp" class="select2 plan-filter" multiple="multiple">
+            {{#each ProcedureProfiles}}
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-3">
         Procedure Code
     </div>
     <div class="col-xs-6">

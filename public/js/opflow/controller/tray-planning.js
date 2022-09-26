@@ -34,41 +34,43 @@ define(['jquery',
         var compiledNewPlanModal = hbr.compile(newPlanModalTemplate);
 
         var specialties;
+        var cardCategories;
+        var procProfiles;
+        var cptCodes;
         var trays;
         var instrumentCategories;
         var instrumentTypes;
-        var cardCategories;
         var instruments;
-        var cptCodes;
         var _initialized = false;
         
-    var init = function(specialtyParam, trayParam, instrumentCategoryParam, instrumentTypeParam, cardCategoryParam, instrumentParam, cptCodeParam) {
-        if (_initialized) // prevent firing twice
-            return;
+        var init = function (specialtyParam, cardCategoryParam, procProfileParam, cptCodeParam, trayParam, instrumentCategoryParam, instrumentTypeParam, instrumentParam) {
+            if (_initialized) // prevent firing twice
+                return;
 
-        $('#tray-planning-pnl').on('change', '#select-tray-plan', selectTrayPlan);
-        $('#tray-planning-pnl').on('click', '.btn-plan-save', saveTrayPlan);
+            $('#tray-planning-pnl').on('change', '#select-tray-plan', selectTrayPlan);
+            $('#tray-planning-pnl').on('click', '.btn-plan-save', saveTrayPlan);
         
-        $('#tray-planning-pnl').on('click', '#btn-plan-filter-apply', applyPlanFilter);
-        $('#tray-planning-pnl').on('click', '#btn-plan-filter-clear', clearPlanFilter);
+            $('#tray-planning-pnl').on('click', '#btn-plan-filter-apply', applyPlanFilter);
+            $('#tray-planning-pnl').on('click', '#btn-plan-filter-clear', clearPlanFilter);
         
-        $('#tray-planning-pnl').on('click', '.chk-usage-all', toggleUsageCheckAll);
-        $('#tray-planning-pnl').on('click', '.chk-usage', toggleUsageCheck);
+            $('#tray-planning-pnl').on('click', '.chk-usage-all', toggleUsageCheckAll);
+            $('#tray-planning-pnl').on('click', '.chk-usage', toggleUsageCheck);
         
-        $('body').append(compiledNewPlanModal({}));
+            $('body').append(compiledNewPlanModal({}));
 
-        specialties = specialtyParam;
-        trays = trayParam;
-        instrumentCategories = instrumentCategoryParam;
-        instrumentTypes = instrumentTypeParam;
-        cardCategories = cardCategoryParam;
-        instruments = instrumentParam;
-        cptCodes = cptCodeParam;
+            specialties = specialtyParam;
+            cardCategories = cardCategoryParam;
+            procProfiles = procProfileParam;
+            cptCodes = cptCodeParam;
+            trays = trayParam;
+            instrumentCategories = instrumentCategoryParam;
+            instrumentTypes = instrumentTypeParam;
+            instruments = instrumentParam;
         
-        $('#new-tray-plan-modal').on('click', '#new-tray-plan-btn', createTrayPlan);
+            $('#new-tray-plan-modal').on('click', '#new-tray-plan-btn', createTrayPlan);
 
-        refreshPage(null);
-        _initialized = true;
+            refreshPage(null);
+            _initialized = true;
     };
 
     var refreshPage = function(trayPlanId) {
@@ -79,13 +81,14 @@ define(['jquery',
 
             var context = data;
             context.Specialties = specialties;
-            context.SourceTrays = trays;
             context.CardCategories = cardCategories;
+            context.ProcedureProfiles = procedureProfiles;
+            context.CptCodes = cptCodes;
             context.Instruments = instruments;
+            context.SourceTrays = trays;
             context.InstrumentCategories = instrumentCategories;
             context.InstrumentTypes = instrumentTypes;
-            context.CptCodes = cptCodes;
-
+            
             // old logic was filtering categories by specialty
             context.InstrumentCategories = distinctInstrumentCategories(instrumentCategories);
             
@@ -164,14 +167,17 @@ define(['jquery',
     var applyPlanFilter = function() {
         var trayPlanId = $('#select-tray-plan').val();
         var specialtyId = $('#tray-plan-specialty').val();
+        var cardCategoryId = $('#filter-tray-plan-card').val();
+        var procProfileId = $('#filter-tray-plan-opp').val();
+        var cptId = $('#filter-tray-plan-cpt').val();
+        var trayId = $('#filter-tray-plan-tray').val();
         var instrumentCategoryId = $('#filter-tray-plan-instrument-category').val();
         var instrumentTypeId = $('#filter-tray-plan-instrument-type').val();
-        var trayId = $('#filter-tray-plan-tray').val();
         var instrumentId = $('#filter-tray-plan-instrument').val();
-        var cardCategoryId = $('#filter-tray-plan-card').val();
         
         $('#please-wait-modal').modal('show');
-        trayPlanning.filterTrayPlanning(trayPlanId, specialtyId, instrumentCategoryId, instrumentTypeId, trayId, instrumentId, cardCategoryId, function(data) {
+        trayPlanning.filterTrayPlanning(trayPlanId, specialtyId, cardCategoryId, procProfileId, cptId, 
+            trayId, instrumentCategoryId, instrumentTypeId, instrumentId, function (data) {
             $('#please-wait-modal').modal('hide');
             $('#usage-pnl').html(compiledUsage(data));
         });
