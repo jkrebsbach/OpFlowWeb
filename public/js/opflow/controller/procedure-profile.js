@@ -69,7 +69,6 @@ define([
         var _locations;
         var _trays;
         var _proposed;
-        var _cards;
         var _cardCategories;
         var _surgeons;
         var _locationFilter;
@@ -227,8 +226,7 @@ define([
             procedureProfile.getProcedureProfile(procedureProfileId, _locationFilter, function (data) {
                 _trays = data.Trays;
                 _proposed = data.Proposed;
-                _cards = data.Cards;
-
+                
                 data.Specialties = _specialties;
                 data.Locations = _locations;
                 data.Surgeons = _surgeons;
@@ -495,7 +493,9 @@ define([
 
             $('#secondary-card').children().first().clone().appendTo('#profile-card-pnl');
 
-            $('#profile-card-pnl').find('select.card-select').select2({});
+            var $cardPicker = $('#profile-card-pnl').find('select.card-select');
+            $cardPicker.select2({});
+            setupCardPicker($cardPicker);
         };
 
         var addTray = function (e) {
@@ -998,16 +998,22 @@ define([
 
         var loadCards = function () {
             var $card = $('#add-card-select');
-            $card.empty();
+            setupCardPicker($card);
+        };
 
-            $card.append('<option value="">Please select</option>');
-
-            var option = '';
-            for (var i = 0; i < _cards.length; i++) {
-                option += '<option value="' + _cards[i].CardID + '">' +
-                    _cards[i].OwnerLastName + ' - ' + _cards[i].CardDescription + '</option>';
-            }
-            $card.append(option);
+        var setupCardPicker = function ($select) {
+            $select.val('')
+                .select2({
+                    width: '400px',
+                    ajax: {
+                        delay: 250,
+                        url: OpFlow.ApiBaseUrl + '/api/card/cardsPagedInternal',
+                        headers: {
+                            'Authorization': 'Bearer ' + localStorage.access_token,
+                            'Content-Type': 'application/json'
+                        }
+                    }
+                });
         };
 
         var populateSurgeonDropDown = function () {
