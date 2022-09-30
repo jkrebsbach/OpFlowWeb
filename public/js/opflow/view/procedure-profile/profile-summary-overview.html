@@ -14,7 +14,7 @@
         <select class="rationalization-specialty form-control">
             <option value="">Choose...</option>
             {{#each Specialties}}
-            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            <option value="{{SpecialtyID}}">{{SpecialtyName}}</option>
             {{/each}}
         </select>
     </div>
@@ -30,8 +30,8 @@
         Vendor Metrics
         <select class="rationalization-profile form-control">
             <option value="">Choose...</option>
-            {{#each ProcedureProfiles}}
-            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{#each Metrics}}
+            <option value="{{ProcedureProfileMetricID}}:">{{QuestionText}} - All Answers</option>
             {{/each}}
         </select>
     </div>
@@ -42,7 +42,7 @@
         <select class="rationalization-profile form-control">
             <option value="">Choose...</option>
             {{#each Locations}}
-            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            <option value="{{LocationID}}">{{LocationName}}</option>
             {{/each}}
         </select>
     </div>
@@ -51,7 +51,7 @@
         <select class="rationalization-surgeon form-control">
             <option value="">Choose...</option>
             {{#each Surgeons}}
-            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            <option value="{{UserID}}">{{Title}} {{LastName}}, {{FirstName}}</option>
             {{/each}}
         </select>
     </div>
