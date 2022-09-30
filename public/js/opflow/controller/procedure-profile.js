@@ -67,7 +67,6 @@ define([
         var _procedures;
         var _specialties;
         var _locations;
-        var _trays;
         var _proposed;
         var _cardCategories;
         var _surgeons;
@@ -224,7 +223,6 @@ define([
             // track persistent fields
             _locationFilter = $('#location-filter-select').val();
             procedureProfile.getProcedureProfile(procedureProfileId, _locationFilter, function (data) {
-                _trays = data.Trays;
                 _proposed = data.Proposed;
                 
                 data.Specialties = _specialties;
@@ -503,7 +501,9 @@ define([
 
             $('#secondary-tray').children().first().clone().appendTo('#profile-tray-pnl');
 
-            $('#profile-tray-pnl').find('select.tray-select').select2({});
+            var $trayPicker = $('#profile-tray-pnl').find('select.tray-select');
+            $trayPicker.select2({});
+            setupTrayPicker($trayPicker);
         };
 
         var removeCard = function (e) {
@@ -808,7 +808,7 @@ define([
             $modal.find('.save-comparable-btn').data('id', itemId);
             $modal.find('.save-comparable-btn').data('tray', trayId);
 
-            if (itemType == 'I')
+            if (itemType != 'I')
                 loadTrays($modal.find('.add-comparable-tray'), $item);
             else
                 loadItems(itemType, $item);
@@ -1014,7 +1014,22 @@ define([
                         }
                     }
                 });
-        };
+    };
+
+    var setupTrayPicker = function ($select) {
+        $select.val('')
+            .select2({
+                width: '400px',
+                ajax: {
+                    delay: 250,
+                    url: OpFlow.ApiBaseUrl + '/api/internal/traysPagedInternal',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.access_token,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            });
+    };
 
         var populateSurgeonDropDown = function () {
             var specialtyId = $('#comparison-specialty').val();
