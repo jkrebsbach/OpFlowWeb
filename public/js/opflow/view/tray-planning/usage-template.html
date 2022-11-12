@@ -39,8 +39,11 @@
     </thead>
     <tbody>
         {{#each Usage}}
-        <tr>
-            <td colspan="2">Type - {{InstrumentType}}</td>
+        <tr class="type-row" data-id="{{InstrumentTypeID}}">
+            <td colspan="2">
+                Type - {{InstrumentType}}
+                <i class="toggle fa fa-fw fa-arrow-right" role="button"></i>
+            </td>
             <td>{{formatNumber AvgQuantity 2}}</td>
             <td>{{formatNumber AvgUsed 2}}</td>
             <td>{{MaxUsed}}</td>
@@ -48,8 +51,16 @@
             <td colspan="4"></td>
         </tr>
         {{#each Categories}}
-        <tr>
-            <td colspan="2">Category - {{InstrumentCategory}}</td>
+        <tr class="category-row collapse" data-type="{{InstrumentTypeID}}"
+            {{#if InstrumentCategoryID}}
+                   data-id="{{InstrumentCategoryID}}"
+            {{else}}
+                   data-id="null"
+            {{/if}}>
+            <td colspan="2">
+                &nbsp;&nbsp;Category - {{InstrumentCategory}}
+                <i class="toggle fa fa-fw fa-arrow-right" role="button"></i>
+            </td>
             <td>{{formatNumber AvgQuantity 2}}</td>
             <td>{{formatNumber AvgUsed 2}}</td>
             <td>{{MaxUsed}}</td>
@@ -57,8 +68,18 @@
             <td colspan="4"></td>
         </tr>
         {{#each Instruments}}
-        <tr>
-            <td colspan="2">{{InstrumentName}}</td>
+        <tr class="instrument-row collapse" 
+            data-type="{{../InstrumentTypeID}}"
+            {{#if ../InstrumentCategoryID}}
+            data-category="{{../InstrumentCategoryID}}"
+            {{else}}
+            data-category="null"
+            {{/if}}
+            data-id="{{InstrumentID}}">
+            <td colspan="2">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{InstrumentName}}
+                <i class="toggle fa fa-fw fa-arrow-right" role="button"></i>
+            </td>
             <td>{{formatNumber TrayQuantity 2}}</td>
             <td>{{formatNumber AvgUsed 2}}</td>
             <td>{{MaxUsed}}</td>
@@ -66,7 +87,14 @@
             <td colspan="4"></td>
         </tr>
         {{#each Details}}
-        <tr class="usage-row" data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayItemID}}">
+        <tr class="usage-row collapse" 
+            data-type="{{../../InstrumentTypeID}}"
+            {{#if InstrumentCategoryID}}
+            data-category="{{InstrumentCategoryID}}"
+            {{else}}
+            data-category="null"
+            {{/if}}
+            data-instrument-id="{{InstrumentID}}" data-tray-id="{{TrayItemID}}">
             <td></td>
             <td>{{InstrumentName}} - {{TrayName}}</td>
             <td>{{TrayQuantity}}</td>

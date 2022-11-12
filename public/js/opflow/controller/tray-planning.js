@@ -55,7 +55,11 @@ define(['jquery',
         
             $('#tray-planning-pnl').on('click', '.chk-usage-all', toggleUsageCheckAll);
             $('#tray-planning-pnl').on('click', '.chk-usage', toggleUsageCheck);
-        
+
+            $('#tray-planning-pnl').on('click', '.type-row .toggle', toggleType);
+            $('#tray-planning-pnl').on('click', '.category-row .toggle', toggleCategory);
+            $('#tray-planning-pnl').on('click', '.instrument-row .toggle', toggleInstrument);
+
             $('body').append(compiledNewPlanModal({}));
 
             specialties = specialtyParam;
@@ -219,8 +223,72 @@ define(['jquery',
                 $checks.filter('[data-type="' + srcType + '"]').prop('checked', false);
             }
         });
+        };
 
-    };
+        var toggleType = function (event) {
+            var $dom = $(event.target);
+            var $tr = $dom.closest('tr');
+
+            var typeId = $tr.data('id');
+            var expanded = $dom.data('e') == 1;
+            var $children = $('#usage-pnl').find('.category-row').filter(function () {
+                return $(this).data("type") == typeId;
+            });
+
+            $dom.data('e', expanded ? '0' : '1');
+            $dom.toggleClass('fa-arrow-right').toggleClass('fa-arrow-down');
+
+            if (expanded) {
+                $children.slideUp();
+            }
+            else {
+                $children.slideDown();
+            }
+        }
+
+        var toggleCategory = function (event) {
+            var $dom = $(event.target);
+            var $tr = $dom.closest('tr');
+
+            var categoryId = $tr.data('id');
+            var typeId = $tr.data('type');
+            var expanded = $dom.data('e') == 1;
+            var $children = $('#usage-pnl').find('.instrument-row').filter(function () {
+                return $(this).data("category") == categoryId &&
+                    $(this).data("type") == typeId;
+            });
+
+            $dom.data('e', expanded ? '0' : '1');
+            $dom.toggleClass('fa-arrow-right').toggleClass('fa-arrow-down');
+
+            if (expanded)
+                $children.slideUp();
+            else
+                $children.slideDown();
+        }
+
+        var toggleInstrument = function (event) {
+            var $dom = $(event.target);
+            var $tr = $dom.closest('tr');
+
+            var instrumentId = $tr.data('id');
+            var categoryId = $tr.data('category');
+            var typeId = $tr.data('type');
+            var expanded = $dom.data('e') == 1;
+            var $children = $('#usage-pnl').find('.usage-row').filter(function () {
+                return $(this).data("category") == categoryId &&
+                    $(this).data("type") == typeId &&
+                    $(this).data("instrument-id") == instrumentId;
+            });
+
+            $dom.data('e', expanded ? '0' : '1');
+            $dom.toggleClass('fa-arrow-right').toggleClass('fa-arrow-down');
+
+            if (expanded)
+                $children.slideUp();
+            else
+                $children.slideDown();
+        }
 
     var toggleUsageCheck = function() {
         var $src = $(this);
