@@ -18,9 +18,11 @@
     </thead>
     <tbody>
         {{#each this}}
-        <tr data-name="{{CategoryName}}" data-card-category="{{CardCategoryID}}">
+        <tr class="category-row" data-name="{{CategoryName}}" 
+            data-card-category="{{CardCategoryID}}">
             <td>
                 {{CategoryName}}
+                <i class="toggle fa fa-fw fa-arrow-right" role="button"></i>
             </td>
             {{#ifvalue CardCategoryID value=-1}}
             <td colspan="2"></td>
@@ -38,36 +40,40 @@
                 </button>
             </td>
         </tr>
-            {{#each this.Specialties}}
-    <tr>
-        <td></td>
-        <td>
-            {{SpecialtyName}}
-        </td>
-        <td colspan="2"></td>
-        <td>
-            <button class="btn btn-danger remove-specialty-btn" 
-                    data-card-category="{{CardCategoryID}}" data-specialty="{{SpecialtyID}}">Remove Specialty</button>
-        </td>
-    </tr>
-            {{/each}}
+        {{#each this.Specialties}}
+        <tr class="collapse specialty-row" data-specialty="{{SpecialtyID}}"
+            data-card-category="{{CardCategoryID}}">
+            <td></td>
+            <td>
+                {{SpecialtyName}}
+            </td>
+            <td colspan="2"></td>
+            <td>
+                <button class="btn btn-danger remove-specialty-btn" >Remove Specialty</button>
+            </td>
+        </tr>
+        {{/each}}
             {{#each this.Cards}}
-    <tr class="read-row">
-        <td colspan="2"></td>
-        <td>
-            {{this.CardDescription}}
-        </td>
-        <td>
-            {{this.SurgeonName}}
-        </td>
-        <td>
-            {{#ifvalue CardCategoryID value=-1}}
-            <button class="btn btn-success add-category-btn" data-card="{{CardID}}">Assign Category</button>
-            {{else}}
-            <button class="btn btn-danger remove-card-btn" data-id="{{CardCategoryXRefID}}" >Remove Card</button>
-            {{/ifvalue}}
-        </td>
-    </tr>
+            <tr class="collapse read-row" 
+                data-id="{{CardCategoryXRefID}}"
+                data-card="{{CardID}}"
+                data-specialty="{{SpecialtyID}}"
+                data-card-category="{{CardCategoryID}}">
+                <td colspan="2"></td>
+                <td>
+                    {{this.CardDescription}}
+                </td>
+                <td>
+                    {{this.SurgeonName}}
+                </td>
+                <td>
+                    {{#ifvalue CardCategoryID value=-1}}
+                    <button class="btn btn-success add-category-btn">Assign Category</button>
+                    {{else}}
+                    <button class="btn btn-danger remove-card-btn">Remove Card</button>
+                    {{/ifvalue}}
+                </td>
+            </tr>
             {{/each}}
         {{/each}}
     </tbody>

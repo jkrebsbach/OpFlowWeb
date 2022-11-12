@@ -42,6 +42,8 @@ define(['jquery',
             $('#search-list-target').on('click', '.remove-specialty-btn', removeSpecialty);
             $('#search-list-target').on('click', '.remove-card-btn', removeCard);
 
+            $('#search-list-target').on('click', '.category-row .toggle', toggleCategory);
+
             refreshPage();
         };
 
@@ -137,7 +139,8 @@ define(['jquery',
         var showAddCategory = function (e) {
             e.preventDefault();
 
-            var cardId = $(this).data('card');
+            var $tr = $(this).closest('tr');
+            var cardId = $tr.data('card');
             $('#save-category-btn').data('card', cardId);
 
             $('#add-category-modal').modal('show');
@@ -248,8 +251,9 @@ define(['jquery',
         var removeSpecialty = function (e) {
             e.preventDefault();
 
-            var specialtyId = $(this).data('specialty');
-            var cardCategoryId = $(this).data('card-category');
+            var $tr = $(this).closest('tr');
+            var specialtyId = $tr.data('specialty');
+            var cardCategoryId = $tr.data('card-category');
 
             var proceed = confirm('Remove this specialty from procedure group?');
             if (!proceed) return;
@@ -263,7 +267,8 @@ define(['jquery',
         var removeCard = function (e) {
             e.preventDefault();
 
-            var cardCategoryXrefId = $(this).data('id');
+            var $tr = $(this).closest('tr');
+            var cardCategoryXrefId = $tr.data('id');
             
             var proceed = confirm('Remove this card from procedure group?');
             if (!proceed) return;
@@ -272,6 +277,32 @@ define(['jquery',
             itemRationalization.deleteCardCategoryXRef(cardCategoryXrefId, function (data) {
                 filterProcedureGroup(e);
             });
+        };
+
+        var toggleCategory = function (event) {
+            var $dom = $(event.target);
+            var $tr = $dom.closest('tr');
+
+            var id = $tr.data('card-category');
+            var expanded = $dom.data('e') == 1;
+            var $childrenSpecialty = $('#search-list-target').find('.specialty-row').filter(function () {
+                return $(this).data("card-category") == id;
+            });
+            var $childrenCard = $('#search-list-target').find('.read-row').filter(function () {
+                return $(this).data("card-category") == id;
+            });
+
+            $dom.data('e', expanded ? '0' : '1');
+            $dom.toggleClass('fa-arrow-right').toggleClass('fa-arrow-down');
+
+            if (expanded) {
+                $childrenSpecialty.slideUp();
+                $childrenCard.slideUp();
+            }
+            else {
+                $childrenSpecialty.slideDown();
+                $childrenCard.slideDown();
+            }
         };
 
         // Initialize the page.
