@@ -154,6 +154,21 @@ define([
             );
         },
 
+        removeProcedureProfileCardCategory: function (procedureProfileId, cardCategoryId, successCallback) {
+            opflowXhr.delete(
+                '/api/procedureprofile/procedureProfileCardCategory?' +
+                $.param(
+                    {
+                        procedureProfileId: procedureProfileId,
+                        cardCategoryId: cardCategoryId
+                    }
+                ),
+                {
+                },
+                successCallback
+            );
+        },
+
         getCategories: function(successCallback) {
             opflowXhr.get(
                 '/api/card/cardCategories',
@@ -172,12 +187,13 @@ define([
             );
         },
 
-        filterCardCategoryDetails: function (cardCategoryId, specialtyId, cardId, surgeonId, successCallback) {
+        filterCardCategoryDetails: function (cardCategoryId, specialtyId, procedureProfileId, cardId, surgeonId, successCallback) {
             opflowXhr.post(
                 '/api/card/cardCategoryDetails',
                 {
                     CardCategoryID: cardCategoryId,
                     SpecialtyID: specialtyId,
+                    ProcedureProfileID: procedureProfileId,
                     CardID: cardId,
                     SurgeonID: surgeonId,
                 },
@@ -236,6 +252,20 @@ define([
                 {
                     OpenQty: openQty,
                     HoldQty: holdQty
+                },
+                successCallback
+            );
+        },
+
+        addProcedureProfileCardCategory: function (procedureProfileId, cardCategoryId, successCallback) {
+            opflowXhr.put(
+                '/api/procedureprofile/procedureProfileCardCategory?' + $.param(
+                    {
+                        procedureProfileId: procedureProfileId,
+                        cardCategoryId: cardCategoryId
+                    }
+                ),
+                {
                 },
                 successCallback
             );

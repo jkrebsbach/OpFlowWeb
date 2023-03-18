@@ -28,10 +28,12 @@ define(['jquery',
             $('#filter-content').on('click', '#new-group-btn', createProcedureGroup);
 
             $('#search-list-target').on('click', '.add-specialty-btn', showAddSpecialty);
+            $('#search-list-target').on('click', '.add-procedure-profile-btn', showAddProcedureProfile);
             $('#search-list-target').on('click', '.add-card-btn', showAddCard);
             $('#search-list-target').on('click', '.add-category-btn', showAddCategory);
 
             $('#procedure-group-modal-pnl').on('click', '#save-specialty-btn', confirmAddSpecialty);
+            $('#procedure-group-modal-pnl').on('click', '#save-procedure-profile-btn', confirmAddProcedureProfile);
             $('#procedure-group-modal-pnl').on('click', '#save-card-btn', confirmAddCard);
             $('#procedure-group-modal-pnl').on('click', '#filter-card-btn', filterCardList);
             $('#procedure-group-modal-pnl').on('click', '.card-filter-all-chk', toggleCardListCheckAll);
@@ -40,6 +42,7 @@ define(['jquery',
 
             $('#search-list-target').on('click', '.remove-group-btn', removeCardCategory);
             $('#search-list-target').on('click', '.remove-specialty-btn', removeSpecialty);
+            $('#search-list-target').on('click', '.remove-procedure-profile-btn', removeProcedureProfile);
             $('#search-list-target').on('click', '.remove-card-btn', removeCard);
 
             $('#search-list-target').on('click', '.category-row .toggle', toggleCategory);
@@ -93,11 +96,12 @@ define(['jquery',
 
             var cardCategoryId = $('#procedure-group').val();
             var specialtyId = $('#specialty').val();
+            var procedureProfileId = $('#procedure-profile').val();
             var cardId = $('#card').val();
             var surgeonId = $('#surgeon').val();
 
             $('#please-wait-modal').modal('show');
-            cards.filterCardCategoryDetails(cardCategoryId, specialtyId, cardId, surgeonId, function (data) {
+            cards.filterCardCategoryDetails(cardCategoryId, specialtyId, procedureProfileId, cardId, surgeonId, function (data) {
                 $('#please-wait-modal').modal('hide');
 
                 $('#search-list-target').html(compiledListTemplate(data));
@@ -117,6 +121,21 @@ define(['jquery',
             $('#save-specialty-btn').data('card-category', cardCategoryId);
 
             $('#add-specialty-modal').modal('show');
+        };
+
+        var showAddProcedureProfile = function (e) {
+            e.preventDefault();
+
+            $tr = $(this).closest('tr');
+
+            var cardCategoryId = $tr.data('card-category');
+            var name = $tr.data('name');
+
+            $('#add-procedure-profile-modal').find('.modal-title').html(`Add OPP to Procedure Group ${name}`);
+
+            $('#save-procedure-profile-btn').data('card-category', cardCategoryId);
+
+            $('#add-procedure-profile-modal').modal('show');
         };
 
         var showAddCard = function (e) {
@@ -158,6 +177,19 @@ define(['jquery',
                 filterProcedureGroup(e);
             });
         };
+
+        var confirmAddProcedureProfile = function (e) {
+            e.preventDefault();
+
+            var cardCategoryId = $(this).data('card-category');
+            var procedureProfileId = $('#add-procedure-profile-modal .procedure-profile-select').val();
+
+            $('#add-procedure-profile-modal').modal('hide');
+            $('#please-wait-modal').modal('show');
+            cards.addProcedureProfileCardCategory(procedureProfileId, cardCategoryId, function (data) {
+                filterProcedureGroup(e);
+            });
+        }
 
         var confirmAddCard = function (e) {
             e.preventDefault();
@@ -264,6 +296,22 @@ define(['jquery',
             });
         };
 
+        var removeProcedureProfile = function (e) {
+            e.preventDefault();
+
+            var $tr = $(this).closest('tr');
+            var procedureProfileId = $tr.data('procedure-profile');
+            var cardCategoryId = $tr.data('card-category');
+
+            var proceed = confirm('Remove this OPP from procedure group?');
+            if (!proceed) return;
+
+            $('#please-wait-modal').modal('show');
+            cards.removeProcedureProfileCardCategory(procedureProfileId, cardCategoryId, function (data) {
+                filterProcedureGroup(e);
+            });
+        };
+
         var removeCard = function (e) {
             e.preventDefault();
 
@@ -285,10 +333,7 @@ define(['jquery',
 
             var id = $tr.data('card-category');
             var expanded = $dom.data('e') == 1;
-            var $childrenSpecialty = $('#search-list-target').find('.specialty-row').filter(function () {
-                return $(this).data("card-category") == id;
-            });
-            var $childrenCard = $('#search-list-target').find('.read-row').filter(function () {
+            var $detailRows = $('#search-list-target').find('.detail-row').filter(function () {
                 return $(this).data("card-category") == id;
             });
 
@@ -296,12 +341,10 @@ define(['jquery',
             $dom.toggleClass('fa-arrow-right').toggleClass('fa-arrow-down');
 
             if (expanded) {
-                $childrenSpecialty.slideUp();
-                $childrenCard.slideUp();
+                $detailRows.slideUp();
             }
             else {
-                $childrenSpecialty.slideDown();
-                $childrenCard.slideDown();
+                $detailRows.slideDown();
             }
         };
 

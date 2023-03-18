@@ -16,6 +16,14 @@
         </select>
     </div>
     <div class="col-sm-2" style="text-align: right;">
+        OPP
+        <select id="procedure-profile" class="select2" multiple="multiple">
+            {{#each ProcedureProfiles}}
+            <option value="{{ProcedureProfileID}}">{{ProcedureProfileName}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <div class="col-sm-2" style="text-align: right;">
         Card
         <select id="card" class="card-select" multiple="multiple">
         </select>
