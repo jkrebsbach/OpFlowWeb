@@ -174,6 +174,18 @@ define([
                 );
             },
 
+            deleteProcedureProfileCard: function (procedureProfileId, cardId, successCallback) {
+                opflowXhr.delete(
+                    '/api/procedureProfile/procedureProfileCard?' + $.param({
+                        ProcedureProfileID: procedureProfileId,
+                        CardID: cardId
+                    }),
+                    {
+                    },
+                    successCallback
+                );
+            },
+
             deleteProcedureProfileFlowStep: function (procedureProfileId, stepId, successCallback) {
                 opflowXhr.delete(
                     '/api/procedureProfile/procedureProfileStep?' + $.param({
@@ -307,6 +319,18 @@ define([
                         CardID: cardId
                     }),
                     {
+                    },
+                    successCallback
+                );
+            },
+
+            updateProcedureProfileCardList: function (procedureProfileId, cardId, successCallback) {
+                opflowXhr.post(
+                    '/api/procedureProfile/procedureProfileCardList?' + $.param({
+                        ProcedureProfileID: procedureProfileId
+                    }),
+                    {
+                        CardID: cardId
                     },
                     successCallback
                 );

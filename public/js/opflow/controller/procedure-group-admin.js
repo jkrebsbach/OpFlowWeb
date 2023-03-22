@@ -8,13 +8,14 @@ define(['jquery',
     'datepicker',
     'select2',
     'opflow/model/cards',
+    'opflow/model/procedure-profile',
     'opflow/model/specialty',
     'opflow/model/item-rationalization',
     'text!opflow/view/procedure-group-admin/app-content-header.html',
     'text!opflow/view/procedure-group-admin/modal-template.html',
     'text!opflow/view/procedure-group-admin/card-search-list.html',
     'text!opflow/view/procedure-group-admin/list.html'],
-    function ($, hbr, moment, lodash, datepicker, select2, cards, specialty, itemRationalization,
+    function ($, hbr, moment, lodash, datepicker, select2, cards, procedureProfile, specialty, itemRationalization,
         headerTemplate, modalTemplate, cardSearchListTemplate, listTemplate) {
 
         var compiledHeaderTemplate = hbr.compile(headerTemplate);
@@ -29,6 +30,7 @@ define(['jquery',
 
             $('#search-list-target').on('click', '.add-specialty-btn', showAddSpecialty);
             $('#search-list-target').on('click', '.add-procedure-profile-btn', showAddProcedureProfile);
+            $('#search-list-target').on('click', '.add-pp-card-btn', showAddProcedureProfileCard);
             $('#search-list-target').on('click', '.add-card-btn', showAddCard);
             $('#search-list-target').on('click', '.add-category-btn', showAddCategory);
 
@@ -44,6 +46,7 @@ define(['jquery',
             $('#search-list-target').on('click', '.remove-specialty-btn', removeSpecialty);
             $('#search-list-target').on('click', '.remove-procedure-profile-btn', removeProcedureProfile);
             $('#search-list-target').on('click', '.remove-card-btn', removeCard);
+            $('#search-list-target').on('click', '.remove-pp-card-btn', removeProcedureProfileCard);
 
             $('#search-list-target').on('click', '.category-row .toggle', toggleCategory);
 
@@ -138,6 +141,24 @@ define(['jquery',
             $('#add-procedure-profile-modal').modal('show');
         };
 
+        var showAddProcedureProfileCard = function (e) {
+            e.preventDefault();
+
+            $tr = $(this).closest('tr');
+
+            var procedureProfileId = $tr.data('procedure-profile');
+            var name = $tr.data('name');
+            $('#save-card-btn').data('procedure-profile', procedureProfileId);
+            $('#save-card-btn').data('mode', 'pp');
+
+            $('#add-card-modal').find('.modal-title').html(`Add Card to OPP ${name}`);
+
+            $('#add-card-modal').modal('show');
+            $('#filter-card-pnl').html('');
+
+            setupCardPicker($('#add-card-modal .card-select'));
+        };
+
         var showAddCard = function (e) {
             e.preventDefault();
 
@@ -146,6 +167,7 @@ define(['jquery',
             var cardCategoryId = $tr.data('card-category');
             var name = $tr.data('name');
             $('#save-card-btn').data('card-category', cardCategoryId);
+            $('#save-card-btn').data('mode', 'cc');
 
             $('#add-card-modal').find('.modal-title').html(`Add Card to Procedure Group ${name}`);
 
@@ -195,6 +217,8 @@ define(['jquery',
             e.preventDefault();
 
             var cardCategoryId = $(this).data('card-category');
+            var procedureProfileId = $(this).data('procedure-profile');
+            var mode = $(this).data('mode');
             var cardId = $('#add-card-modal .card-select').val();
 
             if (cardId == null) cardId = [];
@@ -213,9 +237,15 @@ define(['jquery',
 
             $('#add-card-modal').modal('hide');
             $('#please-wait-modal').modal('show');
-            itemRationalization.insertCardCategoryXRef(cardCategoryId, cardId, function (data) {
-                filterProcedureGroup(e);
-            });
+            if (mode == 'pp') {
+                procedureProfile.updateProcedureProfileCardList(procedureProfileId, cardId, function (data) {
+                    filterProcedureGroup(e);
+                });
+            } else {
+                itemRationalization.insertCardCategoryXRef(cardCategoryId, cardId, function (data) {
+                    filterProcedureGroup(e);
+                });
+            }
         };
 
         var filterCardList = function (e) {
@@ -308,6 +338,22 @@ define(['jquery',
 
             $('#please-wait-modal').modal('show');
             cards.removeProcedureProfileCardCategory(procedureProfileId, cardCategoryId, function (data) {
+                filterProcedureGroup(e);
+            });
+        };
+
+        var removeProcedureProfileCard = function (e) {
+            e.preventDefault();
+
+            var $tr = $(this).closest('tr');
+            var procedureProfileId = $tr.data('procedure-profile');
+            var cardId = $tr.data('card');
+
+            var proceed = confirm('Remove this card from OPP?');
+            if (!proceed) return;
+
+            $('#please-wait-modal').modal('show');
+            procedureProfile.deleteProcedureProfileCard(procedureProfileId, cardId, function (data) {
                 filterProcedureGroup(e);
             });
         };
