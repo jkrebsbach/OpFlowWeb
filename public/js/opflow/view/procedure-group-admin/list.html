@@ -60,66 +60,40 @@
         </tr>
         {{/each}}
         {{#each this.ProcedureProfiles}}
-    <tr class="collapse detail-row" data-procedure-profile="{{ProcedureProfileID}}"
-        data-card-category="{{CardCategoryID}}"
-        data-name="{{ProcedureProfileName}}">
-        <td colspan="2"></td>
-        <td>
-            {{ProcedureProfileName}}
-        </td>
-        <td></td>
-        <td>
-            <button class="btn btn-success add-pp-card-btn">Add OPP Card</button>
-        </td>
-        <td>
-            <button class="btn btn-danger remove-procedure-profile-btn">Remove OPP</button>
-        </td>
-    </tr>
-        {{#each this.Cards}}
-        <tr class="collapse detail-row"
-            data-card="{{CardID}}"
-            data-procedure-profile="{{ProcedureProfileID}}"
-            data-card-category="{{CardCategoryID}}">
-            <td colspan="3"></td>
-            <td>
-                {{this.CardDescription}}
-            </td>
-            <td>
-                {{this.SurgeonName}}
-            </td>
-            <td>
-                <button class="btn btn-danger remove-pp-card-btn">Remove Card</button>
-            </td>
-        </tr>
+            <tr class="collapse detail-row" data-procedure-profile="{{ProcedureProfileID}}"
+                data-card-category="{{CardCategoryID}}"
+                data-name="{{ProcedureProfileName}}">
+                <td colspan="2"></td>
+                <td>
+                    {{ProcedureProfileName}}
+                </td>
+                <td></td>
+                <td>
+                    <button class="btn btn-success add-pp-card-btn">Add OPP Card</button>
+                </td>
+                <td>
+                    <button class="btn btn-danger remove-procedure-profile-btn">Remove OPP</button>
+                </td>
+            </tr>
+            {{#each this.Cards}}
+            <tr class="collapse detail-row"
+                data-card="{{CardID}}"
+                data-procedure-profile="{{ProcedureProfileID}}"
+                data-card-category="{{CardCategoryID}}">
+                <td colspan="3"></td>
+                <td>
+                    {{this.CardDescription}}
+                </td>
+                <td>
+                    {{this.SurgeonName}}
+                </td>
+                <td>
+                    <button class="btn btn-danger remove-pp-card-btn">Remove Card</button>
+                </td>
+            </tr>
+            {{/each}}
         {{/each}}
-        {{/each}}
-        <tr class="collapse detail-row" data-card-category="{{CardCategoryID}}">
-            <td colspan="6">
-                CARDS MAPPED TO PROCEDURE GROUP
-            </td>
-        </tr>
-        {{#each this.Cards}}
-        <tr class="collapse detail-row"
-            data-id="{{CardCategoryXRefID}}"
-            data-card="{{CardID}}"
-            data-specialty="{{SpecialtyID}}"
-            data-card-category="{{CardCategoryID}}">
-            <td colspan="3"></td>
-            <td>
-                {{this.CardDescription}}
-            </td>
-            <td>
-                {{this.SurgeonName}}
-            </td>
-            <td>
-                {{#ifvalue CardCategoryID value=-1}}
-                <button class="btn btn-success add-category-btn">Assign Category</button>
-                {{else}}
-                <button class="btn btn-danger remove-card-btn">Remove Card</button>
-                {{/ifvalue}}
-            </td>
-        </tr>
-        {{/each}}
+
         {{/each}}
     </tbody>
 </table>
