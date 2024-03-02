@@ -71,6 +71,11 @@
             <th>
                 Item Name
             </th>
+            {{#ifvalue ItemType value='INSTRUMENT'}}
+            <th>
+                Inst Nbr
+            </th>
+            {{/ifvalue}}
             {{#ifvalue ItemType value='SUPPLY'}}
             <th>
                 Opened at Setup
@@ -125,6 +130,11 @@
                 - {{this.ProductNbr}}
                 {{/if}}
             </td>
+            {{#ifvalue ../ItemType value='INSTRUMENT'}}
+            <td class="col col-1">
+                {{this.ProductNbr}}
+            </td>
+            {{/ifvalue}}
             {{#ifvalue ../ItemType value='SUPPLY'}}
             <td>
                 <input class="slider qty-setup"
