@@ -5,7 +5,6 @@ define([
     'jquery',
     'handlebars',
     'slider',
-    'opflow/controller/surgeon-preferences-partial',
     'opflow/controller/tray-rationalization-partial',
     'opflow/controller/communicator-partial',
     'opflow/model/item',
@@ -25,12 +24,11 @@ define([
     'text!opflow/view/counts/consolidation-template.html',
     'text!opflow/view/counts/usage-slider-template.html',
     'text!opflow/view/counts/case-counts-assign-profile.html',
-    'text!opflow/view/counts/counts-select-approval.html',
     'text!opflow/view/counts/surgery-metric-template.html',
-    'text!opflow/view/tray-rationalization/tray-audit-search-modal.html',
-    'text!opflow/view/tray-rationalization/tray-approval-template.html'
+    'text!opflow/view/counts/supplemental-procedure-template.html',
+    'text!opflow/view/tray-rationalization/tray-audit-search-modal.html'
 ], function ($, hbr, slider,
-        surgeonPreferencesPartial, trayRationalizationPartial, communicatorPartial,
+        trayRationalizationPartial, communicatorPartial,
         item, cards, flows, itemRationalization, surgery, trayRationalization,
     newItemModalTemplate,
     countsModals,
@@ -43,10 +41,9 @@ define([
     consolidationTemplate,
     usageSliderTemplate,
     traySchedulingAssignProfile,
-    countApprovalTemplate,
-        surgeryMetricTemplate,
-    auditSearchModal,
-    approvalTemplate) {
+    surgeryMetricTemplate,
+    supplementalProcedureTemplate,
+    auditSearchModal) {
 
         var surgeryId = window.currentSurgeryId();
 
@@ -70,9 +67,8 @@ define([
         var compiledUsageSlider = hbr.compile(usageSliderTemplate);
         var compiledTraySchedulingAssignProfile = hbr.compile(traySchedulingAssignProfile);
         var compiledAuditSearch = hbr.compile(auditSearchModal);
-        var compiledCountApprovalTemplate = hbr.compile(countApprovalTemplate);
-        var compiledApprovalTemplate = hbr.compile(approvalTemplate);
-        var compiledSurgeryMetricTemplate = hbr.compile(surgeryMetricTemplate);
+    var compiledSurgeryMetricTemplate = hbr.compile(surgeryMetricTemplate);
+    var compiledSupplementalProcedureTemplate = hbr.compile(supplementalProcedureTemplate);
 
         var reloadCountsModal = null;
 
@@ -169,15 +165,14 @@ define([
         $('#content-flow-steps').on('click', '.flow-step', showFlowStepEdit);
         $('#step-edit-modal').on('click', '#step-edit-btn', updateFlowStepEnd);
 
-        $('#approval').on('change', '#count-approval-select', function (e) {
-            loadTrayRationalizationApproval($(this).val());
-        });
-
         $('#case-profile-modal').on('click', '#save-schedule-btn', assignCaseProfile);
 
         $('#card-btn').on('click', surgeryCardEdit);
         $('#tray-schedule-btn').on('click', trayAuditSelect);
         $('#surgeon-card-modal').on('click', '#save-card-btn', saveSurgeryCard);
+        $('#supplemental-procedure').on('click', '.supplemental-proc-btn', showSupplementalCardModal);;
+        $('#supplemental-procedure').on('click', '.remove-supp-proc-btn', removeSupplementalCard);
+        $('#supplemental-card-modal').on('click', '#save-supplemental-card-btn', addSupplementalCard);
 
         $('#consolidation').on('click', '.edit-btn', function (e) {
             e.preventDefault();
@@ -262,8 +257,7 @@ define([
 
         trayRationalization.getTrayRationalization(function (data) {
             $('#tray-audit-modal').html(compiledAuditSearch(data));
-            $('#approval').html(compiledCountApprovalTemplate(data));
-
+            
             trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, reloadCounts);
 
             surgery.getTrayAudits(surgeryId,
@@ -768,22 +762,6 @@ define([
             $('select.new-tray-select').select2({ width: '300px' });
         };
 
-        var loadTrayRationalizationApproval = function (proposedTrayId) {
-            $('.configure-tray-select').val(proposedTrayId);
-            
-            $('#please-wait-modal').modal('show');
-            trayRationalization.getManageProposedTray(proposedTrayId, null, function (data) {
-                var summaryData = data; // TODO: fix this
-
-                trayRationalization.trayRationalizationDetail(proposedTrayId, 'I', null, function (detail) {
-                    $('#please-wait-modal').modal('hide');
-
-                    summaryData.Detail = detail;
-                    $('#tray-approval').html(compiledApprovalTemplate(summaryData));
-                });
-            });
-        };
-
         var assignCaseProfile = function (e) {
             e.preventDefault();
 
@@ -1264,7 +1242,26 @@ define([
                 $('#please-wait-modal').modal('hide');
                 $modal.modal('show');
             });
-        };
+    };
+    var showSupplementalCardModal = function (e) {
+        e.preventDefault();
+        var $modal = $('#supplemental-card-modal');
+        var $card = $modal.find('#supplemental-card');
+
+        var surgeonId = $(this).data('id');
+        $('#please-wait-modal').modal('show');
+
+        $card.empty();
+        cards.search(null, surgeonId, null, null, null, function (data) {
+            $.each(data, function (index, card) {
+                $card.append($('<option></option>').val(card.CardID)
+                    .html(card.CardDescription));
+            });
+
+            $('#please-wait-modal').modal('hide');
+            $modal.modal('show');
+        });
+    }
         var trayAuditSelect = function (e) {
             e.preventDefault();
 
@@ -1280,7 +1277,34 @@ define([
                 $modal.modal('hide');
                 reloadCounts();
             });
-        };
+    };
+    var addSupplementalCard = function (e) {
+        e.preventDefault();
+
+        var $modal = $('#supplemental-card-modal');
+        var cardId = $modal.find('#supplemental-card').val();
+
+        surgery.addSupplementalCard(surgeryId, cardId, function (data) {
+            $modal.modal('hide');
+            reloadCounts();
+        });
+    };
+    var removeSupplementalCard = function (e) {
+        e.preventDefault();
+
+        var proceed = confirm('Remove this supplemental procedure?');
+
+        if (!proceed)
+            return;
+
+
+        var $item = $(this).closest('tr');
+        var cardId = $item.data('card');
+
+        surgery.deleteSupplementalCard(surgeryId, cardId, function (data) {
+            reloadCounts();
+        });
+    };
         var saveProfileQuestions = function (e) {
             var questions = new Array();
             $.each($('.case-profile-answer').find('.tray-question'), function (idx, dom) {
@@ -1410,7 +1434,7 @@ define([
                     surgery.map(data.Surgery);
 
                     flowSteps = data.FlowSteps;
-                    surgeonPreferencesPartial.init(surgery.CardID);
+                    //surgeonPreferencesPartial.init(surgery.CardID);
 
                     // reset sliders
                     slidersObjects = {};
@@ -1425,6 +1449,8 @@ define([
                     setupTab($('#room-items'), { ItemType: 'ROOM', Items: data.Room, HideTrayOpened: true });
                     
                     $('#sutures').html(compiledSutureCountsTemplate(data));
+
+                    $('#supplemental-procedure').html(compiledSupplementalProcedureTemplate(data));
 
                     setupTab($('#instruments'), { ItemType: 'INSTRUMENT', Items: data.Instruments, HideTrayOpened: true });
 

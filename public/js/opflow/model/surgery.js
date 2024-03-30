@@ -453,6 +453,32 @@ define(['jquery', 'opflow/model/opflowxhr'], function($, opflowXhr) {
             );
         },
 
+        addSupplementalCard: function (surgeryId, cardId, successCallback) {
+            opflowXhr.post(
+                '/api/surgery/surgeryCard?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        cardId: cardId
+                    }
+                ),
+                {},
+                successCallback
+            );
+        },
+
+        deleteSupplementalCard: function (surgeryId, cardId, successCallback) {
+            opflowXhr.delete(
+                '/api/surgery/surgeryCard?' + $.param(
+                    {
+                        surgeryId: surgeryId,
+                        cardId: cardId
+                    }
+                ),
+                {},
+                successCallback
+            );
+        },
+
         assignFlow: function(surgeryId, flowId, successCallback)
         {
             opflowXhr.post(
