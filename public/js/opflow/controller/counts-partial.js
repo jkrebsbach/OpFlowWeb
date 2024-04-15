@@ -70,7 +70,8 @@ define([
     var compiledSurgeryMetricTemplate = hbr.compile(surgeryMetricTemplate);
     var compiledSupplementalProcedureTemplate = hbr.compile(supplementalProcedureTemplate);
 
-        var reloadCountsModal = null;
+    var reloadCountsModal = null;
+    var surgeons = null;
 
     var init = function (_reloadCountsModal) {
         tabOpen = true;
@@ -172,6 +173,9 @@ define([
         $('#surgeon-card-modal').on('click', '#save-card-btn', saveSurgeryCard);
         $('#supplemental-procedure').on('click', '.supplemental-proc-btn', showSupplementalCardModal);;
         $('#supplemental-procedure').on('click', '.remove-supp-proc-btn', removeSupplementalCard);
+
+        $('#supplemental-card-modal').on('change', '#supplemental-specialty', updateSupplementalSpecialty);
+        $('#supplemental-card-modal').on('change', '#supplemental-surgeon', updateSupplementalSurgeon);
         $('#supplemental-card-modal').on('click', '#save-supplemental-card-btn', addSupplementalCard);
 
         $('#consolidation').on('click', '.edit-btn', function (e) {
@@ -259,6 +263,16 @@ define([
             $('#tray-audit-modal').html(compiledAuditSearch(data));
             
             trayRationalizationPartial.init(data.Specialties, data.Trays, data.Surgeons, data.Questions, reloadCounts);
+
+            var $suppSpecialties = $('#supplemental-specialty');
+            $suppSpecialties.empty();
+            $.each(data.Specialties, function (idx, specialty) {
+                $suppSpecialties.append($('<option></option>').val(specialty.SpecialtyID)
+                    .html(specialty.SpecialtyName));
+            });
+
+            surgeons = data.Surgeons;
+            loadSuppSurgeons($suppSpecialties.val());
 
             surgery.getTrayAudits(surgeryId,
                 function (data) {
@@ -1243,25 +1257,6 @@ define([
                 $modal.modal('show');
             });
     };
-    var showSupplementalCardModal = function (e) {
-        e.preventDefault();
-        var $modal = $('#supplemental-card-modal');
-        var $card = $modal.find('#supplemental-card');
-
-        var surgeonId = $(this).data('id');
-        $('#please-wait-modal').modal('show');
-
-        $card.empty();
-        cards.search(null, surgeonId, null, null, null, function (data) {
-            $.each(data, function (index, card) {
-                $card.append($('<option></option>').val(card.CardID)
-                    .html(card.CardDescription));
-            });
-
-            $('#please-wait-modal').modal('hide');
-            $modal.modal('show');
-        });
-    }
         var trayAuditSelect = function (e) {
             e.preventDefault();
 
@@ -1278,11 +1273,63 @@ define([
                 reloadCounts();
             });
     };
+
+    var updateSupplementalSpecialty = function (e) {
+        var $suppSpecialty = $(e.target);
+        loadSuppSurgeons($suppSpecialty.val());
+    }
+
+    var loadSuppSurgeons = function (specialtyId) {
+        var $supSurgeons = $('#supplemental-surgeon');
+        $supSurgeons.empty();
+        $.each(surgeons, function (idx, surgeon) {
+            if (surgeon.SpecialtyID != specialtyId) return;
+
+            $supSurgeons.append($('<option></option>').val(surgeon.UserID)
+                .html(surgeon.LastName + ', ' + surgeon.FirstName));
+        });
+    }
+
+    var updateSupplementalSurgeon = function (e) {
+        showSupplementalCardModal(e);
+    }
+
+    var showSupplementalCardModal = function (e) {
+        e.preventDefault();
+        var $modal = $('#supplemental-card-modal');
+        var $card = $modal.find('#supplemental-card');
+
+        var $suppSurgeon = $('#supplemental-surgeon');
+        var surgeonId = $suppSurgeon.val();
+
+        $card.empty();
+        if (surgeonId == undefined || surgeonId == '') {
+            $modal.modal('show');
+            return;
+        };
+
+        $('#please-wait-modal').modal('show');
+        cards.search(null, surgeonId, null, null, null, function (data) {
+            $.each(data, function (index, card) {
+                $card.append($('<option></option>').val(card.CardID)
+                    .html(card.CardDescription));
+            });
+
+            $('#please-wait-modal').modal('hide');
+            $modal.modal('show');
+        });
+    }
+
     var addSupplementalCard = function (e) {
         e.preventDefault();
 
         var $modal = $('#supplemental-card-modal');
         var cardId = $modal.find('#supplemental-card').val();
+
+        if (cardId == undefined || cardId == '') {
+            alert('No card selected');
+            return;
+        }
 
         surgery.addSupplementalCard(surgeryId, cardId, function (data) {
             $modal.modal('hide');
