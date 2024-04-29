@@ -270,7 +270,6 @@ define(['jquery',
         $('#audit-summary').on('click', '.audit-summary-row', loadAuditSurgery);
         $('#audit-summary').on('click', '#summary-audit-export-btn', summaryAuditExport);
         $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
-        $('#tray-audit-summary-header').on('dp.change', '.datepicker', loadAuditSummary);
 
         $('#tray-change-pnl').on('click', '.tray-log-btn', downloadTrayProposalLog);
         $('#tray-change-pnl').on('click', '.show-edit-item', showHistoryEdit);
@@ -478,6 +477,9 @@ define(['jquery',
 
             $('#tray-audit-summary-header .select2').select2({ width: '400px' })
                 .on('change', loadAuditSummary);
+
+            $('#tray-audit-summary-header')
+                .on('dp.change', '.datepicker', loadAuditSummary);
 
             $('#communication-history .select2').select2({ width: '400px' });
             $('#schedule-rule-pnl .select2').select2({ width: '400px' });
@@ -751,7 +753,7 @@ define(['jquery',
             var $proposed = $('.configure-tray-select');
             var proposedTrayId = $proposed.val();
 
-            if (proposedTrayId == null)
+            if (proposedTrayId == null || proposedTrayId == '')
                 return;
 
             $('.config-tray-name').text($proposed.find('option:selected').text());
