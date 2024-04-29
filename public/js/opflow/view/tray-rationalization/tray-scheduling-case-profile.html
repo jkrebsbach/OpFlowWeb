@@ -4,6 +4,7 @@
     </div>
     <div class="col-xs-4 old-profile">
         <select id="case-profile-select" class="form-control">
+            <option value="">--Please choose--</option>
             {{#each CaseProfiles}}
             <option value="{{CaseProfileID}}">{{CaseProfileName}}</option>
             {{/each}}

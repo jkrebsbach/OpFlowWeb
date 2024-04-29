@@ -487,11 +487,11 @@ define(['jquery',
             setupConfiguration();
             setupScheduleRuleFilters(data.Rules);
 
-            loadCaseProfile();
-            loadTrayGroup();
-            loadOrgPhotos();
-            loadVenn();
-            loadAuditSummary();
+            //loadCaseProfile();
+            //loadTrayGroup();
+            //loadOrgPhotos();
+            //loadVenn();
+            //loadAuditSummary();
         });
     };
 
