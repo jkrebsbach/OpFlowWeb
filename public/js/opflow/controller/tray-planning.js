@@ -36,14 +36,13 @@ define(['jquery',
         var specialties;
         var cardCategories;
         var procProfiles;
-        var cptCodes;
         var trays;
         var instrumentCategories;
         var instrumentTypes;
-        var instruments;
         var _initialized = false;
         
-        var init = function (specialtyParam, cardCategoryParam, procProfileParam, cptCodeParam, trayParam, instrumentCategoryParam, instrumentTypeParam, instrumentParam) {
+        var init = function (specialtyParam, cardCategoryParam, procProfileParam, 
+            trayParam, instrumentCategoryParam, instrumentTypeParam) {
             if (_initialized) // prevent firing twice
                 return;
 
@@ -65,11 +64,9 @@ define(['jquery',
             specialties = specialtyParam;
             cardCategories = cardCategoryParam;
             procProfiles = procProfileParam;
-            cptCodes = cptCodeParam;
             trays = trayParam;
             instrumentCategories = instrumentCategoryParam;
             instrumentTypes = instrumentTypeParam;
-            instruments = instrumentParam;
         
             $('#new-tray-plan-modal').on('click', '#new-tray-plan-btn', createTrayPlan);
 
@@ -87,8 +84,6 @@ define(['jquery',
             context.Specialties = specialties;
             context.CardCategories = cardCategories;
             context.ProcedureProfiles = procedureProfiles;
-            context.CptCodes = cptCodes;
-            context.Instruments = instruments;
             context.SourceTrays = trays;
             context.InstrumentCategories = instrumentCategories;
             context.InstrumentTypes = instrumentTypes;

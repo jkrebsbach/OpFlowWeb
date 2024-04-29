@@ -271,6 +271,8 @@ define(['jquery',
         $('#audit-summary').on('click', '#summary-audit-export-btn', summaryAuditExport);
         $('#tray-audit-summary-header').on('change', '.audit-summary-filter', loadAuditSummary);
 
+        $('#tray-planning').on('click', '#btn-tray-planning-init', initializeTrayPlanning);
+
         $('#tray-change-pnl').on('click', '.tray-log-btn', downloadTrayProposalLog);
         $('#tray-change-pnl').on('click', '.show-edit-item', showHistoryEdit);
         $('#tray-change-pnl').on('click', '.save-edit-item', saveHistoryEdit);
@@ -414,8 +416,6 @@ define(['jquery',
             data.VendorTrays = vendorTrays;
 
             trayRationalizationPartial.init(specialties, trays, surgeons, questions, refreshPage);
-            trayPlanning.init(specialties, cardCategories, procedureProfiles, data.CptCodes,
-                trays, categories, types, data.Instruments);
             loadConfigHeader();
 
             $('#dashboard-header').html(compiledDashboardHeader(data)).find('.select2').select2({ width: '400px' });
@@ -496,6 +496,14 @@ define(['jquery',
             //loadAuditSummary();
         });
     };
+
+        var initializeTrayPlanning = function (e) {
+            $('#please-wait-modal').modal('show');
+
+            trayPlanning.init(specialties, cardCategories, procedureProfiles, 
+                trays, categories, types);
+
+        }
 
         var deleteTrayProposal = function(e) {
             e.preventDefault();
