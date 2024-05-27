@@ -39,7 +39,8 @@ define(['jquery',
     'text!opflow/view/tray-rationalization/export-csv-modal-template.html',
     'text!opflow/view/tray-rationalization/report-modal-template.html',
         'text!opflow/view/tray-implementation/implementation-grid.html',
-        'text!opflow/view/tray-implementation/consolidation-plan.html',
+    'text!opflow/view/tray-implementation/consolidation-plan.html',
+    'text!opflow/view/tray-implementation/consolidation-plan-modal-template.html',
         'text!opflow/view/tray-implementation/tray-communication.html',
         'text!opflow/view/tray-implementation/org-chart.html',
         'text!opflow/view/tray-implementation/communication-header.html',
@@ -77,7 +78,7 @@ define(['jquery',
         detailHeadertemplate, detailListTemplate, detailAdditionalTemplate, vennHeaderTemplate, vennListTemplate, 
         auditListTemplate, countListTemplate, countDashboardTemplate, approvalTemplate, auditSearchModal, 
         auditSummaryHeader, auditSummaryListTemplate, comparableInstrumentModal, exportCsvModal, reportModal,
-        trayImplementationGrid, consolidationPlan, implementationCommunication, implementationOrganization,
+        trayImplementationGrid, consolidationPlan, consolidationPlanModalTemplate, implementationCommunication, implementationOrganization,
         implementationCommunicationHeader, implementationCommunicationSummary, implementationModal,
         trayChangeTemplate,
         traySchedulingModal, traySchedulingModalTemplate, traySchedulingTemplate,
@@ -117,6 +118,7 @@ define(['jquery',
 
         var compiledImplementationGrid = hbr.compile(trayImplementationGrid);
         var compiledConsolidationPlan = hbr.compile(consolidationPlan);
+        var compiledConsolidationPlanModalTemplate = hbr.compile(consolidationPlanModalTemplate);
         var compiledImplementationCommunication = hbr.compile(implementationCommunication);
         var compiledImplementationOrganization = hbr.compile(implementationOrganization);
         var compiledCommunicationHeader = hbr.compile(implementationCommunicationHeader);
@@ -315,7 +317,8 @@ define(['jquery',
         $('#communication-history').on('click', '.save-communication-btn', saveCommunicationComments);
         $('#communication-history').on('click', '#new-communication-btn', newCommunication);
         $('#implementation-modal-pnl').on('click', '.save-history-btn', saveCommunicationHistory);
-        $('#consolidation-plan').on('click', '#consolidation-plan-btn', saveConsolidationPlan);
+        $('#consolidation-plan').on('click', '.consolidation-plan-btn', editConsolidationPlan);
+        $('#consolidation-plan-modal').on('click', '.save-consolidation-plan-btn', saveConsolidationPlan);
         $('#tray-count').on('click', '.add-case-btn', showSearchCountCaseDashboard);
 
         $('#export-csv-modal').on('click', '.export-configuration-btn', exportTrayConfiguration);
@@ -435,6 +438,7 @@ define(['jquery',
 
             $('#implementation-process').html(compiledImplementationGrid(data));
             $('#consolidation-plan').html(compiledConsolidationPlan(data));
+            $('#consolidation-plan-modal').html(compiledConsolidationPlanModalTemplate(data));
             $('#communication-role').html(compiledImplementationCommunication(data));
             $('#communication-org').html(compiledImplementationOrganization(data));
             $('#communication-history').html(compiledCommunicationHeader(data));
@@ -2085,24 +2089,52 @@ define(['jquery',
             });
         };
 
+        var editConsolidationPlan = function (e) {
+            e.preventDefault();
+
+            var $modal = $('#consolidation-plan-modal');
+            var phase = $modal.find('.history-phase').val();
+
+            var $tr = $(e.target).closest('tr');
+            var trayName = $tr.data('name');
+            var trayProposalId = $tr.data('id');
+
+            $('#consolidation-plan-tray-name').html(`Tray Name: ${trayName}`);
+            $('#tray-consolidation-proposal-id').val(trayProposalId);
+            $('.level-1-instances').val('');
+            $('.level-2-instances').val('');
+            $('.level-3-instances').val('');
+            $('.level-1-target').val('');
+            $('.level-2-target').val('');
+            $('.level-3-target').val('');
+            
+            $modal.modal('show');
+        };
+
         var saveConsolidationPlan = function () {
             var proposals = new Array();
-            $.each($('.consolidation-plan-row'), function (idx, dom) {
-                var $proposal = $(dom);
 
-                proposals.push({
-                    TrayProposalID: $proposal.data('id'),
-                    Level1Target: $proposal.find('.level-1-target').val(),
-                    Level1Instances: $proposal.find('.level-1-instances').val(),
-                    Level2Target: $proposal.find('.level-2-target').val(),
-                    Level2Instances: $proposal.find('.level-2-instances').val(),
-                    Level3Target: $proposal.find('.level-3-target').val(),
-                    Level3Instances: $proposal.find('.level-3-instances').val()
-                });
+            var $proposal = $('#consolidation-plan-modal');
+
+            var trayProposalId = $('#tray-consolidation-proposal-id').val();
+
+            proposals.push({
+                TrayProposalID: trayProposalId,
+                Level1Target: $proposal.find('.level-1-target').val(),
+                Level1Instances: $proposal.find('.level-1-instances').val(),
+                Level2Target: $proposal.find('.level-2-target').val(),
+                Level2Instances: $proposal.find('.level-2-instances').val(),
+                Level3Target: $proposal.find('.level-3-target').val(),
+                Level3Instances: $proposal.find('.level-3-instances').val()
             });
 
+            $proposal.modal('hide');
+            $('#please-wait-modal').modal('show');
+
             trayRationalization.updateConsolidationPlan(proposals, function (data) {
+                $('#please-wait-modal').modal('hide');
                 alert('Saved');
+                location.reload();
             });
         };
 
