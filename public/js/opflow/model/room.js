@@ -59,6 +59,16 @@ define(['jquery', 'opflow/model/opflowxhr'], function ($, opflowXhr) {
             );
         },
 
+        createRoomGroup: function (description, successCallback) {            
+            opflowXhr.post(
+                '/api/room/roomGroup?',
+                {
+                    RoomGroupDescription: description,
+                },
+                successCallback
+            );
+        },
+
         /**
          * Passes a list of room groups to the success callback.
          * @param successCallback

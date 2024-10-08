@@ -8,12 +8,15 @@ define(['jquery',
         'opflow/model/users',
         'opflow/model/room',  
         'text!opflow/view/room-admin/app-content-header.html', 
-        'text!opflow/view/room-admin/list.html' ], 
-    function($, hbr, moment, datepicker, users, room, template, listTemplate) {
+    'text!opflow/view/room-admin/list.html',
+    'text!opflow/view/room-admin/room-group-template.html' ], 
+    function($, hbr, moment, datepicker, users, room, template, listTemplate, roomGroupTemplate) {
 
-    
-    var groups = null;
-    var types = null;
+        var groups = null;
+        var types = null;
+
+        var compiledRoomGroupTemplate = hbr.compile(roomGroupTemplate);
+
     /**
      * Initialize the page.
      * @return void
@@ -24,8 +27,16 @@ define(['jquery',
                 searchRoomsByGroupOrType();
             });
 
+            $("#content-app-heading").on("click", '#addRoomGroupButton', function () {
+                showAddGroupModal();
+            });
+
             $("#content-app-heading").on("click", '#clearButton', function(){
                 $("#group").val(null);
+            });
+
+            $("#action-modals").on("click", '.room-group-submit-button', function () {
+                createRoomGroup();
             });
 
             $('.action-buttons-table').on("click", '#new-room-button', function () {
@@ -48,6 +59,8 @@ define(['jquery',
             var compiledHeader = hbr.compile(template);
             var context = { opflow: OpFlow };
             $('#content-app-heading').html(compiledHeader(context));
+
+            $('#action-modals').html(compiledRoomGroupTemplate(context));
 
             refreshPage();
         }
@@ -127,6 +140,22 @@ define(['jquery',
                 searchRoomsByGroupOrType();
             });
             
+        }
+
+        var showAddGroupModal = function () {
+            $('#room-group-modal').modal('show');
+        }
+
+        var createRoomGroup = function () {
+            var groupName = $('#room-group-modal').find('.room-group-description').val();
+            if (groupName == '') {
+                alert('Group name required');
+                return;
+            }
+
+            room.createRoomGroup(groupName, function (data) {
+                window.location.reload();
+            });
         }
 
         var searchRoomsByGroupOrType = function () { //Toss in all parameters and only grab the necessary ones
