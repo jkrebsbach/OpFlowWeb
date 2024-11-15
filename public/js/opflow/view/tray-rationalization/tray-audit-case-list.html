@@ -8,13 +8,16 @@
                 OR
             </th>
             <th>
-                Procedure
+                Preference Card
             </th>
             <th>
                 Surgeon
             </th>
             <th>
                 Trays
+            </th>
+            <th>
+                Priority
             </th>
             <th>
                 Select
@@ -29,13 +32,14 @@
         <tr>
             <td>{{formatDate ScheduleTime 'MM/DD/YYYY hh:mm'}}</td>
             <td>{{RoomDescription}}</td>
-            <td>{{ProcedureDescription}}</td>
+            <td>{{CardDescription}}</td>
             <td>{{SurgeonName}}</td>
             <td>
                 {{#each Trays}}
                 <p>{{TrayName}}</p>
                 {{/each}}
             </td>
+            <td>{{AuditStatus}}</td>
             <td>
                 {{#if AuditID}}
                 AUDITING

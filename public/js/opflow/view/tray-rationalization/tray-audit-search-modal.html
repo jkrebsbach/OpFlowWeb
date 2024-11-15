@@ -29,14 +29,15 @@
                     </select>
                 </div>
                 <div class="col-xs-2">
-                    Tray
+                    Priority
                 </div>
                 <div class="col-xs-4">
-                    <select type="text" class="form-control audit-case-tray select2">
+                    <select type="text" class="form-control audit-case-priority select2">
                         <option value=""></option>
-                        {{#each Trays}}
-                        <option value="{{ItemID}}">{{ItemDescription}}</option>
-                        {{/each}}
+                        <option value="HIGH">HIGH</option>
+                        <option value="MED">MED</option>
+                        <option value="LOW">LOW</option>
+                        <option value="Optional">Optional</option>
                     </select>
                 </div>
             </div>
@@ -93,9 +94,27 @@
                     <select type="number" class="form-control audit-case-room-group select2">
                         <option value=""></option>
                         {{#each RoomGroups}}
-                            <option value="{{RoomGroupID}}">{{RoomGroupDescription}}</option>
+                        <option value="{{RoomGroupID}}">{{RoomGroupDescription}}</option>
                         {{/each}}
                     </select>
+                </div>
+                <div class="col-xs-2">
+                    Tray
+                </div>
+                <div class="col-xs-4">
+                    <select type="text" class="form-control audit-case-tray select2">
+                        <option value=""></option>
+                        {{#each Trays}}
+                        <option value="{{ItemID}}">{{ItemDescription}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-2">
+                </div>
+                <div class="col-xs-4">
                 </div>
                 <div class="col-xs-2">
 

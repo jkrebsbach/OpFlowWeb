@@ -154,6 +154,7 @@ define([
             var specialtyId = $('.audit-case-specialty').val();
             var trayId = $('.audit-case-tray').val();
             var cardId = $('.audit-case-card').val();
+            var priority = $('.audit-case-priority').val();
             var roomGroupId = $('.audit-case-room-group').val();
             var beginDate = $('.audit-case-begin-date').val();
             var endDate = $('.audit-case-end-date').val();
@@ -166,6 +167,7 @@ define([
                 specialtyId,
                 trayId,
                 cardId,
+                priority,
                 roomGroupId,
                 beginDate,
                 endDate,
