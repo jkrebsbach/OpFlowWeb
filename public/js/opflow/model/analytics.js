@@ -23,7 +23,7 @@ define([
             );
         },
 
-        countSummary: function (specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, trayId, order, group, successCallback) {
+        countSummary: function (specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, trayId, cardType, order, group, successCallback) {
             opflowXhr.post(
                 '/api/analytics/countSummary',
                 {
@@ -33,6 +33,7 @@ define([
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
                     trayId: trayId,
+                    cardType: cardType,
                     order: order,
                     group: group
                 },
@@ -508,7 +509,7 @@ define([
             );
         },
 
-        countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, trayId, order, group, type, successCallback) {
+        countSummaryExport: function(specialtyId, surgeonId, roomGroupId, cardId, cardCategoryId, trayId, cardType, order, group, type, successCallback) {
             opflowXhr.putFileRequest(
                 '/api/analytics/countSummary/' + type,
                 {
@@ -518,6 +519,7 @@ define([
                     cardId: cardId,
                     cardCategoryId: cardCategoryId,
                     trayId: trayId,
+                    cardType: cardType,
                     order: order,
                     group: group,
                     Timezone: - 1 * (new Date().getTimezoneOffset())

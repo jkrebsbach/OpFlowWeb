@@ -557,6 +557,7 @@ define([
         var cardId = $countSummary.find('.rationalization-card').val();
         var cardCategoryId = $countSummary.find('.rationalization-card-category').val();
         var trayId = $countSummary.find('.rationalization-tray').val();
+        var cardType = $countSummary.find('.card-type').val();
         var order = $countSummary.find('.rationalization-order').val();
         var group = $countSummary.find('.rationalization-group').val();
 
@@ -569,6 +570,7 @@ define([
                 cardId,
                 cardCategoryId,
                 trayId,
+                cardType,
                 order,
                 group,
                 function(data) {
@@ -584,6 +586,7 @@ define([
                 cardId,
                 cardCategoryId,
                 trayId,
+                cardType,
                 order,
                 group,
                 type,
@@ -2568,7 +2571,7 @@ define([
                 function(data) {
                     $('#please-wait-modal').modal('hide');
 
-                    var filename = 'Excess Inventory.pdf';
+                    var filename = 'Excess Inventory.' + type;
                     var contentType = 'data: application/pdf';
                     download(data, filename, contentType);
                 });
