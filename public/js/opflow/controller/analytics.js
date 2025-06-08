@@ -1470,6 +1470,11 @@ define([
             var order = $instrumentUsage.find('.rationalization-order').val();
             var group = $instrumentUsage.find('.rationalization-group').val();
 
+            if (group == 'i' && type != 'CSV') {
+                alert('Instrument grouping level only supported for CSV exports.');
+                return;
+            }
+
             var type = $target.data('type');
             $('#please-wait-modal').modal('show');
 
